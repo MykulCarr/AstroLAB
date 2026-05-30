@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin · Add Capture — AstroLAB</title>
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/admin.css" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <!-- Passphrase gate -->
+    <section id="admGate" class="adm-gate">
+      <div class="lock">🔐</div>
+      <h1>Observatory Admin</h1>
+      <p>Enter your upload passphrase to add captures.</p>
+      <div class="adm-field">
+        <input id="admGateInput" class="adm-input" type="password" placeholder="Passphrase" autocomplete="current-password" />
+      </div>
+      <button id="admGateBtn" class="adm-btn" type="button">Unlock</button>
+    </section>
+
+    <!-- Upload form -->
+    <section id="admApp" class="adm-wrap adm-hidden">
+      <div class="adm-toolbar">
+        <h1 style="margin:0;font-size:24px;">📤 Add a Capture</h1>
+        <button id="admSignout" class="adm-btn ghost" type="button">Sign out</button>
+      </div>
+
+      <form id="admForm">
+        <div class="adm-drop" id="admDrop">
+          <div style="font-size:30px">🖼️</div>
+          <div class="hint"><b>Click or drop</b> a photo or video</div>
+          <input id="admFile" type="file" accept="image/*,video/*" hidden />
+        </div>
+        <div class="adm-preview" id="admPreview"></div>
+
+        <div class="adm-section-title">Identity</div>
+        <div class="adm-field">
+          <label for="fTitle">Title <span class="req">★</span></label>
+          <input id="fTitle" class="adm-input" placeholder="Saturn & the Cassini Division" />
+        </div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label for="fTarget">Target <span class="req">★</span></label>
+            <input id="fTarget" class="adm-input" placeholder="Saturn" />
+          </div>
+          <div class="adm-field">
+            <label for="fType">Type <span class="req">★</span></label>
+            <select id="fType" class="adm-select">
+              <option value="planet">Planet</option>
+              <option value="lunar">Moon</option>
+              <option value="dso">Deep Sky</option>
+              <option value="solar">Sun</option>
+            </select>
+          </div>
+        </div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label for="fDate">Capture date <span class="req">★</span></label>
+            <input id="fDate" class="adm-input" type="date" />
+          </div>
+          <div class="adm-field">
+            <label for="fLocation">Location</label>
+            <input id="fLocation" class="adm-input" value="Backyard" />
+          </div>
+        </div>
+
+        <div class="adm-section-title">Equipment</div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label for="fTelescope">Telescope</label>
+            <input id="fTelescope" class="adm-input" value="NexStar 8SE" />
+          </div>
+          <div class="adm-field">
+            <label for="fCamera">Camera / rig</label>
+            <input id="fCamera" class="adm-input" list="camList" value="NexImage 20" />
+            <datalist id="camList">
+              <option value="NexImage 20"></option>
+              <option value="NexYZ + iPhone"></option>
+            </datalist>
+          </div>
+        </div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label for="fFocal">Focal length / train</label>
+            <input id="fFocal" class="adm-input" placeholder="5080mm (f/25, 2.5× Barlow)" />
+          </div>
+          <div class="adm-field">
+            <label for="fFilter">Filter</label>
+            <input id="fFilter" class="adm-input" placeholder="UV/IR cut" />
+          </div>
+        </div>
+
+        <div class="adm-section-title">Conditions & processing</div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label for="fExposure">Exposure / frames</label>
+            <input id="fExposure" class="adm-input" placeholder="Best 30% of 4000 frames" />
+          </div>
+          <div class="adm-field">
+            <label for="fSeeing">Seeing</label>
+            <input id="fSeeing" class="adm-input" placeholder="Good — Pickering 7/10" />
+          </div>
+        </div>
+        <div class="adm-grid">
+          <div class="adm-field">
+            <label for="fBortle">Sky (Bortle)</label>
+            <input id="fBortle" class="adm-input" placeholder="Bortle 5 (suburban)" />
+          </div>
+          <div class="adm-field">
+            <label for="fProcessing">Processing</label>
+            <input id="fProcessing" class="adm-input" placeholder="AutoStakkert!3 + RegiStax 6" />
+          </div>
+        </div>
+
+        <div class="adm-section-title">Tags & notes</div>
+        <div class="adm-field">
+          <label for="fTags">Tags (comma-separated)</label>
+          <input id="fTags" class="adm-input" placeholder="planet, rings, solar system" />
+        </div>
+        <div class="adm-field">
+          <label for="fNotes">Notes</label>
+          <textarea id="fNotes" class="adm-textarea" placeholder="Steady seeing after midnight…"></textarea>
+        </div>
+        <label class="adm-row-check"><input id="fFeatured" type="checkbox" /> Feature this capture on the gallery hero</label>
+
+        <button id="admSubmit" class="adm-btn" type="submit">Upload capture</button>
+        <div id="admStatus" class="adm-status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="astro-footer"></footer>
+
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

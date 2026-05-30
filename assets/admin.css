@@ -1,0 +1,49 @@
+/* ============================================================
+   Admin upload page — depends on astro.css base tokens.
+   ============================================================ */
+.adm-gate { max-width: 420px; margin: 8vh auto 0; text-align: center; }
+.adm-gate .lock { font-size: 44px; }
+.adm-gate h1 { font-size: 26px; margin: 12px 0 6px; }
+.adm-gate p { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+
+.adm-wrap { max-width: 760px; margin: 0 auto; }
+.adm-hidden { display: none !important; }
+
+.adm-field { margin-bottom: 14px; }
+.adm-field label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--faint); font-weight: 700; margin-bottom: 6px; }
+.adm-field .req { color: var(--accent-2); }
+.adm-input, .adm-select, .adm-textarea {
+  width: 100%; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); padding: 10px 12px; font-size: 14px; outline: none; font-family: inherit;
+}
+.adm-input:focus, .adm-select:focus, .adm-textarea:focus { border-color: var(--accent); }
+.adm-input::placeholder, .adm-textarea::placeholder { color: var(--faint); }
+.adm-textarea { min-height: 80px; resize: vertical; }
+.adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .adm-grid { grid-template-columns: 1fr; } }
+
+.adm-drop { border: 1px dashed var(--border-2); border-radius: 12px; padding: 22px; text-align: center; cursor: pointer; transition: .15s; background: var(--panel); }
+.adm-drop:hover { background: var(--panel-2); border-color: var(--accent); }
+.adm-drop .hint { color: var(--muted); font-size: 13px; }
+.adm-preview { margin-top: 12px; display: none; }
+.adm-preview.show { display: block; }
+.adm-preview img, .adm-preview video { max-height: 240px; max-width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+.adm-preview .fname { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+.adm-row-check { display: flex; align-items: center; gap: 9px; margin: 6px 0 18px; color: var(--text); font-size: 14px; }
+.adm-row-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.adm-btn { background: linear-gradient(90deg, var(--accent), #6d28d9); border: none; color: #fff; font-weight: 700; font-size: 15px; padding: 12px 22px; border-radius: 11px; cursor: pointer; transition: .15s; }
+.adm-btn:hover { filter: brightness(1.12); }
+.adm-btn:disabled { opacity: .55; cursor: not-allowed; filter: none; }
+.adm-btn.ghost { background: none; border: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+
+.adm-status { margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 14px; display: none; }
+.adm-status.show { display: block; }
+.adm-status.ok { background: rgba(52,211,153,.14); border: 1px solid rgba(52,211,153,.4); color: #6ee7b7; }
+.adm-status.err { background: rgba(248,113,113,.14); border: 1px solid rgba(248,113,113,.4); color: #fca5a5; }
+.adm-status.busy { background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
+
+.adm-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.adm-toolbar .meta { color: var(--faint); font-size: 13px; margin-left: auto; }
+.adm-section-title { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); font-weight: 700; margin: 22px 0 10px; }
