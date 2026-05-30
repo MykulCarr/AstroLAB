@@ -4,19 +4,191 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Missions — AstroLAB</title>
+  <meta name="description" content="Live Artemis II mission tracker: projected position on NASA's nominal 10-day lunar-flyby profile, mission clock, trajectory stats, official NASA video and feed." />
   <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/missions.css" />
 </head>
 <body>
   <header id="astro-topbar"></header>
+
   <main class="wrap">
-    <section class="stub">
-      <div class="big">🚀</div>
-      <h1>Missions</h1>
-      <p>The full Artemis II mission tracker — clock, trajectory, official NASA feed, timeline and alerts — will live here on its own page. It currently runs inside the legacy <a href="AstroLab.html" style="color:var(--accent-2)">AstroLab</a> page.</p>
+    <section class="page-title">
+      <h1>🚀 Missions</h1>
+      <div class="sub">Live mission trackers — expand a mission for full telemetry.</div>
+    </section>
+
+    <!-- ARTEMIS II -->
+    <section class="mission">
+      <details class="mission-details" open>
+        <summary class="mission-summary">
+          <span class="mission-emoji" aria-hidden="true">🌕</span>
+          <div class="mission-id">
+            <div class="mission-name">Artemis II</div>
+            <div class="mission-tagline">Crewed lunar flyby • SLS Block 1 + Orion</div>
+          </div>
+          <span id="artemisStatusBadge" class="badge profile">PROFILE</span>
+          <span class="mission-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="mission-body">
+          <div class="mission-meta-row"><span id="artemisMeta">Official NASA feed • 15m refresh</span></div>
+
+          <div class="artemis-banner">
+            <div class="artemis-banner-copy">
+              <div>
+                <div class="artemis-banner-title" id="artemisStatusHeadline">Loading Artemis II mission tracker…</div>
+                <div class="artemis-banner-note" id="artemisStatusNote">Projected position updates every minute from mission elapsed time. External updates refresh every 15 minutes.</div>
+              </div>
+            </div>
+            <div class="artemis-banner-meta">
+              <div class="artemis-banner-label">Last mission feed update</div>
+              <div id="artemisLastUpdated">—</div>
+            </div>
+          </div>
+
+          <div class="artemis-event-strip-shell">
+            <div class="artemis-event-strip" id="artemisEventStrip"></div>
+          </div>
+
+          <div class="artemis-phase-chips" id="artemisPhaseChips"></div>
+
+          <div class="artemis-layout">
+      <div class="artemis-column">
+        <section class="artemis-panel">
+          <div class="artemis-panel-head">
+            <span>Projected Flight Path</span>
+            <div class="artemis-panel-links">
+              <a class="btn small" id="artemisEyesLink" href="https://eyes.nasa.gov/apps/solar-system/#/sc_artemis_2?lighting=flood&surfaceMapTiling=true" target="_blank" rel="noopener">NASA Eyes</a>
+              <a class="btn small" id="artemisPathLink" href="https://svs.gsfc.nasa.gov/20412/" target="_blank" rel="noopener">Flight Path</a>
+              <a class="btn small" id="artemisTrackLink" href="https://www.nasa.gov/missions/artemis-ii/arow/" target="_blank" rel="noopener">Track Orion</a>
+            </div>
+          </div>
+          <div class="artemis-trajectory-stage">
+            <div id="artemisTrajectoryGraphic" class="artemis-trajectory-graphic" aria-live="polite"></div>
+          </div>
+          <div class="artemis-reference-card">
+            <img id="artemisReferenceImage" src="https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020412/Artemis-II-Trajectory-Thumbnail_Small.jpg" alt="NASA Artemis II nominal mission flight path illustration" loading="lazy" />
+            <div>
+              <div class="artemis-reference-kicker">Official NASA reference</div>
+              <div class="artemis-reference-title">Earth orbits, translunar injection, lunar flyby, Earth return</div>
+              <div class="artemis-reference-note">The marker in the tracker above is a projected live position based on NASA's published 10-day Artemis II profile and the mission clock.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="artemis-panel artemis-command-panel">
+          <div class="artemis-panel-head">
+            <span>Mission Control Feed</span>
+            <span class="meta" id="artemisCommandMeta">Official video</span>
+          </div>
+          <div class="artemis-video-frame">
+            <video id="artemisFlightVideo" controls muted preload="metadata" poster="https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020412/Artemis-II-Trajectory-Thumbnail_Small.jpg">
+              <source src="https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020412/jsc2025m000169_Artemis_II_Mission_Map_720.mp4" type="video/mp4" />
+            </video>
+            <div class="artemis-video-caption">NASA SVS mission path animation. The scrubber below stays synchronized to the live projected mission fraction and can be dragged to preview other phases.</div>
+          </div>
+          <div class="artemis-scrubber-wrap">
+            <div class="artemis-scrubber-top">
+              <span>Mission progress scrubber</span>
+              <span class="artemis-scrubber-meta" id="artemisScrubberMeta">Live mission clock</span>
+            </div>
+            <input id="artemisProgressScrubber" class="artemis-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Artemis II mission progress scrubber" />
+            <div class="artemis-scrubber-labels">
+              <span>Launch</span><span>Earth orbit</span><span>Lunar flyby</span><span>Return</span><span>Splashdown</span>
+            </div>
+          </div>
+          <div class="artemis-command-links">
+            <a class="artemis-command-link" id="artemisMissionLink" href="https://www.nasa.gov/mission/artemis-ii/" target="_blank" rel="noopener">
+              <strong>Mission page</strong>
+              <span>Official NASA Artemis II overview and multimedia</span>
+            </a>
+            <a class="artemis-command-link" id="artemisCoverageLink" href="https://www.nasa.gov/missions/artemis/artemis-2/nasa-sets-coverage-for-artemis-ii-moon-mission/" target="_blank" rel="noopener">
+              <strong>Coverage schedule</strong>
+              <span>Launch, downlinks, lunar flyby, and splashdown coverage plan</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div class="artemis-column">
+        <section class="artemis-panel">
+          <div class="artemis-panel-head">
+            <span>Mission Updates</span>
+            <span class="meta" id="artemisUpdatesMeta">Official NASA + external</span>
+          </div>
+          <div id="artemisUpdates" class="artemis-updates"></div>
+        </section>
+
+        <section class="artemis-panel">
+          <div class="artemis-panel-head">
+            <span>Trajectory Stats</span>
+            <span class="meta" id="artemisPhaseMeta">Loading</span>
+          </div>
+          <div id="artemisStats" class="artemis-stats-grid"></div>
+        </section>
+
+        <section class="artemis-panel">
+          <div class="artemis-panel-head">
+            <span>Mission Timeline</span>
+            <span class="meta">Nominal</span>
+          </div>
+          <div id="artemisTimeline" class="artemis-timeline"></div>
+        </section>
+
+        <section class="artemis-panel">
+          <div class="artemis-panel-head">
+            <span>Watch Items</span>
+            <span class="meta">Flight notes</span>
+          </div>
+          <div id="artemisAlerts" class="artemis-alerts"></div>
+        </section>
+      </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <h2 class="missions-more-head">More Missions</h2>
+
+    <section class="mission">
+      <details class="mission-details">
+        <summary class="mission-summary">
+          <span class="mission-emoji" aria-hidden="true">🌑</span>
+          <div class="mission-id">
+            <div class="mission-name">Artemis III</div>
+            <div class="mission-tagline">Crewed lunar landing • SLS + Orion + Starship HLS</div>
+          </div>
+          <span class="badge profile">PLANNED</span>
+          <span class="mission-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="mission-body">
+          <p class="mission-soon-note">First crewed lunar landing of the Artemis program. Profile and live tracker coming soon.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="mission">
+      <details class="mission-details">
+        <summary class="mission-summary">
+          <span class="mission-emoji" aria-hidden="true">🛰️</span>
+          <div class="mission-id">
+            <div class="mission-name">Add a mission</div>
+            <div class="mission-tagline">Each mission is a self-contained collapsible block — ISS, Europa Clipper, a launch campaign, anything.</div>
+          </div>
+          <span class="badge profile">TEMPLATE</span>
+          <span class="mission-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="mission-body">
+          <p class="mission-soon-note">Drop a new <code>&lt;section class="mission"&gt;</code> block here (banner, trajectory, stats, feed — or as little as a summary and a few links) and it stacks below Artemis II automatically.</p>
+        </div>
+      </details>
     </section>
   </main>
+
   <footer id="astro-footer"></footer>
-  <script defer src="assets/astro-shell.js"></script>
+
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/missions.js"></script>
 </body>
 </html>

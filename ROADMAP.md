@@ -34,7 +34,7 @@
 - [x] Page scaffold: Home splash + Sky / Observatory / Missions / Library (stubs)
 - [x] Home splash wired to live data (launches, headlines, events, calendar)
 - [x] Harvest sky map → `sky.html` (clean `assets/sky.js` + `assets/sky.css`, self-contained location)
-- [ ] Harvest Artemis tracker → `missions.html`
+- [x] Harvest Artemis tracker → `missions.html` (clean `assets/missions.js` + `assets/missions.css`)
 - [ ] Stand up Cloudflare Pages deploy for the static site
 
 ## Phase 1 — My Observatory gallery  *(ACTIVE)*

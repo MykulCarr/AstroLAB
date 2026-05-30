@@ -1,0 +1,175 @@
+/* ============================================================
+   Missions (Artemis II) — ported from the legacy AstroLab tracker.
+   Depends on astro.css for base tokens; shims the legacy --link token.
+   ============================================================ */
+:root { --link: #38bdf8; }
+
+/* form controls + badges (themed equivalents of legacy styles.css) */
+.btn { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 8px 13px; font-size: 14px; font-weight: 600; cursor: pointer; transition: .15s; white-space: nowrap; text-decoration: none; display: inline-block; }
+.btn:hover { background: rgba(139,92,246,.18); border-color: var(--border-2); }
+.btn.small { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-right: 6px; }
+.badge.active-mission { background: #2563eb; color: #fff; }
+.badge.complete { background: #0f766e; color: #fff; }
+.badge.profile { background: #475569; color: #fff; }
+.badge.watch { background: #f97316; color: #1f2937; }
+
+/* ============================================================
+   Banner
+   ============================================================ */
+.artemis-banner {
+  display: flex; justify-content: space-between; gap: 16px; align-items: flex-start;
+  padding: 16px 18px; margin-bottom: 10px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background:
+    radial-gradient(circle at top right, rgba(251,146,60,.18), transparent 35%),
+    linear-gradient(135deg, rgba(15,23,42,.92), rgba(27,37,68,.82));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.artemis-banner-copy { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.artemis-banner-title { font-size: 18px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+.artemis-banner-note { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.artemis-banner-meta { min-width: 180px; text-align: right; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.artemis-banner-label { text-transform: uppercase; letter-spacing: .7px; font-size: 10px; margin-bottom: 4px; opacity: .85; }
+
+/* ============================================================
+   Layout + panels
+   ============================================================ */
+.artemis-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(340px, 1fr); gap: 14px; align-items: start; }
+.artemis-column { display: grid; gap: 14px; }
+.artemis-panel {
+  border: 1px solid var(--border); border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02)), var(--card-bg, rgba(255,255,255,.06));
+  padding: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.artemis-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 12px; font-weight: 700; letter-spacing: .45px; text-transform: uppercase; color: var(--muted); }
+.artemis-panel-head .meta { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--faint); }
+.artemis-panel-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ============================================================
+   Event ticker strip
+   ============================================================ */
+.artemis-event-strip-shell { margin-bottom: 10px; border: 1px solid rgba(148,163,184,.18); border-radius: 12px; background: rgba(255,255,255,.03); overflow: hidden; position: relative; }
+.artemis-event-strip-shell::before, .artemis-event-strip-shell::after { content: ""; position: absolute; top: 0; bottom: 0; width: 42px; z-index: 1; pointer-events: none; }
+.artemis-event-strip-shell::before { left: 0; background: linear-gradient(90deg, rgba(15,23,42,.95), rgba(15,23,42,0)); }
+.artemis-event-strip-shell::after { right: 0; background: linear-gradient(270deg, rgba(15,23,42,.95), rgba(15,23,42,0)); }
+.artemis-event-strip { display: flex; gap: 12px; padding: 10px 16px; width: max-content; min-width: 100%; animation: artemisTicker 34s linear infinite; }
+.artemis-event-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(15,23,42,.82); border: 1px solid rgba(148,163,184,.18); white-space: nowrap; font-size: 12px; line-height: 1; }
+.artemis-event-pill strong { color: var(--text); font-weight: 700; }
+.artemis-event-pill span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .55px; }
+@keyframes artemisTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============================================================
+   Phase chips
+   ============================================================ */
+.artemis-phase-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.artemis-phase-chip { padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(148,163,184,.2); background: rgba(255,255,255,.03); color: var(--muted); font-size: 12px; line-height: 1; font-weight: 700; letter-spacing: .3px; }
+.artemis-phase-chip.complete { color: #d1fae5; border-color: rgba(16,185,129,.34); background: rgba(6,78,59,.42); }
+.artemis-phase-chip.active { color: #ffedd5; border-color: rgba(249,115,22,.46); background: rgba(124,45,18,.46); box-shadow: 0 0 14px rgba(249,115,22,.18); }
+
+/* ============================================================
+   Trajectory graphic
+   ============================================================ */
+.artemis-trajectory-stage { position: relative; min-height: 500px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,.18); background: radial-gradient(circle at 20% 18%, rgba(59,130,246,.18), transparent 34%), radial-gradient(circle at 82% 22%, rgba(244,114,182,.16), transparent 26%), linear-gradient(180deg, #020617 0%, #081023 58%, #101c35 100%); }
+.artemis-trajectory-graphic { width: 100%; min-height: 500px; }
+
+/* ============================================================
+   Command panel (video + scrubber + links)
+   ============================================================ */
+.artemis-command-panel { display: grid; gap: 12px; }
+.artemis-video-frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(148,163,184,.18); background: rgba(2,6,23,.9); }
+.artemis-video-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #020617; }
+.artemis-video-caption { padding: 10px 12px; color: var(--muted); font-size: 12px; line-height: 1.45; background: rgba(2,6,23,.85); border-top: 1px solid rgba(148,163,184,.14); }
+.artemis-scrubber-wrap { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(148,163,184,.16); }
+.artemis-scrubber-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .55px; color: var(--muted); }
+.artemis-scrubber-meta { font-size: 12px; color: var(--text); text-transform: none; letter-spacing: 0; text-align: right; }
+.artemis-scrubber { width: 100%; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg, rgba(96,165,250,.55), rgba(249,115,22,.8), rgba(251,191,36,.8)); cursor: pointer; outline: none; }
+.artemis-scrubber::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff7ed; border: 2px solid #f97316; box-shadow: 0 0 0 4px rgba(249,115,22,.18); }
+.artemis-scrubber::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff7ed; border: 2px solid #f97316; box-shadow: 0 0 0 4px rgba(249,115,22,.18); }
+.artemis-scrubber-labels { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .55px; }
+.artemis-command-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.artemis-command-link { display: block; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(148,163,184,.16); background: rgba(255,255,255,.03); color: var(--text); text-decoration: none; font-size: 12px; line-height: 1.35; }
+.artemis-command-link strong { display: block; margin-bottom: 3px; font-size: 13px; }
+.artemis-command-link span { color: var(--muted); }
+
+/* ============================================================
+   Reference card
+   ============================================================ */
+.artemis-reference-card { margin-top: 12px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(148,163,184,.18); }
+.artemis-reference-card img { width: 100%; height: 100px; object-fit: cover; border-radius: 10px; display: block; border: 1px solid rgba(148,163,184,.2); }
+.artemis-reference-kicker { font-size: 10px; font-weight: 700; letter-spacing: .65px; text-transform: uppercase; color: #93c5fd; margin-bottom: 4px; }
+.artemis-reference-title { font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+.artemis-reference-note { color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+/* ============================================================
+   Stats grid
+   ============================================================ */
+.artemis-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.artemis-stat { padding: 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(148,163,184,.16); min-height: 92px; }
+.artemis-stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .65px; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
+.artemis-stat-value { font-size: 21px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+.artemis-stat-note { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+/* ============================================================
+   Timeline
+   ============================================================ */
+.artemis-timeline { display: grid; gap: 10px; }
+.artemis-timeline-item { position: relative; padding: 12px 12px 12px 16px; border-radius: 12px; border: 1px solid rgba(148,163,184,.16); background: rgba(255,255,255,.03); overflow: hidden; }
+.artemis-timeline-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: rgba(148,163,184,.35); }
+.artemis-timeline-item.active::before { background: linear-gradient(180deg, #f97316, #fb7185); box-shadow: 0 0 14px rgba(249,115,22,.45); }
+.artemis-timeline-item.complete::before { background: linear-gradient(180deg, #14b8a6, #22c55e); }
+.artemis-timeline-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+.artemis-timeline-label { font-size: 14px; font-weight: 700; }
+.artemis-timeline-window { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.artemis-timeline-note { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
+.artemis-timeline-bar { height: 7px; border-radius: 999px; overflow: hidden; background: rgba(148,163,184,.18); }
+.artemis-timeline-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f97316, #fb7185); }
+
+/* ============================================================
+   Updates + alerts
+   ============================================================ */
+.artemis-updates, .artemis-alerts { display: grid; gap: 10px; }
+.artemis-update-item, .artemis-alert-item, .artemis-empty { padding: 12px; border-radius: 12px; border: 1px solid rgba(148,163,184,.16); background: rgba(255,255,255,.03); }
+.artemis-update-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: start; }
+.artemis-update-title, .artemis-alert-title { font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 4px; }
+.artemis-update-title a, .artemis-alert-title a { color: var(--text); text-decoration: none; }
+.artemis-update-title a:hover, .artemis-alert-title a:hover { color: var(--link); }
+.artemis-update-meta, .artemis-alert-meta { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .55px; white-space: nowrap; }
+.artemis-update-summary, .artemis-alert-summary, .artemis-empty { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.artemis-alert-badge-row { margin-bottom: 8px; }
+.artemis-alert-summary { margin-top: 8px; }
+.artemis-empty strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 14px; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1180px) { .artemis-layout { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .artemis-banner { flex-direction: column; }
+  .artemis-banner-meta { text-align: left; min-width: 0; }
+  .artemis-reference-card, .artemis-update-item, .artemis-stats-grid { grid-template-columns: 1fr; }
+  .artemis-command-links { grid-template-columns: 1fr; }
+  .artemis-trajectory-stage, .artemis-trajectory-graphic { min-height: 320px; }
+}
+
+/* ============================================================
+   Collapsible mission blocks (Missions hub)
+   ============================================================ */
+.mission { border: 1px solid var(--border); border-radius: 16px; background: var(--panel); margin-bottom: 14px; overflow: hidden; }
+.mission-summary {
+  list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none;
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+}
+.mission-summary::-webkit-details-marker { display: none; }
+.mission-summary:hover { background: var(--panel-2); }
+.mission-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mission-emoji { font-size: 26px; line-height: 1; flex: 0 0 auto; }
+.mission-id { margin-right: auto; min-width: 0; }
+.mission-name { font-size: 18px; font-weight: 750; line-height: 1.2; }
+.mission-tagline { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.mission-chevron { color: var(--muted); transition: transform .2s ease; flex: 0 0 auto; }
+.mission-details[open] .mission-chevron { transform: rotate(180deg); }
+.mission-body { padding: 4px 18px 18px; }
+.mission-meta-row { color: var(--faint); font-size: 12px; margin: 2px 0 12px; }
+.mission-soon-note { color: var(--muted); font-size: 14px; margin: 0; padding: 6px 0 10px; }
+.missions-more-head { font-size: 14px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); margin: 26px 0 12px; font-weight: 700; }
