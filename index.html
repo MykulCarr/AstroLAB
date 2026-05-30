@@ -161,7 +161,7 @@
     async function loadNews() {
       const mount = $("#news");
       try {
-        const r = await fetch(`${SNAPI}?limit=8&ordering=-published_at`, { headers: { Accept: "application/json" } });
+        const r = await fetch(`${SNAPI}?limit=9&ordering=-published_at`, { headers: { Accept: "application/json" } });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const data = await r.json();
         const items = data.results || [];
@@ -226,8 +226,14 @@
       wireLinks($("#events"));
       $("#eventsMeta").textContent = data.lastUpdated ? `updated ${data.lastUpdated}` : "";
 
-      renderCalendar(now, all);
+      try { renderCalendar(now, all); }
+      catch (err) { $("#calendar").innerHTML = `<div class="empty">Calendar error: ${esc(err.message)}</div>`; }
     }
+
+    const shortLabel = (title, max = 18) => {
+      const t = String(title || "").trim();
+      return t.length > max ? t.slice(0, max - 1) + "…" : t;
+    };
 
     function renderCalendar(now, all) {
       const year = now.getFullYear(), month = now.getMonth();
@@ -250,9 +256,11 @@
       for (let i = 0; i < startDow; i++) cells += `<div class="cal-cell"></div>`;
       for (let day = 1; day <= daysIn; day++) {
         const evs = byDay[day] || [];
-        const dots = evs.slice(0, 4).map(e => `<span class="cal-dot ${esc(e.type)}" title="${esc(e.title)}"></span>`).join("");
+        const labels = evs.slice(0, 3).map(e =>
+          `<a class="cal-evt ${esc(e.type)}"${e.url ? ` href="${esc(e.url)}" target="_blank" rel="noopener"` : ""} title="${esc(e.title)}">${esc(shortLabel(e.title))}</a>`
+        ).join("");
         cells += `<div class="cal-cell in${day === today ? " today" : ""}">
-          <div class="num">${day}</div><div class="evts">${dots}</div></div>`;
+          <div class="num">${day}</div>${labels ? `<div class="cal-evts">${labels}</div>` : ""}</div>`;
       }
       $("#calendar").innerHTML = `<div class="cal-grid">${dow}${cells}</div>`;
       $("#calMeta").textContent = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
