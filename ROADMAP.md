@@ -1,0 +1,57 @@
+# AstroLAB Roadmap
+
+> A growing astronomy **library** + a personal **observatory gallery**, with optional
+> live **telescope comms** down the road. Built on the existing HAPPENING NOW static site.
+
+## Vision — three pillars
+- **A. The Library** — the existing live-data + reference wing (sky map, calendar, events,
+  launches, headlines, Artemis), expanded into easy-to-read reference pages.
+- **B. My Observatory** — gallery of photos/video captured through the scope. *(active focus)*
+- **C. Telescope Comms** — optional admin interface to point/control the mount. *(deferred)*
+
+## Gear → role (these are two different jobs)
+| Gear | Job | Output | Native software |
+|---|---|---|---|
+| Celestron NexStar 8SE | mount / optics | — | NexStar+ HC |
+| SkyPortal WiFi | **control** (GoTo/slew, NexStar protocol over TCP) | — | SkyPortal app |
+| NexYZ DX 3-axis kit | **capture** (phone over eyepiece) | phone JPEG/HEIC/MP4 | phone camera |
+| NexImage 20 | **capture** (USB solar-system imager) | AVI/SER + stacked stills | iCap + AutoStakkert/RegiStax |
+
+## Decisions
+- **Phased, gallery-first.** Build the library/gallery before any live mount control.
+- **Hosting: Cloudflare** — Pages (site) + R2 (media, no egress fees) + D1/KV (metadata)
+  + Access (admin auth). Free → low cost; reuses the existing CF Worker account.
+- **Control vs. capture are separate subsystems** — the admin area must not conflate them.
+- Browser can't open raw TCP or grab the NexImage USB cam → live control needs a **local bridge**;
+  NexImage capture/stacking stays in native software and the site shows the finished uploads.
+
+---
+
+## Phase 0 — Foundations
+- [ ] Put the project under version control (`git init`) — currently not a repo
+- [ ] Stand up Cloudflare Pages deploy for the static site
+- [ ] Fix `manifest.json` shortcuts (they point at missing `/index.html`, `/weather.html`, `/stocks.html`)
+
+## Phase 1 — My Observatory gallery  *(ACTIVE)*
+- [ ] Define media metadata model (object, date/time, gear, exposure, location, tags, notes)
+- [ ] R2 bucket for media; D1/KV for metadata
+- [ ] Public gallery UI — browse, filter by object/date/gear, lightbox, video playback
+- [ ] Admin upload page behind Cloudflare Access
+- [ ] Upload Worker — signed uploads to R2 + write metadata
+
+## Phase 2 — Library expansion
+- [ ] Readable reference pages (Messier catalog, "this month's sky", observing how-tos)
+- [ ] Readability/polish pass across the existing 7 sections
+- [ ] Grow `data/astronomy-events.json` coverage
+
+## Phase 3 — Telescope comms  *(deferred)*
+- [ ] SkyPortal local bridge — WebSocket/HTTP ↔ NexStar TCP (agent on a Pi/PC on the scope's WiFi)
+- [ ] Admin "Comms setup" page — configure bridge, show connection status
+- [ ] Live GoTo / slew control UI
+- [ ] Safety limits (no slew below horizon, etc.)
+
+## Phase 4 — Capture integrations  *(deferred)*
+- [ ] In-browser phone capture (`getUserMedia`) for NexYZ → upload straight from the eyepiece
+- [ ] NexImage workflow — display stacked results; optional folder-watch/upload helper for iCap output
+- [ ] Auto-extract EXIF/metadata on upload
+- [ ] (Optional) Cloudflare Stream for proper video transcoding

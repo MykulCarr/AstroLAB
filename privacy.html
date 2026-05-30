@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Read the Happening Now privacy policy with details on dashboard settings, local data storage, cookies, analytics, external links, and how your information is protected." />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+  <link rel="canonical" href="https://happening-now.net/privacy" />
+  <meta property="og:site_name" content="HAPPENING NOW" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Happening Now! - Privacy Policy" />
+  <meta property="og:description" content="Read the Happening Now privacy policy with details on dashboard settings, local data storage, cookies, analytics, external links, and how your information is protected." />
+  <meta property="og:url" content="https://happening-now.net/privacy" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Happening Now! - Privacy Policy" />
+  <meta name="twitter:description" content="Read the Happening Now privacy policy with details on dashboard settings, local data storage, cookies, analytics, external links, and how your information is protected." />
+  <title>Happening Now! - Privacy Policy</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Happening Now! - Privacy Policy",
+      "url": "https://happening-now.net/privacy",
+      "description": "Privacy Policy for HAPPENING NOW dashboard",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "HAPPENING NOW",
+        "url": "https://happening-now.net/"
+      },
+      "inLanguage": "en"
+    }
+  </script>
+  <style>html,body{background:#0d1521;margin:0}</style>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    if (location.protocol !== "file:") {
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = "manifest.json";
+      document.head.appendChild(manifestLink);
+    }
+
+    const themeMeta = document.createElement("meta");
+    themeMeta.name = "theme-color";
+    document.head.appendChild(themeMeta);
+
+    const lightSchemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+    const applyThemeColor = () => {
+      themeMeta.content = lightSchemeQuery && lightSchemeQuery.matches ? "#f8fafc" : "#2d2a5a";
+    };
+
+    applyThemeColor();
+    if (lightSchemeQuery) {
+      if (typeof lightSchemeQuery.addEventListener === "function") {
+        lightSchemeQuery.addEventListener("change", applyThemeColor);
+      } else if (typeof lightSchemeQuery.addListener === "function") {
+        lightSchemeQuery.addListener(applyThemeColor);
+      }
+    }
+  </script>
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <main class="container">
+    <section class="pageHead">
+      <div>
+        <h1>Privacy Policy</h1>
+        <div class="sub">Last updated: April 15, 2026</div>
+      </div>
+    </section>
+
+    <section class="card legalCard">
+      <h2>Overview</h2>
+      <p class="hint">HAPPENING NOW is a personal dashboard that runs in your browser. We designed it to minimize data collection.</p>
+
+      <h2 class="legalSectionTitle">Data Stored On Your Device</h2>
+      <p class="hint">The app stores your settings and lightweight cached content in browser localStorage so pages load faster and remember your preferences (theme, ZIP code, watchlist, widgets, and similar dashboard settings).</p>
+
+      <h2 class="legalSectionTitle">Data Sent To Third Parties</h2>
+      <p class="hint">When you use dashboard features, your browser requests data from third-party providers, including weather APIs, news feeds, market data providers, and NASA/public space-data services. Your IP address and request metadata may be visible to those providers as part of normal web requests.</p>
+
+      <h2 class="legalSectionTitle">RSS Proxy</h2>
+      <p class="hint">News requests may pass through a Cloudflare Worker RSS proxy for CORS compatibility. The proxy is used to fetch feed data and return it to your browser.</p>
+
+      <h2 class="legalSectionTitle">Cookies And Tracking</h2>
+      <p class="hint">This site does not use advertising cookies or behavioral profiling scripts. Cloudflare Web Analytics or Real User Measurement may be enabled to collect aggregated, privacy-preserving traffic and performance data for site operations. Some third-party embeds or external links you open may use their own cookies under their own policies.</p>
+
+      <h2 class="legalSectionTitle">Analytics Providers</h2>
+      <p class="hint">When enabled, Cloudflare analytics measures page visits, referrers, basic performance signals, and similar operational metrics. Based on current configuration, analytics collection may be limited or excluded for some visitors, including visitors in the EU.</p>
+
+      <h2 class="legalSectionTitle">Device Location (GPS)</h2>
+      <p class="hint">The app never requests your device's GPS position automatically. Location access is only initiated when you explicitly click a GPS button in Settings or AstroLab, and only after you grant permission in your browser's permission prompt. You may deny or revoke that permission at any time in your browser settings. If you use the ZIP or city lookup instead, no GPS request is made.</p>
+
+      <h2 class="legalSectionTitle">Data Retention</h2>
+      <p class="hint">Locally stored settings and caches stay in your browser until they expire naturally or you clear site data/reset settings.</p>
+
+      <h2 class="legalSectionTitle">Contact</h2>
+      <p class="hint">For privacy questions, takedown requests, or corrections, contact: <a href="mailto:hn-station@protonmail.com">hn-station@protonmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>HAPPENING NOW legal</p>
+    <p class="footerLinks"><a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="sources.html">Data Sources</a> • <a href="mailto:hn-station@protonmail.com" target="_blank" rel="noopener noreferrer">Feedback</a></p>
+  </footer>
+
+  <script defer src="assets/common.js"></script>
+  <script defer src="assets/topbar.js"></script>
+  <script defer src="assets/infobar.js"></script>
+</body>
+</html>
