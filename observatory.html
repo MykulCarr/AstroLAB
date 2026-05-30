@@ -4,19 +4,41 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Observatory — AstroLAB</title>
+  <meta name="description" content="A gallery of astrophotography captured through a Celestron NexStar 8SE — planets, the Moon, the Sun, and deep-sky objects shot with the NexImage 20 and a NexYZ phone rig." />
   <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/observatory.css" />
 </head>
 <body>
   <header id="astro-topbar"></header>
+
   <main class="wrap">
-    <section class="stub">
-      <div class="big">🔭</div>
-      <h1>Observatory</h1>
-      <p>The gallery of everything captured through the NexStar 8SE — photos and video from the NexYZ and NexImage rigs — is being built here. Live mount control comes later. <em>(Phase 1)</em></p>
+    <section class="page-title">
+      <h1>🔭 Observatory</h1>
+      <p class="obs-intro">Everything I capture through the NexStar 8SE — planets and the Moon stacked from the NexImage 20, deep-sky and wide shots through the NexYZ phone rig.</p>
+      <div class="obs-gear" id="obsGear"></div>
     </section>
+
+    <div class="obs-toolbar">
+      <div class="obs-filter-group" id="obsTypeFilter"></div>
+      <div class="obs-filter-group" id="obsCamFilter"></div>
+      <span class="obs-count" id="obsCount"></span>
+    </div>
+
+    <div class="obs-grid" id="obsGrid">
+      <div class="obs-empty">Loading captures…</div>
+    </div>
+
+    <div class="obs-upload-note">
+      <span>📤</span>
+      <span><b>Uploads coming soon.</b> This gallery currently shows sample placeholders. The admin upload flow + R2 storage (Phase 1 backend) will let real photos and video drop straight in.</span>
+    </div>
   </main>
+
   <footer id="astro-footer"></footer>
-  <script defer src="assets/astro-shell.js"></script>
+
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/observatory.js"></script>
 </body>
 </html>

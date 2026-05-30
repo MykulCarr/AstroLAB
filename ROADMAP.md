@@ -38,9 +38,9 @@
 - [x] Cloudflare Pages deploy — **live at https://astrolab-bud.pages.dev** (project `astrolab`, direct upload via wrangler). Redeploy: `wrangler pages deploy . --project-name astrolab --branch main`
 
 ## Phase 1 — My Observatory gallery  *(ACTIVE)*
-- [ ] Define media metadata model (object, date/time, gear, exposure, location, tags, notes)
+- [x] Define media metadata model (`data/observatory.json` schema)
+- [x] Public gallery UI — filterable grid + lightbox (`observatory.html` + `assets/observatory.{js,css}`); mock captures with placeholders ready to swap for real media
 - [ ] R2 bucket for media; D1/KV for metadata
-- [ ] Public gallery UI — browse, filter by object/date/gear, lightbox, video playback
 - [ ] Admin upload page behind Cloudflare Access
 - [ ] Upload Worker — signed uploads to R2 + write metadata
 
