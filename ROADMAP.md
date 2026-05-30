@@ -35,7 +35,7 @@
 - [x] Home splash wired to live data (launches, headlines, events, calendar)
 - [x] Harvest sky map → `sky.html` (clean `assets/sky.js` + `assets/sky.css`, self-contained location)
 - [x] Harvest Artemis tracker → `missions.html` (clean `assets/missions.js` + `assets/missions.css`)
-- [ ] Stand up Cloudflare Pages deploy for the static site
+- [x] Cloudflare Pages deploy — **live at https://astrolab-bud.pages.dev** (project `astrolab`, direct upload via wrangler). Redeploy: `wrangler pages deploy . --project-name astrolab --branch main`
 
 ## Phase 1 — My Observatory gallery  *(ACTIVE)*
 - [ ] Define media metadata model (object, date/time, gear, exposure, location, tags, notes)
