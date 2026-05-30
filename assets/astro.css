@@ -189,6 +189,8 @@ body::before {
 .cal-evt.meteor { background: rgba(251,146,60,.18); }
 .cal-evt.eclipse { background: rgba(139,92,246,.22); }
 .cal-evt.planet { background: rgba(52,211,153,.18); }
+.cal-evt.external { background: rgba(56,189,248,.16); }
+.cal-evt.more { background: transparent; border: none; color: var(--faint); font-weight: 600; padding: 1px 5px; }
 @media (max-width: 560px) { .cal-cell { min-height: 60px; font-size: 10px; padding: 4px; } .cal-evt { font-size: 9px; } }
 
 /* ============================================================

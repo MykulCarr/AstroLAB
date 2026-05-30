@@ -192,6 +192,80 @@
       return out;
     }
 
+    /* ---------- Live In-The-Sky calendar feed (iCal via Cloudflare proxy) ---------- */
+    const ICAL_CACHE_KEY = "astro_ical_v1", ICAL_TTL = 6 * 3600 * 1000;
+
+    function inferEventType(title) {
+      const t = String(title).toLowerCase();
+      if (/eclipse/.test(t)) return "eclipse";
+      if (/meteor/.test(t)) return "meteor";
+      if (/(conjunction|opposition|elongation|occultation|perigee|apogee|venus|mars|jupiter|saturn|mercury|uranus|neptune|lunar|moon|planet)/.test(t)) return "planet";
+      return "external";
+    }
+
+    const parseIcalDateToIso = (raw) => {
+      const m = String(raw || "").match(/(\d{4})(\d{2})(\d{2})/);
+      return m ? `${m[1]}-${m[2]}-${m[3]}` : "";
+    };
+
+    function parseIcalText(icalText, fallbackUrl) {
+      const out = [];
+      if (typeof icalText !== "string") return out;
+      const unfolded = icalText.replace(/\r?\n[ \t]/g, "");
+      unfolded.split("BEGIN:VEVENT").slice(1).forEach(block => {
+        const body = block.split("END:VEVENT")[0] || "";
+        let summary = "", dtStart = "", url = "", uid = "";
+        body.split(/\r?\n/).forEach(line => {
+          const idx = line.indexOf(":");
+          if (idx <= 0) return;
+          const key = line.slice(0, idx).toUpperCase().split(";")[0];
+          const value = line.slice(idx + 1).trim();
+          if (key === "SUMMARY") summary = value;
+          else if (key === "DTSTART") dtStart = value;
+          else if (key === "URL") url = value;
+          else if (key === "UID") uid = value;
+        });
+        const date = parseIcalDateToIso(dtStart);
+        if (!summary || !date) return;
+        const title = summary.replace(/\\n/g, " ").replace(/\\,/g, ",").replace(/\\;/g, ";").trim();
+        out.push({ id: uid || `its-${date}-${title.slice(0, 20)}`, title, date, type: inferEventType(title), url: url || fallbackUrl, source: "In-The-Sky" });
+      });
+      return out;
+    }
+
+    async function fetchInTheSkyEvents() {
+      const year = new Date().getFullYear();
+      const events = [];
+      for (let off = 0; off <= 1; off++) {
+        try {
+          const r = await fetch(`/api/ical?year=${year + off}`, { cache: "no-store" });
+          if (!r.ok) continue;
+          events.push(...parseIcalText(await r.text(), "https://in-the-sky.org/newscal.php"));
+        } catch (e) { /* ignore */ }
+      }
+      return events;
+    }
+
+    async function getInTheSkyEvents() {
+      try {
+        const c = JSON.parse(localStorage.getItem(ICAL_CACHE_KEY) || "null");
+        if (c && Array.isArray(c.data) && Date.now() - c.t < ICAL_TTL) return c.data;
+      } catch {}
+      const ext = await fetchInTheSkyEvents();
+      if (ext.length) { try { localStorage.setItem(ICAL_CACHE_KEY, JSON.stringify({ t: Date.now(), data: ext })); } catch {} }
+      return ext;
+    }
+
+    function dedupeEvents(events) {
+      const seen = new Set(), out = [];
+      events.forEach(e => {
+        const norm = String(e.title || "").toLowerCase().replace(/[^\w\s]/g, "").trim().slice(0, 40);
+        const key = `${e.date}-${norm}`;
+        if (!seen.has(key)) { seen.add(key); out.push(e); }
+      });
+      return out;
+    }
+
     async function loadEventsAndCalendar() {
       let data;
       try {
@@ -226,8 +300,15 @@
       wireLinks($("#events"));
       $("#eventsMeta").textContent = data.lastUpdated ? `updated ${data.lastUpdated}` : "";
 
-      try { renderCalendar(now, all); }
-      catch (err) { $("#calendar").innerHTML = `<div class="empty">Calendar error: ${esc(err.message)}</div>`; }
+      // Calendar: render local events immediately, then merge the live In-The-Sky feed.
+      const safeRender = (pool) => {
+        try { renderCalendar(now, pool); }
+        catch (err) { $("#calendar").innerHTML = `<div class="empty">Calendar error: ${esc(err.message)}</div>`; }
+      };
+      safeRender(all);
+      getInTheSkyEvents().then(ext => {
+        if (ext && ext.length) safeRender(dedupeEvents([...all, ...ext]));
+      });
     }
 
     const shortLabel = (title, max = 18) => {
@@ -254,16 +335,20 @@
       const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="cal-dow">${d}</div>`).join("");
       let cells = "";
       for (let i = 0; i < startDow; i++) cells += `<div class="cal-cell"></div>`;
+      let monthCount = 0;
       for (let day = 1; day <= daysIn; day++) {
         const evs = byDay[day] || [];
-        const labels = evs.slice(0, 3).map(e =>
+        monthCount += evs.length;
+        let labels = evs.slice(0, 3).map(e =>
           `<a class="cal-evt ${esc(e.type)}"${e.url ? ` href="${esc(e.url)}" target="_blank" rel="noopener"` : ""} title="${esc(e.title)}">${esc(shortLabel(e.title))}</a>`
         ).join("");
+        if (evs.length > 3) labels += `<span class="cal-evt more">+${evs.length - 3} more</span>`;
         cells += `<div class="cal-cell in${day === today ? " today" : ""}">
           <div class="num">${day}</div>${labels ? `<div class="cal-evts">${labels}</div>` : ""}</div>`;
       }
       $("#calendar").innerHTML = `<div class="cal-grid">${dow}${cells}</div>`;
-      $("#calMeta").textContent = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      const monthLabel = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      $("#calMeta").textContent = monthCount ? `${monthLabel} · ${monthCount} event${monthCount > 1 ? "s" : ""}` : monthLabel;
     }
 
     /* ---------- helpers ---------- */
