@@ -20,9 +20,23 @@
       <div class="obs-gear" id="obsGear"></div>
     </section>
 
+    <div class="obs-stats" id="obsStats"></div>
+
+    <section class="obs-hero" id="obsHero"></section>
+
     <div class="obs-toolbar">
+      <input id="obsSearch" class="obs-search" type="search" placeholder="Search captures, targets, tags…" aria-label="Search captures" />
+      <select id="obsSort" class="obs-sort" aria-label="Sort captures">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="target">Target A–Z</option>
+      </select>
+    </div>
+
+    <div class="obs-filter-row">
       <div class="obs-filter-group" id="obsTypeFilter"></div>
       <div class="obs-filter-group" id="obsCamFilter"></div>
+      <span id="obsActiveTag"></span>
       <span class="obs-count" id="obsCount"></span>
     </div>
 
