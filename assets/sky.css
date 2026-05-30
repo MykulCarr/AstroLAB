@@ -1,0 +1,172 @@
+/* ============================================================
+   The Sky page — ported from the legacy AstroLab sky map.
+   Depends on astro.css for base tokens; shims the two legacy
+   tokens the ported rules still reference.
+   ============================================================ */
+:root {
+  --link: #38bdf8;
+  --card-bg: rgba(255,255,255,.06);
+}
+
+/* ---- form controls (themed equivalents of the legacy .btn/.input) ---- */
+.input {
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 11px;
+  font-size: 14px;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--faint); }
+.btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .15s;
+  white-space: nowrap;
+}
+.btn:hover { background: rgba(139,92,246,.18); border-color: var(--border-2); }
+.btn.small { padding: 6px 9px; font-size: 12px; border-radius: 8px; }
+.small { font-size: 12px; }
+
+/* ---- panel (legacy card look, namespaced so it won't collide with astro.css .card) ---- */
+.sky-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.sky-panel > h2 {
+  margin: 0;
+  padding: 12px 16px 11px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255,255,255,.03);
+  line-height: 1.25;
+  font-size: 18px;
+}
+.sky-panel > h2 .meta { flex-shrink: 0; font-size: 12px; color: var(--faint); font-weight: 400; }
+
+/* ============================================================
+   Sky controls (5x3 grid)
+   ============================================================ */
+.sky-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto auto auto auto;
+  gap: 2px 12px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.sky-row-divider {
+  grid-column: 1 / 4; grid-row: 3; align-self: start;
+  border-top: 1px solid rgba(255,255,255,.45); height: 0; z-index: 0; pointer-events: none;
+}
+.sky-title { grid-column: 1; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; }
+.sky-title h2 { font-size: 28px; font-weight: 700; margin: 0; line-height: 1; }
+.sky-title-status { font-size: 11px; color: var(--muted); line-height: 1; margin-top: 10px; }
+
+.sky-location-group { grid-column: 2; grid-row: 1; display: flex; gap: 8px; align-items: center; padding: 12px 12px 0 12px; border-left: 1px solid rgba(255,255,255,.42); }
+.sky-location-group input { height: 36px; padding: 6px 10px; font-size: 13px; flex: 1; min-width: 150px; }
+.sky-location-group button { height: 36px; padding: 6px 11px; white-space: nowrap; }
+
+.sky-datetime-group { grid-column: 3; grid-row: 1; display: flex; gap: 8px; align-items: center; padding: 12px 12px 0 12px; border-left: 1px solid rgba(255,255,255,.42); }
+.sky-datetime-group input { height: 38px; padding: 6px 10px; font-size: 13px; width: 210px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.sky-datetime-group button { height: 36px; padding: 6px 11px; white-space: nowrap; }
+
+.sky-datetime-status { grid-column: 3; grid-row: 2; display: flex; flex-direction: column; padding: 0 12px; font-size: 11px; color: var(--muted); line-height: 1; }
+
+.sky-conditions-title { grid-column: 1; grid-row: 3; padding: 4px 12px 0 12px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.sky-slider-title { grid-column: 2 / 4; grid-row: 3; padding: 4px 12px 0 12px; font-size: 13px; font-weight: 600; color: #ff7a18; text-align: center; text-transform: uppercase; letter-spacing: .5px; z-index: 1; }
+
+.sky-conditions-row1 { grid-column: 1; grid-row: 4; display: flex; gap: 8px; align-items: center; padding: 4px 12px; }
+.sky-conditions-row2 { grid-column: 1; grid-row: 5; display: flex; gap: 8px; align-items: center; padding: 4px 12px; }
+.sky-condition-pill { font-size: 11px; padding: 4px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); white-space: nowrap; min-width: 190px; }
+
+.sky-slider-wrapper { grid-column: 2 / 4; grid-row: 4; display: flex; flex-direction: column; padding: 4px 12px 0 12px; border-left: 1px solid rgba(255,255,255,.42); }
+.sky-slider { width: 100%; height: 8px; border-radius: 4px; background: linear-gradient(to right, #ff7a18, #ff6a00); outline: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.sky-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #ff7a18; border: 2px solid rgba(255,255,255,.5); box-shadow: 0 0 0 3px rgba(255,122,24,.25); cursor: pointer; }
+.sky-slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #ff7a18; border: 2px solid rgba(255,255,255,.5); box-shadow: 0 0 0 3px rgba(255,122,24,.25); cursor: pointer; }
+
+.sky-slider-labels { grid-column: 2 / 4; grid-row: 5; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 12px; margin-top: -2px; font-size: 9px; color: var(--muted); border-left: 1px solid rgba(255,255,255,.42); }
+.sky-slider-label { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+.sky-slider-label-tick { width: 1.5px; height: 4px; background: var(--muted); opacity: .5; }
+.sky-slider-label-major .sky-slider-label-tick { height: 10px; opacity: .8; }
+.sky-slider-label-time { font-size: 9px; text-align: center; min-width: 24px; white-space: nowrap; line-height: 1; }
+
+/* ============================================================
+   Map + horizon
+   ============================================================ */
+.skyMapShell { position: relative; border-radius: 12px; overflow: hidden; }
+.skyChart { height: 680px; border-radius: 12px; border: 1px solid var(--border); background: #000; overflow: hidden; display: block; }
+.sky-horizon-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(110,204,255,.14) 0%, rgba(110,204,255,.08) 20%, rgba(110,204,255,.03) 42%, rgba(110,204,255,0) 62%),
+    linear-gradient(to bottom, rgba(170,230,255,.06) 0%, rgba(120,210,255,.04) 22%, rgba(0,0,0,0) 50%, rgba(4,10,24,.08) 58%, rgba(4,10,24,.22) 68%, rgba(4,10,24,.38) 82%, rgba(2,5,14,.58) 100%);
+  box-shadow: inset 0 -110px 140px rgba(2,5,14,.32);
+}
+.sky-horizon-note {
+  position: absolute; right: 12px; bottom: 10px; font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+  color: rgba(189,239,255,.95); background: rgba(3,10,24,.62); border: 1px solid rgba(108,228,255,.45);
+  border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+
+/* ============================================================
+   Zoom bar
+   ============================================================ */
+.zoomControlBar { background: rgba(30,35,50,.95); padding: 7px 20px; border-bottom: 2px solid var(--link); display: flex; align-items: center; gap: 10px; box-shadow: inset 0 2px 8px rgba(0,0,0,.5); }
+.zoomControlLabel { font-size: 10px; color: var(--link); font-weight: 900; text-transform: uppercase; letter-spacing: .5px; min-width: 45px; }
+.zoomControlSlider { flex: 1; cursor: pointer; height: 4px; border-radius: 2px; background: linear-gradient(to right, #3b82f6, #8b5cf6); outline: none; -webkit-appearance: none; appearance: none; }
+.zoomControlSlider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); cursor: pointer; box-shadow: 0 0 10px rgba(59,130,246,.8); border: 2px solid rgba(255,255,255,.2); }
+.zoomControlSlider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); cursor: pointer; box-shadow: 0 0 10px rgba(59,130,246,.8); border: 2px solid rgba(255,255,255,.2); }
+.zoomControlValue { font-size: 11px; color: var(--link); font-weight: 900; min-width: 40px; text-align: right; letter-spacing: .5px; }
+
+/* ============================================================
+   Search + jump buttons
+   ============================================================ */
+.sky-nav-area { padding: 12px 14px 16px; }
+.skySearchRow { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+.skySearchInput { flex: 1; box-sizing: border-box; }
+.skySectionLabel { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+.skyJumpGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.skyJumpGrid.mb3 { margin-bottom: 3px; }
+.skyJumpGrid.mb8 { margin-bottom: 8px; }
+.skyJumpGrid.mt4 { margin-top: 4px; }
+[data-jump].active { background: var(--link); color: #06121f; box-shadow: 0 0 12px rgba(59,130,246,.5); }
+
+/* ============================================================
+   Highlights & resources
+   ============================================================ */
+.astroHighlightsBody { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 16px; }
+.astroSubhead { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: .6px; }
+.astroHighlightsGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.astroHighlightsDivider { padding-top: 12px; border-top: 1px solid var(--border); }
+.astroResourcesGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.astrolab-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--card-bg); }
+.astrolab-item .t { font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+.astrolab-item .s { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 860px) {
+  .sky-controls { display: flex; flex-direction: column; }
+  .sky-location-group, .sky-datetime-group, .sky-slider-wrapper, .sky-slider-labels { border-left: none; padding-left: 12px; }
+  .sky-datetime-group input { width: 100%; }
+  .skyChart { height: 460px; }
+  .skyJumpGrid { grid-template-columns: repeat(3, 1fr); }
+  .astroResourcesGrid { grid-template-columns: repeat(2, 1fr); }
+}

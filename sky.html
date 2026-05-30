@@ -4,19 +4,176 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>The Sky — AstroLAB</title>
+  <meta name="description" content="Interactive sky chart: search and jump to planets, stars, and deep-sky objects, scrub time, and see tonight's moon phase and viewing conditions for your location." />
   <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/celestial.css" />
   <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/sky.css" />
 </head>
 <body>
   <header id="astro-topbar"></header>
+
   <main class="wrap">
-    <section class="stub">
-      <div class="big">🌌</div>
-      <h1>The Sky</h1>
-      <p>The interactive sky map, tonight's highlights, and quick-resource links are moving here. Until then, the live chart still lives on the legacy <a href="AstroLab.html" style="color:var(--accent-2)">AstroLab</a> page.</p>
+    <section class="page-title">
+      <h1>🌌 The Sky</h1>
+      <div class="sub">Interactive chart · search the sky · tonight's conditions &amp; resources</div>
+    </section>
+
+    <!-- SKY MAP PANEL -->
+    <section class="sky-panel astrolab-sky-card">
+      <div class="sky-controls">
+        <div class="sky-title">
+          <h2>The Sky Now</h2>
+          <div class="sky-title-status">As of <span id="loadTime">—</span></div>
+        </div>
+
+        <div class="sky-location-group">
+          <input id="loc" class="input" placeholder="City or lat, lon" aria-label="Observing location" />
+          <button id="useGeo" class="btn" type="button">GPS</button>
+        </div>
+
+        <div class="sky-datetime-group">
+          <input id="time" class="input" type="datetime-local" aria-label="Date and time" />
+          <button id="now" class="btn" type="button">NOW</button>
+        </div>
+
+        <div class="sky-datetime-status">
+          <div><span id="tzDisplay">—</span></div>
+        </div>
+
+        <div class="sky-row-divider" aria-hidden="true"></div>
+
+        <div class="sky-conditions-title">SKY CONDITIONS</div>
+        <div class="sky-slider-title">SKY MAP TIME-SLIDER</div>
+
+        <div class="sky-conditions-row1">
+          <span class="sky-condition-pill" id="moonPill">🌙 Moon Illumination: —</span>
+        </div>
+
+        <div class="sky-slider-wrapper">
+          <input id="hourSlider" class="sky-slider" type="range" min="0" max="23" value="12" step="1" aria-label="Hour slider" />
+        </div>
+
+        <div class="sky-conditions-row2">
+          <span class="sky-condition-pill" id="seeingPill">👁️ Visibility: —</span>
+        </div>
+
+        <div class="sky-slider-labels">
+          <div class="sky-slider-label sky-slider-label-major"><div class="sky-slider-label-tick"></div><div class="sky-slider-label-time">00:00</div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label sky-slider-label-major"><div class="sky-slider-label-tick"></div><div class="sky-slider-label-time">04:00</div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label sky-slider-label-major"><div class="sky-slider-label-tick"></div><div class="sky-slider-label-time">08:00</div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label sky-slider-label-major"><div class="sky-slider-label-tick"></div><div class="sky-slider-label-time">12:00</div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label sky-slider-label-major"><div class="sky-slider-label-tick"></div><div class="sky-slider-label-time">16:00</div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label sky-slider-label-major"><div class="sky-slider-label-tick"></div><div class="sky-slider-label-time">20:00</div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label"><div class="sky-slider-label-tick"></div></div>
+          <div class="sky-slider-label sky-slider-label-major"><div class="sky-slider-label-tick"></div><div class="sky-slider-label-time">24:00</div></div>
+        </div>
+      </div>
+
+      <div class="skyMapShell">
+        <div id="celestial-map" class="skyChart"></div>
+        <div class="sky-horizon-overlay" aria-hidden="true">
+          <span class="sky-horizon-note">Geometric horizon only · Terrain not included</span>
+        </div>
+      </div>
+
+      <div class="zoomControlBar">
+        <span class="zoomControlLabel">Zoom</span>
+        <input id="zoomSlider" class="zoomControlSlider" type="range" min="0.5" max="10" step="0.1" value="1" aria-label="Sky chart zoom level" />
+        <span id="zoomLabel" class="zoomControlValue">1.0x</span>
+      </div>
+
+      <div class="sky-nav-area">
+        <div class="skySearchRow">
+          <input id="skySearch" class="input skySearchInput" type="text" placeholder="Search sky objects (e.g., Betelgeuse, M31, Saturn)" />
+        </div>
+
+        <div class="skySectionLabel">Solar System Objects</div>
+        <div class="skyJumpGrid mb3">
+          <button data-jump="sun" class="btn small">☀️ Sun</button>
+          <button data-jump="mercury" class="btn small">☿ Mercury</button>
+          <button data-jump="venus" class="btn small">♀ Venus</button>
+          <button data-jump="moon" class="btn small">🌙 Moon</button>
+          <button data-jump="mars" class="btn small">♂ Mars</button>
+        </div>
+        <div class="skyJumpGrid mb8">
+          <button data-jump="jupiter" class="btn small">♃ Jupiter</button>
+          <button data-jump="saturn" class="btn small">♄ Saturn</button>
+          <button data-jump="uranus" class="btn small">♅ Uranus</button>
+          <button data-jump="neptune" class="btn small">♆ Neptune</button>
+          <button data-jump="pluto" class="btn small">♇ Pluto</button>
+        </div>
+
+        <div class="skySectionLabel">Stellar &amp; Deep-Sky Objects</div>
+        <div class="skyJumpGrid">
+          <button data-jump="orion" class="btn small">🔭 Orion</button>
+          <button data-jump="andromeda" class="btn small">🌀 Andromeda</button>
+          <button data-jump="pleiades" class="btn small">⭐ Pleiades</button>
+          <button data-jump="hercules" class="btn small">✨ M13</button>
+          <button data-jump="sirius" class="btn small">💫 Sirius</button>
+        </div>
+        <div class="skyJumpGrid mt4">
+          <button data-jump="crab" class="btn small">🔴 Crab (M1)</button>
+          <button data-jump="dumbbell" class="btn small">💎 Dumbbell (M27)</button>
+          <button data-jump="whirlpool" class="btn small">🌀 Whirlpool (M51)</button>
+          <button data-jump="ringnebula" class="btn small">⭕ Ring (M57)</button>
+          <button data-jump="phantom" class="btn small">👻 Phantom (M74)</button>
+        </div>
+        <div class="skyJumpGrid mt4">
+          <button data-jump="bodes" class="btn small">🌌 Bode's (M81)</button>
+          <button data-jump="pinwheel" class="btn small">🌀 Pinwheel (M101)</button>
+          <button data-jump="owl" class="btn small">🦉 Owl (M97)</button>
+          <button data-jump="sombrero" class="btn small">🎩 Sombrero (M104)</button>
+          <button data-jump="horsehead" class="btn small">🐴 Horsehead</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS & RESOURCES -->
+    <section class="sky-panel astroHighlightsCard">
+      <h2><span>✨ Tonight's Highlights &amp; Resources</span><span class="meta">Local</span></h2>
+      <div class="astroHighlightsBody">
+        <div>
+          <h3 class="astroSubhead">Tonight's Highlights</h3>
+          <div class="astroHighlightsGrid" id="tonightHighlightsGrid"></div>
+        </div>
+        <div class="astroHighlightsDivider">
+          <h3 class="astroSubhead">Quick Resources</h3>
+          <div class="astroResourcesGrid" id="astroResourcesGrid"></div>
+        </div>
+      </div>
     </section>
   </main>
+
   <footer id="astro-footer"></footer>
-  <script defer src="assets/astro-shell.js"></script>
+
+  <!-- D3-Celestial (load before sky.js so window.Celestial exists) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/lib/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/lib/d3.geo.projection.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/lib/d3.geo.zoom.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/lib/d3-queue.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/lib/topojson.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/celestial.min.js"></script>
+
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/sky.js"></script>
 </body>
 </html>

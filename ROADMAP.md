@@ -33,8 +33,9 @@
 - [x] New design system + shared shell (`assets/astro.css`, `assets/astro-shell.js`)
 - [x] Page scaffold: Home splash + Sky / Observatory / Missions / Library (stubs)
 - [x] Home splash wired to live data (launches, headlines, events, calendar)
+- [x] Harvest sky map → `sky.html` (clean `assets/sky.js` + `assets/sky.css`, self-contained location)
+- [ ] Harvest Artemis tracker → `missions.html`
 - [ ] Stand up Cloudflare Pages deploy for the static site
-- [ ] Dismantle legacy `AstroLab.html` → harvest sky map into `sky.html`, Artemis tracker into `missions.html`
 
 ## Phase 1 — My Observatory gallery  *(ACTIVE)*
 - [ ] Define media metadata model (object, date/time, gear, exposure, location, tags, notes)
