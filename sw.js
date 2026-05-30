@@ -1,21 +1,16 @@
-// Service Worker for HAPPENING NOW! Dashboard
+// Service Worker for AstroLAB
 const BUILD_ID = '__BUILD_ID__';
-const CACHE_NAME = `happening-now-${BUILD_ID}`;
+const CACHE_NAME = `astrolab-${BUILD_ID}`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
-  '/weather.html',
-  '/stocks.html',
-  '/AstroLab.html',
-  '/settings.html',
-  '/assets/common.js',
-  '/assets/news.js',
-  '/assets/weather.js',
-  '/assets/stocks.js',
-  '/assets/settings.js',
-  '/assets/topbar.js',
-  '/assets/infobar.js',
-  '/assets/styles.css'
+  '/sky.html',
+  '/observatory.html',
+  '/missions.html',
+  '/library.html',
+  '/assets/astro.css',
+  '/assets/astro-shell.js',
+  '/data/astronomy-events.json'
 ];
 
 // Install event - cache assets

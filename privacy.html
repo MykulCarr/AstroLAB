@@ -3,110 +3,52 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Read the Happening Now privacy policy with details on dashboard settings, local data storage, cookies, analytics, external links, and how your information is protected." />
-  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
-  <link rel="canonical" href="https://happening-now.net/privacy" />
-  <meta property="og:site_name" content="HAPPENING NOW" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Happening Now! - Privacy Policy" />
-  <meta property="og:description" content="Read the Happening Now privacy policy with details on dashboard settings, local data storage, cookies, analytics, external links, and how your information is protected." />
-  <meta property="og:url" content="https://happening-now.net/privacy" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Happening Now! - Privacy Policy" />
-  <meta name="twitter:description" content="Read the Happening Now privacy policy with details on dashboard settings, local data storage, cookies, analytics, external links, and how your information is protected." />
-  <title>Happening Now! - Privacy Policy</title>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Happening Now! - Privacy Policy",
-      "url": "https://happening-now.net/privacy",
-      "description": "Privacy Policy for HAPPENING NOW dashboard",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "HAPPENING NOW",
-        "url": "https://happening-now.net/"
-      },
-      "inLanguage": "en"
-    }
-  </script>
-  <style>html,body{background:#0d1521;margin:0}</style>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script>
-    if (location.protocol !== "file:") {
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = "manifest.json";
-      document.head.appendChild(manifestLink);
-    }
-
-    const themeMeta = document.createElement("meta");
-    themeMeta.name = "theme-color";
-    document.head.appendChild(themeMeta);
-
-    const lightSchemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
-    const applyThemeColor = () => {
-      themeMeta.content = lightSchemeQuery && lightSchemeQuery.matches ? "#f8fafc" : "#2d2a5a";
-    };
-
-    applyThemeColor();
-    if (lightSchemeQuery) {
-      if (typeof lightSchemeQuery.addEventListener === "function") {
-        lightSchemeQuery.addEventListener("change", applyThemeColor);
-      } else if (typeof lightSchemeQuery.addListener === "function") {
-        lightSchemeQuery.addListener(applyThemeColor);
-      }
-    }
-  </script>
+  <title>Privacy — AstroLAB</title>
+  <meta name="description" content="AstroLAB privacy policy: local data storage, third-party astronomy/space data providers, optional analytics, GPS use for the sky chart, and uploaded media." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
 </head>
 <body>
-  <header id="topbar"></header>
+  <header id="astro-topbar"></header>
 
-  <main class="container">
-    <section class="pageHead">
-      <div>
-        <h1>Privacy Policy</h1>
-        <div class="sub">Last updated: April 15, 2026</div>
-      </div>
+  <main class="wrap">
+    <section class="page-title">
+      <h1>Privacy Policy</h1>
+      <div class="sub">Last updated: May 30, 2026</div>
     </section>
 
-    <section class="card legalCard">
+    <section class="card legal">
       <h2>Overview</h2>
-      <p class="hint">HAPPENING NOW is a personal dashboard that runs in your browser. We designed it to minimize data collection.</p>
+      <p>AstroLAB is a personal astronomy dashboard and observatory gallery that runs in your browser. It is designed to minimize data collection.</p>
 
-      <h2 class="legalSectionTitle">Data Stored On Your Device</h2>
-      <p class="hint">The app stores your settings and lightweight cached content in browser localStorage so pages load faster and remember your preferences (theme, ZIP code, watchlist, widgets, and similar dashboard settings).</p>
+      <h2>Data Stored On Your Device</h2>
+      <p>The app stores your settings and lightweight cached content in your browser's localStorage so pages load faster and remember your preferences — such as theme and your observing location.</p>
 
-      <h2 class="legalSectionTitle">Data Sent To Third Parties</h2>
-      <p class="hint">When you use dashboard features, your browser requests data from third-party providers, including weather APIs, news feeds, market data providers, and NASA/public space-data services. Your IP address and request metadata may be visible to those providers as part of normal web requests.</p>
+      <h2>Data Sent To Third Parties</h2>
+      <p>When you use the dashboard, your browser requests data from third-party providers, including NASA, Launch Library 2 (The Space Devs), the Spaceflight News API, and public astronomy reference services. Your IP address and request metadata may be visible to those providers as part of normal web requests.</p>
 
-      <h2 class="legalSectionTitle">RSS Proxy</h2>
-      <p class="hint">News requests may pass through a Cloudflare Worker RSS proxy for CORS compatibility. The proxy is used to fetch feed data and return it to your browser.</p>
+      <h2>Calendar / Feed Proxy</h2>
+      <p>Some feed requests (for example the astronomical calendar) may pass through a Cloudflare Worker proxy for CORS compatibility. The proxy fetches the data and returns it to your browser.</p>
 
-      <h2 class="legalSectionTitle">Cookies And Tracking</h2>
-      <p class="hint">This site does not use advertising cookies or behavioral profiling scripts. Cloudflare Web Analytics or Real User Measurement may be enabled to collect aggregated, privacy-preserving traffic and performance data for site operations. Some third-party embeds or external links you open may use their own cookies under their own policies.</p>
+      <h2>Cookies And Tracking</h2>
+      <p>This site does not use advertising cookies or behavioral profiling scripts. Privacy-preserving, aggregated analytics may be enabled for site operations. External links you open may use their own cookies under their own policies.</p>
 
-      <h2 class="legalSectionTitle">Analytics Providers</h2>
-      <p class="hint">When enabled, Cloudflare analytics measures page visits, referrers, basic performance signals, and similar operational metrics. Based on current configuration, analytics collection may be limited or excluded for some visitors, including visitors in the EU.</p>
+      <h2>Device Location (GPS)</h2>
+      <p>The app never requests your device's GPS position automatically. Location access is only initiated when you explicitly choose it for the sky chart or observing location, and only after you grant permission in your browser. You may deny or revoke that permission at any time. A manual place lookup makes no GPS request.</p>
 
-      <h2 class="legalSectionTitle">Device Location (GPS)</h2>
-      <p class="hint">The app never requests your device's GPS position automatically. Location access is only initiated when you explicitly click a GPS button in Settings or AstroLab, and only after you grant permission in your browser's permission prompt. You may deny or revoke that permission at any time in your browser settings. If you use the ZIP or city lookup instead, no GPS request is made.</p>
+      <h2>Uploaded Media</h2>
+      <p>If you upload photos or video to the Observatory, those files are stored only to provide the gallery feature. Capture and editing happen on your own devices and software before upload.</p>
 
-      <h2 class="legalSectionTitle">Data Retention</h2>
-      <p class="hint">Locally stored settings and caches stay in your browser until they expire naturally or you clear site data/reset settings.</p>
+      <h2>Data Retention</h2>
+      <p>Locally stored settings and caches stay in your browser until they expire naturally or you clear site data.</p>
 
-      <h2 class="legalSectionTitle">Contact</h2>
-      <p class="hint">For privacy questions, takedown requests, or corrections, contact: <a href="mailto:hn-station@protonmail.com">hn-station@protonmail.com</a>.</p>
+      <h2>Contact</h2>
+      <p>For privacy questions, takedown requests, or corrections, contact: <a href="mailto:hn-station@protonmail.com">hn-station@protonmail.com</a>.</p>
     </section>
   </main>
 
-  <footer class="page-footer">
-    <p>HAPPENING NOW legal</p>
-    <p class="footerLinks"><a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="sources.html">Data Sources</a> • <a href="mailto:hn-station@protonmail.com" target="_blank" rel="noopener noreferrer">Feedback</a></p>
-  </footer>
-
-  <script defer src="assets/common.js"></script>
-  <script defer src="assets/topbar.js"></script>
-  <script defer src="assets/infobar.js"></script>
+  <footer id="astro-footer"></footer>
+  <script defer src="assets/astro-shell.js"></script>
 </body>
 </html>

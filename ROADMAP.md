@@ -28,9 +28,13 @@
 ---
 
 ## Phase 0 — Foundations
-- [ ] Put the project under version control (`git init`) — currently not a repo
+- [x] Put the project under version control (`git init`)
+- [x] Rebrand HAPPENING NOW → AstroLAB; remove dead sibling-site references (`manifest.json`, `robots.txt`, `sw.js`, legal pages)
+- [x] New design system + shared shell (`assets/astro.css`, `assets/astro-shell.js`)
+- [x] Page scaffold: Home splash + Sky / Observatory / Missions / Library (stubs)
+- [x] Home splash wired to live data (launches, headlines, events, calendar)
 - [ ] Stand up Cloudflare Pages deploy for the static site
-- [ ] Fix `manifest.json` shortcuts (they point at missing `/index.html`, `/weather.html`, `/stocks.html`)
+- [ ] Dismantle legacy `AstroLab.html` → harvest sky map into `sky.html`, Artemis tracker into `missions.html`
 
 ## Phase 1 — My Observatory gallery  *(ACTIVE)*
 - [ ] Define media metadata model (object, date/time, gear, exposure, location, tags, notes)

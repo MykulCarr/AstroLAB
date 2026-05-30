@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AstroLAB — Tonight & Beyond</title>
+  <meta name="description" content="AstroLAB: a personal observatory and sky guide. Live launches, space headlines, astronomical events, and the month's celestial calendar." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">Tonight &amp; Beyond</div>
+      <h1>The sky, on the record.</h1>
+      <p class="lede">Live launches, space headlines, and what's happening overhead — plus a growing library of everything I capture through the scope.</p>
+      <div class="tonight-strip" id="tonightStrip"></div>
+    </section>
+
+    <!-- Upcoming Launches -->
+    <section class="section" id="sec-launches">
+      <div class="section-head">
+        <h2>🚀 Upcoming Launches</h2>
+        <span class="meta" id="launchMeta">loading…</span>
+      </div>
+      <div class="grid cards-3" id="launches">
+        <div class="loading"><span class="spinner"></span> Loading launch schedule…</div>
+      </div>
+    </section>
+
+    <!-- Space Headlines -->
+    <section class="section" id="sec-news">
+      <div class="section-head">
+        <h2>📰 Space Headlines</h2>
+        <span class="meta" id="newsMeta">loading…</span>
+      </div>
+      <div class="grid cards-2" id="news">
+        <div class="loading"><span class="spinner"></span> Loading headlines…</div>
+      </div>
+    </section>
+
+    <!-- Astronomical Events -->
+    <section class="section" id="sec-events">
+      <div class="section-head">
+        <h2>✨ Astronomical Events</h2>
+        <span class="meta" id="eventsMeta">loading…</span>
+      </div>
+      <div class="grid cards-3" id="events">
+        <div class="loading"><span class="spinner"></span> Loading events…</div>
+      </div>
+    </section>
+
+    <!-- This Month calendar -->
+    <section class="section" id="sec-calendar">
+      <div class="section-head">
+        <h2>📅 This Month</h2>
+        <span class="meta" id="calMeta"></span>
+      </div>
+      <div class="cal" id="calendar"></div>
+    </section>
+
+  </main>
+
+  <footer id="astro-footer"></footer>
+
+  <script defer src="assets/astro-shell.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const $ = (s) => document.querySelector(s);
+    const LL2 = "https://ll.thespacedevs.com/2.3.0";
+    const SNAPI = "https://api.spaceflightnewsapi.net/v4/articles/";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => (
+      { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    const fmtDate = (d) => d.toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" });
+    const fmtDateTime = (d) => d.toLocaleString(undefined, { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+
+    function relative(target) {
+      const ms = target - Date.now();
+      const past = ms < 0; const a = Math.abs(ms);
+      const d = Math.floor(a / 86400000);
+      const h = Math.floor((a % 86400000) / 3600000);
+      const m = Math.floor((a % 3600000) / 60000);
+      let out = d > 0 ? `${d}d ${h}h` : h > 0 ? `${h}h ${m}m` : `${m}m`;
+      return past ? `${out} ago` : `T-${out}`;
+    }
+
+    /* ---------- Tonight strip (date + moon phase) ---------- */
+    function moonPhase(date) {
+      const synodic = 29.530588853;
+      const ref = Date.UTC(2000, 0, 6, 18, 14) / 86400000; // known new moon (days)
+      const now = date.getTime() / 86400000;
+      let age = ((now - ref) % synodic + synodic) % synodic;
+      const frac = age / synodic;
+      const names = [
+        ["🌑","New Moon"],["🌒","Waxing Crescent"],["🌓","First Quarter"],["🌔","Waxing Gibbous"],
+        ["🌕","Full Moon"],["🌖","Waning Gibbous"],["🌗","Last Quarter"],["🌘","Waning Crescent"]
+      ];
+      const idx = Math.round(frac * 8) % 8;
+      const illum = Math.round((1 - Math.cos(2 * Math.PI * frac)) / 2 * 100);
+      return { emoji: names[idx][0], name: names[idx][1], illum, age: age.toFixed(1) };
+    }
+    function renderTonight() {
+      const now = new Date();
+      const mp = moonPhase(now);
+      const chips = [
+        ["Tonight", fmtDate(now)],
+        [`${mp.emoji} Moon`, `${mp.name} · ${mp.illum}%`],
+        ["Moon age", `${mp.age} days`]
+      ];
+      $("#tonightStrip").innerHTML = chips.map(([k, v]) =>
+        `<span class="tonight-chip"><span class="k">${k}</span><span class="v">${esc(v)}</span></span>`).join("");
+    }
+
+    /* ---------- Launches (Launch Library 2) ---------- */
+    async function loadLaunches() {
+      const mount = $("#launches");
+      try {
+        const r = await fetch(`${LL2}/launches/upcoming/?limit=9&mode=list`, { headers: { Accept: "application/json" } });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        const items = data.results || [];
+        if (!items.length) { mount.innerHTML = `<div class="empty">No upcoming launches found.</div>`; return; }
+        mount.innerHTML = items.map(l => {
+          const net = l.net ? new Date(l.net) : null;
+          const provider = l.launch_service_provider?.name || "";
+          const pad = l.pad?.location?.name || l.pad?.name || "";
+          const status = (l.status?.abbrev || l.status?.name || "").toUpperCase();
+          const cls = /GO|TBC/.test(status) ? "go" : "tbd";
+          const img = l.image?.image_url || (typeof l.image === "string" ? l.image : "");
+          const url = l.url ? "" : ""; // LL2 list mode has no public detail page; card is informational
+          return `<div class="card">
+            <div class="launch-row">
+              ${img ? `<img class="launch-thumb" src="${esc(img)}" alt="" loading="lazy" />` : ""}
+              <div style="min-width:0">
+                <h3>${esc(l.name || "Launch")}</h3>
+                <div class="sub">${esc(provider)}${pad ? " · " + esc(pad) : ""}</div>
+                <div style="margin-top:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+                  ${net ? `<span class="countdown">${relative(net)}</span>` : ""}
+                  ${status ? `<span class="pill ${cls}">${esc(status)}</span>` : ""}
+                </div>
+                ${net ? `<div class="sub" style="margin-top:5px">${fmtDateTime(net)}</div>` : ""}
+              </div>
+            </div>
+          </div>`;
+        }).join("");
+        $("#launchMeta").textContent = `next ${items.length} · The Space Devs`;
+      } catch (e) {
+        mount.innerHTML = `<div class="empty">Couldn't load launches (${esc(e.message)}).</div>`;
+        $("#launchMeta").textContent = "offline";
+      }
+    }
+
+    /* ---------- News (Spaceflight News API) ---------- */
+    async function loadNews() {
+      const mount = $("#news");
+      try {
+        const r = await fetch(`${SNAPI}?limit=8&ordering=-published_at`, { headers: { Accept: "application/json" } });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        const items = data.results || [];
+        if (!items.length) { mount.innerHTML = `<div class="empty">No headlines found.</div>`; return; }
+        mount.innerHTML = items.map(a => {
+          const when = a.published_at ? fmtDateTime(new Date(a.published_at)) : "";
+          return `<div class="card link" data-url="${esc(a.url)}">
+            <h3>${esc(a.title || "Article")}</h3>
+            <div class="sub">${esc(a.news_site || "")}${when ? " · " + when : ""}</div>
+            ${a.summary ? `<div class="desc">${esc(a.summary.slice(0, 150))}${a.summary.length > 150 ? "…" : ""}</div>` : ""}
+          </div>`;
+        }).join("");
+        wireLinks(mount);
+        $("#newsMeta").textContent = `${items.length} latest · Spaceflight News`;
+      } catch (e) {
+        mount.innerHTML = `<div class="empty">Couldn't load headlines (${esc(e.message)}).</div>`;
+        $("#newsMeta").textContent = "offline";
+      }
+    }
+
+    /* ---------- Events + Calendar (local data) ---------- */
+    function expandEvents(data, year) {
+      const out = [];
+      (data.recurringEvents || []).forEach(e => {
+        out.push({ ...e, date: `${year}-${String(e.month).padStart(2,"0")}-${String(e.day).padStart(2,"0")}`, _recurring: true });
+      });
+      (data.events || []).forEach(e => out.push({ ...e }));
+      return out;
+    }
+
+    async function loadEventsAndCalendar() {
+      let data;
+      try {
+        const r = await fetch("data/astronomy-events.json", { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        data = await r.json();
+      } catch (e) {
+        $("#events").innerHTML = `<div class="empty">Couldn't load events (${esc(e.message)}).</div>`;
+        $("#calendar").innerHTML = `<div class="empty">Calendar unavailable.</div>`;
+        return;
+      }
+
+      const now = new Date();
+      const all = expandEvents(data, now.getFullYear());
+
+      // --- Events cards: next 6 upcoming (rolling, recurring events wrap to next year) ---
+      const withDates = all.map(e => {
+        let d = new Date(e.date + "T00:00:00");
+        if (e._recurring && d < now) d = new Date(`${now.getFullYear() + 1}-${String(e.month).padStart(2,"0")}-${String(e.day).padStart(2,"0")}T00:00:00`);
+        return { ...e, _d: d };
+      }).filter(e => e._d >= new Date(now.getFullYear(), now.getMonth(), now.getDate()))
+        .sort((a, b) => a._d - b._d)
+        .slice(0, 6);
+
+      $("#events").innerHTML = withDates.map(e => `
+        <div class="card evt ${esc(e.type)}${e.url ? " link" : ""}" ${e.url ? `data-url="${esc(e.url)}"` : ""}>
+          <h3>${esc(e.title)}</h3>
+          <div style="margin:4px 0 2px"><span class="pill accent">${esc(e.dateDisplay || fmtDate(e._d))}</span></div>
+          <div class="desc">${esc(e.description || "")}</div>
+          ${e.visibility ? `<div class="sub" style="margin-top:8px">👁️ ${esc(e.visibility)}</div>` : ""}
+        </div>`).join("") || `<div class="empty">No upcoming events.</div>`;
+      wireLinks($("#events"));
+      $("#eventsMeta").textContent = data.lastUpdated ? `updated ${data.lastUpdated}` : "";
+
+      renderCalendar(now, all);
+    }
+
+    function renderCalendar(now, all) {
+      const year = now.getFullYear(), month = now.getMonth();
+      const first = new Date(year, month, 1);
+      const startDow = first.getDay();
+      const daysIn = new Date(year, month + 1, 0).getDate();
+      const today = now.getDate();
+
+      // map day -> events (this month/year only)
+      const byDay = {};
+      all.forEach(e => {
+        const d = new Date(e.date + "T00:00:00");
+        if (d.getFullYear() === year && d.getMonth() === month) {
+          (byDay[d.getDate()] ||= []).push(e);
+        }
+      });
+
+      const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+      let cells = "";
+      for (let i = 0; i < startDow; i++) cells += `<div class="cal-cell"></div>`;
+      for (let day = 1; day <= daysIn; day++) {
+        const evs = byDay[day] || [];
+        const dots = evs.slice(0, 4).map(e => `<span class="cal-dot ${esc(e.type)}" title="${esc(e.title)}"></span>`).join("");
+        cells += `<div class="cal-cell in${day === today ? " today" : ""}">
+          <div class="num">${day}</div><div class="evts">${dots}</div></div>`;
+      }
+      $("#calendar").innerHTML = `<div class="cal-grid">${dow}${cells}</div>`;
+      $("#calMeta").textContent = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    }
+
+    /* ---------- helpers ---------- */
+    function wireLinks(root) {
+      root.querySelectorAll(".card.link[data-url]").forEach(el => {
+        el.addEventListener("click", () => window.open(el.dataset.url, "_blank", "noopener,noreferrer"));
+      });
+    }
+
+    renderTonight();
+    loadLaunches();
+    loadNews();
+    loadEventsAndCalendar();
+  })();
+  </script>
+</body>
+</html>
