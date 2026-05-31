@@ -62,8 +62,8 @@
 - [ ] **Verify the real NexStar TcpMount against actual hardware** (protocol implemented but untested on the mount)
 - [ ] Live GoTo target library with planet ephemeris; sync; safety limits (no slew below horizon)
 
-## Phase 4 — Capture integrations  *(deferred)*
-- [ ] In-browser phone capture (`getUserMedia`) for NexYZ → upload straight from the eyepiece
+## Phase 4 — Capture integrations  *(in progress)*
+- [x] In-browser phone capture (`capture.html`) — getUserMedia preview, photo/video, zoom/torch, thumbnail, upload via `/api/upload`. Camera path needs a real-device test.
 - [ ] NexImage workflow — display stacked results; optional folder-watch/upload helper for iCap output
 - [ ] Auto-extract EXIF/metadata on upload
 - [ ] (Optional) Cloudflare Stream for proper video transcoding
