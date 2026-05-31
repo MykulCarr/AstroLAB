@@ -56,11 +56,11 @@
 - [x] Observing Guides — six how-tos tuned to the NexStar/NexImage/NexYZ kit (`guides.html`)
 - [x] Glossary — 39 searchable definitions (`glossary.html`, `data/glossary.json`)
 
-## Phase 3 — Telescope comms  *(deferred)*
-- [ ] SkyPortal local bridge — WebSocket/HTTP ↔ NexStar TCP (agent on a Pi/PC on the scope's WiFi)
-- [ ] Admin "Comms setup" page — configure bridge, show connection status
-- [ ] Live GoTo / slew control UI
-- [ ] Safety limits (no slew below horizon, etc.)
+## Phase 3 — Telescope comms  *(in progress)*
+- [x] Local bridge — HTTP/JSON ↔ NexStar TCP (`bridge/astrolab-bridge.js`, zero-dep, CORS+PNA, `--sim` mode)
+- [x] Operator console (`telescope.html`) — connection status, RA/Dec + Az/Alt readout, manual slew D-pad, GoTo (targets/coords), tracking, STOP/ABORT. Verified against the simulator.
+- [ ] **Verify the real NexStar TcpMount against actual hardware** (protocol implemented but untested on the mount)
+- [ ] Live GoTo target library with planet ephemeris; sync; safety limits (no slew below horizon)
 
 ## Phase 4 — Capture integrations  *(deferred)*
 - [ ] In-browser phone capture (`getUserMedia`) for NexYZ → upload straight from the eyepiece
