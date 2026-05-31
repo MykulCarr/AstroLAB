@@ -64,6 +64,6 @@
 
 ## Phase 4 — Capture integrations  *(in progress)*
 - [x] In-browser phone capture (`capture.html`) — getUserMedia preview, photo/video, zoom/torch, thumbnail, upload via `/api/upload`. Camera path needs a real-device test.
-- [ ] NexImage workflow — display stacked results; optional folder-watch/upload helper for iCap output
-- [ ] Auto-extract EXIF/metadata on upload
-- [ ] (Optional) Cloudflare Stream for proper video transcoding
+- [x] Folder-watch helper (`tools/nexlab-watch.js`) — auto-uploads new finished stills/clips from the iCap/RegiStax export folder. Verified.
+- [x] EXIF auto-extraction (`lib/exif.mjs` → `upload.js`) — fills blank exposure/date from JPEG EXIF. Verified live.
+- [ ] *(optional, paid)* Cloudflare Stream for universal video transcoding — deferred; not worth the cost at current scale
