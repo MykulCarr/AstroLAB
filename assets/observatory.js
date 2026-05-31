@@ -358,23 +358,30 @@
      ============================================================ */
   async function boot() {
     buildLightbox();
+    let data = null;
     try {
-      const r = await fetch("data/observatory.json", { cache: "no-store" });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const data = await r.json();
-      captures = Array.isArray(data.captures) ? data.captures : [];
-      if (data.gear) {
-        const g = data.gear;
-        $("#obsGear").innerHTML = [
-          g.telescope && `<span class="chip"><b>Scope</b> ${esc(g.telescope)}</span>`,
-          g.planetaryCamera && `<span class="chip"><b>Planetary</b> ${esc(g.planetaryCamera)}</span>`,
-          g.phoneRig && `<span class="chip"><b>Phone rig</b> ${esc(g.phoneRig)}</span>`,
-          g.mount && `<span class="chip"><b>Mount</b> ${esc(g.mount)}</span>`
-        ].filter(Boolean).join("");
+      const r = await fetch("/api/captures", { cache: "no-store" });
+      if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.captures)) data = j; }
+    } catch {}
+    if (!data) {
+      try {
+        const r = await fetch("data/observatory.json", { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        data = await r.json();
+      } catch (e) {
+        $("#obsGrid").innerHTML = `<div class="obs-empty">Couldn't load captures (${esc(e.message)}).</div>`;
+        return;
       }
-    } catch (e) {
-      $("#obsGrid").innerHTML = `<div class="obs-empty">Couldn't load captures (${esc(e.message)}).</div>`;
-      return;
+    }
+    captures = Array.isArray(data.captures) ? data.captures : [];
+    if (data.gear) {
+      const g = data.gear;
+      $("#obsGear").innerHTML = [
+        g.telescope && `<span class="chip"><b>Scope</b> ${esc(g.telescope)}</span>`,
+        g.planetaryCamera && `<span class="chip"><b>Planetary</b> ${esc(g.planetaryCamera)}</span>`,
+        g.phoneRig && `<span class="chip"><b>Phone rig</b> ${esc(g.phoneRig)}</span>`,
+        g.mount && `<span class="chip"><b>Mount</b> ${esc(g.mount)}</span>`
+      ].filter(Boolean).join("");
     }
 
     renderStats();
