@@ -27,15 +27,24 @@
       <h2>What's inside</h2>
       <p><b>🏠 Home</b> — a live "happening now" feed: upcoming rocket launches, space headlines, astronomical events, and this month's calendar.</p>
       <p><b>🌌 The Sky</b> — an interactive star chart (search and jump to planets, stars, Messier and deep-sky objects) with tonight's moon phase, viewing conditions, and quick observing links.</p>
-      <p><b>🔭 Observatory</b> — a gallery of astrophotography captured through the scope, with filtering, search, a featured hero, and a private admin uploader (photos and video, with thumbnails and big-file support).</p>
-      <p><b>🛰️ Telescope</b> — an operator console that drives a NexStar mount through a small local bridge: alignment assistant, GoTo, manual slew, position readout, and tracking.</p>
+      <p><b>🔭 Observatory</b> — a gallery of astrophotography captured through the scope, with filtering, search, and a featured hero. A private, passphrase-gated admin area uploads photos and video (auto-generated thumbnails, chunked big-file upload, per-capture edit/delete, and a storage meter), and a shot's exposure and date are read automatically from its EXIF.</p>
+      <p><b>📸 Capture</b> — a mobile page that uses your phone's camera to shoot straight through the eyepiece on the NexYZ and upload to the Observatory on the spot — best for the Moon and bright planets.</p>
+      <p><b>🛰️ Telescope</b> — an operator console that drives a NexStar mount through a small local bridge: alignment assistant (send time/location, sync on stars), GoTo, manual slew, position readout, and tracking.</p>
       <p><b>🚀 Missions</b> — a live Artemis II mission tracker with a projected position, trajectory, official NASA feed, timeline, and updates.</p>
       <p><b>📚 Library</b> — readable reference pages: This Month's Sky (with a live "Tonight's Top Targets" list), the full 110-object Messier Catalog, Observing Guides tuned to this gear, and a Glossary.</p>
 
       <h2>How it was built</h2>
       <p>AstroLAB began as a single page lifted out of a larger "HAPPENING NOW" dashboard and was rebuilt from the ground up into its own site. It's deliberately simple under the hood — hand-written HTML, CSS, and vanilla JavaScript with no framework, a shared shell that injects the nav and footer on every page, and one cohesive design system.</p>
-      <p>It runs on <b>Cloudflare Pages</b> (static hosting). The Observatory's uploads, storage, and gallery data are powered by <b>Cloudflare Functions</b> and an <b>R2</b> bucket, with a passphrase-gated admin area. Live data comes straight from public APIs in the browser; the astronomical calendar is proxied through a small Function. The Telescope feature adds a zero-dependency local Node "bridge" that relays the NexStar protocol over TCP to the mount.</p>
-      <p>It was built in phases — foundations, the Observatory and its upload backend, the Library, and the telescope comms — as an evolving personal project, and it keeps growing.</p>
+      <p>It runs on <b>Cloudflare Pages</b> (static hosting). The Observatory's uploads, storage, and gallery data are powered by <b>Cloudflare Functions</b> and an <b>R2</b> bucket, with a passphrase-gated admin area; uploads can come from the admin form, straight from a phone's camera, or an automatic folder watcher, and EXIF is read on the server to fill in a shot's settings. Live data comes straight from public APIs in the browser; the astronomical calendar is proxied through a small Function. The Telescope feature adds a zero-dependency local Node "bridge" that relays the NexStar protocol over TCP to the mount.</p>
+      <p>It was built in phases — foundations, the Observatory and its upload backend, the Library, the telescope comms, and capture integrations — as an evolving personal project, and it keeps growing.</p>
+    </section>
+
+    <!-- COMPANION TOOLS -->
+    <section class="card legal">
+      <h2>Companion tools (run on your computer)</h2>
+      <p>Two small, zero-dependency Node scripts live alongside the site for the things a browser can't do on its own. Both run locally, talk to the site over the network, and need nothing installed beyond <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>.</p>
+      <p><b>🔭 Telescope bridge</b> — <code>bridge/astrolab-bridge.js</code>. Relays the NexStar protocol to your mount so the Telescope page can drive it. Run <code>node astrolab-bridge.js</code> (or <code>--sim</code> to try it with no hardware); full setup is in <code>bridge/README.md</code>.</p>
+      <p><b>📁 Folder watcher</b> — <code>tools/nexlab-watch.js</code>. Watches your iCap / AutoStakkert / RegiStax export folder and auto-uploads new finished stills and clips to the Observatory. Run <code>TOKEN=yourpassphrase node nexlab-watch.js "C:\path\to\exports"</code>. It skips non-web formats (TIFF, AVI, SER) with a reminder to export them to PNG/JPG/MP4.</p>
     </section>
 
     <!-- RESOURCES -->

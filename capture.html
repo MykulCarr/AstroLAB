@@ -78,6 +78,44 @@
         <div id="capStatus" class="adm-status"></div>
       </div>
     </section>
+
+    <details class="cap-manual">
+      <summary>📘 How phone capture works <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="cap-manual-body">
+        <h3>What it's for</h3>
+        <p>With your phone clamped over the eyepiece on the NexYZ, this page uses the phone's own camera to shoot through the scope and upload to the Observatory on the spot. It's best for <b>the Moon and bright planets</b> — browsers don't expose long-exposure controls, so faint deep-sky is still better done by stacking many frames.</p>
+
+        <h3>Getting started</h3>
+        <ul>
+          <li>Open this page <b>on your phone</b> (it needs HTTPS — the live site is fine; a local server isn't).</li>
+          <li>Enter your <b>passphrase</b> once, then <b>allow camera access</b> when prompted.</li>
+          <li>Mount the phone on the NexYZ and nudge it until the eyepiece's bright circle fills the frame.</li>
+        </ul>
+
+        <h3>The controls</h3>
+        <ul>
+          <li><b>Photo / Video</b> toggle (top-left) and a <b>camera flip</b> button.</li>
+          <li><b>Zoom</b> slider and a <b>torch</b> button appear when your phone supports them.</li>
+          <li>The big <b>shutter</b>: tap to take a photo, or tap to start/stop a video.</li>
+        </ul>
+
+        <h3>Review &amp; upload</h3>
+        <p>After capturing, you get a review screen. Add a <b>title</b> and <b>target</b> (type, date and tags are pre-filled), then <b>Upload to Observatory</b>. It's saved as a <b>NexYZ afocal</b> capture — gear fields auto-fill, EXIF date/exposure are read automatically, and you can edit anything later from the gallery. <b>Retake</b> discards and reopens the camera.</p>
+
+        <h3>Good to know</h3>
+        <ul>
+          <li>Lock the phone steady once it's aligned, and use the volume button as a shutter to avoid shake.</li>
+          <li>For the Moon, drop the exposure so the surface isn't blown out.</li>
+          <li>Video format is whatever your phone records (mp4 on iPhone, usually webm on Android); clips must be under ~95 MB.</li>
+        </ul>
+
+        <h3>Troubleshooting</h3>
+        <ul>
+          <li><b>Camera won't start</b> — allow camera permission and make sure you're on the HTTPS site.</li>
+          <li><b>"Wrong passphrase"</b> — re-enter it; it's the same one as <a href="admin.html">/admin</a>.</li>
+        </ul>
+      </div>
+    </details>
   </main>
 
   <footer id="astro-footer"></footer>
