@@ -118,3 +118,42 @@ a.lib-card:hover { transform: translateY(-3px); border-color: var(--border-2); b
 .ms-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .ms-link { font-size: 13px; font-weight: 600; color: var(--accent-2); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; text-decoration: none; }
 .ms-link:hover { border-color: var(--border-2); color: var(--text); }
+
+/* ============================================================
+   Glossary
+   ============================================================ */
+.gl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 16px; }
+.gl-search { flex: 1 1 240px; min-width: 180px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 10px 13px; font-size: 14px; outline: none; }
+.gl-search:focus { border-color: var(--accent); }
+.gl-search::placeholder { color: var(--faint); }
+.gl-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.gl-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.gl-item { padding: 15px 17px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); }
+.gl-term { font-size: 15.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.gl-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--accent-2); background: rgba(139,92,246,.16); border-radius: 999px; padding: 2px 8px; }
+.gl-def { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+/* ============================================================
+   Observing guides (accordion)
+   ============================================================ */
+.guide { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); margin-bottom: 14px; overflow: hidden; }
+.guide > summary { list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+.guide > summary::-webkit-details-marker { display: none; }
+.guide > summary:hover { background: var(--panel-2); }
+.g-ico { font-size: 26px; line-height: 1; flex: 0 0 auto; }
+.g-id { margin-right: auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.g-title { font-size: 17px; font-weight: 750; line-height: 1.2; }
+.g-sub { font-size: 12.5px; color: var(--muted); }
+.g-chev { color: var(--muted); transition: transform .2s ease; flex: 0 0 auto; }
+.guide[open] .g-chev { transform: rotate(180deg); }
+.guide-body { padding: 4px 20px 20px; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
+.guide-body p { margin: 0 0 12px; }
+.guide-body h3 { color: var(--text); font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
+.guide-body ul, .guide-body ol { margin: 0 0 12px; padding-left: 22px; }
+.guide-body li { margin-bottom: 6px; }
+.guide-body b { color: var(--text); }
+.guide-body em { color: var(--accent-2); font-style: normal; }
+.guide-tip { background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.3); border-radius: 10px; padding: 11px 14px; font-size: 13.5px; color: var(--muted); margin: 14px 0 4px; }
+.guide-tip b { color: var(--cool); }
+.guide-warn { background: rgba(251,146,60,.1); border: 1px solid rgba(251,146,60,.4); border-radius: 10px; padding: 11px 14px; font-size: 13.5px; color: var(--muted); margin: 14px 0; }
+.guide-warn b { color: var(--warm); }
