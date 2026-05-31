@@ -65,3 +65,35 @@
 .tel-msg { margin-top: 12px; font-size: 13px; min-height: 18px; }
 .tel-msg.err { color: #fca5a5; }
 .tel-msg.ok { color: var(--good); }
+
+.tel-pill.none { background: rgba(148,163,184,.16); color: var(--muted); }
+
+/* alignment assistant */
+.tel-align { grid-column: 1 / -1; }
+.tel-step { padding: 12px 0; border-top: 1px solid var(--border); }
+.tel-step:first-of-type { border-top: none; padding-top: 0; }
+.tel-step p { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+.tel-step-h { font-size: 14.5px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 9px; }
+.tel-step-n { width: 22px; height: 22px; border-radius: 50%; background: rgba(139,92,246,.2); color: var(--accent-2); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.tel-align-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tel-align-row select { background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 8px 10px; font-size: 13px; outline: none; }
+.tel-mini { width: 78px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 8px 10px; font-size: 13px; font-family: ui-monospace, Menlo, Consolas, monospace; outline: none; }
+.tel-go-auto { width: auto; padding: 9px 14px; margin-top: 0; }
+.tel-inline-msg { font-size: 12.5px; color: var(--good); }
+.tel-align-note { color: var(--faint); font-size: 12.5px; line-height: 1.5; margin: 12px 0 0; }
+
+/* console manual */
+.tel-manual { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+.tel-manual > summary { list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; padding: 15px 18px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.tel-manual > summary::-webkit-details-marker { display: none; }
+.tel-manual > summary:hover { background: var(--panel-2); }
+.tel-manual .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
+.tel-manual[open] .chev { transform: rotate(180deg); }
+.tel-manual-body { padding: 4px 20px 22px; color: var(--muted); font-size: 14px; line-height: 1.62; }
+.tel-manual-body h3 { color: var(--text); font-size: 15px; margin: 18px 0 8px; }
+.tel-manual-body ul, .tel-manual-body ol { padding-left: 20px; margin: 0 0 12px; }
+.tel-manual-body li { margin-bottom: 6px; }
+.tel-manual-body b { color: var(--text); }
+.tel-manual-body code { background: rgba(255,255,255,.07); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 12.5px; color: var(--accent-2); }
+.tel-diagram { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; white-space: pre; overflow-x: auto; margin: 6px 0 14px; line-height: 1.5; }
+.tel-legend { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: middle; margin-right: 6px; }

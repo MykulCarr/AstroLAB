@@ -30,7 +30,8 @@ const REV = 0x100000000;
 const norm360 = (d) => ((d % 360) + 360) % 360;
 const degToHex = (deg) => (Math.round(norm360(deg) / 360 * REV) >>> 0).toString(16).toUpperCase().padStart(8, "0");
 const hexToDeg = (h) => parseInt(h, 16) / REV * 360;
-const decTo = (deg) => { const d = hexToDeg(deg); return d > 180 ? d - 360 : d; }; // unused helper guard
+const decTo = (deg) => { const d = hexToDeg(deg); return d > 180 ? d - 360 : d; };
+const dms = (deg) => { const a = Math.abs(deg); const d = Math.floor(a); const m = Math.floor((a - d) * 60); const s = Math.round((((a - d) * 60) - m) * 60); return [d, m, s]; };
 
 /* ============================================================
    Simulated mount — exercises the whole pipeline with no hardware.
@@ -44,6 +45,7 @@ class SimMount {
     this.rate = { az: 0, alt: 0 };          // deg/sec from manual slew
     this.goal = null; this.slewing = false;
     this.tracking = true; this.version = "SIM 1.0";
+    this.aligned = false; this.syncPoints = 0; this.siteSet = false;
     setInterval(() => this.tick(0.1), 100);
   }
   tick(dt) {
@@ -59,7 +61,7 @@ class SimMount {
       this.dec = Math.max(-90, Math.min(90, this.dec + this.rate.alt * dt));
     }
   }
-  async status() { return { connected: true, kind: this.kind, ra: this.ra, dec: this.dec, az: null, alt: null, slewing: this.slewing, tracking: this.tracking, version: this.version }; }
+  async status() { return { connected: true, kind: this.kind, ra: this.ra, dec: this.dec, az: null, alt: null, slewing: this.slewing, tracking: this.tracking, version: this.version, aligned: this.aligned, syncPoints: this.syncPoints, siteSet: this.siteSet }; }
   async gotoEq(ra, dec) { this.goal = { ra: norm360(ra), dec }; this.slewing = true; }
   async slew(axis, dir, rate) {
     const speed = [0, .2, .5, 1, 2, 4, 8, 16, 32, 64][Math.max(0, Math.min(9, rate))] || 0;
@@ -69,7 +71,8 @@ class SimMount {
     else if (this.rate.az === 0 && this.rate.alt === 0) this.slewing = false;
   }
   async stop() { this.goal = null; this.rate = { az: 0, alt: 0 }; this.slewing = false; }
-  async sync() { /* no-op in sim */ }
+  async sync(ra, dec) { if (Number.isFinite(ra) && Number.isFinite(dec)) { this.ra = norm360(ra); this.dec = dec; } this.syncPoints++; this.aligned = true; this.goal = null; this.slewing = false; }
+  async setSite(lat, lon) { this.siteSet = true; this.lat = lat; this.lon = lon; }
   async setTracking(on) { this.tracking = !!on; }
 }
 
@@ -118,8 +121,10 @@ class TcpMount {
       try { slewing = (await this.send("L")).trim() === "1"; } catch {}
       let tracking = true;
       try { tracking = (await this.send("t")).charCodeAt(0) !== 0; } catch {}
+      let aligned = false;
+      try { aligned = (await this.send("J")).charCodeAt(0) === 1; } catch {}
       if (this.version === "?") { try { const v = await this.send("V"); this.version = `${v.charCodeAt(0)}.${v.charCodeAt(1)}`; } catch {} }
-      return { connected: true, kind: this.kind, ra: hexToDeg(raH), dec: decTo(decH), az, alt, slewing, tracking, version: this.version };
+      return { connected: true, kind: this.kind, ra: hexToDeg(raH), dec: decTo(decH), az, alt, slewing, tracking, version: this.version, aligned };
     } catch (e) { this.connected = false; throw e; }
   }
   async gotoEq(ra, dec) { await this.send("r" + degToHex(ra) + "," + degToHex(dec)); }
@@ -131,6 +136,12 @@ class TcpMount {
   }
   async stop() { await this.send("M"); await this.slew("az", 0, 0); await this.slew("alt", 0, 0); }
   async sync(ra, dec) { await this.send("s" + degToHex(ra) + "," + degToHex(dec)); }
+  async setSite(lat, lon) {
+    const [laD, laM, laS] = dms(lat), [loD, loM, loS] = dms(lon);
+    await this.send(Buffer.from([0x57, laD, laM, laS, lat < 0 ? 1 : 0, loD, loM, loS, lon < 0 ? 1 : 0])); // 'W' set location
+    const n = new Date(), off = Math.round(-n.getTimezoneOffset() / 60);
+    await this.send(Buffer.from([0x48, n.getHours(), n.getMinutes(), n.getSeconds(), n.getMonth() + 1, n.getDate(), n.getFullYear() - 2000, off & 0xFF, 0])); // 'H' set time
+  }
   async setTracking(on) { await this.send(Buffer.from([0x54, on ? 1 : 0])); } // 'T' + mode (1=alt-az)
 }
 
@@ -162,6 +173,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/slew") { await mount.slew(b.axis === "alt" ? "alt" : "az", Number(b.dir) || 0, Number(b.rate) || 0); return json(res, 200, { ok: true }); }
     if (url.pathname === "/stop") { await mount.stop(); return json(res, 200, { ok: true }); }
     if (url.pathname === "/sync") { await mount.sync(Number(b.ra), Number(b.dec)); return json(res, 200, { ok: true }); }
+    if (url.pathname === "/setsite") { await mount.setSite(Number(b.lat), Number(b.lon)); return json(res, 200, { ok: true }); }
     if (url.pathname === "/tracking") { await mount.setTracking(!!b.on); return json(res, 200, { ok: true }); }
     return json(res, 404, { error: "not found" });
   } catch (e) { return json(res, 500, { error: String(e.message || e) }); }

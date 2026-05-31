@@ -39,6 +39,32 @@
     </div>
 
     <div class="tel-console" id="telConsole" hidden>
+      <div class="tel-panel tel-align">
+        <h2>Alignment Assistant</h2>
+        <div class="tel-step">
+          <div class="tel-step-h"><span class="tel-step-n">1</span> Send time &amp; location</div>
+          <p>Give the mount its sky model from this computer's clock and your position on Earth.</p>
+          <div class="tel-align-row">
+            <button class="tel-btn" id="telSiteBtn" type="button">📍 Use my location</button>
+            <input id="telLat" class="tel-mini" placeholder="lat°" inputmode="decimal" />
+            <input id="telLon" class="tel-mini" placeholder="lon°" inputmode="decimal" />
+            <button class="tel-btn" id="telSiteManual" type="button">Send</button>
+            <span id="telSiteMsg" class="tel-inline-msg"></span>
+          </div>
+        </div>
+        <div class="tel-step">
+          <div class="tel-step-h"><span class="tel-step-n">2</span> Sync on stars</div>
+          <p>Pick a bright star, GoTo it, center it in the eyepiece with the D-pad, then sync. Repeat on 2–3 stars spread across the sky.</p>
+          <div class="tel-align-row">
+            <select id="telAlignStar" aria-label="Alignment star"></select>
+            <button class="tel-btn" id="telAlignGoto" type="button">GoTo</button>
+            <button class="tel-go tel-go-auto" id="telAlignSync" type="button">✓ Center &amp; Sync here</button>
+            <span id="telAlignMsg" class="tel-inline-msg"></span>
+          </div>
+        </div>
+        <p class="tel-align-note">On a cold start you may still need to begin alignment on the hand controller or SkyPortal app; syncs here refine and extend the pointing model. More sync points across the sky = better GoTo.</p>
+      </div>
+
       <div class="tel-panel tel-readout">
         <h2>Position</h2>
         <div class="row"><span class="k">Right Ascension</span><span class="v" id="telRA">—</span></div>
@@ -46,6 +72,7 @@
         <div class="row"><span class="k">Azimuth</span><span class="v" id="telAz">—</span></div>
         <div class="row"><span class="k">Altitude</span><span class="v" id="telAlt">—</span></div>
         <div class="row"><span class="k">State</span><span id="telState"></span></div>
+        <div class="row"><span class="k">Alignment</span><span id="telAligned"></span></div>
         <div class="row"><span class="k">Mount</span><span class="v" id="telVer" style="font-size:13px">—</span></div>
         <label class="tel-track"><input type="checkbox" id="telTrack" /> Tracking</label>
       </div>
@@ -87,8 +114,57 @@
     </div>
 
     <div class="tel-note">
-      <b>Before driving:</b> align the mount first (SkyAlign on the hand controller or the SkyPortal app). The bridge sends GoTo/slew commands but does not align. GoTo uses the mount's existing alignment. <b>Keep an eye on the scope</b> — stop immediately if it heads toward the tripod or a cable. See the <a href="guides.html" style="color:var(--accent-2)">alignment guide</a> in the Library.
+      <b>Keep an eye on the scope</b> while it moves — hit STOP immediately if it heads toward the tripod legs, a cable, or the ground. The bridge listens only on your own computer, so nothing on the internet can command the mount.
     </div>
+
+    <details class="tel-manual">
+      <summary>📘 Console manual &amp; troubleshooting <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="tel-manual-body">
+        <h3>What this page is</h3>
+        <p>An operator console for your Celestron NexStar 8SE. Because browsers can't open raw network connections to the mount, a small <b>bridge</b> program runs on the computer by the scope and relays everything:</p>
+        <div class="tel-diagram">Telescope page (your browser)
+      │  HTTP/JSON  →  http://localhost:8765
+      ▼
+  astrolab-bridge.js   (runs on the scope's computer)
+      │  NexStar protocol over TCP
+      ▼
+  SkyPortal WiFi  →  NexStar 8SE mount</div>
+
+        <h3>Getting connected</h3>
+        <ol>
+          <li>On the scope's computer, run the bridge: <code>node astrolab-bridge.js</code> (add <code>--sim</code> to try it with no hardware). Full setup is in <code>bridge/README.md</code>.</li>
+          <li>Put the bridge's address in the box at the top (default <code>http://localhost:8765</code>) and click <b>Connect</b>.</li>
+          <li>The status dot shows the state: <b>grey</b> = not connected, <b>green</b> = talking to the mount, <b>blue</b> = simulator, <b>red</b> = can't reach the bridge (or the bridge can't reach the mount).</li>
+        </ol>
+
+        <h3>The panels</h3>
+        <ul>
+          <li><b>Alignment Assistant</b> — (1) <em>Send time &amp; location</em> gives the mount its sky model from your computer's clock and position. (2) <em>Sync on stars</em>: pick a bright star, GoTo it, center it in the eyepiece with the D-pad, then <em>Sync</em> — this tells the mount exactly where it's pointing. Repeat on 2–3 stars across the sky for accurate GoTo.</li>
+          <li><b>Position</b> — live readout of Right Ascension / Declination, Azimuth / Altitude, whether it's slewing, alignment state, and a Tracking toggle.</li>
+          <li><b>Manual Slew</b> — a D-pad: press and hold an arrow to slew, release to stop. The center button and the big bar both STOP. The Rate slider (1–9) sets speed — low for centering, high for big moves.</li>
+          <li><b>GoTo</b> — pick a target from the list (or type RA in hours and Dec in degrees, J2000) and slew straight to it. Requires the mount to be aligned first.</li>
+          <li><b>STOP / ABORT</b> — cancels any GoTo and halts both motors. Use it freely.</li>
+        </ul>
+
+        <h3>A typical session</h3>
+        <ol>
+          <li>Power on, level the tripod, run the bridge, and Connect.</li>
+          <li>Alignment → <em>Send time &amp; location</em>.</li>
+          <li>GoTo or slew to a bright star, center it, <em>Sync</em>. Repeat for two more.</li>
+          <li>Now GoTo your targets and observe. Leave Tracking on to keep them centered.</li>
+        </ol>
+
+        <h3>Troubleshooting</h3>
+        <ul>
+          <li><b>Connect does nothing / red dot</b> — the bridge isn't running, the URL/port is wrong, or your browser blocked the local connection. Use Chrome or Edge, and make sure the bridge printed "running" in its terminal.</li>
+          <li><b>An arrow slews the wrong way, or GoTo lands off-target</b> — direction mapping and the pointing model can differ between mounts. Re-check alignment (more sync points help), and if a D-pad direction is reversed, let me know so I can flip it for your mount.</li>
+          <li><b>"Connected · simulator" but you wanted the real mount</b> — you started the bridge with <code>--sim</code>; restart it without that flag.</li>
+        </ul>
+
+        <h3>Honest caveat</h3>
+        <p>The simulator path is fully tested. The real NexStar commands are implemented to spec but <b>haven't yet been run against actual hardware</b> — your first live session is the shakedown. Go gently, keep STOP handy, and report anything odd.</p>
+      </div>
+    </details>
   </main>
 
   <footer id="astro-footer"></footer>

@@ -18,6 +18,15 @@
     ["Double Cluster", 2.333, 57.13]
   ];
 
+  // Bright, well-distributed stars for sync-based alignment [name, RA hours, Dec deg]
+  const ALIGN_STARS = [
+    ["Vega", 18.615, 38.78], ["Arcturus", 14.261, 19.18], ["Capella", 5.278, 45.99],
+    ["Deneb", 20.690, 45.28], ["Altair", 19.846, 8.87], ["Sirius", 6.752, -16.72],
+    ["Betelgeuse", 5.919, 7.41], ["Rigel", 5.242, -8.20], ["Procyon", 7.655, 5.22],
+    ["Pollux", 7.755, 28.03], ["Regulus", 10.139, 11.97], ["Spica", 13.420, -11.16],
+    ["Antares", 16.490, -26.43], ["Aldebaran", 4.599, 16.51], ["Polaris", 2.530, 89.26]
+  ];
+
   let base = "";          // bridge URL
   let timer = null;
   let rate = 5;
@@ -74,6 +83,9 @@
       $("#telAlt").textContent = fmtAA(s.alt);
       $("#telVer").textContent = `${s.kind || "—"} ${s.version || ""}`.trim();
       $("#telState").innerHTML = s.slewing ? `<span class="tel-pill slew">● Slewing</span>` : `<span class="tel-pill idle">● Idle</span>`;
+      $("#telAligned").innerHTML = s.aligned
+        ? `<span class="tel-pill idle">● Aligned${s.syncPoints ? ` · ${s.syncPoints} pt${s.syncPoints > 1 ? "s" : ""}` : ""}</span>`
+        : `<span class="tel-pill none">○ Not aligned</span>`;
       const tr = $("#telTrack"); if (document.activeElement !== tr) tr.checked = !!s.tracking;
     } catch (e) {
       setDot("err");
@@ -106,6 +118,30 @@
     catch { msg("err", "GoTo command failed."); }
   }
 
+  /* ---------- alignment ---------- */
+  function useLocation() {
+    const el = $("#telSiteMsg");
+    if (!navigator.geolocation) { el.textContent = "No geolocation — type lat/lon."; return; }
+    el.textContent = "Locating…";
+    navigator.geolocation.getCurrentPosition(
+      (p) => { $("#telLat").value = p.coords.latitude.toFixed(3); $("#telLon").value = p.coords.longitude.toFixed(3); sendSite(p.coords.latitude, p.coords.longitude); },
+      () => { el.textContent = "Location denied — type lat/lon."; }
+    );
+  }
+  async function sendSite(lat, lon) {
+    const el = $("#telSiteMsg");
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) { el.textContent = "Enter valid lat/lon."; return; }
+    try { await post("/setsite", { lat, lon }); el.textContent = `✓ Sent ${lat.toFixed(2)}, ${lon.toFixed(2)}`; }
+    catch { el.textContent = "Failed to send site."; }
+  }
+  async function alignSync() {
+    const s = ALIGN_STARS[Number($("#telAlignStar").value)];
+    const el = $("#telAlignMsg");
+    if (!s) return;
+    try { await post("/sync", { ra: s[1] * 15, dec: s[2] }); el.textContent = `✓ Synced on ${s[0]}`; }
+    catch { el.textContent = "Sync failed."; }
+  }
+
   function boot() {
     $("#telTarget").innerHTML = TARGETS.map(([name, raH, dec], i) => `<option value="${i}">${name}</option>`).join("");
     $("#telConnect").addEventListener("click", connect);
@@ -120,6 +156,11 @@
     });
     $("#telGoCoord").addEventListener("click", () => gotoEq(parseFloat($("#telRAin").value) * 15, parseFloat($("#telDecin").value)));
     $("#telTrack").addEventListener("change", (e) => post("/tracking", { on: e.target.checked }).catch(() => msg("err", "Tracking toggle failed.")));
+    $("#telAlignStar").innerHTML = ALIGN_STARS.map(([n], i) => `<option value="${i}">${n}</option>`).join("");
+    $("#telSiteBtn").addEventListener("click", useLocation);
+    $("#telSiteManual").addEventListener("click", () => sendSite(parseFloat($("#telLat").value), parseFloat($("#telLon").value)));
+    $("#telAlignGoto").addEventListener("click", () => { const s = ALIGN_STARS[Number($("#telAlignStar").value)]; if (s) gotoEq(s[1] * 15, s[2]); });
+    $("#telAlignSync").addEventListener("click", alignSync);
     // auto-try the default localhost bridge
     connect();
   }
