@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Capture — AstroLAB</title>
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/admin.css" />
+  <link rel="stylesheet" href="assets/capture.css" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <section class="page-title">
+      <h1>📸 Capture</h1>
+      <p class="tel-intro" style="color:var(--muted);font-size:15px">Shoot through the eyepiece with your phone on the NexYZ, then upload straight to the Observatory. Best for the Moon and bright planets.</p>
+    </section>
+
+    <!-- gate -->
+    <section id="capGate" class="adm-gate">
+      <div class="lock">🔐</div>
+      <h1>Capture</h1>
+      <p>Enter your upload passphrase.</p>
+      <div class="adm-field"><input id="capGateInput" class="adm-input" type="password" placeholder="Passphrase" autocomplete="current-password" /></div>
+      <button id="capGateBtn" class="adm-btn" type="button">Unlock</button>
+    </section>
+
+    <!-- app -->
+    <section id="capApp" class="cap-app adm-hidden">
+      <!-- live camera -->
+      <div class="cap-stage" id="capStage">
+        <video id="capVideo" playsinline autoplay muted></video>
+        <div class="cap-topbar">
+          <div class="cap-mode" id="capModeToggle">
+            <button data-mode="photo" class="active" type="button">Photo</button>
+            <button data-mode="video" type="button">Video</button>
+          </div>
+          <button id="capFlip" class="cap-icon" type="button" title="Switch camera" aria-label="Switch camera">🔄</button>
+        </div>
+        <div class="cap-rec" id="capRec" hidden><span class="blink"></span><span id="capTime">0:00</span></div>
+        <div class="cap-zoom-wrap" id="capZoomWrap" hidden><input id="capZoom" type="range" aria-label="Zoom" /></div>
+        <div class="cap-msg" id="capCamMsg"></div>
+        <div class="cap-bottom">
+          <button id="capTorch" class="cap-icon" type="button" hidden title="Torch" aria-label="Torch">🔦</button>
+          <button id="capShutter" class="cap-shutter" type="button" aria-label="Capture"></button>
+          <span class="cap-icon" style="visibility:hidden" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- review + upload -->
+      <div class="cap-review adm-hidden" id="capReview">
+        <div class="cap-preview" id="capPreview"></div>
+        <div class="cap-review-actions"><button id="capRetake" class="adm-btn ghost" type="button">↺ Retake</button></div>
+
+        <div class="adm-section-title">Details</div>
+        <div class="adm-grid">
+          <div class="adm-field"><label for="capTitle">Title <span class="req">★</span></label><input id="capTitle" class="adm-input" placeholder="Full Moon" /></div>
+          <div class="adm-field"><label for="capTarget">Target <span class="req">★</span></label><input id="capTarget" class="adm-input" placeholder="The Moon" /></div>
+        </div>
+        <div class="adm-grid">
+          <div class="adm-field"><label for="capType">Type</label>
+            <select id="capType" class="adm-select">
+              <option value="lunar">Moon</option><option value="planet">Planet</option><option value="dso">Deep Sky</option><option value="solar">Sun</option>
+            </select>
+          </div>
+          <div class="adm-field"><label for="capDate">Date</label><input id="capDate" class="adm-input" type="date" /></div>
+        </div>
+        <div class="adm-field"><label for="capTags">Tags (comma-separated)</label><input id="capTags" class="adm-input" placeholder="moon, phone, nexyz" /></div>
+        <div class="adm-field"><label for="capNotes">Notes</label><textarea id="capNotes" class="adm-textarea"></textarea></div>
+        <label class="adm-row-check"><input id="capFeatured" type="checkbox" /> Feature this capture on the gallery hero</label>
+        <p class="cap-hint">Saved as a NexYZ afocal capture — you can edit any field later from the gallery.</p>
+
+        <button id="capUpload" class="adm-btn" type="button">Upload to Observatory</button>
+        <div id="capStatus" class="adm-status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="astro-footer"></footer>
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/capture.js"></script>
+</body>
+</html>
