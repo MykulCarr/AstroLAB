@@ -361,7 +361,7 @@
     let data = null;
     try {
       const r = await fetch("/api/captures", { cache: "no-store" });
-      if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.captures)) data = j; }
+      if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.captures) && j.captures.length) data = j; }
     } catch {}
     if (!data) {
       try {
