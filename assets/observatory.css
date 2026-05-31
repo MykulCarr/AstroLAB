@@ -145,3 +145,31 @@
 .obs-del { margin-top: 18px; background: rgba(248,113,113,.14); border: 1px solid rgba(248,113,113,.4); color: #fca5a5; font-weight: 600; font-size: 13px; padding: 9px 15px; border-radius: 10px; cursor: pointer; transition: .15s; }
 .obs-del:hover { background: rgba(248,113,113,.24); }
 .obs-del:disabled { opacity: .6; cursor: default; }
+
+/* ---- admin: storage + per-card actions + edit modal ---- */
+.obs-storage { color: var(--text); font-weight: 700; }
+.obs-admin-actions { position: absolute; top: 9px; left: 9px; z-index: 3; display: flex; gap: 6px; }
+.obs-act { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-2); background: rgba(10,15,26,.82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); cursor: pointer; font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.obs-act:hover { background: rgba(139,92,246,.4); }
+.obs-act.del:hover { background: rgba(248,113,113,.4); }
+
+.obs-edit { position: fixed; inset: 0; z-index: 110; background: rgba(4,7,14,.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: none; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; }
+.obs-edit.open { display: flex; }
+.obs-edit-sheet { position: relative; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 18px; width: min(680px, 100%); margin: auto; padding: 24px; box-shadow: var(--shadow); }
+.obs-edit-sheet h2 { margin: 0 0 18px; font-size: 21px; }
+.obs-edit-close { position: absolute; top: 12px; right: 14px; background: rgba(10,15,26,.7); border: 1px solid var(--border-2); color: var(--text); width: 34px; height: 34px; border-radius: 50%; font-size: 19px; cursor: pointer; }
+.obs-edit-close:hover { background: rgba(139,92,246,.4); }
+.obs-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.obs-edit-field { display: flex; flex-direction: column; gap: 5px; }
+.obs-edit-field.full { grid-column: 1 / -1; }
+.obs-edit-field label { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--faint); font-weight: 700; }
+.obs-edit-input { background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 9px 11px; font-size: 14px; outline: none; font-family: inherit; width: 100%; box-sizing: border-box; }
+.obs-edit-input:focus { border-color: var(--accent); }
+.obs-edit-area { min-height: 70px; resize: vertical; }
+.obs-edit-check { display: flex; align-items: center; gap: 9px; margin: 16px 0; font-size: 14px; color: var(--text); }
+.obs-edit-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.obs-edit-actions { display: flex; align-items: center; gap: 14px; }
+.obs-edit-save { background: linear-gradient(90deg, var(--accent), #6d28d9); border: none; color: #fff; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 10px; cursor: pointer; }
+.obs-edit-save:hover { filter: brightness(1.12); }
+.obs-edit-status { color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) { .obs-edit-grid { grid-template-columns: 1fr; } }

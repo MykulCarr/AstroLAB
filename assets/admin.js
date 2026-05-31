@@ -22,7 +22,20 @@
   const token = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
   const setToken = (t) => { try { localStorage.setItem(TOKEN_KEY, t); } catch {} };
   const clearToken = () => { try { localStorage.removeItem(TOKEN_KEY); } catch {} };
-  const showApp = () => { $("#admGate").classList.add("adm-hidden"); $("#admApp").classList.remove("adm-hidden"); };
+  const showApp = () => { $("#admGate").classList.add("adm-hidden"); $("#admApp").classList.remove("adm-hidden"); loadStorage(); };
+
+  async function loadStorage() {
+    const el = $("#admStorage"); if (!el) return;
+    try {
+      const r = await fetch("/api/storage", { headers: { Authorization: `Bearer ${token()}` } });
+      if (!r.ok) throw new Error();
+      const d = await r.json();
+      const gb = d.bytes / 1073741824, quota = d.quota / 1073741824, pct = Math.min(100, d.bytes / d.quota * 100);
+      el.innerHTML = `
+        <div class="adm-storage-top"><span class="lbl">Storage used</span><span class="val"><b>${gb.toFixed(2)} GB</b> of ${quota.toFixed(0)} GB · ${d.count} files</span></div>
+        <div class="adm-bar"><div class="adm-bar-fill${pct > 85 ? " warn" : ""}" style="width:${pct.toFixed(1)}%"></div></div>`;
+    } catch { el.innerHTML = ""; }
+  }
   const showGate = () => { $("#admApp").classList.add("adm-hidden"); $("#admGate").classList.remove("adm-hidden"); };
 
   function initGate() {
@@ -195,6 +208,7 @@
         if (file.size > MULTIPART_THRESHOLD) await uploadMultipart(file, thumbBlob, meta);
         else await uploadSimple(file, thumbBlob, meta);
         status("ok", `✓ Uploaded "${meta.title}". It's live in the gallery.`);
+        loadStorage();
         $("#admForm").reset();
         document.querySelectorAll(".adm-preset").forEach((x) => x.classList.remove("active"));
         $("#admPreview").classList.remove("show"); $("#admPreview").innerHTML = "";

@@ -276,9 +276,10 @@
     const grid = $("#obsGrid");
     $("#obsCount").textContent = `${view.length} of ${captures.length}`;
     if (!view.length) { grid.innerHTML = `<div class="obs-empty">No captures match these filters.</div>`; return; }
+    const admin = isAdmin();
     grid.innerHTML = view.map((c, i) => `
       <div class="obs-card" data-i="${i}">
-        <div class="obs-thumb">${mediaBadge(c)}${thumb(c, i)}</div>
+        <div class="obs-thumb">${mediaBadge(c)}${admin && c.src ? `<div class="obs-admin-actions"><button class="obs-act edit" data-i="${i}" title="Edit metadata" type="button">✏️</button><button class="obs-act del" data-i="${i}" title="Delete" type="button">🗑</button></div>` : ""}${thumb(c, i)}</div>
         <div class="obs-card-body">
           <h3>${esc(c.title)}</h3>
           <div class="obs-card-meta"><span>${esc(fmtShort(c.captureDate))}</span><span class="obs-card-cam">${esc(c.camera)}</span></div>
@@ -287,13 +288,15 @@
       </div>`).join("");
     grid.querySelectorAll(".obs-card").forEach(card => {
       card.addEventListener("click", (e) => {
-        if (e.target.classList.contains("obs-tag")) return;
+        if (e.target.closest(".obs-admin-actions") || e.target.classList.contains("obs-tag")) return;
         openLightbox(view, Number(card.dataset.i));
       });
     });
     grid.querySelectorAll(".obs-tag").forEach(btn => {
       btn.addEventListener("click", (e) => { e.stopPropagation(); setTag(btn.dataset.tag); });
     });
+    grid.querySelectorAll(".obs-act.edit").forEach(b => b.addEventListener("click", (e) => { e.stopPropagation(); openEdit(view[Number(b.dataset.i)]); }));
+    grid.querySelectorAll(".obs-act.del").forEach(b => b.addEventListener("click", async (e) => { e.stopPropagation(); await deleteCapture(view[Number(b.dataset.i)]); }));
   }
 
   /* ============================================================
@@ -352,19 +355,9 @@
       b.addEventListener("click", () => { closeLightbox(); setTag(b.dataset.tag); }));
     const del = $("#obsLbInfo").querySelector(".obs-del");
     if (del) del.addEventListener("click", async () => {
-      if (!confirm(`Delete "${c.title}"? This permanently removes the file.`)) return;
       del.disabled = true; del.textContent = "Deleting…";
-      try {
-        const res = await fetch("/api/delete", {
-          method: "POST",
-          headers: { "Authorization": `Bearer ${adminToken()}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ id: c.id })
-        });
-        if (res.status === 401) { alert("Admin passphrase missing or wrong — sign in again on /admin."); del.disabled = false; del.textContent = "🗑 Delete capture"; return; }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        closeLightbox();
-        await refresh();
-      } catch (e) { alert("Delete failed: " + e.message); del.disabled = false; del.textContent = "🗑 Delete capture"; }
+      const ok = await deleteCapture(c);
+      if (ok) closeLightbox(); else { del.disabled = false; del.textContent = "🗑 Delete capture"; }
     });
     $("#obsLb").classList.add("open");
     document.body.style.overflow = "hidden";
@@ -379,6 +372,100 @@
     $("#obsLb").classList.remove("open");
     $("#obsLbMedia").innerHTML = "";
     document.body.style.overflow = "";
+  }
+
+  /* ============================================================
+     Admin: delete + edit metadata
+     ============================================================ */
+  async function deleteCapture(c) {
+    if (!c) return false;
+    if (!confirm(`Delete "${c.title}"? This permanently removes the file.`)) return false;
+    try {
+      const res = await fetch("/api/delete", { method: "POST", headers: { Authorization: `Bearer ${adminToken()}`, "Content-Type": "application/json" }, body: JSON.stringify({ id: c.id }) });
+      if (res.status === 401) { alert("Admin passphrase missing or wrong — sign in again on /admin."); return false; }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await refresh();
+      return true;
+    } catch (e) { alert("Delete failed: " + e.message); return false; }
+  }
+
+  const EDIT_FIELDS = [
+    { k: "title", label: "Title" }, { k: "target", label: "Target" },
+    { k: "type", label: "Type", type: "select", opts: [["planet", "Planet"], ["lunar", "Moon"], ["dso", "Deep Sky"], ["solar", "Sun"]] },
+    { k: "captureDate", label: "Date", type: "date" },
+    { k: "telescope", label: "Telescope" }, { k: "camera", label: "Camera" },
+    { k: "focalLength", label: "Focal length" }, { k: "filter", label: "Filter" },
+    { k: "exposure", label: "Exposure" }, { k: "seeing", label: "Seeing" },
+    { k: "bortle", label: "Sky (Bortle)" }, { k: "processing", label: "Processing" },
+    { k: "location", label: "Location" }, { k: "tags", label: "Tags (comma-separated)" },
+    { k: "notes", label: "Notes", type: "textarea" }
+  ];
+  let editingId = null;
+
+  function buildEditModal() {
+    const m = document.createElement("div");
+    m.className = "obs-edit"; m.id = "obsEdit";
+    const fields = EDIT_FIELDS.map((f) => {
+      const id = "ed_" + f.k;
+      const input = f.type === "select"
+        ? `<select id="${id}" class="obs-edit-input">${f.opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>`
+        : f.type === "textarea"
+          ? `<textarea id="${id}" class="obs-edit-input obs-edit-area"></textarea>`
+          : `<input id="${id}" class="obs-edit-input" type="${f.type || "text"}" />`;
+      return `<div class="obs-edit-field${f.type === "textarea" ? " full" : ""}"><label for="${id}">${esc(f.label)}</label>${input}</div>`;
+    }).join("");
+    m.innerHTML = `
+      <div class="obs-edit-sheet">
+        <button class="obs-edit-close" type="button" aria-label="Close">×</button>
+        <h2>Edit capture</h2>
+        <form id="obsEditForm">
+          <div class="obs-edit-grid">${fields}</div>
+          <label class="obs-edit-check"><input id="ed_featured" type="checkbox" /> Feature on the gallery hero</label>
+          <div class="obs-edit-actions"><button type="submit" class="obs-edit-save">Save changes</button><span id="obsEditStatus" class="obs-edit-status"></span></div>
+        </form>
+      </div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", (e) => { if (e.target === m) closeEdit(); });
+    m.querySelector(".obs-edit-close").addEventListener("click", closeEdit);
+    m.querySelector("#obsEditForm").addEventListener("submit", saveEdit);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.classList.contains("open")) closeEdit(); });
+  }
+
+  function openEdit(c) {
+    if (!c) return;
+    editingId = c.id;
+    EDIT_FIELDS.forEach((f) => {
+      const el = document.getElementById("ed_" + f.k);
+      if (!el) return;
+      el.value = f.k === "tags" ? (Array.isArray(c.tags) ? c.tags.join(", ") : "") : (c[f.k] || "");
+    });
+    document.getElementById("ed_featured").checked = !!c.featured;
+    $("#obsEditStatus").textContent = "";
+    $("#obsEdit").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeEdit() { $("#obsEdit").classList.remove("open"); document.body.style.overflow = ""; editingId = null; }
+
+  async function saveEdit(e) {
+    e.preventDefault();
+    if (!editingId) return;
+    const meta = {};
+    EDIT_FIELDS.forEach((f) => {
+      const el = document.getElementById("ed_" + f.k);
+      if (!el) return;
+      if (f.k === "tags") meta.tags = el.value.split(",").map((t) => t.trim()).filter(Boolean);
+      else meta[f.k] = typeof el.value === "string" ? el.value.trim() : el.value;
+    });
+    meta.featured = document.getElementById("ed_featured").checked;
+    const status = $("#obsEditStatus");
+    status.textContent = "Saving…";
+    try {
+      const res = await fetch("/api/update", { method: "POST", headers: { Authorization: `Bearer ${adminToken()}`, "Content-Type": "application/json" }, body: JSON.stringify({ id: editingId, meta }) });
+      if (res.status === 401) { status.textContent = "Wrong passphrase — sign in on /admin."; return; }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      closeEdit();
+      await refresh();
+    } catch (err) { status.textContent = "Save failed: " + err.message; }
   }
 
   /* ============================================================
@@ -416,9 +503,19 @@
   function renderAdmin() {
     const el = $("#obsAdmin");
     if (!el) return;
-    el.innerHTML = isAdmin() ? `🔓 Admin mode · <button class="obs-signout" id="obsSignout" type="button">sign out</button>` : "";
-    const b = $("#obsSignout");
-    if (b) b.addEventListener("click", () => { adminSignout(); refresh(); });
+    if (!isAdmin()) { el.innerHTML = ""; return; }
+    el.innerHTML = `🔓 Admin mode · <span id="obsStorage" class="obs-storage">…</span> · <button class="obs-signout" id="obsSignout" type="button">sign out</button>`;
+    $("#obsSignout").addEventListener("click", () => { adminSignout(); refresh(); });
+    loadAdminStorage();
+  }
+  async function loadAdminStorage() {
+    const el = $("#obsStorage"); if (!el) return;
+    try {
+      const r = await fetch("/api/storage", { headers: { Authorization: `Bearer ${adminToken()}` } });
+      if (!r.ok) throw new Error();
+      const d = await r.json();
+      el.textContent = `${(d.bytes / 1073741824).toFixed(2)} / ${(d.quota / 1073741824).toFixed(0)} GB`;
+    } catch { el.textContent = ""; }
   }
 
   function renderUploadNote() {
@@ -441,6 +538,7 @@
 
   async function boot() {
     buildLightbox();
+    buildEditModal();
     const ok = await loadCaptures();
     if (!ok) return;
     renderAll();
