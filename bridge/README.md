@@ -61,5 +61,10 @@ only on `127.0.0.1`, so nothing off your computer can command the mount.
 - `POST /goto` `{ra, dec}` (degrees)
 - `POST /slew` `{axis:"az"|"alt", dir:-1|0|1, rate:1-9}`
 - `POST /stop`
-- `POST /sync` `{ra, dec}`
+- `POST /sync` `{ra, dec}` — add an alignment/sync point
+- `POST /setsite` `{lat, lon}` — send location + this computer's time to the mount
 - `POST /tracking` `{on:true|false}`
+
+The **Alignment Assistant** on the Telescope page uses `/setsite` and `/sync`:
+send time & location, then center known stars and sync on them to build/refine
+the pointing model. (Implemented to NexStar spec; awaits a hardware test.)
