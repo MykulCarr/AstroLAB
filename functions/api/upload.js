@@ -1,5 +1,7 @@
 // POST /api/upload — passphrase-gated. Writes media to R2 and appends the
 // capture to captures.json. Body: multipart (file + meta JSON).
+import { parseExif, exifExposureLine } from "../../lib/exif.mjs";
+
 export async function onRequestPost({ request, env }) {
   const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!env.ADMIN_TOKEN || token !== env.ADMIN_TOKEN) return new Response("Unauthorized", { status: 401 });
@@ -21,6 +23,17 @@ export async function onRequestPost({ request, env }) {
   const id = `${slug}-${meta.captureDate || ""}-${rand}`.replace(/-+/g, "-").replace(/-$/g, "");
   const key = `media/${id}.${ext}`;
 
+  // Auto-extract EXIF from JPEGs to fill fields the user left blank.
+  let exifExposure = "", exifDate = "";
+  if (/^jpe?g$/i.test(ext) || file.type === "image/jpeg") {
+    try {
+      const head = new Uint8Array(await file.slice(0, 256 * 1024).arrayBuffer());
+      const ex = parseExif(head);
+      exifExposure = exifExposureLine(ex);
+      exifDate = ex.date || "";
+    } catch {}
+  }
+
   await env.MEDIA.put(key, file.stream(), { httpMetadata: { contentType: file.type || "application/octet-stream" } });
 
   let thumbPath = "";
@@ -40,12 +53,12 @@ export async function onRequestPost({ request, env }) {
     media: meta.media || (file.type.startsWith("video/") ? "video" : "image"),
     src: `/${key}`,
     thumb: thumbPath,
-    captureDate: meta.captureDate || new Date().toISOString().slice(0, 10),
+    captureDate: meta.captureDate || exifDate || new Date().toISOString().slice(0, 10),
     telescope: meta.telescope || "",
     camera: meta.camera || "",
     focalLength: meta.focalLength || "",
     filter: meta.filter || "",
-    exposure: meta.exposure || "",
+    exposure: meta.exposure || exifExposure || "",
     seeing: meta.seeing || "",
     bortle: meta.bortle || "",
     processing: meta.processing || "",
