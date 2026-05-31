@@ -13,6 +13,11 @@
 
   const TYPE_LABELS = { planet: "Planets", lunar: "Moon", dso: "Deep Sky", solar: "Sun" };
 
+  const ADMIN_KEY = "astrolab_admin_token";
+  const adminToken = () => { try { return localStorage.getItem(ADMIN_KEY) || ""; } catch { return ""; } };
+  const isAdmin = () => !!adminToken();
+  const adminSignout = () => { try { localStorage.removeItem(ADMIN_KEY); } catch {} };
+
   let captures = [], view = [];
   let filters = { type: "all", camera: "all", tag: null, q: "" };
   let sortMode = "newest";
@@ -335,9 +340,26 @@
       ${metaRows(c)}
       ${c.notes ? `<div class="obs-lb-notes">${esc(c.notes)}</div>` : ""}
       ${Array.isArray(c.tags) && c.tags.length ? `<div class="obs-lb-tags">${c.tags.map(t => `<button data-tag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>` : ""}
-      <div class="obs-lb-counter">${i + 1} / ${list.length}</div>`;
+      <div class="obs-lb-counter">${i + 1} / ${list.length}</div>
+      ${isAdmin() && c.src ? `<button class="obs-del" type="button">🗑 Delete capture</button>` : ""}`;
     $("#obsLbInfo").querySelectorAll(".obs-lb-tags button").forEach(b =>
       b.addEventListener("click", () => { closeLightbox(); setTag(b.dataset.tag); }));
+    const del = $("#obsLbInfo").querySelector(".obs-del");
+    if (del) del.addEventListener("click", async () => {
+      if (!confirm(`Delete "${c.title}"? This permanently removes the file.`)) return;
+      del.disabled = true; del.textContent = "Deleting…";
+      try {
+        const res = await fetch("/api/delete", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${adminToken()}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ id: c.id })
+        });
+        if (res.status === 401) { alert("Admin passphrase missing or wrong — sign in again on /admin."); del.disabled = false; del.textContent = "🗑 Delete capture"; return; }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        closeLightbox();
+        await refresh();
+      } catch (e) { alert("Delete failed: " + e.message); del.disabled = false; del.textContent = "🗑 Delete capture"; }
+    });
     $("#obsLb").classList.add("open");
     document.body.style.overflow = "hidden";
   }
@@ -356,8 +378,7 @@
   /* ============================================================
      Boot
      ============================================================ */
-  async function boot() {
-    buildLightbox();
+  async function loadCaptures() {
     let data = null;
     try {
       const r = await fetch("/api/captures", { cache: "no-store" });
@@ -370,7 +391,7 @@
         data = await r.json();
       } catch (e) {
         $("#obsGrid").innerHTML = `<div class="obs-empty">Couldn't load captures (${esc(e.message)}).</div>`;
-        return;
+        return false;
       }
     }
     captures = Array.isArray(data.captures) ? data.captures : [];
@@ -383,14 +404,29 @@
         g.mount && `<span class="chip"><b>Mount</b> ${esc(g.mount)}</span>`
       ].filter(Boolean).join("");
     }
+    return true;
+  }
 
-    renderStats();
-    renderHero();
-    renderChips();
-    renderActiveTag();
-    applyFilters();
-    renderGrid();
+  function renderAdmin() {
+    const el = $("#obsAdmin");
+    if (!el) return;
+    el.innerHTML = isAdmin() ? `🔓 Admin mode · <button class="obs-signout" id="obsSignout" type="button">sign out</button>` : "";
+    const b = $("#obsSignout");
+    if (b) b.addEventListener("click", () => { adminSignout(); refresh(); });
+  }
 
+  function renderAll() {
+    renderStats(); renderHero(); renderChips(); renderActiveTag(); renderAdmin();
+    applyFilters(); renderGrid();
+  }
+
+  async function refresh() { await loadCaptures(); renderAll(); }
+
+  async function boot() {
+    buildLightbox();
+    const ok = await loadCaptures();
+    if (!ok) return;
+    renderAll();
     $("#obsSearch").addEventListener("input", (e) => { filters.q = e.target.value; applyFilters(); renderGrid(); });
     $("#obsSort").addEventListener("change", (e) => { sortMode = e.target.value; applyFilters(); renderGrid(); });
   }
