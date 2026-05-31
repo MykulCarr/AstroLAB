@@ -45,13 +45,16 @@
 - [x] Functions: `/api/upload`, `/api/captures`, `/api/delete`, `/media/*`; gallery reads live manifest (falls back to sample captures when empty)
 - [x] Admin polish: delete button, gear presets, client-side thumbnail generation (image + video), video support
 - [x] Big-file chunked upload (>80 MB) via R2 multipart (`/api/mpu-create|part|complete`, 25 MB parts)
-- [ ] *(later, optional)* bulk manage UI, Cloudflare Access hardening, custom domain
+- [x] Admin storage meter (R2 usage vs 10 GB) + per-card edit & delete (`/api/storage`, `/api/update`)
+- [ ] *(later, optional)* Cloudflare Access hardening, custom domain
 - Note: CLI `wrangler r2` and the Pages `MEDIA` binding resolve to different namespaces — manage media **through the app's Functions**, not the CLI.
 
-## Phase 2 — Library expansion
-- [ ] Readable reference pages (Messier catalog, "this month's sky", observing how-tos)
-- [ ] Readability/polish pass across the existing 7 sections
-- [ ] Grow `data/astronomy-events.json` coverage
+## Phase 2 — Library  *(complete)*
+- [x] Library hub (`library.html`)
+- [x] This Month's Sky — moon phases + live "Tonight's Top Targets" from the In-The-Sky feed (`thismonth.html`)
+- [x] Messier Catalog — all 110 objects, filterable/searchable (`messier.html`, `data/messier.json`)
+- [x] Observing Guides — six how-tos tuned to the NexStar/NexImage/NexYZ kit (`guides.html`)
+- [x] Glossary — 39 searchable definitions (`glossary.html`, `data/glossary.json`)
 
 ## Phase 3 — Telescope comms  *(deferred)*
 - [ ] SkyPortal local bridge — WebSocket/HTTP ↔ NexStar TCP (agent on a Pi/PC on the scope's WiFi)
