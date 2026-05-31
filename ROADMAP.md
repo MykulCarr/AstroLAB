@@ -43,7 +43,9 @@
 - [x] R2 bucket `astrolab` (media + `captures.json` manifest), bound as `MEDIA` via `wrangler.toml`
 - [x] Admin upload page at `/admin` — passphrase-gated (secret `ADMIN_TOKEN`)
 - [x] Functions: `/api/upload`, `/api/captures`, `/api/delete`, `/media/*`; gallery reads live manifest (falls back to sample captures when empty)
-- [ ] *(later)* delete button in the UI; bulk manage; optional Cloudflare Access hardening
+- [x] Admin polish: delete button, gear presets, client-side thumbnail generation (image + video), video support
+- [x] Big-file chunked upload (>80 MB) via R2 multipart (`/api/mpu-create|part|complete`, 25 MB parts)
+- [ ] *(later, optional)* bulk manage UI, Cloudflare Access hardening, custom domain
 - Note: CLI `wrangler r2` and the Pages `MEDIA` binding resolve to different namespaces — manage media **through the app's Functions**, not the CLI.
 
 ## Phase 2 — Library expansion
