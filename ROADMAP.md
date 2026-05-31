@@ -40,9 +40,11 @@
 ## Phase 1 — My Observatory gallery  *(ACTIVE)*
 - [x] Define media metadata model (`data/observatory.json` schema)
 - [x] Public gallery UI — filterable grid + lightbox (`observatory.html` + `assets/observatory.{js,css}`); mock captures with placeholders ready to swap for real media
-- [ ] R2 bucket for media; D1/KV for metadata
-- [ ] Admin upload page behind Cloudflare Access
-- [ ] Upload Worker — signed uploads to R2 + write metadata
+- [x] R2 bucket `astrolab` (media + `captures.json` manifest), bound as `MEDIA` via `wrangler.toml`
+- [x] Admin upload page at `/admin` — passphrase-gated (secret `ADMIN_TOKEN`)
+- [x] Functions: `/api/upload`, `/api/captures`, `/api/delete`, `/media/*`; gallery reads live manifest (falls back to sample captures when empty)
+- [ ] *(later)* delete button in the UI; bulk manage; optional Cloudflare Access hardening
+- Note: CLI `wrangler r2` and the Pages `MEDIA` binding resolve to different namespaces — manage media **through the app's Functions**, not the CLI.
 
 ## Phase 2 — Library expansion
 - [ ] Readable reference pages (Messier catalog, "this month's sky", observing how-tos)
