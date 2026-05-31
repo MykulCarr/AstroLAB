@@ -7,6 +7,7 @@
     { key: "index",       href: "index.html",       label: "Home",        ico: "🏠" },
     { key: "sky",         href: "sky.html",         label: "The Sky",     ico: "🌌" },
     { key: "observatory", href: "observatory.html", label: "Observatory", ico: "🔭" },
+    { key: "telescope",   href: "telescope.html",   label: "Telescope",   ico: "🛰️" },
     { key: "missions",    href: "missions.html",    label: "Missions",    ico: "🚀" },
     { key: "library",     href: "library.html",     label: "Library",     ico: "📚" },
   ];

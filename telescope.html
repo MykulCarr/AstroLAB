@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Telescope — AstroLAB</title>
+  <meta name="description" content="Operator console for driving a Celestron NexStar mount from AstroLAB through a local bridge — GoTo, manual slew, position readout, and tracking." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/telescope.css" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <section class="page-title">
+      <h1>🛰️ Telescope</h1>
+      <p class="tel-intro">Operator console for your NexStar mount. Drive it through the local bridge running on the computer connected to the scope's WiFi.</p>
+    </section>
+
+    <div class="tel-conn">
+      <span class="tel-dot" id="telDot"></span>
+      <input id="telUrl" class="tel-url" value="http://localhost:8765" aria-label="Bridge URL" />
+      <button id="telConnect" class="tel-btn" type="button">Connect</button>
+      <span class="tel-status" id="telStatus">Not connected</span>
+    </div>
+
+    <div class="tel-offline" id="telOffline">
+      <h3>Bridge not connected</h3>
+      To control the mount, run the AstroLAB bridge on the computer joined to your telescope's WiFi:
+      <ol>
+        <li>Install <a href="https://nodejs.org" target="_blank" rel="noopener" style="color:var(--accent-2)">Node.js</a> (one-time).</li>
+        <li>Grab <code>bridge/astrolab-bridge.js</code> from the project.</li>
+        <li>Run <code>node astrolab-bridge.js</code> (or <code>--sim</code> to try it with no hardware).</li>
+        <li>Click <b>Connect</b> above (default <code>http://localhost:8765</code>).</li>
+      </ol>
+    </div>
+
+    <div class="tel-console" id="telConsole" hidden>
+      <div class="tel-panel tel-readout">
+        <h2>Position</h2>
+        <div class="row"><span class="k">Right Ascension</span><span class="v" id="telRA">—</span></div>
+        <div class="row"><span class="k">Declination</span><span class="v" id="telDec">—</span></div>
+        <div class="row"><span class="k">Azimuth</span><span class="v" id="telAz">—</span></div>
+        <div class="row"><span class="k">Altitude</span><span class="v" id="telAlt">—</span></div>
+        <div class="row"><span class="k">State</span><span id="telState"></span></div>
+        <div class="row"><span class="k">Mount</span><span class="v" id="telVer" style="font-size:13px">—</span></div>
+        <label class="tel-track"><input type="checkbox" id="telTrack" /> Tracking</label>
+      </div>
+
+      <div class="tel-panel tel-dpad">
+        <h2>Manual Slew</h2>
+        <div class="tel-rate">
+          <label>Rate</label>
+          <input id="telRate" type="range" min="1" max="9" value="5" />
+          <span class="val" id="telRateVal">5</span>
+        </div>
+        <div class="tel-dpad-grid">
+          <div class="tel-dir spacer"></div>
+          <button class="tel-dir" data-axis="alt" data-dir="1" type="button" aria-label="Up">▲</button>
+          <div class="tel-dir spacer"></div>
+          <button class="tel-dir" data-axis="az" data-dir="-1" type="button" aria-label="Left">◀</button>
+          <button class="tel-dir center" id="telDpadStop" type="button">STOP</button>
+          <button class="tel-dir" data-axis="az" data-dir="1" type="button" aria-label="Right">▶</button>
+          <div class="tel-dir spacer"></div>
+          <button class="tel-dir" data-axis="alt" data-dir="-1" type="button" aria-label="Down">▼</button>
+          <div class="tel-dir spacer"></div>
+        </div>
+      </div>
+
+      <div class="tel-panel tel-goto">
+        <h2>GoTo</h2>
+        <select id="telTarget" aria-label="Target"></select>
+        <button class="tel-go" id="telGoBtn" type="button">GoTo selected target</button>
+        <div class="tel-sub">Or by coordinates (J2000)</div>
+        <div class="pair">
+          <input id="telRAin" placeholder="RA hours (e.g. 16.69)" inputmode="decimal" />
+          <input id="telDecin" placeholder="Dec ° (e.g. 36.46)" inputmode="decimal" />
+        </div>
+        <button class="tel-go" id="telGoCoord" type="button">GoTo coordinates</button>
+        <div class="tel-msg" id="telMsg"></div>
+      </div>
+
+      <button class="tel-abort" id="telAbort" type="button">■ STOP / ABORT</button>
+    </div>
+
+    <div class="tel-note">
+      <b>Before driving:</b> align the mount first (SkyAlign on the hand controller or the SkyPortal app). The bridge sends GoTo/slew commands but does not align. GoTo uses the mount's existing alignment. <b>Keep an eye on the scope</b> — stop immediately if it heads toward the tripod or a cable. See the <a href="guides.html" style="color:var(--accent-2)">alignment guide</a> in the Library.
+    </div>
+  </main>
+
+  <footer id="astro-footer"></footer>
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/telescope.js"></script>
+</body>
+</html>
