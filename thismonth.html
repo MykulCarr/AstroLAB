@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>This Month's Sky — AstroLAB</title>
+  <meta name="description" content="What's up in the sky this month: moon phases, planet and sky highlights, and a live list of tonight's top targets observers around the world are watching." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/library.css" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <section class="page-title">
+      <a class="lib-back" href="library.html">← Library</a>
+      <h1>🌙 This Month's Sky</h1>
+      <p class="lib-intro">As of <span id="tmAsOf">—</span> · live from the In-The-Sky.org global calendar.</p>
+    </section>
+
+    <section class="tm-section">
+      <div id="tmMoon" class="tm-moon"><div class="tm-loading"><span class="spinner"></span> Loading moon…</div></div>
+    </section>
+
+    <section class="tm-section">
+      <div class="tm-head">
+        <h2>🔭 Tonight's Top Targets</h2>
+        <span class="meta" id="tmTopMeta">what observers worldwide are watching now</span>
+      </div>
+      <div id="tmTop" class="tm-targets"><div class="tm-loading"><span class="spinner"></span> Loading targets…</div></div>
+    </section>
+
+    <section class="tm-section">
+      <div class="tm-head">
+        <h2>🪐 Planet &amp; Sky Highlights</h2>
+        <span class="meta" id="tmPlanetMeta"></span>
+      </div>
+      <div id="tmPlanets" class="tm-list"></div>
+    </section>
+
+    <section class="tm-section">
+      <div class="tm-head">
+        <h2>📅 This Month's Events</h2>
+        <span class="meta" id="tmEventsMeta"></span>
+      </div>
+      <div id="tmEvents" class="tm-list"></div>
+    </section>
+  </main>
+
+  <footer id="astro-footer"></footer>
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/thismonth.js"></script>
+</body>
+</html>

@@ -421,8 +421,19 @@
     if (b) b.addEventListener("click", () => { adminSignout(); refresh(); });
   }
 
+  function renderUploadNote() {
+    const el = document.querySelector(".obs-upload-note");
+    if (!el) return;
+    if (isAdmin()) {
+      el.style.display = "";
+      el.innerHTML = `<span>📤</span><span><b>Admin mode.</b> Add captures at <a href="admin.html" style="color:var(--accent-2)">/admin</a> — they appear here instantly.</span>`;
+    } else {
+      el.style.display = "none";
+    }
+  }
+
   function renderAll() {
-    renderStats(); renderHero(); renderChips(); renderActiveTag(); renderAdmin();
+    renderStats(); renderHero(); renderChips(); renderActiveTag(); renderAdmin(); renderUploadNote();
     applyFilters(); renderGrid();
   }
 

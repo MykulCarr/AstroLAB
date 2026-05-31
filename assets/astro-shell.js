@@ -8,7 +8,7 @@
     { key: "sky",         href: "sky.html",         label: "The Sky",     ico: "🌌" },
     { key: "observatory", href: "observatory.html", label: "Observatory", ico: "🔭" },
     { key: "missions",    href: "missions.html",    label: "Missions",    ico: "🚀" },
-    { key: "library",     href: "library.html",     label: "Library",     ico: "📚", soon: true },
+    { key: "library",     href: "library.html",     label: "Library",     ico: "📚" },
   ];
 
   const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
