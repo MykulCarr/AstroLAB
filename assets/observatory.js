@@ -166,11 +166,17 @@
   const mediaBadge = (c) => c.media === "video" ? `<span class="obs-badge">🎬 Video</span>` : `<span class="obs-badge">📷 Photo</span>`;
 
   function thumb(c, uid, big = false) {
-    if (c.src) {
-      return c.media === "video" && big
-        ? `<video src="${esc(c.src)}" controls playsinline></video>`
-        : `<img src="${esc(c.src)}" alt="${esc(c.title)}" loading="lazy" />`;
+    if (big) {
+      if (c.src) {
+        return c.media === "video"
+          ? `<video src="${esc(c.src)}" controls playsinline${c.thumb ? ` poster="${esc(c.thumb)}"` : ""}></video>`
+          : `<img src="${esc(c.src)}" alt="${esc(c.title)}" />`;
+      }
+      return artSvg(c, uid);
     }
+    // grid thumbnail — prefer the generated small thumb
+    if (c.thumb) return `<img src="${esc(c.thumb)}" alt="${esc(c.title)}" loading="lazy" />`;
+    if (c.src && c.media === "image") return `<img src="${esc(c.src)}" alt="${esc(c.title)}" loading="lazy" />`;
     return artSvg(c, uid);
   }
 

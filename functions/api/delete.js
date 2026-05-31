@@ -16,8 +16,12 @@ export async function onRequestPost({ request, env }) {
   if (!Array.isArray(manifest.captures)) manifest.captures = [];
 
   const cap = manifest.captures.find((c) => c.id === id);
-  if (cap && typeof cap.src === "string" && cap.src.startsWith("/media/")) {
-    try { await env.MEDIA.delete(cap.src.replace(/^\//, "")); } catch {}
+  if (cap) {
+    for (const p of [cap.src, cap.thumb]) {
+      if (typeof p === "string" && p.startsWith("/media/")) {
+        try { await env.MEDIA.delete(p.replace(/^\//, "")); } catch {}
+      }
+    }
   }
   const before = manifest.captures.length;
   manifest.captures = manifest.captures.filter((c) => c.id !== id);

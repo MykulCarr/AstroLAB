@@ -23,6 +23,14 @@ export async function onRequestPost({ request, env }) {
 
   await env.MEDIA.put(key, file.stream(), { httpMetadata: { contentType: file.type || "application/octet-stream" } });
 
+  let thumbPath = "";
+  const thumb = form.get("thumb");
+  if (thumb && typeof thumb !== "string" && thumb.size > 0) {
+    const tkey = `media/thumbs/${id}.jpg`;
+    await env.MEDIA.put(tkey, thumb.stream(), { httpMetadata: { contentType: "image/jpeg" } });
+    thumbPath = `/${tkey}`;
+  }
+
   const manifest = await readManifest(env);
   const capture = {
     id,
@@ -31,6 +39,7 @@ export async function onRequestPost({ request, env }) {
     type: meta.type || "planet",
     media: meta.media || (file.type.startsWith("video/") ? "video" : "image"),
     src: `/${key}`,
+    thumb: thumbPath,
     captureDate: meta.captureDate || new Date().toISOString().slice(0, 10),
     telescope: meta.telescope || "",
     camera: meta.camera || "",
