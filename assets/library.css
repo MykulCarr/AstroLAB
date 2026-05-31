@@ -63,3 +63,58 @@ a.lib-card:hover { transform: translateY(-3px); border-color: var(--border-2); b
 
 .tm-state { color: var(--faint); font-size: 14px; padding: 16px 0; }
 .tm-loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 14px 0; }
+
+/* ============================================================
+   Messier catalog
+   ============================================================ */
+.ms-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+.ms-stat { font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; }
+.ms-stat b { color: var(--text); font-weight: 750; }
+
+.ms-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 14px; }
+.ms-search { flex: 1 1 220px; min-width: 180px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 9px 13px; font-size: 14px; outline: none; }
+.ms-search:focus { border-color: var(--accent); }
+.ms-search::placeholder { color: var(--faint); }
+.ms-sort { background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 9px 11px; font-size: 13px; cursor: pointer; outline: none; }
+.ms-sort:focus { border-color: var(--accent); }
+
+.ms-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
+.ms-filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ms-filter-label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); font-weight: 700; margin-right: 4px; }
+.ms-chip { font-size: 13px; font-weight: 600; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; cursor: pointer; transition: .15s; }
+.ms-chip:hover { color: var(--text); background: var(--panel-2); }
+.ms-chip.active { color: #fff; background: linear-gradient(90deg, rgba(139,92,246,.32), rgba(56,189,248,.2)); border-color: var(--border-2); }
+.ms-count { margin-left: auto; color: var(--faint); font-size: 13px; }
+
+.ms-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.ms-card { display: flex; align-items: center; gap: 13px; text-align: left; padding: 13px 15px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); cursor: pointer; transition: .15s; font-family: inherit; }
+.ms-card:hover { transform: translateY(-2px); border-color: var(--border-2); background: var(--panel-2); }
+.ms-icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.ms-icon.big { width: 60px; height: 60px; border-radius: 14px; font-size: 30px; }
+.ms-icon.galaxy { background: rgba(139,92,246,.18); }
+.ms-icon.globular { background: rgba(251,191,36,.18); }
+.ms-icon.open { background: rgba(56,189,248,.18); }
+.ms-icon.nebula { background: rgba(244,114,182,.18); }
+.ms-icon.other { background: var(--panel-2); }
+.ms-card-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ms-card-name { font-size: 14.5px; color: var(--text); line-height: 1.25; }
+.ms-card-name b { color: var(--accent-2); margin-right: 2px; }
+.ms-card-meta { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* modal */
+.ms-modal { position: fixed; inset: 0; z-index: 100; background: rgba(4,7,14,.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; }
+.ms-modal.open { display: flex; }
+.ms-modal-sheet { position: relative; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 18px; width: min(520px, 100%); max-height: 88vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow); }
+.ms-modal-close { position: absolute; top: 12px; right: 14px; background: rgba(10,15,26,.7); border: 1px solid var(--border-2); color: var(--text); width: 34px; height: 34px; border-radius: 50%; font-size: 19px; cursor: pointer; }
+.ms-modal-close:hover { background: rgba(139,92,246,.4); }
+.ms-modal-head { display: flex; gap: 15px; align-items: center; margin-bottom: 18px; }
+.ms-modal-head h2 { margin: 0; font-size: 21px; font-weight: 750; }
+.ms-modal-sub { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+.ms-facts { display: grid; gap: 0; }
+.ms-fact { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.ms-fact .k { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+.ms-fact .v { color: var(--text); }
+.ms-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.ms-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.ms-link { font-size: 13px; font-weight: 600; color: var(--accent-2); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; text-decoration: none; }
+.ms-link:hover { border-color: var(--border-2); color: var(--text); }
