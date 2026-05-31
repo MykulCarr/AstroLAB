@@ -1,13 +1,15 @@
 /* ============================================================
    AstroLAB — Admin upload
    Passphrase-gated. Generates a client-side thumbnail (image or
-   video frame) and uploads it alongside the full file.
+   video frame). Small files go through /api/upload; files over the
+   threshold use chunked multipart (mpu-create / mpu-part / mpu-complete).
    ============================================================ */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
   const TOKEN_KEY = "astrolab_admin_token";
-  const MAX_SIMPLE = 95 * 1024 * 1024; // ~Function request limit; big-file path comes later
+  const MULTIPART_THRESHOLD = 80 * 1024 * 1024; // files over this use chunked upload
+  const CHUNK = 25 * 1024 * 1024;               // per-part size (uniform except last)
 
   let file = null;
 
@@ -67,14 +69,13 @@
     file = f;
     const isVideo = f.type.startsWith("video/");
     const url = URL.createObjectURL(f);
-    const big = f.size > MAX_SIMPLE;
+    const big = f.size > MULTIPART_THRESHOLD;
     $("#admPreview").innerHTML = (isVideo
       ? `<video src="${url}" controls></video>`
       : `<img src="${url}" alt="preview" />`)
-      + `<div class="fname">${f.name} · ${(f.size / 1048576).toFixed(1)} MB · ${isVideo ? "video" : "image"}${big ? ' · <span style="color:#fca5a5">over ~95 MB — big-file upload coming soon</span>' : ""}</div>`;
+      + `<div class="fname">${f.name} · ${(f.size / 1048576).toFixed(1)} MB · ${isVideo ? "video" : "image"}${big ? " · large file — chunked upload" : ""}</div>`;
     $("#admPreview").classList.add("show");
     if (!$("#fTitle").value) $("#fTitle").value = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
-    if (!$("#fType").value || isVideo) { /* leave as-is */ }
   }
 
   /* ---------- thumbnail generation ---------- */
@@ -114,27 +115,66 @@
   }
   const makeThumb = (f) => f.type.startsWith("video/") ? makeVideoThumb(f) : makeImageThumb(f);
 
-  /* ---------- submit ---------- */
+  const blobToBase64 = (blob) => new Promise((res) => {
+    const r = new FileReader();
+    r.onloadend = () => res(String(r.result || "").split(",")[1] || "");
+    r.onerror = () => res("");
+    r.readAsDataURL(blob);
+  });
+
+  /* ---------- upload paths ---------- */
   function status(kind, msg) { const el = $("#admStatus"); el.className = `adm-status show ${kind}`; el.textContent = msg; }
 
+  async function apiJSON(path, payload) {
+    const res = await fetch(path, { method: "POST", headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    if (res.status === 401) throw new Error("401");
+    if (!res.ok) throw new Error(`HTTP ${res.status} — ${(await res.text()).slice(0, 120)}`);
+    return res.json();
+  }
+
+  async function uploadSimple(f, thumbBlob, meta) {
+    const fd = new FormData();
+    fd.append("file", f);
+    if (thumbBlob) fd.append("thumb", thumbBlob, "thumb.jpg");
+    fd.append("meta", JSON.stringify(meta));
+    status("busy", "Uploading…");
+    const res = await fetch("/api/upload", { method: "POST", headers: { Authorization: `Bearer ${token()}` }, body: fd });
+    if (res.status === 401) throw new Error("401");
+    if (!res.ok) throw new Error(`HTTP ${res.status} — ${(await res.text()).slice(0, 120)}`);
+    return res.json();
+  }
+
+  async function uploadMultipart(f, thumbBlob, meta) {
+    status("busy", "Starting chunked upload…");
+    const { key, uploadId, id } = await apiJSON("/api/mpu-create", { filename: f.name, contentType: f.type, target: meta.target, title: meta.title, captureDate: meta.captureDate });
+    const total = Math.ceil(f.size / CHUNK);
+    const parts = [];
+    for (let i = 0; i < total; i++) {
+      const chunk = f.slice(i * CHUNK, Math.min(f.size, (i + 1) * CHUNK));
+      status("busy", `Uploading part ${i + 1} of ${total}… (${Math.round(((i) / total) * 100)}%)`);
+      const res = await fetch(`/api/mpu-part?key=${encodeURIComponent(key)}&uploadId=${encodeURIComponent(uploadId)}&part=${i + 1}`, {
+        method: "PUT", headers: { Authorization: `Bearer ${token()}` }, body: chunk
+      });
+      if (res.status === 401) throw new Error("401");
+      if (!res.ok) throw new Error(`part ${i + 1} failed (HTTP ${res.status})`);
+      const p = await res.json();
+      parts.push({ partNumber: p.partNumber, etag: p.etag });
+    }
+    status("busy", "Finalizing…");
+    const thumb = thumbBlob ? await blobToBase64(thumbBlob) : "";
+    return apiJSON("/api/mpu-complete", { key, uploadId, id, parts, meta, thumb });
+  }
+
+  /* ---------- submit ---------- */
   function initForm() {
     $("#admForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!file) { status("err", "Pick a photo or video first."); return; }
-      if (file.size > MAX_SIMPLE) { status("err", "File is over ~95 MB. The big-file (chunked) upload path is coming next — please keep it under 95 MB for now."); return; }
       for (const id of ["fTitle", "fTarget", "fType", "fDate"]) {
         if (!$("#" + id).value.trim()) { status("err", "Fill in the required fields (★)."); return; }
       }
 
-      const btn = $("#admSubmit");
-      btn.disabled = true;
-      status("busy", "Generating thumbnail…");
-      const thumbBlob = await makeThumb(file).catch(() => null);
-
-      const fd = new FormData();
-      fd.append("file", file);
-      if (thumbBlob) fd.append("thumb", thumbBlob, "thumb.jpg");
-      fd.append("meta", JSON.stringify({
+      const meta = {
         title: $("#fTitle").value.trim(), target: $("#fTarget").value.trim(), type: $("#fType").value,
         media: file.type.startsWith("video/") ? "video" : "image", captureDate: $("#fDate").value,
         telescope: $("#fTelescope").value.trim(), camera: $("#fCamera").value.trim(),
@@ -144,21 +184,23 @@
         location: $("#fLocation").value.trim(), notes: $("#fNotes").value.trim(),
         tags: $("#fTags").value.split(",").map((t) => t.trim()).filter(Boolean),
         featured: $("#fFeatured").checked
-      }));
+      };
 
-      status("busy", "Uploading…");
+      const btn = $("#admSubmit");
+      btn.disabled = true;
+      status("busy", "Generating thumbnail…");
+      const thumbBlob = await makeThumb(file).catch(() => null);
+
       try {
-        const res = await fetch("/api/upload", { method: "POST", headers: { Authorization: `Bearer ${token()}` }, body: fd });
-        if (res.status === 401) { status("err", "Wrong passphrase — check it and try again."); btn.disabled = false; return; }
-        if (!res.ok) throw new Error(`HTTP ${res.status} — ${(await res.text()).slice(0, 120)}`);
-        await res.json().catch(() => ({}));
-        status("ok", `✓ Uploaded "${$("#fTitle").value.trim()}". It's live in the gallery.`);
+        if (file.size > MULTIPART_THRESHOLD) await uploadMultipart(file, thumbBlob, meta);
+        else await uploadSimple(file, thumbBlob, meta);
+        status("ok", `✓ Uploaded "${meta.title}". It's live in the gallery.`);
         $("#admForm").reset();
         document.querySelectorAll(".adm-preset").forEach((x) => x.classList.remove("active"));
         $("#admPreview").classList.remove("show"); $("#admPreview").innerHTML = "";
         file = null;
       } catch (err) {
-        status("err", `Upload failed: ${err.message}`);
+        status("err", err.message === "401" ? "Wrong passphrase — check it and try again." : `Upload failed: ${err.message}`);
       } finally {
         btn.disabled = false;
       }
