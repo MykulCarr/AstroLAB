@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Help &amp; About — AstroLAB</title>
+  <meta name="description" content="About AstroLAB — what it is, what's inside, how it was built, the data and tools behind it, a curated library of telescope and observing resources, and legal notes." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/library.css" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <section class="page-title">
+      <h1>ℹ️ Help &amp; About</h1>
+      <p class="lib-intro">What this is, what's inside, how it was built, and the references behind the eyepiece.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="card legal help-intro-card">
+      <h2>About AstroLAB</h2>
+      <p>AstroLAB is a personal astronomy dashboard, observatory, and sky guide — a single place that pulls together what's happening overhead right now, a gallery of everything captured through the telescope, a reference library, and an operator console to drive the mount.</p>
+
+      <h2>What's inside</h2>
+      <p><b>🏠 Home</b> — a live "happening now" feed: upcoming rocket launches, space headlines, astronomical events, and this month's calendar.</p>
+      <p><b>🌌 The Sky</b> — an interactive star chart (search and jump to planets, stars, Messier and deep-sky objects) with tonight's moon phase, viewing conditions, and quick observing links.</p>
+      <p><b>🔭 Observatory</b> — a gallery of astrophotography captured through the scope, with filtering, search, a featured hero, and a private admin uploader (photos and video, with thumbnails and big-file support).</p>
+      <p><b>🛰️ Telescope</b> — an operator console that drives a NexStar mount through a small local bridge: alignment assistant, GoTo, manual slew, position readout, and tracking.</p>
+      <p><b>🚀 Missions</b> — a live Artemis II mission tracker with a projected position, trajectory, official NASA feed, timeline, and updates.</p>
+      <p><b>📚 Library</b> — readable reference pages: This Month's Sky (with a live "Tonight's Top Targets" list), the full 110-object Messier Catalog, Observing Guides tuned to this gear, and a Glossary.</p>
+
+      <h2>How it was built</h2>
+      <p>AstroLAB began as a single page lifted out of a larger "HAPPENING NOW" dashboard and was rebuilt from the ground up into its own site. It's deliberately simple under the hood — hand-written HTML, CSS, and vanilla JavaScript with no framework, a shared shell that injects the nav and footer on every page, and one cohesive design system.</p>
+      <p>It runs on <b>Cloudflare Pages</b> (static hosting). The Observatory's uploads, storage, and gallery data are powered by <b>Cloudflare Functions</b> and an <b>R2</b> bucket, with a passphrase-gated admin area. Live data comes straight from public APIs in the browser; the astronomical calendar is proxied through a small Function. The Telescope feature adds a zero-dependency local Node "bridge" that relays the NexStar protocol over TCP to the mount.</p>
+      <p>It was built in phases — foundations, the Observatory and its upload backend, the Library, and the telescope comms — as an evolving personal project, and it keeps growing.</p>
+    </section>
+
+    <!-- RESOURCES -->
+    <h2 class="help-group">🔭 Your telescope (Celestron)</h2>
+    <div class="gl-list">
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.celestron.com/" target="_blank" rel="noopener">Celestron.com ↗</a></div>
+        <div class="gl-def">The manufacturer's site — official manuals, firmware updates, support, and accessories for the NexStar 8SE, SkyPortal WiFi, NexImage 20, and NexYZ.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.celestron.com/blogs/knowledgebase/how-to-determine-which-eyepieces-to-use-with-your-telescope" target="_blank" rel="noopener">Choosing eyepieces ↗</a></div>
+        <div class="gl-def">Celestron knowledge-base guide to matching eyepieces to your telescope — how focal length sets magnification, and which powers suit the Moon, planets, and deep-sky.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.celestron.com/blogs/knowledgebase/what-are-the-sizes-of-collimation-screws-on-current-production-celestron-optical-tubes" target="_blank" rel="noopener">Collimation screw sizes ↗</a></div>
+        <div class="gl-def">Celestron reference identifying the secondary-mirror collimation screws on current optical tubes — handy before you adjust the 8SE's collimation (see the Observing Guides).</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.youtube.com/watch?v=Dp4_TGhU-0w" target="_blank" rel="noopener">Video tutorial ↗</a></div>
+        <div class="gl-def">A video walkthrough relevant to setting up and getting the most out of your telescope.</div>
+      </div>
+    </div>
+
+    <h2 class="help-group">📡 Planning &amp; observing</h2>
+    <div class="gl-list">
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://in-the-sky.org/" target="_blank" rel="noopener">In-The-Sky.org ↗</a></div>
+        <div class="gl-def">A detailed daily sky calendar of conjunctions, oppositions, meteor showers, and "well placed" objects — the live feed behind the Library's This Month's Sky.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://stellarium.org/" target="_blank" rel="noopener">Stellarium ↗</a></div>
+        <div class="gl-def">A free, photorealistic planetarium (desktop and web) for planning sessions — see exactly what's up from your location at any time.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.heavens-above.com/" target="_blank" rel="noopener">Heavens-Above ↗</a></div>
+        <div class="gl-def">Precise predictions for ISS and satellite passes, plus comet and planet visibility for your exact location.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.timeanddate.com/astronomy/" target="_blank" rel="noopener">TimeAndDate Astronomy ↗</a></div>
+        <div class="gl-def">Reliable moon phases, eclipse details, and sun/moon rise-and-set times for any place and date.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://astrospheric.com/" target="_blank" rel="noopener">Astrospheric ↗</a></div>
+        <div class="gl-def">Local astronomy weather forecasts — cloud cover, transparency, and seeing — so you know whether tonight favors planets or deep-sky.</div>
+      </div>
+    </div>
+
+    <h2 class="help-group">🪐 Imaging &amp; processing</h2>
+    <div class="gl-list">
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.autostakkert.com/" target="_blank" rel="noopener">AutoStakkert!3 ↗</a></div>
+        <div class="gl-def">The go-to free tool for stacking the best frames of a planetary or lunar video — the heart of the NexImage 20 "lucky imaging" workflow.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://www.astronomie.be/registax/" target="_blank" rel="noopener">RegiStax 6 ↗</a></div>
+        <div class="gl-def">Free wavelet sharpening — the step that pulls belts, craters, and fine detail out of a stacked planetary image.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://sites.google.com/view/sequator/" target="_blank" rel="noopener">Sequator ↗</a></div>
+        <div class="gl-def">Free stacking for deep-sky and wide-field shots — ideal for combining the short phone frames from the NexYZ rig.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="http://deepskystacker.free.fr/" target="_blank" rel="noopener">DeepSkyStacker ↗</a></div>
+        <div class="gl-def">A long-standing free stacker for deep-sky astrophotography with calibration frames.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term">WinJUPOS</div>
+        <div class="gl-def">Free planetary measurement and de-rotation software — lets you combine several Jupiter or Saturn runs without smearing detail (search "WinJUPOS" to download).</div>
+      </div>
+    </div>
+
+    <h2 class="help-group">🌌 Catalogs &amp; inspiration</h2>
+    <div class="gl-list">
+      <div class="gl-item">
+        <div class="gl-term"><a href="http://www.messier.seds.org/" target="_blank" rel="noopener">SEDS Messier Database ↗</a></div>
+        <div class="gl-def">In-depth pages on every Messier object — the reference linked from this site's Messier Catalog.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://apod.nasa.gov/" target="_blank" rel="noopener">NASA APOD ↗</a></div>
+        <div class="gl-def">Astronomy Picture of the Day — a new image and explanation from a professional astronomer every day since 1995.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://skyandtelescope.org/" target="_blank" rel="noopener">Sky &amp; Telescope ↗</a></div>
+        <div class="gl-def">News, "this week's sky" guides, and how-to articles from one of the longest-running amateur astronomy publications.</div>
+      </div>
+      <div class="gl-item">
+        <div class="gl-term"><a href="https://earthsky.org/tonight/" target="_blank" rel="noopener">EarthSky — Tonight ↗</a></div>
+        <div class="gl-def">A friendly nightly guide to what's worth looking at, in plain language.</div>
+      </div>
+    </div>
+
+    <!-- DATA SOURCES + LEGAL -->
+    <section class="card legal" style="margin-top:32px">
+      <h2>Credits &amp; data sources</h2>
+      <p>AstroLAB stands on a lot of open data and tools: <b>Launch Library 2</b> (The Space Devs) for launches, the <b>Spaceflight News API</b> for headlines, <b>NASA</b> resources for Artemis and imagery, <b>In-The-Sky.org</b> for the astronomical calendar, <b>D3-Celestial</b> for the star chart, and <b>Wikipedia</b> &amp; the <b>SEDS Messier Database</b> for catalog references. Hosting, storage, and serverless functions are provided by <b>Cloudflare</b>. A fuller list lives on the <a href="sources.html">Data Sources</a> page.</p>
+
+      <h2>Disclaimers &amp; legal</h2>
+      <p><b>Personal, educational use.</b> AstroLAB is a personal, non-commercial project, built for one observer's own use and not intended for distribution. Content is provided for general information, education, and stargazing convenience only — not professional, navigational, or safety advice.</p>
+      <p><b>No warranty.</b> Astronomical, mission, and weather data may be delayed, incomplete, or inaccurate. Everything here is provided "as is" and "as available," without guarantees of accuracy, uptime, or fitness for any particular purpose.</p>
+      <p><b>Telescope control &amp; equipment.</b> The Telescope feature commands real hardware. You are responsible for supervising the mount at all times and for any damage to equipment, surroundings, or yourself. Always keep the STOP control within reach, and never leave a slewing telescope unattended.</p>
+      <p><b>⚠️ Solar safety.</b> Never point the telescope at the Sun without a proper full-aperture solar filter fitted over the front. Improper solar observing can cause instant, permanent blindness and damage equipment.</p>
+      <p><b>Trademarks.</b> Celestron, NexStar, StarSense, SkyPortal, NexImage, and NexYZ are trademarks of Celestron, LLC. NASA, Artemis, and related names are property of the U.S. government / NASA. All other product names, logos, trademarks, and data remain the property of their respective owners. AstroLAB is independent and not affiliated with, endorsed by, or sponsored by any of them; references are for identification and educational purposes only.</p>
+      <p><b>Liability.</b> To the maximum extent permitted by law, the operator of this site is not liable for any loss or damage arising from its use or from reliance on its data or controls.</p>
+      <p>See also the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
+    </section>
+  </main>
+
+  <footer id="astro-footer"></footer>
+  <script src="assets/astro-shell.js"></script>
+</body>
+</html>

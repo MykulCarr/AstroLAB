@@ -51,6 +51,7 @@
       <div class="wrap">
         <span>© ${new Date().getFullYear()} AstroLAB — a personal observatory & sky guide</span>
         <span class="links">
+          <a href="help.html">Help &amp; About</a>
           <a href="sources.html">Data Sources</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
