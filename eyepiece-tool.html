@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexStar 8SE — Eyepiece, Barlow &amp; Filter Tool</title>
+<style>
+  :root{
+    --bg:#0a0f1a; --card:#121a33; --card2:#0e1530; --ink:#e8ecf8; --muted:#9fb0d9;
+    --accent:#a78bfa; --good:#7CFC00; --warn:#ffcc66; --bad:#ff6b6b; --line:#243056;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0a0f1a,#0d1521 60%);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,Arial}
+  header{padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,15,26,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:5}
+  h1{font-size:18px;margin:0 0 6px}
+  h2{font-size:15px;margin:0 0 8px}
+  h3{font-size:13px;margin:14px 0 6px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+  .sub{color:var(--muted);font-size:12.5px}
+  main{max-width:1180px;margin:0 auto;padding:18px 20px 80px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+  .scroll{overflow:auto}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+  .pill{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+  .pill b{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+  th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  tbody tr:hover td{background:var(--card2)}
+  .grouphdr td{background:#16224a;color:var(--ink);font-weight:600;border-top:2px solid var(--accent)}
+  .grouphdr:hover td{background:#16224a}
+  .tag{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;display:inline-block}
+  .ok{color:var(--good);border-color:#274b1b}
+  .mid{color:var(--warn);border-color:#5a4a1f}
+  .bad{color:var(--bad);border-color:#5a1f1f}
+  .info{color:var(--accent);border-color:#1f3a5a}
+  .muted{color:var(--muted)}
+  .right{text-align:right}
+  .num{font-variant-numeric:tabular-nums}
+  .controls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:820px){.controls{grid-template-columns:repeat(2,1fr)}}
+  .small{font-size:12px;color:var(--muted)}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .hr{height:1px;background:var(--line);margin:12px 0}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);margin-bottom:6px}
+  .toggle input{width:auto}
+  code{background:var(--card2);padding:1px 6px;border-radius:6px;border:1px solid var(--line);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .catbox{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .catbox h4{margin:0 0 6px;font-size:13px}
+  .catbox p{margin:0;font-size:12.5px;color:var(--muted)}
+  .adv td{opacity:.72}
+  .filtcard{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;border-left-width:4px}
+  .filtcard h4{margin:0 0 4px;font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .filtcard p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex-shrink:0;border:1px solid rgba(255,255,255,.3)}
+  .daytag{font-size:10px;background:#5a4a1f33;color:var(--warn);border:1px solid #5a4a1f;border-radius:4px;padding:1px 5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔭 NexStar 8SE — Eyepiece, Barlow &amp; Filter Tool</h1>
+  <div class="chips">
+    <span class="pill">Aperture <b>203 mm (8″)</b></span>
+    <span class="pill">Focal length <b>2032 mm</b></span>
+    <span class="pill">Native <b>f/10</b></span>
+    <span class="pill">Max useful <b>~406×</b></span>
+  </div>
+</header>
+<main>
+
+  <!-- ========== HOW CELESTRON GROUPS THESE ========== -->
+  <section class="card">
+    <h2>How Celestron groups these accessories</h2>
+    <div class="small">Celestron sells these in four catalogue categories, and each plays a different optical role — so the tool treats them separately, then combines them.</div>
+    <div class="grid" style="margin-top:12px">
+      <div class="catbox">
+        <h4>① Eyepieces</h4>
+        <p>The element you look through; sets the <b>base magnification</b> = scope focal length ÷ eyepiece focal length. Shorter focal length = more power, narrower field. Your Plössls (6–25 mm) and the 4 mm are standard astronomical eyepieces; the 20 mm erecting eyepiece is a terrestrial/daytime piece.</p>
+      </div>
+      <div class="catbox">
+        <h4>② Barlow lenses (factor &gt; 1)</h4>
+        <p>Negative-lens amplifiers in front of the eyepiece that <b>multiply the system focal length</b>. Your 2.3× and 3× Barlows increase magnification, narrow the true field, shrink the exit pupil and slow the f-ratio. They work with <i>any</i> eyepiece.</p>
+      </div>
+      <div class="catbox">
+        <h4>③ Erecting (image-correcting) pieces</h4>
+        <p>Celestron groups these with daytime/terrestrial use. Your 1.5× erecting piece is an <b>erecting Barlow</b> — it both amplifies (1.5×) and flips the image right-way-up, with a small contrast/light cost. The 20 mm erecting eyepiece does the same as an eyepiece.</p>
+      </div>
+      <div class="catbox">
+        <h4>④ Filters</h4>
+        <p>Threaded glass that changes <b>spectral transmission only</b> — no effect on magnification, field or exit pupil. Celestron splits these into <b>Neutral&nbsp;Density / Moon</b> (your ND .9) and <b>colour / planetary</b> (your No. 58, 25, 12, 21, 80A, 56). Matched to the <i>target</i>, not the power — shown in their own panel below.</p>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div class="small">
+      <b>Combining the optics:</b> effective focal length = 2032 mm × Barlow factor (stacked Barlows multiply).
+      <code>mag = effFL ÷ eyepieceFL</code> · <code>true FOV ≈ AFOV ÷ mag</code> · <code>exit pupil = 203 ÷ mag</code> · <code>f-ratio = effFL ÷ 203</code>.
+      Filters leave every one of these unchanged.
+    </div>
+  </section>
+
+  <!-- ========== INVENTORY ========== -->
+  <section class="card">
+    <h2>Your inventory</h2>
+    <div class="small">Toggle any item to include/exclude it from the permutations below.</div>
+
+    <h3>Eyepieces</h3>
+    <div class="scroll">
+      <table><thead><tr><th>Use</th><th>Eyepiece</th><th>Focal length</th><th>AFOV</th><th>Native power</th><th>Notes</th></tr></thead>
+        <tbody id="invEyepieces"></tbody></table>
+    </div>
+
+    <h3>Barlows &amp; erecting pieces (amplifiers)</h3>
+    <div class="scroll">
+      <table><thead><tr><th>Use</th><th>Item</th><th>Type</th><th>Factor</th><th>Effect</th><th>Notes</th></tr></thead>
+        <tbody id="invAmps"></tbody></table>
+    </div>
+
+    <h3>Filters</h3>
+    <div class="scroll">
+      <table><thead><tr><th>Use</th><th>Filter</th><th>Category</th><th>Transmission</th><th>Best targets</th></tr></thead>
+        <tbody id="invFilters"></tbody></table>
+    </div>
+  </section>
+
+  <!-- ========== CONTROLS ========== -->
+  <section class="card">
+    <div class="controls">
+      <div>
+        <label for="scope">Scope</label>
+        <select id="scope" aria-label="Telescope">
+          <option value="2032,203" selected>NexStar 8SE (2032 mm, 203 mm, f/10)</option>
+        </select>
+      </div>
+      <div>
+        <label for="seeing">Seeing (atmosphere)</label>
+        <select id="seeing" aria-label="Atmospheric seeing">
+          <option value="200">Average (~200× ceiling)</option>
+          <option value="300" selected>Good (~300× ceiling)</option>
+          <option value="406">Excellent (~406× ceiling)</option>
+        </select>
+      </div>
+      <div>
+        <label for="sort">Sort permutations by</label>
+        <select id="sort" aria-label="Sort order">
+          <option value="group" selected>Eyepiece (grouped)</option>
+          <option value="magasc">Magnification ↑</option>
+          <option value="magdesc">Magnification ↓</option>
+          <option value="xp">Exit pupil ↓</option>
+        </select>
+      </div>
+      <div>
+        <label>Options</label>
+        <div class="toggle"><input type="checkbox" id="optStack" aria-label="Include stacked Barlows"><span>Include stacked Barlows</span></div>
+        <div class="toggle"><input type="checkbox" id="optHideTooMuch" aria-label="Hide empty-magnification rows"><span>Hide “too much” rows</span></div>
+        <div class="toggle"><input type="checkbox" id="optDay" checked aria-label="Include daytime erecting items"><span>Include daytime/erecting</span></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="pill" id="permCount">Permutations: —</span>
+      <span class="tag ok">Good</span>
+      <span class="tag mid">Borderline</span>
+      <span class="tag bad">Too much</span>
+    </div>
+  </section>
+
+  <!-- ========== PERMUTATIONS ========== -->
+  <section class="card">
+    <h2>All magnification permutations</h2>
+    <div class="small">Every eyepiece × every Barlow/erecting combination on your 8SE.</div>
+    <div class="scroll">
+      <table id="resTable">
+        <thead>
+          <tr>
+            <th>Eyepiece</th><th>Amplifier</th>
+            <th class="right">Mag</th><th class="right">True FOV</th><th class="right">Exit pupil</th><th class="right">f/</th>
+            <th>Optical verdict</th><th>Best for</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== FILTERS (separate panel) ========== -->
+  <section class="card">
+    <h2>Filters — separate panel</h2>
+    <div class="small">Filters don’t change magnification, field or exit pupil. Pick by <b>target</b>, then use any eyepiece/Barlow combo above. Stronger colours dim the view, so favour the brighter combos (larger exit pupil) when stacking a deep colour.</div>
+    <div class="grid" id="filterPanel" style="margin-top:12px"></div>
+  </section>
+
+<script>
+/* ================= Scope ================= */
+let SCOPE = { name:'NexStar 8SE', fl:2032, ap:203 };
+
+/* ================= Inventory (your actual gear) ================= */
+const EYEPIECES = [
+  { id:'e4',   on:true, name:'4 mm',           fl:4,  afov:50, day:false },
+  { id:'e6',   on:true, name:'6 mm Plössl',    fl:6,  afov:52, day:false },
+  { id:'e8',   on:true, name:'8 mm Plössl',    fl:8,  afov:52, day:false },
+  { id:'e13',  on:true, name:'13 mm Plössl',   fl:13, afov:52, day:false },
+  { id:'e17',  on:true, name:'17 mm Plössl',   fl:17, afov:52, day:false },
+  { id:'e25',  on:true, name:'25 mm Plössl',   fl:25, afov:52, day:false },
+  { id:'e20er',on:true, name:'20 mm Erecting', fl:20, afov:40, day:true  },
+];
+
+/* Amplifiers: factor multiplies the scope's focal length. type erecting = daytime. */
+const AMPLIFIERS = [
+  { id:'a15', on:true, type:'erecting', name:'1.5× Erecting', factor:1.5, day:true  },
+  { id:'a23', on:true, type:'barlow',   name:'2.3× Barlow',   factor:2.3, day:false },
+  { id:'a3',  on:true, type:'barlow',   name:'3× Barlow',     factor:3.0, day:false },
+];
+
+/* Filters: optics-neutral. cat = ND or color. trans is rough relative transmission. */
+const FILTERS = [
+  { id:'f_nd',  on:true, cat:'Neutral density', name:'ND .9 Moon',       sw:'#9aa0a6', trans:13, targets:'Moon, bright Venus — tames glare',
+    desc:'Cuts ~87% of light so the bright Moon is comfortable; reveals crater rims, rilles and shadow detail. Use at any power.' },
+  { id:'f_58',  on:true, cat:'Colour',  name:'No. 58 Green',       sw:'#3fa34d', trans:24, targets:'Mars, Jupiter, Saturn, Venus',
+    desc:'Boosts red/orange surface contrast on Mars and Jupiter belt definition; helps Saturn bands and Venus cloud markings. Fairly dark — pair with brighter combos.' },
+  { id:'f_25',  on:true, cat:'Colour',  name:'No. 25 Red',         sw:'#c0392b', trans:14, targets:'Mars, Moon',
+    desc:'Deep red. Dramatically lifts Martian maria and polar caps and fights atmospheric dispersion; sharpens lunar maria contrast. Very dark — needs steady, bright targets.' },
+  { id:'f_12',  on:true, cat:'Colour',  name:'No. 12 Deep Yellow', sw:'#d4b106', trans:74, targets:'Jupiter, Mars, Saturn, Moon',
+    desc:'All-round planetary filter. Enhances Jupiter belts and Martian detail, cuts blue fringing. Bright and easy — a great first colour filter.' },
+  { id:'f_21',  on:true, cat:'Colour',  name:'No. 21 Orange',      sw:'#e67e22', trans:46, targets:'Mars, Jupiter, Saturn',
+    desc:'Stronger than yellow. Excellent Mars surface and polar-cap contrast, strong on Jupiter belts; reduces dispersion.' },
+  { id:'f_80a', on:true, cat:'Colour',  name:'No. 80A Blue',       sw:'#2e86de', trans:30, targets:'Jupiter, Venus, Mars',
+    desc:'Medium blue. Brings out Jupiter’s polar regions and Great Red Spot, Venus cloud patterns and Martian maria; reduces reds/oranges.' },
+  { id:'f_56',  on:true, cat:'Colour',  name:'No. 56 Light Green', sw:'#7fc97f', trans:53, targets:'Mars, Jupiter, Moon',
+    desc:'Brighter, gentler version of the No. 58. Good Martian polar-cap and Jupiter belt contrast while keeping a usable, bright image.' },
+];
+
+/* ================= Helpers ================= */
+const $ = s => document.querySelector(s);
+const fmt = (n,d=0)=> n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+
+const effFL      = f => SCOPE.fl * f;
+const magFor     = (epFL,f)=> effFL(f) / epFL;
+const trueFOV    = (afov,mag)=> afov / mag;
+const exitPupil  = mag => SCOPE.ap / mag;
+const fRatio     = f => effFL(f) / SCOPE.ap;
+
+/* Power set of enabled amplifiers → none, each, and (optionally) stacked. */
+function powerset(arr){ return arr.reduce((acc,x)=>acc.concat(acc.map(s=>[...s,x])),[[]]); }
+
+function ampCombos(includeStacked, includeDay){
+  let enabled = AMPLIFIERS.filter(a=>a.on && (includeDay || !a.day));
+  let sets = powerset(enabled);
+  if(!includeStacked) sets = sets.filter(s=>s.length<=1);
+  return sets.map(set=>({
+    label: set.length ? set.map(a=>a.name).join(' + ') : 'None (1.0×)',
+    factor: set.reduce((p,a)=>p*a.factor,1),
+    stacked: set.length>1,
+    day: set.some(a=>a.day),
+  })).sort((a,b)=>a.factor-b.factor);
+}
+
+/* ================= Verdicts ================= */
+function opticalVerdict(mag, xp, seeingCap){
+  const maxUseful = 2*SCOPE.ap; // ~406×
+  if(mag > maxUseful) return {cls:'bad', text:`Empty magnification (over ~${maxUseful}×)`};
+  if(mag > seeingCap) return {cls:'mid', text:`Above tonight's seeing (~${seeingCap}×)`};
+  if(xp > 7)          return {cls:'mid', text:`Exit pupil ${fmt(xp,1)} mm — aperture under-used`};
+  if(xp < 0.5)        return {cls:'mid', text:`Exit pupil ${fmt(xp,2)} mm — very dim`};
+  return {cls:'ok', text:'Good — within useful limits'};
+}
+function bestFor(xp){
+  if(xp >= 4)   return 'Rich-field sweeping, large/faint DSOs';
+  if(xp >= 2)   return 'Deep-sky: clusters, nebulae, galaxies';
+  if(xp >= 1)   return 'Bright DSOs, double stars, lunar fields';
+  if(xp >= 0.5) return 'Planets, lunar detail';
+  return 'Beyond useful magnification';
+}
+
+/* ================= Render inventory ================= */
+function renderInventory(){
+  $('#invEyepieces').innerHTML = EYEPIECES.map(ep=>{
+    const m = magFor(ep.fl,1);
+    const note = ep.day ? 'Erect image — daytime/terrestrial'
+      : ep.fl>=20 ? 'Widest field, lowest power — find target first'
+      : ep.fl>=13 ? 'Mid power — deep-sky workhorse'
+      : ep.fl>=8  ? 'High power — planets & Moon'
+      : 'Very high power — needs steady air';
+    return `<tr>
+      <td><input type="checkbox" data-grp="ep" data-id="${ep.id}" ${ep.on?'checked':''} aria-label="Use ${ep.name}"></td>
+      <td>${ep.name}${ep.day?' <span class="daytag">day</span>':''}</td>
+      <td class="num">${ep.fl} mm</td><td class="num">${ep.afov}°</td>
+      <td class="num">${fmt(m)}×</td><td class="small">${note}</td></tr>`;
+  }).join('');
+
+  $('#invAmps').innerHTML = AMPLIFIERS.map(a=>{
+    const effect = `↑ power, ↓ field, f/${fmt(fRatio(a.factor),1)}`;
+    const note = a.type==='erecting' ? 'Amplifies and flips image upright' : 'Multiplies any eyepiece';
+    return `<tr>
+      <td><input type="checkbox" data-grp="amp" data-id="${a.id}" ${a.on?'checked':''} aria-label="Use ${a.name}"></td>
+      <td>${a.name}${a.day?' <span class="daytag">day</span>':''}</td>
+      <td>${a.type}</td><td class="num">${a.factor}×</td>
+      <td class="small">${effect}</td><td class="small">${note}</td></tr>`;
+  }).join('');
+
+  $('#invFilters').innerHTML = FILTERS.map(f=>`<tr>
+      <td><input type="checkbox" data-grp="filter" data-id="${f.id}" ${f.on?'checked':''} aria-label="Use ${f.name}"></td>
+      <td><span class="dot" style="background:${f.sw}"></span> ${f.name}</td>
+      <td>${f.cat}</td><td class="num">~${f.trans}%</td><td class="small">${f.targets}</td></tr>`).join('');
+}
+
+/* ================= Build permutations ================= */
+function buildRows(){
+  const includeStacked = $('#optStack').checked;
+  const includeDay     = $('#optDay').checked;
+  const seeingCap      = parseFloat($('#seeing').value);
+  const hideTooMuch    = $('#optHideTooMuch').checked;
+
+  const eps    = EYEPIECES.filter(e=>e.on && (includeDay || !e.day));
+  const combos = ampCombos(includeStacked, includeDay);
+
+  const rows = [];
+  eps.forEach(ep=>{
+    combos.forEach(c=>{
+      const mag  = magFor(ep.fl, c.factor);
+      const xp   = exitPupil(mag);
+      const ov   = opticalVerdict(mag, xp, seeingCap);
+      if(hideTooMuch && ov.cls==='bad') return;
+      rows.push({ ep, combo:c, mag, tfov:trueFOV(ep.afov,mag), xp, fr:fRatio(c.factor), ov });
+    });
+  });
+  return rows;
+}
+
+/* ================= Render results ================= */
+function render(){
+  const rows = buildRows();
+  $('#permCount').textContent = `Permutations: ${rows.length}`;
+  const tb = $('#resTable tbody');
+  tb.innerHTML = '';
+  const sort = $('#sort').value;
+
+  if(sort==='group'){
+    EYEPIECES.filter(e=>e.on).forEach(ep=>{
+      const grp = rows.filter(r=>r.ep.id===ep.id);
+      if(!grp.length) return;
+      const hdr = document.createElement('tr');
+      hdr.className='grouphdr';
+      hdr.innerHTML = `<td colspan="8">${ep.name} · ${ep.fl} mm · ${ep.afov}° AFOV · native ${fmt(magFor(ep.fl,1))}×</td>`;
+      tb.appendChild(hdr);
+      grp.forEach(r=>tb.appendChild(rowEl(r)));
+    });
+  } else {
+    rows.slice().sort((a,b)=>
+      sort==='magasc' ? a.mag-b.mag :
+      sort==='magdesc'? b.mag-a.mag :
+      sort==='xp'     ? b.xp-a.xp : 0
+    ).forEach(r=>tb.appendChild(rowEl(r)));
+  }
+}
+
+function rowEl(r){
+  const tr = document.createElement('tr');
+  if(r.combo.stacked) tr.className='adv';
+  const amp = r.combo.label
+    + (r.combo.stacked ? ' <span class="tag mid">stacked</span>' : '')
+    + (r.combo.day ? ' <span class="daytag">day</span>' : '');
+  tr.innerHTML = `
+    <td>${r.ep.name}</td>
+    <td>${amp}</td>
+    <td class="right num">${fmt(r.mag)}×</td>
+    <td class="right num">${fmt(r.tfov,2)}°</td>
+    <td class="right num">${fmt(r.xp,2)} mm</td>
+    <td class="right num">${fmt(r.fr,1)}</td>
+    <td><span class="tag ${r.ov.cls}">${r.ov.text}</span></td>
+    <td class="small">${bestFor(r.xp)}</td>`;
+  return tr;
+}
+
+/* ================= Render filter panel ================= */
+function renderFilters(){
+  $('#filterPanel').innerHTML = FILTERS.filter(f=>f.on).map(f=>`
+    <div class="filtcard" style="border-left-color:${f.sw}">
+      <h4><span class="dot" style="background:${f.sw}"></span>${f.name}
+        <span class="tag info">${f.cat}</span></h4>
+      <div class="small">~${f.trans}% transmission · ${f.targets}</div>
+      <p>${f.desc}</p>
+    </div>`).join('') || '<div class="small">No filters selected.</div>';
+}
+
+/* ================= Events ================= */
+function wire(){
+  ['#seeing','#sort','#optStack','#optHideTooMuch','#optDay'].forEach(s=>$(s).addEventListener('change', render));
+  document.querySelectorAll('input[type=checkbox][data-grp]').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      const {grp,id} = e.target.dataset;
+      const list = grp==='ep'?EYEPIECES : grp==='amp'?AMPLIFIERS : FILTERS;
+      const it = list.find(x=>x.id===id);
+      if(it){ it.on = e.target.checked; render(); renderFilters(); }
+    });
+  });
+}
+
+/* ================= Init ================= */
+renderInventory();
+wire();
+render();
+renderFilters();
+</script>
+</body>
+</html>

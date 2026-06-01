@@ -157,6 +157,8 @@ a.lib-card:hover { transform: translateY(-3px); border-color: var(--border-2); b
 .guide-body li { margin-bottom: 6px; }
 .guide-body b { color: var(--text); }
 .guide-body em { color: var(--accent-2); font-style: normal; }
+.guide-body a { color: var(--accent-2); }
+.guide-body a:hover { text-decoration: underline; }
 .guide-tip { background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.3); border-radius: 10px; padding: 11px 14px; font-size: 13.5px; color: var(--muted); margin: 14px 0 4px; }
 .guide-tip b { color: var(--cool); }
 .guide-warn { background: rgba(251,146,60,.1); border: 1px solid rgba(251,146,60,.4); border-radius: 10px; padding: 11px 14px; font-size: 13.5px; color: var(--muted); margin: 14px 0; }

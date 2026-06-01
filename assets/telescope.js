@@ -142,6 +142,22 @@
     catch { el.textContent = "Sync failed."; }
   }
 
+  // Eyepiece/Barlow/filter tool — opens a self-contained helper in a modal.
+  // The iframe src is set on first open so the tool only loads when needed.
+  function wireEyepieceTool() {
+    const dlg = $("#telEyepieceModal");
+    const frame = $("#telEyepieceFrame");
+    const openBtn = $("#telEyepieceOpen");
+    if (!dlg || !frame || !openBtn || typeof dlg.showModal !== "function") return;
+    openBtn.addEventListener("click", () => {
+      if (!frame.src) frame.src = "eyepiece-tool.html";
+      dlg.showModal();
+    });
+    $("#telEyepieceClose").addEventListener("click", () => dlg.close());
+    // Click on the backdrop (outside the dialog box) closes it.
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  }
+
   function boot() {
     $("#telTarget").innerHTML = TARGETS.map(([name, raH, dec], i) => `<option value="${i}">${name}</option>`).join("");
     $("#telConnect").addEventListener("click", connect);
@@ -161,6 +177,7 @@
     $("#telSiteManual").addEventListener("click", () => sendSite(parseFloat($("#telLat").value), parseFloat($("#telLon").value)));
     $("#telAlignGoto").addEventListener("click", () => { const s = ALIGN_STARS[Number($("#telAlignStar").value)]; if (s) gotoEq(s[1] * 15, s[2]); });
     $("#telAlignSync").addEventListener("click", alignSync);
+    wireEyepieceTool();
     // auto-try the default localhost bridge
     connect();
   }
