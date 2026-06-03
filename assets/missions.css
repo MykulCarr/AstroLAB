@@ -13,6 +13,7 @@
 .badge.complete { background: #0f766e; color: #fff; }
 .badge.profile { background: #475569; color: #fff; }
 .badge.watch { background: #f97316; color: #1f2937; }
+.badge.lost, .badge.profile.lost { background: #7f1d1d; color: #fecaca; }
 
 /* ============================================================
    Banner
@@ -173,3 +174,67 @@
 .mission-meta-row { color: var(--faint); font-size: 12px; margin: 2px 0 12px; }
 .mission-soon-note { color: var(--muted); font-size: 14px; margin: 0; padding: 6px 0 10px; }
 .missions-more-head { font-size: 14px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); margin: 26px 0 12px; font-weight: 700; }
+
+/* ============================================================
+   Mission catalogue — filter tabs + story cards (data-driven)
+   ============================================================ */
+.missions-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.mission-tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s; }
+.mission-tab:hover { background: var(--panel-2); color: var(--text); }
+.mission-tab.active { background: rgba(139,92,246,.18); border-color: var(--border-2); color: var(--text); }
+.mission-tab .n { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(148,163,184,.18); color: var(--muted); }
+.mission-tab.active .n { background: rgba(139,92,246,.32); color: #fff; }
+
+/* crewed / uncrewed tag in the summary row */
+.mission-type { flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); margin-right: 6px; }
+.mission-type.is-crewed { color: #fbbf24; border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.08); }
+.mission-type.is-robotic { color: #60a5fa; border-color: rgba(96,165,250,.4); background: rgba(96,165,250,.08); }
+
+/* story header */
+.mission-overline { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); margin: 2px 0 10px; }
+.story-lead { font-size: 16px; line-height: 1.55; color: var(--text); margin: 0 0 18px; font-weight: 500; max-width: 72ch; }
+
+/* two-column story layout */
+.story-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+.story-main { display: grid; gap: 14px; }
+.story-side { display: grid; gap: 12px; }
+.story-h { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 0 0 14px; font-weight: 700; }
+
+/* narrative beats (vertical timeline) */
+.story-beats { display: grid; gap: 0; }
+.story-beat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding-bottom: 18px; position: relative; }
+.story-beat:last-child { padding-bottom: 0; }
+.beat-dot { width: 13px; height: 13px; border-radius: 50%; margin-top: 4px; background: var(--panel); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(139,92,246,.12); z-index: 1; }
+.story-beat:not(:last-child)::before { content: ""; position: absolute; left: 6px; top: 18px; bottom: 0; width: 2px; background: linear-gradient(var(--border-2), transparent); }
+.beat-head { font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+.beat-date { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .4px; color: #c4b5fd; background: rgba(139,92,246,.16); padding: 1px 7px; border-radius: 6px; margin-right: 8px; vertical-align: middle; }
+.beat-body p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+
+/* story cards (firsts / challenges / legacy / stats / crew / links) */
+.story-card { border: 1px solid var(--border); border-radius: 14px; background: var(--panel-2); padding: 14px; }
+.story-card-h { font-size: 11px; text-transform: uppercase; letter-spacing: .55px; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
+.story-ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.story-ul li { position: relative; padding-left: 20px; font-size: 13px; line-height: 1.5; color: var(--text); }
+.story-ul li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); background: var(--accent); }
+.story-card.is-first .story-ul li::before { background: #fbbf24; }
+.story-card.is-legacy .story-ul li::before { background: #34d399; }
+.story-card.is-challenge { border-color: rgba(249,115,22,.28); background: linear-gradient(180deg, rgba(249,115,22,.06), transparent), var(--panel-2); }
+.story-card.is-challenge .story-ul li::before { background: #f97316; }
+
+.mission-crew { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mission-crew li { display: flex; flex-direction: column; gap: 1px; }
+.mission-crew strong { font-size: 14px; }
+.mission-crew span { font-size: 12px; color: var(--muted); }
+.mission-links { display: grid; gap: 8px; }
+
+/* live tracker module (Artemis II) appended below the story */
+.mission-tracker { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.mission-tracker-head { display: flex; align-items: center; gap: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
+
+/* interest-group section headers (shown in the "All missions" view) */
+.missions-group-head { display: flex; align-items: center; gap: 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .8px; color: var(--faint); font-weight: 700; margin: 26px 0 12px; }
+.missions-group-head:first-child { margin-top: 6px; }
+.missions-group-head::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.missions-group-count { flex: 0 0 auto; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: rgba(148,163,184,.18); color: var(--muted); letter-spacing: 0; }
+
+@media (max-width: 900px) { .story-grid { grid-template-columns: 1fr; } }

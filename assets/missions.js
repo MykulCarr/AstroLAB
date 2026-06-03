@@ -21,7 +21,7 @@
     vehicle: "SLS Block 1 + Orion",
     launchSite: "Kennedy Space Center LC-39B",
     launchTime: "2026-04-01T22:35:00Z",
-    durationDays: 10,
+    durationDays: 9,
     meanEarthMoonDistanceMi: 238855,
     lunarFlybyAltitudeMi: [3000, 9000],
     officialImage: "https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020412/Artemis-II-Trajectory-Thumbnail_Small.jpg",
@@ -523,11 +523,272 @@
   }
 
   // ============================================================
+  // Data-driven mission catalogue (story cards)
+  // ============================================================
+  const esc = escapeHtml;
+
+  // The live Artemis II telemetry block. Kept identical (same element IDs) so
+  // the tracker engine above drives it unchanged — it is just injected from
+  // here instead of living in the static HTML, and only for the mission that
+  // opts in via tracker: "artemis2".
+  function artemisTrackerSection() {
+    return `
+      <section class="mission-tracker">
+        <div class="mission-tracker-head"><span class="badge active-mission">LIVE</span> Live mission tracker</div>
+        <div class="mission-meta-row"><span id="artemisMeta">Official NASA feed • 15m refresh</span></div>
+
+        <div class="artemis-banner">
+          <div class="artemis-banner-copy">
+            <div>
+              <div class="artemis-banner-title" id="artemisStatusHeadline">Loading Artemis II mission tracker…</div>
+              <div class="artemis-banner-note" id="artemisStatusNote">Projected position updates every minute from mission elapsed time. External updates refresh every 15 minutes.</div>
+            </div>
+          </div>
+          <div class="artemis-banner-meta">
+            <div class="artemis-banner-label">Last mission feed update</div>
+            <div id="artemisLastUpdated">—</div>
+          </div>
+        </div>
+
+        <div class="artemis-event-strip-shell"><div class="artemis-event-strip" id="artemisEventStrip"></div></div>
+        <div class="artemis-phase-chips" id="artemisPhaseChips"></div>
+
+        <div class="artemis-layout">
+          <div class="artemis-column">
+            <section class="artemis-panel">
+              <div class="artemis-panel-head">
+                <span>Projected Flight Path</span>
+                <div class="artemis-panel-links">
+                  <a class="btn small" id="artemisEyesLink" href="https://eyes.nasa.gov/apps/solar-system/#/sc_artemis_2?lighting=flood&surfaceMapTiling=true" target="_blank" rel="noopener">NASA Eyes</a>
+                  <a class="btn small" id="artemisPathLink" href="https://svs.gsfc.nasa.gov/20412/" target="_blank" rel="noopener">Flight Path</a>
+                  <a class="btn small" id="artemisTrackLink" href="https://www.nasa.gov/missions/artemis-ii/arow/" target="_blank" rel="noopener">Track Orion</a>
+                </div>
+              </div>
+              <div class="artemis-trajectory-stage">
+                <div id="artemisTrajectoryGraphic" class="artemis-trajectory-graphic" aria-live="polite"></div>
+              </div>
+              <div class="artemis-reference-card">
+                <img id="artemisReferenceImage" src="https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020412/Artemis-II-Trajectory-Thumbnail_Small.jpg" alt="NASA Artemis II nominal mission flight path illustration" loading="lazy" />
+                <div>
+                  <div class="artemis-reference-kicker">Official NASA reference</div>
+                  <div class="artemis-reference-title">Earth orbits, translunar injection, lunar flyby, Earth return</div>
+                  <div class="artemis-reference-note">The marker in the tracker above is a projected live position based on NASA's published 10-day Artemis II profile and the mission clock.</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="artemis-panel artemis-command-panel">
+              <div class="artemis-panel-head">
+                <span>Mission Control Feed</span>
+                <span class="meta" id="artemisCommandMeta">Official video</span>
+              </div>
+              <div class="artemis-video-frame">
+                <video id="artemisFlightVideo" controls muted preload="metadata" poster="https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020412/Artemis-II-Trajectory-Thumbnail_Small.jpg">
+                  <source src="https://svs.gsfc.nasa.gov/vis/a020000/a020400/a020412/jsc2025m000169_Artemis_II_Mission_Map_720.mp4" type="video/mp4" />
+                </video>
+                <div class="artemis-video-caption">NASA SVS mission path animation. The scrubber below stays synchronized to the live projected mission fraction and can be dragged to preview other phases.</div>
+              </div>
+              <div class="artemis-scrubber-wrap">
+                <div class="artemis-scrubber-top">
+                  <span>Mission progress scrubber</span>
+                  <span class="artemis-scrubber-meta" id="artemisScrubberMeta">Live mission clock</span>
+                </div>
+                <input id="artemisProgressScrubber" class="artemis-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Artemis II mission progress scrubber" />
+                <div class="artemis-scrubber-labels">
+                  <span>Launch</span><span>Earth orbit</span><span>Lunar flyby</span><span>Return</span><span>Splashdown</span>
+                </div>
+              </div>
+              <div class="artemis-command-links">
+                <a class="artemis-command-link" id="artemisMissionLink" href="https://www.nasa.gov/mission/artemis-ii/" target="_blank" rel="noopener">
+                  <strong>Mission page</strong>
+                  <span>Official NASA Artemis II overview and multimedia</span>
+                </a>
+                <a class="artemis-command-link" id="artemisCoverageLink" href="https://www.nasa.gov/missions/artemis/artemis-2/nasa-sets-coverage-for-artemis-ii-moon-mission/" target="_blank" rel="noopener">
+                  <strong>Coverage schedule</strong>
+                  <span>Launch, downlinks, lunar flyby, and splashdown coverage plan</span>
+                </a>
+              </div>
+            </section>
+          </div>
+
+          <div class="artemis-column">
+            <section class="artemis-panel">
+              <div class="artemis-panel-head"><span>Mission Updates</span><span class="meta" id="artemisUpdatesMeta">Official NASA + external</span></div>
+              <div id="artemisUpdates" class="artemis-updates"></div>
+            </section>
+            <section class="artemis-panel">
+              <div class="artemis-panel-head"><span>Trajectory Stats</span><span class="meta" id="artemisPhaseMeta">Loading</span></div>
+              <div id="artemisStats" class="artemis-stats-grid"></div>
+            </section>
+            <section class="artemis-panel">
+              <div class="artemis-panel-head"><span>Mission Timeline</span><span class="meta">Nominal</span></div>
+              <div id="artemisTimeline" class="artemis-timeline"></div>
+            </section>
+            <section class="artemis-panel">
+              <div class="artemis-panel-head"><span>Watch Items</span><span class="meta">Flight notes</span></div>
+              <div id="artemisAlerts" class="artemis-alerts"></div>
+            </section>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function listCard(fallbackTitle, block, cls) {
+    if (!block || !Array.isArray(block.items) || !block.items.length) return "";
+    const head = block.heading || fallbackTitle;
+    return `
+      <section class="story-card ${cls}">
+        <h4 class="story-card-h">${esc(head)}</h4>
+        <ul class="story-ul">${block.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+      </section>`;
+  }
+
+  function missionStoryHTML(m) {
+    const overline = [m.crewed ? "Crewed" : "Uncrewed", m.operator || m.agency, m.vehicle, m.when]
+      .filter(Boolean).map(esc).join(" &middot; ");
+
+    // A stub entry (title + date only) renders a clean placeholder.
+    const hasDetail = (m.story && m.story.length) || m.firsts || m.challenges || m.legacy ||
+      (m.stats && m.stats.length) || (m.crew && m.crew.length) || (m.links && m.links.length);
+    if (!m.significance && !hasDetail) {
+      return `<div class="mission-overline">${overline}</div>
+        <p class="mission-soon-note">Full mission story coming soon.</p>`;
+    }
+    const lead = m.significance ? `<p class="story-lead">${esc(m.significance)}</p>` : "";
+    if (!hasDetail) return `<div class="mission-overline">${overline}</div>${lead}`;
+
+    const beats = (m.story || []).map((b) => `
+      <div class="story-beat">
+        <span class="beat-dot" aria-hidden="true"></span>
+        <div class="beat-body">
+          <div class="beat-head">${b.date ? `<span class="beat-date">${esc(b.date)}</span>` : ""}${esc(b.heading)}</div>
+          <p>${esc(b.body)}</p>
+        </div>
+      </div>`).join("");
+    const stats = (m.stats || []).map((s) => `
+      <div class="artemis-stat">
+        <div class="artemis-stat-label">${esc(s.label)}</div>
+        <div class="artemis-stat-value">${esc(s.value)}</div>
+        ${s.note ? `<div class="artemis-stat-note">${esc(s.note)}</div>` : ""}
+      </div>`).join("");
+    const crew = (m.crew || []).map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.role)}</span></li>`).join("");
+    const links = (m.links || []).map((l) => `
+      <a class="artemis-command-link" href="${esc(l.url)}" target="_blank" rel="noopener">
+        <strong>${esc(l.label)}</strong>${l.note ? `<span>${esc(l.note)}</span>` : ""}
+      </a>`).join("");
+
+    return `
+      <div class="mission-overline">${overline}</div>
+      ${lead}
+      <div class="story-grid">
+        <div class="story-main">
+          ${beats ? `<section class="story-section"><h3 class="story-h">The story</h3><div class="story-beats">${beats}</div></section>` : ""}
+          ${listCard("Challenges faced", m.challenges, "is-challenge")}
+        </div>
+        <aside class="story-side">
+          ${listCard("Accomplishments &amp; firsts", m.firsts, "is-first")}
+          ${listCard("Key takeaways &amp; legacy", m.legacy, "is-legacy")}
+          ${stats ? `<section class="story-card"><h4 class="story-card-h">By the numbers</h4><div class="artemis-stats-grid">${stats}</div></section>` : ""}
+          ${crew ? `<section class="story-card"><h4 class="story-card-h">Crew</h4><ul class="mission-crew">${crew}</ul></section>` : ""}
+          ${links ? `<section class="story-card"><h4 class="story-card-h">Explore</h4><div class="mission-links">${links}</div></section>` : ""}
+        </aside>
+      </div>`;
+  }
+
+  function missionCardHTML(m) {
+    return `
+      <section class="mission" id="${esc(m.id)}" data-crewed="${m.crewed ? "1" : "0"}">
+        <details class="mission-details">
+          <summary class="mission-summary">
+            <span class="mission-emoji" aria-hidden="true">${m.emoji || "🚀"}</span>
+            <div class="mission-id">
+              <div class="mission-name">${esc(m.name)}</div>
+              <div class="mission-tagline">${esc(m.tagline || "")}</div>
+            </div>
+            <span class="mission-type ${m.crewed ? "is-crewed" : "is-robotic"}">${m.crewed ? "Crewed" : "Uncrewed"}</span>
+            <span class="badge ${esc(m.status?.cls || "profile")}">${esc(m.status?.label || "")}</span>
+            <span class="mission-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="mission-body">
+            ${missionStoryHTML(m)}
+            ${m.tracker === "artemis2" ? artemisTrackerSection() : ""}
+          </div>
+        </details>
+      </section>`;
+  }
+
+  // ============================================================
+  // Filter + render — grouped by interest (nation / company)
+  // ============================================================
+  const GROUPS = [["nasa", "NASA"], ["intl", "International"], ["commercial", "Commercial"]];
+  const GROUP_LABEL = Object.fromEntries(GROUPS);
+  let missionFilter = "all";
+
+  // Order within a group: still-flying / upcoming missions first ("live"),
+  // then completed/lost missions in chronological order. Year is read from the
+  // `when` string, so entries can be authored in any order in the data file.
+  const missionYear = (m) => { const t = String(m.when || "").match(/\d{4}/); return t ? +t[0] : 9999; };
+  const isLive = (m) => m.status && m.status.cls !== "complete" && m.status.cls !== "lost";
+  const sortMissions = (list) => list.slice().sort((a, b) => (isLive(b) - isLive(a)) || (missionYear(a) - missionYear(b)));
+
+  function renderFilterTabs() {
+    const mount = $("#missionsFilter");
+    if (!mount) return;
+    const all = window.ASTRO_MISSIONS || [];
+    const count = (k) => (k === "all" ? all.length : all.filter((m) => m.group === k).length);
+    const tabs = [["all", "All missions"], ...GROUPS].filter(([k]) => k === "all" || count(k) > 0);
+    mount.innerHTML = tabs
+      .map(([k, label]) => `<button type="button" class="mission-tab ${k === missionFilter ? "active" : ""}" data-filter="${k}">${label}<span class="n">${count(k)}</span></button>`)
+      .join("");
+  }
+
+  function hydrateArtemisIfPresent() {
+    if (!$("#artemisTrajectoryGraphic")) return;
+    initArtemisControls();
+    if (artemisTrackerData) renderArtemisTracker(artemisTrackerData);
+    else loadArtemisTracker();
+  }
+
+  // Render the list, with group section headers when viewing "All".
+  function renderMissions() {
+    const mount = $("#missionsList");
+    if (!mount) return;
+    const all = window.ASTRO_MISSIONS || [];
+    const list = missionFilter === "all" ? all : all.filter((m) => m.group === missionFilter);
+    if (!list.length) {
+      mount.innerHTML = `<p class="mission-soon-note">No missions in this group yet.</p>`;
+      return;
+    }
+    let html = "";
+    if (missionFilter === "all") {
+      const order = [...GROUPS.map(([k]) => k), "other"];
+      for (const key of order) {
+        const sub = sortMissions(list.filter((m) => (GROUP_LABEL[m.group] ? m.group : "other") === key));
+        if (!sub.length) continue;
+        html += `<h2 class="missions-group-head">${esc(GROUP_LABEL[key] || "Other")}<span class="missions-group-count">${sub.length}</span></h2>`;
+        html += sub.map(missionCardHTML).join("");
+      }
+    } else {
+      html = sortMissions(list).map(missionCardHTML).join("");
+    }
+    mount.innerHTML = html;
+    hydrateArtemisIfPresent();
+  }
+
+  // ============================================================
   // Boot
   // ============================================================
   function boot() {
-    initArtemisControls();
-    loadArtemisTracker();
+    renderFilterTabs();
+    renderMissions();
+    const filterBar = $("#missionsFilter");
+    if (filterBar) filterBar.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".mission-tab");
+      if (!btn || btn.dataset.filter === missionFilter) return;
+      missionFilter = btn.dataset.filter;
+      renderFilterTabs();
+      renderMissions();
+    });
     setInterval(() => renderArtemisTracker(artemisTrackerData || { articles: [], watchItems: [], fetchedAt: 0 }), 60 * 1000);
     setInterval(() => loadArtemisTracker(true), CACHE.artemis.ttlMs);
   }
