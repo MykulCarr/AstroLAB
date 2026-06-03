@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Impacts — AstroLAB</title>
+  <meta name="description"
+    content="Meteorites, craters and airbursts that have struck Earth — from the Chicxulub dinosaur-killer and Tunguska to Chelyabinsk and recent witnessed falls — plus a live feed of fireball/bolide atmospheric impacts from NASA/JPL CNEOS." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/impacts.css" />
+</head>
+
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <section class="page-title">
+      <h1>☄️ Impacts</h1>
+      <p class="imp-intro">When the solar system comes to us. A guide to the meteorites, craters and airbursts that have
+        struck Earth — from world-changing ancient impacts to recent witnessed falls — and the science that reads their
+        stories. Below, a live feed of the latest fireballs detected entering the atmosphere.</p>
+    </section>
+
+    <div class="imp-stats" id="impStats"></div>
+
+    <div class="imp-toolbar">
+      <input id="impSearch" class="imp-search" type="search"
+        placeholder="Search by name, place, type, or detail…" aria-label="Search impacts" />
+      <select id="impSort" class="imp-sort" aria-label="Sort impacts">
+        <option value="recent">Sort: most recent first</option>
+        <option value="oldest">Sort: deep-time first</option>
+        <option value="name">Sort: name A–Z</option>
+        <option value="cat">Sort: by category</option>
+      </select>
+    </div>
+
+    <div class="imp-filter-row" id="impFilter"></div>
+    <div class="imp-filter-row"><span class="imp-count" id="impCount"></span></div>
+
+    <div class="imp-grid" id="impGrid">
+      <div class="imp-err">Loading impact catalogue…</div>
+    </div>
+
+    <!-- Live fireball / bolide feed -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Recent fireballs &amp; bolides</h2>
+        <div class="sw-controls" style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <label for="impFbSort" class="meta">Sort</label>
+          <select id="impFbSort" class="imp-sort" aria-label="Sort fireballs">
+            <option value="-date">Most recent</option>
+            <option value="-impact-e">Most energetic</option>
+          </select>
+        </div>
+      </div>
+      <p class="imp-intro" style="margin:0 0 14px">Bright meteors (bolides) detected entering the atmosphere by U.S.
+        Government sensors, reported by NASA/JPL CNEOS. Impact energy is in kilotons of TNT — for scale, the Hiroshima
+        bomb was ~15 kt and the Chelyabinsk airburst ~500 kt.</p>
+      <div id="impFireballs"><div class="imp-err">Loading recent fireballs…</div></div>
+    </section>
+
+    <!-- Studies & further reading -->
+    <section class="section">
+      <div class="section-head"><h2>Studies &amp; further reading</h2></div>
+      <div class="imp-read">
+        <a href="https://www.lpi.usra.edu/meteor/metbull.php" target="_blank" rel="noopener">
+          <div class="t">Meteoritical Bulletin Database</div>
+          <div class="s">The official catalogue of all ~80,000 classified meteorites, maintained by the Meteoritical Society.</div></a>
+        <a href="https://www.passc.net/EarthImpactDatabase/New%20website_05-2018/Index.html" target="_blank" rel="noopener">
+          <div class="t">Earth Impact Database</div>
+          <div class="s">The reference list of ~190 confirmed terrestrial impact structures, with size and age data.</div></a>
+        <a href="https://cneos.jpl.nasa.gov/fireballs/" target="_blank" rel="noopener">
+          <div class="t">CNEOS Fireballs &amp; Bolides</div>
+          <div class="s">NASA/JPL's running log of atmospheric impact events — the source of the live feed above.</div></a>
+        <a href="https://www.lpi.usra.edu/" target="_blank" rel="noopener">
+          <div class="t">Lunar &amp; Planetary Institute</div>
+          <div class="s">Research and education on impact cratering, planetary geology and sample science.</div></a>
+        <a href="https://www.nhm.ac.uk/discover/what-are-meteorites.html" target="_blank" rel="noopener">
+          <div class="t">Natural History Museum — Meteorites</div>
+          <div class="s">Accessible explainers on meteorite types, falls and what they tell us about the solar system.</div></a>
+        <a href="https://en.wikipedia.org/wiki/Impact_event" target="_blank" rel="noopener">
+          <div class="t">Impact events (overview)</div>
+          <div class="s">Background on impact frequency, effects and planetary-defense context.</div></a>
+      </div>
+    </section>
+
+    <p class="imp-sources">
+      Historical entries are a curated overview for orientation — follow each link for authoritative detail. Recent
+      fireball data: <a href="https://cneos.jpl.nasa.gov/fireballs/" target="_blank" rel="noopener">NASA/JPL CNEOS</a>.
+      Energies and sizes for ancient events are best estimates from the scientific literature.
+    </p>
+  </main>
+
+  <footer id="astro-footer"></footer>
+
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/impacts.js"></script>
+</body>
+
+</html>

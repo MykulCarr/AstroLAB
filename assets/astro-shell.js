@@ -6,6 +6,7 @@
   const NAV = [
     { key: "index",       href: "index.html",       label: "Home",        ico: "🏠" },
     { key: "spaceweather",href: "spaceweather.html",label: "Space Weather", ico: "☀️" },
+    { key: "impacts",     href: "impacts.html",     label: "Impacts",     ico: "☄️" },
     { key: "sky",         href: "sky.html",         label: "The Sky",     ico: "🌌" },
     { key: "observatory", href: "observatory.html", label: "Observatory", ico: "🔭" },
     { key: "telescope",   href: "telescope.html",   label: "Telescope",   ico: "🛰️" },

@@ -5,6 +5,7 @@ const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/spaceweather.html',
+  '/impacts.html',
   '/sky.html',
   '/observatory.html',
   '/currents.html',
