@@ -29,6 +29,11 @@
 
 /* ---- event cards ---- */
 .imp-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); margin-top: 4px; }
+.imp-expand { display: flex; justify-content: center; margin-top: 14px; }
+.imp-expand:empty { display: none; }
+.imp-expand-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; font-size: 13px; font-weight: 600; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; transition: background .15s, border-color .15s; }
+.imp-expand-btn:hover { background: var(--panel-2, rgba(255,255,255,.04)); border-color: var(--cool); }
+.imp-expand-btn .caret { color: var(--cool); font-size: 11px; }
 .imp-card { display: flex; flex-direction: column; position: relative; overflow: hidden; }
 .imp-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--cat, var(--accent)); }
 .imp-card { padding-left: 20px; }

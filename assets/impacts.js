@@ -98,7 +98,8 @@
       desc: "A meteorite blasted off Mars and found in Antarctica that made global headlines in 1996 when NASA scientists reported possible microfossils — claims now widely doubted, but which helped launch modern astrobiology." },
   ];
 
-  let activeCat = "all", query = "", sortBy = "recent";
+  let activeCat = "all", query = "", sortBy = "recent", expanded = false;
+  const COLLAPSE_ROWS = 3;  // rows of tiles shown before the "show all" expander
 
   /* ---- stats ---- */
   function renderStats() {
@@ -122,7 +123,7 @@
       chip("all", "All", EVENTS.length, activeCat === "all") +
       CATS.map(([id, label]) => chip(id, label, counts[id] || 0, activeCat === id)).join("");
     $("#impFilter").querySelectorAll(".imp-chip").forEach((b) =>
-      b.addEventListener("click", () => { activeCat = b.dataset.cat; renderChips(); renderGrid(); }));
+      b.addEventListener("click", () => { activeCat = b.dataset.cat; expanded = false; renderChips(); renderGrid(); }));
   }
 
   function matches(e) {
@@ -159,12 +160,33 @@
       </article>`;
   }
 
+  // How many tile columns the grid currently resolves to (depends on viewport).
+  function gridColumns() {
+    const tpl = getComputedStyle($("#impGrid")).gridTemplateColumns;
+    return Math.max(1, tpl ? tpl.split(" ").filter(Boolean).length : 1);
+  }
+
   function renderGrid() {
     const list = sortList(EVENTS.filter(matches));
     $("#impCount").textContent = `${list.length} of ${EVENTS.length} shown`;
-    $("#impGrid").innerHTML = list.length
-      ? list.map(card).join("")
-      : `<div class="imp-err">No events match your search. Try a broader term or a different category.</div>`;
+    const grid = $("#impGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="imp-err">No events match your search. Try a broader term or a different category.</div>`;
+      $("#impExpand").innerHTML = "";
+      return;
+    }
+    grid.innerHTML = list.map(card).join("");
+    // Collapse to a few rows by default; hide the overflow tiles until expanded.
+    const limit = gridColumns() * COLLAPSE_ROWS;
+    const collapsible = list.length > limit;
+    if (collapsible && !expanded) {
+      [...grid.children].forEach((el, i) => { if (i >= limit) el.style.display = "none"; });
+    }
+    $("#impExpand").innerHTML = collapsible
+      ? `<button type="button" class="imp-expand-btn">${expanded
+          ? "Show less <span class=\"caret\">▴</span>"
+          : `Show all ${list.length} <span class="caret">▾</span>`}</button>`
+      : "";
   }
 
   /* ---- live fireball / bolide feed (JPL CNEOS via /api/fireball) ---- */
@@ -189,8 +211,9 @@
       const dist = r[F["near-dist-km"]];
       const brg = r[F["near-bearing"]];
       const where = country ? `${place}, ${country}` : place;
-      near = dist != null && dist >= 2
-        ? `${dist.toLocaleString()} km ${brg || ""} of ${where}`.replace("  ", " ")
+      const miles = dist != null ? Math.round(dist * 0.621371) : null;
+      near = miles != null && miles >= 1
+        ? `${miles.toLocaleString()} mi ${brg || ""} of ${where}`.replace("  ", " ")
         : `at ${where}`;
     }
     return { text: `${latS}, ${lonS}`, near, map: `https://www.google.com/maps?q=${latSigned},${lonSigned}` };
@@ -219,8 +242,8 @@
             ${loc.near ? `<div class="fb-near">📍 ${esc(loc.near)}</div>` : ""}
             <div class="imp-fb-rows">
               <div class="imp-fb-row"><span class="k">Impact energy</span><span class="v">${energy != null ? `${energy >= 1 ? energy.toFixed(energy < 10 ? 1 : 0) : energy.toFixed(2)} kt` : "—"}</span></div>
-              <div class="imp-fb-row"><span class="k">Altitude</span><span class="v">${alt != null ? `${parseFloat(alt).toFixed(1)} km` : "—"}</span></div>
-              <div class="imp-fb-row"><span class="k">Velocity</span><span class="v">${vel != null ? `${parseFloat(vel).toFixed(1)} km/s` : "—"}</span></div>
+              <div class="imp-fb-row"><span class="k">Altitude</span><span class="v">${alt != null ? `${(parseFloat(alt) * 0.621371).toFixed(1)} mi` : "—"}</span></div>
+              <div class="imp-fb-row"><span class="k">Velocity</span><span class="v">${vel != null ? `${Math.round(parseFloat(vel) * 2236.936).toLocaleString()} mph` : "—"}</span></div>
             </div>
             ${loc.map ? `<a class="fb-map" href="${loc.map}" target="_blank" rel="noopener">View location ↗</a>` : ""}
           </div>`;
@@ -231,9 +254,21 @@
   }
 
   /* ---- wire up ---- */
-  $("#impSearch").addEventListener("input", (ev) => { query = ev.target.value.trim().toLowerCase(); renderGrid(); });
-  $("#impSort").addEventListener("change", (ev) => { sortBy = ev.target.value; renderGrid(); });
+  $("#impSearch").addEventListener("input", (ev) => { query = ev.target.value.trim().toLowerCase(); expanded = false; renderGrid(); });
+  $("#impSort").addEventListener("change", (ev) => { sortBy = ev.target.value; expanded = false; renderGrid(); });
   if ($("#impFbSort")) $("#impFbSort").addEventListener("change", loadFireballs);
+  $("#impExpand").addEventListener("click", (ev) => {
+    if (!ev.target.closest(".imp-expand-btn")) return;
+    expanded = !expanded;
+    renderGrid();
+  });
+  // Column count changes with viewport width — re-collapse to the right tile count.
+  let rsz;
+  window.addEventListener("resize", () => {
+    if (expanded) return;
+    clearTimeout(rsz);
+    rsz = setTimeout(renderGrid, 150);
+  });
 
   renderStats();
   renderChips();
