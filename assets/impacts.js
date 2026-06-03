@@ -176,12 +176,24 @@
   }
   function fbLoc(r, F) {
     const lat = r[F.lat], lon = r[F.lon];
-    if (lat == null || lon == null) return { text: "Location not reported", map: null };
+    if (lat == null || lon == null) return { text: "Location not reported", near: null, map: null };
     const latS = `${parseFloat(lat).toFixed(1)}°${r[F["lat-dir"]] || ""}`;
     const lonS = `${parseFloat(lon).toFixed(1)}°${r[F["lon-dir"]] || ""}`;
     const latSigned = (r[F["lat-dir"]] === "S" ? -1 : 1) * parseFloat(lat);
     const lonSigned = (r[F["lon-dir"]] === "W" ? -1 : 1) * parseFloat(lon);
-    return { text: `${latS}, ${lonS}`, map: `https://www.google.com/maps?q=${latSigned},${lonSigned}` };
+    // Nearest populated place (resolved server-side in /api/fireball).
+    let near = null;
+    const place = F["near-place"] != null ? r[F["near-place"]] : null;
+    if (place) {
+      const country = r[F["near-country"]];
+      const dist = r[F["near-dist-km"]];
+      const brg = r[F["near-bearing"]];
+      const where = country ? `${place}, ${country}` : place;
+      near = dist != null && dist >= 2
+        ? `${dist.toLocaleString()} km ${brg || ""} of ${where}`.replace("  ", " ")
+        : `at ${where}`;
+    }
+    return { text: `${latS}, ${lonS}`, near, map: `https://www.google.com/maps?q=${latSigned},${lonSigned}` };
   }
 
   async function loadFireballs() {
@@ -204,6 +216,7 @@
           <div class="imp-fb ${big ? "big" : ""}">
             <div class="fb-date">☄️ ${esc(fbDate(r[F.date]))}</div>
             <div class="fb-loc">${esc(loc.text)}</div>
+            ${loc.near ? `<div class="fb-near">📍 ${esc(loc.near)}</div>` : ""}
             <div class="imp-fb-rows">
               <div class="imp-fb-row"><span class="k">Impact energy</span><span class="v">${energy != null ? `${energy >= 1 ? energy.toFixed(energy < 10 ? 1 : 0) : energy.toFixed(2)} kt` : "—"}</span></div>
               <div class="imp-fb-row"><span class="k">Altitude</span><span class="v">${alt != null ? `${parseFloat(alt).toFixed(1)} km` : "—"}</span></div>
