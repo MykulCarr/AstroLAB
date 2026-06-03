@@ -704,6 +704,7 @@
             <div class="mission-id">
               <div class="mission-name">${esc(m.name)}</div>
               <div class="mission-tagline">${esc(m.tagline || "")}</div>
+              <div class="mission-sub">${[m.operator || m.agency, m.when].filter(Boolean).map(esc).join(" · ")}</div>
             </div>
             <span class="mission-type ${m.crewed ? "is-crewed" : "is-robotic"}">${m.crewed ? "Crewed" : "Uncrewed"}</span>
             <span class="badge ${esc(m.status?.cls || "profile")}">${esc(m.status?.label || "")}</span>
@@ -725,11 +726,18 @@
   let missionFilter = "all";
 
   // Order within a group: still-flying / upcoming missions first ("live"),
-  // then completed/lost missions in chronological order. Year is read from the
-  // `when` string, so entries can be authored in any order in the data file.
-  const missionYear = (m) => { const t = String(m.when || "").match(/\d{4}/); return t ? +t[0] : 9999; };
+  // then completed/lost missions in chronological order. The sort key is read
+  // from the `when` string (year, plus month when present), so entries can be
+  // authored in any order in the data file.
+  const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const missionKey = (m) => {
+    const w = String(m.when || "");
+    const y = w.match(/\d{4}/);
+    const mo = w.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/);
+    return (y ? +y[0] : 9999) * 100 + (mo ? MONTHS[mo[1]] : 0);
+  };
   const isLive = (m) => m.status && m.status.cls !== "complete" && m.status.cls !== "lost";
-  const sortMissions = (list) => list.slice().sort((a, b) => (isLive(b) - isLive(a)) || (missionYear(a) - missionYear(b)));
+  const sortMissions = (list) => list.slice().sort((a, b) => (isLive(b) - isLive(a)) || (missionKey(a) - missionKey(b)));
 
   function renderFilterTabs() {
     const mount = $("#missionsFilter");
