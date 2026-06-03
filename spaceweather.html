@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solar System Weather — AstroLAB</title>
+  <meta name="description"
+    content="Live reporting on the Sun and the weather of the solar system — full-disk solar imagery, solar wind, flares and sunspots, plus real-time space-weather and near-Earth-object alerts from NOAA SWPC, NASA SDO and JPL CNEOS." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/spaceweather.css" />
+</head>
+
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <section class="page-title">
+      <h1>☀️ Solar System Weather</h1>
+      <p class="sw-intro">The weather of our solar system begins at the Sun. Here's its live state — full-disk imagery,
+        solar wind, flares and sunspots — alongside real-time space-weather conditions, the aurora outlook, and alerts
+        for asteroids passing near Earth.</p>
+      <div class="sw-updated" id="swUpdated"></div>
+    </section>
+
+    <!-- Current conditions: NOAA R/S/G scales -->
+    <div class="sw-scales" id="swScales">
+      <div class="sw-err">Loading current conditions…</div>
+    </div>
+
+    <!-- The Sun -->
+    <section class="section">
+      <div class="section-head">
+        <h2>The Sun right now</h2>
+        <span class="meta" id="swSunMeta"></span>
+      </div>
+      <div class="sw-sun">
+        <div class="sw-sun-img">
+          <div class="sw-wave-tabs" id="swWaveTabs"></div>
+          <div class="sw-sun-frame" id="swSunFrame"><div class="sw-img-load">Loading…</div></div>
+          <div class="sw-sun-cap" id="swSunCap"></div>
+        </div>
+        <div class="sw-sun-stats" id="swSunStats">
+          <div class="sw-err">Loading solar telemetry…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aurora outlook -->
+    <section class="section">
+      <div class="section-head"><h2>Aurora outlook</h2><span class="meta">driven by the Kp index</span></div>
+      <div class="card"><div class="sw-aurora" id="swAurora"><div class="sw-err">Loading aurora outlook…</div></div></div>
+    </section>
+
+    <!-- Near-Earth object alerts -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Near-Earth object alerts</h2>
+        <div class="sw-controls">
+          <label for="swNeoRange" class="meta">Window</label>
+          <select id="swNeoRange" aria-label="Close-approach time window">
+            <option value="7" selected>Next 7 days</option>
+            <option value="14">Next 14 days</option>
+            <option value="30">Next 30 days</option>
+            <option value="60">Next 60 days</option>
+          </select>
+        </div>
+      </div>
+      <div id="swNeo"><div class="sw-err">Loading close approaches…</div></div>
+    </section>
+
+    <!-- Live space-weather alerts -->
+    <section class="section">
+      <div class="section-head"><h2>Live space-weather alerts</h2><span class="meta">NOAA SWPC</span></div>
+      <div class="sw-alerts" id="swAlerts"><div class="sw-err">Loading alerts…</div></div>
+    </section>
+
+    <!-- 3-day outlook -->
+    <section class="section">
+      <div class="section-head"><h2>3-day outlook</h2><span class="meta">R / S / G scale forecast</span></div>
+      <div class="sw-forecast" id="swForecast"><div class="sw-err">Loading forecast…</div></div>
+    </section>
+
+    <p class="sw-sources">
+      Data: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a>
+      (scales, solar wind, flares, Kp, regions, alerts) ·
+      <a href="https://sdo.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Solar Dynamics Observatory</a> (imagery) ·
+      <a href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL CNEOS</a> (close approaches).
+      Miss distances are given in lunar distances (1 LD ≈ 384,400 km). Asteroid sizes are rough estimates from
+      brightness. Figures are for situational awareness — follow the official links for authoritative data.
+    </p>
+  </main>
+
+  <footer id="astro-footer"></footer>
+
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/spaceweather.js"></script>
+</body>
+
+</html>

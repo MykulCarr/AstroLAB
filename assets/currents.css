@@ -1,0 +1,79 @@
+/* ============================================================
+   Currents — ongoing astronomical research, programs & surveys.
+   Builds on astro.css (cards, grid, pills); only page-specific
+   toolbar / filter / card-meta styling lives here.
+   ============================================================ */
+
+.cur-intro { color: var(--muted); max-width: 760px; font-size: 14.5px; }
+
+/* ---- stats strip ---- */
+.cur-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+.cur-stat {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 16px; min-width: 96px;
+}
+.cur-stat b { font-size: 22px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.cur-stat span { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); }
+
+/* ---- toolbar (search + sort) ---- */
+.cur-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 22px 0 14px; }
+.cur-search {
+  flex: 1 1 280px; min-width: 220px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--border);
+  border-radius: 12px; color: var(--text); padding: 11px 14px; font-size: 14px; outline: none;
+}
+.cur-search:focus { border-color: var(--accent); }
+.cur-search::placeholder { color: var(--faint); }
+.cur-sort {
+  background: rgba(255,255,255,.05); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text); padding: 10px 12px; font-size: 13px; cursor: pointer; outline: none;
+}
+.cur-sort:focus { border-color: var(--accent); }
+
+/* ---- filter chips ---- */
+.cur-filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
+.cur-chip {
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 13px; cursor: pointer; transition: .15s;
+}
+.cur-chip:hover { color: var(--text); background: var(--panel-2); border-color: var(--border-2); }
+.cur-chip.active { color: #fff; background: linear-gradient(90deg, rgba(139,92,246,.32), rgba(56,189,248,.18)); border-color: var(--border-2); }
+.cur-chip .n { color: var(--faint); font-weight: 700; margin-left: 4px; font-size: 11px; }
+.cur-chip.active .n { color: rgba(255,255,255,.7); }
+
+.cur-count { margin-left: auto; font-size: 12.5px; color: var(--faint); }
+
+/* ---- cards ---- */
+.cur-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top: 4px; }
+
+.cur-card { display: flex; flex-direction: column; }
+.cur-card .cur-card-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
+.cur-card h3 { margin: 0; font-size: 16px; line-height: 1.25; font-weight: 700; flex: 1; }
+.cur-card .cur-host { font-size: 12.5px; color: var(--accent-2); font-weight: 600; margin: 2px 0 0; }
+.cur-card .cur-loc { font-size: 12px; color: var(--faint); margin: 1px 0 0; }
+.cur-card .cur-desc { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
+
+.cur-card .cur-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.cur-card .cur-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.cur-tag { font-size: 10.5px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; }
+.cur-card .cur-link { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--cool); white-space: nowrap; }
+.cur-card .cur-link:hover { color: var(--text); }
+
+/* status pill colours layer on top of astro.css .pill */
+.pill.status-active   { background: rgba(52,211,153,.16);  color: var(--good); }
+.pill.status-building { background: rgba(251,146,60,.16);  color: var(--warm); }
+.pill.status-commish  { background: rgba(56,189,248,.16);  color: var(--cool); }
+
+.cur-empty { color: var(--faint); font-size: 14px; padding: 28px 4px; }
+
+.cur-disclaimer {
+  margin: 30px 0 10px; font-size: 12.5px; color: var(--faint);
+  border-top: 1px solid var(--border); padding-top: 14px; line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .cur-grid { grid-template-columns: 1fr; }
+  .cur-count { margin-left: 0; width: 100%; }
+}

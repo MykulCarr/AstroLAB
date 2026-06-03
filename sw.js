@@ -4,8 +4,10 @@ const CACHE_NAME = `astrolab-${BUILD_ID}`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
+  '/spaceweather.html',
   '/sky.html',
   '/observatory.html',
+  '/currents.html',
   '/missions.html',
   '/library.html',
   '/assets/astro.css',

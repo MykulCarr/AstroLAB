@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Currents — AstroLAB</title>
+  <meta name="description"
+    content="A comprehensive, living guide to the major ongoing astronomical research programs, surveys and observatories at the world's prominent labs, sites and universities — from dark-energy surveys and gravitational-wave detectors to the next generation of giant telescopes." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0f1a'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/astro.css" />
+  <link rel="stylesheet" href="assets/currents.css" />
+</head>
+
+<body>
+  <header id="astro-topbar"></header>
+
+  <main class="wrap">
+    <section class="page-title">
+      <h1>🌊 Currents</h1>
+      <p class="cur-intro">What the world's observatories are working on right now. A curated, comprehensive guide to
+        the major ongoing astronomical research programs, surveys and facilities at the prominent labs, sites and
+        universities — searchable and grouped by research theme. Each entry links to the program's official home.</p>
+    </section>
+
+    <div class="cur-stats" id="curStats"></div>
+
+    <div class="cur-toolbar">
+      <input id="curSearch" class="cur-search" type="search"
+        placeholder="Search programs, institutions, sites, topics…" aria-label="Search research programs" />
+      <select id="curSort" class="cur-sort" aria-label="Sort programs">
+        <option value="theme">Sort: by theme</option>
+        <option value="name">Sort: name A–Z</option>
+        <option value="status">Sort: status (upcoming first)</option>
+      </select>
+    </div>
+
+    <div class="cur-filter-row" id="curFilter"></div>
+
+    <div class="cur-filter-row">
+      <span class="cur-count" id="curCount"></span>
+    </div>
+
+    <div class="cur-grid" id="curGrid">
+      <div class="cur-empty">Loading research programs…</div>
+    </div>
+
+    <p class="cur-disclaimer">A hand-maintained overview for orientation, not an exhaustive registry — major programs
+      come online, conclude or evolve over time. Descriptions are summarised; follow each official link for the
+      authoritative, up-to-date status. Spotted something missing or out of date? It's worth adding.</p>
+  </main>
+
+  <footer id="astro-footer"></footer>
+
+  <script src="assets/astro-shell.js"></script>
+  <script src="assets/currents.js"></script>
+</body>
+
+</html>

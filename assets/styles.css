@@ -1922,7 +1922,10 @@ header#topbar > .infoBar .infoBarRight{ margin-left:0; justify-self:end; }
     visibility:visible;
     transform:translateY(0);
     box-shadow:0 4px 12px rgba(0,0,0,0.4);
-    background:rgba(25, 18, 70, 0.98);
+    /* Elevated navy surface that matches the dark theme --bg (#0d1521)
+       instead of the old off-palette indigo. */
+    background:rgba(17, 26, 41, 0.98);
+    border-bottom:1px solid var(--border);
   }
   [data-theme="light"] .hn-mobile-menu.open{
     background:rgba(210, 235, 212, 0.98);
@@ -2773,52 +2776,26 @@ details.chip > .alertChipBody a{
   background:rgba(255,255,255,.04);
 }
 
-select.select,
-select.input,
-.selectInline,
-.weatherMapTypeSelect,
-.stocksSortSelect,
-.timeWidgetSelect{
+/* Native dropdowns site-wide. color-scheme makes both the closed control
+   and the popup list render dark; the explicit option/optgroup colors cover
+   browsers that don't fully honor color-scheme on the popup. Applied to every
+   <select> (not a class allowlist) so any dropdown — telescope star/target,
+   observatory & messier sort, eyepiece tool, admin — stays on-theme. */
+select{
   color-scheme:dark;
 }
-
-[data-theme="light"] select.select,
-[data-theme="light"] select.input,
-[data-theme="light"] .selectInline,
-[data-theme="light"] .weatherMapTypeSelect,
-[data-theme="light"] .stocksSortSelect,
-[data-theme="light"] .timeWidgetSelect{
+[data-theme="light"] select{
   color-scheme:light;
 }
 
-select.select option,
-select.input option,
-select.select optgroup,
-select.input optgroup,
-.selectInline option,
-.selectInline optgroup,
-.weatherMapTypeSelect option,
-.weatherMapTypeSelect optgroup,
-.stocksSortSelect option,
-.stocksSortSelect optgroup,
-.timeWidgetSelect option,
-.timeWidgetSelect optgroup{
+select option,
+select optgroup{
   background-color:var(--bg);
   color:var(--text);
 }
 
-[data-theme="light"] select.select option,
-[data-theme="light"] select.input option,
-[data-theme="light"] select.select optgroup,
-[data-theme="light"] select.input optgroup,
-[data-theme="light"] .selectInline option,
-[data-theme="light"] .selectInline optgroup,
-[data-theme="light"] .weatherMapTypeSelect option,
-[data-theme="light"] .weatherMapTypeSelect optgroup,
-[data-theme="light"] .stocksSortSelect option,
-[data-theme="light"] .stocksSortSelect optgroup,
-[data-theme="light"] .timeWidgetSelect option,
-[data-theme="light"] .timeWidgetSelect optgroup{
+[data-theme="light"] select option,
+[data-theme="light"] select optgroup{
   background-color:#ffffff;
   color:rgba(0,0,0,.9);
 }

@@ -1,0 +1,329 @@
+/* Solar System Weather — live reporting on the Sun plus space-weather and
+   near-Earth-object alerts. All data is pulled client-side from key-free,
+   CORS-friendly public services:
+     • NOAA SWPC  — scales, solar wind, X-ray flares, Kp, regions, F10.7, alerts
+     • NASA SDO   — latest full-disk solar imagery
+     • NASA/JPL CNEOS — close-approach data (via same-origin /api/neo proxy)
+   Each section renders independently (allSettled) so one outage can't blank
+   the page. Auto-refreshes every 5 minutes. */
+(() => {
+  "use strict";
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SWPC = "https://services.swpc.noaa.gov";
+  const REFRESH_MS = 5 * 60 * 1000;
+
+  async function getJSON(url) {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error(`${r.status} ${url}`);
+    return r.json();
+  }
+
+  function relTime(date) {
+    const ms = Date.now() - date.getTime();
+    if (!Number.isFinite(ms)) return "";
+    const m = Math.round(ms / 60000);
+    if (m < 1) return "just now";
+    if (m < 60) return `${m} min ago`;
+    const h = Math.round(m / 60);
+    if (h < 24) return `${h} hr ago`;
+    return `${Math.round(h / 24)} d ago`;
+  }
+  // NOAA timestamps are UTC but often lack a "Z"; coerce so JS parses as UTC.
+  const utc = (s) => new Date(String(s).replace(" ", "T").replace(/Z?$/, "Z"));
+
+  /* ───────────────────────── NOAA scales (R/S/G) ───────────────────────── */
+  const SCALE_META = {
+    R: { name: "Radio Blackouts", blurb: "HF radio & GPS degradation from solar flares." },
+    S: { name: "Solar Radiation", blurb: "Energetic-particle storms affecting satellites & polar flights." },
+    G: { name: "Geomagnetic", blurb: "Geomagnetic storms — power grids, satellites & aurora." },
+  };
+  const lvlWord = ["none", "minor", "moderate", "strong", "severe", "extreme"];
+
+  function scaleCard(key, node) {
+    const n = node && node.Scale != null ? parseInt(node.Scale, 10) : 0;
+    const lvl = Number.isFinite(n) ? n : 0;
+    const text = (node && node.Text) || lvlWord[lvl] || "none";
+    return `
+      <div class="sw-scale lvl-${lvl}">
+        <div class="k">${esc(key)} · ${esc(SCALE_META[key].name)}</div>
+        <div class="lvl">${esc(key)}<b>${lvl}</b></div>
+        <div class="txt">${esc(text)}</div>
+        <div class="desc">${esc(SCALE_META[key].blurb)}</div>
+      </div>`;
+  }
+
+  async function loadScales() {
+    const host = $("#swScales");
+    try {
+      const data = await getJSON(`${SWPC}/products/noaa-scales.json`);
+      const now = data["0"] || {};
+      host.innerHTML = ["R", "S", "G"].map((k) => scaleCard(k, now[k])).join("");
+      // 3-day forecast strip
+      const fc = $("#swForecast");
+      const days = ["1", "2", "3"].map((d) => data[d]).filter(Boolean);
+      if (days.length) {
+        fc.innerHTML = days.map((d) => {
+          const label = d.DateStamp ? utc(d.DateStamp).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) : "—";
+          const pill = (k) => {
+            const s = d[k] && d[k].Scale != null ? parseInt(d[k].Scale, 10) : 0;
+            const lvl = Number.isFinite(s) ? s : 0;
+            return `<span class="pill lvl-${lvl}" style="background:rgba(255,255,255,.04);color:var(--lvl);border:1px solid var(--lvl)">${k}${lvl}</span>`;
+          };
+          return `<div class="sw-fc-day"><div class="d">${esc(label)}</div><div class="sw-fc-rsg">${pill("R")}${pill("S")}${pill("G")}</div></div>`;
+        }).join("");
+      } else {
+        fc.innerHTML = `<div class="sw-err">Forecast unavailable right now.</div>`;
+      }
+    } catch (e) {
+      host.innerHTML = `<div class="sw-err">Current-conditions feed is unavailable right now.</div>`;
+      $("#swForecast").innerHTML = "";
+    }
+  }
+
+  /* ───────────────────────── Sun imagery (SDO) ───────────────────────── */
+  const WAVES = [
+    { id: "0193", label: "Corona 193Å", cap: "SDO/AIA 193 Å — the million-degree corona; bright active regions, dark coronal holes." },
+    { id: "0304", label: "Chromosphere 304Å", cap: "SDO/AIA 304 Å — cooler plasma of the chromosphere; prominences and filaments." },
+    { id: "0171", label: "Loops 171Å", cap: "SDO/AIA 171 Å — quiet-corona magnetic loops at ~600,000 K." },
+    { id: "0211", label: "Active 211Å", cap: "SDO/AIA 211 Å — hotter active-region plasma at ~2 million K." },
+    { id: "HMIIC", label: "Sunspots", cap: "SDO/HMI continuum — visible-light surface; dark sunspots mark strong magnetic fields." },
+    { id: "HMIB", label: "Magnetogram", cap: "SDO/HMI magnetogram — surface magnetic polarity (black = negative, white = positive)." },
+  ];
+  let wave = WAVES[0];
+
+  function renderSun() {
+    $("#swWaveTabs").innerHTML = WAVES.map((w) =>
+      `<button class="sw-wave ${w.id === wave.id ? "active" : ""}" data-w="${w.id}" type="button">${esc(w.label)}</button>`).join("");
+    const frame = $("#swSunFrame");
+    frame.innerHTML = `<div class="sw-img-load">Loading…</div>`;
+    const img = new Image();
+    img.alt = wave.cap;
+    img.onload = () => { frame.innerHTML = ""; frame.appendChild(img); };
+    img.onerror = () => { frame.innerHTML = `<div class="sw-img-load">Image unavailable.</div>`; };
+    img.src = `https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_${wave.id}.jpg?t=${Date.now()}`;
+    $("#swSunCap").textContent = wave.cap;
+    $("#swWaveTabs").querySelectorAll(".sw-wave").forEach((b) =>
+      b.addEventListener("click", () => { wave = WAVES.find((w) => w.id === b.dataset.w) || WAVES[0]; renderSun(); }));
+  }
+
+  /* ───────────────── Solar activity readouts (multiple feeds) ───────────────── */
+  function flareTone(cls) {
+    const c = (cls || "").charAt(0).toUpperCase();
+    if (c === "X") return "hot";
+    if (c === "M") return "warn";
+    return "calm";
+  }
+
+  async function loadSun() {
+    renderSun();
+    const host = $("#swSunStats");
+    const stat = (cls, k, v, unit, s) =>
+      `<div class="sw-stat ${cls || ""}"><div class="k">${k}</div><div class="v">${v}${unit ? `<small> ${unit}</small>` : ""}</div><div class="s">${s || ""}</div></div>`;
+
+    const cells = [];
+
+    const [xray, plasma, mag, kp, regions, f107] = await Promise.allSettled([
+      getJSON(`${SWPC}/json/goes/primary/xray-flares-latest.json`),
+      getJSON(`${SWPC}/products/solar-wind/plasma-1-day.json`),
+      getJSON(`${SWPC}/products/solar-wind/mag-1-day.json`),
+      getJSON(`${SWPC}/products/noaa-planetary-k-index.json`),
+      getJSON(`${SWPC}/json/solar_regions.json`),
+      getJSON(`${SWPC}/products/10cm-flux-30-day.json`),
+    ]);
+
+    // X-ray flux / flare class
+    if (xray.status === "fulfilled" && xray.value[0]) {
+      const f = xray.value[0];
+      cells.push(stat(flareTone(f.current_class), "☀️ X-ray flux", esc(f.current_class || "—"), "", `Latest flare peaked ${esc(f.max_class || "—")}`));
+    }
+    // Solar wind speed + density
+    if (plasma.status === "fulfilled" && Array.isArray(plasma.value)) {
+      const rows = plasma.value;
+      const last = rows[rows.length - 1];
+      if (last) {
+        const speed = Math.round(parseFloat(last[2]));
+        const dens = parseFloat(last[1]).toFixed(1);
+        const tone = speed >= 600 ? "warn" : speed >= 500 ? "" : "calm";
+        cells.push(stat(tone, "💨 Solar wind", esc(speed), "km/s", `Density ${esc(dens)} p/cm³`));
+      }
+    }
+    // IMF Bz
+    if (mag.status === "fulfilled" && Array.isArray(mag.value)) {
+      const rows = mag.value;
+      const last = rows[rows.length - 1];
+      if (last) {
+        const bz = parseFloat(last[3]);
+        const bt = parseFloat(last[6]);
+        const tone = bz <= -10 ? "warn" : bz <= -5 ? "" : "calm";
+        cells.push(stat(tone, "🧲 IMF Bz", `${bz > 0 ? "+" : ""}${esc(bz.toFixed(1))}`, "nT", `Total field ${esc(bt.toFixed(1))} nT · ${bz < 0 ? "southward (geoeffective)" : "northward"}`));
+      }
+    }
+    // Kp index (also drives aurora panel)
+    let kpVal = null;
+    if (kp.status === "fulfilled" && Array.isArray(kp.value) && kp.value.length > 1) {
+      const last = kp.value[kp.value.length - 1];
+      kpVal = parseFloat(last.Kp);
+      const tone = kpVal >= 5 ? "warn" : kpVal >= 4 ? "" : "calm";
+      cells.push(stat(tone, "🌐 Kp index", esc(kpVal.toFixed(2)), "", kpVal >= 5 ? "Geomagnetic storm" : "Geomagnetic activity"));
+    }
+    // Sunspot regions
+    if (regions.status === "fulfilled" && Array.isArray(regions.value) && regions.value.length) {
+      const latest = regions.value.reduce((a, b) => (a.observed_date >= b.observed_date ? a : b)).observed_date;
+      const today = regions.value.filter((r) => r.observed_date === latest);
+      const spots = today.reduce((sum, r) => sum + (parseInt(r.number_spots, 10) || 0), 0);
+      cells.push(stat("", "🔆 Active regions", esc(today.length), "", `${esc(spots)} sunspots · ${esc(latest)}`));
+    }
+    // F10.7 radio flux
+    if (f107.status === "fulfilled" && Array.isArray(f107.value) && f107.value.length) {
+      const last = f107.value[f107.value.length - 1];
+      cells.push(stat("", "📻 F10.7 flux", esc(Math.round(last.flux)), "sfu", "10.7 cm solar radio flux"));
+    }
+
+    host.innerHTML = cells.length ? cells.join("") : `<div class="sw-err">Solar telemetry is unavailable right now.</div>`;
+    loadAurora(kpVal);
+    $("#swSunMeta").textContent = "live · SDO + NOAA SWPC";
+  }
+
+  /* ───────────────────────── Aurora outlook ───────────────────────── */
+  function loadAurora(kp) {
+    const host = $("#swAurora");
+    if (kp == null || !Number.isFinite(kp)) { host.innerHTML = `<div class="sw-err">Aurora outlook unavailable right now.</div>`; return; }
+    const k = Math.round(kp);
+    // Kp → rough viewing latitude + headline. (Equatorward visibility boundary.)
+    const TABLE = [
+      { kp: 0, lvl: 0, lat: "~66°", head: "Quiet", txt: "Aurora confined to the polar caps — high Arctic/Antarctic latitudes only." },
+      { kp: 3, lvl: 0, lat: "~60°", head: "Unsettled", txt: "Aurora active over far-northern latitudes (northern Scandinavia, central Canada/Alaska)." },
+      { kp: 4, lvl: 1, lat: "~56°", head: "Active", txt: "Aurora may be visible low on the northern horizon from the northern U.S. border and southern Canada." },
+      { kp: 5, lvl: 1, lat: "~52°", head: "G1 minor storm", txt: "Aurora possible across the northern tier of U.S. states and much of the UK." },
+      { kp: 6, lvl: 2, lat: "~48°", head: "G2 moderate storm", txt: "Aurora may reach the northern U.S., the UK and northern Europe." },
+      { kp: 7, lvl: 3, lat: "~45°", head: "G3 strong storm", txt: "Aurora possible into the central U.S. and central Europe — get away from city lights." },
+      { kp: 8, lvl: 4, lat: "~42°", head: "G4 severe storm", txt: "Widespread aurora possible into the mid-latitude U.S. and southern Europe." },
+      { kp: 9, lvl: 5, lat: "≤40°", head: "G5 extreme storm", txt: "Rare extreme storm — aurora possible deep into mid-latitudes. Look up!" },
+    ];
+    const row = TABLE.reduce((acc, r) => (k >= r.kp ? r : acc), TABLE[0]);
+    host.innerHTML = `
+      <div class="kp-dial lvl-${row.lvl}"><b>${k}</b><span>Kp</span></div>
+      <div class="aur-text">
+        <h3>${esc(row.head)} · visible to ${esc(row.lat)} geomagnetic latitude</h3>
+        <p>${esc(row.txt)} Best viewing is within an hour or two of local midnight under clear, dark skies.
+        Check the live <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener" style="color:var(--accent-2)">NOAA aurora forecast</a> before heading out.</p>
+      </div>`;
+  }
+
+  /* ───────────────────────── Near-Earth objects ───────────────────────── */
+  const AU_KM = 149597870.7, AU_LD = 389.17;
+  function estDiameter(h) { // crude estimate, albedo 0.14, in metres
+    const H = parseFloat(h);
+    if (!Number.isFinite(H)) return null;
+    return (1329 / Math.sqrt(0.14)) * Math.pow(10, -0.2 * H) * 1000;
+  }
+  function sizeStr(m) {
+    if (m == null) return "—";
+    if (m >= 1000) return `~${(m / 1000).toFixed(1)} km`;
+    return `~${Math.round(m / 5) * 5} m`;
+  }
+  function neoDate(cd) {
+    const d = new Date(cd + " UTC");
+    return Number.isFinite(d.getTime())
+      ? d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"
+      : esc(cd);
+  }
+
+  async function loadNeo() {
+    const host = $("#swNeo");
+    const days = $("#swNeoRange") ? $("#swNeoRange").value : "7";
+    host.innerHTML = `<div class="sw-err">Loading close approaches…</div>`;
+    try {
+      const data = await getJSON(`/api/neo?days=${encodeURIComponent(days)}&dist=0.05`);
+      const F = Object.fromEntries((data.fields || []).map((f, i) => [f, i]));
+      const rows = (data.data || []).map((r) => ({
+        des: r[F.des], cd: r[F.cd], dist: parseFloat(r[F.dist]),
+        v: parseFloat(r[F.v_rel]), h: r[F.h],
+      })).sort((a, b) => a.dist - b.dist);
+
+      if (!rows.length) {
+        host.innerHTML = `<div class="sw-err">No catalogued asteroids pass within 0.05 AU (~19 lunar distances) of Earth in this window. Quiet skies.</div>`;
+        return;
+      }
+      host.innerHTML = `<div class="sw-neo-grid">${rows.map((o) => {
+        const ld = o.dist * AU_LD;
+        const km = o.dist * AU_KM;
+        const near = ld < 5;
+        return `
+          <div class="sw-neo ${near ? "near" : ""}">
+            <div class="sw-neo-head"><h3>${esc(o.des)}</h3>${near ? '<span class="pill tbd">Close</span>' : ""}</div>
+            <div class="sw-neo-date">🗓️ ${esc(neoDate(o.cd))}</div>
+            <div class="sw-neo-rows">
+              <div class="sw-neo-row"><span class="k">Miss distance</span><span class="v">${ld.toFixed(1)} LD</span></div>
+              <div class="sw-neo-row"><span class="k"></span><span class="v" style="color:var(--faint);font-weight:500">${(km / 1e6).toFixed(2)} M km</span></div>
+              <div class="sw-neo-row"><span class="k">Relative speed</span><span class="v">${Math.round(o.v).toLocaleString()} km/s</span></div>
+              <div class="sw-neo-row"><span class="k">Est. size</span><span class="v">${sizeStr(estDiameter(o.h))}</span></div>
+            </div>
+          </div>`;
+      }).join("")}</div>`;
+    } catch (e) {
+      host.innerHTML = `<div class="sw-err">Near-Earth object feed is unavailable. (The /api/neo proxy runs on the deployed site; it won't load from a local <code>file://</code> preview.)</div>`;
+    }
+  }
+
+  /* ───────────────────────── SWPC alerts feed ───────────────────────── */
+  function parseAlert(msg) {
+    const lines = String(msg).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const head = lines.find((l) => /^(ALERT|WARNING|WATCH|SUMMARY|EXTENDED WARNING|CONTINUED (ALERT|WARNING)|CANCEL)\b/i.test(l)) || lines[0] || "Space weather message";
+    let kind = "summary";
+    if (/warning/i.test(head)) kind = "warning";
+    else if (/watch/i.test(head)) kind = "watch";
+    else if (/alert/i.test(head)) kind = "alert";
+    const title = head.replace(/^(ALERT|WARNING|WATCH|SUMMARY|EXTENDED WARNING|CONTINUED ALERT|CONTINUED WARNING|CANCEL)\s*:?\s*/i, "");
+    return { kind, title: title || head };
+  }
+
+  async function loadAlerts() {
+    const host = $("#swAlerts");
+    try {
+      const data = await getJSON(`${SWPC}/products/alerts.json`);
+      const seen = new Set();
+      const items = [];
+      for (const a of data) {
+        const when = utc(a.issue_datetime);
+        const { kind, title } = parseAlert(a.message);
+        const dedup = kind + "|" + title;
+        if (seen.has(dedup)) continue;
+        seen.add(dedup);
+        items.push({ kind, title, when });
+        if (items.length >= 8) break;
+      }
+      host.innerHTML = items.length ? items.map((i) => `
+        <div class="sw-alert">
+          <span class="badge badge-${i.kind}">${esc(i.kind)}</span>
+          <div class="a-body">
+            <div class="a-title">${esc(i.title)}</div>
+            <div class="a-time">${esc(i.when.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))} · ${esc(relTime(i.when))}</div>
+          </div>
+        </div>`).join("") : `<div class="sw-err">No active space-weather alerts. All quiet.</div>`;
+    } catch (e) {
+      host.innerHTML = `<div class="sw-err">Alerts feed is unavailable right now.</div>`;
+    }
+  }
+
+  /* ───────────────────────── orchestration ───────────────────────── */
+  function stamp() {
+    $("#swUpdated").innerHTML = `<span class="dot"></span>Updated ${esc(new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))} · auto-refreshes every 5 min`;
+  }
+
+  function refreshAll() {
+    loadScales();
+    loadSun();      // also triggers aurora
+    loadAlerts();
+    loadNeo();
+    stamp();
+  }
+
+  const rangeEl = $("#swNeoRange");
+  if (rangeEl) rangeEl.addEventListener("change", loadNeo);
+
+  refreshAll();
+  setInterval(refreshAll, REFRESH_MS);
+})();
