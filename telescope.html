@@ -16,7 +16,13 @@
 
   <main class="wrap">
     <section class="page-title">
-      <h1>🛰️ Telescope</h1>
+      <div class="tel-title-row">
+        <h1>🛰️ Telescope</h1>
+        <span class="tel-statusbadge offline" id="telStatusBadge" role="status" aria-live="polite" title="Telescope bridge connection status">
+          <span class="tel-statusbadge-dot"></span>
+          <span class="tel-statusbadge-text" id="telStatusBadgeText">Bridge offline</span>
+        </span>
+      </div>
       <p class="tel-intro">Operator console for your NexStar mount. Drive it through the local bridge running on the computer connected to the scope's WiFi.</p>
       <button id="telEyepieceOpen" class="tel-tool-btn" type="button">
         🔭 Eyepiece, Barlow &amp; Filter Tool

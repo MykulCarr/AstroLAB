@@ -3,6 +3,28 @@
    ============================================================ */
 .tel-intro { color: var(--muted); font-size: 15px; max-width: 640px; margin: 6px 0 0; }
 
+/* Top-of-page connection status badge — mirrors the live bridge poll. */
+.tel-title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.tel-statusbadge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--panel);
+  color: var(--muted); transition: .2s;
+}
+.tel-statusbadge-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex: 0 0 auto; }
+.tel-statusbadge.offline { color: var(--muted); }
+.tel-statusbadge.ok   { color: #d1fae5; border-color: rgba(52,211,153,.5);  background: rgba(52,211,153,.12); }
+.tel-statusbadge.ok   .tel-statusbadge-dot { background: var(--good); box-shadow: 0 0 10px rgba(52,211,153,.8); }
+.tel-statusbadge.sim  { color: #cffafe; border-color: rgba(56,189,248,.5);  background: rgba(56,189,248,.12); }
+.tel-statusbadge.sim  .tel-statusbadge-dot { background: var(--cool); box-shadow: 0 0 10px rgba(56,189,248,.8); }
+.tel-statusbadge.warn { color: #fde68a; border-color: rgba(251,191,36,.5);  background: rgba(251,191,36,.12); }
+.tel-statusbadge.warn .tel-statusbadge-dot { background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,.8); }
+.tel-statusbadge.err  { color: #fecaca; border-color: rgba(239,68,68,.5);   background: rgba(239,68,68,.12); }
+.tel-statusbadge.err  .tel-statusbadge-dot { background: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,.7); }
+/* pulse while the mount is actively slewing */
+.tel-statusbadge.busy .tel-statusbadge-dot { animation: telPulse 1s ease-in-out infinite; }
+@keyframes telPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
 /* eyepiece tool launch button */
 .tel-tool-btn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 16px; padding: 11px 18px; border: 1px solid var(--border-2); border-radius: 12px; background: linear-gradient(90deg, rgba(139,92,246,.22), rgba(139,92,246,.08)); color: var(--text); font-weight: 700; font-size: 15px; cursor: pointer; transition: .15s; text-align: left; }
 .tel-tool-btn:hover { border-color: var(--accent); background: linear-gradient(90deg, rgba(139,92,246,.34), rgba(139,92,246,.14)); transform: translateY(-1px); }

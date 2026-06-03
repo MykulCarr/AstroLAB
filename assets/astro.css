@@ -110,6 +110,20 @@ body::before {
 .astro-nav a.active { color: #fff; background: linear-gradient(90deg, rgba(139,92,246,.30), rgba(56,189,248,.18)); border: 1px solid var(--border-2); }
 .astro-nav a .soon { font-size: 9px; text-transform: uppercase; letter-spacing: .5px; color: var(--accent-2); border: 1px solid var(--border-2); border-radius: 6px; padding: 1px 4px; }
 
+/* Opt-in global mount-status badge (injected by astro-shell.js, hidden until a
+   reachable bridge is detected). Mirrors the Telescope page's badge palette. */
+.astro-bridge-badge { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin-left: 10px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border); background: var(--panel); color: var(--muted); white-space: nowrap; transition: .2s; }
+.astro-bridge-badge .abb-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); flex: 0 0 auto; }
+.astro-bridge-badge.ok   { color: #d1fae5; border-color: rgba(52,211,153,.5); background: rgba(52,211,153,.12); }
+.astro-bridge-badge.ok   .abb-dot { background: var(--good); box-shadow: 0 0 9px rgba(52,211,153,.8); }
+.astro-bridge-badge.sim  { color: #cffafe; border-color: rgba(56,189,248,.5); background: rgba(56,189,248,.12); }
+.astro-bridge-badge.sim  .abb-dot { background: var(--cool); box-shadow: 0 0 9px rgba(56,189,248,.8); }
+.astro-bridge-badge.warn { color: #fde68a; border-color: rgba(251,191,36,.5); background: rgba(251,191,36,.12); }
+.astro-bridge-badge.warn .abb-dot { background: #fbbf24; box-shadow: 0 0 9px rgba(251,191,36,.8); }
+.astro-bridge-badge.busy .abb-dot { animation: abbPulse 1s ease-in-out infinite; }
+@keyframes abbPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@media (max-width: 600px) { .astro-bridge-badge .abb-text { display: none; } .astro-bridge-badge { padding: 6px; } }
+
 .astro-burger { display: none; margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 10px; width: 40px; height: 38px; cursor: pointer; flex-direction: column; gap: 4px; align-items: center; justify-content: center; }
 .astro-burger span { width: 18px; height: 2px; background: var(--text); border-radius: 2px; }
 

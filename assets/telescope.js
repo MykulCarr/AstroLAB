@@ -31,7 +31,21 @@
   let timer = null;
   let rate = 5;
 
+  // Shared with the global topbar badge (assets/astro-shell.js): record that a
+  // bridge is in use + where, so other pages can opt in to showing mount status.
+  // Only pages that find a *recent* record will probe localhost at all.
+  const BRIDGE_KEY = "astrolab_bridge_v1";
+  const rememberBridge = (url) => {
+    try { localStorage.setItem(BRIDGE_KEY, JSON.stringify({ url, ts: Date.now() })); } catch {}
+  };
+
   const setDot = (cls) => { $("#telDot").className = "tel-dot" + (cls ? " " + cls : ""); };
+  const setBadge = (state, text, busy) => {
+    const b = $("#telStatusBadge");
+    if (!b) return;
+    b.className = "tel-statusbadge " + state + (busy ? " busy" : "");
+    $("#telStatusBadgeText").textContent = text;
+  };
   const msg = (kind, text) => { const el = $("#telMsg"); el.className = "tel-msg " + kind; el.textContent = text; };
 
   /* ---------- formatting ---------- */
@@ -70,6 +84,7 @@
   async function refresh(first) {
     try {
       const s = await getStatus();
+      rememberBridge(base);   // bridge reachable → let other pages know
       $("#telOffline").hidden = true;
       $("#telConsole").hidden = false;
       const sim = s.kind === "simulator";
@@ -77,6 +92,12 @@
       $("#telStatus").textContent = s.connected === false
         ? `Bridge up, mount not connected${s.error ? " (" + s.error + ")" : ""}`
         : sim ? "Connected · simulator" : `Connected · ${s.kind} ${s.version || ""}`.trim();
+      // Top-of-page badge mirrors the same state, with motion/tracking hints.
+      if (s.connected === false) setBadge("warn", "Bridge up · mount off");
+      else {
+        const hint = s.slewing ? " · slewing" : s.tracking ? " · tracking" : "";
+        setBadge(sim ? "sim" : "ok", (sim ? "Simulator" : "Connected") + hint, !!s.slewing);
+      }
       $("#telRA").textContent = Number.isFinite(s.ra) ? fmtRA(s.ra) : "—";
       $("#telDec").textContent = Number.isFinite(s.dec) ? fmtDec(s.dec) : "—";
       $("#telAz").textContent = fmtAA(s.az);
@@ -89,6 +110,7 @@
       const tr = $("#telTrack"); if (document.activeElement !== tr) tr.checked = !!s.tracking;
     } catch (e) {
       setDot("err");
+      setBadge("offline", "Bridge offline");
       $("#telStatus").textContent = "Can't reach bridge — is it running?";
       if (first) { $("#telConsole").hidden = true; $("#telOffline").hidden = false; }
     }

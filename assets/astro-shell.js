@@ -61,4 +61,62 @@
         </span>
       </div>`;
   }
+
+  /* ── Opt-in global mount-status badge ───────────────────────────────────────
+     The mount connection lives in a *local* bridge (http://localhost:8765), so
+     it persists no matter which page you're on. To keep mount awareness while
+     browsing other tabs, any page can show a small topbar badge — but ONLY if
+     the Telescope page recently recorded a reachable bridge (assets/telescope.js
+     writes astrolab_bridge_v1). For everyone else this does nothing and never
+     touches localhost, so there's no console noise or wasted requests.
+     The Telescope page has its own prominent badge, so we skip it there.       */
+  function setupBridgeBadge() {
+    if (current === "telescope" || !topbar) return;
+    let rec;
+    try { rec = JSON.parse(localStorage.getItem("astrolab_bridge_v1") || "null"); } catch { rec = null; }
+    // Only activate if a bridge was seen in the last 24h (a sliding session window).
+    if (!rec || !rec.url || !(Date.now() - rec.ts < 24 * 3600 * 1000)) return;
+
+    const wrap = topbar.querySelector(".wrap");
+    if (!wrap) return;
+    const badge = document.createElement("a");
+    badge.className = "astro-bridge-badge";
+    badge.id = "astroBridgeBadge";
+    badge.href = "telescope.html";
+    badge.title = "Telescope mount status — click to open the console";
+    badge.hidden = true;
+    badge.innerHTML = `<span class="abb-dot" aria-hidden="true"></span><span class="abb-text">Mount</span>`;
+    wrap.appendChild(badge);
+
+    const show = (state, text, busy) => {
+      badge.hidden = false;
+      badge.className = "astro-bridge-badge " + state + (busy ? " busy" : "");
+      badge.querySelector(".abb-text").textContent = text;
+    };
+
+    let fails = 0, poll = null;
+    async function probe() {
+      try {
+        const r = await fetch(rec.url + "/status", { cache: "no-store" });
+        if (!r.ok) throw new Error(String(r.status));
+        const s = await r.json();
+        fails = 0;
+        try { localStorage.setItem("astrolab_bridge_v1", JSON.stringify({ url: rec.url, ts: Date.now() })); } catch {}
+        if (s.connected === false) show("warn", "Mount off");
+        else {
+          const sim = s.kind === "simulator";
+          const hint = s.slewing ? "Slewing" : s.tracking ? "Tracking" : sim ? "Simulator" : "Connected";
+          show(sim && !s.slewing && !s.tracking ? "sim" : "ok", hint, !!s.slewing);
+        }
+      } catch {
+        badge.hidden = true;
+        // The bridge is likely just not running now — give up after ~1 min so we
+        // aren't probing localhost (and logging connection errors) indefinitely.
+        if (++fails >= 6 && poll) { clearInterval(poll); poll = null; }
+      }
+    }
+    probe();
+    poll = setInterval(probe, 10000);
+  }
+  setupBridgeBadge();
 })();
