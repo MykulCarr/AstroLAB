@@ -31,18 +31,63 @@
 /* ---- The Sun: imagery + stats ---- */
 .sw-sun { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 18px; align-items: start; }
 .sw-sun-img { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
-.sw-wave-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+/* Symmetric grid of filter tiles (name + wavelength), aligned to the image width */
+.sw-wave-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
 .sw-wave {
-  font-size: 11.5px; font-weight: 600; color: var(--muted);
-  background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px;
-  padding: 5px 11px; cursor: pointer; transition: .15s;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11.5px; color: var(--muted); text-align: center;
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 7px 4px; cursor: pointer; transition: .15s;
 }
 .sw-wave:hover { color: var(--text); border-color: var(--border-2); }
-.sw-wave.active { color: #fff; background: linear-gradient(90deg, rgba(251,146,60,.35), rgba(139,92,246,.25)); border-color: var(--border-2); }
+.sw-wave.active { color: #fff; background: linear-gradient(135deg, rgba(251,146,60,.35), rgba(139,92,246,.25)); border-color: var(--border-2); }
+.sw-wave-name { font-weight: 700; line-height: 1.15; }
+.sw-wave-tag { font-size: 10px; color: var(--faint); letter-spacing: .3px; }
+.sw-wave.active .sw-wave-tag { color: rgba(255,255,255,.85); }
 .sw-sun-frame { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: #05070d; border: 1px solid var(--border); }
 .sw-sun-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sw-sun-frame .sw-img-load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 13px; }
-.sw-sun-cap { font-size: 12px; color: var(--faint); margin-top: 9px; line-height: 1.4; }
+.sw-sun-cap { font-size: 12px; color: var(--faint); margin-top: 10px; line-height: 1.45; text-align: center; }
+
+/* ---- Active-region & flare watch (solar-disk map) ---- */
+.sw-flares { margin-top: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 18px; }
+.sw-frhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sw-frhead h3 { margin: 0; font-size: 17px; font-weight: 750; }
+.sw-frsum { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+.sw-frtoggle { display: inline-flex; gap: 2px; padding: 3px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; }
+.sw-frtoggle button { appearance: none; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; font-weight: 650; padding: 4px 13px; border-radius: 999px; cursor: pointer; transition: .15s; }
+.sw-frtoggle button:hover { color: var(--text); }
+.sw-frtoggle button.active { color: #fff; background: linear-gradient(135deg, rgba(251,146,60,.4), rgba(139,92,246,.3)); }
+.sw-frview.hidden { display: none; }
+/* solar-plane (top-down) view */
+.sw-pl-ring { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1; }
+.sw-pl-lbl { fill: var(--muted); font-size: 9.5px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: rgba(5,8,14,.85); stroke-width: 2.5px; }
+.sw-pl-lbl.earth { fill: #9cc2ff; font-weight: 800; }
+.sw-frbody { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+.sw-frdisk { display: flex; flex-direction: column; gap: 10px; }
+.sw-frsvg { width: 100%; height: auto; display: block; background: radial-gradient(circle at 50% 45%, rgba(255,157,47,.06), transparent 70%); border-radius: 12px; }
+.sw-frgrid { stroke: rgba(255,255,255,.14); stroke-width: 1; stroke-dasharray: 3 4; }
+.sw-frcard { fill: #ffd27a; font-size: 11px; font-weight: 800; text-anchor: middle; }
+.sw-frnum { fill: #fff; font-size: 9.5px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: rgba(0,0,0,.7); stroke-width: 2px; }
+.sw-frmark circle { stroke: rgba(0,0,0,.5); stroke-width: 1; cursor: help; }
+.sw-frmark.flaring circle { stroke: #fff; stroke-width: 1.5; animation: sw-pulse 1.6s ease-in-out infinite; }
+@keyframes sw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.sw-frlegend { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; }
+.sw-frleg { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.sw-frdot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.sw-frlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; align-content: start; }
+.sw-frchip { background: var(--panel-2); border: 1px solid var(--border); border-left: 3px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
+.sw-frchip.tier-c { border-left-color: #fbbf24; }
+.sw-frchip.tier-m { border-left-color: #fb923c; }
+.sw-frchip.tier-x { border-left-color: #f87171; }
+.sw-frchip.flaring { box-shadow: 0 0 0 1px rgba(248,113,113,.4); }
+.sw-frchip-head { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.sw-frchip-head b { color: #fff; }
+.sw-frloc { color: var(--faint); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.sw-frflag { margin-left: auto; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: #f87171; background: rgba(248,113,113,.16); padding: 2px 7px; border-radius: 999px; }
+.sw-frprob { font-size: 12px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+.sw-frmeta { font-size: 11px; color: var(--faint); margin-top: 3px; }
+.sw-frnote { font-size: 11.5px; color: var(--faint); line-height: 1.5; margin-top: 14px; }
 
 .sw-sun-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .sw-stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px 15px; }
@@ -112,4 +157,6 @@
 @media (max-width: 760px) {
   .sw-scales { grid-template-columns: 1fr; }
   .sw-sun { grid-template-columns: 1fr; }
+  .sw-frbody { grid-template-columns: 1fr; }
+  .sw-frdisk { max-width: 320px; margin: 0 auto; }
 }

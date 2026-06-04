@@ -84,18 +84,18 @@
 
   /* ───────────────────────── Sun imagery (SDO) ───────────────────────── */
   const WAVES = [
-    { id: "0193", label: "Corona 193Å", cap: "SDO/AIA 193 Å — the million-degree corona; bright active regions, dark coronal holes." },
-    { id: "0304", label: "Chromosphere 304Å", cap: "SDO/AIA 304 Å — cooler plasma of the chromosphere; prominences and filaments." },
-    { id: "0171", label: "Loops 171Å", cap: "SDO/AIA 171 Å — quiet-corona magnetic loops at ~600,000 K." },
-    { id: "0211", label: "Active 211Å", cap: "SDO/AIA 211 Å — hotter active-region plasma at ~2 million K." },
-    { id: "HMIIC", label: "Sunspots", cap: "SDO/HMI continuum — visible-light surface; dark sunspots mark strong magnetic fields." },
-    { id: "HMIB", label: "Magnetogram", cap: "SDO/HMI magnetogram — surface magnetic polarity (black = negative, white = positive)." },
+    { id: "0193", name: "Corona", tag: "193 Å", cap: "SDO/AIA 193 Å — the million-degree corona; bright active regions, dark coronal holes." },
+    { id: "0304", name: "Chromosphere", tag: "304 Å", cap: "SDO/AIA 304 Å — cooler plasma of the chromosphere; prominences and filaments." },
+    { id: "0171", name: "Coronal loops", tag: "171 Å", cap: "SDO/AIA 171 Å — quiet-corona magnetic loops at ~600,000 K." },
+    { id: "0211", name: "Active regions", tag: "211 Å", cap: "SDO/AIA 211 Å — hotter active-region plasma at ~2 million K." },
+    { id: "HMIIC", name: "Sunspots", tag: "Visible", cap: "SDO/HMI continuum — visible-light surface; dark sunspots mark strong magnetic fields." },
+    { id: "HMIB", name: "Magnetogram", tag: "Magnetic", cap: "SDO/HMI magnetogram — surface magnetic polarity (black = negative, white = positive)." },
   ];
   let wave = WAVES[0];
 
   function renderSun() {
     $("#swWaveTabs").innerHTML = WAVES.map((w) =>
-      `<button class="sw-wave ${w.id === wave.id ? "active" : ""}" data-w="${w.id}" type="button">${esc(w.label)}</button>`).join("");
+      `<button class="sw-wave ${w.id === wave.id ? "active" : ""}" data-w="${w.id}" type="button"><span class="sw-wave-name">${esc(w.name)}</span><span class="sw-wave-tag">${esc(w.tag)}</span></button>`).join("");
     const frame = $("#swSunFrame");
     frame.innerHTML = `<div class="sw-img-load">Loading…</div>`;
     const img = new Image();
@@ -124,13 +124,15 @@
 
     const cells = [];
 
-    const [xray, plasma, mag, kp, regions, f107] = await Promise.allSettled([
+    const [xray, plasma, mag, kp, regions, f107, protons, electrons] = await Promise.allSettled([
       getJSON(`${SWPC}/json/goes/primary/xray-flares-latest.json`),
       getJSON(`${SWPC}/products/solar-wind/plasma-1-day.json`),
       getJSON(`${SWPC}/products/solar-wind/mag-1-day.json`),
       getJSON(`${SWPC}/products/noaa-planetary-k-index.json`),
       getJSON(`${SWPC}/json/solar_regions.json`),
       getJSON(`${SWPC}/products/10cm-flux-30-day.json`),
+      getJSON(`${SWPC}/json/goes/primary/integral-protons-1-day.json`),
+      getJSON(`${SWPC}/json/goes/primary/integral-electrons-1-day.json`),
     ]);
 
     // X-ray flux / flare class
@@ -180,10 +182,200 @@
       const last = f107.value[f107.value.length - 1];
       cells.push(stat("", "📻 F10.7 flux", esc(Math.round(last.flux)), "sfu", "10.7 cm solar radio flux"));
     }
+    // Proton flux (≥10 MeV) — the S (radiation-storm) driver
+    if (protons.status === "fulfilled" && Array.isArray(protons.value)) {
+      const p10 = protons.value.filter((r) => r.energy === ">=10 MeV");
+      const last = p10[p10.length - 1];
+      if (last && Number.isFinite(+last.flux)) {
+        const f = +last.flux;
+        const tone = f >= 100 ? "hot" : f >= 10 ? "warn" : "calm";
+        const disp = f >= 10 ? Math.round(f).toLocaleString() : f >= 1 ? f.toFixed(1) : f.toFixed(2);
+        cells.push(stat(tone, "☢️ Proton flux", esc(disp), "pfu", f >= 10 ? "Radiation storm (S1+) threshold reached" : "≥10 MeV protons · below storm level"));
+      }
+    }
+    // Electron flux (≥2 MeV) — satellite-charging environment
+    if (electrons.status === "fulfilled" && Array.isArray(electrons.value) && electrons.value.length) {
+      const last = electrons.value[electrons.value.length - 1];
+      if (last && Number.isFinite(+last.flux)) {
+        const f = +last.flux;
+        const tone = f >= 1000 ? "warn" : "calm";
+        cells.push(stat(tone, "⚡ Electron flux", esc(Math.round(f).toLocaleString()), "e/cm²·s", f >= 1000 ? "Elevated — satellite-charging risk" : "≥2 MeV electrons · nominal"));
+      }
+    }
 
     host.innerHTML = cells.length ? cells.join("") : `<div class="sw-err">Solar telemetry is unavailable right now.</div>`;
+    renderFlareWatch(regions.status === "fulfilled" ? regions.value : null);
     loadAurora(kpVal);
     $("#swSunMeta").textContent = "live · SDO + NOAA SWPC";
+  }
+
+  /* ──────────── Active-region & flare watch (solar-disk map) ──────────── */
+  // Forecast-class colour tiers (0 quiet → 3 X-risk), driven by NOAA flare probabilities.
+  const FR_TIERS = [
+    { cls: "q", col: "#38bdf8", name: "Quiet" },
+    { cls: "c", col: "#fbbf24", name: "C-class likely" },
+    { cls: "m", col: "#fb923c", name: "M-class likely" },
+    { cls: "x", col: "#f87171", name: "X-class possible" },
+  ];
+  const frTier = (r) => {
+    const x = +r.x_flare_probability || 0, m = +r.m_flare_probability || 0, c = +r.c_flare_probability || 0;
+    if (x >= 10) return 3;
+    if (m >= 30) return 2;
+    if (c >= 50) return 1;
+    return 0;
+  };
+
+  let flareView = "disk"; // "disk" | "plane" — remembered across auto-refreshes
+  const angDist = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+  // Low-precision heliocentric ecliptic longitudes of the inner planets — schematic only.
+  function innerPlanets(date) {
+    const d = date.getTime() / 86400000 + 2440587.5 - 2451545.0; // days since J2000.0
+    const E = [
+      { name: "Mercury", L: 252.25084, n: 4.09233445, e: 0.20563, w: 77.4561, col: "#b9b0a3", rr: 0.30 },
+      { name: "Venus", L: 181.97973, n: 1.60213034, e: 0.00677, w: 131.5637, col: "#e6c887", rr: 0.52 },
+      { name: "Earth", L: 100.46435, n: 0.98560912, e: 0.01671, w: 102.9373, col: "#5aa0ff", rr: 0.72 },
+      { name: "Mars", L: 355.45332, n: 0.52403840, e: 0.09340, w: 336.0602, col: "#e07a4f", rr: 0.95 },
+    ];
+    return E.map((p) => {
+      const L = ((p.L + p.n * d) % 360 + 360) % 360;
+      const M = (L - p.w) * Math.PI / 180;
+      const C = (2 * p.e - p.e ** 3 / 4) * Math.sin(M) + 1.25 * p.e * p.e * Math.sin(2 * M);
+      const lon = (((L + C * 180 / Math.PI) % 360) + 360) % 360;
+      return { name: p.name, lon, col: p.col, rr: p.rr };
+    });
+  }
+
+  function renderFlareWatch(regionsData) {
+    const host = $("#swFlares");
+    if (!host) return;
+    if (!Array.isArray(regionsData) || !regionsData.length) {
+      host.innerHTML = `<div class="sw-err">Active-region data is unavailable right now.</div>`;
+      return;
+    }
+    const latestDate = regionsData.reduce((a, b) => (a.observed_date >= b.observed_date ? a : b)).observed_date;
+    const regs = regionsData.filter((r) => r.observed_date === latestDate && r.region &&
+      Number.isFinite(+r.latitude) && Number.isFinite(+r.longitude) && Math.abs(+r.longitude) <= 90);
+    if (!regs.length) {
+      host.innerHTML = `<div class="sw-frwrap"><div class="sw-err">No numbered active regions are currently facing Earth — a quiet solar disk.</div></div>`;
+      return;
+    }
+
+    const S = 280, C = S / 2, R = C - 16;
+    const proj = (lat, lon) => {
+      const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+      // Orthographic; heliographic West (negative longitude here) plots to the right limb.
+      return [C - R * Math.cos(la) * Math.sin(lo), C - R * Math.sin(la)];
+    };
+    const flaring = (r) => (+r.x_xray_events || 0) > 0 || (+r.m_xray_events || 0) > 0;
+
+    const markers = regs.map((r) => {
+      const [x, y] = proj(+r.latitude, +r.longitude);
+      const t = frTier(r);
+      const rad = 5 + Math.min(7, (+r.number_spots || 0) / 6);
+      return `<g class="sw-frmark${flaring(r) ? " flaring" : ""}">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${FR_TIERS[t].col}"><title>AR ${esc(r.region)} · ${esc(r.location || "")} · C/M/X ${esc(r.c_flare_probability || 0)}/${esc(r.m_flare_probability || 0)}/${esc(r.x_flare_probability || 0)}%</title></circle>
+        <text x="${x.toFixed(1)}" y="${(y - rad - 3).toFixed(1)}" class="sw-frnum">${esc(r.region)}</text>
+      </g>`;
+    }).join("");
+
+    const svg = `<svg viewBox="0 0 ${S} ${S}" class="sw-frsvg" role="img" aria-label="Solar disk with active regions">
+      <defs><radialGradient id="swSunDisk" cx="48%" cy="42%" r="68%">
+        <stop offset="0%" stop-color="#4a3414"/><stop offset="68%" stop-color="#1c1207"/><stop offset="100%" stop-color="#0b0a10"/>
+      </radialGradient></defs>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#swSunDisk)" stroke="#ff9d2f" stroke-width="1.4" opacity="0.92"/>
+      <line x1="${C - R}" y1="${C}" x2="${C + R}" y2="${C}" class="sw-frgrid"/>
+      <line x1="${C}" y1="${C - R}" x2="${C}" y2="${C + R}" class="sw-frgrid"/>
+      <text x="${C}" y="13" class="sw-frcard">N</text>
+      <text x="${C}" y="${S - 4}" class="sw-frcard">S</text>
+      <text x="9" y="${C + 4}" class="sw-frcard">E</text>
+      <text x="${S - 9}" y="${C + 4}" class="sw-frcard">W</text>
+      ${markers}
+    </svg>`;
+
+    const sum = (k) => regs.reduce((a, r) => a + (+r[k] || 0), 0);
+    const c24 = sum("c_xray_events"), m24 = sum("m_xray_events"), x24 = sum("x_xray_events");
+
+    const chips = regs.slice().sort((a, b) => frTier(b) - frTier(a) || (+b.number_spots || 0) - (+a.number_spots || 0))
+      .map((r) => {
+        const t = frTier(r);
+        const ev = [];
+        if (+r.x_xray_events) ev.push(`${r.x_xray_events}×X`);
+        if (+r.m_xray_events) ev.push(`${r.m_xray_events}×M`);
+        if (+r.c_xray_events) ev.push(`${r.c_xray_events}×C`);
+        const meta = [r.mag_class ? esc(r.mag_class) : "", (+r.number_spots ? `${r.number_spots} spots` : "")].filter(Boolean).join(" · ");
+        return `<div class="sw-frchip tier-${FR_TIERS[t].cls}${flaring(r) ? " flaring" : ""}">
+          <div class="sw-frchip-head"><span class="sw-frdot" style="background:${FR_TIERS[t].col}"></span><b>AR ${esc(r.region)}</b><span class="sw-frloc">${esc(r.location || "")}</span>${flaring(r) ? `<span class="sw-frflag">flaring</span>` : ""}</div>
+          <div class="sw-frprob">Flare odds — C ${esc(r.c_flare_probability || 0)}% · M ${esc(r.m_flare_probability || 0)}% · X ${esc(r.x_flare_probability || 0)}%</div>
+          ${(meta || ev.length) ? `<div class="sw-frmeta">${meta}${ev.length ? `${meta ? " · " : ""}24 h: ${ev.join(", ")}` : ""}</div>` : ""}
+        </div>`;
+      }).join("");
+
+    const legend = FR_TIERS.map((t) => `<span class="sw-frleg"><span class="sw-frdot" style="background:${t.col}"></span>${t.name}</span>`).join("");
+
+    // ---- Solar-plane (top-down) view: planet positions + active-region facing cones ----
+    const planets = innerPlanets(new Date());
+    const earth = planets.find((p) => p.name === "Earth");
+    const lambdaE = earth ? earth.lon : 0;
+    const PS = 280, pc = PS / 2, Rmax = pc - 20;
+    const wedge = (a0, a1, fill, op) => {
+      const x0 = pc + Rmax * Math.cos(a0 * Math.PI / 180), y0 = pc - Rmax * Math.sin(a0 * Math.PI / 180);
+      const x1 = pc + Rmax * Math.cos(a1 * Math.PI / 180), y1 = pc - Rmax * Math.sin(a1 * Math.PI / 180);
+      return `<path d="M ${pc} ${pc} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${Rmax} ${Rmax} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${fill}" opacity="${op}"/>`;
+    };
+    const earthInLine = [];
+    const cones = regs.filter((r) => frTier(r) >= 1).map((r) => {
+      const t = frTier(r);
+      // Where this region currently faces: the sub-Earth meridian (CMD 0) aims at Earth;
+      // West regions (negative longitude here) are rotated ahead in the prograde direction.
+      const psi = (((lambdaE - (+r.longitude)) % 360) + 360) % 360;
+      const half = t >= 3 ? 38 : t >= 2 ? 28 : 18;
+      if (angDist(psi, lambdaE) <= half) earthInLine.push(r.region);
+      return wedge(psi - half, psi + half, FR_TIERS[t].col, t >= 2 ? 0.24 : 0.15);
+    }).join("");
+    const rings = planets.map((p) => `<circle cx="${pc}" cy="${pc}" r="${(p.rr * Rmax).toFixed(1)}" class="sw-pl-ring"/>`).join("");
+    const dots = planets.map((p) => {
+      const a = p.lon * Math.PI / 180;
+      const x = pc + p.rr * Rmax * Math.cos(a), y = pc - p.rr * Rmax * Math.sin(a);
+      const isE = p.name === "Earth";
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isE ? 5 : 4}" fill="${p.col}" stroke="rgba(0,0,0,.55)" stroke-width="1"/>
+        <text x="${x.toFixed(1)}" y="${(y - 8).toFixed(1)}" class="sw-pl-lbl${isE ? " earth" : ""}">${esc(p.name)}</text>`;
+    }).join("");
+    const planeSvg = `<svg viewBox="0 0 ${PS} ${PS}" class="sw-frsvg" role="img" aria-label="Top-down solar system plane with flare directions">
+      ${cones}${rings}
+      <circle cx="${pc}" cy="${pc}" r="8" fill="#ffb02e"/>
+      <circle cx="${pc}" cy="${pc}" r="8" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>
+      ${dots}
+    </svg>`;
+
+    const diskNote = `Numbered NOAA active regions plotted at their position on the visible solar disk (N up, E left). Colour shows the strongest flare class each region is forecast to produce; a pulsing ring marks regions that have already flared in the last 24 hours.`;
+    const planeNote = `Top-down schematic of the inner solar system. Wedges show the direction each flare-prone region currently faces — roughly where a coronal mass ejection or particle storm would be aimed. A flare's light reaches every sunlit planet at once; the plasma is what's directional, so planets inside a wedge sit in that firing line.${earthInLine.length ? ` <strong>⚠ Earth is roughly aligned with AR ${esc(earthInLine.join(", "))} — watch for Earth-directed eruptions.</strong>` : ""}`;
+
+    const view = (name, body) => `<div class="sw-frview${flareView === name ? "" : " hidden"}" data-view="${name}">${body}</div>`;
+
+    host.innerHTML = `
+      <div class="sw-frhead">
+        <h3>Active regions &amp; flare watch</h3>
+        <div class="sw-frtoggle" role="tablist" aria-label="Flare-watch view">
+          <button type="button" data-fv="disk" class="${flareView === "disk" ? "active" : ""}">Solar disk</button>
+          <button type="button" data-fv="plane" class="${flareView === "plane" ? "active" : ""}">Solar plane</button>
+        </div>
+        <span class="sw-frsum">${regs.length} region${regs.length === 1 ? "" : "s"} · 24 h flares: ${c24} C · ${m24} M · ${x24} X</span>
+      </div>
+      <div class="sw-frbody">
+        <div class="sw-frdisk">
+          ${view("disk", `${svg}<div class="sw-frlegend">${legend}</div>`)}
+          ${view("plane", `${planeSvg}<div class="sw-frlegend">${legend}</div>`)}
+        </div>
+        <div class="sw-frlist">${chips}</div>
+      </div>
+      ${view("disk", `<div class="sw-frnote">${diskNote}</div>`)}
+      ${view("plane", `<div class="sw-frnote">${planeNote}</div>`)}`;
+
+    host.querySelectorAll(".sw-frtoggle button").forEach((b) => b.addEventListener("click", () => {
+      flareView = b.dataset.fv;
+      host.querySelectorAll(".sw-frtoggle button").forEach((x) => x.classList.toggle("active", x === b));
+      host.querySelectorAll(".sw-frview").forEach((v) => v.classList.toggle("hidden", v.dataset.view !== flareView));
+    }));
   }
 
   /* ───────────────────────── Aurora outlook ───────────────────────── */
