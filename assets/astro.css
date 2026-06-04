@@ -199,6 +199,13 @@ body::before {
 
 .launch-row { display: flex; gap: 13px; align-items: flex-start; }
 .launch-thumb { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; flex: 0 0 auto; background: var(--panel-2); border: 1px solid var(--border); }
+.launch-site { margin-top: 12px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.launch-chips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.launch-line { margin-top: 6px; }
+.launch-cust { color: var(--faint); text-transform: uppercase; letter-spacing: .3px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+.card a.ext { color: var(--cool); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; opacity: .82; transition: opacity .15s; }
+.card a.ext:hover { opacity: 1; }
+.card a.ext.watch { color: var(--good); font-weight: 700; }
 
 /* ============================================================
    Calendar

@@ -75,6 +75,31 @@
     const $ = (s) => document.querySelector(s);
     const LL2 = "https://ll.thespacedevs.com/2.3.0";
     const SNAPI = "https://api.spaceflightnewsapi.net/v4/articles/";
+
+    // The data has no "authorizer" field, but launch licensing is set by the territory a
+    // rocket lifts off from. This maps the pad's country (ISO alpha-3) to the national body
+    // that licenses/authorizes launches there.
+    const REGULATORS = {
+      USA: { name: "FAA · Office of Commercial Space Transportation", abbrev: "FAA AST", url: "https://www.faa.gov/space" },
+      NZL: { name: "New Zealand Space Agency", abbrev: "NZSA", url: "https://www.mbie.govt.nz/science-and-technology/space/" },
+      GBR: { name: "UK Civil Aviation Authority", abbrev: "UK CAA", url: "https://www.caa.co.uk/space/" },
+      FRA: { name: "CNES · French Space Operations Act", abbrev: "CNES", url: "https://cnes.fr/en" },
+      GUF: { name: "CNES · French Space Operations Act", abbrev: "CNES", url: "https://cnes.fr/en" }, // Guiana Space Centre, Kourou
+      CHN: { name: "China National Space Administration", abbrev: "CNSA", url: "http://www.cnsa.gov.cn/english/" },
+      RUS: { name: "Roscosmos", abbrev: "Roscosmos", url: "https://www.roscosmos.ru/" },
+      KAZ: { name: "Roscosmos · Baikonur Cosmodrome", abbrev: "Roscosmos", url: "https://www.roscosmos.ru/" },
+      IND: { name: "IN-SPACe", abbrev: "IN-SPACe", url: "https://www.inspace.gov.in/" },
+      JPN: { name: "Government of Japan · Space Activities Act", abbrev: "Japan Cabinet Office", url: "https://www8.cao.go.jp/space/english/index-e.html" },
+      AUS: { name: "Australian Space Agency", abbrev: "ASA", url: "https://www.space.gov.au/" },
+      KOR: { name: "Korea AeroSpace Administration", abbrev: "KASA", url: "https://www.kasa.go.kr/" },
+      NOR: { name: "Norwegian Space Agency", abbrev: "NOSA", url: "https://www.romsenter.no/eng" }, // Andøya Spaceport
+      SWE: { name: "Swedish National Space Agency", abbrev: "SNSA", url: "https://www.rymdstyrelsen.se/en/" }, // Esrange
+      BRA: { name: "Brazilian Space Agency", abbrev: "AEB", url: "https://www.gov.br/aeb/" }, // Alcântara
+      MHL: { name: "FAA · Office of Commercial Space Transportation (Kwajalein, U.S.-operated)", abbrev: "FAA AST", url: "https://www.faa.gov/space" },
+      ISR: { name: "Israel Space Agency", abbrev: "ISA", url: "https://www.space.gov.il/en" },
+      IRN: { name: "Iranian Space Agency", abbrev: "ISA (Iran)", url: "https://en.isa.ir/" },
+      PRK: { name: "National Aerospace Technology Administration", abbrev: "NATA", url: "https://en.wikipedia.org/wiki/National_Aerospace_Technology_Administration" },
+    };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => (
       { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
@@ -122,25 +147,88 @@
     async function loadLaunches() {
       const mount = $("#launches");
       try {
-        const r = await fetch(`${LL2}/launches/upcoming/?limit=9&mode=list`, { headers: { Accept: "application/json" } });
+        const r = await fetch(`${LL2}/launches/upcoming/?limit=9&mode=normal`, { headers: { Accept: "application/json" } });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const data = await r.json();
         const items = data.results || [];
         if (!items.length) { mount.innerHTML = `<div class="empty">No upcoming launches found.</div>`; return; }
+        // External link, opens in a new tab; falls back to plain text when no URL.
+        const out = (text, href, cls = "") => href
+          ? `<a class="ext${cls ? " " + cls : ""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`
+          : esc(text);
+        const bestUrl = (a) => a?.wiki_url || a?.info_url || "";
+
+        // Resolve a homepage/Wikipedia link for each launch company. The provider is
+        // serialised in list-mode (no URLs), so we (1) borrow links from any matching
+        // mission agency already in the payload, then (2) fetch the agency detail for the
+        // rest — caching every result in localStorage so repeat visits cost no requests.
+        const agencyUrl = {};
+        items.forEach(l => (l.mission?.agencies || []).forEach(a => {
+          if (a?.id && bestUrl(a)) agencyUrl[a.id] = bestUrl(a);
+        }));
+        const lsGet = (id) => { try { return localStorage.getItem("ll2_ag_" + id); } catch { return null; } };
+        const lsSet = (id, v) => { try { localStorage.setItem("ll2_ag_" + id, v); } catch {} };
+        const need = new Map();
+        items.forEach(l => {
+          const p = l.launch_service_provider;
+          if (!p?.id || agencyUrl[p.id]) return;
+          const cached = lsGet(p.id);
+          if (cached !== null) { if (cached) agencyUrl[p.id] = cached; }
+          else need.set(p.id, p);
+        });
+        if (need.size) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 5000);
+          await Promise.all([...need.keys()].slice(0, 10).map(async id => {
+            try {
+              const ar = await fetch(`${LL2}/agencies/${id}/?mode=normal`, { headers: { Accept: "application/json" }, signal: ctrl.signal });
+              if (!ar.ok) throw new Error();
+              const u = bestUrl(await ar.json());
+              if (u) agencyUrl[id] = u;
+              lsSet(id, u);          // cache "" too, so unlinkable agencies aren't refetched
+            } catch { /* leave unlinked */ }
+          }));
+          clearTimeout(timer);
+        }
+
         mount.innerHTML = items.map(l => {
           const net = l.net ? new Date(l.net) : null;
-          const provider = l.launch_service_provider?.name || "";
-          const pad = l.pad?.location?.name || l.pad?.name || "";
+          const lsp = l.launch_service_provider || {};
+          const provider = lsp.name || "";
+          const providerType = lsp.type?.name || "";          // Commercial / Government — closest thing to "who's behind it"
+          const mission = l.mission || {};
+          const pad = l.pad || {};
+          const loc = pad.location || {};
+          const site = pad.name || "";                        // e.g. "Space Launch Complex 4E"
+          const place = loc.name || "";                       // e.g. "Vandenberg SFB, CA, USA"
+          const country = pad.country?.name || loc.country?.name || "";
+          const regulator = REGULATORS[pad.country?.alpha_3_code || loc.country?.alpha_3_code || ""];
+          const mapUrl = pad.map_url || (pad.latitude != null ? `https://www.google.com/maps?q=${pad.latitude},${pad.longitude}` : "");
+          const siteUrl = pad.wiki_url || pad.info_url || loc.wiki_url || "";
+          const orbit = mission.orbit?.abbrev || "";
+          const mType = mission.type || "";                   // e.g. "Communications"
+          const purpose = mission.description || "";
+          const provUrl = agencyUrl[lsp.id] || "";
+          // Agencies behind the payload (may differ from the company flying the rocket)
+          const customers = (mission.agencies || []).filter(a => a?.name && a.name !== provider);
+          const program = (l.program || [])[0];               // e.g. Starlink, Artemis
+          const watch = (mission.vid_urls || [])[0]?.url;     // live webcast when published
+          const press = (mission.info_urls || [])[0]?.url;    // press kit / mission page
           const status = (l.status?.abbrev || l.status?.name || "").toUpperCase();
           const cls = /GO|TBC/.test(status) ? "go" : "tbd";
           const img = l.image?.image_url || (typeof l.image === "string" ? l.image : "");
-          const url = l.url ? "" : ""; // LL2 list mode has no public detail page; card is informational
+          const siteText = [site, place].filter(Boolean).join(" — ");
+          const chips = [
+            mType ? `<span class="pill cool">${esc(mType)}</span>` : "",
+            orbit ? `<span class="pill accent">${esc(orbit)}</span>` : "",
+            providerType ? `<span class="pill tbd">${esc(providerType)}</span>` : ""
+          ].join("");
           return `<div class="card">
             <div class="launch-row">
               ${img ? `<img class="launch-thumb" src="${esc(img)}" alt="" loading="lazy" />` : ""}
               <div style="min-width:0">
                 <h3>${esc(l.name || "Launch")}</h3>
-                <div class="sub">${esc(provider)}${pad ? " · " + esc(pad) : ""}</div>
+                <div class="sub">${out(provider, provUrl)}${country ? " · " + esc(country) : ""}</div>
                 <div style="margin-top:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap">
                   ${net ? `<span class="countdown">${relative(net)}</span>` : ""}
                   ${status ? `<span class="pill ${cls}">${esc(status)}</span>` : ""}
@@ -148,6 +236,13 @@
                 ${net ? `<div class="sub" style="margin-top:5px">${fmtDateTime(net)}</div>` : ""}
               </div>
             </div>
+            ${siteText ? `<div class="launch-site">📍 ${out(siteText, siteUrl)}${mapUrl ? ` · <a class="ext" href="${esc(mapUrl)}" target="_blank" rel="noopener">map</a>` : ""}</div>` : ""}
+            ${chips ? `<div class="launch-chips">${chips}</div>` : ""}
+            ${purpose ? `<div class="desc">${esc(purpose.slice(0, 170))}${purpose.length > 170 ? "…" : ""}</div>` : ""}
+            ${customers.length ? `<div class="sub launch-line"><span class="launch-cust">Payload for</span> ${customers.map(a => out(a.name, bestUrl(a))).join(", ")}</div>` : ""}
+            ${program ? `<div class="sub launch-line"><span class="launch-cust">Program</span> ${out(program.name, program.info_url || program.wiki_url)}</div>` : ""}
+            ${regulator ? `<div class="sub launch-line"><span class="launch-cust" title="National body that licenses launches from this territory">Launch authority</span> <a class="ext" href="${esc(regulator.url)}" target="_blank" rel="noopener" title="${esc(regulator.name)}">${esc(regulator.abbrev)}</a></div>` : ""}
+            ${(watch || press) ? `<div class="sub launch-line">${watch ? `<a class="ext watch" href="${esc(watch)}" target="_blank" rel="noopener">▶ Watch</a>` : ""}${watch && press ? " · " : ""}${press ? `<a class="ext" href="${esc(press)}" target="_blank" rel="noopener">Mission info</a>` : ""}</div>` : ""}
           </div>`;
         }).join("");
         $("#launchMeta").textContent = `next ${items.length} · The Space Devs`;
