@@ -423,6 +423,193 @@
       : esc(cd);
   }
 
+  /* ── NEO orbit map: JPL SBDB elements → top-down trajectories + live positions ── */
+  const JD_UNIX = 2440587.5;
+  const nowJD = () => Date.now() / 86400000 + JD_UNIX;
+  const EARTH_EL = { a: 1.00000102, e: 0.0167086, i: 0, om: 0, w: 102.9373, ma: 357.529, epoch: 2451545.0, per: 365.256363 };
+  const PLANET_REF = [
+    { name: "Mercury", a: 0.387, col: "#b9b0a3" },
+    { name: "Venus", a: 0.723, col: "#e6c887" },
+    { name: "Earth", a: 1.0, col: "#5aa0ff" },
+    { name: "Mars", a: 1.524, col: "#e07a4f" },
+  ];
+  const sbdbCache = new Map();
+
+  // ---- map zoom/pan (persisted across the 5-min auto-refresh) ----
+  let neoView = null; // {x,y,w,h} viewBox; null = full frame
+  const NEO_VB = 360;
+  const clampVB = (v) => {
+    v.w = Math.min(NEO_VB, v.w); v.h = v.w;
+    v.x = Math.min(NEO_VB - v.w, Math.max(0, v.x));
+    v.y = Math.min(NEO_VB - v.h, Math.max(0, v.y));
+    return v;
+  };
+  const applyVB = (svg) => { const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB }; svg.setAttribute("viewBox", `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`); };
+  const neoZoomBy = (factor, ax, ay) => {
+    const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB };
+    const cx = ax != null ? ax : v.x + v.w / 2, cy = ay != null ? ay : v.y + v.h / 2;
+    const nw = Math.min(NEO_VB, Math.max(NEO_VB / 14, v.w * factor));
+    neoView = clampVB({ x: cx - (cx - v.x) * (nw / v.w), y: cy - (cy - v.y) * (nw / v.h), w: nw, h: nw });
+  };
+  function attachNeoZoom(svg) {
+    applyVB(svg);
+    svg.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB };
+      const rect = svg.getBoundingClientRect();
+      neoZoomBy(e.deltaY < 0 ? 0.85 : 1 / 0.85, v.x + (e.clientX - rect.left) / rect.width * v.w, v.y + (e.clientY - rect.top) / rect.height * v.h);
+      applyVB(svg);
+    }, { passive: false });
+    let drag = false, lx = 0, ly = 0;
+    svg.addEventListener("pointerdown", (e) => { drag = true; lx = e.clientX; ly = e.clientY; svg.setPointerCapture(e.pointerId); svg.classList.add("grabbing"); });
+    svg.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB };
+      const rect = svg.getBoundingClientRect();
+      neoView = clampVB({ x: v.x - (e.clientX - lx) / rect.width * v.w, y: v.y - (e.clientY - ly) / rect.height * v.h, w: v.w, h: v.h });
+      lx = e.clientX; ly = e.clientY; applyVB(svg);
+    });
+    const end = () => { drag = false; svg.classList.remove("grabbing"); };
+    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+  }
+
+  async function getElements(des) {
+    if (sbdbCache.has(des)) return sbdbCache.get(des);
+    let el = null;
+    try {
+      const d = await getJSON(`/api/sbdb?des=${encodeURIComponent(des)}`);
+      if (d && Number.isFinite(+d.a) && Number.isFinite(+d.e)) el = d;
+    } catch { /* leave null */ }
+    sbdbCache.set(des, el);
+    return el;
+  }
+
+  function keplerE(M, e) { // mean anomaly (rad) → eccentric anomaly
+    let E = e < 0.8 ? M : Math.PI;
+    for (let i = 0; i < 12; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    return E;
+  }
+  // Rotate perifocal (xp, yp) into heliocentric ecliptic [x, y, z] using Ω, i, ω.
+  function perifocalToEcliptic(xp, yp, O, I, w) {
+    const cO = Math.cos(O), sO = Math.sin(O), cI = Math.cos(I), sI = Math.sin(I), cw = Math.cos(w), sw = Math.sin(w);
+    return [
+      (cO * cw - sO * sw * cI) * xp + (-cO * sw - sO * cw * cI) * yp,
+      (sO * cw + cO * sw * cI) * xp + (-sO * sw + cO * cw * cI) * yp,
+      (sw * sI) * xp + (cw * sI) * yp,
+    ];
+  }
+  function helioXYZ(el, jd) {
+    const a = +el.a, e = +el.e;
+    const per = Number.isFinite(+el.per) && +el.per > 0 ? +el.per : 365.25 * Math.pow(a, 1.5);
+    const M = ((((+el.ma + (360 / per) * (jd - +el.epoch)) % 360) + 360) % 360) * Math.PI / 180;
+    const E = keplerE(M, e);
+    const xp = a * (Math.cos(E) - e), yp = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    return perifocalToEcliptic(xp, yp, (+el.om) * Math.PI / 180, (+el.i) * Math.PI / 180, (+el.w) * Math.PI / 180);
+  }
+  function orbitPoints(el) {
+    const a = +el.a, e = +el.e, O = (+el.om) * Math.PI / 180, I = (+el.i) * Math.PI / 180, w = (+el.w) * Math.PI / 180;
+    const pts = [];
+    for (let k = 0; k <= 128; k++) {
+      const E = k / 128 * 2 * Math.PI;
+      const p = perifocalToEcliptic(a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E), O, I, w);
+      pts.push([p[0], p[1]]);
+    }
+    return pts;
+  }
+
+  function renderNeoMap(rows) {
+    const host = $("#swNeoMap");
+    if (!host) return;
+    if (!rows || !rows.length) { host.innerHTML = `<div class="sw-err">No tracked close approaches to map in this window.</div>`; return; }
+    const subset = rows.slice(0, 16);
+    if (!host.querySelector("svg")) host.innerHTML = `<div class="sw-err">Computing orbits…</div>`;
+    Promise.all(subset.map((o) => getElements(o.des).then((el) => Object.assign({}, o, { el }))))
+      .then((objs) => drawNeoMap(host, objs.filter((o) => o.el)));
+  }
+
+  function drawNeoMap(host, objs) {
+    if (!objs.length) { host.innerHTML = `<div class="sw-err">Orbit data for these objects is unavailable right now.</div>`; return; }
+    const jd = nowJD();
+    const lonByName = {};
+    innerPlanets(new Date()).forEach((p) => { lonByName[p.name] = p.lon; });
+    const earth = helioXYZ(EARTH_EL, jd);
+
+    let maxAU = 1.7;
+    objs.forEach((o) => { const ap = Number.isFinite(+o.el.ad) ? +o.el.ad : +o.el.a * (1 + +o.el.e); maxAU = Math.max(maxAU, ap); });
+    maxAU = Math.min(maxAU, 3.1);
+
+    const S = 360, c = S / 2, R = c - 18, sc = R / maxAU;
+    const px = (x) => c + x * sc, py = (y) => c - y * sc;
+
+    const shownPlanets = PLANET_REF.filter((p) => p.a <= maxAU + 0.05);
+    const rings = shownPlanets.map((p) => `<circle cx="${c}" cy="${c}" r="${(p.a * sc).toFixed(1)}" class="sw-pl-ring"/>`).join("");
+    const planetDots = shownPlanets.map((p) => {
+      const lon = (lonByName[p.name] || 0) * Math.PI / 180;
+      const x = px(p.a * Math.cos(lon)), y = py(p.a * Math.sin(lon)), isE = p.name === "Earth";
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isE ? 4.5 : 3.5}" fill="${p.col}" stroke="rgba(0,0,0,.55)"/>
+        <text x="${x.toFixed(1)}" y="${(y - 7).toFixed(1)}" class="sw-pl-lbl${isE ? " earth" : ""}">${esc(p.name)}</text>`;
+    }).join("");
+
+    const tip = [], orbits = [], marks = [];
+    objs.forEach((o, i) => {
+      const pts = orbitPoints(o.el).map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(" ");
+      const pos = helioXYZ(o.el, jd);
+      const curAU = Math.hypot(pos[0] - earth[0], pos[1] - earth[1], pos[2] - earth[2]);
+      const near = o.dist * AU_LD < 5;
+      orbits.push(`<polyline points="${pts}" class="sw-neo-orbit${near ? " near" : ""}"/>`);
+      marks.push(`<circle cx="${px(pos[0]).toFixed(1)}" cy="${py(pos[1]).toFixed(1)}" r="4.5" class="sw-neo-dot${near ? " near" : ""}" data-i="${i}"/>`);
+      tip[i] = {
+        name: o.el.name || o.des, cd: neoDate(o.cd),
+        missLD: (o.dist * AU_LD).toFixed(1), missKm: (o.dist * AU_KM / 1e6).toFixed(2),
+        curLD: (curAU * AU_LD).toFixed(1), curAU: curAU.toFixed(4),
+        v: Math.round(o.v).toLocaleString(), size: sizeStr(estDiameter(o.h)),
+      };
+    });
+
+    host.innerHTML = `
+      <svg viewBox="0 0 ${S} ${S}" class="sw-neo-svg" role="img" aria-label="Top-down map of near-Earth asteroid orbits">
+        ${rings}${orbits.join("")}
+        <circle cx="${c}" cy="${c}" r="7" fill="#ffb02e"/>
+        <circle cx="${c}" cy="${c}" r="7" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>
+        ${planetDots}${marks.join("")}
+      </svg>
+      <div class="sw-neo-zoom">
+        <button type="button" data-z="in" aria-label="Zoom in">+</button>
+        <button type="button" data-z="out" aria-label="Zoom out">−</button>
+        <button type="button" data-z="reset" aria-label="Reset view">⌖</button>
+      </div>
+      <div class="sw-neo-tip" id="swNeoTip" hidden></div>
+      <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · dots = current asteroid positions (orange = passing within 5 lunar distances). Scroll or use +/− to zoom, drag to pan; hover a dot for live distance &amp; closest approach.</div>`;
+
+    const svg = host.querySelector("svg");
+    attachNeoZoom(svg);
+    host.querySelectorAll(".sw-neo-zoom button").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.z === "reset") neoView = null;
+      else neoZoomBy(b.dataset.z === "in" ? 0.7 : 1 / 0.7);
+      applyVB(svg);
+    }));
+    const tipEl = host.querySelector("#swNeoTip");
+    host.querySelectorAll(".sw-neo-dot").forEach((dot) => {
+      dot.addEventListener("mouseenter", () => {
+        const t = tip[+dot.dataset.i];
+        tipEl.innerHTML = `<b>${esc(t.name)}</b>
+          <div class="r"><span>Current distance</span><span>${t.curLD} LD <small>(${t.curAU} AU)</small></span></div>
+          <div class="r"><span>Closest approach</span><span>${esc(t.cd)}</span></div>
+          <div class="r"><span>Miss distance</span><span>${t.missLD} LD <small>(${t.missKm} M km)</small></span></div>
+          <div class="r"><span>Speed · size</span><span>${t.v} km/s · ${t.size}</span></div>`;
+        tipEl.hidden = false;
+      });
+      dot.addEventListener("mousemove", (e) => {
+        const rect = host.getBoundingClientRect();
+        let x = e.clientX - rect.left + 14;
+        x = Math.min(x, rect.width - tipEl.offsetWidth - 6);
+        tipEl.style.left = Math.max(4, x) + "px";
+        tipEl.style.top = (e.clientY - rect.top + 14) + "px";
+      });
+      dot.addEventListener("mouseleave", () => { tipEl.hidden = true; });
+    });
+  }
+
   async function loadNeo() {
     const host = $("#swNeo");
     const days = $("#swNeoRange") ? $("#swNeoRange").value : "7";
@@ -430,28 +617,30 @@
     try {
       const data = await getJSON(`/api/neo?days=${encodeURIComponent(days)}&dist=0.05`);
       const F = Object.fromEntries((data.fields || []).map((f, i) => [f, i]));
+      const cdTs = (cd) => { const d = new Date(cd + " UTC"); return Number.isFinite(d.getTime()) ? d.getTime() : Infinity; };
       const rows = (data.data || []).map((r) => ({
         des: r[F.des], cd: r[F.cd], dist: parseFloat(r[F.dist]),
         v: parseFloat(r[F.v_rel]), h: r[F.h],
-      })).sort((a, b) => a.dist - b.dist);
+      })).sort((a, b) => cdTs(a.cd) - cdTs(b.cd)); // soonest → latest
 
       if (!rows.length) {
         host.innerHTML = `<div class="sw-err">No catalogued asteroids pass within 0.05 AU (~19 lunar distances) of Earth in this window. Quiet skies.</div>`;
+        renderNeoMap([]);
         return;
       }
+      renderNeoMap(rows);
       host.innerHTML = `<div class="sw-neo-grid">${rows.map((o) => {
         const ld = o.dist * AU_LD;
         const km = o.dist * AU_KM;
         const near = ld < 5;
         return `
           <div class="sw-neo ${near ? "near" : ""}">
-            <div class="sw-neo-head"><h3>${esc(o.des)}</h3>${near ? '<span class="pill tbd">Close</span>' : ""}</div>
-            <div class="sw-neo-date">🗓️ ${esc(neoDate(o.cd))}</div>
-            <div class="sw-neo-rows">
-              <div class="sw-neo-row"><span class="k">Miss distance</span><span class="v">${ld.toFixed(1)} LD</span></div>
-              <div class="sw-neo-row"><span class="k"></span><span class="v" style="color:var(--faint);font-weight:500">${(km / 1e6).toFixed(2)} M km</span></div>
-              <div class="sw-neo-row"><span class="k">Relative speed</span><span class="v">${Math.round(o.v).toLocaleString()} km/s</span></div>
-              <div class="sw-neo-row"><span class="k">Est. size</span><span class="v">${sizeStr(estDiameter(o.h))}</span></div>
+            <div class="sw-neo-head"><h3>${esc(o.des)}</h3>${near ? '<span class="pill tbd">Close</span>' : ""}<span class="sw-neo-when">${esc(neoDate(o.cd))}</span></div>
+            <div class="sw-neo-line">
+              <span class="big">${ld.toFixed(1)} LD</span>
+              <span class="sub">${(km / 1e6).toFixed(2)} M km</span>
+              <span>💨 ${Math.round(o.v).toLocaleString()} km/s</span>
+              <span>⌀ ${sizeStr(estDiameter(o.h))}</span>
             </div>
           </div>`;
       }).join("")}</div>`;
