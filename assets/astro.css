@@ -187,6 +187,7 @@ body::before {
 .pill.tbd  { background: rgba(251,146,60,.16); color: var(--warm); }
 .pill.cool { background: rgba(56,189,248,.16); color: var(--cool); }
 .pill.accent { background: rgba(139,92,246,.18); color: var(--accent-2); }
+.pill.bad  { background: rgba(248,113,113,.16); color: #f87171; }
 
 .card .countdown { font-variant-numeric: tabular-nums; font-weight: 750; color: #fff; }
 
@@ -206,6 +207,29 @@ body::before {
 .card a.ext { color: var(--cool); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; opacity: .82; transition: opacity .15s; }
 .card a.ext:hover { opacity: 1; }
 .card a.ext.watch { color: var(--good); font-weight: 700; }
+
+/* Upcoming / Recent segmented toggle */
+.seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; }
+.seg-btn { appearance: none; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 650; padding: 5px 15px; border-radius: 999px; cursor: pointer; transition: .15s; white-space: nowrap; }
+.seg-btn:hover { color: var(--text); }
+.seg-btn.active { color: #fff; background: linear-gradient(90deg, rgba(139,92,246,.34), rgba(56,189,248,.20)); }
+
+/* Sort + filter bar */
+.launch-filters { margin: 0 0 18px; }
+.lf-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lf-search { flex: 1 1 220px; min-width: 170px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; color: var(--text); font: inherit; font-size: 13px; padding: 8px 15px; }
+.lf-search::placeholder { color: var(--faint); }
+.lf-search:focus, .lf-select:focus { outline: none; border-color: var(--accent-2); }
+.lf-select { background: var(--panel); border: 1px solid var(--border); border-radius: 999px; color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; padding: 8px 13px; cursor: pointer; max-width: 200px; }
+.lf-select option { background: #11182b; color: var(--text); }
+.lf-clear { background: none; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 650; padding: 8px 15px; cursor: pointer; transition: .15s; }
+.lf-clear:hover { color: #fff; border-color: var(--border-2); background: var(--panel-2); }
+
+/* "Load more" past launches */
+.launch-more { display: flex; justify-content: center; margin-top: 20px; }
+.btn-more { appearance: none; font: inherit; font-size: 13px; font-weight: 650; color: var(--accent-2); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 9px 22px; cursor: pointer; transition: .15s; }
+.btn-more:hover { background: var(--panel-2); border-color: var(--border-2); color: #fff; }
+.btn-more:disabled { opacity: .55; cursor: default; }
 
 /* ============================================================
    Calendar
