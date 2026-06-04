@@ -435,42 +435,34 @@
   ];
   const sbdbCache = new Map();
 
-  // ---- map zoom/pan (persisted across the 5-min auto-refresh) ----
-  let neoView = null; // {x,y,w,h} viewBox; null = full frame
-  const NEO_VB = 360;
-  const clampVB = (v) => {
-    v.w = Math.min(NEO_VB, v.w); v.h = v.w;
-    v.x = Math.min(NEO_VB - v.w, Math.max(0, v.x));
-    v.y = Math.min(NEO_VB - v.h, Math.max(0, v.y));
-    return v;
-  };
-  const applyVB = (svg) => { const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB }; svg.setAttribute("viewBox", `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`); };
-  const neoZoomBy = (factor, ax, ay) => {
-    const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB };
-    const cx = ax != null ? ax : v.x + v.w / 2, cy = ay != null ? ay : v.y + v.h / 2;
-    const nw = Math.min(NEO_VB, Math.max(NEO_VB / 14, v.w * factor));
-    neoView = clampVB({ x: cx - (cx - v.x) * (nw / v.w), y: cy - (cy - v.y) * (nw / v.h), w: nw, h: nw });
-  };
-  function attachNeoZoom(svg) {
-    applyVB(svg);
-    svg.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB };
-      const rect = svg.getBoundingClientRect();
-      neoZoomBy(e.deltaY < 0 ? 0.85 : 1 / 0.85, v.x + (e.clientX - rect.left) / rect.width * v.w, v.y + (e.clientY - rect.top) / rect.height * v.h);
-      applyVB(svg);
-    }, { passive: false });
-    let drag = false, lx = 0, ly = 0;
-    svg.addEventListener("pointerdown", (e) => { drag = true; lx = e.clientX; ly = e.clientY; svg.setPointerCapture(e.pointerId); svg.classList.add("grabbing"); });
-    svg.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      const v = neoView || { x: 0, y: 0, w: NEO_VB, h: NEO_VB };
-      const rect = svg.getBoundingClientRect();
-      neoView = clampVB({ x: v.x - (e.clientX - lx) / rect.width * v.w, y: v.y - (e.clientY - ly) / rect.height * v.h, w: v.w, h: v.h });
-      lx = e.clientX; ly = e.clientY; applyVB(svg);
-    });
-    const end = () => { drag = false; svg.classList.remove("grabbing"); };
-    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+  // ---- map zoom/pan: re-render geometry with a {z, panX, panY} transform on a FIXED viewBox,
+  // so stroke widths and labels stay crisp at any zoom (no viewBox scaling). Persists across refresh.
+  const NEO_S = 360, NEO_C = NEO_S / 2;
+  let neoT = { z: 1, panX: 0, panY: 0 };
+  let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip }
+  function neoRenderScene() {
+    if (!neoState) return;
+    const { scene, sc0, planetsGeo, objsGeo } = neoState;
+    const sc = sc0 * neoT.z;
+    const px = (x) => NEO_C + neoT.panX + x * sc, py = (y) => NEO_C + neoT.panY - y * sc;
+    const sx = px(0).toFixed(1), sy = py(0).toFixed(1);
+    const rings = planetsGeo.map((p) => `<circle cx="${sx}" cy="${sy}" r="${(p.a * sc).toFixed(1)}" class="sw-pl-ring"/>`).join("");
+    const orbits = objsGeo.map((o) => `<polyline points="${o.pts.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(" ")}" class="sw-neo-orbit${o.near ? " near" : ""}"/>`).join("");
+    const planetDots = planetsGeo.map((p) => {
+      const x = px(p.x), y = py(p.y), isE = p.name === "Earth";
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isE ? 4.5 : 3.5}" fill="${p.col}" stroke="rgba(0,0,0,.55)"/><text x="${x.toFixed(1)}" y="${(y - 7).toFixed(1)}" class="sw-pl-lbl${isE ? " earth" : ""}">${esc(p.name)}</text>`;
+    }).join("");
+    const marks = objsGeo.map((o) => `<circle cx="${px(o.pos[0]).toFixed(1)}" cy="${py(o.pos[1]).toFixed(1)}" r="4.5" class="sw-neo-dot${o.near ? " near" : ""}" data-i="${o.i}"/>`).join("");
+    scene.innerHTML = `${rings}${orbits}<circle cx="${sx}" cy="${sy}" r="7" fill="#ffb02e"/><circle cx="${sx}" cy="${sy}" r="7" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>${planetDots}${marks}`;
+  }
+  function neoZoomAt(factor, ux, uy) {
+    if (!neoState) return;
+    const sc = neoState.sc0 * neoT.z;
+    const dataX = (ux - NEO_C - neoT.panX) / sc, dataY = -(uy - NEO_C - neoT.panY) / sc;
+    const z2 = Math.min(14, Math.max(1, neoT.z * factor));
+    const sc2 = neoState.sc0 * z2;
+    neoT = { z: z2, panX: z2 === 1 ? 0 : ux - NEO_C - dataX * sc2, panY: z2 === 1 ? 0 : uy - NEO_C + dataY * sc2 };
+    neoRenderScene();
   }
 
   async function getElements(des) {
@@ -537,42 +529,28 @@
     let maxAU = 1.7;
     objs.forEach((o) => { const ap = Number.isFinite(+o.el.ad) ? +o.el.ad : +o.el.a * (1 + +o.el.e); maxAU = Math.max(maxAU, ap); });
     maxAU = Math.min(maxAU, 3.1);
+    const sc0 = (NEO_C - 18) / maxAU;
 
-    const S = 360, c = S / 2, R = c - 18, sc = R / maxAU;
-    const px = (x) => c + x * sc, py = (y) => c - y * sc;
-
-    const shownPlanets = PLANET_REF.filter((p) => p.a <= maxAU + 0.05);
-    const rings = shownPlanets.map((p) => `<circle cx="${c}" cy="${c}" r="${(p.a * sc).toFixed(1)}" class="sw-pl-ring"/>`).join("");
-    const planetDots = shownPlanets.map((p) => {
+    const planetsGeo = PLANET_REF.filter((p) => p.a <= maxAU + 0.05).map((p) => {
       const lon = (lonByName[p.name] || 0) * Math.PI / 180;
-      const x = px(p.a * Math.cos(lon)), y = py(p.a * Math.sin(lon)), isE = p.name === "Earth";
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isE ? 4.5 : 3.5}" fill="${p.col}" stroke="rgba(0,0,0,.55)"/>
-        <text x="${x.toFixed(1)}" y="${(y - 7).toFixed(1)}" class="sw-pl-lbl${isE ? " earth" : ""}">${esc(p.name)}</text>`;
-    }).join("");
+      return { name: p.name, col: p.col, a: p.a, x: p.a * Math.cos(lon), y: p.a * Math.sin(lon) };
+    });
 
-    const tip = [], orbits = [], marks = [];
-    objs.forEach((o, i) => {
-      const pts = orbitPoints(o.el).map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(" ");
+    const tip = [];
+    const objsGeo = objs.map((o, i) => {
       const pos = helioXYZ(o.el, jd);
       const curAU = Math.hypot(pos[0] - earth[0], pos[1] - earth[1], pos[2] - earth[2]);
-      const near = o.dist * AU_LD < 5;
-      orbits.push(`<polyline points="${pts}" class="sw-neo-orbit${near ? " near" : ""}"/>`);
-      marks.push(`<circle cx="${px(pos[0]).toFixed(1)}" cy="${py(pos[1]).toFixed(1)}" r="4.5" class="sw-neo-dot${near ? " near" : ""}" data-i="${i}"/>`);
       tip[i] = {
         name: o.el.name || o.des, cd: neoDate(o.cd),
         missLD: (o.dist * AU_LD).toFixed(1), missKm: (o.dist * AU_KM / 1e6).toFixed(2),
         curLD: (curAU * AU_LD).toFixed(1), curAU: curAU.toFixed(4),
         v: Math.round(o.v).toLocaleString(), size: sizeStr(estDiameter(o.h)),
       };
+      return { i, pts: orbitPoints(o.el), pos: [pos[0], pos[1]], near: o.dist * AU_LD < 5 };
     });
 
     host.innerHTML = `
-      <svg viewBox="0 0 ${S} ${S}" class="sw-neo-svg" role="img" aria-label="Top-down map of near-Earth asteroid orbits">
-        ${rings}${orbits.join("")}
-        <circle cx="${c}" cy="${c}" r="7" fill="#ffb02e"/>
-        <circle cx="${c}" cy="${c}" r="7" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>
-        ${planetDots}${marks.join("")}
-      </svg>
+      <svg viewBox="0 0 ${NEO_S} ${NEO_S}" class="sw-neo-svg" role="img" aria-label="Top-down map of near-Earth asteroid orbits"><g class="sw-neo-scene"></g></svg>
       <div class="sw-neo-zoom">
         <button type="button" data-z="in" aria-label="Zoom in">+</button>
         <button type="button" data-z="out" aria-label="Zoom out">−</button>
@@ -582,32 +560,40 @@
       <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · dots = current asteroid positions (orange = passing within 5 lunar distances). Scroll or use +/− to zoom, drag to pan; hover a dot for live distance &amp; closest approach.</div>`;
 
     const svg = host.querySelector("svg");
-    attachNeoZoom(svg);
-    host.querySelectorAll(".sw-neo-zoom button").forEach((b) => b.addEventListener("click", () => {
-      if (b.dataset.z === "reset") neoView = null;
-      else neoZoomBy(b.dataset.z === "in" ? 0.7 : 1 / 0.7);
-      applyVB(svg);
-    }));
     const tipEl = host.querySelector("#swNeoTip");
-    host.querySelectorAll(".sw-neo-dot").forEach((dot) => {
-      dot.addEventListener("mouseenter", () => {
-        const t = tip[+dot.dataset.i];
-        tipEl.innerHTML = `<b>${esc(t.name)}</b>
-          <div class="r"><span>Current distance</span><span>${t.curLD} LD <small>(${t.curAU} AU)</small></span></div>
-          <div class="r"><span>Closest approach</span><span>${esc(t.cd)}</span></div>
-          <div class="r"><span>Miss distance</span><span>${t.missLD} LD <small>(${t.missKm} M km)</small></span></div>
-          <div class="r"><span>Speed · size</span><span>${t.v} km/s · ${t.size}</span></div>`;
+    neoState = { scene: svg.querySelector(".sw-neo-scene"), sc0, planetsGeo, objsGeo, tip };
+    neoRenderScene();
+
+    const toUser = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * NEO_S, (e.clientY - r.top) / r.height * NEO_S, r]; };
+    svg.addEventListener("wheel", (e) => { e.preventDefault(); const [ux, uy] = toUser(e); neoZoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, ux, uy); }, { passive: false });
+
+    let drag = false, lux = 0, luy = 0;
+    svg.addEventListener("pointerdown", (e) => { drag = true; const [ux, uy] = toUser(e); lux = ux; luy = uy; svg.setPointerCapture(e.pointerId); svg.classList.add("grabbing"); tipEl.hidden = true; });
+    svg.addEventListener("pointermove", (e) => {
+      const [ux, uy, r] = toUser(e);
+      if (drag) { neoT.panX += ux - lux; neoT.panY += uy - luy; lux = ux; luy = uy; neoRenderScene(); return; }
+      const t = e.target;
+      if (t && t.classList && t.classList.contains("sw-neo-dot")) {
+        const d = tip[+t.dataset.i];
+        tipEl.innerHTML = `<b>${esc(d.name)}</b>
+          <div class="r"><span>Current distance</span><span>${d.curLD} LD <small>(${d.curAU} AU)</small></span></div>
+          <div class="r"><span>Closest approach</span><span>${esc(d.cd)}</span></div>
+          <div class="r"><span>Miss distance</span><span>${d.missLD} LD <small>(${d.missKm} M km)</small></span></div>
+          <div class="r"><span>Speed · size</span><span>${d.v} km/s · ${d.size}</span></div>`;
         tipEl.hidden = false;
-      });
-      dot.addEventListener("mousemove", (e) => {
-        const rect = host.getBoundingClientRect();
-        let x = e.clientX - rect.left + 14;
-        x = Math.min(x, rect.width - tipEl.offsetWidth - 6);
-        tipEl.style.left = Math.max(4, x) + "px";
-        tipEl.style.top = (e.clientY - rect.top + 14) + "px";
-      });
-      dot.addEventListener("mouseleave", () => { tipEl.hidden = true; });
+        let x = e.clientX - r.left + 14; x = Math.min(x, r.width - tipEl.offsetWidth - 6);
+        tipEl.style.left = Math.max(4, x) + "px"; tipEl.style.top = (e.clientY - r.top + 14) + "px";
+      } else { tipEl.hidden = true; }
     });
+    const end = () => { drag = false; svg.classList.remove("grabbing"); };
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+    svg.addEventListener("pointerleave", () => { tipEl.hidden = true; });
+
+    host.querySelectorAll(".sw-neo-zoom button").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.z === "reset") { neoT = { z: 1, panX: 0, panY: 0 }; neoRenderScene(); }
+      else neoZoomAt(b.dataset.z === "in" ? 1.4 : 1 / 1.4, NEO_C, NEO_C);
+    }));
   }
 
   async function loadNeo() {
@@ -689,6 +675,70 @@
     }
   }
 
+  /* ───────────────── Solar cycle & trends (SWPC cycle indices) ───────────────── */
+  const monLabel = (tag) => { const p = String(tag).split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" }); };
+
+  async function loadSolarCycle() {
+    const host = $("#swCycle");
+    if (!host) return;
+    try {
+      const all = await getJSON(`${SWPC}/json/solar-cycle/observed-solar-cycle-indices.json`);
+      if (!Array.isArray(all) || !all.length) throw new Error("no data");
+      const val = (r, k) => { const v = +r[k]; return Number.isFinite(v) && v >= 0 ? v : null; };
+      const cyc = all.filter((r) => r["time-tag"] >= "2019-12"); // Solar Cycle 25
+      const monthly = cyc.map((r) => ({ t: r["time-tag"], s: val(r, "ssn") })).filter((d) => d.s != null);
+      if (monthly.length < 4) throw new Error("sparse");
+      const latest = monthly[monthly.length - 1];
+      let peak = null;
+      cyc.forEach((r) => { const s = val(r, "smoothed_ssn"); if (s != null && (!peak || s > peak.s)) peak = { t: r["time-tag"], s }; });
+      const recent = monthly.slice(-6).map((d) => d.s), prior = monthly.slice(-12, -6).map((d) => d.s);
+      const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+      const dT = avg(recent) - avg(prior);
+      const trend = dT > 6 ? "rising" : dT < -6 ? "declining" : "holding steady";
+      // all-time records
+      let recSm = null;
+      all.forEach((r) => { const sm = val(r, "smoothed_ssn"); if (sm != null && (!recSm || sm > recSm.s)) recSm = { t: r["time-tag"], s: sm }; });
+
+      // sparkline of monthly SSN across the cycle
+      const W = 580, H = 78, pad = 5;
+      const maxS = Math.max(...monthly.map((d) => d.s), peak ? peak.s : 0) || 1;
+      const sx = (i) => pad + i / (monthly.length - 1) * (W - 2 * pad);
+      const sy = (s) => H - pad - s / maxS * (H - 2 * pad);
+      const line = monthly.map((d, i) => `${sx(i).toFixed(1)},${sy(d.s).toFixed(1)}`).join(" ");
+      const area = `${pad},${H - pad} ${line} ${(W - pad).toFixed(1)},${H - pad}`;
+      const peakIdx = peak ? monthly.findIndex((d) => d.t === peak.t) : -1;
+      const peakDot = peakIdx >= 0 ? `<circle cx="${sx(peakIdx).toFixed(1)}" cy="${sy(monthly[peakIdx].s).toFixed(1)}" r="3.5" class="sw-cyc-peak"/>` : "";
+
+      const tile = (k, v, s) => `<div class="sw-cyc-tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+
+      host.innerHTML = `
+        <div class="sw-cycle-head"><h3>Solar cycle &amp; trends</h3><span class="meta">Solar Cycle 25 · NOAA/SWPC</span></div>
+        <div class="sw-cycle-grid">
+          <div class="sw-cyc-chart">
+            <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="sw-cyc-svg" role="img" aria-label="Monthly sunspot number across Solar Cycle 25">
+              <polygon points="${area}" class="sw-cyc-area"/>
+              <polyline points="${line}" class="sw-cyc-line"/>
+              ${peakDot}
+            </svg>
+            <div class="sw-cyc-axis"><span>${esc(monLabel(monthly[0].t))}</span><span>monthly sunspot number</span><span>${esc(monLabel(latest.t))}</span></div>
+          </div>
+          <div class="sw-cyc-tiles">
+            ${tile("Current SSN", esc(Math.round(latest.s)), esc(monLabel(latest.t)))}
+            ${tile("Cycle 25 peak", peak ? esc(Math.round(peak.s)) : "—", peak ? esc(monLabel(peak.t)) : "smoothed")}
+            ${tile("Trend", `<span class="trend-${dT > 6 ? "up" : dT < -6 ? "dn" : "flat"}">${dT > 6 ? "▲" : dT < -6 ? "▼" : "▬"} ${trend}</span>`, "last 6 vs prior 6 mo")}
+          </div>
+        </div>
+        <p class="sw-cycle-text">The Sun runs an <strong>~11-year cycle</strong> of waxing and waning magnetic activity, tracked by the sunspot number. We're in <strong>Solar Cycle 25</strong>, which began December 2019 and reached its smoothed maximum of about <strong>${peak ? Math.round(peak.s) : "—"} sunspots</strong> around ${peak ? esc(monLabel(peak.t)) : "2024"}. Activity is now <strong>${trend}</strong> as the Sun heads toward the next minimum, expected around 2030.</p>
+        <div class="sw-cyc-records">
+          <span class="sw-cyc-rec">📈 Modern record: smoothed SSN <b>${recSm ? Math.round(recSm.s) : "—"}</b> (${recSm ? esc(monLabel(recSm.t)) : "—"}, Cycle 19)</span>
+          <span class="sw-cyc-rec">☀️ Strongest flare on record: <b>X28+</b> (4 Nov 2003)</span>
+          <span class="sw-cyc-rec">🧲 Strongest geomagnetic storm: the <b>Carrington Event</b> (Sep 1859)</span>
+        </div>`;
+    } catch (e) {
+      host.innerHTML = `<div class="sw-err">Solar-cycle data is unavailable right now.</div>`;
+    }
+  }
+
   /* ───────────────────────── orchestration ───────────────────────── */
   function stamp() {
     $("#swUpdated").innerHTML = `<span class="dot"></span>Updated ${esc(new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))} · auto-refreshes every 5 min`;
@@ -697,6 +747,7 @@
   function refreshAll() {
     loadScales();
     loadSun();      // also triggers aurora
+    loadSolarCycle();
     loadAlerts();
     loadNeo();
     stamp();

@@ -49,6 +49,28 @@
 .sw-sun-frame .sw-img-load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 13px; }
 .sw-sun-cap { font-size: 12px; color: var(--faint); margin-top: 10px; line-height: 1.45; text-align: center; }
 
+/* ---- Solar cycle & trends ---- */
+.sw-cycle { margin-top: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 18px; }
+.sw-cycle-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sw-cycle-head h3 { margin: 0; font-size: 17px; font-weight: 750; }
+.sw-cycle-head .meta { font-size: 12px; color: var(--faint); }
+.sw-cycle-grid { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: center; }
+.sw-cyc-svg { width: 100%; height: 88px; display: block; }
+.sw-cyc-area { fill: rgba(251,146,60,.14); stroke: none; }
+.sw-cyc-line { fill: none; stroke: #fb923c; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sw-cyc-peak { fill: #fff; stroke: #fb923c; stroke-width: 2; }
+.sw-cyc-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); margin-top: 4px; }
+.sw-cyc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sw-cyc-tile { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 11px; text-align: center; }
+.sw-cyc-tile .k { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--faint); font-weight: 700; }
+.sw-cyc-tile .v { font-size: 20px; font-weight: 800; color: #fff; margin: 3px 0 1px; font-variant-numeric: tabular-nums; }
+.sw-cyc-tile .s { font-size: 10.5px; color: var(--muted); }
+.sw-cyc-tile .trend-up { color: #34d399; font-size: 14px; } .sw-cyc-tile .trend-dn { color: #fb923c; font-size: 14px; } .sw-cyc-tile .trend-flat { color: var(--muted); font-size: 14px; }
+.sw-cycle-text { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 14px 0 0; }
+.sw-cycle-text strong { color: var(--text); }
+.sw-cyc-records { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--faint); }
+.sw-cyc-rec b { color: var(--muted); }
+
 /* ---- Active-region & flare watch (solar-disk map) ---- */
 .sw-flares { margin-top: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 18px; }
 .sw-frhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -191,4 +213,5 @@
   .sw-frdisk { max-width: 320px; margin: 0 auto; }
   .sw-neo-layout { grid-template-columns: 1fr; }
   .sw-neo-map { max-width: 480px; margin: 0 auto; }
+  .sw-cycle-grid { grid-template-columns: 1fr; }
 }
