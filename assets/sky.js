@@ -136,7 +136,7 @@
     if (!dateStr) return;
     const date = new Date(dateStr);
     const moon = getMoonPhaseDetails(getMoonPhaseFraction(date));
-    $("#moonPill").textContent = `🌙 Moon Illumination: ${moon.emoji} ${(moon.illumination * 100).toFixed(0)}% (${moon.descriptor})`;
+    $("#moonPill").textContent = `${moon.emoji} ${moon.descriptor} · ${(moon.illumination * 100).toFixed(0)}% lit`;
     $("#seeingPill").textContent = await computeVisibilityText();
   }
 
@@ -339,19 +339,35 @@
       const m = $("#loadTime"); if (m) m.textContent = "Celestial library not loaded";
       return;
     }
+    // Zenith-centred local "all-sky" dome: you're looking straight up, the horizon is the
+    // circle around the edge, N/E/S/W run around it. follow:"zenith" keeps the zenith in the
+    // centre as time/location change; you can still drag to look anywhere on the sphere
+    // (incl. below the horizon) and snap back with Home.
+    const geopos = (Number.isFinite(userLat) && Number.isFinite(userLon)) ? [userLat, userLon] : [40, -98];
     Celestial.display({
       container: "celestial-map",
       datapath: "https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/",
       width: 0,
-      projection: "aitoff",
+      projection: "stereographic",
       transform: "horizontal",
+      follow: "zenith",
+      location: true,
+      geopos: geopos,
       interactive: true,
       adaptable: true,
       stars: { show: true, limit: 6, size: 7, data: "stars.6.json" },
       dsos: { show: true, limit: 6, names: true, data: "dsos.bright.json" },
       constellations: { names: true, lines: true },
-      planets: { show: true },
-      horizon: { show: true, stroke: "#fbbf24", width: 3, fill: "#020713", opacity: 0.34 },
+      mw: { show: true },
+      // Label every solar-system body so the Sun (and planets) are unmistakable.
+      planets: {
+        show: true,
+        names: true,
+        nameStyle: { fill: "#ffe08a", font: "bold 13px 'Helvetica Neue', Arial, sans-serif", align: "left", baseline: "middle" }
+      },
+      // Bright amber horizon ring (the dome's edge) with shaded ground below it.
+      horizon: { show: true, stroke: "#ff9d2f", width: 3, fill: "#0a0f1a", opacity: 0.55 },
+      daylight: { show: false },
       controls: false,
       form: false
     });
@@ -367,85 +383,137 @@
     const loadTimeEl = $("#loadTime");
     if (loadTimeEl) loadTimeEl.textContent = new Date().toLocaleTimeString();
 
-    const jumpButtons = {
-      sun: { planetId: "sol", lon: null, lat: null, label: "Sun", zoomFactor: 2 },
-      mercury: { planetId: "mer", lon: null, lat: null, label: "Mercury", zoomFactor: 2.5 },
-      venus: { planetId: "ven", lon: null, lat: null, label: "Venus", zoomFactor: 2.5 },
-      moon: { planetId: "lun", lon: null, lat: null, label: "Moon", zoomFactor: 3 },
-      mars: { planetId: "mar", lon: null, lat: null, label: "Mars", zoomFactor: 2.5 },
-      jupiter: { planetId: "jup", lon: null, lat: null, label: "Jupiter", zoomFactor: 2.5 },
-      saturn: { planetId: "sat", lon: null, lat: null, label: "Saturn", zoomFactor: 2.5 },
-      uranus: { planetId: "ura", lon: null, lat: null, label: "Uranus", zoomFactor: 2.5 },
-      neptune: { planetId: "nep", lon: null, lat: null, label: "Neptune", zoomFactor: 2.5 },
-      pluto: { planetId: "plu", lon: null, lat: null, label: "Pluto", zoomFactor: 2 },
-      orion: { planetId: null, lon: 83.85, lat: -5.45, label: "Orion Nebula", zoomFactor: 2.5 },
-      andromeda: { planetId: null, lon: 10.5, lat: 41, label: "Andromeda", zoomFactor: 2 },
-      pleiades: { planetId: null, lon: 57, lat: 24, label: "Pleiades", zoomFactor: 2.5 },
-      hercules: { planetId: null, lon: 250.4, lat: 36.5, label: "M13 (Hercules Cluster)", zoomFactor: 2.5 },
-      sirius: { planetId: null, lon: 101.3, lat: -16.7, label: "Sirius", zoomFactor: 2 },
-      crab: { planetId: null, lon: 83.6, lat: 22, label: "M1 - Crab Nebula", zoomFactor: 2.5 },
-      dumbbell: { planetId: null, lon: 299.9, lat: 22.7, label: "M27 - Dumbbell Nebula", zoomFactor: 2.5 },
-      whirlpool: { planetId: null, lon: 202.5, lat: 47.2, label: "M51 - Whirlpool Galaxy", zoomFactor: 2 },
-      ringnebula: { planetId: null, lon: 286.5, lat: 33, label: "M57 - Ring Nebula", zoomFactor: 2.5 },
-      phantom: { planetId: null, lon: 24.1, lat: 15.7, label: "M74 - Phantom Galaxy", zoomFactor: 2 },
-      bodes: { planetId: null, lon: 148.9, lat: 69.3, label: "M81 - Bode's Galaxy", zoomFactor: 2 },
-      pinwheel: { planetId: null, lon: 210.8, lat: 54.3, label: "M101 - Pinwheel Galaxy", zoomFactor: 2 },
-      owl: { planetId: null, lon: 148.5, lat: 55.0, label: "M97 - Owl Nebula", zoomFactor: 2.5 },
-      sombrero: { planetId: null, lon: 190, lat: -11.5, label: "M104 - Sombrero Galaxy", zoomFactor: 2 },
-      horsehead: { planetId: null, lon: 85, lat: -2.5, label: "Horsehead Nebula", zoomFactor: 2.5 }
-    };
-
-    const skySearchCatalog = [
-      { id: "sun", label: "☀️ Sun", aliases: ["sol", "solar"], target: jumpButtons.sun },
-      { id: "mercury", label: "☿ Mercury", aliases: ["mer", "messenger"], target: jumpButtons.mercury },
-      { id: "venus", label: "♀ Venus", aliases: ["ven", "morning star", "evening star"], target: jumpButtons.venus },
-      { id: "moon", label: "🌙 Moon", aliases: ["luna", "earth's moon", "lun"], target: jumpButtons.moon },
-      { id: "mars", label: "♂ Mars", aliases: ["mar", "red planet"], target: jumpButtons.mars },
-      { id: "jupiter", label: "♃ Jupiter", aliases: ["jup", "great red spot"], target: jumpButtons.jupiter },
-      { id: "saturn", label: "♄ Saturn", aliases: ["sat", "ringed planet"], target: jumpButtons.saturn },
-      { id: "uranus", label: "♅ Uranus", aliases: ["ura"], target: jumpButtons.uranus },
-      { id: "neptune", label: "♆ Neptune", aliases: ["nep"], target: jumpButtons.neptune },
-      { id: "pluto", label: "♇ Pluto", aliases: ["plu"], target: jumpButtons.pluto },
-      { id: "sirius", label: "🌟 Sirius (Mag -1.46)", aliases: ["alpha canis majoris", "dog star", "brightest star"], target: { lon: 101.3, lat: -16.7, label: "Sirius", zoomFactor: 2 } },
-      { id: "canopus", label: "🌟 Canopus (Mag -0.72)", aliases: ["alpha carinae", "south star"], target: { lon: 95.9, lat: -52.7, label: "Canopus", zoomFactor: 2 } },
-      { id: "arcturus", label: "🌟 Arcturus (Mag -0.04)", aliases: ["alpha boötis", "orange giant"], target: { lon: 213.9, lat: 19.1, label: "Arcturus", zoomFactor: 2 } },
-      { id: "vega", label: "🌟 Vega (Mag 0.03)", aliases: ["alpha lyrae", "lyre star"], target: { lon: 279.2, lat: 38.8, label: "Vega", zoomFactor: 2 } },
-      { id: "capella", label: "🌟 Capella (Mag 0.08)", aliases: ["alpha aurigae"], target: { lon: 79.2, lat: 45.9, label: "Capella", zoomFactor: 2 } },
-      { id: "rigel", label: "🌟 Rigel (Mag 0.13)", aliases: ["beta orionis", "blue hypergiant"], target: { lon: 78.6, lat: -8.2, label: "Rigel", zoomFactor: 2 } },
-      { id: "procyon", label: "🌟 Procyon (Mag 0.40)", aliases: ["alpha canis minoris"], target: { lon: 114.8, lat: 5.2, label: "Procyon", zoomFactor: 2 } },
-      { id: "betelgeuse", label: "🌟 Betelgeuse (Mag 0.45)", aliases: ["alpha orionis", "red supergiant", "shoulder of orion"], target: { lon: 88.8, lat: 7.4, label: "Betelgeuse", zoomFactor: 2 } },
-      { id: "altair", label: "🌟 Altair (Mag 0.77)", aliases: ["alpha aquilae", "eagle star"], target: { lon: 297.7, lat: 8.9, label: "Altair", zoomFactor: 2 } },
-      { id: "aldebaran", label: "🌟 Aldebaran (Mag 0.87)", aliases: ["alpha tauri", "eye of taurus"], target: { lon: 68.9, lat: 16.5, label: "Aldebaran", zoomFactor: 2 } },
-      { id: "spica", label: "🌟 Spica (Mag 0.97)", aliases: ["alpha virginis"], target: { lon: 201.3, lat: -11.2, label: "Spica", zoomFactor: 2 } },
-      { id: "polaris", label: "🌟 Polaris (Mag 1.97)", aliases: ["north star", "pole star", "alpha ursae minoris", "lodestar"], target: { lon: 37.9, lat: 89, label: "Polaris", zoomFactor: 2 } },
-      { id: "deneb", label: "🌟 Deneb (Mag 1.25)", aliases: ["alpha cygni", "tail of swan"], target: { lon: 309.6, lat: 45.3, label: "Deneb", zoomFactor: 2 } },
-      { id: "pollux", label: "🌟 Pollux (Mag 1.15)", aliases: ["beta geminorum"], target: { lon: 117.3, lat: 27.8, label: "Pollux", zoomFactor: 2 } },
-      { id: "m1", label: "🔭 M1 - Crab Nebula", aliases: ["messier 1", "crab nebula", "ngc 1952"], target: { lon: 83.6, lat: 22, label: "M1 Crab", zoomFactor: 2.5 } },
-      { id: "horsehead", label: "🐴 Horsehead Nebula", aliases: ["horsehead", "ic 434", "dark nebula"], target: jumpButtons.horsehead },
-      { id: "m8", label: "🔭 M8 - Lagoon Nebula", aliases: ["messier 8", "lagoon nebula", "ngc 6523"], target: { lon: 270.9, lat: -24.4, label: "M8", zoomFactor: 2.5 } },
-      { id: "m13", label: "✨ M13 - Hercules Cluster", aliases: ["messier 13", "hercules cluster", "great globular", "ngc 6205"], target: jumpButtons.hercules },
-      { id: "m16", label: "🔭 M16 - Eagle Nebula", aliases: ["messier 16", "eagle nebula", "ngc 6611"], target: { lon: 274.6, lat: -13.8, label: "M16", zoomFactor: 2.5 } },
-      { id: "m27", label: "🔭 M27 - Dumbbell Nebula", aliases: ["messier 27", "dumbbell", "ngc 6853"], target: { lon: 299.9, lat: 22.7, label: "M27", zoomFactor: 2.5 } },
-      { id: "m31", label: "🌀 M31 - Andromeda Galaxy", aliases: ["messier 31", "andromeda", "ngc 224", "great andromeda"], target: jumpButtons.andromeda },
-      { id: "m33", label: "🔭 M33 - Triangulum Galaxy", aliases: ["messier 33", "triangulum", "ngc 598"], target: { lon: 23.5, lat: 30.6, label: "M33", zoomFactor: 2 } },
-      { id: "m42", label: "🔭 M42 - Orion Nebula", aliases: ["messier 42", "orion nebula", "ngc 1976"], target: jumpButtons.orion },
-      { id: "m44", label: "🔭 M44 - Beehive Cluster", aliases: ["messier 44", "beehive", "praesepe", "ngc 2632"], target: { lon: 130.0, lat: 19.6, label: "M44", zoomFactor: 2 } },
-      { id: "m45", label: "⭐ M45 - Pleiades", aliases: ["messier 45", "seven sisters", "pleiades"], target: jumpButtons.pleiades },
-      { id: "m51", label: "🔭 M51 - Whirlpool Galaxy", aliases: ["messier 51", "whirlpool", "ngc 5194"], target: { lon: 202.5, lat: 47.2, label: "M51", zoomFactor: 2 } },
-      { id: "m57", label: "🔭 M57 - Ring Nebula", aliases: ["messier 57", "ring nebula", "ngc 6720"], target: { lon: 286.5, lat: 33, label: "M57", zoomFactor: 2.5 } },
-      { id: "m81", label: "🔭 M81 - Bode's Galaxy", aliases: ["messier 81", "bodes", "ngc 3031"], target: { lon: 148.9, lat: 69.3, label: "M81", zoomFactor: 2 } },
-      { id: "m82", label: "🔭 M82 - Cigar Galaxy", aliases: ["messier 82", "cigar", "ngc 3034"], target: { lon: 148.9, lat: 69.7, label: "M82", zoomFactor: 2 } },
-      { id: "m97", label: "🔭 M97 - Owl Nebula", aliases: ["messier 97", "owl nebula", "ngc 3587"], target: { lon: 148.5, lat: 55.0, label: "M97", zoomFactor: 2.5 } },
-      { id: "m101", label: "🔭 M101 - Pinwheel Galaxy", aliases: ["messier 101", "pinwheel", "ngc 5457"], target: { lon: 210.8, lat: 54.3, label: "M101", zoomFactor: 2 } },
-      { id: "m104", label: "🔭 M104 - Sombrero Galaxy", aliases: ["messier 104", "sombrero", "ngc 4594"], target: { lon: 189.9, lat: -11.6, label: "M104", zoomFactor: 2 } },
-      { id: "orion_const", label: "🏹 Orion (The Hunter)", aliases: ["orion constellation", "great hunter"], target: { lon: 84.0, lat: 0, label: "Orion", zoomFactor: 1.2 } },
-      { id: "ursa_major", label: "🐻 Ursa Major (Big Dipper)", aliases: ["big bear", "big dipper", "plough"], target: { lon: 165.0, lat: 60, label: "Ursa Major", zoomFactor: 1.2 } },
-      { id: "cygnus", label: "🦢 Cygnus (The Swan)", aliases: ["swan", "northern cross"], target: { lon: 309.0, lat: 40, label: "Cygnus", zoomFactor: 1.2 } },
-      { id: "lyra", label: "🎸 Lyra (The Lyre)", aliases: ["lyre", "harp"], target: { lon: 282.0, lat: 40, label: "Lyra", zoomFactor: 1.2 } },
-      { id: "leo", label: "🦁 Leo (The Lion)", aliases: ["lion"], target: { lon: 152.0, lat: 15, label: "Leo", zoomFactor: 1.2 } },
-      { id: "scorpius", label: "🦂 Scorpius (The Scorpion)", aliases: ["scorpion"], target: { lon: 241.0, lat: -30, label: "Scorpius", zoomFactor: 1.2 } },
-      { id: "sagittarius", label: "🏹 Sagittarius (The Archer)", aliases: ["archer", "teapot"], target: { lon: 268.0, lat: -28, label: "Sagittarius", zoomFactor: 1.2 } }
+    // ── Target catalogue: single source of truth for BOTH the side panels and the search.
+    // lon = J2000 right ascension (degrees), lat = declination (degrees). Planets use a live
+    // ephemeris id instead of fixed coords. To grow the catalogue, just add rows here.
+    const SKY_TARGETS = [
+      // Solar System
+      { cat: "Solar System", label: "☀️ Sun", planetId: "sol", zoomFactor: 2, aliases: ["sol", "solar"] },
+      { cat: "Solar System", label: "🌙 Moon", planetId: "lun", zoomFactor: 3, aliases: ["luna"] },
+      { cat: "Solar System", label: "☿ Mercury", planetId: "mer", zoomFactor: 2.5 },
+      { cat: "Solar System", label: "♀ Venus", planetId: "ven", zoomFactor: 2.5, aliases: ["morning star", "evening star"] },
+      { cat: "Solar System", label: "♂ Mars", planetId: "mar", zoomFactor: 2.5, aliases: ["red planet"] },
+      { cat: "Solar System", label: "♃ Jupiter", planetId: "jup", zoomFactor: 2.5 },
+      { cat: "Solar System", label: "♄ Saturn", planetId: "sat", zoomFactor: 2.5, aliases: ["ringed planet"] },
+      { cat: "Solar System", label: "♅ Uranus", planetId: "ura", zoomFactor: 2.5 },
+      { cat: "Solar System", label: "♆ Neptune", planetId: "nep", zoomFactor: 2.5 },
+      { cat: "Solar System", label: "♇ Pluto", planetId: "plu", zoomFactor: 2 },
+      // Bright Stars
+      { cat: "Bright Stars", label: "Sirius", lon: 101.3, lat: -16.7, zoomFactor: 2, aliases: ["dog star", "brightest star", "alpha canis majoris"] },
+      { cat: "Bright Stars", label: "Canopus", lon: 95.99, lat: -52.7, zoomFactor: 2, aliases: ["alpha carinae"] },
+      { cat: "Bright Stars", label: "Arcturus", lon: 213.92, lat: 19.18, zoomFactor: 2, aliases: ["alpha bootis"] },
+      { cat: "Bright Stars", label: "Vega", lon: 279.23, lat: 38.78, zoomFactor: 2, aliases: ["alpha lyrae"] },
+      { cat: "Bright Stars", label: "Capella", lon: 79.17, lat: 46.0, zoomFactor: 2, aliases: ["alpha aurigae"] },
+      { cat: "Bright Stars", label: "Rigel", lon: 78.63, lat: -8.2, zoomFactor: 2, aliases: ["beta orionis"] },
+      { cat: "Bright Stars", label: "Procyon", lon: 114.83, lat: 5.22, zoomFactor: 2, aliases: ["alpha canis minoris"] },
+      { cat: "Bright Stars", label: "Betelgeuse", lon: 88.79, lat: 7.41, zoomFactor: 2, aliases: ["alpha orionis", "red supergiant"] },
+      { cat: "Bright Stars", label: "Achernar", lon: 24.43, lat: -57.24, zoomFactor: 2, aliases: ["alpha eridani"] },
+      { cat: "Bright Stars", label: "Altair", lon: 297.7, lat: 8.87, zoomFactor: 2, aliases: ["alpha aquilae"] },
+      { cat: "Bright Stars", label: "Aldebaran", lon: 68.98, lat: 16.51, zoomFactor: 2, aliases: ["alpha tauri", "eye of taurus"] },
+      { cat: "Bright Stars", label: "Antares", lon: 247.35, lat: -26.43, zoomFactor: 2, aliases: ["alpha scorpii", "heart of the scorpion"] },
+      { cat: "Bright Stars", label: "Spica", lon: 201.3, lat: -11.16, zoomFactor: 2, aliases: ["alpha virginis"] },
+      { cat: "Bright Stars", label: "Pollux", lon: 116.33, lat: 28.03, zoomFactor: 2, aliases: ["beta geminorum"] },
+      { cat: "Bright Stars", label: "Fomalhaut", lon: 344.41, lat: -29.62, zoomFactor: 2, aliases: ["alpha piscis austrini"] },
+      { cat: "Bright Stars", label: "Deneb", lon: 310.36, lat: 45.28, zoomFactor: 2, aliases: ["alpha cygni"] },
+      { cat: "Bright Stars", label: "Regulus", lon: 152.09, lat: 11.97, zoomFactor: 2, aliases: ["alpha leonis"] },
+      { cat: "Bright Stars", label: "Castor", lon: 113.65, lat: 31.89, zoomFactor: 2, aliases: ["alpha geminorum"] },
+      { cat: "Bright Stars", label: "Polaris", lon: 37.95, lat: 89.26, zoomFactor: 2, aliases: ["north star", "pole star"] },
+      // Constellations
+      { cat: "Constellations", label: "Orion", lon: 83, lat: 2, zoomFactor: 1.2, aliases: ["the hunter"] },
+      { cat: "Constellations", label: "Ursa Major", lon: 165, lat: 56, zoomFactor: 1.1, aliases: ["big dipper", "plough", "great bear"] },
+      { cat: "Constellations", label: "Ursa Minor", lon: 230, lat: 77, zoomFactor: 1.1, aliases: ["little dipper"] },
+      { cat: "Constellations", label: "Cassiopeia", lon: 15, lat: 62, zoomFactor: 1.2, aliases: ["the queen"] },
+      { cat: "Constellations", label: "Cygnus", lon: 308, lat: 42, zoomFactor: 1.2, aliases: ["the swan", "northern cross"] },
+      { cat: "Constellations", label: "Lyra", lon: 283, lat: 38, zoomFactor: 1.4, aliases: ["the lyre"] },
+      { cat: "Constellations", label: "Leo", lon: 160, lat: 18, zoomFactor: 1.2, aliases: ["the lion"] },
+      { cat: "Constellations", label: "Scorpius", lon: 248, lat: -26, zoomFactor: 1.2, aliases: ["the scorpion"] },
+      { cat: "Constellations", label: "Sagittarius", lon: 285, lat: -28, zoomFactor: 1.2, aliases: ["the archer", "teapot"] },
+      { cat: "Constellations", label: "Taurus", lon: 67, lat: 18, zoomFactor: 1.2, aliases: ["the bull"] },
+      { cat: "Constellations", label: "Gemini", lon: 105, lat: 23, zoomFactor: 1.2, aliases: ["the twins"] },
+      { cat: "Constellations", label: "Andromeda", lon: 12, lat: 40, zoomFactor: 1.2, aliases: ["chained princess"] },
+      { cat: "Constellations", label: "Pegasus", lon: 340, lat: 18, zoomFactor: 1.1, aliases: ["winged horse", "great square"] },
+      { cat: "Constellations", label: "Boötes", lon: 218, lat: 30, zoomFactor: 1.2, aliases: ["bootes", "the herdsman"] },
+      { cat: "Constellations", label: "Aquila", lon: 295, lat: 3, zoomFactor: 1.2, aliases: ["the eagle"] },
+      { cat: "Constellations", label: "Draco", lon: 245, lat: 65, zoomFactor: 1.0, aliases: ["the dragon"] },
+      // Galaxies
+      { cat: "Galaxies", label: "M31 · Andromeda", lon: 10.68, lat: 41.27, zoomFactor: 2, aliases: ["messier 31", "ngc 224", "great andromeda"] },
+      { cat: "Galaxies", label: "M33 · Triangulum", lon: 23.46, lat: 30.66, zoomFactor: 2, aliases: ["messier 33", "ngc 598"] },
+      { cat: "Galaxies", label: "M51 · Whirlpool", lon: 202.47, lat: 47.2, zoomFactor: 2.5, aliases: ["messier 51", "ngc 5194"] },
+      { cat: "Galaxies", label: "M81 · Bode's", lon: 148.89, lat: 69.07, zoomFactor: 2.5, aliases: ["messier 81", "ngc 3031"] },
+      { cat: "Galaxies", label: "M82 · Cigar", lon: 148.97, lat: 69.68, zoomFactor: 2.5, aliases: ["messier 82", "ngc 3034"] },
+      { cat: "Galaxies", label: "M101 · Pinwheel", lon: 210.8, lat: 54.35, zoomFactor: 2.5, aliases: ["messier 101", "ngc 5457"] },
+      { cat: "Galaxies", label: "M104 · Sombrero", lon: 190.0, lat: -11.62, zoomFactor: 2.5, aliases: ["messier 104", "ngc 4594"] },
+      { cat: "Galaxies", label: "M63 · Sunflower", lon: 198.96, lat: 42.03, zoomFactor: 2.5, aliases: ["messier 63", "ngc 5055"] },
+      { cat: "Galaxies", label: "M64 · Black Eye", lon: 194.18, lat: 21.68, zoomFactor: 2.5, aliases: ["messier 64", "ngc 4826"] },
+      { cat: "Galaxies", label: "M94", lon: 192.72, lat: 41.12, zoomFactor: 2.5, aliases: ["messier 94", "ngc 4736"] },
+      { cat: "Galaxies", label: "M106", lon: 184.74, lat: 47.3, zoomFactor: 2.5, aliases: ["messier 106", "ngc 4258"] },
+      { cat: "Galaxies", label: "Centaurus A", lon: 201.36, lat: -43.02, zoomFactor: 2.5, aliases: ["ngc 5128"] },
+      { cat: "Galaxies", label: "Sculptor Galaxy", lon: 11.89, lat: -25.29, zoomFactor: 2.5, aliases: ["ngc 253", "silver coin"] },
+      // Nebulae
+      { cat: "Nebulae", label: "M42 · Orion", lon: 83.82, lat: -5.39, zoomFactor: 2.5, aliases: ["messier 42", "orion nebula", "ngc 1976"] },
+      { cat: "Nebulae", label: "M8 · Lagoon", lon: 270.92, lat: -24.38, zoomFactor: 2.5, aliases: ["messier 8", "ngc 6523"] },
+      { cat: "Nebulae", label: "M20 · Trifid", lon: 270.6, lat: -23.03, zoomFactor: 2.5, aliases: ["messier 20", "ngc 6514"] },
+      { cat: "Nebulae", label: "M16 · Eagle", lon: 274.7, lat: -13.78, zoomFactor: 2.5, aliases: ["messier 16", "pillars of creation", "ngc 6611"] },
+      { cat: "Nebulae", label: "M17 · Omega", lon: 275.2, lat: -16.17, zoomFactor: 2.5, aliases: ["messier 17", "swan nebula", "ngc 6618"] },
+      { cat: "Nebulae", label: "M27 · Dumbbell", lon: 299.9, lat: 22.72, zoomFactor: 2.5, aliases: ["messier 27", "ngc 6853"] },
+      { cat: "Nebulae", label: "M57 · Ring", lon: 283.4, lat: 33.03, zoomFactor: 2.5, aliases: ["messier 57", "ngc 6720"] },
+      { cat: "Nebulae", label: "M97 · Owl", lon: 168.7, lat: 55.02, zoomFactor: 2.5, aliases: ["messier 97", "ngc 3587"] },
+      { cat: "Nebulae", label: "M1 · Crab", lon: 83.63, lat: 22.01, zoomFactor: 2.5, aliases: ["messier 1", "ngc 1952"] },
+      { cat: "Nebulae", label: "Horsehead", lon: 85.24, lat: -2.46, zoomFactor: 2.5, aliases: ["ic 434", "barnard 33"] },
+      { cat: "Nebulae", label: "Helix", lon: 337.41, lat: -20.84, zoomFactor: 2.5, aliases: ["ngc 7293", "eye of god"] },
+      { cat: "Nebulae", label: "North America", lon: 314.75, lat: 44.52, zoomFactor: 2, aliases: ["ngc 7000"] },
+      { cat: "Nebulae", label: "Veil", lon: 311.5, lat: 30.7, zoomFactor: 2, aliases: ["ngc 6960", "cygnus loop"] },
+      { cat: "Nebulae", label: "Rosette", lon: 97.95, lat: 4.95, zoomFactor: 2.5, aliases: ["ngc 2237"] },
+      { cat: "Nebulae", label: "California", lon: 60.0, lat: 36.42, zoomFactor: 2, aliases: ["ngc 1499"] },
+      { cat: "Nebulae", label: "Carina", lon: 161.27, lat: -59.87, zoomFactor: 2, aliases: ["ngc 3372", "eta carinae"] },
+      // Star Clusters
+      { cat: "Star Clusters", label: "M45 · Pleiades", lon: 56.75, lat: 24.12, zoomFactor: 2, aliases: ["messier 45", "seven sisters"] },
+      { cat: "Star Clusters", label: "M44 · Beehive", lon: 130.1, lat: 19.67, zoomFactor: 2, aliases: ["messier 44", "praesepe", "ngc 2632"] },
+      { cat: "Star Clusters", label: "M13 · Hercules", lon: 250.42, lat: 36.46, zoomFactor: 2.5, aliases: ["messier 13", "great globular", "ngc 6205"] },
+      { cat: "Star Clusters", label: "M3", lon: 205.55, lat: 28.38, zoomFactor: 2.5, aliases: ["messier 3", "ngc 5272"] },
+      { cat: "Star Clusters", label: "M5", lon: 229.64, lat: 2.08, zoomFactor: 2.5, aliases: ["messier 5", "ngc 5904"] },
+      { cat: "Star Clusters", label: "M15", lon: 322.49, lat: 12.17, zoomFactor: 2.5, aliases: ["messier 15", "ngc 7078"] },
+      { cat: "Star Clusters", label: "M22", lon: 279.1, lat: -23.9, zoomFactor: 2.5, aliases: ["messier 22", "ngc 6656"] },
+      { cat: "Star Clusters", label: "Double Cluster", lon: 34.74, lat: 57.13, zoomFactor: 2, aliases: ["ngc 869", "ngc 884", "perseus double"] },
+      { cat: "Star Clusters", label: "M11 · Wild Duck", lon: 282.77, lat: -6.27, zoomFactor: 2.5, aliases: ["messier 11", "ngc 6705"] },
+      { cat: "Star Clusters", label: "M35", lon: 92.27, lat: 24.33, zoomFactor: 2.5, aliases: ["messier 35", "ngc 2168"] },
+      { cat: "Star Clusters", label: "M67", lon: 132.83, lat: 11.81, zoomFactor: 2.5, aliases: ["messier 67", "ngc 2682"] },
+      { cat: "Star Clusters", label: "Omega Centauri", lon: 201.69, lat: -47.48, zoomFactor: 2.5, aliases: ["ngc 5139"] },
+      { cat: "Star Clusters", label: "47 Tucanae", lon: 6.02, lat: -72.08, zoomFactor: 2.5, aliases: ["ngc 104"] }
     ];
+
+    const slugify = (s) => s.toLowerCase().replace(/[^\w]+/g, "-").replace(/(^-|-$)/g, "");
+    const skySearchCatalog = SKY_TARGETS.map((t) => ({ id: slugify(t.label), label: t.label, aliases: t.aliases || [], target: t }));
+
+    // Render the categorised go-to panels that flank the map (desktop) / stack under it (mobile).
+    (function renderTargetPanels() {
+      const left = $("#skyTargetsLeft"), right = $("#skyTargetsRight");
+      if (!left && !right) return;
+      const groups = {};
+      SKY_TARGETS.forEach((t, i) => { (groups[t.cat] = groups[t.cat] || []).push(i); });
+      const section = (cat) => {
+        const ids = groups[cat] || [];
+        if (!ids.length) return "";
+        return `<div class="sky-tgroup"><div class="sky-tgroup-title">${cat} <span class="sky-tgroup-n">${ids.length}</span></div>` +
+          `<div class="sky-tgrid">` +
+          ids.map((i) => `<button type="button" class="sky-tbtn" data-tid="${i}">${SKY_TARGETS[i].label}</button>`).join("") +
+          `</div></div>`;
+      };
+      if (left) left.innerHTML = ["Solar System", "Bright Stars", "Constellations"].map(section).join("");
+      if (right) right.innerHTML = ["Galaxies", "Nebulae", "Star Clusters"].map(section).join("");
+      [left, right].forEach((panel) => {
+        if (!panel) return;
+        panel.addEventListener("click", (e) => {
+          const btn = e.target.closest(".sky-tbtn");
+          if (!btn) return;
+          const t = SKY_TARGETS[parseInt(btn.dataset.tid, 10)];
+          if (!t) return;
+          btn.classList.add("active");
+          setTimeout(() => btn.classList.remove("active"), 1200);
+          jumpToObject(t, t.label);
+        });
+      });
+    })();
 
     const skySearch = $("#skySearch");
     let suggestionsList = null;
@@ -525,29 +593,21 @@
       skySearch.addEventListener("blur", () => setTimeout(hideSuggestions, 150));
     }
 
-    document.querySelectorAll("[data-jump]").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const obj = jumpButtons[btn.dataset.jump];
-        if (!obj) return;
-        btn.classList.add("active");
-        setTimeout(() => btn.classList.remove("active"), 1500);
-        jumpToObject(obj, obj.label);
-      });
-    });
-
-    // Zoom slider
+    // Zoom slider — d3-celestial only exposes RELATIVE zoom (zoomBy(factor)). The old code
+    // called Celestial.apply({zoom}), which isn't a real config key, so nothing happened.
+    // Convert the slider's absolute target into a relative factor off the current zoom.
     const zoomSlider = $("#zoomSlider");
     const zoomLabel = $("#zoomLabel");
     let isSliderDragging = false;
+    const setMapZoom = (target) => {
+      if (!window.Celestial || typeof Celestial.zoomBy !== "function") return;
+      if (!Number.isFinite(target) || target <= 0) return;
+      const cur = Celestial.zoomBy();
+      if (!Number.isFinite(cur) || cur <= 0) return;
+      if (Math.abs(target - cur) < 0.001) return;
+      Celestial.zoomBy(target / cur);
+    };
     if (zoomSlider) {
-      const setMapZoom = (zoomValue) => {
-        if (!window.Celestial || !Number.isFinite(zoomValue) || zoomValue <= 0) return;
-        if (typeof Celestial.apply === "function") { Celestial.apply({ zoom: zoomValue }); if (typeof Celestial.redraw === "function") Celestial.redraw(); return; }
-        if (typeof Celestial.zoomTo === "function") { Celestial.zoomTo(zoomValue); return; }
-        Celestial.animate([{ param: "zoom", value: zoomValue, duration: 0 }], false);
-      };
       zoomSlider.addEventListener("pointerdown", () => { isSliderDragging = true; });
       window.addEventListener("pointerup", () => { isSliderDragging = false; });
       const handleZoomInput = (e) => {
@@ -557,8 +617,9 @@
       };
       zoomSlider.addEventListener("input", handleZoomInput);
       zoomSlider.addEventListener("change", handleZoomInput);
+      // Keep the slider in sync when the user zooms via mouse-wheel / pinch on the map.
       setInterval(() => {
-        if (!isSliderDragging && window.Celestial) {
+        if (!isSliderDragging && window.Celestial && typeof Celestial.zoomBy === "function") {
           const currentZoom = Celestial.zoomBy();
           if (Number.isFinite(currentZoom) && currentZoom > 0) {
             const clampedZoom = Math.max(0.5, Math.min(10, currentZoom));
@@ -566,7 +627,33 @@
             zoomLabel.textContent = clampedZoom.toFixed(1) + "x";
           }
         }
-      }, 100);
+      }, 200);
+    }
+
+    // Home / recenter — snap back to the local zenith-up dome at default zoom after the user
+    // has dragged or zoomed away. Re-applying the base config re-centres via follow:"zenith".
+    const homeBtn = $("#homeBtn");
+    if (homeBtn) {
+      homeBtn.addEventListener("click", () => {
+        if (!window.Celestial) return;
+        try {
+          const lat = Number.isFinite(userLat) ? userLat : 40;
+          const lon = Number.isFinite(userLon) ? userLon : -98;
+          if (typeof Celestial.apply === "function") {
+            Celestial.apply({ follow: "zenith", location: true, geopos: [lat, lon] });
+          } else if (typeof Celestial.location === "function") {
+            Celestial.location([lat, lon]);
+          }
+          // reset zoom back to 1x
+          if (typeof Celestial.zoomBy === "function") {
+            const cur = Celestial.zoomBy();
+            if (Number.isFinite(cur) && cur > 0 && Math.abs(cur - 1) > 0.01) Celestial.zoomBy(1 / cur);
+          }
+          applySkyDateFromInput();
+          if (typeof Celestial.redraw === "function") Celestial.redraw();
+          if (zoomSlider) { zoomSlider.value = "1.0"; if (zoomLabel) zoomLabel.textContent = "1.0x"; }
+        } catch (err) { console.error("Recenter error:", err); }
+      });
     }
   }
 
