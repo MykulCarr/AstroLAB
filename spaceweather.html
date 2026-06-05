@@ -26,10 +26,18 @@
       <div class="sw-updated" id="swUpdated"></div>
     </section>
 
-    <!-- Current conditions: NOAA R/S/G scales -->
-    <div class="sw-scales" id="swScales">
-      <div class="sw-err">Loading current conditions…</div>
-    </div>
+    <!-- Space-weather scales: now + 3-day outlook -->
+    <section class="section" id="sec-scales">
+      <div class="section-head">
+        <h2>🛰️ Space-Weather Scales</h2>
+        <span class="meta">NOAA SWPC · now &amp; 3-day outlook</span>
+      </div>
+      <p class="sw-hint">NOAA's space-weather storm scales — <b>R</b> radio blackouts, <b>S</b> solar-radiation storms, <b>G</b> geomagnetic storms — graded <b>0</b> (none) to <b>5</b> (extreme). Higher means more disruption to radio, satellites, power grids and brighter aurora.</p>
+      <div class="sw-cond-sub">Right now</div>
+      <div class="sw-scales" id="swScales"><div class="sw-err">Loading current conditions…</div></div>
+      <div class="sw-cond-sub">Next 3 days</div>
+      <div class="sw-forecast" id="swForecast"><div class="sw-err">Loading forecast…</div></div>
+    </section>
 
     <!-- The Sun -->
     <section class="section">
@@ -37,6 +45,7 @@
         <h2>Sun and Solar Weather</h2>
         <span class="meta" id="swSunMeta"></span>
       </div>
+      <p class="sw-hint">Live SDO imagery (pick a wavelength filter, or ▶ Play a recent time-lapse) and the key solar indicators — X-ray flux &amp; flares, solar-wind speed/density, the magnetic-field <b>Bz</b> (southward is "storm-friendly"), <b>Kp</b>, sunspot regions, and radio/particle flux.</p>
       <div class="sw-sun">
         <div class="sw-sun-img">
           <div class="sw-wave-tabs" id="swWaveTabs"></div>
@@ -61,6 +70,7 @@
     <!-- Aurora outlook -->
     <section class="section">
       <div class="section-head"><h2>Aurora outlook</h2><span class="meta">driven by the Kp index</span></div>
+      <p class="sw-hint">How far from the poles the aurora may be visible tonight, from the planetary <b>Kp</b> index (0–9): the higher the Kp, the lower the latitude the aurora can reach.</p>
       <div class="card"><div class="sw-aurora" id="swAurora"><div class="sw-err">Loading aurora outlook…</div></div></div>
     </section>
 
@@ -78,6 +88,7 @@
           </select>
         </div>
       </div>
+      <p class="sw-hint">Asteroids passing close to Earth in the chosen window. Miss distances are in <b>lunar distances</b> (1 LD ≈ 384,400 km); the map plots each object's orbit and live position — hover a dot for details.</p>
       <div class="sw-neo-layout">
         <div class="sw-neo-map" id="swNeoMap"><div class="sw-err">Loading orbit map…</div></div>
         <div id="swNeo"><div class="sw-err">Loading close approaches…</div></div>
@@ -87,13 +98,8 @@
     <!-- Live space-weather alerts -->
     <section class="section">
       <div class="section-head"><h2>Live space-weather alerts</h2><span class="meta">NOAA SWPC</span></div>
+      <p class="sw-hint">Official NOAA watches, warnings and alerts as they're issued — geomagnetic storms, radio blackouts, radiation storms and more.</p>
       <div class="sw-alerts" id="swAlerts"><div class="sw-err">Loading alerts…</div></div>
-    </section>
-
-    <!-- 3-day outlook -->
-    <section class="section">
-      <div class="section-head"><h2>3-day outlook</h2><span class="meta">R / S / G scale forecast</span></div>
-      <div class="sw-forecast" id="swForecast"><div class="sw-err">Loading forecast…</div></div>
     </section>
 
     <p class="sw-sources">
