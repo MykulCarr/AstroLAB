@@ -41,16 +41,21 @@
   };
   const lvlWord = ["none", "minor", "moderate", "strong", "severe", "extreme"];
 
-  function scaleCard(key, node) {
-    const n = node && node.Scale != null ? parseInt(node.Scale, 10) : 0;
-    const lvl = Number.isFinite(n) ? n : 0;
-    const text = (node && node.Text) || lvlWord[lvl] || "none";
+  const sLvl = (node) => { const n = node && node.Scale != null ? parseInt(node.Scale, 10) : 0; return Number.isFinite(n) ? n : 0; };
+
+  // One compact card per scale: current level + that scale's own 3-day forecast pills.
+  function scaleCard(key, now, days, dayLabels) {
+    const lvl = sLvl(now[key]);
+    const text = (now[key] && now[key].Text) || lvlWord[lvl] || "none";
+    const pills = days.map((d, i) => {
+      const s = sLvl(d[key]);
+      return `<span class="sw-fcp lvl-${s}"><i>${esc(dayLabels[i])}</i>${esc(key)}${s}</span>`;
+    }).join("");
     return `
-      <div class="sw-scale lvl-${lvl}">
+      <div class="sw-scale lvl-${lvl}" title="${esc(SCALE_META[key].blurb)}">
         <div class="k">${esc(key)} · ${esc(SCALE_META[key].name)}</div>
-        <div class="lvl">${esc(key)}<b>${lvl}</b></div>
-        <div class="txt">${esc(text)}</div>
-        <div class="desc">${esc(SCALE_META[key].blurb)}</div>
+        <div class="sw-scale-now"><span class="lvl">${esc(key)}<b>${lvl}</b></span><span class="txt">${esc(text)}</span></div>
+        ${days.length ? `<div class="sw-scale-fc"><span class="sw-fc-lbl">Next 3 days</span><div class="sw-fcp-row">${pills}</div></div>` : ""}
       </div>`;
   }
 
@@ -59,26 +64,11 @@
     try {
       const data = await getJSON(`${SWPC}/products/noaa-scales.json`);
       const now = data["0"] || {};
-      host.innerHTML = ["R", "S", "G"].map((k) => scaleCard(k, now[k])).join("");
-      // 3-day forecast strip
-      const fc = $("#swForecast");
       const days = ["1", "2", "3"].map((d) => data[d]).filter(Boolean);
-      if (days.length) {
-        fc.innerHTML = days.map((d) => {
-          const label = d.DateStamp ? utc(d.DateStamp).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) : "—";
-          const pill = (k) => {
-            const s = d[k] && d[k].Scale != null ? parseInt(d[k].Scale, 10) : 0;
-            const lvl = Number.isFinite(s) ? s : 0;
-            return `<span class="pill lvl-${lvl}" style="background:rgba(255,255,255,.04);color:var(--lvl);border:1px solid var(--lvl)">${k}${lvl}</span>`;
-          };
-          return `<div class="sw-fc-day"><div class="d">${esc(label)}</div><div class="sw-fc-rsg">${pill("R")}${pill("S")}${pill("G")}</div></div>`;
-        }).join("");
-      } else {
-        fc.innerHTML = `<div class="sw-err">Forecast unavailable right now.</div>`;
-      }
+      const dayLabels = days.map((d) => d.DateStamp ? utc(d.DateStamp).toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" }) : "—");
+      host.innerHTML = ["R", "S", "G"].map((k) => scaleCard(k, now, days, dayLabels)).join("");
     } catch (e) {
       host.innerHTML = `<div class="sw-err">Current-conditions feed is unavailable right now.</div>`;
-      $("#swForecast").innerHTML = "";
     }
   }
 
