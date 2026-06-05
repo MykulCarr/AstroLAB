@@ -439,7 +439,8 @@
   // so stroke widths and labels stay crisp at any zoom (no viewBox scaling). Persists across refresh.
   const NEO_S = 360, NEO_C = NEO_S / 2;
   let neoT = { z: 1, panX: 0, panY: 0 };
-  let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip }
+  let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip, defZ }
+  let neoUserInteracted = false; // once true, stop forcing the default zoom on refresh
   function neoRenderScene() {
     if (!neoState) return;
     const { scene, sc0, planetsGeo, objsGeo } = neoState;
@@ -508,6 +509,18 @@
     }
     return pts;
   }
+  // Geocentric apparent RA/Dec (equ. of date approx) so the object can be located in a scope.
+  function geoRaDec(el, jd) {
+    const o = helioXYZ(el, jd), e = helioXYZ(EARTH_EL, jd);
+    const gx = o[0] - e[0], gy = o[1] - e[1], gz = o[2] - e[2];
+    const eps = 23.4393 * Math.PI / 180;
+    const xe = gx, ye = gy * Math.cos(eps) - gz * Math.sin(eps), ze = gy * Math.sin(eps) + gz * Math.cos(eps);
+    let ra = Math.atan2(ye, xe) * 12 / Math.PI; if (ra < 0) ra += 24;
+    const dec = Math.atan2(ze, Math.hypot(xe, ye)) * 180 / Math.PI;
+    return { ra, dec };
+  }
+  const raStr = (h) => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return `${hh}h ${String(mm).padStart(2, "0")}m`; };
+  const decStr = (d) => `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}°`;
 
   function renderNeoMap(rows) {
     const host = $("#swNeoMap");
@@ -559,16 +572,20 @@
       <div class="sw-neo-tip" id="swNeoTip" hidden></div>
       <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · dots = current asteroid positions (orange = passing within 5 lunar distances). Scroll or use +/− to zoom, drag to pan; hover a dot for live distance &amp; closest approach.</div>`;
 
+    // Default to a closer view (frame ~Earth's orbit) so distances read clearly, not the
+    // whole 3-AU box. Stays put once the user has zoomed/panned themselves.
+    const defZ = Math.min(6, Math.max(1, maxAU / 1.2));
     const svg = host.querySelector("svg");
     const tipEl = host.querySelector("#swNeoTip");
-    neoState = { scene: svg.querySelector(".sw-neo-scene"), sc0, planetsGeo, objsGeo, tip };
+    neoState = { scene: svg.querySelector(".sw-neo-scene"), sc0, planetsGeo, objsGeo, tip, defZ };
+    if (!neoUserInteracted) neoT = { z: defZ, panX: 0, panY: 0 };
     neoRenderScene();
 
     const toUser = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * NEO_S, (e.clientY - r.top) / r.height * NEO_S, r]; };
-    svg.addEventListener("wheel", (e) => { e.preventDefault(); const [ux, uy] = toUser(e); neoZoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, ux, uy); }, { passive: false });
+    svg.addEventListener("wheel", (e) => { e.preventDefault(); neoUserInteracted = true; const [ux, uy] = toUser(e); neoZoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, ux, uy); }, { passive: false });
 
     let drag = false, lux = 0, luy = 0;
-    svg.addEventListener("pointerdown", (e) => { drag = true; const [ux, uy] = toUser(e); lux = ux; luy = uy; svg.setPointerCapture(e.pointerId); svg.classList.add("grabbing"); tipEl.hidden = true; });
+    svg.addEventListener("pointerdown", (e) => { drag = true; neoUserInteracted = true; const [ux, uy] = toUser(e); lux = ux; luy = uy; svg.setPointerCapture(e.pointerId); svg.classList.add("grabbing"); tipEl.hidden = true; });
     svg.addEventListener("pointermove", (e) => {
       const [ux, uy, r] = toUser(e);
       if (drag) { neoT.panX += ux - lux; neoT.panY += uy - luy; lux = ux; luy = uy; neoRenderScene(); return; }
@@ -591,7 +608,8 @@
     svg.addEventListener("pointerleave", () => { tipEl.hidden = true; });
 
     host.querySelectorAll(".sw-neo-zoom button").forEach((b) => b.addEventListener("click", () => {
-      if (b.dataset.z === "reset") { neoT = { z: 1, panX: 0, panY: 0 }; neoRenderScene(); }
+      neoUserInteracted = true;
+      if (b.dataset.z === "reset") { neoT = { z: neoState.defZ, panX: 0, panY: 0 }; neoRenderScene(); }
       else neoZoomAt(b.dataset.z === "in" ? 1.4 : 1 / 1.4, NEO_C, NEO_C);
     }));
   }
@@ -614,11 +632,21 @@
         renderNeoMap([]);
         return;
       }
-      renderNeoMap(rows);
-      host.innerHTML = `<div class="sw-neo-grid">${rows.map((o) => {
-        const ld = o.dist * AU_LD;
-        const km = o.dist * AU_KM;
-        const near = ld < 5;
+      // Enrich with orbital elements (cached) → orbit class ("origin") + current RA/Dec.
+      const jd = nowJD();
+      const enriched = await Promise.all(rows.slice(0, 30).map(async (o) => {
+        const el = await getElements(o.des);
+        if (el) { const rd = geoRaDec(el, jd); return Object.assign(o, { el, ra: rd.ra, dec: rd.dec, cls: el.cls }); }
+        return o;
+      }));
+      drawNeoMap($("#swNeoMap"), enriched.filter((o) => o.el).slice(0, 16));
+
+      host.innerHTML = `<div class="sw-neo-grid">${enriched.map((o) => {
+        const ld = o.dist * AU_LD, km = o.dist * AU_KM, near = ld < 5;
+        const origin = o.cls ? `<span title="Orbit class">${esc(o.cls)}</span>` : "";
+        const loc = (o.ra != null) ? `<span title="Current sky position">📍 RA ${raStr(o.ra)} · Dec ${decStr(o.dec)}</span>` : "";
+        const skyLink = (o.ra != null) ? `<a href="sky.html?ra=${(o.ra * 15).toFixed(3)}&dec=${o.dec.toFixed(3)}&name=${encodeURIComponent(o.des)}">🔭 Find in sky</a>` : "";
+        const jpl = `<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(o.des)}" target="_blank" rel="noopener">JPL ↗</a>`;
         return `
           <div class="sw-neo ${near ? "near" : ""}">
             <div class="sw-neo-head"><h3>${esc(o.des)}</h3>${near ? '<span class="pill tbd">Close</span>' : ""}<span class="sw-neo-when">${esc(neoDate(o.cd))}</span></div>
@@ -628,6 +656,8 @@
               <span>💨 ${Math.round(o.v).toLocaleString()} km/s</span>
               <span>⌀ ${sizeStr(estDiameter(o.h))}</span>
             </div>
+            ${(origin || loc) ? `<div class="sw-neo-meta">${origin}${loc}</div>` : ""}
+            <div class="sw-neo-links">${skyLink}${jpl}</div>
           </div>`;
       }).join("")}</div>`;
     } catch (e) {

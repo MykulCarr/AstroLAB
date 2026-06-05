@@ -20,9 +20,12 @@ export async function onRequestGet({ request }) {
     const orb = d.orbit || {};
     const els = {};
     for (const e of orb.elements || []) els[e.name] = parseFloat(e.value);
+    const obj = d.object || {};
     return J({
       des,
-      name: (d.object && (d.object.fullname || d.object.des)) || des,
+      name: obj.fullname || obj.des || des,
+      cls: (obj.orbit_class && obj.orbit_class.name) || "",
+      clsCode: (obj.orbit_class && obj.orbit_class.code) || "",
       epoch: parseFloat(orb.epoch),
       a: els.a, e: els.e, i: els.i, om: els.om, w: els.w, ma: els.ma,
       per: els.per, q: els.q, ad: els.ad,

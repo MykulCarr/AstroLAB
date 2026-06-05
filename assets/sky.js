@@ -655,6 +655,18 @@
         } catch (err) { console.error("Recenter error:", err); }
       });
     }
+
+    // Deep link from other pages (e.g. the NEO map's "Find in sky"):
+    // sky.html?ra=<deg>&dec=<deg>&name=<label> → fly the chart there once it has loaded.
+    try {
+      const sp = new URLSearchParams(location.search);
+      const ra = parseFloat(sp.get("ra")), dec = parseFloat(sp.get("dec"));
+      if (Number.isFinite(ra) && Number.isFinite(dec)) {
+        const nm = sp.get("name") || "Target";
+        if (skySearch) skySearch.value = nm;
+        setTimeout(() => jumpToObject({ lon: ra, lat: dec, zoomFactor: 3 }, nm), 1200);
+      }
+    } catch (e) { /* ignore */ }
   }
 
   // ============================================================
