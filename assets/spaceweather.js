@@ -84,55 +84,89 @@
 
   /* ───────────────────────── Sun imagery (SDO) ───────────────────────── */
   const WAVES = [
-    { id: "0193", name: "Corona", tag: "193 Å", cap: "SDO/AIA 193 Å — the million-degree corona; bright active regions, dark coronal holes." },
-    { id: "0304", name: "Chromosphere", tag: "304 Å", cap: "SDO/AIA 304 Å — cooler plasma of the chromosphere; prominences and filaments." },
-    { id: "0171", name: "Coronal loops", tag: "171 Å", cap: "SDO/AIA 171 Å — quiet-corona magnetic loops at ~600,000 K." },
-    { id: "0211", name: "Active regions", tag: "211 Å", cap: "SDO/AIA 211 Å — hotter active-region plasma at ~2 million K." },
-    { id: "HMIIC", name: "Sunspots", tag: "Visible", cap: "SDO/HMI continuum — visible-light surface; dark sunspots mark strong magnetic fields." },
-    { id: "HMIB", name: "Magnetogram", tag: "Magnetic", cap: "SDO/HMI magnetogram — surface magnetic polarity (black = negative, white = positive)." },
+    { id: "0193", name: "Corona", tag: "193 Å", hv: "[SDO,AIA,193,1,100]", cap: "SDO/AIA 193 Å — the million-degree corona; bright active regions, dark coronal holes." },
+    { id: "0304", name: "Chromosphere", tag: "304 Å", hv: "[SDO,AIA,304,1,100]", cap: "SDO/AIA 304 Å — cooler plasma of the chromosphere; prominences and filaments." },
+    { id: "0171", name: "Coronal loops", tag: "171 Å", hv: "[SDO,AIA,171,1,100]", cap: "SDO/AIA 171 Å — quiet-corona magnetic loops at ~600,000 K." },
+    { id: "0211", name: "Active regions", tag: "211 Å", hv: "[SDO,AIA,211,1,100]", cap: "SDO/AIA 211 Å — hotter active-region plasma at ~2 million K." },
+    { id: "HMIIC", name: "Sunspots", tag: "Visible", hv: "[SDO,HMI,continuum,1,100]", cap: "SDO/HMI continuum — visible-light surface; dark sunspots mark strong magnetic fields." },
+    { id: "HMIB", name: "Magnetogram", tag: "Magnetic", hv: "[SDO,HMI,magnetogram,1,100]", cap: "SDO/HMI magnetogram — surface magnetic polarity (black = negative, white = positive)." },
   ];
   let wave = WAVES[0];
 
-  let sunStamp = Date.now();           // shared cache key per refresh → cycling reuses cache
-  let sunPlaying = false, sunTimer = null;
-  const waveUrl = (w) => `https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_${w.id}.jpg?t=${sunStamp}`;
+  // Recent-activity time-lapse via Helioviewer takeScreenshot. Hourly-rounded frame times so
+  // the URLs are shared/cacheable across loads. Built once per filter (heavy — N screenshots),
+  // not on every 5-min refresh.
+  const HV = "https://api.helioviewer.org/v2/takeScreenshot/";
+  const TL_FRAMES = 16, TL_MS = 750, TL_SCALE = 5.5;
+  let tlSeq = [], tlIdx = 0, tlTimer = null, tlPlaying = false, tlToken = 0;
+  let imageryReady = false;
 
-  function setWave(w) {
-    wave = w;
-    $("#swWaveTabs").querySelectorAll(".sw-wave").forEach((b) => b.classList.toggle("active", b.dataset.w === w.id));
-    const frame = $("#swSunFrame");
-    const img = new Image();
-    img.alt = w.cap;
-    img.onload = () => frame.replaceChildren(img);   // keep the old frame until the new one is ready (no flicker)
-    img.onerror = () => { frame.innerHTML = `<div class="sw-img-load">Image unavailable.</div>`; };
-    img.src = waveUrl(w);
+  const hvUrl = (w, date) => `${HV}?date=${date.toISOString().slice(0, 19)}Z&imageScale=${TL_SCALE}&layers=${encodeURIComponent(w.hv)}&x0=0&y0=0&width=512&height=512&display=true`;
+  const frameLabel = (d) => d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+  const setTLTime = (t) => { const el = $("#swSunTime"); if (el) el.textContent = t; };
+  const setPlayBtn = (on) => { const b = $("#swSunPlay"); if (b) { b.textContent = on ? "⏸ Pause" : "▶ Play"; b.classList.toggle("playing", on); } };
+
+  function hourFrames() {
+    const out = [], now = new Date(); now.setUTCMinutes(0, 0, 0);
+    for (let k = TL_FRAMES - 1; k >= 0; k--) out.push(new Date(now.getTime() - k * 3600000)); // oldest → newest
+    return out;
+  }
+  function showFrame(i) {
+    const f = tlSeq[i]; if (!f) return;
+    let img = $("#swTlImg");
+    if (!img) { $("#swSunFrame").innerHTML = `<img id="swTlImg" alt="Recent solar activity">`; img = $("#swTlImg"); }
+    img.src = f.url;
+    setTLTime(`${frameLabel(f.date)}${tlPlaying ? "" : " · paused"}`);
+  }
+  function stopTL() { tlPlaying = false; setPlayBtn(false); if (tlTimer) { clearInterval(tlTimer); tlTimer = null; } }
+  function startTL() {
+    if (tlPlaying || tlSeq.length < 2) return;
+    tlPlaying = true; setPlayBtn(true);
+    tlTimer = setInterval(() => { tlIdx = (tlIdx + 1) % tlSeq.length; showFrame(tlIdx); }, TL_MS);
+  }
+
+  function renderStills(w) {
+    const host = $("#swSunStills"); if (!host || !tlSeq.length) return;
+    const pick = [0, Math.floor(tlSeq.length / 2), tlSeq.length - 1];
+    host.innerHTML = pick.map((i) => {
+      const f = tlSeq[i];
+      return `<button type="button" class="sw-still" data-i="${i}" title="${esc(frameLabel(f.date))}"><img src="${esc(f.url)}" alt="" loading="lazy"><span>${esc(f.date.toLocaleTimeString(undefined, { hour: "2-digit", timeZone: "UTC" }))}Z</span></button>`;
+    }).join("");
+    host.querySelectorAll(".sw-still").forEach((b) => b.addEventListener("click", () => { stopTL(); tlIdx = +b.dataset.i; showFrame(tlIdx); }));
+  }
+
+  function buildTimelapse(w) {
+    const token = ++tlToken;           // ignore late callbacks if the user switches filter / refreshes
+    stopTL();
     $("#swSunCap").textContent = w.cap;
-  }
-
-  function stopSunPlay() {
-    sunPlaying = false;
-    if (sunTimer) { clearInterval(sunTimer); sunTimer = null; }
-    const b = $("#swSunPlay"); if (b) { b.textContent = "▶ Play filters"; b.classList.remove("playing"); }
-  }
-  function startSunPlay() {
-    sunPlaying = true;
-    const b = $("#swSunPlay"); if (b) { b.textContent = "⏸ Pause"; b.classList.add("playing"); }
-    sunTimer = setInterval(() => { const i = WAVES.indexOf(wave); setWave(WAVES[(i + 1) % WAVES.length]); }, 1400);
+    $("#swWaveTabs").querySelectorAll(".sw-wave").forEach((b) => b.classList.toggle("active", b.dataset.w === w.id));
+    tlSeq = hourFrames().map((d) => ({ date: d, url: hvUrl(w, d) }));
+    tlIdx = tlSeq.length - 1;
+    if (!$("#swTlImg")) $("#swSunFrame").innerHTML = `<div class="sw-img-load">Building time-lapse…</div>`;
+    let done = 0;
+    setTLTime(`Building time-lapse… 0/${tlSeq.length}`);
+    tlSeq.forEach((f) => {
+      const im = new Image();
+      im.onload = im.onerror = () => {
+        if (token !== tlToken) return;
+        done++;
+        setTLTime(`Building time-lapse… ${done}/${tlSeq.length}`);
+        if (done === tlSeq.length) { showFrame(tlSeq.length - 1); renderStills(w); startTL(); }
+      };
+      im.src = f.url;
+    });
   }
 
   function renderSun() {
-    sunStamp = Date.now();
-    WAVES.forEach((w) => { const im = new Image(); im.src = waveUrl(w); });   // preload for smooth cycling
+    if (imageryReady) return;          // built once; 5-min refreshes don't rebuild the heavy time-lapse
+    imageryReady = true;
     $("#swWaveTabs").innerHTML = WAVES.map((w) =>
       `<button class="sw-wave ${w.id === wave.id ? "active" : ""}" data-w="${w.id}" type="button"><span class="sw-wave-name">${esc(w.name)}</span><span class="sw-wave-tag">${esc(w.tag)}</span></button>`).join("");
     $("#swWaveTabs").querySelectorAll(".sw-wave").forEach((b) =>
-      b.addEventListener("click", () => { stopSunPlay(); setWave(WAVES.find((w) => w.id === b.dataset.w) || WAVES[0]); }));
-    setWave(wave);
+      b.addEventListener("click", () => { wave = WAVES.find((w) => w.id === b.dataset.w) || WAVES[0]; buildTimelapse(wave); }));
     const playBtn = $("#swSunPlay");
-    if (playBtn && !playBtn.dataset.wired) {
-      playBtn.dataset.wired = "1";
-      playBtn.addEventListener("click", () => (sunPlaying ? stopSunPlay() : startSunPlay()));
-    }
+    if (playBtn) playBtn.addEventListener("click", () => (tlPlaying ? stopTL() : startTL()));
+    buildTimelapse(wave);
   }
 
   /* ───────────────── Solar activity readouts (multiple feeds) ───────────────── */
@@ -252,6 +286,26 @@
     return 0;
   };
 
+  // Solar-disk horizontal rotation: spin the Sun about its polar axis so active regions can be
+  // brought to disk-centre (un-foreshortened). diskRot persists across refresh; drag to rotate.
+  let diskRot = 0;
+  let diskState = null; // { scene, regs, C, R }
+  function renderDiskScene() {
+    if (!diskState) return;
+    const { scene, regs, C, R } = diskState;
+    const flaring = (r) => (+r.x_xray_events || 0) > 0 || (+r.m_xray_events || 0) > 0;
+    const out = [];
+    for (const r of regs) {
+      const eff = ((+r.longitude + diskRot + 180) % 360 + 360) % 360 - 180; // longitude after spin
+      if (Math.abs(eff) > 90) continue; // rotated onto the far side — hidden
+      const la = (+r.latitude) * Math.PI / 180, lo = eff * Math.PI / 180;
+      const x = C - R * Math.cos(la) * Math.sin(lo), y = C - R * Math.sin(la);
+      const t = frTier(r), rad = 5 + Math.min(7, (+r.number_spots || 0) / 6);
+      out.push(`<g class="sw-frmark${flaring(r) ? " flaring" : ""}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${FR_TIERS[t].col}"><title>AR ${esc(r.region)} · ${esc(r.location || "")} · C/M/X ${esc(r.c_flare_probability || 0)}/${esc(r.m_flare_probability || 0)}/${esc(r.x_flare_probability || 0)}%</title></circle><text x="${x.toFixed(1)}" y="${(y - rad - 3).toFixed(1)}" class="sw-frnum">${esc(r.region)}</text></g>`);
+    }
+    scene.innerHTML = out.join("");
+  }
+
   let flareView = "disk"; // "disk" | "plane" — remembered across auto-refreshes
   const angDist = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
   // Low-precision heliocentric ecliptic longitudes of the inner planets — schematic only.
@@ -288,24 +342,7 @@
     }
 
     const S = 280, C = S / 2, R = C - 16;
-    const proj = (lat, lon) => {
-      const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-      // Orthographic; heliographic West (negative longitude here) plots to the right limb.
-      return [C - R * Math.cos(la) * Math.sin(lo), C - R * Math.sin(la)];
-    };
-    const flaring = (r) => (+r.x_xray_events || 0) > 0 || (+r.m_xray_events || 0) > 0;
-
-    const markers = regs.map((r) => {
-      const [x, y] = proj(+r.latitude, +r.longitude);
-      const t = frTier(r);
-      const rad = 5 + Math.min(7, (+r.number_spots || 0) / 6);
-      return `<g class="sw-frmark${flaring(r) ? " flaring" : ""}">
-        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${FR_TIERS[t].col}"><title>AR ${esc(r.region)} · ${esc(r.location || "")} · C/M/X ${esc(r.c_flare_probability || 0)}/${esc(r.m_flare_probability || 0)}/${esc(r.x_flare_probability || 0)}%</title></circle>
-        <text x="${x.toFixed(1)}" y="${(y - rad - 3).toFixed(1)}" class="sw-frnum">${esc(r.region)}</text>
-      </g>`;
-    }).join("");
-
-    const svg = `<svg viewBox="0 0 ${S} ${S}" class="sw-frsvg" role="img" aria-label="Solar disk with active regions">
+    const svg = `<svg viewBox="0 0 ${S} ${S}" class="sw-frsvg sw-fr-disk" role="img" aria-label="Solar disk with active regions — drag to rotate">
       <defs><radialGradient id="swSunDisk" cx="48%" cy="42%" r="68%">
         <stop offset="0%" stop-color="#4a3414"/><stop offset="68%" stop-color="#1c1207"/><stop offset="100%" stop-color="#0b0a10"/>
       </radialGradient></defs>
@@ -316,7 +353,7 @@
       <text x="${C}" y="${S - 4}" class="sw-frcard">S</text>
       <text x="9" y="${C + 4}" class="sw-frcard">E</text>
       <text x="${S - 9}" y="${C + 4}" class="sw-frcard">W</text>
-      ${markers}
+      <g class="sw-disk-scene"></g>
     </svg>`;
 
     const sum = (k) => regs.reduce((a, r) => a + (+r[k] || 0), 0);
@@ -374,7 +411,7 @@
       ${dots}
     </svg>`;
 
-    const diskNote = `Numbered NOAA active regions plotted at their position on the visible solar disk (N up, E left). Colour shows the strongest flare class each region is forecast to produce; a pulsing ring marks regions that have already flared in the last 24 hours.`;
+    const diskNote = `Numbered NOAA active regions plotted at their position on the visible solar disk (N up, E left). Colour shows the strongest flare class each region is forecast to produce; a pulsing ring marks regions that have already flared in the last 24 hours. <strong>Drag the disk left/right</strong> to spin the Sun and bring limb regions to centre.`;
     const planeNote = `Top-down schematic of the inner solar system. Wedges show the direction each flare-prone region currently faces — roughly where a coronal mass ejection or particle storm would be aimed. A flare's light reaches every sunlit planet at once; the plasma is what's directional, so planets inside a wedge sit in that firing line.${earthInLine.length ? ` <strong>⚠ Earth is roughly aligned with AR ${esc(earthInLine.join(", "))} — watch for Earth-directed eruptions.</strong>` : ""}`;
 
     const view = (name, body) => `<div class="sw-frview${flareView === name ? "" : " hidden"}" data-view="${name}">${body}</div>`;
@@ -403,6 +440,19 @@
       host.querySelectorAll(".sw-frtoggle button").forEach((x) => x.classList.toggle("active", x === b));
       host.querySelectorAll(".sw-frview").forEach((v) => v.classList.toggle("hidden", v.dataset.view !== flareView));
     }));
+
+    // Disk view: render markers at the current rotation + drag horizontally to spin the Sun.
+    const diskSvg = host.querySelector(".sw-fr-disk");
+    if (diskSvg) {
+      diskState = { scene: diskSvg.querySelector(".sw-disk-scene"), regs, C, R };
+      renderDiskScene();
+      let dragging = false, lastX = 0;
+      diskSvg.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; diskSvg.setPointerCapture(e.pointerId); diskSvg.classList.add("grabbing"); });
+      diskSvg.addEventListener("pointermove", (e) => { if (!dragging) return; const rect = diskSvg.getBoundingClientRect(); diskRot += (e.clientX - lastX) / rect.width * 180; lastX = e.clientX; renderDiskScene(); });
+      const end = () => { dragging = false; diskSvg.classList.remove("grabbing"); };
+      diskSvg.addEventListener("pointerup", end);
+      diskSvg.addEventListener("pointercancel", end);
+    }
   }
 
   /* ───────────────────────── Aurora outlook ───────────────────────── */
