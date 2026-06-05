@@ -162,12 +162,18 @@
 .sw-oval { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
 .sw-oval img { width: 100%; height: auto; display: block; background: #05070d; }
 .sw-oval figcaption { font-size: 11px; color: var(--muted); padding: 6px 8px; text-align: center; }
-.sw-aur-camrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sw-aur-cam { display: block; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; transition: .15s; }
+.sw-aur-camrow { display: flex; flex-direction: column; gap: 8px; }
+.sw-aur-cam { display: flex; gap: 10px; align-items: center; padding: 8px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; transition: .15s; }
 .sw-aur-cam:hover { border-color: var(--border-2); background: rgba(139,92,246,.14); }
-.sw-aur-cam .nm { display: block; font-size: 13px; font-weight: 700; color: var(--text); }
-.sw-aur-cam .pl { display: block; font-size: 11.5px; color: var(--accent-2); margin-top: 2px; }
-.sw-aur-cam .ds { display: block; font-size: 11px; color: var(--faint); margin-top: 4px; line-height: 1.4; }
+.sw-aur-thumb { flex: 0 0 auto; width: 72px; height: 72px; border-radius: 8px; overflow: hidden; background: #05070d; display: flex; align-items: center; justify-content: center; }
+.sw-aur-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sw-aur-ph { font-size: 10.5px; font-weight: 700; color: var(--accent-2); text-align: center; padding: 4px; }
+.sw-aur-cam .meta2 { min-width: 0; display: flex; flex-direction: column; }
+.sw-aur-cam .nm { font-size: 13px; font-weight: 700; color: var(--text); }
+.sw-aur-cam .lon { font-size: 10.5px; font-weight: 600; color: var(--faint); }
+.sw-aur-cam .pl { font-size: 11.5px; color: var(--accent-2); margin-top: 2px; }
+.sw-aur-camnote { font-size: 10.5px; color: var(--faint); margin-top: 8px; line-height: 1.4; }
+.sw-aur-camnote a { color: var(--accent-2); }
 
 /* ---- NEO alerts ---- */
 .sw-controls { display: flex; gap: 8px; align-items: center; margin-left: auto; }

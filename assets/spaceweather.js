@@ -459,20 +459,23 @@
     host.innerHTML = fig("northern", "Northern hemisphere") + fig("southern", "Southern hemisphere");
   }
 
-  // Curated live aurora sources worldwide (no key-free photo feed exists; these link out).
+  // Three all-sky cams spread across the Arctic (~175° of longitude). Sodankylä exposes a
+  // hotlinkable live frame; the others are video feeds, so they show a "live cam" tile + link.
   const AUR_CAMS = [
-    { nm: "AuroraMAX", pl: "Yellowknife, Canada 🇨🇦", ds: "Canadian Space Agency live aurora camera over the Northwest Territories.", url: "https://www.asc-csa.gc.ca/eng/astronomy/auroramax/live-camera.asp" },
-    { nm: "Lights Over Lapland", pl: "Abisko, Sweden 🇸🇪", ds: "Live cam from Abisko National Park — one of Earth's clearest-sky aurora spots.", url: "https://explore.org/livecams/aurora-borealis/northern-lights-feeders" },
-    { nm: "UAF All-Sky", pl: "Fairbanks, Alaska 🇺🇸", ds: "University of Alaska Fairbanks all-sky auroral camera (Poker Flat).", url: "https://allsky.gi.alaska.edu/" },
-    { nm: "Aurorasaurus", pl: "Worldwide 🌍", ds: "Real-time, crowd-sourced map of aurora sightings reported by observers around the globe.", url: "https://aurorasaurus.org/" },
-    { nm: "SpaceWeatherLive cams", pl: "Global directory 🌐", ds: "A directory of live aurora webcams across the northern and southern auroral zones.", url: "https://www.spaceweatherlive.com/en/auroral-activity/webcams.html" },
-    { nm: "Aurora Australis", pl: "Southern hemisphere 🇳🇿🇦🇶", ds: "Southern-lights community & cams for New Zealand, Tasmania and Antarctica.", url: "https://www.spaceweatherlive.com/en/auroral-activity/webcams.html" },
+    { nm: "Poker Flat", pl: "Alaska, USA 🇺🇸", lon: "≈147°W", ds: "UAF Geophysical Institute all-sky & live cameras at Poker Flat.", url: "https://allsky.gi.alaska.edu/" },
+    { nm: "AuroraMAX", pl: "Yellowknife, Canada 🇨🇦", lon: "≈114°W", ds: "Canadian Space Agency live aurora camera over the Northwest Territories.", url: "https://www.asc-csa.gc.ca/eng/astronomy/auroramax/live-camera.asp" },
+    { nm: "Sodankylä", pl: "Lapland, Finland 🇫🇮", lon: "≈27°E", ds: "Sodankylä Geophysical Observatory all-sky camera — live frame shown.", url: "https://www.sgo.fi/Data/RealTime/allsky.php", img: "https://www.sgo.fi/Data/RealTime/Kuvat/skyi_SOD_latest.jpg" },
   ];
   function renderAuroraCams() {
-    const host = $("#swAurCams"); if (!host || host.dataset.done) return;
-    host.dataset.done = "1";
-    host.innerHTML = AUR_CAMS.map((c) =>
-      `<a class="sw-aur-cam" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.ds)}"><span class="nm">${esc(c.nm)}</span><span class="pl">${esc(c.pl)}</span><span class="ds">${esc(c.ds)}</span></a>`).join("");
+    const host = $("#swAurCams"); if (!host) return;
+    const t = Math.floor(Date.now() / 300000); // 5-min cache key
+    const onerr = "this.replaceWith(Object.assign(document.createElement('div'),{className:'sw-aur-ph',textContent:'Live cam ↗'}))";
+    host.innerHTML = AUR_CAMS.map((c) => {
+      const thumb = c.img
+        ? `<div class="sw-aur-thumb"><img src="${esc(c.img)}?t=${t}" alt="${esc(c.nm)} all-sky" loading="lazy" onerror="${onerr}"></div>`
+        : `<div class="sw-aur-thumb"><div class="sw-aur-ph">Live cam ↗</div></div>`;
+      return `<a class="sw-aur-cam" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.ds)}">${thumb}<span class="meta2"><span class="nm">${esc(c.nm)} <span class="lon">${esc(c.lon)}</span></span><span class="pl">${esc(c.pl)}</span></span></a>`;
+    }).join("") + `<div class="sw-aur-camnote">All-sky cameras show aurora only during local darkness · also <a href="https://aurorasaurus.org/" target="_blank" rel="noopener">Aurorasaurus</a> &amp; <a href="https://www.spaceweatherlive.com/en/auroral-activity/webcams.html" target="_blank" rel="noopener">more cams</a>.</div>`;
   }
 
   function loadAurora(kp) {
