@@ -155,6 +155,20 @@
 .sw-aurora .aur-text h3 { margin: 0 0 5px; font-size: 17px; }
 .sw-aurora .aur-text p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 
+/* polar ovals (both poles) + worldwide live-source cards */
+.sw-aur-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; align-items: start; }
+.sw-aur-sub { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--faint); margin-bottom: 10px; }
+.sw-aur-ovals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sw-oval { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.sw-oval img { width: 100%; height: auto; display: block; background: #05070d; }
+.sw-oval figcaption { font-size: 11px; color: var(--muted); padding: 6px 8px; text-align: center; }
+.sw-aur-camrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sw-aur-cam { display: block; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; transition: .15s; }
+.sw-aur-cam:hover { border-color: var(--border-2); background: rgba(139,92,246,.14); }
+.sw-aur-cam .nm { display: block; font-size: 13px; font-weight: 700; color: var(--text); }
+.sw-aur-cam .pl { display: block; font-size: 11.5px; color: var(--accent-2); margin-top: 2px; }
+.sw-aur-cam .ds { display: block; font-size: 11px; color: var(--faint); margin-top: 4px; line-height: 1.4; }
+
 /* ---- NEO alerts ---- */
 .sw-controls { display: flex; gap: 8px; align-items: center; margin-left: auto; }
 .sw-controls select {
@@ -228,6 +242,7 @@
 @media (max-width: 760px) {
   .sw-scales { grid-template-columns: 1fr; }
   .sw-sun { grid-template-columns: 1fr; }
+  .sw-aur-extra { grid-template-columns: 1fr; }
   .sw-frbody { grid-template-columns: 1fr; }
   .sw-frdisk { max-width: 320px; margin: 0 auto; }
   .sw-neo-layout { grid-template-columns: 1fr; }

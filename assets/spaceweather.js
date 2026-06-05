@@ -448,7 +448,36 @@
   }
 
   /* ───────────────────────── Aurora outlook ───────────────────────── */
+  // Top-down auroral-oval images (NOAA OVATION) for both hemispheres — refreshed each cycle.
+  function renderAuroraOvals() {
+    const host = $("#swAurOvals"); if (!host) return;
+    const t = Math.floor(Date.now() / 300000); // 5-min cache key
+    const fig = (hemi, label) => `<figure class="sw-oval">
+      <img src="https://services.swpc.noaa.gov/images/aurora-forecast-${hemi}-hemisphere.jpg?t=${t}" alt="${label} auroral oval" loading="lazy"
+        title="${label} — NOAA OVATION 30-minute forecast. Colour = chance of seeing aurora overhead (green→red = low→high); the shaded edge is the day/night line.">
+      <figcaption>${label}</figcaption></figure>`;
+    host.innerHTML = fig("northern", "Northern hemisphere") + fig("southern", "Southern hemisphere");
+  }
+
+  // Curated live aurora sources worldwide (no key-free photo feed exists; these link out).
+  const AUR_CAMS = [
+    { nm: "AuroraMAX", pl: "Yellowknife, Canada 🇨🇦", ds: "Canadian Space Agency live aurora camera over the Northwest Territories.", url: "https://www.asc-csa.gc.ca/eng/astronomy/auroramax/live-camera.asp" },
+    { nm: "Lights Over Lapland", pl: "Abisko, Sweden 🇸🇪", ds: "Live cam from Abisko National Park — one of Earth's clearest-sky aurora spots.", url: "https://explore.org/livecams/aurora-borealis/northern-lights-feeders" },
+    { nm: "UAF All-Sky", pl: "Fairbanks, Alaska 🇺🇸", ds: "University of Alaska Fairbanks all-sky auroral camera (Poker Flat).", url: "https://allsky.gi.alaska.edu/" },
+    { nm: "Aurorasaurus", pl: "Worldwide 🌍", ds: "Real-time, crowd-sourced map of aurora sightings reported by observers around the globe.", url: "https://aurorasaurus.org/" },
+    { nm: "SpaceWeatherLive cams", pl: "Global directory 🌐", ds: "A directory of live aurora webcams across the northern and southern auroral zones.", url: "https://www.spaceweatherlive.com/en/auroral-activity/webcams.html" },
+    { nm: "Aurora Australis", pl: "Southern hemisphere 🇳🇿🇦🇶", ds: "Southern-lights community & cams for New Zealand, Tasmania and Antarctica.", url: "https://www.spaceweatherlive.com/en/auroral-activity/webcams.html" },
+  ];
+  function renderAuroraCams() {
+    const host = $("#swAurCams"); if (!host || host.dataset.done) return;
+    host.dataset.done = "1";
+    host.innerHTML = AUR_CAMS.map((c) =>
+      `<a class="sw-aur-cam" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.ds)}"><span class="nm">${esc(c.nm)}</span><span class="pl">${esc(c.pl)}</span><span class="ds">${esc(c.ds)}</span></a>`).join("");
+  }
+
   function loadAurora(kp) {
+    renderAuroraOvals();
+    renderAuroraCams();
     const host = $("#swAurora");
     if (kp == null || !Number.isFinite(kp)) { host.innerHTML = `<div class="sw-err">Aurora outlook unavailable right now.</div>`; return; }
     const k = Math.round(kp);
