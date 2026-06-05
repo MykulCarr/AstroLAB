@@ -28,8 +28,8 @@
     "screenshots": [],
     "shortcuts": [
         {
-            "name": "Home",
-            "short_name": "Home",
+            "name": "The Record",
+            "short_name": "The Record",
             "description": "Tonight & beyond: launches, headlines, events",
             "url": "/index.html",
             "icons": []

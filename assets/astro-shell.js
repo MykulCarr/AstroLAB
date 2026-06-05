@@ -4,7 +4,7 @@
   "use strict";
 
   const NAV = [
-    { key: "index",       href: "index.html",       label: "Home",        ico: "🏠" },
+    { key: "index",       href: "index.html",       label: "The Record",  ico: "🏠" },
     { key: "spaceweather",href: "spaceweather.html",label: "Space Weather", ico: "☀️" },
     { key: "impacts",     href: "impacts.html",     label: "Impacts",     ico: "☄️" },
     { key: "missions",    href: "missions.html",    label: "Missions",    ico: "🗺️" },
