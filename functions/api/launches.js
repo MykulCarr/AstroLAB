@@ -86,16 +86,25 @@ async function build(scope) {
   const path = scope === "recent" ? "previous" : "upcoming";
   const cutoff = Date.now() - WINDOW_DAYS * 86400000;
   const out = [];
+  let count = 0, top = null, maxLU = "";
   for (let page = 0; page < MAX_PAGES; page++) {
     const d = await fetchJson(`${LL2}/launches/${path}/?limit=${PAGE}&offset=${page * PAGE}&mode=normal`);
     const rows = d.results || [];
+    if (page === 0) { count = d.count; top = rows[0] || null; }
+    let stop = false;
     for (const l of rows) {
-      if (scope === "recent" && l.net && new Date(l.net).getTime() < cutoff) return out; // ordered newest→oldest
+      if (scope === "recent" && l.net && new Date(l.net).getTime() < cutoff) { stop = true; break; } // ordered newest→oldest
+      if (l.last_updated && l.last_updated > maxLU) maxLU = l.last_updated;
       out.push(slim(l));
     }
-    if (!d.next || !rows.length) break;
+    if (stop || !d.next || !rows.length) break;
   }
-  return out;
+  // Signature derived from the data we already fetched — identical to probeSignature(), so the
+  // cold seed needs no separate probe call (one fewer upstream request, one fewer failure point).
+  const signature = scope === "recent"
+    ? `${count}:${top?.id || ""}:${top?.last_updated || ""}`
+    : `${count}:${maxLU}`;
+  return { results: out, signature };
 }
 
 // Resolve provider homepage/Wikipedia links (LL2 serialises providers without URLs).
@@ -144,17 +153,16 @@ async function refresh(env, scope, key, snap) {
   try { sig = await probeSignature(scope); } catch { return backoff(); }   // throttled — try again soon
   if (snap.signature === sig) { snap.checkedAt = now; return writeR2(env, key, snap); }  // unchanged
   try {
-    const results = await build(scope);
+    const { results, signature } = await build(scope);
     await enrichProviders(results, env);
-    await writeR2(env, key, { scope, signature: sig, builtAt: now, checkedAt: now, results });
+    await writeR2(env, key, { scope, signature, builtAt: now, checkedAt: now, results });
   } catch { return backoff(); }
 }
 
 async function seed(env, scope, key) {
-  const sig = await probeSignature(scope);          // may throw (429) on a cold first build
-  const results = await build(scope);
+  const { results, signature } = await build(scope);   // single pass; no separate probe call
   await enrichProviders(results, env);
-  const snap = { scope, signature: sig, builtAt: Date.now(), checkedAt: Date.now(), results };
+  const snap = { scope, signature, builtAt: Date.now(), checkedAt: Date.now(), results };
   await writeR2(env, key, snap);
   return snap;
 }
