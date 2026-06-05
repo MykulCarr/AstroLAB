@@ -93,19 +93,46 @@
   ];
   let wave = WAVES[0];
 
+  let sunStamp = Date.now();           // shared cache key per refresh → cycling reuses cache
+  let sunPlaying = false, sunTimer = null;
+  const waveUrl = (w) => `https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_${w.id}.jpg?t=${sunStamp}`;
+
+  function setWave(w) {
+    wave = w;
+    $("#swWaveTabs").querySelectorAll(".sw-wave").forEach((b) => b.classList.toggle("active", b.dataset.w === w.id));
+    const frame = $("#swSunFrame");
+    const img = new Image();
+    img.alt = w.cap;
+    img.onload = () => frame.replaceChildren(img);   // keep the old frame until the new one is ready (no flicker)
+    img.onerror = () => { frame.innerHTML = `<div class="sw-img-load">Image unavailable.</div>`; };
+    img.src = waveUrl(w);
+    $("#swSunCap").textContent = w.cap;
+  }
+
+  function stopSunPlay() {
+    sunPlaying = false;
+    if (sunTimer) { clearInterval(sunTimer); sunTimer = null; }
+    const b = $("#swSunPlay"); if (b) { b.textContent = "▶ Play filters"; b.classList.remove("playing"); }
+  }
+  function startSunPlay() {
+    sunPlaying = true;
+    const b = $("#swSunPlay"); if (b) { b.textContent = "⏸ Pause"; b.classList.add("playing"); }
+    sunTimer = setInterval(() => { const i = WAVES.indexOf(wave); setWave(WAVES[(i + 1) % WAVES.length]); }, 1400);
+  }
+
   function renderSun() {
+    sunStamp = Date.now();
+    WAVES.forEach((w) => { const im = new Image(); im.src = waveUrl(w); });   // preload for smooth cycling
     $("#swWaveTabs").innerHTML = WAVES.map((w) =>
       `<button class="sw-wave ${w.id === wave.id ? "active" : ""}" data-w="${w.id}" type="button"><span class="sw-wave-name">${esc(w.name)}</span><span class="sw-wave-tag">${esc(w.tag)}</span></button>`).join("");
-    const frame = $("#swSunFrame");
-    frame.innerHTML = `<div class="sw-img-load">Loading…</div>`;
-    const img = new Image();
-    img.alt = wave.cap;
-    img.onload = () => { frame.innerHTML = ""; frame.appendChild(img); };
-    img.onerror = () => { frame.innerHTML = `<div class="sw-img-load">Image unavailable.</div>`; };
-    img.src = `https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_${wave.id}.jpg?t=${Date.now()}`;
-    $("#swSunCap").textContent = wave.cap;
     $("#swWaveTabs").querySelectorAll(".sw-wave").forEach((b) =>
-      b.addEventListener("click", () => { wave = WAVES.find((w) => w.id === b.dataset.w) || WAVES[0]; renderSun(); }));
+      b.addEventListener("click", () => { stopSunPlay(); setWave(WAVES.find((w) => w.id === b.dataset.w) || WAVES[0]); }));
+    setWave(wave);
+    const playBtn = $("#swSunPlay");
+    if (playBtn && !playBtn.dataset.wired) {
+      playBtn.dataset.wired = "1";
+      playBtn.addEventListener("click", () => (sunPlaying ? stopSunPlay() : startSunPlay()));
+    }
   }
 
   /* ───────────────── Solar activity readouts (multiple feeds) ───────────────── */
@@ -438,23 +465,24 @@
   // ---- map zoom/pan: re-render geometry with a {z, panX, panY} transform on a FIXED viewBox,
   // so stroke widths and labels stay crisp at any zoom (no viewBox scaling). Persists across refresh.
   const NEO_S = 360, NEO_C = NEO_S / 2;
-  let neoT = { z: 1, panX: 0, panY: 0 };
+  let neoT = { z: 1, panX: 0, panY: 0, rot: 0 };
   let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip, defZ }
   let neoUserInteracted = false; // once true, stop forcing the default zoom on refresh
   function neoRenderScene() {
     if (!neoState) return;
     const { scene, sc0, planetsGeo, objsGeo } = neoState;
-    const sc = sc0 * neoT.z;
-    const px = (x) => NEO_C + neoT.panX + x * sc, py = (y) => NEO_C + neoT.panY - y * sc;
-    const sx = px(0).toFixed(1), sy = py(0).toFixed(1);
-    const rings = planetsGeo.map((p) => `<circle cx="${sx}" cy="${sy}" r="${(p.a * sc).toFixed(1)}" class="sw-pl-ring"/>`).join("");
-    const orbits = objsGeo.map((o) => `<polyline points="${o.pts.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(" ")}" class="sw-neo-orbit${o.near ? " near" : ""}"/>`).join("");
+    const sc = sc0 * neoT.z, cr = Math.cos(neoT.rot), sr = Math.sin(neoT.rot);
+    // rotate (about the Sun) then scale + pan → screen
+    const P = (x, y) => { const rx = x * cr - y * sr, ry = x * sr + y * cr; return [NEO_C + neoT.panX + rx * sc, NEO_C + neoT.panY - ry * sc]; };
+    const [sx, sy] = P(0, 0);
+    const rings = planetsGeo.map((p) => `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${(p.a * sc).toFixed(1)}" class="sw-pl-ring"/>`).join("");
+    const orbits = objsGeo.map((o) => `<polyline points="${o.pts.map(([x, y]) => { const [X, Y] = P(x, y); return `${X.toFixed(1)},${Y.toFixed(1)}`; }).join(" ")}" class="sw-neo-orbit${o.near ? " near" : ""}"/>`).join("");
     const planetDots = planetsGeo.map((p) => {
-      const x = px(p.x), y = py(p.y), isE = p.name === "Earth";
+      const [x, y] = P(p.x, p.y), isE = p.name === "Earth";
       return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isE ? 4.5 : 3.5}" fill="${p.col}" stroke="rgba(0,0,0,.55)"/><text x="${x.toFixed(1)}" y="${(y - 7).toFixed(1)}" class="sw-pl-lbl${isE ? " earth" : ""}">${esc(p.name)}</text>`;
     }).join("");
-    const marks = objsGeo.map((o) => `<circle cx="${px(o.pos[0]).toFixed(1)}" cy="${py(o.pos[1]).toFixed(1)}" r="4.5" class="sw-neo-dot${o.near ? " near" : ""}" data-i="${o.i}"/>`).join("");
-    scene.innerHTML = `${rings}${orbits}<circle cx="${sx}" cy="${sy}" r="7" fill="#ffb02e"/><circle cx="${sx}" cy="${sy}" r="7" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>${planetDots}${marks}`;
+    const marks = objsGeo.map((o) => { const [x, y] = P(o.pos[0], o.pos[1]); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" class="sw-neo-dot${o.near ? " near" : ""}" data-i="${o.i}"/>`; }).join("");
+    scene.innerHTML = `${rings}${orbits}<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#ffb02e"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>${planetDots}${marks}`;
   }
   function neoZoomAt(factor, ux, uy) {
     if (!neoState) return;
@@ -567,10 +595,12 @@
       <div class="sw-neo-zoom">
         <button type="button" data-z="in" aria-label="Zoom in">+</button>
         <button type="button" data-z="out" aria-label="Zoom out">−</button>
+        <button type="button" data-z="rotl" aria-label="Rotate left">↺</button>
+        <button type="button" data-z="rotr" aria-label="Rotate right">↻</button>
         <button type="button" data-z="reset" aria-label="Reset view">⌖</button>
       </div>
       <div class="sw-neo-tip" id="swNeoTip" hidden></div>
-      <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · dots = current asteroid positions (orange = passing within 5 lunar distances). Scroll or use +/− to zoom, drag to pan; hover a dot for live distance &amp; closest approach.</div>`;
+      <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · dots = current asteroid positions (orange = passing within 5 lunar distances). Scroll or +/− to zoom, drag to pan, ↺↻ to rotate; hover a dot for live distance &amp; closest approach.</div>`;
 
     // Default to a closer view (frame ~Earth's orbit) so distances read clearly, not the
     // whole 3-AU box. Stays put once the user has zoomed/panned themselves.
@@ -578,7 +608,7 @@
     const svg = host.querySelector("svg");
     const tipEl = host.querySelector("#swNeoTip");
     neoState = { scene: svg.querySelector(".sw-neo-scene"), sc0, planetsGeo, objsGeo, tip, defZ };
-    if (!neoUserInteracted) neoT = { z: defZ, panX: 0, panY: 0 };
+    if (!neoUserInteracted) neoT = { z: defZ, panX: 0, panY: 0, rot: 0 };
     neoRenderScene();
 
     const toUser = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * NEO_S, (e.clientY - r.top) / r.height * NEO_S, r]; };
@@ -609,8 +639,11 @@
 
     host.querySelectorAll(".sw-neo-zoom button").forEach((b) => b.addEventListener("click", () => {
       neoUserInteracted = true;
-      if (b.dataset.z === "reset") { neoT = { z: neoState.defZ, panX: 0, panY: 0 }; neoRenderScene(); }
-      else neoZoomAt(b.dataset.z === "in" ? 1.4 : 1 / 1.4, NEO_C, NEO_C);
+      const z = b.dataset.z;
+      if (z === "reset") { neoT = { z: neoState.defZ, panX: 0, panY: 0, rot: 0 }; neoRenderScene(); }
+      else if (z === "rotl") { neoT.rot -= Math.PI / 12; neoRenderScene(); }
+      else if (z === "rotr") { neoT.rot += Math.PI / 12; neoRenderScene(); }
+      else neoZoomAt(z === "in" ? 1.4 : 1 / 1.4, NEO_C, NEO_C);
     }));
   }
 
