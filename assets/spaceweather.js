@@ -255,7 +255,8 @@
     }
 
     host.innerHTML = cells.length ? cells.join("") : `<div class="sw-err">Solar telemetry is unavailable right now.</div>`;
-    renderFlareWatch(regions.status === "fulfilled" ? regions.value : null);
+    try { renderFlareWatch(regions.status === "fulfilled" ? regions.value : null); }
+    catch (e) { const f = $("#swFlares"); if (f) f.innerHTML = `<div class="sw-err">Flare watch is unavailable right now.</div>`; }
     loadAurora(kpVal);
     $("#swSunMeta").textContent = "live · SDO + NOAA SWPC";
   }
@@ -332,6 +333,7 @@
     }
 
     const S = 280, C = S / 2, R = C - 16;
+    const flaring = (r) => (+r.x_xray_events || 0) > 0 || (+r.m_xray_events || 0) > 0; // used by the chip list
     const svg = `<svg viewBox="0 0 ${S} ${S}" class="sw-frsvg sw-fr-disk" role="img" aria-label="Solar disk with active regions — drag to rotate">
       <defs><radialGradient id="swSunDisk" cx="48%" cy="42%" r="68%">
         <stop offset="0%" stop-color="#4a3414"/><stop offset="68%" stop-color="#1c1207"/><stop offset="100%" stop-color="#0b0a10"/>
