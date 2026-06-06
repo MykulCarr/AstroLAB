@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="nebula" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6237a"/>
+      <stop offset="40%" stop-color="#9b35e8"/>
+      <stop offset="100%" stop-color="#ff6030"/>
+    </linearGradient>
+    <clipPath id="fc32">
+      <path d="M12,3 L12,10 L5,23 Q3,28 8,29 L24,29 Q29,28 27,23 L20,10 L20,3 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#0d0920"/>
+  <path d="M12,3 L12,10 L5,23 Q3,28 8,29 L24,29 Q29,28 27,23 L20,10 L20,3 Z" fill="url(#nebula)" opacity="0.95"/>
+  <circle cx="9" cy="20" r="1.2" fill="white" opacity="0.9" clip-path="url(#fc32)"/>
+  <circle cx="16" cy="15" r="1" fill="white" opacity="0.7" clip-path="url(#fc32)"/>
+  <circle cx="22" cy="21" r="1.2" fill="white" opacity="0.8" clip-path="url(#fc32)"/>
+  <circle cx="12" cy="25" r="0.8" fill="white" opacity="0.55" clip-path="url(#fc32)"/>
+  <circle cx="21" cy="26" r="0.8" fill="white" opacity="0.6" clip-path="url(#fc32)"/>
+  <path d="M12,3 L12,10 L5,23 Q3,28 8,29 L24,29 Q29,28 27,23 L20,10 L20,3 Z" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="10" y1="4.5" x2="22" y2="4.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="16" cy="0.5" r="2.8" fill="#120c28" stroke="#ff6030" stroke-width="1.2"/>
+  <ellipse cx="16" cy="0.5" rx="5.5" ry="2" fill="none" stroke="#ff6030" stroke-width="0.9" opacity="0.55"/>
+</svg>

@@ -8,18 +8,9 @@
     "theme_color": "#0a0f1a",
     "orientation": "any",
     "icons": [
-        {
-            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Ccircle cx='96' cy='96' r='96' fill='%230a0f1a'/%3E%3Ccircle cx='96' cy='96' r='34' fill='%238b5cf6'/%3E%3Ccircle cx='150' cy='52' r='8' fill='%23a78bfa'/%3E%3Ccircle cx='44' cy='130' r='5' fill='%2338bdf8'/%3E%3C/svg%3E",
-            "sizes": "192x192",
-            "type": "image/svg+xml",
-            "purpose": "any maskable"
-        },
-        {
-            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%230a0f1a'/%3E%3Ccircle cx='256' cy='256' r='92' fill='%238b5cf6'/%3E%3Ccircle cx='400' cy='140' r='22' fill='%23a78bfa'/%3E%3Ccircle cx='118' cy='350' r='14' fill='%2338bdf8'/%3E%3C/svg%3E",
-            "sizes": "512x512",
-            "type": "image/svg+xml",
-            "purpose": "any maskable"
-        }
+        { "src": "/brand/astrolab-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/brand/astrolab-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/brand/astrolab-icon-512.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
     ],
     "categories": [
         "education",

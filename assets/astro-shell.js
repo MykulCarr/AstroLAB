@@ -39,8 +39,8 @@
     topbar.className = "astro-topbar";
     topbar.innerHTML = `
       <div class="wrap">
-        <a class="astro-brand" href="index.html" aria-label="AstroLAB home">
-          <span class="dot" aria-hidden="true"></span><span>Astro<b>LAB</b></span>
+        <a class="astro-brand" href="index.html" aria-label="AstroLAB — home">
+          <img src="/brand/astrolab-wordmark.svg" alt="AstroLAB" />
         </a>
         <button class="astro-burger" id="astroBurger" aria-label="Menu" aria-expanded="false">
           <span></span><span></span><span></span>

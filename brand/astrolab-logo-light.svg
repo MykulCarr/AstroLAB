@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 100" width="340" height="100">
+  <defs>
+    <linearGradient id="nebula" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6237a"/>
+      <stop offset="40%" stop-color="#9b35e8"/>
+      <stop offset="100%" stop-color="#ff6030"/>
+    </linearGradient>
+    <clipPath id="flaskClip">
+      <path d="M34,12 L34,36 L16,68 Q11,80 22,84 L78,84 Q89,80 84,68 L66,36 L66,12 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Background -->
+  <rect width="340" height="100" rx="20" fill="#f5f3ff"/>
+
+  <!-- Flask nebula fill -->
+  <path d="M34,12 L34,36 L16,68 Q11,80 22,84 L78,84 Q89,80 84,68 L66,36 L66,12 Z" fill="url(#nebula)" opacity="0.88"/>
+  <!-- Stars inside flask -->
+  <circle cx="25" cy="62" r="2" fill="white" opacity="0.9" clip-path="url(#flaskClip)"/>
+  <circle cx="50" cy="50" r="1.4" fill="white" opacity="0.7" clip-path="url(#flaskClip)"/>
+  <circle cx="72" cy="66" r="2" fill="white" opacity="0.85" clip-path="url(#flaskClip)"/>
+  <circle cx="32" cy="76" r="1.2" fill="white" opacity="0.6" clip-path="url(#flaskClip)"/>
+  <circle cx="68" cy="56" r="1" fill="white" opacity="0.9" clip-path="url(#flaskClip)"/>
+
+  <!-- Flask outline -->
+  <path d="M34,12 L34,36 L16,68 Q11,80 22,84 L78,84 Q89,80 84,68 L66,36 L66,12 Z" fill="none" stroke="#1a1040" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="29" y1="15" x2="71" y2="15" stroke="#1a1040" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="42" cy="26" r="3" fill="none" stroke="#1a1040" stroke-width="1" opacity="0.35"/>
+
+  <!-- Planet -->
+  <circle cx="50" cy="4" r="6" fill="#2a1060" stroke="#ff6030" stroke-width="1.8"/>
+  <ellipse cx="50" cy="4" rx="12" ry="4.5" fill="none" stroke="#ff6030" stroke-width="1.2" opacity="0.55"/>
+
+  <!-- Wordmark -->
+  <text x="108" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#1a1040" letter-spacing="-0.5">Astro</text>
+  <text x="222" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#c4320a" letter-spacing="-0.5">LAB</text>
+  <text x="110" y="76" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#6b5a8a" letter-spacing="3">TONIGHT &amp; BEYOND</text>
+</svg>
