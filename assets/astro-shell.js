@@ -19,12 +19,20 @@
   const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const current = file === "" ? "index" : file.replace(/\.html$/, "");
 
-  const navLinks = NAV.map(n => {
+  const byKey = Object.fromEntries(NAV.map(n => [n.key, n]));
+  const linkHtml = (key) => {
+    const n = byKey[key];
+    if (!n) return "";
     const active = (n.key === current) || (current === "" && n.key === "index");
     const soon = n.soon && !active ? ` <span class="soon">soon</span>` : "";
-    return `<a href="${n.href}" class="${active ? "active" : ""}" data-key="${n.key}">
-      <span class="ico" aria-hidden="true">${n.ico}</span>${n.label}${soon}</a>`;
-  }).join("");
+    return `<a href="${n.href}" class="${active ? "active" : ""}" data-key="${n.key}"><span class="ico" aria-hidden="true">${n.ico}</span>${n.label}${soon}</a>`;
+  };
+  // Two slim rows. Row 1: the personal observatory/sky tools; row 2: the live space feeds.
+  const ROW1 = ["index", "observatory", "sky", "telescope", "library"];
+  const ROW2 = ["spaceweather", "impacts", "missions", "launches", "currents"];
+  const navLinks =
+    `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
+    `<div class="astro-nav-row">${ROW2.map(linkHtml).join("")}</div>`;
 
   const topbar = document.getElementById("astro-topbar");
   if (topbar) {
