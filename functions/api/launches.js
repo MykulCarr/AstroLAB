@@ -20,8 +20,13 @@ const MAX_AGENCY_FETCH = 5;              // provider links to resolve per build 
 const KEY = { upcoming: "cache/launches-upcoming.json", recent: "cache/launches-recent.json", agencies: "cache/launch-agencies.json" };
 
 const J = (v) => JSON.stringify(v);
+// Optional LL2 API key (Pages secret LL2_TOKEN). With a key the rate limit is per-key, not
+// per-IP, which sidesteps the shared Cloudflare-egress throttling. Set per request below.
+let LL2_AUTH = null;
 const fetchJson = async (url) => {
-  const r = await fetch(url, { headers: { Accept: "application/json" }, cf: { cacheTtl: 60 } });
+  const headers = { Accept: "application/json" };
+  if (LL2_AUTH) headers.Authorization = LL2_AUTH;
+  const r = await fetch(url, { headers, cf: { cacheTtl: 60 } });
   if (!r.ok) throw new Error("HTTP " + r.status);
   return r.json();
 };
@@ -168,6 +173,7 @@ async function seed(env, scope, key) {
 }
 
 export async function onRequestGet({ request, env, waitUntil }) {
+  LL2_AUTH = env.LL2_TOKEN ? `Token ${env.LL2_TOKEN}` : null;
   const url = new URL(request.url);
   const scope = url.searchParams.get("scope") === "recent" ? "recent" : "upcoming";
   const key = KEY[scope];
