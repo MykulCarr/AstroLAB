@@ -61,7 +61,10 @@
     footer.className = "astro-footer";
     footer.innerHTML = `
       <div class="wrap">
-        <span>© ${new Date().getFullYear()} AstroLAB — a personal observatory & sky guide</span>
+        <div class="astro-foot-brand">
+          <img src="/brand/astrolab-wordmark.svg" alt="AstroLAB" />
+          <span>© ${new Date().getFullYear()} — a personal observatory &amp; sky guide</span>
+        </div>
         <span class="links">
           <a href="help.html">Help &amp; About</a>
           <a href="sources.html">Data Sources</a>

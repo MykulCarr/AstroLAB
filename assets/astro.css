@@ -15,6 +15,8 @@
   --faint:     rgba(255,255,255,.38);
   --accent:    #8b5cf6;
   --accent-2:  #a78bfa;
+  --brand:     #ff6030;   /* logo nebula orange — secondary accent */
+  --brand-2:   #e6237a;   /* logo nebula pink */
   --cool:      #38bdf8;
   --warm:      #fb923c;
   --good:      #34d399;
@@ -144,8 +146,14 @@ body::before {
 /* ============================================================
    Hero
    ============================================================ */
-.hero { padding: 64px 0 30px; text-align: center; }
-.hero .eyebrow { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-2); font-weight: 700; }
+.hero { position: relative; padding: 52px 0 30px; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; left: 50%; top: -30px; transform: translateX(-50%);
+  width: 620px; height: 360px; max-width: 92vw; z-index: -1; pointer-events: none; filter: blur(6px);
+  background: radial-gradient(ellipse at center, rgba(155,53,232,.20), rgba(230,35,122,.10) 45%, rgba(255,96,48,.06) 68%, transparent 74%);
+}
+.hero-mark { width: 78px; height: 78px; display: block; margin: 0 auto 16px; filter: drop-shadow(0 8px 26px rgba(155,53,232,.5)); }
+.hero .eyebrow { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--brand); font-weight: 700; }
 .hero h1 { font-size: clamp(38px, 7vw, 72px); margin: 14px 0 10px; line-height: 1.02; font-weight: 800;
   background: linear-gradient(180deg, #fff, #c7d2fe 70%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p.lede { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 620px; margin: 0 auto; }
@@ -257,7 +265,10 @@ body::before {
    States
    ============================================================ */
 .loading { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; padding: 18px; grid-column: 1 / -1; }
-.spinner { width: 16px; height: 16px; border: 2px solid var(--border-2); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+.spinner { width: 16px; height: 16px; border-radius: 50%; animation: spin .8s linear infinite;
+  background: conic-gradient(from 0deg, transparent 0%, var(--brand-2) 35%, var(--accent) 65%, var(--brand) 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent 58%, #000 60%);
+  mask: radial-gradient(closest-side, transparent 58%, #000 60%); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .empty { color: var(--faint); font-size: 14px; padding: 18px; grid-column: 1 / -1; }
 
@@ -265,10 +276,23 @@ body::before {
    Footer
    ============================================================ */
 .astro-footer { border-top: 1px solid var(--border); margin-top: 60px; padding: 28px 0 40px; }
-.astro-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--faint); font-size: 13px; }
+.astro-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; color: var(--faint); font-size: 13px; }
 .astro-footer a { color: var(--muted); }
 .astro-footer a:hover { color: var(--text); }
 .astro-footer .links { display: flex; gap: 16px; flex-wrap: wrap; }
+.astro-foot-brand { display: flex; align-items: center; gap: 12px; }
+.astro-foot-brand img { height: 30px; width: auto; display: block; opacity: .92; }
+
+/* ---- Branded 404 ---- */
+.nf-wrap { text-align: center; max-width: 620px; margin: 0 auto; padding: 56px 0 50px; }
+.nf-mark { width: 96px; height: 96px; display: block; margin: 0 auto 22px; filter: drop-shadow(0 8px 30px rgba(155,53,232,.5)); }
+.nf-code { font-family: Georgia, 'Times New Roman', serif; font-size: 64px; font-weight: 800; line-height: 1; background: linear-gradient(90deg, var(--brand-2), var(--accent) 55%, var(--brand)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nf-title { font-size: 26px; margin: 8px 0 10px; }
+.nf-text { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.nf-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+.nf-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 650; font-size: 14px; transition: .15s; }
+.nf-btn:hover { background: var(--panel-2); border-color: var(--border-2); }
+.nf-btn.primary { background: linear-gradient(90deg, rgba(155,53,232,.32), rgba(255,96,48,.22)); border-color: var(--border-2); color: #fff; }
 
 /* page stub */
 .stub { text-align: center; padding: 80px 0; }
