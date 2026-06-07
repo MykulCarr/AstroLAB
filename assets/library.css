@@ -13,7 +13,6 @@ a.lib-card { transition: .16s; }
 a.lib-card:hover { transform: translateY(-3px); border-color: var(--border-2); box-shadow: var(--shadow); background: var(--panel-2); }
 .lib-go { margin-top: auto; color: var(--accent-2); font-weight: 600; font-size: 14px; }
 .lib-card.soon { opacity: .7; }
-.lib-card .soon-tag { position: absolute; top: 14px; right: 14px; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--accent-2); border: 1px solid var(--border-2); border-radius: 6px; padding: 2px 6px; }
 
 /* ---- back link ---- */
 .lib-back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; margin-bottom: 6px; }

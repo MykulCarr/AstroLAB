@@ -29,21 +29,6 @@
 
 .obs-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
 .obs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.obs-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
-.obs-ph::after { /* starfield */
-  content: ""; position: absolute; inset: 0; opacity: .5;
-  background-image:
-    radial-gradient(1.3px 1.3px at 20% 30%, rgba(255,255,255,.9), transparent),
-    radial-gradient(1.3px 1.3px at 70% 60%, rgba(255,255,255,.7), transparent),
-    radial-gradient(1px 1px at 45% 80%, rgba(255,255,255,.8), transparent),
-    radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,.7), transparent),
-    radial-gradient(1px 1px at 30% 65%, rgba(255,255,255,.6), transparent);
-}
-.obs-ph .orb { font-size: 56px; position: relative; z-index: 1; filter: drop-shadow(0 0 18px rgba(0,0,0,.5)); }
-.obs-ph.planet { background: radial-gradient(circle at 35% 30%, #2a2350, #0a0f1a 75%); }
-.obs-ph.lunar  { background: radial-gradient(circle at 35% 30%, #2b3147, #0a0f1a 75%); }
-.obs-ph.dso    { background: radial-gradient(circle at 50% 45%, #3a1f4d, #122 70%, #0a0f1a); }
-.obs-ph.solar  { background: radial-gradient(circle at 35% 30%, #4a2f12, #0a0f1a 75%); }
 
 .obs-badge { position: absolute; top: 9px; right: 9px; z-index: 2; font-size: 11px; font-weight: 700;
   background: rgba(10,15,26,.78); border: 1px solid var(--border-2); border-radius: 999px; padding: 3px 9px; color: var(--text);
@@ -62,8 +47,6 @@
   width: min(1000px, 100%); max-height: 90vh; display: grid; grid-template-columns: 1.4fr 1fr; box-shadow: var(--shadow); }
 .obs-lb-media { position: relative; background: #05080f; min-height: 320px; display: flex; align-items: center; justify-content: center; }
 .obs-lb-media img, .obs-lb-media video { width: 100%; height: 100%; max-height: 90vh; object-fit: contain; display: block; }
-.obs-lb-media .obs-ph { aspect-ratio: auto; min-height: 320px; }
-.obs-lb-media .obs-ph .orb { font-size: 96px; }
 .obs-lb-ph-note { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; z-index: 2; color: var(--faint); font-size: 12px; }
 
 .obs-lb-info { padding: 22px 22px 24px; overflow-y: auto; }
