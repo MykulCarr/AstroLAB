@@ -1,0 +1,168 @@
+# AstroLAB — Site Structure
+
+A personal astronomy dashboard: live launches & space weather, an observatory
+gallery of my own captures, and reference tools for planning what to look at.
+
+- **Stack:** vanilla HTML/CSS/JS — no framework, no build step. Each page is a
+  static `.html` file with one page-specific IIFE script.
+- **Hosting:** Cloudflare Pages (static assets + Pages Functions).
+  `pages_build_output_dir = "."` — the repo root *is* the served site; dotfiles
+  and `node_modules/` are not served.
+- **Deploy:** `wrangler pages deploy . --project-name astrolab --branch main`
+  (direct upload — no CI build).
+- **Storage:** R2 bucket `astrolab`, bound as `MEDIA`, holds Observatory media,
+  the `captures.json` manifest, and the launch cache (`cache/launches-*.json`).
+
+---
+
+## 1. Logical structure
+
+The top bar ([assets/astro-shell.js](assets/astro-shell.js)) renders two slim
+nav rows. The brand is pinned left; the two rows group the site by intent:
+
+```text
+Row 1 — MY tools (observe & plan)      Row 2 — LIVE feeds (the wider cosmos)
+  The Record   (index.html)              Space Weather (spaceweather.html)
+  Observatory  (observatory.html)        Impacts       (impacts.html)
+  The Sky      (sky.html)                Missions      (missions.html)
+  Telescope    (telescope.html)          Launches      (launches.html)
+  Library      (library.html)            Currents      (currents.html)
+```
+
+```text
+AstroLAB
+│
+├─ The Record ........ landing page: live headlines + this-year event calendar
+│
+├─ Observe & plan (Row 1)
+│   ├─ Observatory ... gallery of my own captures (R2-backed, admin upload)
+│   ├─ The Sky ....... interactive all-sky star map (d3-celestial)
+│   ├─ Telescope ..... mount control console (talks to a local bridge)
+│   └─ Library ....... reference hub
+│       ├─ This Month .. month's celestial calendar
+│       ├─ Messier ..... Messier-object catalog
+│       ├─ Glossary .... astronomy terms
+│       └─ Guides ...... how-to articles
+│
+└─ Live feeds (Row 2)
+    ├─ Space Weather .. Sun/aurora/geomagnetic conditions
+    ├─ Impacts ........ near-Earth objects, close approaches, fireballs
+    ├─ Missions ....... active & planned space missions map
+    ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
+    └─ Currents ....... ocean/Earth science studies feed
+
+Footer links:  Help & About · Data Sources · Privacy · Terms
+Utility pages: 404 · Admin · Capture · Eyepiece Tool
+```
+
+---
+
+## 2. Pages → assets
+
+Every page also loads [astro-shell.js](assets/astro-shell.js) (topbar/footer/nav)
+and [astro.css](assets/astro.css) (shell + brand theme). Page-specific files:
+
+| Page | HTML | Script(s) | CSS | Key data / API |
+| ---- | ---- | --------- | --- | -------------- |
+| The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
+| Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam |
+| Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/neo`, `/api/sbdb`, `/api/fireball` |
+| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) + [missions-data.js](assets/missions-data.js) | [missions.css](assets/missions.css) | bundled dataset |
+| Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
+| Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
+| Observatory | [observatory.html](observatory.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
+| The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js) | [sky.css](assets/sky.css) | d3-celestial (CDN) |
+| Telescope | [telescope.html](telescope.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
+| Library | [library.html](library.html) | *(shell only)* | [library.css](assets/library.css) | — |
+| · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js) | library.css | `data/astronomy-events.json` |
+| · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js) | library.css | `data/messier.json` |
+| · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js) | library.css | `data/glossary.json` |
+| · Guides | [guides.html](guides.html) | *(static)* | library.css | — |
+| Capture (admin) | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
+| Admin | [admin.html](admin.html) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/delete APIs |
+| Help / Sources / Privacy / Terms | `help/sources/privacy/terms.html` | *(static)* | library.css | — |
+| 404 | [404.html](404.html) | *(static)* | — | — |
+| Eyepiece Tool | [eyepiece-tool.html](eyepiece-tool.html) | *(self-contained)* | — | — |
+
+---
+
+## 3. Directory tree
+
+```text
+AstroLAB/
+├─ *.html                     # one file per page (see table above)
+├─ manifest.json              # PWA manifest (app icons, shortcuts)
+├─ robots.txt
+├─ wrangler.toml              # Pages project + R2 binding
+├─ package.json               # `npm run lint` (ESLint via npx — no install)
+├─ eslint.config.mjs          # flat config: browser=script, server=module
+│
+├─ assets/                    # all page CSS + JS
+│   ├─ astro-shell.js         # ← shared: topbar, nav, footer (every page)
+│   ├─ astro.css              # ← shared: shell layout + brand theme vars
+│   └─ <page>.{js,css}        # per-page modules
+│
+├─ brand/                     # logo kit: favicons, app icons, wordmark, logos
+│
+├─ data/                      # static datasets (served as-is)
+│   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
+│   ├─ messier.json           # Messier catalog
+│   ├─ glossary.json          # astronomy terms
+│   └─ observatory.json       # observatory page seed data
+│
+├─ functions/                 # Cloudflare Pages Functions (server-side)
+│   ├─ api/
+│   │   ├─ launches.js        # LL2 launch-cache reader (R2)
+│   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
+│   │   ├─ neo.js sbdb.js fireball.js   # NASA/JPL proxies (Impacts)
+│   │   ├─ ical.js            # In-The-Sky.org calendar proxy (Record)
+│   │   ├─ captures.js        # Observatory manifest (R2)
+│   │   ├─ upload.js update.js delete.js storage.js   # admin (passphrase)
+│   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
+│   ├─ media/[[path]].js      # streams Observatory media from R2
+│   └─ lib/cities.js          # GeoNames city lookup (geolocation)
+│
+├─ lib/
+│   └─ exif.mjs               # EXIF parser (shared module)
+│
+├─ bridge/                    # LOCAL telescope bridge (runs on my machine,
+│   ├─ astrolab-bridge.js     #   not deployed) — relays mount commands
+│   └─ README.md
+│
+└─ tools/                     # LOCAL dev/ops scripts (not deployed)
+    ├─ nexlab-watch.js
+    └─ README.md
+```
+
+---
+
+## 4. Server-side surface (Pages Functions)
+
+| Route | Method | Auth | Purpose |
+| ----- | ------ | ---- | ------- |
+| `/api/launches` | GET | — | Read upcoming/recent launches from R2 cache |
+| `/api/launches-seed` | POST | `x-seed-token` | Rebuild the launch cache (bypasses LL2 rate limit) |
+| `/api/neo` `/api/sbdb` `/api/fireball` | GET | — | NASA/JPL proxies for the Impacts page |
+| `/api/ical` | GET | — | Annual celestial-event calendar proxy |
+| `/api/captures` | GET | — | Observatory media manifest |
+| `/media/*` | GET | — | Stream a media object from R2 |
+| `/api/upload` `/api/update` `/api/delete` `/api/storage` | POST/GET | passphrase | Observatory admin |
+| `/api/mpu-create` `/api/mpu-part` `/api/mpu-complete` | POST/PUT | passphrase | Large-file multipart upload |
+
+**Bindings:** `MEDIA` (R2 bucket `astrolab`). Secrets are set in the Pages
+dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
+optional `LL2_TOKEN`).
+
+---
+
+## 5. Conventions
+
+- **Shared shell:** never hand-roll a topbar/footer — `astro-shell.js` injects
+  them and highlights the current tab via the page's `key`.
+- **One script per page:** page logic lives in `assets/<page>.js` as an IIFE;
+  shared helpers are the exception, not the rule.
+- **Library sub-pages** share `library.css`.
+- **`bridge/` and `tools/`** run locally and are *not* part of the deployed
+  site (they're listed here for completeness).
+- **Lint before committing JS:** `npm run lint` (config in
+  [eslint.config.mjs](eslint.config.mjs)) flags unused vars / dead code.
