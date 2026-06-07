@@ -19,3 +19,7 @@ node_modules/
 # Claude Code runtime scheduler state
 .claude/scheduled_tasks.lock
 .claude/scheduled_tasks.json
+
+# Removed legacy/dev files — keep them from being re-added to the deploy
+*.code-workspace
+astrolab.doc
