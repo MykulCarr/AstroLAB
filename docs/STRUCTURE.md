@@ -132,11 +132,16 @@ AstroLAB/
 │   └─ exif.mjs               # EXIF parser (shared module)
 │
 ├─ bridge/                    # LOCAL telescope bridge — relays mount commands
-│   └─ astrolab-bridge.js     #   (runs on my machine; path 404'd via _redirects)
+│   └─ astrolab-bridge.js     #   (runs on my machine; /bridge/* 404'd by middleware)
 │
-└─ tools/                     # LOCAL dev/ops scripts (path 404'd via _redirects)
-    └─ nexlab-watch.js
+└─ tools/                     # LOCAL dev/ops scripts (/tools/* 404'd by middleware)
+    ├─ nexlab-watch.js
+    └─ hooks/pre-commit       # warns when code changes w/o a docs/ update
 ```
+
+Root config also includes `.gitattributes` (forces LF on `tools/hooks/*` so the
+hook runs under Git for Windows) and `CLAUDE.md` (working rules — note: this one
+*is* publicly served, by choice; it holds no secret values).
 
 > **Not publicly served:** `wrangler pages deploy .` uploads the whole root and
 > Pages serves every static file (dotfiles included), and `_redirects` can't
@@ -177,3 +182,7 @@ optional `LL2_TOKEN`).
   site (they're listed here for completeness).
 - **Lint before committing JS:** `npm run lint` (config in
   [eslint.config.mjs](eslint.config.mjs)) flags unused vars / dead code.
+- **Docs are source of truth:** update the summaries in this `docs/` folder in
+  the same commit as any major change (rule in [`/CLAUDE.md`](../CLAUDE.md)). A
+  `tools/hooks/pre-commit` hook warns if code is committed without a doc update —
+  install once with `git config core.hooksPath tools/hooks`.

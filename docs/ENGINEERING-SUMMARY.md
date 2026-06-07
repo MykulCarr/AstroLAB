@@ -98,3 +98,7 @@ Summary of auth tiers:
   top bar/footer — `astro-shell.js` owns them and highlights the active tab.
 - **Secrets** (upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`, optional
   `LL2_TOKEN`) are set in the Pages dashboard / `wrangler`, never committed.
+- **Docs stay in sync:** these summaries are source of truth (rule in
+  [`/CLAUDE.md`](../CLAUDE.md)). A `tools/hooks/pre-commit` hook (enable with
+  `git config core.hooksPath tools/hooks`) warns when code is committed without a
+  `docs/` update; `.gitattributes` keeps the hook LF for Git-for-Windows.

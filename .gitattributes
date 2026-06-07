@@ -1,0 +1,2 @@
+# Keep shell hooks LF so they run under Git for Windows' bundled sh.
+tools/hooks/* text eol=lf

@@ -1,0 +1,29 @@
+#!/bin/sh
+# AstroLAB pre-commit — nudge to keep the source-of-truth docs in sync.
+# Non-blocking: warns when site code changes but no docs/ file is staged.
+# Docs of record: docs/EXECUTIVE-SUMMARY.md, docs/ENGINEERING-SUMMARY.md,
+# docs/STRUCTURE.md  (rule: /CLAUDE.md).  Bypass with `git commit --no-verify`.
+#
+# Installed via:  git config core.hooksPath tools/hooks
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# Site code / config that, when changed, usually implies a doc may need updating.
+code=$(printf '%s\n' "$staged" \
+  | grep -E '\.(js|mjs|css|html)$|^functions/|^wrangler\.toml$|^manifest\.json$' \
+  | grep -v '^docs/')
+
+# Any doc staged?
+docs=$(printf '%s\n' "$staged" | grep -E '^docs/')
+
+if [ -n "$code" ] && [ -z "$docs" ]; then
+  printf '\n\033[33m⚠  AstroLAB: code changed but no docs/ file is staged.\033[0m\n'
+  printf '   If this is a major update (new/changed page, route, data source,\n'
+  printf '   caching, auth, binding, or tooling), update the matching doc:\n'
+  printf '     - docs/EXECUTIVE-SUMMARY.md    what it is / what each section does\n'
+  printf '     - docs/ENGINEERING-SUMMARY.md  how it works\n'
+  printf '     - docs/STRUCTURE.md            file/route map\n'
+  printf '   See /CLAUDE.md. This is a reminder — the commit will proceed.\n\n'
+fi
+
+exit 0
