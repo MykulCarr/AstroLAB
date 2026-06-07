@@ -27,7 +27,6 @@
   // ---- utilities ----
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
   const escapeHtml = (str) => { const d = document.createElement("div"); d.textContent = str; return d.innerHTML; };
-  const setMeta = (el, text) => { if (el) el.textContent = text; };
 
   function formatTimezoneDisplay(tz) {
     const zone = String(tz || "UTC");

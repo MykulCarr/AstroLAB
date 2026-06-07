@@ -175,7 +175,6 @@
     const total = STUDIES.length;
     const active = STUDIES.filter((s) => s.status === "active").length;
     const future = STUDIES.filter((s) => s.status !== "active").length;
-    const insts = new Set(STUDIES.map((s) => s.host)).size;
     statsHost.innerHTML = [
       [total, "Programs"],
       [active, "Observing now"],

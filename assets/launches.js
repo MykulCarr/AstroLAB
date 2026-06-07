@@ -93,7 +93,6 @@
 
   /* ---------- state ---------- */
   const CHUNK = 15;
-  const FILTER_KEYS = ["status", "provider", "agency", "country", "authority", "orbit", "type"];
   const state = {
     tab: "upcoming",
     data: { upcoming: null, recent: null },
