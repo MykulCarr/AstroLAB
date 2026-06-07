@@ -1,0 +1,63 @@
+# AstroLAB — Executive Summary
+
+> **Source-of-truth doc.** Plain-language overview of *what AstroLAB is and what
+> each part does*. For *how it's built*, see [ENGINEERING-SUMMARY.md](ENGINEERING-SUMMARY.md);
+> for the file map, see [STRUCTURE.md](STRUCTURE.md). Keep this current — see the
+> update rule in [`/CLAUDE.md`](../CLAUDE.md).
+
+## What it is
+
+AstroLAB is a **personal astronomy dashboard and observatory journal** — one
+private site that answers "what's happening in the sky and in space right now,
+what can I see tonight, and what have I captured through my own telescope." It
+pulls live data from public space agencies and pairs it with a growing gallery
+of the owner's own astrophotography.
+
+- **Audience:** one person (the owner) — a hobbyist astronomer. It's tuned for
+  personal use, not a public product.
+- **Promise:** open it any night and get a clear picture of current space
+  conditions, upcoming events, and a home for everything captured through the scope.
+- **Where it lives:** a fast static website on Cloudflare (no app to install;
+  works on phone and desktop, installable as a PWA).
+
+## The three pillars
+
+1. **The wider cosmos (live feeds)** — real-time conditions and events from
+   official sources: solar/space weather, near-Earth objects, active missions,
+   rocket launches, and the world's major research programs.
+2. **My observatory (personal tools)** — plan and record personal observing:
+   a star map, a telescope console, and a gallery of captured images.
+3. **The library (reference)** — the month's celestial calendar, the Messier
+   catalog, a glossary, and how-to guides.
+
+## What each section does (in plain terms)
+
+| Section | What it gives the owner |
+| ------- | ----------------------- |
+| **The Record** (home) | Tonight-and-beyond snapshot: latest space headlines, upcoming launches, and this year's celestial calendar. |
+| **Space Weather** | Current Sun activity — storm scales, a live rotatable solar disk, a recent-activity time-lapse, flare watch, and an aurora outlook (polar maps + Arctic cams) telling you if auroras are likely. |
+| **Impacts** | Near-Earth objects and close approaches, plus recorded fireballs/bolides — what's passing by and what's hit the atmosphere. |
+| **Missions** | A map of active and planned space missions across the solar system. |
+| **Launches** | Upcoming and recent rocket launches with site, operator, agency, and purpose — always fast because it's served from a cache. |
+| **Currents** | A curated directory of the world's ongoing astronomical research programs and instruments, filterable by theme and status. |
+| **Observatory** | The owner's own captured images — a browsable gallery with a private upload/admin flow. |
+| **The Sky** | An interactive horizon-to-horizon star map to find and orient to any object, visible now or not. |
+| **Telescope** | A control console that talks to the owner's physical mount (via a small program running on their own computer). |
+| **Library** | Reference hub → This Month (calendar), Messier catalog, Glossary, Guides. |
+
+## Why it's built the way it is
+
+- **Personal-first:** because it serves one person, data can be aggressively
+  cached and tailored rather than generalized.
+- **Resilient to rate limits:** key live feeds (e.g. launches) are cached so the
+  site stays fast and never breaks when an upstream API throttles requests.
+- **Low-cost & low-maintenance:** static hosting + serverless functions means
+  near-zero running cost and nothing to patch or keep online manually.
+- **Owns its data:** captured images and their details live in the owner's own
+  cloud storage, not a third-party gallery service.
+
+## Status
+
+Feature-complete and deployed. The only open items are real-hardware tests of the
+telescope mount and the phone-capture upload flow. (See the project memory for
+live status.)

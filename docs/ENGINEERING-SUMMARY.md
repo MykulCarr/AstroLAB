@@ -1,0 +1,100 @@
+# AstroLAB — Engineering Summary
+
+> **Source-of-truth doc.** *How AstroLAB works* — architecture, data flow, and
+> the behaviour of each function. For the file/route map see
+> [STRUCTURE.md](STRUCTURE.md); for the plain-language overview see
+> [EXECUTIVE-SUMMARY.md](EXECUTIVE-SUMMARY.md). Keep current — see the update rule
+> in [`/CLAUDE.md`](../CLAUDE.md).
+
+## Architecture at a glance
+
+```text
+            ┌──────────────── Cloudflare Pages ────────────────┐
+ Browser ──▶│  Static assets (HTML/CSS/JS, served from root)   │
+            │  Pages Functions  (functions/**  →  /api/*, …)   │──▶ R2 (MEDIA)
+            └───────────────────────┬──────────────────────────┘
+                                    │ server-side fetch (hides keys, caches)
+        ┌───────────────────────────┼───────────────────────────────┐
+   NOAA SWPC / Helioviewer / OVATION   NASA-JPL (NEO/SBDB/CNEOS)   The Space Devs
+   In-The-Sky.org iCal                 Spaceflight News API        (Launch Library 2)
+```
+
+- **No framework, no build.** Each page is a static `.html` that loads one
+  page-specific IIFE from `assets/`. The shared top bar/footer/nav is injected at
+  runtime by [`assets/astro-shell.js`](../assets/astro-shell.js); the brand theme
+  lives in [`assets/astro.css`](../assets/astro.css).
+- **Server logic = Cloudflare Pages Functions** under `functions/` (file-based
+  routing). They proxy third-party APIs (to hide keys and add caching/CORS),
+  back the Observatory media flow, and serve the launch cache.
+- **Storage = one R2 bucket** (`astrolab`, bound as `MEDIA`): Observatory media
+  + `captures.json` manifest, and the launch cache at `cache/launches-*.json`.
+- **Deploy = direct upload:** `wrangler pages deploy . --project-name astrolab
+  --branch main`. No CI build step; `pages_build_output_dir = "."` means the repo
+  root *is* the site.
+
+## How each feature works
+
+| Feature | Client | Server / data | Notes |
+| ------- | ------ | ------------- | ----- |
+| **The Record** | inline JS in `index.html` | Spaceflight News API (headlines), `/api/ical` (calendar), `data/astronomy-events.json` | Calendar proxied to dodge CORS; events JSON is a static fallback dataset. |
+| **Space Weather** | `assets/spaceweather.js` | NOAA SWPC (indices/flares), Helioviewer `takeScreenshot` (solar disk + 16-frame time-lapse), NOAA OVATION (aurora ovals), Sodankylä all-sky still | Solar disk is drag-rotatable; aurora shows N+S polar ovals plus 3 Arctic cams. Render is wrapped defensively so one failing panel doesn't abort the others. |
+| **Impacts** | `assets/impacts.js` | `/api/neo`, `/api/sbdb`, `/api/fireball` | NEO close-approach list + orbit map (re-rendered geometry on a fixed viewBox so zoom keeps crisp strokes); SBDB for orbital elements; CNEOS for fireballs. |
+| **Missions** | `assets/missions.js` + `assets/missions-data.js` | bundled dataset | Static curated data; no API. |
+| **Launches** | `assets/launches.js` | `/api/launches` → R2 cache | Two scopes (upcoming/recent), chunked rendering, client-side sort/filter. Never calls LL2 directly (see caching below). |
+| **Currents** | `assets/currents.js` | bundled `STUDIES` list | Curated research programs; filter chips by theme + status (active/commish/building). |
+| **Observatory** | `assets/observatory.js` | `/api/captures`, `/media/*` | Reads the manifest, streams media from R2; lightbox gallery. |
+| **The Sky** | `assets/sky.js` | d3-celestial (CDN) | Interactive all-sky map; geolocation via `functions/lib/cities.js`. |
+| **Telescope** | `assets/telescope.js` | local **bridge** (`bridge/astrolab-bridge.js`) | Talks to a Node program on the owner's machine that relays mount commands; a status badge in the top bar polls reachability. |
+| **Library** | static + `thismonth/messier/glossary.js` | `data/*.json` | This Month → events JSON; Messier → `messier.json`; Glossary → `glossary.json`. |
+
+## Caching strategy (the load-bearing bit)
+
+The Space Devs **Launch Library 2** free tier is rate-limited **per IP**, and
+Cloudflare's shared egress IP is persistently throttled (HTTP 429). So the
+Launches page **never** hits LL2 at request time:
+
+1. `functions/api/launches.js` serves launches from R2 (`cache/launches-*.json`).
+2. `functions/api/launches-seed.js` (POST, token-gated via `x-seed-token` →
+   `SEED_TOKEN`/`ADMIN_TOKEN`) rebuilds the cache. An external routine re-seeds
+   roughly every 6 h. An optional `LL2_TOKEN` adds an auth header if ever set.
+
+This keeps the page instant and immune to upstream throttling.
+
+## Server-side surface
+
+See the route table in [STRUCTURE.md](STRUCTURE.md#4-server-side-surface-pages-functions).
+Summary of auth tiers:
+
+- **Open proxies:** `/api/neo`, `/api/sbdb`, `/api/fireball`, `/api/ical`,
+  `/api/launches`, `/api/captures`, `/media/*`.
+- **Passphrase-gated (admin):** `/api/upload`, `/api/update`, `/api/delete`,
+  `/api/storage`, and the multipart trio `/api/mpu-{create,part,complete}`.
+- **Token-gated:** `/api/launches-seed`.
+- **Path-hiding middleware:** `functions/{docs,bridge,tools}/_middleware.js`
+  return 404 for those subtrees (see below).
+
+## Important behaviours & gotchas
+
+- **Everything in the root is public — including dotfiles.** Pages serves the
+  whole deploy directory (`/.gitignore` is publicly readable). `_redirects`
+  **cannot** 404 a file that exists (404 isn't a valid redirect status). To hide
+  local-only paths (`/docs`, `/bridge`, `/tools`) we use a Pages Function
+  (`_middleware.js`), which runs *before* static serving and returns a 404.
+- **`bridge/` and `tools/` run on the owner's machine**, not on Cloudflare —
+  they're in the repo for convenience and 404'd from the live site.
+- **No `node_modules` in the project.** Linting runs via `npx` (`npm run lint`)
+  so a direct upload never sweeps up a dependency tree.
+- **Defensive rendering:** space-weather panels load independently; wrap new
+  panels in try/catch so one upstream outage can't blank the page.
+- **Clean URLs:** Pages 308-redirects `/page.html` → `/page`.
+
+## Tooling & conventions
+
+- **Lint:** `npm run lint` / `npm run lint:fix` — ESLint 9 flat config
+  ([`/eslint.config.mjs`](../eslint.config.mjs)); browser scripts lint as
+  `script`, Functions/tools as `module`. Rules: `no-unused-vars`,
+  `no-unreachable`. Run before committing JS.
+- **One IIFE per page**; shared helpers are the exception. Never hand-roll the
+  top bar/footer — `astro-shell.js` owns them and highlights the active tab.
+- **Secrets** (upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`, optional
+  `LL2_TOKEN`) are set in the Pages dashboard / `wrangler`, never committed.
