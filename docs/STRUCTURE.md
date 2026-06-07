@@ -96,9 +96,8 @@ AstroLAB/
 ├─ wrangler.toml              # Pages project + R2 binding
 ├─ package.json               # `npm run lint` (ESLint via npx — no install)
 ├─ eslint.config.mjs          # flat config: browser=script, server=module
-├─ _redirects                 # 404-tombstones /docs /bridge /tools (not public)
 │
-├─ docs/                      # human docs — 404'd via _redirects, not served
+├─ docs/                      # human docs — 404'd by a Function, not served
 │   ├─ STRUCTURE.md           # ← this file
 │   ├─ bridge.md              # how to run the local telescope bridge
 │   └─ tools.md               # local dev/ops scripts
@@ -126,7 +125,8 @@ AstroLAB/
 │   │   ├─ upload.js update.js delete.js storage.js   # admin (passphrase)
 │   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
 │   ├─ media/[[path]].js      # streams Observatory media from R2
-│   └─ lib/cities.js          # GeoNames city lookup (geolocation)
+│   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
+│   └─ {docs,bridge,tools}/_middleware.js  # 404 these subtrees (hide from public)
 │
 ├─ lib/
 │   └─ exif.mjs               # EXIF parser (shared module)
@@ -138,11 +138,12 @@ AstroLAB/
     └─ nexlab-watch.js
 ```
 
-> **Not publicly served:** although `wrangler pages deploy .` uploads the whole
-> root (Pages serves dotfiles too), the `_redirects` file returns 404 for
-> `/docs/*`, `/bridge/*`, and `/tools/*`, so the docs and local-only code aren't
-> reachable on the live site. Docs live here for the repo; bridge/tools code
-> stays co-located with nothing public.
+> **Not publicly served:** `wrangler pages deploy .` uploads the whole root and
+> Pages serves every static file (dotfiles included), and `_redirects` can't
+> 404 a file that exists. So a tiny `_middleware.js` Function in
+> `functions/{docs,bridge,tools}/` returns 404 for those subtrees — Functions
+> run before static serving, so the docs and local-only bridge/tools code stay
+> in the repo but are unreachable on the live site.
 
 ---
 

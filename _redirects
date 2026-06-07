@@ -1,5 +1,0 @@
-# Tombstone dev/local-only paths so they aren't publicly served by Pages.
-# (Pages serves everything in the deploy root, incl. dotfiles, so we 404 these.)
-/docs/*    /404.html  404
-/bridge/*  /404.html  404
-/tools/*   /404.html  404
