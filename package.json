@@ -1,0 +1,10 @@
+{
+  "name": "astrolab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AstroLAB — a personal observatory & sky guide (static site on Cloudflare Pages).",
+  "scripts": {
+    "lint": "npx --yes eslint@9 .",
+    "lint:fix": "npx --yes eslint@9 . --fix"
+  }
+}
