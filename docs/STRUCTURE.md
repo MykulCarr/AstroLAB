@@ -96,6 +96,12 @@ AstroLAB/
 ├─ wrangler.toml              # Pages project + R2 binding
 ├─ package.json               # `npm run lint` (ESLint via npx — no install)
 ├─ eslint.config.mjs          # flat config: browser=script, server=module
+├─ _redirects                 # 404-tombstones /docs /bridge /tools (not public)
+│
+├─ docs/                      # human docs — 404'd via _redirects, not served
+│   ├─ STRUCTURE.md           # ← this file
+│   ├─ bridge.md              # how to run the local telescope bridge
+│   └─ tools.md               # local dev/ops scripts
 │
 ├─ assets/                    # all page CSS + JS
 │   ├─ astro-shell.js         # ← shared: topbar, nav, footer (every page)
@@ -125,14 +131,18 @@ AstroLAB/
 ├─ lib/
 │   └─ exif.mjs               # EXIF parser (shared module)
 │
-├─ bridge/                    # LOCAL telescope bridge (runs on my machine,
-│   ├─ astrolab-bridge.js     #   not deployed) — relays mount commands
-│   └─ README.md
+├─ bridge/                    # LOCAL telescope bridge — relays mount commands
+│   └─ astrolab-bridge.js     #   (runs on my machine; path 404'd via _redirects)
 │
-└─ tools/                     # LOCAL dev/ops scripts (not deployed)
-    ├─ nexlab-watch.js
-    └─ README.md
+└─ tools/                     # LOCAL dev/ops scripts (path 404'd via _redirects)
+    └─ nexlab-watch.js
 ```
+
+> **Not publicly served:** although `wrangler pages deploy .` uploads the whole
+> root (Pages serves dotfiles too), the `_redirects` file returns 404 for
+> `/docs/*`, `/bridge/*`, and `/tools/*`, so the docs and local-only code aren't
+> reachable on the live site. Docs live here for the repo; bridge/tools code
+> stays co-located with nothing public.
 
 ---
 
