@@ -26,7 +26,7 @@
           <span class="tel-statusbadge-text" id="telStatusBadgeText">Bridge offline</span>
         </span>
       </div>
-      <p class="tel-intro">Operator console for your NexStar mount. Drive it through the local bridge running on the computer connected to the scope's WiFi.</p>
+      <p class="tel-intro">Operator console for your NexStar mount. Drive it through the local bridge running on a computer on the same Wi-Fi as your mount.</p>
       <button id="telEyepieceOpen" class="tel-tool-btn" type="button">
         🔭 Eyepiece, Barlow &amp; Filter Tool
         <span class="tel-tool-sub">Pick the right gear for tonight's target</span>
@@ -42,11 +42,11 @@
 
     <div class="tel-offline" id="telOffline">
       <h3>Bridge not connected</h3>
-      To control the mount, run the AstroLAB bridge on the computer joined to your telescope's WiFi:
+      To control the mount, run the AstroLAB bridge on a computer on the same Wi-Fi as your mount:
       <ol>
         <li>Install <a href="https://nodejs.org" target="_blank" rel="noopener" style="color:var(--accent-2)">Node.js</a> (one-time).</li>
         <li>Grab <code>bridge/astrolab-bridge.js</code> from the project.</li>
-        <li>Run <code>node astrolab-bridge.js</code> (or <code>--sim</code> to try it with no hardware).</li>
+        <li>Run <code>node astrolab-bridge.js</code> — it finds the mount automatically (or <code>--sim</code> to try it with no hardware).</li>
         <li>Click <b>Connect</b> above (default <code>http://localhost:8765</code>).</li>
       </ol>
     </div>
@@ -145,7 +145,7 @@
 
         <h3>Getting connected</h3>
         <ol>
-          <li>On the scope's computer, run the bridge: <code>node astrolab-bridge.js</code> (add <code>--sim</code> to try it with no hardware). Full setup is in <code>bridge/README.md</code>.</li>
+          <li>On a computer on the same Wi-Fi as your mount, run the bridge: <code>node astrolab-bridge.js</code> — it finds the mount automatically (add <code>--sim</code> to try it with no hardware). Full setup is in <code>docs/bridge.md</code>.</li>
           <li>Put the bridge's address in the box at the top (default <code>http://localhost:8765</code>) and click <b>Connect</b>.</li>
           <li>The status dot shows the state: <b>grey</b> = not connected, <b>green</b> = talking to the mount, <b>blue</b> = simulator, <b>red</b> = can't reach the bridge (or the bridge can't reach the mount).</li>
         </ol>

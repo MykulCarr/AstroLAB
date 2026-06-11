@@ -2,8 +2,9 @@
 
 A tiny, zero-dependency Node script that lets the AstroLAB website drive your
 Celestron NexStar mount. The browser can't talk to the mount directly (no raw
-TCP), so this bridge runs on the computer connected to the scope's WiFi and
-relays commands.
+TCP), so this bridge runs on a computer on the same network as the mount and
+relays commands. By default it **finds the mount on your Wi-Fi automatically** —
+no IP to look up.
 
 ```
 Browser (AstroLAB Telescope page)
@@ -27,28 +28,42 @@ Then open the **Telescope** page on AstroLAB and click **Connect**
 and slew — handy for learning the controls.
 
 ## Run it for real
+
 1. **Power on and align** the mount first (SkyAlign on the hand controller, or
    the SkyPortal app). The bridge sends GoTo/slew — it does **not** align.
-2. Connect the bridge computer to the mount:
-   - **SkyPortal AP mode:** join the `Celestron-####` WiFi. The module is
-     usually reachable at `1.2.3.4:2000`.
-   - **Station mode** (module joined to your home WiFi): find the module's IP
-     on your network and set `MOUNT_HOST` to it. This is nicer because the
-     computer keeps its internet connection.
-3. Start the bridge:
-   ```
+2. **Put the mount on your Wi-Fi.** In the SkyPortal app, set the WiFi module to
+   *join your home network* ("connect to existing network" / Station mode), and
+   make sure this computer is on that same Wi-Fi. This keeps the computer's
+   internet on, so the AstroLAB site still loads while you observe.
+3. **Run the bridge — it finds the mount for you:**
+
+   ```sh
    node astrolab-bridge.js
-   # or point it explicitly:
-   MOUNT_HOST=1.2.3.4 MOUNT_PORT=2000 node astrolab-bridge.js
    ```
-   (Windows PowerShell: `$env:MOUNT_HOST="1.2.3.4"; node astrolab-bridge.js`)
-4. Open the **Telescope** page and **Connect**.
+
+   It scans your network, connects, and remembers the mount for next time. No IP
+   to look up.
+4. Open the **Telescope** page and **Connect** (default `http://localhost:8765`).
+
+### If it can't find the mount
+
+- Confirm the mount is powered on and on the **same Wi-Fi** as this computer.
+- Pin the IP yourself to skip discovery (PowerShell):
+
+  ```powershell
+  $env:MOUNT_HOST="192.168.1.42"; node astrolab-bridge.js
+  ```
+
+- Prefer the mount's own **Direct-Connect / AP** network instead (it broadcasts
+  a `Celestron-####` Wi-Fi; this computer then has no internet)? Join that
+  network and use the AP default: `$env:MOUNT_HOST="1.2.3.4"; node astrolab-bridge.js`.
 
 ## Config (environment variables)
+
 | Var | Default | Meaning |
-|-----|---------|---------|
+| --- | ------- | ------- |
 | `PORT` | `8765` | Bridge HTTP port (must match the URL on the Telescope page) |
-| `MOUNT_HOST` | `1.2.3.4` | Mount TCP host / IP |
+| `MOUNT_HOST` | `auto` | Mount IP — or `auto` to discover it on your network |
 | `MOUNT_PORT` | `2000` | Mount TCP port |
 
 ## Safety

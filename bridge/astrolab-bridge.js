@@ -11,16 +11,24 @@
 
    Config via env:
      PORT        bridge HTTP port           (default 8765)
-     MOUNT_HOST  mount TCP host             (default 1.2.3.4 — SkyPortal AP)
+     MOUNT_HOST  mount TCP host             (default "auto" — find it on your WiFi)
      MOUNT_PORT  mount TCP port             (default 2000)
+
+   By default the bridge auto-discovers the mount on your local network, so
+   keep the mount and this computer on the same Wi-Fi (Station mode) and just
+   run it. Set MOUNT_HOST to pin a specific IP, or to 1.2.3.4 for the mount's
+   own Direct-Connect/AP network.
    ============================================================ */
 "use strict";
 const http = require("http");
 const net = require("net");
+const os = require("os");
+const fs = require("fs");
+const path = require("path");
 
 const CFG = {
   port: Number(process.env.PORT || 8765),
-  mountHost: process.env.MOUNT_HOST || "1.2.3.4",
+  mountHost: process.env.MOUNT_HOST || "auto",
   mountPort: Number(process.env.MOUNT_PORT || 2000),
   sim: process.env.SIM === "1" || process.argv.includes("--sim")
 };
@@ -87,7 +95,8 @@ class TcpMount {
   }
   connect() {
     return new Promise((resolve, reject) => {
-      this.sock = net.createConnection({ host: this.host, port: this.port }, () => { this.connected = true; resolve(); });
+      this.sock = net.createConnection({ host: this.host, port: this.port }, () => { this.connected = true; this.sock.setTimeout(0); resolve(); });
+      this.sock.setTimeout(6000, () => this.sock.destroy(new Error("timed out"))); // fail fast if unreachable
       this.sock.on("error", (e) => { this.connected = false; reject(e); });
       this.sock.on("close", () => { this.connected = false; });
     });
@@ -146,9 +155,74 @@ class TcpMount {
 }
 
 /* ============================================================
+   Auto-discovery (Option B — mount on the same Wi-Fi as this PC).
+   Scans the local network for a device that answers the NexStar
+   echo on the mount port, so you never have to find its IP.
+   ============================================================ */
+const CACHE_FILE = path.join(os.tmpdir(), "astrolab-mount.json");
+const readCache = () => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, "utf8")).host || null; } catch { return null; } };
+const writeCache = (host) => { try { fs.writeFileSync(CACHE_FILE, JSON.stringify({ host, at: Date.now() })); } catch {} };
+
+// /24 prefixes for every non-internal IPv4 interface on this machine.
+function localSubnets() {
+  const bases = new Set();
+  for (const list of Object.values(os.networkInterfaces())) {
+    for (const ni of list || []) {
+      if (ni.family === "IPv4" && !ni.internal) bases.add(ni.address.split(".").slice(0, 3).join(".") + ".");
+    }
+  }
+  return [...bases];
+}
+
+// True if host:port answers the NexStar echo: send 'K'+byte, expect byte+'#'.
+function speaksNexstar(host, port, timeout = 600) {
+  return new Promise((resolve) => {
+    const sock = net.createConnection({ host, port });
+    let acc = Buffer.alloc(0), done = false;
+    const finish = (ok) => { if (done) return; done = true; sock.destroy(); resolve(ok); };
+    sock.setTimeout(timeout);
+    sock.on("timeout", () => finish(false));
+    sock.on("error", () => finish(false));
+    sock.on("connect", () => sock.write(Buffer.from([0x4b, 0x5a]))); // 'K','Z'
+    sock.on("data", (d) => { acc = Buffer.concat([acc, d]); if (acc.includes(0x23)) finish(acc[0] === 0x5a); });
+  });
+}
+
+// Probe every local /24 in parallel; resolve the first mount IP, or null.
+function discoverMount(port) {
+  const hosts = [];
+  for (const base of localSubnets()) for (let i = 1; i <= 254; i++) hosts.push(base + i);
+  if (!hosts.length) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    let remaining = hosts.length, found = false;
+    for (const h of hosts) speaksNexstar(h, port).then((ok) => {
+      if (ok && !found) { found = true; resolve(h); }
+      if (--remaining === 0 && !found) resolve(null);
+    });
+  });
+}
+
+// Pick the mount host: explicit env > last-known > network scan > AP fallback.
+async function resolveMountHost(port) {
+  const env = process.env.MOUNT_HOST;
+  if (env && env !== "auto") return env;
+  const cached = readCache();
+  if (cached) {
+    process.stdout.write(`Checking last-known mount at ${cached}… `);
+    if (await speaksNexstar(cached, port)) { console.log("still there."); return cached; }
+    console.log("moved.");
+  }
+  process.stdout.write("Looking for your mount on the network… ");
+  const found = await discoverMount(port);
+  if (found) { console.log(`found at ${found}.`); return found; }
+  console.log("not found.");
+  return "1.2.3.4"; // last resort: the mount's own Direct-Connect/AP network
+}
+
+/* ============================================================
    HTTP server
    ============================================================ */
-const mount = CFG.sim ? new SimMount() : new TcpMount(CFG.mountHost, CFG.mountPort);
+let mount = CFG.sim ? new SimMount() : null;
 
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -181,12 +255,19 @@ const server = http.createServer(async (req, res) => {
 
 (async () => {
   if (!CFG.sim) {
-    process.stdout.write(`Connecting to mount at ${CFG.mountHost}:${CFG.mountPort}… `);
-    try { await mount.connect(); console.log("connected."); }
-    catch (e) { console.log(`FAILED (${e.message}).`); console.log("The bridge will keep running; check MOUNT_HOST/MOUNT_PORT and that you're on the mount's WiFi."); }
+    const host = await resolveMountHost(CFG.mountPort);
+    mount = new TcpMount(host, CFG.mountPort);
+    process.stdout.write(`Connecting to ${host}:${CFG.mountPort}… `);
+    try { await mount.connect(); console.log("connected."); writeCache(host); }
+    catch (e) {
+      console.log(`FAILED (${e.message}).`);
+      console.log("  • Power on the mount and set its Wi-Fi to join your home network");
+      console.log("    (the same Wi-Fi as this computer), then reload the Telescope page.");
+      console.log('  • Or pin the IP yourself:  $env:MOUNT_HOST="192.168.1.42"; node astrolab-bridge.js');
+    }
   }
   server.listen(CFG.port, "127.0.0.1", () => {
-    console.log(`\n🔭 AstroLAB bridge running — ${CFG.sim ? "SIMULATOR" : "mount " + CFG.mountHost + ":" + CFG.mountPort}`);
+    console.log(`\n🔭 AstroLAB bridge running — ${CFG.sim ? "SIMULATOR" : "mount " + mount.host + ":" + mount.port}`);
     console.log(`   Local API: http://localhost:${CFG.port}`);
     console.log(`   Open the Telescope page on AstroLAB and connect to that URL.\n`);
   });
