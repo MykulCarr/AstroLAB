@@ -164,41 +164,49 @@ const readCache = () => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, "u
 const writeCache = (host) => { try { fs.writeFileSync(CACHE_FILE, JSON.stringify({ host, at: Date.now() })); } catch {} };
 
 // /24 prefixes for every non-internal IPv4 interface on this machine.
+// (Node reports `family` as "IPv4" on most builds but the number 4 on some —
+// accept both so discovery doesn't silently scan nothing.)
 function localSubnets() {
   const bases = new Set();
   for (const list of Object.values(os.networkInterfaces())) {
     for (const ni of list || []) {
-      if (ni.family === "IPv4" && !ni.internal) bases.add(ni.address.split(".").slice(0, 3).join(".") + ".");
+      if ((ni.family === "IPv4" || ni.family === 4) && !ni.internal) {
+        bases.add(ni.address.split(".").slice(0, 3).join(".") + ".");
+      }
     }
   }
   return [...bases];
 }
 
-// True if host:port answers the NexStar echo: send 'K'+byte, expect byte+'#'.
-function speaksNexstar(host, port, timeout = 600) {
+// Classify host:port — "mount" (answered the NexStar echo 'K'+b -> b+'#'),
+// "open" (accepted the connection but didn't answer), or null (no connection).
+function probeMount(host, port, timeout = 700) {
   return new Promise((resolve) => {
     const sock = net.createConnection({ host, port });
-    let acc = Buffer.alloc(0), done = false;
-    const finish = (ok) => { if (done) return; done = true; sock.destroy(); resolve(ok); };
+    let acc = Buffer.alloc(0), done = false, opened = false;
+    const finish = (r) => { if (done) return; done = true; sock.destroy(); resolve(r); };
     sock.setTimeout(timeout);
-    sock.on("timeout", () => finish(false));
-    sock.on("error", () => finish(false));
-    sock.on("connect", () => sock.write(Buffer.from([0x4b, 0x5a]))); // 'K','Z'
-    sock.on("data", (d) => { acc = Buffer.concat([acc, d]); if (acc.includes(0x23)) finish(acc[0] === 0x5a); });
+    sock.on("timeout", () => finish(opened ? "open" : null));
+    sock.on("error", () => finish(null));
+    sock.on("connect", () => { opened = true; sock.write(Buffer.from([0x4b, 0x5a])); }); // 'K','Z'
+    sock.on("data", (d) => { acc = Buffer.concat([acc, d]); if (acc.includes(0x23)) finish(acc[0] === 0x5a ? "mount" : "open"); });
   });
 }
+const speaksNexstar = (host, port) => probeMount(host, port).then((r) => r === "mount");
 
-// Probe every local /24 in parallel; resolve the first mount IP, or null.
-function discoverMount(port) {
+// Probe every host on the given /24s in parallel. Resolve the first verified
+// mount IP; also collect hosts that merely had the port open (diagnostics).
+function discoverMount(port, bases) {
   const hosts = [];
-  for (const base of localSubnets()) for (let i = 1; i <= 254; i++) hosts.push(base + i);
-  if (!hosts.length) return Promise.resolve(null);
+  for (const base of bases) for (let i = 1; i <= 254; i++) hosts.push(base + i);
+  if (!hosts.length) return Promise.resolve({ host: null, open: [] });
   return new Promise((resolve) => {
-    let remaining = hosts.length, found = false;
-    for (const h of hosts) speaksNexstar(h, port).then((ok) => {
-      if (ok && !found) { found = true; resolve(h); }
-      if (--remaining === 0 && !found) resolve(null);
-    });
+    let remaining = hosts.length, settled = false; const open = [];
+    hosts.forEach((h) => probeMount(h, port).then((r) => {
+      if (r === "mount" && !settled) { settled = true; resolve({ host: h, open }); }
+      else if (r === "open") open.push(h);
+      if (--remaining === 0 && !settled) resolve({ host: null, open });
+    }));
   });
 }
 
@@ -212,10 +220,22 @@ async function resolveMountHost(port) {
     if (await speaksNexstar(cached, port)) { console.log("still there."); return cached; }
     console.log("moved.");
   }
-  process.stdout.write("Looking for your mount on the network… ");
-  const found = await discoverMount(port);
-  if (found) { console.log(`found at ${found}.`); return found; }
+  const bases = localSubnets();
+  const where = bases.length ? bases.map((b) => `${b}0/24`).join(", ") : "no Wi-Fi/LAN detected";
+  process.stdout.write(`Looking for your mount on ${where}… `);
+  const { host, open } = await discoverMount(port, bases);
+  if (host) { console.log(`found at ${host}.`); return host; }
   console.log("not found.");
+  if (!bases.length) {
+    console.log("  This computer isn't on any network — join your Wi-Fi (the mount's network) first.");
+  } else if (open.length) {
+    console.log(`  A device at ${open[0]} has port ${port} open but didn't answer as a NexStar mount.`);
+    console.log(`  Trying it anyway — if it's wrong, pin the right IP with MOUNT_HOST.`);
+    return open[0];
+  } else {
+    console.log(`  Nothing answered on port ${port}. Check the mount is powered on, joined to`);
+    console.log(`  this same Wi-Fi, and that no other app (e.g. SkyPortal on your phone) holds it.`);
+  }
   return "1.2.3.4"; // last resort: the mount's own Direct-Connect/AP network
 }
 

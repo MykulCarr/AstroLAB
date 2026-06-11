@@ -47,7 +47,18 @@ and slew — handy for learning the controls.
 
 ### If it can't find the mount
 
+The bridge prints the subnets it scanned and whether anything answered, e.g.
+`Looking for your mount on 192.168.0.0/24… not found.` Use that to tell which
+case you're in:
+
+- **Still in AP mode?** By default Celestron WiFi modules broadcast their *own*
+  `Celestron-####` / `SkyPortal` network and sit at `1.2.3.4` — they are **not**
+  on your home Wi-Fi until you switch them to Station mode (step 2 above). Check
+  your phone's Wi-Fi list: if you see a `Celestron-####` network, the mount is in
+  AP mode. Either switch it to join your home network, or use AP mode (below).
 - Confirm the mount is powered on and on the **same Wi-Fi** as this computer.
+- Only one app can talk to the mount at a time — close the **SkyPortal** app on
+  your phone if it's connected.
 - Pin the IP yourself to skip discovery (PowerShell):
 
   ```powershell
