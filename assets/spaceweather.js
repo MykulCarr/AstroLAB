@@ -542,21 +542,48 @@
   let neoT = { z: 1, panX: 0, panY: 0, rot: 0 };
   let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip, defZ }
   let neoUserInteracted = false; // once true, stop forcing the default zoom on refresh
+  let neoSel = null, neoSelDes = null, neoHover = null; // traced object: locked index (click) / its designation / transient hover
+  // Per-object line colours so each listed asteroid maps to its orbit (and a swatch in the list).
+  const NEO_COLORS = ["#5eead4", "#a78bfa", "#f472b6", "#fbbf24", "#38bdf8", "#4ade80", "#fb7185", "#c084fc", "#facc15", "#22d3ee", "#e879f9", "#a3e635", "#fb923c", "#60a5fa", "#34d399", "#f0abfc"];
+  const neoColor = (i) => NEO_COLORS[((i % NEO_COLORS.length) + NEO_COLORS.length) % NEO_COLORS.length];
   function neoRenderScene() {
     if (!neoState) return;
     const { scene, sc0, planetsGeo, objsGeo } = neoState;
-    const sc = sc0 * neoT.z, cr = Math.cos(neoT.rot), sr = Math.sin(neoT.rot);
+    const sc = sc0 * neoT.z, cr = Math.cos(neoT.rot || 0), sr = Math.sin(neoT.rot || 0);
     // rotate (about the Sun) then scale + pan → screen
     const P = (x, y) => { const rx = x * cr - y * sr, ry = x * sr + y * cr; return [NEO_C + neoT.panX + rx * sc, NEO_C + neoT.panY - ry * sc]; };
     const [sx, sy] = P(0, 0);
+    const active = neoSel != null ? neoSel : neoHover;   // the object whose path is being traced, or null
+    const hasA = active != null;
     const rings = planetsGeo.map((p) => `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${(p.a * sc).toFixed(1)}" class="sw-pl-ring"/>`).join("");
-    const orbits = objsGeo.map((o) => `<polyline points="${o.pts.map(([x, y]) => { const [X, Y] = P(x, y); return `${X.toFixed(1)},${Y.toFixed(1)}`; }).join(" ")}" class="sw-neo-orbit${o.near ? " near" : ""}"/>`).join("");
+    const orbits = objsGeo.map((o) => {
+      const on = o.i === active, dim = hasA && !on;
+      return `<polyline points="${o.pts.map(([x, y]) => { const [X, Y] = P(x, y); return `${X.toFixed(1)},${Y.toFixed(1)}`; }).join(" ")}" class="sw-neo-orbit${o.near ? " near" : ""}${on ? " sel" : ""}${dim ? " dim" : ""}" style="stroke:${o.color}" data-i="${o.i}"/>`;
+    }).join("");
     const planetDots = planetsGeo.map((p) => {
       const [x, y] = P(p.x, p.y), isE = p.name === "Earth";
       return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isE ? 4.5 : 3.5}" fill="${p.col}" stroke="rgba(0,0,0,.55)"/><text x="${x.toFixed(1)}" y="${(y - 7).toFixed(1)}" class="sw-pl-lbl${isE ? " earth" : ""}">${esc(p.name)}</text>`;
     }).join("");
-    const marks = objsGeo.map((o) => { const [x, y] = P(o.pos[0], o.pos[1]); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" class="sw-neo-dot${o.near ? " near" : ""}" data-i="${o.i}"/>`; }).join("");
-    scene.innerHTML = `${rings}${orbits}<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#ffb02e"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>${planetDots}${marks}`;
+    const marks = objsGeo.map((o) => {
+      const on = o.i === active, dim = hasA && !on;
+      const [x, y] = P(o.pos[0], o.pos[1]);
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 5.5 : 4.5}" class="sw-neo-dot${o.near ? " near" : ""}${on ? " sel" : ""}${dim ? " dim" : ""}" style="fill:${o.color}" data-i="${o.i}"/>`;
+    }).join("");
+    // For the traced object, annotate its path: ◦ current position and ✦ closest approach to Earth.
+    let anno = "";
+    const ao = hasA ? objsGeo[active] : null;
+    if (ao) {
+      const [nx, ny] = P(ao.pos[0], ao.pos[1]);
+      if (ao.ca) {
+        const [cx, cy] = P(ao.ca[0], ao.ca[1]);
+        anno += `<line x1="${nx.toFixed(1)}" y1="${ny.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" class="sw-neo-annoline"/>`
+          + `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" class="sw-neo-ca" style="stroke:${ao.color}"/>`
+          + `<text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" class="sw-neo-annolbl">closest</text>`;
+      }
+      anno += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="8.5" class="sw-neo-nowring" style="stroke:${ao.color}"/>`
+        + `<text x="${nx.toFixed(1)}" y="${(ny + 19).toFixed(1)}" class="sw-neo-annolbl now">now</text>`;
+    }
+    scene.innerHTML = `${rings}${orbits}<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#ffb02e"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="none" stroke="#ff7a18" stroke-width="2" opacity="0.6"/>${planetDots}${anno}${marks}`;
   }
   function neoZoomAt(factor, ux, uy) {
     if (!neoState) return;
@@ -564,8 +591,30 @@
     const dataX = (ux - NEO_C - neoT.panX) / sc, dataY = -(uy - NEO_C - neoT.panY) / sc;
     const z2 = Math.min(14, Math.max(1, neoT.z * factor));
     const sc2 = neoState.sc0 * z2;
-    neoT = { z: z2, panX: z2 === 1 ? 0 : ux - NEO_C - dataX * sc2, panY: z2 === 1 ? 0 : uy - NEO_C + dataY * sc2 };
+    // Keep rot — dropping it here was leaving neoT.rot undefined, so cos/sin(NaN) flung the
+    // whole map to the top-left on the first zoom/pinch with no way to pan back.
+    neoT = { z: z2, rot: neoT.rot || 0, panX: z2 === 1 ? 0 : ux - NEO_C - dataX * sc2, panY: z2 === 1 ? 0 : uy - NEO_C + dataY * sc2 };
     neoRenderScene();
+  }
+  // Selection / hover are shared between the map and the list cards (same object index).
+  function neoHighlightList() {
+    const host = document.querySelector("#swNeo");
+    if (!host) return;
+    host.querySelectorAll(".sw-neo[data-i]").forEach((c) => {
+      const on = +c.dataset.i === neoSel;
+      c.classList.toggle("sel", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function neoSelect(i) {
+    if (!neoState) return;
+    const o = neoState.objsGeo[i];
+    if (!o) return;
+    if (neoSel === i) { neoSel = null; neoSelDes = null; }
+    else { neoSel = i; neoSelDes = o.des; }
+    neoHover = null;
+    neoRenderScene();
+    neoHighlightList();
   }
 
   async function getElements(des) {
@@ -652,16 +701,18 @@
     });
 
     const tip = [];
+    const cdToJD = (cd) => { const d = new Date(cd + " UTC"); return Number.isFinite(d.getTime()) ? d.getTime() / 86400000 + JD_UNIX : null; };
     const objsGeo = objs.map((o, i) => {
       const pos = helioXYZ(o.el, jd);
       const curAU = Math.hypot(pos[0] - earth[0], pos[1] - earth[1], pos[2] - earth[2]);
+      const cj = cdToJD(o.cd), ca = cj != null ? helioXYZ(o.el, cj) : null; // object's position at closest approach
       tip[i] = {
         name: o.el.name || o.des, cd: neoDate(o.cd),
         missLD: (o.dist * AU_LD).toFixed(1), missKm: (o.dist * AU_KM / 1e6).toFixed(2),
         curLD: (curAU * AU_LD).toFixed(1), curAU: curAU.toFixed(4),
         v: Math.round(o.v).toLocaleString(), size: sizeStr(estDiameter(o.h)),
       };
-      return { i, pts: orbitPoints(o.el), pos: [pos[0], pos[1]], near: o.dist * AU_LD < 5 };
+      return { i, des: o.des, color: neoColor(i), pts: orbitPoints(o.el), pos: [pos[0], pos[1]], ca: ca ? [ca[0], ca[1]] : null, near: o.dist * AU_LD < 5 };
     });
 
     host.innerHTML = `
@@ -674,7 +725,7 @@
         <button type="button" data-z="reset" aria-label="Reset view">⌖</button>
       </div>
       <div class="sw-neo-tip" id="swNeoTip" hidden></div>
-      <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · dots = current asteroid positions (orange = passing within 5 lunar distances). Scroll or +/− to zoom, drag to pan, ↺↻ to rotate; hover a dot for live distance &amp; closest approach.</div>`;
+      <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · each coloured line &amp; dot is a listed asteroid (matching swatch). Click a line, dot, or list entry to trace its path — it marks ◦ current position and ✦ closest approach to Earth. Hover for live distance. Scroll / pinch / +− to zoom, drag to pan, ↺↻ to rotate.</div>`;
 
     // Default to a closer view (frame ~Earth's orbit) so distances read clearly, not the
     // whole 3-AU box. Stays put once the user has zoomed/panned themselves.
@@ -682,34 +733,89 @@
     const svg = host.querySelector("svg");
     const tipEl = host.querySelector("#swNeoTip");
     neoState = { scene: svg.querySelector(".sw-neo-scene"), sc0, planetsGeo, objsGeo, tip, defZ };
+    // Re-bind any locked selection to its object's new index (a refresh can re-order the set).
+    neoSel = neoSelDes != null ? objsGeo.findIndex((o) => o.des === neoSelDes) : -1;
+    if (neoSel < 0) { neoSel = null; neoSelDes = null; }
+    neoHover = null;
     if (!neoUserInteracted) neoT = { z: defZ, panX: 0, panY: 0, rot: 0 };
     neoRenderScene();
 
     const toUser = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * NEO_S, (e.clientY - r.top) / r.height * NEO_S, r]; };
+    const hitIndex = (t) => {
+      if (t && t.classList && (t.classList.contains("sw-neo-dot") || t.classList.contains("sw-neo-orbit"))) {
+        const i = +t.dataset.i; return Number.isFinite(i) ? i : null;
+      }
+      return null;
+    };
+    const showTip = (i, clientX, clientY, r) => {
+      const d = tip[i]; if (!d) { tipEl.hidden = true; return; }
+      tipEl.innerHTML = `<b><span class="sw-neo-tipdot" style="background:${neoColor(i)}"></span>${esc(d.name)}</b>
+        <div class="r"><span>Current distance</span><span>${d.curLD} LD <small>(${d.curAU} AU)</small></span></div>
+        <div class="r"><span>Closest approach</span><span>${esc(d.cd)}</span></div>
+        <div class="r"><span>Miss distance</span><span>${d.missLD} LD <small>(${d.missKm} M km)</small></span></div>
+        <div class="r"><span>Speed · size</span><span>${d.v} km/s · ${d.size}</span></div>`;
+      tipEl.hidden = false;
+      let x = clientX - r.left + 14; x = Math.min(x, r.width - tipEl.offsetWidth - 6);
+      tipEl.style.left = Math.max(4, x) + "px"; tipEl.style.top = (clientY - r.top + 14) + "px";
+    };
+
     svg.addEventListener("wheel", (e) => { e.preventDefault(); neoUserInteracted = true; const [ux, uy] = toUser(e); neoZoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, ux, uy); }, { passive: false });
 
-    let drag = false, lux = 0, luy = 0;
-    svg.addEventListener("pointerdown", (e) => { drag = true; neoUserInteracted = true; const [ux, uy] = toUser(e); lux = ux; luy = uy; svg.setPointerCapture(e.pointerId); svg.classList.add("grabbing"); tipEl.hidden = true; });
+    // One pointer pans; two pointers pinch-zoom; a tap (no drag) traces that object's path.
+    const ptrs = new Map();
+    let lux = 0, luy = 0, downX = 0, downY = 0, downTarget = null, moved = false, pinchPrev = 0;
+    svg.addEventListener("pointerdown", (e) => {
+      svg.setPointerCapture(e.pointerId);
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const [ux, uy] = toUser(e);
+      lux = downX = ux; luy = downY = uy; downTarget = e.target; moved = false;
+      if (ptrs.size === 2) { const p = [...ptrs.values()]; pinchPrev = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+      svg.classList.add("grabbing"); tipEl.hidden = true;
+    });
     svg.addEventListener("pointermove", (e) => {
       const [ux, uy, r] = toUser(e);
-      if (drag) { neoT.panX += ux - lux; neoT.panY += uy - luy; lux = ux; luy = uy; neoRenderScene(); return; }
-      const t = e.target;
-      if (t && t.classList && t.classList.contains("sw-neo-dot")) {
-        const d = tip[+t.dataset.i];
-        tipEl.innerHTML = `<b>${esc(d.name)}</b>
-          <div class="r"><span>Current distance</span><span>${d.curLD} LD <small>(${d.curAU} AU)</small></span></div>
-          <div class="r"><span>Closest approach</span><span>${esc(d.cd)}</span></div>
-          <div class="r"><span>Miss distance</span><span>${d.missLD} LD <small>(${d.missKm} M km)</small></span></div>
-          <div class="r"><span>Speed · size</span><span>${d.v} km/s · ${d.size}</span></div>`;
-        tipEl.hidden = false;
-        let x = e.clientX - r.left + 14; x = Math.min(x, r.width - tipEl.offsetWidth - 6);
-        tipEl.style.left = Math.max(4, x) + "px"; tipEl.style.top = (e.clientY - r.top + 14) + "px";
-      } else { tipEl.hidden = true; }
+      if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (ptrs.size >= 2) {                                   // two-finger pinch-zoom about the gesture midpoint
+        neoUserInteracted = true; moved = true;
+        const p = [...ptrs.values()];
+        const dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        if (pinchPrev > 0 && dist > 0) {
+          const mx = ((p[0].x + p[1].x) / 2 - r.left) / r.width * NEO_S;
+          const my = ((p[0].y + p[1].y) / 2 - r.top) / r.height * NEO_S;
+          neoZoomAt(dist / pinchPrev, mx, my);
+        }
+        pinchPrev = dist; return;
+      }
+      if (ptrs.size === 1) {                                  // single-pointer pan
+        if (Math.abs(ux - downX) > 4 || Math.abs(uy - downY) > 4) moved = true;
+        if (moved) { neoUserInteracted = true; neoT.panX += ux - lux; neoT.panY += uy - luy; neoRenderScene(); }
+        lux = ux; luy = uy; return;
+      }
+      // nothing pressed → hover: trace the line under the cursor and show its live distance/approach
+      const idx = hitIndex(e.target);
+      if (neoSel == null && idx !== neoHover) { neoHover = idx; neoRenderScene(); }
+      if (idx != null) showTip(idx, e.clientX, e.clientY, r); else tipEl.hidden = true;
     });
-    const end = () => { drag = false; svg.classList.remove("grabbing"); };
-    svg.addEventListener("pointerup", end);
-    svg.addEventListener("pointercancel", end);
-    svg.addEventListener("pointerleave", () => { tipEl.hidden = true; });
+    const lift = (e) => {
+      ptrs.delete(e.pointerId);
+      if (ptrs.size < 2) pinchPrev = 0;
+      if (ptrs.size === 0) {
+        svg.classList.remove("grabbing");
+        if (!moved) {                                         // a clean tap/click toggles the trace
+          const idx = hitIndex(downTarget);
+          if (idx != null) neoSelect(idx);
+          else if (neoSel != null) neoSelect(neoSel);         // tap empty space → clear the trace
+        }
+      } else {                                                // one finger lifted from a pinch — reseat the remaining one
+        const rem = [...ptrs.values()][0], rc = svg.getBoundingClientRect();
+        lux = downX = (rem.x - rc.left) / rc.width * NEO_S;
+        luy = downY = (rem.y - rc.top) / rc.height * NEO_S; moved = true;
+      }
+    };
+    svg.addEventListener("pointerup", lift);
+    svg.addEventListener("pointercancel", lift);
+    svg.addEventListener("pointerleave", () => { if (ptrs.size === 0) { tipEl.hidden = true; if (neoSel == null && neoHover != null) { neoHover = null; neoRenderScene(); } } });
 
     host.querySelectorAll(".sw-neo-zoom button").forEach((b) => b.addEventListener("click", () => {
       neoUserInteracted = true;
@@ -746,17 +852,23 @@
         if (el) { const rd = geoRaDec(el, jd); return Object.assign(o, { el, ra: rd.ra, dec: rd.dec, cls: el.cls }); }
         return o;
       }));
-      drawNeoMap($("#swNeoMap"), enriched.filter((o) => o.el).slice(0, 16));
+      // The map shows the first 16 objects that have orbital elements; tag each list card with
+      // that same index (+ colour swatch) so the list and the map's coloured lines line up.
+      const mappable = enriched.filter((o) => o.el).slice(0, 16);
+      drawNeoMap($("#swNeoMap"), mappable);
+      const mapIdx = new Map(mappable.map((o, i) => [o.des, i]));
 
       host.innerHTML = `<div class="sw-neo-grid">${enriched.map((o) => {
         const ld = o.dist * AU_LD, km = o.dist * AU_KM, near = ld < 5;
+        const mi = mapIdx.has(o.des) ? mapIdx.get(o.des) : null;
+        const swatch = mi != null ? `<span class="sw-neo-swatch" style="background:${neoColor(mi)}" title="This asteroid's path on the map"></span>` : "";
         const origin = o.cls ? `<span title="Orbit class">${esc(o.cls)}</span>` : "";
         const loc = (o.ra != null) ? `<span title="Current sky position">📍 RA ${raStr(o.ra)} · Dec ${decStr(o.dec)}</span>` : "";
         const skyLink = (o.ra != null) ? `<a href="sky.html?ra=${(o.ra * 15).toFixed(3)}&dec=${o.dec.toFixed(3)}&name=${encodeURIComponent(o.des)}">🔭 Find in sky</a>` : "";
         const jpl = `<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(o.des)}" target="_blank" rel="noopener">JPL ↗</a>`;
         return `
-          <div class="sw-neo ${near ? "near" : ""}">
-            <div class="sw-neo-head"><h3>${esc(o.des)}</h3>${near ? '<span class="pill tbd">Close</span>' : ""}<span class="sw-neo-when">${esc(neoDate(o.cd))}</span></div>
+          <div class="sw-neo ${near ? "near" : ""}"${mi != null ? ` data-i="${mi}" tabindex="0" role="button" aria-pressed="false" title="Trace this asteroid's path on the map"` : ""}>
+            <div class="sw-neo-head">${swatch}<h3>${esc(o.des)}</h3>${near ? '<span class="pill tbd">Close</span>' : ""}<span class="sw-neo-when">${esc(neoDate(o.cd))}</span></div>
             <div class="sw-neo-line">
               <span class="big">${ld.toFixed(1)} LD</span>
               <span class="sub">${(km / 1e6).toFixed(2)} M km</span>
@@ -767,6 +879,16 @@
             <div class="sw-neo-links">${skyLink}${jpl}</div>
           </div>`;
       }).join("")}</div>`;
+
+      // Wire the cards to the map: click/Enter traces the path, hover previews it.
+      host.querySelectorAll(".sw-neo[data-i]").forEach((card) => {
+        const i = +card.dataset.i;
+        card.addEventListener("click", (ev) => { if (ev.target.closest("a")) return; neoSelect(i); });
+        card.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); neoSelect(i); } });
+        card.addEventListener("mouseenter", () => { if (neoSel == null) { neoHover = i; neoRenderScene(); } });
+        card.addEventListener("mouseleave", () => { if (neoSel == null && neoHover === i) { neoHover = null; neoRenderScene(); } });
+      });
+      neoHighlightList();
     } catch (e) {
       host.innerHTML = `<div class="sw-err">Near-Earth object feed is unavailable. (The /api/neo proxy runs on the deployed site; it won't load from a local <code>file://</code> preview.)</div>`;
     }

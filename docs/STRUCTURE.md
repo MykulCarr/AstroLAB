@@ -45,8 +45,8 @@ AstroLAB
 │       └─ Guides ...... how-to articles
 │
 └─ Live feeds (Row 2)
-    ├─ Space Weather .. Sun/aurora/geomagnetic conditions
-    ├─ Impacts ........ near-Earth objects, close approaches, fireballs
+    ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
+    ├─ Impacts ........ meteorites, craters, airbursts + live fireballs
     ├─ Missions ....... active & planned space missions map
     ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
     └─ Currents ....... ocean/Earth science studies feed
@@ -65,8 +65,8 @@ and [astro.css](assets/astro.css) (shell + brand theme). Page-specific files:
 | Page | HTML | Script(s) | CSS | Key data / API |
 | ---- | ---- | --------- | --- | -------------- |
 | The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
-| Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam |
-| Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/neo`, `/api/sbdb`, `/api/fireball` |
+| Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
+| Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) + [missions-data.js](assets/missions-data.js) | [missions.css](assets/missions.css) | bundled dataset |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
@@ -119,7 +119,8 @@ AstroLAB/
 │   ├─ api/
 │   │   ├─ launches.js        # LL2 launch-cache reader (R2)
 │   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
-│   │   ├─ neo.js sbdb.js fireball.js   # NASA/JPL proxies (Impacts)
+│   │   ├─ neo.js sbdb.js   # NASA/JPL proxies (Space Weather NEO map)
+│   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
 │   │   ├─ ical.js            # In-The-Sky.org calendar proxy (Record)
 │   │   ├─ captures.js        # Observatory manifest (R2)
 │   │   ├─ upload.js update.js delete.js storage.js   # admin (passphrase)
@@ -158,7 +159,8 @@ hook runs under Git for Windows) and `CLAUDE.md` (working rules — note: this o
 | ----- | ------ | ---- | ------- |
 | `/api/launches` | GET | — | Read upcoming/recent launches from R2 cache |
 | `/api/launches-seed` | POST | `x-seed-token` | Rebuild the launch cache (bypasses LL2 rate limit) |
-| `/api/neo` `/api/sbdb` `/api/fireball` | GET | — | NASA/JPL proxies for the Impacts page |
+| `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
+| `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
 | `/api/ical` | GET | — | Annual celestial-event calendar proxy |
 | `/api/captures` | GET | — | Observatory media manifest |
 | `/media/*` | GET | — | Stream a media object from R2 |

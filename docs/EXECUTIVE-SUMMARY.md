@@ -35,8 +35,8 @@ of the owner's own astrophotography.
 | Section | What it gives the owner |
 | ------- | ----------------------- |
 | **The Record** (home) | Tonight-and-beyond snapshot: latest space headlines, upcoming launches, and this year's celestial calendar. |
-| **Space Weather** | Current Sun activity — storm scales, a live rotatable solar disk, a recent-activity time-lapse, flare watch, and an aurora outlook (polar maps + Arctic cams) telling you if auroras are likely. |
-| **Impacts** | Near-Earth objects and close approaches, plus recorded fireballs/bolides — what's passing by and what's hit the atmosphere. |
+| **Space Weather** | Current Sun activity — storm scales, a live rotatable solar disk, a recent-activity time-lapse, flare watch, and an aurora outlook (polar maps + Arctic cams) telling you if auroras are likely. It also tracks **near-Earth objects**: a top-down map of asteroids passing close by, where clicking one (in the list or on the map) traces its orbit and marks where it is now and where it comes closest to Earth. |
+| **Impacts** | The history of things that have struck Earth — major meteorites, impact craters, and airbursts — plus a live feed of recent fireballs/bolides burning up in the atmosphere. |
 | **Missions** | A map of active and planned space missions across the solar system. |
 | **Launches** | Upcoming and recent rocket launches with site, operator, agency, and purpose — always fast because it's served from a cache. |
 | **Currents** | A curated directory of the world's ongoing astronomical research programs and instruments, filterable by theme and status. |
