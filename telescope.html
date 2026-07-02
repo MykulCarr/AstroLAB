@@ -139,7 +139,7 @@
       │  HTTP/JSON  →  http://localhost:8765
       ▼
   astrolab-bridge.js   (runs on the scope's computer)
-      │  NexStar protocol over TCP
+      │  Celestron AUX protocol over TCP
       ▼
   SkyPortal WiFi  →  NexStar 8SE mount</div>
 
@@ -152,7 +152,7 @@
 
         <h3>The panels</h3>
         <ul>
-          <li><b>Alignment Assistant</b> — (1) <em>Send time &amp; location</em> gives the mount its sky model from your computer's clock and position. (2) <em>Sync on stars</em>: pick a bright star, GoTo it, center it in the eyepiece with the D-pad, then <em>Sync</em> — this tells the mount exactly where it's pointing. Repeat on 2–3 stars across the sky for accurate GoTo.</li>
+          <li><b>Alignment Assistant</b> — (1) <em>Send time &amp; location</em> gives the bridge the site it needs for its sky math. (2) <em>Sync on a star</em>: pick a bright star, GoTo it, center it in the eyepiece with the D-pad, then <em>Sync</em> — this tells the bridge exactly where the scope is pointing (one-point alignment; the last sync wins, so re-sync on a star near your target for best accuracy).</li>
           <li><b>Position</b> — live readout of Right Ascension / Declination, Azimuth / Altitude, whether it's slewing, alignment state, and a Tracking toggle.</li>
           <li><b>Manual Slew</b> — a D-pad: press and hold an arrow to slew, release to stop. The center button and the big bar both STOP. The Rate slider (1–9) sets speed — low for centering, high for big moves.</li>
           <li><b>GoTo</b> — pick a target from the list (or type RA in hours and Dec in degrees, J2000) and slew straight to it. Requires the mount to be aligned first.</li>
@@ -163,13 +163,14 @@
         <ol>
           <li>Power on, level the tripod, run the bridge, and Connect.</li>
           <li>Alignment → <em>Send time &amp; location</em>.</li>
-          <li>GoTo or slew to a bright star, center it, <em>Sync</em>. Repeat for two more.</li>
+          <li>GoTo or slew to a bright star, center it, <em>Sync</em>. (Re-sync near each new target area for best accuracy.)</li>
           <li>Now GoTo your targets and observe. Leave Tracking on to keep them centered.</li>
         </ol>
 
         <h3>Troubleshooting</h3>
         <ul>
           <li><b>Connect does nothing / red dot</b> — the bridge isn't running, the URL/port is wrong, or your browser blocked the local connection. Use Chrome or Edge, and make sure the bridge printed "running" in its terminal.</li>
+          <li><b>Bridge runs but the mount won't answer</b> — the mount talks to <em>one</em> app at a time. Fully close CPWI or the SkyPortal phone app, then restart the bridge.</li>
           <li><b>An arrow slews the wrong way, or GoTo lands off-target</b> — direction mapping and the pointing model can differ between mounts. Re-check alignment (more sync points help), and if a D-pad direction is reversed, let me know so I can flip it for your mount.</li>
           <li><b>"Connected · simulator" but you wanted the real mount</b> — you started the bridge with <code>--sim</code>; restart it without that flag.</li>
         </ul>

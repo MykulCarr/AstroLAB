@@ -1,9 +1,19 @@
 #!/usr/bin/env node
 /* ============================================================
    AstroLAB Telescope Bridge
-   Runs on the computer connected to your Celestron mount's WiFi.
-   Speaks the NexStar protocol over TCP to the mount and exposes a
-   small HTTP/JSON API the AstroLAB site calls from the browser.
+   Runs on a computer on the same network as your Celestron mount.
+   Speaks the Celestron AUX packet protocol over TCP (port 2000 on
+   the mount's WiFi module — the same language CPWI/SkyPortal use)
+   and exposes a small HTTP/JSON API the AstroLAB site calls.
+
+   The motor boards only know their own axis angles, so the bridge
+   does the sky math itself: RA/Dec ⇄ Alt/Az using your site
+   location and the clock. Set your site on the Telescope page,
+   GoTo a bright star, center it, and Sync — that one-point
+   alignment calibrates everything.
+
+   NOTE: the mount talks to ONE controller at a time — close
+   CPWI/SkyPortal before running this.
 
    Usage:
      node astrolab-bridge.js              # connect to a real mount
@@ -13,11 +23,6 @@
      PORT        bridge HTTP port           (default 8765)
      MOUNT_HOST  mount TCP host             (default "auto" — find it on your WiFi)
      MOUNT_PORT  mount TCP port             (default 2000)
-
-   By default the bridge auto-discovers the mount on your local network, so
-   keep the mount and this computer on the same Wi-Fi (Station mode) and just
-   run it. Set MOUNT_HOST to pin a specific IP, or to 1.2.3.4 for the mount's
-   own Direct-Connect/AP network.
    ============================================================ */
 "use strict";
 const http = require("http");
@@ -33,13 +38,63 @@ const CFG = {
   sim: process.env.SIM === "1" || process.argv.includes("--sim")
 };
 
-/* ---------- coordinate helpers (NexStar precise = fraction of 2^32 rev) ---------- */
-const REV = 0x100000000;
+/* ---------- angle helpers ---------- */
 const norm360 = (d) => ((d % 360) + 360) % 360;
-const degToHex = (deg) => (Math.round(norm360(deg) / 360 * REV) >>> 0).toString(16).toUpperCase().padStart(8, "0");
-const hexToDeg = (h) => parseInt(h, 16) / REV * 360;
-const decTo = (deg) => { const d = hexToDeg(deg); return d > 180 ? d - 360 : d; };
-const dms = (deg) => { const a = Math.abs(deg); const d = Math.floor(a); const m = Math.floor((a - d) * 60); const s = Math.round((((a - d) * 60) - m) * 60); return [d, m, s]; };
+const wrap180 = (d) => ((d % 360) + 540) % 360 - 180;   // shortest signed angle
+
+/* ---------- sky math (all degrees) ----------
+   Standard spherical-astronomy conversions between equatorial
+   (RA/Dec) and horizontal (Az from north, Alt) coordinates. */
+const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+function lstDeg(lonEast, date) {
+  const d = date.getTime() / 86400000 - 10957.5;         // days since J2000
+  return norm360(280.46061837 + 360.98564736629 * d + lonEast);
+}
+function raDecToAA(ra, dec, lat, lon, date) {
+  const ha = (lstDeg(lon, date) - ra) * D2R, de = dec * D2R, la = lat * D2R;
+  const alt = Math.asin(Math.sin(de) * Math.sin(la) + Math.cos(de) * Math.cos(la) * Math.cos(ha));
+  const az = Math.atan2(-Math.cos(de) * Math.sin(ha), Math.sin(de) * Math.cos(la) - Math.cos(de) * Math.sin(la) * Math.cos(ha));
+  return { az: norm360(az * R2D), alt: alt * R2D };
+}
+function aaToRaDec(az, alt, lat, lon, date) {
+  const a = az * D2R, al = alt * D2R, la = lat * D2R;
+  const dec = Math.asin(Math.sin(al) * Math.sin(la) + Math.cos(al) * Math.cos(la) * Math.cos(a));
+  const ha = Math.atan2(-Math.cos(al) * Math.sin(a), Math.sin(al) * Math.cos(la) - Math.cos(al) * Math.sin(la) * Math.cos(a));
+  return { ra: norm360(lstDeg(lon, date) - ha * R2D), dec: dec * R2D };
+}
+
+/* ---------- AUX protocol framing ----------
+   Frame: 0x3B, len, src, dst, cmd, [data…], checksum
+   len counts src..data; checksum makes the sum of len..checksum ≡ 0.
+   Axis positions are signed 24-bit fractions of a revolution. */
+const DEV = { AZM: 0x10, ALT: 0x11, APP: 0x20 };
+const MC = { GET_POSITION: 0x01, GOTO_FAST: 0x02, SLEW_DONE: 0x13, GOTO_SLOW: 0x17, MOVE_POS: 0x24, MOVE_NEG: 0x25, GET_VER: 0xFE };
+
+function auxFrame(dst, cmd, data = []) {
+  const body = [3 + data.length, DEV.APP, dst, cmd, ...data];
+  const ck = (0x100 - (body.reduce((a, b) => a + b, 0) & 0xFF)) & 0xFF;
+  return Buffer.from([0x3B, ...body, ck]);
+}
+// Pull complete, checksum-valid frames out of a byte stream.
+function auxParse(buf) {
+  const frames = [];
+  let i = 0;
+  while (i < buf.length) {
+    if (buf[i] !== 0x3B) { i++; continue; }
+    if (i + 1 >= buf.length) break;
+    const len = buf[i + 1], end = i + 2 + len + 1;
+    if (len < 3) { i++; continue; }
+    if (end > buf.length) break;                        // incomplete — wait for more
+    const body = buf.slice(i + 1, end - 1);
+    const ck = (0x100 - (body.reduce((a, b) => a + b, 0) & 0xFF)) & 0xFF;
+    if (ck !== buf[end - 1]) { i++; continue; }
+    frames.push({ src: buf[i + 2], dst: buf[i + 3], cmd: buf[i + 4], data: buf.slice(i + 5, end - 1) });
+    i = end;
+  }
+  return { frames, rest: buf.slice(i) };
+}
+const degToSteps = (deg) => { const s = Math.round(deg / 360 * 0x1000000) & 0xFFFFFF; return [s >> 16 & 0xFF, s >> 8 & 0xFF, s & 0xFF]; };
+const stepsToDeg = (d) => { let v = (d[0] << 16) | (d[1] << 8) | d[2]; if (v & 0x800000) v -= 0x1000000; return v / 0x1000000 * 360; };
 
 /* ============================================================
    Simulated mount — exercises the whole pipeline with no hardware.
@@ -85,83 +140,191 @@ class SimMount {
 }
 
 /* ============================================================
-   Real mount over TCP (NexStar protocol). Commands are serialized.
+   Real mount over TCP — Celestron AUX protocol.
+   Commands are serialized; one persistent socket, lazy reconnect.
+
+   Alignment model: one-point sync. The axis counters are relative
+   to wherever the mount was powered on, so we keep software offsets
+   (sky angle = axis angle + offset) computed when you Sync on a star.
+   Tracking is a software loop: every few seconds, gently re-aim at
+   the held RA/Dec target with a slow goto.
    ============================================================ */
-class TcpMount {
+class AuxMount {
   constructor(host, port) {
     this.kind = "nexstar"; this.host = host; this.port = port;
-    this.connected = false; this.version = "?"; this.queue = Promise.resolve();
-    this.sock = null;
+    this.connected = false; this.connecting = null; this.sock = null;
+    this.queue = Promise.resolve(); this.version = "?";
+    this.off = { az: 0, alt: 0 };           // sky = axis + offset (set by sync)
+    this.aligned = false; this.syncPoints = 0;
+    this.site = null;                        // { lat, lon } from the page
+    this.tracking = true;
+    this.holdTarget = null;                  // RA/Dec the tracking loop holds
+    this.gotoActive = false;
+    this.manual = { az: false, alt: false };
+    setInterval(() => this.trackTick().catch(() => {}), 3000);
   }
+
   connect() {
-    return new Promise((resolve, reject) => {
-      this.sock = net.createConnection({ host: this.host, port: this.port }, () => { this.connected = true; this.sock.setTimeout(0); resolve(); });
-      this.sock.setTimeout(6000, () => this.sock.destroy(new Error("timed out"))); // fail fast if unreachable
-      this.sock.on("error", (e) => { this.connected = false; reject(e); });
-      this.sock.on("close", () => { this.connected = false; });
-    });
+    if (this.connected) return Promise.resolve();
+    if (!this.connecting) {
+      this.connecting = new Promise((resolve, reject) => {
+        if (this.sock) this.sock.destroy();
+        const sock = this.sock = net.createConnection({ host: this.host, port: this.port }, () => {
+          this.connected = true; sock.setTimeout(0); resolve();
+        });
+        sock.setTimeout(6000, () => sock.destroy(new Error("timed out"))); // fail fast if unreachable
+        sock.on("error", (e) => { this.connected = false; reject(e); });
+        sock.on("close", () => { this.connected = false; });
+      }).finally(() => { this.connecting = null; });
+    }
+    return this.connecting;
   }
-  // Send a command (Buffer/string) and read until '#'.
-  send(cmd) {
-    this.queue = this.queue.then(() => new Promise((resolve, reject) => {
+
+  // Send one AUX command and wait for the matching reply frame.
+  cmd(dst, c, data) {
+    const run = () => new Promise((resolve, reject) => {
       if (!this.connected) return reject(new Error("not connected"));
-      const buf = Buffer.isBuffer(cmd) ? cmd : Buffer.from(cmd, "binary");
       let acc = Buffer.alloc(0);
       const onData = (d) => {
         acc = Buffer.concat([acc, d]);
-        if (acc.includes(0x23)) { // '#'
-          this.sock.removeListener("data", onData); clearTimeout(timer);
-          resolve(acc.slice(0, acc.indexOf(0x23)).toString("binary"));
-        }
+        const { frames, rest } = auxParse(acc);
+        acc = rest;
+        for (const f of frames) if (f.src === dst && f.cmd === c) { cleanup(); return resolve(f.data); }
       };
-      const timer = setTimeout(() => { this.sock.removeListener("data", onData); reject(new Error("timeout")); }, 3000);
+      const cleanup = () => { this.sock.removeListener("data", onData); clearTimeout(timer); };
+      const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 3000);
       this.sock.on("data", onData);
-      this.sock.write(buf);
-    }));
+      this.sock.write(auxFrame(dst, c, data));
+    });
+    this.queue = this.queue.then(run, run);  // keep the queue alive after a failure
     return this.queue;
   }
+
+  async axisDeg(dev) { return stepsToDeg(await this.cmd(dev, MC.GET_POSITION)); }
+
+  // Where the scope points on the sky right now (axis angles + sync offsets).
+  async skyPos() {
+    const az = norm360(await this.axisDeg(DEV.AZM) + this.off.az);
+    const alt = wrap180(await this.axisDeg(DEV.ALT) + this.off.alt);
+    return { az, alt };
+  }
+
+  async isSlewing() {
+    if (this.manual.az || this.manual.alt) return true;
+    if (!this.gotoActive) return false;
+    const a = await this.cmd(DEV.AZM, MC.SLEW_DONE);
+    const b = await this.cmd(DEV.ALT, MC.SLEW_DONE);
+    if (a[0] === 0xFF && b[0] === 0xFF) this.gotoActive = false;
+    return this.gotoActive;
+  }
+
   async status() {
     try {
-      const eq = await this.send("e");                       // "raHex,decHex"
-      const [raH, decH] = eq.split(",");
-      let az = null, alt = null;
-      try { const zz = (await this.send("z")).split(","); az = hexToDeg(zz[0]); alt = decTo(zz[1]); } catch {}
-      let slewing = false;
-      try { slewing = (await this.send("L")).trim() === "1"; } catch {}
-      let tracking = true;
-      try { tracking = (await this.send("t")).charCodeAt(0) !== 0; } catch {}
-      let aligned = false;
-      try { aligned = (await this.send("J")).charCodeAt(0) === 1; } catch {}
-      if (this.version === "?") { try { const v = await this.send("V"); this.version = `${v.charCodeAt(0)}.${v.charCodeAt(1)}`; } catch {} }
-      return { connected: true, kind: this.kind, ra: hexToDeg(raH), dec: decTo(decH), az, alt, slewing, tracking, version: this.version, aligned };
+      await this.connect();
+      const { az, alt } = await this.skyPos();
+      let ra = null, dec = null;
+      if (this.site) ({ ra, dec } = aaToRaDec(az, alt, this.site.lat, this.site.lon, new Date()));
+      if (this.version === "?") {
+        try { const v = await this.cmd(DEV.AZM, MC.GET_VER); this.version = `${v[0]}.${v[1]}`; } catch {}
+      }
+      const slewing = await this.isSlewing();
+      return {
+        connected: true, kind: this.kind, ra, dec, az, alt, slewing,
+        tracking: this.tracking, version: this.version,
+        aligned: this.aligned, syncPoints: this.syncPoints, siteSet: !!this.site
+      };
     } catch (e) { this.connected = false; throw e; }
   }
-  async gotoEq(ra, dec) { await this.send("r" + degToHex(ra) + "," + degToHex(dec)); }
+
+  requireSite() { if (!this.site) throw new Error("set your site (lat/lon) on the Telescope page first"); }
+
+  async gotoEq(ra, dec) {
+    this.requireSite();
+    const t = raDecToAA(ra, dec, this.site.lat, this.site.lon, new Date());
+    if (t.alt < 0) throw new Error("target is below the horizon");
+    await this.cmd(DEV.AZM, MC.GOTO_FAST, degToSteps(t.az - this.off.az));
+    await this.cmd(DEV.ALT, MC.GOTO_FAST, degToSteps(t.alt - this.off.alt));
+    this.holdTarget = { ra, dec };
+    this.gotoActive = true; this.manual = { az: false, alt: false };
+  }
+
   async slew(axis, dir, rate) {
-    const dev = axis === "az" ? 0x10 : 0x11;
-    const cmd = dir < 0 ? 0x25 : 0x24;          // 36 positive / 37 negative fixed-rate
-    const r = dir === 0 ? 0 : Math.max(0, Math.min(9, rate));
-    await this.send(Buffer.from([0x50, 0x02, dev, cmd, r, 0, 0, 0]));
+    const dev = axis === "alt" ? DEV.ALT : DEV.AZM;
+    if (dir === 0) {
+      await this.cmd(dev, MC.MOVE_POS, [0]);            // rate 0 = stop this axis
+      this.manual[axis] = false;
+      this.recapture();
+    } else {
+      this.gotoActive = false; this.manual[axis] = true;
+      await this.cmd(dev, dir < 0 ? MC.MOVE_NEG : MC.MOVE_POS, [Math.max(1, Math.min(9, rate))]);
+    }
   }
-  async stop() { await this.send("M"); await this.slew("az", 0, 0); await this.slew("alt", 0, 0); }
-  async sync(ra, dec) { await this.send("s" + degToHex(ra) + "," + degToHex(dec)); }
+
+  async stop() {
+    this.gotoActive = false; this.manual = { az: false, alt: false };
+    await this.cmd(DEV.AZM, MC.MOVE_POS, [0]);
+    await this.cmd(DEV.ALT, MC.MOVE_POS, [0]);
+    this.recapture();
+  }
+
+  // Center a known star, then sync: the difference between where the star IS
+  // and where the axes SAY we point becomes the alignment offset.
+  async sync(ra, dec) {
+    this.requireSite();
+    const t = raDecToAA(ra, dec, this.site.lat, this.site.lon, new Date());
+    const azAxis = await this.axisDeg(DEV.AZM);
+    const altAxis = await this.axisDeg(DEV.ALT);
+    this.off.az = wrap180(t.az - azAxis);
+    this.off.alt = wrap180(t.alt - altAxis);
+    this.aligned = true; this.syncPoints++;
+    this.holdTarget = { ra, dec };
+    this.gotoActive = false;
+  }
+
   async setSite(lat, lon) {
-    const [laD, laM, laS] = dms(lat), [loD, loM, loS] = dms(lon);
-    await this.send(Buffer.from([0x57, laD, laM, laS, lat < 0 ? 1 : 0, loD, loM, loS, lon < 0 ? 1 : 0])); // 'W' set location
-    const n = new Date(), off = Math.round(-n.getTimezoneOffset() / 60);
-    await this.send(Buffer.from([0x48, n.getHours(), n.getMinutes(), n.getSeconds(), n.getMonth() + 1, n.getDate(), n.getFullYear() - 2000, off & 0xFF, 0])); // 'H' set time
+    this.site = { lat, lon };
+    writeCache(this.host, this.site);        // survive bridge restarts
   }
-  async setTracking(on) { await this.send(Buffer.from([0x54, on ? 1 : 0])); } // 'T' + mode (1=alt-az)
+
+  async setTracking(on) {
+    this.tracking = !!on;
+    if (on) await this.recaptureNow();
+    else if (!this.gotoActive) { await this.cmd(DEV.AZM, MC.MOVE_POS, [0]); await this.cmd(DEV.ALT, MC.MOVE_POS, [0]); }
+  }
+
+  // Remember what we're pointing at so the tracking loop can hold it.
+  recapture() { this.recaptureNow().catch(() => {}); }
+  async recaptureNow() {
+    if (!this.site || !this.tracking || this.gotoActive) return;
+    const { az, alt } = await this.skyPos();
+    this.holdTarget = aaToRaDec(az, alt, this.site.lat, this.site.lon, new Date());
+  }
+
+  // Software tracking: the sky drifts ~0.004°/s at most, so every 3 s nudge
+  // the axes back onto the held target with a slow goto once the error is
+  // noticeable. Skips itself during gotos, manual slews, or if aim is way
+  // off (safety: never auto-command a big move).
+  async trackTick() {
+    if (!this.connected || !this.tracking || !this.site || !this.holdTarget) return;
+    if (this.gotoActive || this.manual.az || this.manual.alt) return;
+    const t = raDecToAA(this.holdTarget.ra, this.holdTarget.dec, this.site.lat, this.site.lon, new Date());
+    if (t.alt < 0) return;                                  // target has set
+    const { az, alt } = await this.skyPos();
+    const err = Math.max(Math.abs(wrap180(t.az - az)), Math.abs(t.alt - alt));
+    if (err < 0.02 || err > 5) return;
+    await this.cmd(DEV.AZM, MC.GOTO_SLOW, degToSteps(t.az - this.off.az));
+    await this.cmd(DEV.ALT, MC.GOTO_SLOW, degToSteps(t.alt - this.off.alt));
+  }
 }
 
 /* ============================================================
-   Auto-discovery (Option B — mount on the same Wi-Fi as this PC).
-   Scans the local network for a device that answers the NexStar
-   echo on the mount port, so you never have to find its IP.
+   Auto-discovery — mount on the same Wi-Fi as this PC.
+   Scans the local network for a device that answers an AUX
+   version query on the mount port, so you never hunt for its IP.
    ============================================================ */
 const CACHE_FILE = path.join(os.tmpdir(), "astrolab-mount.json");
-const readCache = () => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, "utf8")).host || null; } catch { return null; } };
-const writeCache = (host) => { try { fs.writeFileSync(CACHE_FILE, JSON.stringify({ host, at: Date.now() })); } catch {} };
+const readCache = () => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, "utf8")); } catch { return {}; } };
+const writeCache = (host, site) => { try { fs.writeFileSync(CACHE_FILE, JSON.stringify({ host, site: site || readCache().site || null, at: Date.now() })); } catch {} };
 
 // /24 prefixes for every non-internal IPv4 interface on this machine.
 // (Node reports `family` as "IPv4" on most builds but the number 4 on some —
@@ -178,7 +341,7 @@ function localSubnets() {
   return [...bases];
 }
 
-// Classify host:port — "mount" (answered the NexStar echo 'K'+b -> b+'#'),
+// Classify host:port — "mount" (answered the AUX version query),
 // "open" (accepted the connection but didn't answer), or null (no connection).
 function probeMount(host, port, timeout = 700) {
   return new Promise((resolve) => {
@@ -188,11 +351,15 @@ function probeMount(host, port, timeout = 700) {
     sock.setTimeout(timeout);
     sock.on("timeout", () => finish(opened ? "open" : null));
     sock.on("error", () => finish(null));
-    sock.on("connect", () => { opened = true; sock.write(Buffer.from([0x4b, 0x5a])); }); // 'K','Z'
-    sock.on("data", (d) => { acc = Buffer.concat([acc, d]); if (acc.includes(0x23)) finish(acc[0] === 0x5a ? "mount" : "open"); });
+    sock.on("connect", () => { opened = true; sock.write(auxFrame(DEV.AZM, MC.GET_VER)); });
+    sock.on("data", (d) => {
+      acc = Buffer.concat([acc, d]);
+      if (auxParse(acc).frames.some((f) => f.src === DEV.AZM && f.cmd === MC.GET_VER)) finish("mount");
+      else if (acc.length > 64) finish("open");
+    });
   });
 }
-const speaksNexstar = (host, port) => probeMount(host, port).then((r) => r === "mount");
+const speaksAux = (host, port) => probeMount(host, port).then((r) => r === "mount");
 
 // Probe every host on the given /24s in parallel. Resolve the first verified
 // mount IP; also collect hosts that merely had the port open (diagnostics).
@@ -214,11 +381,11 @@ function discoverMount(port, bases) {
 async function resolveMountHost(port) {
   const env = process.env.MOUNT_HOST;
   if (env && env !== "auto") return env;
-  const cached = readCache();
+  const cached = readCache().host;
   if (cached) {
     process.stdout.write(`Checking last-known mount at ${cached}… `);
-    if (await speaksNexstar(cached, port)) { console.log("still there."); return cached; }
-    console.log("moved.");
+    if (await speaksAux(cached, port)) { console.log("still there."); return cached; }
+    console.log("moved (or busy — is CPWI/SkyPortal connected to it?).");
   }
   const bases = localSubnets();
   const where = bases.length ? bases.map((b) => `${b}0/24`).join(", ") : "no Wi-Fi/LAN detected";
@@ -229,7 +396,8 @@ async function resolveMountHost(port) {
   if (!bases.length) {
     console.log("  This computer isn't on any network — join your Wi-Fi (the mount's network) first.");
   } else if (open.length) {
-    console.log(`  A device at ${open[0]} has port ${port} open but didn't answer as a NexStar mount.`);
+    console.log(`  A device at ${open[0]} has port ${port} open but didn't answer as a Celestron mount`);
+    console.log(`  — usually that means another app (CPWI, SkyPortal) is holding it. Close that app.`);
     console.log(`  Trying it anyway — if it's wrong, pin the right IP with MOUNT_HOST.`);
     return open[0];
   } else {
@@ -276,13 +444,15 @@ const server = http.createServer(async (req, res) => {
 (async () => {
   if (!CFG.sim) {
     const host = await resolveMountHost(CFG.mountPort);
-    mount = new TcpMount(host, CFG.mountPort);
+    mount = new AuxMount(host, CFG.mountPort);
+    const cachedSite = readCache().site;
+    if (cachedSite) { mount.site = cachedSite; console.log(`Using saved site ${cachedSite.lat.toFixed(2)}, ${cachedSite.lon.toFixed(2)}.`); }
     process.stdout.write(`Connecting to ${host}:${CFG.mountPort}… `);
     try { await mount.connect(); console.log("connected."); writeCache(host); }
     catch (e) {
       console.log(`FAILED (${e.message}).`);
-      console.log("  • Power on the mount and set its Wi-Fi to join your home network");
-      console.log("    (the same Wi-Fi as this computer), then reload the Telescope page.");
+      console.log("  • Power on the mount and make sure it's on the same Wi-Fi as this computer.");
+      console.log("  • Close CPWI/SkyPortal — the mount only talks to one app at a time.");
       console.log('  • Or pin the IP yourself:  $env:MOUNT_HOST="192.168.1.42"; node astrolab-bridge.js');
     }
   }

@@ -11,10 +11,17 @@ Browser (AstroLAB Telescope page)
         │  HTTP/JSON  →  http://localhost:8765
         ▼
   astrolab-bridge.js   (this script)
-        │  NexStar protocol over TCP
+        │  Celestron AUX protocol over TCP (port 2000)
         ▼
   SkyPortal WiFi module  →  NexStar 8SE mount
 ```
+
+The WiFi module speaks Celestron's internal **AUX packet protocol** — the same
+binary language CPWI and SkyPortal use (the friendlier ASCII "hand controller"
+protocol only exists on the hand controller's serial port). The motor boards
+only know their own axis angles, so the bridge does the sky math itself:
+RA/Dec ⇄ Alt/Az from your site location and the clock, one-point sync
+alignment, and a software tracking loop that re-aims every few seconds.
 
 ## Requirements
 - [Node.js](https://nodejs.org) 18+ (one-time install).
@@ -29,8 +36,10 @@ and slew — handy for learning the controls.
 
 ## Run it for real
 
-1. **Power on and align** the mount first (SkyAlign on the hand controller, or
-   the SkyPortal app). The bridge sends GoTo/slew — it does **not** align.
+1. **Power on** the mount with the tube level and (roughly) pointed north —
+   no hand-controller alignment needed; you align from the Telescope page
+   (send location, GoTo a bright star, center it, Sync). **Close CPWI /
+   SkyPortal** — the mount talks to one app at a time.
 2. **Put the mount on your Wi-Fi.** In the SkyPortal app, set the WiFi module to
    *join your home network* ("connect to existing network" / Station mode), and
    make sure this computer is on that same Wi-Fi. This keeps the computer's
@@ -87,10 +96,12 @@ only on `127.0.0.1`, so nothing off your computer can command the mount.
 - `POST /goto` `{ra, dec}` (degrees)
 - `POST /slew` `{axis:"az"|"alt", dir:-1|0|1, rate:1-9}`
 - `POST /stop`
-- `POST /sync` `{ra, dec}` — add an alignment/sync point
-- `POST /setsite` `{lat, lon}` — send location + this computer's time to the mount
-- `POST /tracking` `{on:true|false}`
+- `POST /sync` `{ra, dec}` — one-point alignment: "the scope is centered on this"
+- `POST /setsite` `{lat, lon}` — the site the bridge's sky math uses (remembered
+  across restarts in a temp file)
+- `POST /tracking` `{on:true|false}` — software tracking loop on/off
 
 The **Alignment Assistant** on the Telescope page uses `/setsite` and `/sync`:
-send time & location, then center known stars and sync on them to build/refine
-the pointing model. (Implemented to NexStar spec; awaits a hardware test.)
+send location, then GoTo a bright star, center it, and Sync. The last sync wins
+(one-point model), so re-sync near your target for best pointing. Verified
+against real NexStar 8SE hardware (motor firmware 5.14).
