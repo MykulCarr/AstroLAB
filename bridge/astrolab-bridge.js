@@ -124,7 +124,12 @@ class SimMount {
       this.dec = Math.max(-90, Math.min(90, this.dec + this.rate.alt * dt));
     }
   }
-  async status() { return { connected: true, kind: this.kind, ra: this.ra, dec: this.dec, az: null, alt: null, slewing: this.slewing, tracking: this.tracking, version: this.version, aligned: this.aligned, syncPoints: this.syncPoints, siteSet: this.siteSet }; }
+  async status() {
+    if (this.released) return { connected: false, kind: this.kind, released: true };
+    return { connected: true, kind: this.kind, ra: this.ra, dec: this.dec, az: null, alt: null, slewing: this.slewing, tracking: this.tracking, version: this.version, aligned: this.aligned, syncPoints: this.syncPoints, siteSet: this.siteSet };
+  }
+  async release() { this.released = true; this.goal = null; this.rate = { az: 0, alt: 0 }; this.slewing = false; }
+  async take() { this.released = false; }
   async gotoEq(ra, dec) { this.goal = { ra: norm360(ra), dec }; this.slewing = true; }
   async slew(axis, dir, rate) {
     const speed = [0, .2, .5, 1, 2, 4, 8, 16, 32, 64][Math.max(0, Math.min(9, rate))] || 0;
@@ -161,7 +166,29 @@ class AuxMount {
     this.holdTarget = null;                  // RA/Dec the tracking loop holds
     this.gotoActive = false;
     this.manual = { az: false, alt: false };
+    this.released = false;                   // true = mount handed over to another app
     setInterval(() => this.trackTick().catch(() => {}), 3000);
+  }
+
+  // Drop the TCP connection so another app (CPWI/SkyPortal) can take the
+  // mount — it only accepts one controller at a time. The bridge keeps
+  // running; /connect takes the mount back.
+  async release() {
+    this.released = true;
+    try { await this.stop(); } catch {}      // don't hand over a moving scope
+    if (this.sock) this.sock.destroy();
+    this.connected = false;
+  }
+  async take() {
+    this.released = false;
+    try { await this.connect(); }
+    catch {
+      // Can't reach the remembered host (mount moved, or discovery failed at
+      // startup) — find it again rather than staying stuck on a dead IP.
+      this.host = await resolveMountHost(this.port);
+      await this.connect();
+    }
+    writeCache(this.host);
   }
 
   connect() {
@@ -219,6 +246,7 @@ class AuxMount {
   }
 
   async status() {
+    if (this.released) return { connected: false, kind: this.kind, released: true };
     try {
       await this.connect();
       const { az, alt } = await this.skyPos();
@@ -437,6 +465,8 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/sync") { await mount.sync(Number(b.ra), Number(b.dec)); return json(res, 200, { ok: true }); }
     if (url.pathname === "/setsite") { await mount.setSite(Number(b.lat), Number(b.lon)); return json(res, 200, { ok: true }); }
     if (url.pathname === "/tracking") { await mount.setTracking(!!b.on); return json(res, 200, { ok: true }); }
+    if (url.pathname === "/connect") { await mount.take(); return json(res, 200, { ok: true }); }
+    if (url.pathname === "/disconnect") { await mount.release(); return json(res, 200, { ok: true }); }
     return json(res, 404, { error: "not found" });
   } catch (e) { return json(res, 500, { error: String(e.message || e) }); }
 });

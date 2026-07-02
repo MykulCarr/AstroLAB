@@ -133,7 +133,8 @@ AstroLAB/
 │   └─ exif.mjs               # EXIF parser (shared module)
 │
 ├─ bridge/                    # LOCAL telescope bridge — relays mount commands
-│   └─ astrolab-bridge.js     #   (runs on my machine; /bridge/* 404'd by middleware)
+│   ├─ astrolab-bridge.js     #   (runs on my machine; /bridge/* 404'd by middleware)
+│   └─ start-bridge.cmd       #   double-click starter (Windows)
 │
 └─ tools/                     # LOCAL dev/ops scripts (/tools/* 404'd by middleware)
     ├─ nexlab-watch.js

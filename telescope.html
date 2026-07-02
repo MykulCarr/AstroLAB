@@ -46,7 +46,7 @@
       <ol>
         <li>Install <a href="https://nodejs.org" target="_blank" rel="noopener" style="color:var(--accent-2)">Node.js</a> (one-time).</li>
         <li>Grab <code>bridge/astrolab-bridge.js</code> from the project.</li>
-        <li>Run <code>node astrolab-bridge.js</code> — it finds the mount automatically (or <code>--sim</code> to try it with no hardware).</li>
+        <li>Double-click <code>start-bridge.cmd</code> (or run <code>node astrolab-bridge.js</code>) — it finds the mount automatically (<code>--sim</code> to try it with no hardware).</li>
         <li>Click <b>Connect</b> above (default <code>http://localhost:8765</code>).</li>
       </ol>
     </div>
@@ -147,6 +147,7 @@
         <ol>
           <li>On a computer on the same Wi-Fi as your mount, run the bridge: <code>node astrolab-bridge.js</code> — it finds the mount automatically (add <code>--sim</code> to try it with no hardware). Full setup is in <code>docs/bridge.md</code>.</li>
           <li>Put the bridge's address in the box at the top (default <code>http://localhost:8765</code>) and click <b>Connect</b>.</li>
+          <li>Once connected, the button becomes <b>Disconnect</b> — that <em>releases</em> the mount (which only talks to one app at a time) so CPWI/SkyPortal can use it, while the bridge keeps running. <b>Connect</b> takes it back. To stop the bridge itself, close its window.</li>
           <li>The status dot shows the state: <b>grey</b> = not connected, <b>green</b> = talking to the mount, <b>blue</b> = simulator, <b>red</b> = can't reach the bridge (or the bridge can't reach the mount).</li>
         </ol>
 

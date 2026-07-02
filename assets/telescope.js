@@ -30,6 +30,7 @@
   let base = "";          // bridge URL
   let timer = null;
   let rate = 5;
+  let mountMine = false;  // we hold the mount (drives the Connect/Disconnect toggle)
 
   // Shared with the global topbar badge (assets/astro-shell.js): record that a
   // bridge is in use + where, so other pages can opt in to showing mount status.
@@ -72,13 +73,23 @@
     return r.json();
   }
 
-  /* ---------- connect + poll ---------- */
-  function connect() {
+  /* ---------- connect + poll ----------
+     Polling just watches the bridge; Connect/Disconnect tells the bridge to
+     take or release the mount (it only talks to one app at a time, so
+     "Disconnect" frees it for CPWI/SkyPortal without stopping the bridge). */
+  function startPolling() {
     base = $("#telUrl").value.trim().replace(/\/+$/, "");
     if (!base) return;
     refresh(true);
     if (timer) clearInterval(timer);
     timer = setInterval(() => refresh(false), 1000);
+  }
+  function connect() {
+    startPolling();
+    post("/connect", {}).then(() => refresh(false)).catch(() => {}); // older bridges: no-op
+  }
+  function disconnect() {
+    post("/disconnect", {}).then(() => refresh(false)).catch(() => msg("err", "Disconnect failed."));
   }
 
   async function refresh(first) {
@@ -88,12 +99,17 @@
       $("#telOffline").hidden = true;
       $("#telConsole").hidden = false;
       const sim = s.kind === "simulator";
-      setDot(s.connected === false ? "err" : sim ? "sim" : "ok");
-      $("#telStatus").textContent = s.connected === false
-        ? `Bridge up, mount not connected${s.error ? " (" + s.error + ")" : ""}`
-        : sim ? "Connected · simulator" : `Connected · ${s.kind} ${s.version || ""}`.trim();
+      mountMine = s.connected !== false;
+      $("#telConnect").textContent = mountMine ? "Disconnect" : "Connect";
+      setDot(s.released ? "" : s.connected === false ? "err" : sim ? "sim" : "ok");
+      $("#telStatus").textContent = s.released
+        ? "Mount released — free for other apps. Connect to take it back."
+        : s.connected === false
+          ? `Bridge up, mount not connected${s.error ? " (" + s.error + ")" : ""}`
+          : sim ? "Connected · simulator" : `Connected · ${s.kind} ${s.version || ""}`.trim();
       // Top-of-page badge mirrors the same state, with motion/tracking hints.
-      if (s.connected === false) setBadge("warn", "Bridge up · mount off");
+      if (s.released) setBadge("warn", "Mount released");
+      else if (s.connected === false) setBadge("warn", "Bridge up · mount off");
       else {
         const hint = s.slewing ? " · slewing" : s.tracking ? " · tracking" : "";
         setBadge(sim ? "sim" : "ok", (sim ? "Simulator" : "Connected") + hint, !!s.slewing);
@@ -109,6 +125,8 @@
         : `<span class="tel-pill none">○ Not aligned</span>`;
       const tr = $("#telTrack"); if (document.activeElement !== tr) tr.checked = !!s.tracking;
     } catch (e) {
+      mountMine = false;
+      $("#telConnect").textContent = "Connect";
       setDot("err");
       setBadge("offline", "Bridge offline");
       $("#telStatus").textContent = "Can't reach bridge — is it running?";
@@ -182,7 +200,7 @@
 
   function boot() {
     $("#telTarget").innerHTML = TARGETS.map(([name, raH, dec], i) => `<option value="${i}">${name}</option>`).join("");
-    $("#telConnect").addEventListener("click", connect);
+    $("#telConnect").addEventListener("click", () => (mountMine ? disconnect() : connect()));
     $("#telUrl").addEventListener("keydown", (e) => { if (e.key === "Enter") connect(); });
     $("#telRate").addEventListener("input", (e) => { rate = Number(e.target.value); $("#telRateVal").textContent = rate; });
     bindDpad();
@@ -200,8 +218,9 @@
     $("#telAlignGoto").addEventListener("click", () => { const s = ALIGN_STARS[Number($("#telAlignStar").value)]; if (s) gotoEq(s[1] * 15, s[2]); });
     $("#telAlignSync").addEventListener("click", alignSync);
     wireEyepieceTool();
-    // auto-try the default localhost bridge
-    connect();
+    // auto-try the default localhost bridge — poll only, so a reload doesn't
+    // steal the mount back if you released it for another app
+    startPolling();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

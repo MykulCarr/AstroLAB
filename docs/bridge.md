@@ -44,7 +44,8 @@ and slew — handy for learning the controls.
    *join your home network* ("connect to existing network" / Station mode), and
    make sure this computer is on that same Wi-Fi. This keeps the computer's
    internet on, so the AstroLAB site still loads while you observe.
-3. **Run the bridge — it finds the mount for you:**
+3. **Run the bridge — it finds the mount for you.** Double-click
+   `start-bridge.cmd` (Windows), or:
 
    ```sh
    node astrolab-bridge.js
@@ -100,6 +101,9 @@ only on `127.0.0.1`, so nothing off your computer can command the mount.
 - `POST /setsite` `{lat, lon}` — the site the bridge's sky math uses (remembered
   across restarts in a temp file)
 - `POST /tracking` `{on:true|false}` — software tracking loop on/off
+- `POST /disconnect` — release the mount (drops the TCP link so CPWI/SkyPortal
+  can take it; the bridge keeps running and reports `released:true` in /status)
+- `POST /connect` — take the mount back after a release
 
 The **Alignment Assistant** on the Telescope page uses `/setsite` and `/sync`:
 send location, then GoTo a bright star, center it, and Sync. The last sync wins
