@@ -99,7 +99,10 @@ AstroLAB/
 │
 ├─ docs/                      # human docs — 404'd by a Function, not served
 │   ├─ STRUCTURE.md           # ← this file
+│   ├─ EXECUTIVE-SUMMARY.md   # plain-language overview (source of truth)
+│   ├─ ENGINEERING-SUMMARY.md # architecture & behaviour (source of truth)
 │   ├─ bridge.md              # how to run the local telescope bridge
+│   ├─ TEST-PLAN.md           # real-hardware test checklist (mount + phone capture)
 │   └─ tools.md               # local dev/ops scripts
 │
 ├─ assets/                    # all page CSS + JS
