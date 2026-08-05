@@ -52,6 +52,7 @@
           <div class="sw-sun-controls">
             <button class="sw-play" id="swSunPlay" type="button">▶ Play</button>
             <span class="sw-sun-time" id="swSunTime"></span>
+            <button class="astro-expand-btn astro-push-right" id="swSunExpand" type="button" aria-label="Expand solar imagery">⛶</button>
           </div>
           <div class="sw-sun-stills" id="swSunStills"></div>
           <div class="sw-sun-cap" id="swSunCap"></div>
@@ -73,7 +74,7 @@
       <div class="card"><div class="sw-aurora" id="swAurora"><div class="sw-err">Loading aurora outlook…</div></div></div>
       <div class="sw-aur-extra">
         <div>
-          <div class="sw-aur-sub">Auroral oval now — top-down view of the poles</div>
+          <div class="sw-aur-sub">Auroral oval now — top-down view of the poles<button class="astro-expand-btn astro-push-right" id="swAurOvalsExpand" type="button" aria-label="Expand auroral oval maps">⛶</button></div>
           <div class="sw-aur-ovals" id="swAurOvals"><div class="sw-err">Loading auroral ovals…</div></div>
         </div>
         <div>
@@ -124,6 +125,7 @@
   <footer id="astro-footer"></footer>
 
   <script src="assets/astro-shell.js"></script>
+  <script src="assets/astro-expand.js"></script>
   <script src="assets/spaceweather.js"></script>
 </body>
 

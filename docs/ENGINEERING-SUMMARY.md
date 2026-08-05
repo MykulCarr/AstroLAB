@@ -47,6 +47,35 @@
 | **Telescope** | `assets/telescope.js` | local **bridge** (`bridge/astrolab-bridge.js`) | Talks to a Node program on the owner's machine that drives the mount over TCP using the **Celestron AUX packet protocol** (what CPWI/SkyPortal speak — the WiFi module does *not* answer the ASCII hand-controller protocol; verified on real hardware). The bridge does the sky math itself (RA/Dec ⇄ Alt/Az from site + clock), one-point sync alignment via software offsets, and a 3-second software tracking loop (slow-goto nudges). It **auto-discovers the mount** on the LAN (subnet scan + AUX version query on port 2000; last-known IP and site cached in tmp); `MOUNT_HOST` pins a specific IP / `1.2.3.4` for AP mode. Gotcha: the mount accepts one controller at a time — so the page's Connect/Disconnect toggle (`/connect`, `/disconnect`) releases/retakes the mount without stopping the bridge (page reloads poll only, so they don't steal a released mount back). A top-bar badge polls reachability. |
 | **Library** | static + `thismonth/messier/glossary.js` | `data/*.json` | This Month → events JSON; Messier → `messier.json`; Glossary → `glossary.json`. |
 
+## Pop-out expand for maps & graphics
+
+[`assets/astro-expand.js`](../assets/astro-expand.js) is a small shared helper —
+`astroExpandWire(trigger, panel, opts)` — wired to the NEO orbit map, solar
+disk viewer, and aurora ovals on Space Weather, and the star map on The Sky.
+Clicking the trigger **relocates** the panel's existing DOM node into a
+full-size overlay (and back on close) instead of rebuilding it, so any
+pan/zoom/rotate state and event listeners already bound to it keep working
+untouched — the NEO map's drag/scroll/pinch handlers, for instance, need zero
+changes. On a phone (≤640px) the overlay skips the floating modal and goes
+straight to true fullscreen.
+
+Two things a panel-specific integration has to handle itself:
+
+- **Panels that redraw on a timer** (the NEO map and aurora ovals refresh
+  every 5 min) reprint a fresh trigger button in place — `wireExpand` guards
+  against this by checking whether the panel is already inside an overlay
+  before opening a second one, and hides the trigger (`hidden` attribute; see
+  `astro.css` for why a plain `display` rule would otherwise outrank it)
+  while its panel is expanded, so it can't reappear redundant inside its own
+  overlay.
+- **Canvas-based graphics don't resize for free.** The Sky's map is a
+  d3-celestial canvas (`adaptable: true`), which only recomputes its size on
+  a real `window` `resize` event — moving it into the overlay doesn't fire
+  one, so `wireExpand`'s `onOpen`/`onClose` hooks dispatch a synthetic resize
+  event and call `Celestial.redraw()`. An SVG (NEO map) or `<img>` (solar
+  disk, aurora ovals) needs neither hook — a fixed `viewBox` / percentage
+  sizing scales for free with CSS alone.
+
 ## Caching strategy (the load-bearing bit)
 
 The Space Devs **Launch Library 2** free tier is rate-limited **per IP**, and

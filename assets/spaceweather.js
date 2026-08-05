@@ -723,6 +723,7 @@
         <button type="button" data-z="rotl" aria-label="Rotate left">↺</button>
         <button type="button" data-z="rotr" aria-label="Rotate right">↻</button>
         <button type="button" data-z="reset" aria-label="Reset view">⌖</button>
+        <button type="button" class="astro-expand-btn" id="swNeoExpand" aria-label="Expand map">⛶</button>
       </div>
       <div class="sw-neo-tip" id="swNeoTip" hidden></div>
       <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · each coloured line &amp; dot is a listed asteroid (matching swatch). Click a line, dot, or list entry to trace its path — it marks ◦ current position and ✦ closest approach to Earth. Hover for live distance. Scroll / pinch / +− to zoom, drag to pan, ↺↻ to rotate.</div>`;
@@ -825,6 +826,8 @@
       else if (z === "rotr") { neoT.rot += Math.PI / 12; neoRenderScene(); }
       else neoZoomAt(z === "in" ? 1.4 : 1 / 1.4, NEO_C, NEO_C);
     }));
+
+    if (window.astroExpandWire) window.astroExpandWire($("#swNeoExpand"), host);
   }
 
   async function loadNeo() {
@@ -1014,6 +1017,13 @@
 
   const rangeEl = $("#swNeoRange");
   if (rangeEl) rangeEl.addEventListener("change", loadNeo);
+
+  // These two panels are static in the page HTML (only their contents get
+  // rebuilt on refresh), so — unlike the NEO map — they only need wiring once.
+  if (window.astroExpandWire) {
+    window.astroExpandWire($("#swSunExpand"), document.querySelector(".sw-sun-img"));
+    window.astroExpandWire($("#swAurOvalsExpand"), $("#swAurOvals"));
+  }
 
   refreshAll();
   setInterval(refreshAll, REFRESH_MS);

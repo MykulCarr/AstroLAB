@@ -45,6 +45,11 @@ of the owner's own astrophotography.
 | **Telescope** | A control console that talks to the owner's physical mount (via a small program running on their own computer). |
 | **Library** | Reference hub → This Month (calendar), Messier catalog, Glossary, Guides. |
 
+The main maps and live imagery — the near-Earth-object orbit map, the solar
+disk viewer, the aurora polar maps, and The Sky's star chart — can each be
+popped out to a much bigger view with a small expand button in the corner; on
+a phone that view fills the whole screen.
+
 ## Why it's built the way it is
 
 - **Personal-first:** because it serves one person, data can be aggressively

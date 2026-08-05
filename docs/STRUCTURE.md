@@ -60,7 +60,10 @@ Utility pages: 404 · Admin · Capture · Eyepiece Tool
 ## 2. Pages → assets
 
 Every page also loads [astro-shell.js](assets/astro-shell.js) (topbar/footer/nav)
-and [astro.css](assets/astro.css) (shell + brand theme). Page-specific files:
+and [astro.css](assets/astro.css) (shell + brand theme). Pages with a map or
+graphic worth seeing bigger also load [astro-expand.js](assets/astro-expand.js)
+— see [ENGINEERING-SUMMARY.md](ENGINEERING-SUMMARY.md#pop-out-expand-for-maps--graphics).
+Page-specific files:
 
 | Page | HTML | Script(s) | CSS | Key data / API |
 | ---- | ---- | --------- | --- | -------------- |
@@ -107,6 +110,7 @@ AstroLAB/
 │
 ├─ assets/                    # all page CSS + JS
 │   ├─ astro-shell.js         # ← shared: topbar, nav, footer (every page)
+│   ├─ astro-expand.js        # ← shared: "pop out" overlay for maps/graphics
 │   ├─ astro.css              # ← shared: shell layout + brand theme vars
 │   └─ <page>.{js,css}        # per-page modules
 │

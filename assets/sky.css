@@ -94,6 +94,20 @@
    min-width (we drive location/date with our own controls and size the map ourselves). */
 #celestial-form, #celestial-date { display: none !important; }
 #celestial-map { min-width: 0 !important; overflow: hidden; }
+/* Expanded view: the 720px caps above exist to keep the map from crowding the
+   two target panels in the normal 3-column layout — irrelevant once it's
+   alone in the overlay, so let it fill the available space instead. Setting
+   height:100% + width:auto lets the aspect-ratio derive width from height,
+   and max-width clamps it back down on a tall/narrow (mobile) overlay where
+   height would otherwise overshoot the available width. */
+.astro-expand-body .sky-mapcol, .astro-expand-body .skyMapShell { max-width: none; }
+.astro-expand-body .sky-mapcol { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 0; }
+.astro-expand-body .skyMapShell { flex: 0 1 auto; width: auto; height: 100%; max-width: 100%; margin: 0; }
+@media (max-width: 640px) {
+  .astro-expand-body .sky-mapcol { width: 100%; }
+  .astro-expand-body .skyMapShell { width: 100%; height: auto; }
+  .astro-expand-body .zoomControlBar { flex-wrap: wrap; }
+}
 /* subtle vignette so the round horizon edge reads as a dome */
 .sky-horizon-overlay {
   position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: 12px;

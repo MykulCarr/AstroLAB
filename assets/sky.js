@@ -655,6 +655,19 @@
       });
     }
 
+    // Expand — d3-celestial's "adaptable" mode only recomputes its size on a
+    // real window resize event, so fire a synthetic one once the map has
+    // actually landed in its new (much bigger, or much smaller) container.
+    const expandBtn = $("#skyMapExpand");
+    const mapCol = document.querySelector(".sky-mapcol");
+    if (expandBtn && mapCol && window.astroExpandWire) {
+      const nudge = () => {
+        window.dispatchEvent(new Event("resize"));
+        if (window.Celestial && typeof Celestial.redraw === "function") Celestial.redraw();
+      };
+      window.astroExpandWire(expandBtn, mapCol, { onOpen: nudge, onClose: nudge });
+    }
+
     // Deep link from other pages (e.g. the NEO map's "Find in sky"):
     // sky.html?ra=<deg>&dec=<deg>&name=<label> → fly the chart there once it has loaded.
     try {

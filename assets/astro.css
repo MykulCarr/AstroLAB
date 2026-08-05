@@ -310,3 +310,34 @@ body::before {
 .legal p { color: var(--muted); font-size: 14.5px; margin: 0; }
 .legal a { color: var(--accent-2); }
 .legal code { background: rgba(255,255,255,.07); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 12.5px; color: var(--accent-2); font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+/* ---- shared "pop out" overlay for maps/graphics (assets/astro-expand.js) ---- */
+.astro-expand-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: rgba(12,16,26,.9); color: var(--text); font-size: 14px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .15s; flex: 0 0 auto; }
+.astro-expand-btn:hover { background: var(--panel-2); border-color: var(--border-2); }
+/* The trigger button is hidden (via the `hidden` attribute) while its panel
+   is expanded — without this, our own `display: flex` above outranks the
+   browser's default [hidden]{display:none} at equal specificity and the
+   button stays visible. */
+.astro-expand-btn[hidden] { display: none; }
+.astro-push-right { margin-left: auto; }
+.astro-expand-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(4,7,14,.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; }
+.astro-expand-sheet { width: 100%; height: 100%; max-width: 1400px; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+/* A dedicated header row (rather than floating the close button over the
+   content) so it never overlaps a panel's own top-corner controls, e.g.
+   the NEO map's zoom/rotate buttons. */
+.astro-expand-head { flex: 0 0 auto; display: flex; justify-content: flex-end; padding: 8px 10px; }
+.astro-expand-body { flex: 1; min-width: 0; min-height: 0; display: flex; }
+.astro-expand-body > * { flex: 1; min-width: 0; min-height: 0; }
+.astro-expand-close { width: 34px; height: 34px; border-radius: 50%; background: rgba(10,15,26,.7); border: 1px solid var(--border-2); color: var(--text); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.astro-expand-close:hover { background: rgba(139,92,246,.4); }
+body.astro-expand-lock { overflow: hidden; }
+@media (max-width: 640px) {
+  /* No spare chrome to give up on a phone screen — go straight to true
+     fullscreen instead of a smaller floating modal. */
+  .astro-expand-overlay { padding: 0; }
+  .astro-expand-sheet { max-width: none; border-radius: 0; }
+  .astro-expand-body { overflow-y: auto; }
+  /* Bigger touch targets than the desktop 28px corner buttons. */
+  .astro-expand-btn { width: 34px; height: 34px; font-size: 16px; }
+  .astro-expand-close { width: 40px; height: 40px; font-size: 17px; }
+}
