@@ -51,6 +51,7 @@
 /* category accent colours */
 .cat-extinction { --cat: #ef4444; }
 .cat-airburst   { --cat: #fb923c; }
+.cat-predicted  { --cat: #facc15; }
 .cat-fall       { --cat: #38bdf8; }
 .cat-crater     { --cat: #a78bfa; }
 .cat-find       { --cat: #34d399; }

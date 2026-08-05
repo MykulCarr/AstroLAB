@@ -12,12 +12,13 @@
   const CATS = [
     ["extinction", "Ancient & mass-extinction"],
     ["airburst",   "Airbursts"],
+    ["predicted",  "Predicted impacts"],
     ["fall",       "Witnessed falls"],
     ["crater",     "Impact craters"],
     ["find",       "Great finds"],
   ];
   const CAT_LABEL = Object.fromEntries(CATS);
-  const BADGE = { extinction: "Deep time", airburst: "Airburst", fall: "Witnessed fall", crater: "Crater", find: "Great find" };
+  const BADGE = { extinction: "Deep time", airburst: "Airburst", predicted: "Predicted impact", fall: "Witnessed fall", crater: "Crater", find: "Great find" };
 
   // year: numeric sort key. Negative = years before present (deep time).
   const EVENTS = [
@@ -43,6 +44,29 @@
     { name: "Bering Sea bolide", when: "18 Dec 2018", year: 2018, loc: "Bering Sea", cat: "airburst", tags: ["airburst", "~10 m", "~173 kt"], url: "https://en.wikipedia.org/wiki/2018_Bering_Sea_bolide",
       desc: "A ~10 m asteroid detonated over the Bering Sea with ~173 kt energy — the second-largest airburst since Tunguska — yet went almost unnoticed until satellite and infrasound data revealed it days later." },
 
+    // ── Predicted impacts (asteroids spotted before they hit — a very short
+    //    list that only began in 2008 and has grown quickly since) ──
+    { name: "2008 TC3", when: "7 Oct 2008", year: 2008.77, loc: "Nubian Desert, Sudan", cat: "predicted", tags: ["first predicted impact", "~4 m", "Almahata Sitta"], url: "https://en.wikipedia.org/wiki/2008_TC3",
+      desc: "The first asteroid ever spotted before it hit Earth. Found just 19 hours out, the ~4 m rock exploded over Sudan's Nubian Desert and scattered the Almahata Sitta meteorites — stones later found to contain minerals never before seen in nature." },
+    { name: "2014 AA", when: "2 Jan 2014", year: 2014.01, loc: "Atlantic Ocean", cat: "predicted", tags: ["second predicted impact", "~3 m", "no debris recovered"], url: "https://en.wikipedia.org/wiki/2014_AA",
+      desc: "The second asteroid ever detected before impact — found only hours out and lost again before its atmospheric entry over the Atlantic could be pinned down closely enough to search for debris. A reminder that even a 'successful' prediction can give very little warning." },
+    { name: "2018 LA", when: "2 Jun 2018", year: 2018.42, loc: "Kalahari Desert, Botswana", cat: "predicted", tags: ["third predicted impact", "Motopi Pan meteorites", "found by drone"], url: "https://en.wikipedia.org/wiki/2018_LA",
+      desc: "Spotted 8 hours before impact, this small asteroid broke up over the Kalahari and dropped the Motopi Pan meteorites — among the first ever recovered with help from a drone survey, proving a predicted strewn field could be searched from telescope tracking alone." },
+    { name: "2019 MO", when: "22 Jun 2019", year: 2019.47, loc: "Caribbean Sea, near Puerto Rico", cat: "predicted", tags: ["fourth predicted impact", "~4 m", "no debris recovered"], url: "https://en.wikipedia.org/wiki/2019_MO",
+      desc: "Discovered by the ATLAS survey just 12 hours before it burned up over the Caribbean, this small asteroid showed that automated sky-scanning telescopes built to catch dangerous asteroids can also catch the harmless ones on their way in." },
+    { name: "2022 EB5", when: "11 Mar 2022", year: 2022.19, loc: "Arctic Ocean, near Iceland", cat: "predicted", tags: ["fifth predicted impact", "~2 m", "2-hour warning"], url: "https://www.esa.int/Space_Safety/Planetary_Defence/Fifth_asteroid_ever_discovered_before_impact",
+      desc: "Found only two hours before impact, this ~2 m rock burned up over the Arctic Ocean north of Iceland — infrasound stations picked up the blast, closing the loop between a telescope's prediction and a physical confirmation." },
+    { name: "2022 WJ1", when: "19 Nov 2022", year: 2022.88, loc: "Golden Horseshoe, Ontario, Canada", cat: "predicted", tags: ["sixth predicted impact", "~1 m", "under 4-hour warning"], url: "https://en.wikipedia.org/wiki/2022_WJ1",
+      desc: "Discovered less than four hours before impact, this roughly 1 m rock lit up the sky over Southern Ontario — one of the shortest warning times on record for a confirmed predicted impact." },
+    { name: "2023 CX1", when: "13 Feb 2023", year: 2023.12, loc: "Normandy, France", cat: "predicted", tags: ["seventh predicted impact", "Saint-Pierre-le-Viger meteorites", "revised size models"], url: "https://en.wikipedia.org/wiki/2023_CX1",
+      desc: "Detected seven hours out, this small asteroid broke up over Normandy and dropped fragments recovered within days. It turned out smaller than brightness models predicted, prompting researchers to revisit how they estimate an incoming asteroid's size." },
+    { name: "2024 BX1", when: "21 Jan 2024", year: 2024.05, loc: "near Berlin, Germany", cat: "predicted", tags: ["eighth predicted impact", "Ribbeck meteorites", "3-hour warning"], url: "https://en.wikipedia.org/wiki/2024_BX1",
+      desc: "Spotted three hours before impact, this small asteroid streaked over Berlin and scattered dozens of stones — the Ribbeck meteorites — across the German countryside, quickly recovered thanks to a tightly modeled strewn field." },
+    { name: "2024 RW1", when: "4 Sep 2024", year: 2024.68, loc: "Luzon Strait, Philippines", cat: "predicted", tags: ["ninth predicted impact", "~1 m", "green fireball"], url: "https://en.wikipedia.org/wiki/2024_RW1",
+      desc: "Caught hours before entry by the Catalina Sky Survey, this roughly 1 m object burned up in a brilliant green fireball over the Philippines — green usually points to nickel-rich metal burning up in the upper atmosphere." },
+    { name: "2024 XA1", when: "3 Dec 2024", year: 2024.92, loc: "Sakha Republic, Siberia, Russia", cat: "predicted", tags: ["predicted impact", "~1,000 km from Tunguska", "10-hour warning"], url: "https://en.wikipedia.org/wiki/2024_XA1",
+      desc: "Found ten hours before impact, this small meteoroid fell over a remote stretch of Siberia roughly 1,000 km from where the Tunguska object detonated 116 years earlier — closing out a year with more predicted impacts than any before it." },
+
     // ── Witnessed falls ──
     { name: "Ensisheim", when: "7 Nov 1492", year: 1492, loc: "Alsace, France", cat: "fall", tags: ["oldest preserved fall", "127 kg", "stony"], url: "https://en.wikipedia.org/wiki/Ensisheim_(meteorite)",
       desc: "The oldest meteorite fall in the Western world with a preserved, dated specimen. A 127 kg stone fell in a wheat field, was read as an omen by Emperor Maximilian, and pieces survive to this day." },
@@ -66,6 +90,12 @@
       desc: "A spectacular carbonaceous fall over Costa Rica that delivered kilograms of organic-rich 'mud ball' meteorite — eagerly studied (and traded) for its pristine amino acids and water." },
     { name: "Winchcombe", when: "28 Feb 2021", year: 2021, loc: "Gloucestershire, England", cat: "fall", tags: ["carbonaceous CM2", "driveway", "camera-tracked"], url: "https://en.wikipedia.org/wiki/Winchcombe_meteorite",
       desc: "The first UK meteorite recovered in 30 years. Tracked by fireball cameras and collected from a family's driveway within hours, it yielded pristine water and organics matching asteroid material." },
+    { name: "Charlottetown meteorite", when: "25 Jul 2024", year: 2024.56, loc: "Prince Edward Island, Canada", cat: "fall", tags: ["video & audio recorded", "only PEI fall", "chondrite"], url: "https://en.wikipedia.org/wiki/Charlottetown_meteorite",
+      desc: "The first meteorite fall ever captured on both video and audio at the moment of impact — a doorbell camera caught the thud in a Charlottetown backyard. It's also the only meteorite fall ever recorded in Prince Edward Island." },
+    { name: "2026 Koblenz meteor", when: "8 Mar 2026", year: 2026.18, loc: "Koblenz, Germany", cat: "fall", tags: ["daytime bolide", "roof strike", "3,200+ witness reports"], url: "https://en.wikipedia.org/wiki/2026_Koblenz_meteor",
+      desc: "A daytime fireball crossed Western Europe and broke up over Germany, punching a football-sized hole through a Koblenz roof — no one was hurt. Over 3,200 people reported the sighting, among the most-witnessed fireballs on record." },
+    { name: "Houston meteorite", when: "21 Mar 2026", year: 2026.22, loc: "Harris County, Texas, USA", cat: "fall", tags: ["roof strike", "~1 tonne", "~26 kt airburst"], url: "https://ares.jsc.nasa.gov/meteorite-falls/events/houston-tx",
+      desc: "A roughly 1-tonne rock broke apart 29 miles above Houston with the energy of ~26 tons of TNT, rattling homes across the region — a fragment punched through a roof in northwest Harris County, bounced off the floor, and came to rest on a bed." },
 
     // ── Impact craters ──
     { name: "Barringer (Meteor Crater)", when: "~50,000 yrs ago", year: -50000, loc: "Arizona, USA", cat: "crater", tags: ["1.2 km crater", "iron", "best-preserved"], url: "https://en.wikipedia.org/wiki/Meteor_Crater",
@@ -108,6 +138,7 @@
     $("#impStats").innerHTML = [
       [EVENTS.length, "Catalogued"],
       [counts.fall || 0, "Witnessed falls"],
+      [counts.predicted || 0, "Predicted impacts"],
       [counts.crater || 0, "Craters"],
       [counts.airburst || 0, "Airbursts"],
     ].map(([n, l]) => `<div class="imp-stat"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
