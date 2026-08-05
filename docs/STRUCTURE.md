@@ -47,7 +47,7 @@ AstroLAB
 └─ Live feeds (Row 2)
     ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
     ├─ Impacts ........ meteorites, craters, airbursts + live fireballs
-    ├─ Missions ....... active & planned space missions map
+    ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + live Artemis II tracker
     ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
     └─ Currents ....... ocean/Earth science studies feed
 
@@ -67,7 +67,7 @@ and [astro.css](assets/astro.css) (shell + brand theme). Page-specific files:
 | The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
-| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) + [missions-data.js](assets/missions-data.js) | [missions.css](assets/missions.css) | bundled dataset |
+| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) + [missions-data.js](assets/missions-data.js) | [missions.css](assets/missions.css) | bundled dataset + Spaceflight News API (Artemis II tracker) |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
 | Observatory | [observatory.html](observatory.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |

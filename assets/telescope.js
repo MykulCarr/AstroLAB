@@ -1,7 +1,7 @@
 /* ============================================================
    AstroLAB — Telescope operator console
-   Talks to the local bridge (HTTP/JSON) which relays NexStar
-   commands to the mount over TCP.
+   Talks to the local bridge (HTTP/JSON), which relays commands to
+   the mount over TCP using the Celestron AUX packet protocol.
    ============================================================ */
 (() => {
   "use strict";
