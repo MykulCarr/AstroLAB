@@ -96,6 +96,18 @@
       desc: "A daytime fireball crossed Western Europe and broke up over Germany, punching a football-sized hole through a Koblenz roof — no one was hurt. Over 3,200 people reported the sighting, among the most-witnessed fireballs on record." },
     { name: "Houston meteorite", when: "21 Mar 2026", year: 2026.22, loc: "Harris County, Texas, USA", cat: "fall", tags: ["roof strike", "~1 tonne", "~26 kt airburst"], url: "https://ares.jsc.nasa.gov/meteorite-falls/events/houston-tx",
       desc: "A roughly 1-tonne rock broke apart 29 miles above Houston with the energy of ~26 tons of TNT, rattling homes across the region — a fragment punched through a roof in northwest Harris County, bounced off the floor, and came to rest on a bed." },
+    { name: "Jalandhar", when: "10 Apr 1621", year: 1621, loc: "Punjab, India", cat: "fall", tags: ["oldest Indian fall on record", "forged into royal swords", "Mughal chronicle"], url: "https://en.wikipedia.org/wiki/Jalandhar_meteorite",
+      desc: "The oldest documented meteorite fall on the Indian subcontinent — witnessed in 1621 and recorded in the memoirs of Mughal Emperor Jahangir himself, who had the iron forged into a dagger, a knife, and two swords." },
+    { name: "Nakhla", when: "28 Jun 1911", year: 1911, loc: "Abu Hommos, Egypt", cat: "fall", tags: ["Mars meteorite", "apocryphal 'dog' legend", "aqueous history"], url: "https://en.wikipedia.org/wiki/Nakhla_meteorite",
+      desc: "One of the first meteorites ever traced to Mars, this stony shower over the Nile Delta is key evidence for water once flowing on the Red Planet. A farmer claimed a fragment vaporized a dog on the spot — a famous story that's never been substantiated." },
+    { name: "Zagami", when: "3 Oct 1962", year: 1962, loc: "Katsina, Nigeria", cat: "fall", tags: ["Mars meteorite", "largest known", "18 kg recovered"], url: "https://en.wikipedia.org/wiki/Zagami_meteorite",
+      desc: "The largest Martian meteorite ever recovered on Earth, this stone embedded itself in a farmer's cornfield just 10 feet from where he stood. Its Martian origin, like Nakhla's, was confirmed decades later by matching trapped gases to those measured by NASA's Viking landers." },
+    { name: "Valera", when: "15 Oct 1972", year: 1972, loc: "Trujillo, Venezuela", cat: "fall", tags: ["killed a cow", "first confirmed animal death", "'hammer stone'"], url: "https://skyfallmeteorites.com/education-research/meteorite-wiki/hammer-stones-hammer-falls/valera-the-cow-killer/",
+      desc: "The first meteorite fall ever confirmed to kill a living animal — a farmer found his cow dead the morning after a bright flash and a deafening boom lit up the night sky over his field." },
+    { name: "Jilin", when: "8 Mar 1976", year: 1976, loc: "Jilin, China", cat: "fall", tags: ["largest stony shower", "1,770 kg fragment", "2,616 kg total"], url: "https://en.wikipedia.org/wiki/Jilin_meteorite",
+      desc: "The largest stony-meteorite shower ever recorded: a booming fireball scattered 138 fragments totalling 2.6 tonnes across the Chinese countryside, including the single largest stony meteorite mass ever found — a 1,770 kg giant now on display in Jilin." },
+    { name: "Mbale", when: "14 Aug 1992", year: 1992, loc: "Mbale, Uganda", cat: "fall", tags: ["chondrite shower", "boy struck, unharmed", "banana tree saved him"], url: "https://en.wikipedia.org/wiki/Mbale_meteorite",
+      desc: "A shower of stone fragments — from crumb-sized to a 27 kg boulder — rained across a Ugandan town; one small piece fell through a banana tree's leaves and bounced off a boy's head without hurting him. Locals treated the stones as a blessing from the heavens." },
 
     // ── Impact craters ──
     { name: "Barringer (Meteor Crater)", when: "~50,000 yrs ago", year: -50000, loc: "Arizona, USA", cat: "crater", tags: ["1.2 km crater", "iron", "best-preserved"], url: "https://en.wikipedia.org/wiki/Meteor_Crater",
@@ -110,6 +122,16 @@
       desc: "A cluster of craters formed when an iron meteorite broke up over Estonia in the Bronze Age — likely witnessed, and woven into Baltic and Norse mythology." },
     { name: "Gosses Bluff", when: "~142 million yrs ago", year: -142000000, loc: "Northern Territory, Australia", cat: "crater", tags: ["~5 km ring", "eroded", "Jurassic"], url: "https://en.wikipedia.org/wiki/Gosses_Bluff_crater",
       desc: "A dramatic eroded central ring rising from the desert, the remnant of a much larger Jurassic crater and sacred to the Western Arrernte people." },
+    { name: "Kamil", when: "<5,000 yrs ago", year: -5000, loc: "New Valley, Egypt", cat: "crater", tags: ["45 m crater", "rayed structure", "iron"], url: "https://en.wikipedia.org/wiki/Kamil_Crater",
+      desc: "One of the freshest, best-preserved small craters on Earth — a compact iron meteorite punched a 45 m bowl into the Egyptian desert, still ringed by a crisp ray pattern usually only seen on other planets. It went unnoticed by science until satellite imagery flagged it in 2008." },
+    { name: "Wabar", when: "~250 yrs ago (undated)", year: -250, loc: "Rub' al Khali, Saudi Arabia", cat: "crater", tags: ["iron meteorite", "Empty Quarter desert", "hunted by Philby"], url: "https://en.wikipedia.org/wiki/Wabar_craters",
+      desc: "Hidden deep in Arabia's 'Empty Quarter,' these small craters were gouged by an iron meteorite that fell within the last few centuries. British explorer St John Philby stumbled onto them in 1932 while hunting for the legendary lost city of Ubar." },
+    { name: "Tswaing", when: "~220,000 yrs ago", year: -220000, loc: "Gauteng, South Africa", cat: "crater", tags: ["1 km crater", "salt pan", "'place of salt'"], url: "https://en.wikipedia.org/wiki/Tswaing_Crater",
+      desc: "A meteorite 30–50 m across blasted this kilometre-wide bowl north of Pretoria roughly 220,000 years ago; its floor now holds a shallow salt lake mined for millennia. 'Tswaing' means 'place of salt' in Setswana." },
+    { name: "Zhamanshin", when: "~900,000 yrs ago", year: -900000, loc: "Torgai region, Kazakhstan", cat: "crater", tags: ["largest Quaternary crater", "irghizite tektites", "steppe"], url: "https://en.wikipedia.org/wiki/Zhamanshin_crater",
+      desc: "The largest confirmed impact crater from within the last 2.6 million years — a scar on the Kazakh steppe whose melted ejecta cooled into distinctive glassy tektites called irghizites, found nowhere else on Earth." },
+    { name: "Lake Bosumtwi", when: "~1.07 million yrs ago", year: -1070000, loc: "Ashanti, Ghana", cat: "crater", tags: ["10.5 km crater", "sacred lake", "tektite source"], url: "https://en.wikipedia.org/wiki/Lake_Bosumtwi",
+      desc: "One of the best-preserved young impact structures on Earth, this 1.07-million-year-old crater is now filled by Ghana's only natural lake — sacred to the Ashanti people as where souls bid farewell to the goddess Asase Ya. Its ejecta scattered glassy tektites as far as the Ivory Coast." },
 
     // ── Great finds ──
     { name: "Hoba", when: "Found 1920", year: 1920, loc: "Grootfontein, Namibia", cat: "find", tags: ["largest meteorite", "~60 tonnes", "iron"], url: "https://en.wikipedia.org/wiki/Hoba_meteorite",
@@ -126,6 +148,10 @@
       desc: "A large strewn field of iron meteorites famous for its beautiful Widmanstätten crystal pattern, widely used in jewelry and watch dials." },
     { name: "Allan Hills 84001", when: "Found 1984", year: 1984, loc: "Antarctica (from Mars)", cat: "find", tags: ["from Mars", "'fossil' debate", "astrobiology"], url: "https://en.wikipedia.org/wiki/Allan_Hills_84001",
       desc: "A meteorite blasted off Mars and found in Antarctica that made global headlines in 1996 when NASA scientists reported possible microfossils — claims now widely doubted, but which helped launch modern astrobiology." },
+    { name: "Nantan", when: "Fell 1516", year: 1516, loc: "Guangxi, China", cat: "find", tags: ["witnessed 1516 fireball", "recovered from 1958", "9.5 tonnes total"], url: "https://en.wikipedia.org/wiki/Nantan_meteorite",
+      desc: "A brilliant fireball lit up Guangxi province in 1516, but the iron rain it scattered went unrecovered for over four centuries — a systematic village-by-village search launched in 1958 eventually turned up 9.5 tonnes of fragments, the largest weighing 2 tonnes." },
+    { name: "Gancedo", when: "Found 2016", year: 2016, loc: "Chaco, Argentina", cat: "find", tags: ["30.8 tonnes", "2nd-largest single mass", "Campo del Cielo field"], url: "https://en.wikipedia.org/wiki/Gancedo_(meteorite)",
+      desc: "Pulled from the same ancient strewn field as El Chaco, this 30.8-tonne iron mass sat buried and undetected until 2016 — making it the second-heaviest single meteorite ever found on Earth, after Namibia's Hoba." },
   ];
 
   let activeCat = "all", query = "", sortBy = "recent", expanded = false;
