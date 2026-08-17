@@ -108,6 +108,8 @@ AstroLAB/
 │   ├─ ENGINEERING-SUMMARY.md # architecture & behaviour (source of truth)
 │   ├─ bridge.md              # how to run the local telescope bridge
 │   ├─ TEST-PLAN.md           # real-hardware test checklist (mount + phone capture)
+│   ├─ NOTES.md               # dated session notes (moved here — kept off the public site)
+│   ├─ private-features.md    # help.html copy for the owner-only pages, kept for restore
 │   └─ tools.md               # local dev/ops scripts
 │
 ├─ assets/                    # all page CSS + JS
@@ -137,6 +139,7 @@ AstroLAB/
 │   ├─ media/[[path]].js      # streams Observatory media from R2
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/private-gate.js    # shared unlock logic for the owner-only pages
+│   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
 │   └─ {docs,bridge,tools}/_middleware.js  # 404 these subtrees (hide from public)
 │

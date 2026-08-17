@@ -83,6 +83,18 @@
       </div>`;
   }
 
+  /* Contact addresses are split across data attributes so the plain address
+     never appears in the served HTML for naive scrapers to harvest. Assemble
+     the real mailto: link at runtime. With JS off the markup still reads as
+     "user [at] domain.com", so the address stays reachable by a human. */
+  for (const el of document.querySelectorAll(".mailto[data-user][data-domain]")) {
+    const addr = `${el.dataset.user}@${el.dataset.domain}`;
+    const link = document.createElement("a");
+    link.href = `mailto:${addr}`;
+    link.textContent = addr;
+    el.replaceWith(link);
+  }
+
   /* ── Opt-in global mount-status badge ───────────────────────────────────────
      The mount connection lives in a *local* bridge (http://localhost:8765), so
      it persists no matter which page you're on. To keep mount awareness while

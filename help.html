@@ -25,29 +25,22 @@
     <!-- ABOUT -->
     <section class="card legal help-intro-card">
       <h2>About AstroLAB</h2>
-      <p>AstroLAB is a personal astronomy dashboard, observatory, and sky guide — a single place that pulls together what's happening overhead right now, a gallery of everything captured through the telescope, a reference library, and an operator console to drive the mount.</p>
+      <p>AstroLAB is a personal astronomy dashboard and sky guide — a single place that pulls together what's happening overhead right now, an interactive star chart, and a reference library, built by one amateur astronomer and shared publicly.</p>
 
       <h2>What's inside</h2>
       <p><b>🏠 The Record</b> — a live "happening now" feed: upcoming rocket launches, space headlines, astronomical events, and this month's calendar.</p>
       <p><b>🌌 The Sky</b> — an interactive star chart (search and jump to planets, stars, Messier and deep-sky objects) with tonight's moon phase, viewing conditions, and quick observing links.</p>
-      <p><b>🔭 Observatory</b> — a gallery of astrophotography captured through the scope, with filtering, search, and a featured hero. A private, passphrase-gated admin area uploads photos and video (auto-generated thumbnails, chunked big-file upload, per-capture edit/delete, and a storage meter), and a shot's exposure and date are read automatically from its EXIF.</p>
-      <p><b>📸 Capture</b> — a mobile page that uses your phone's camera to shoot straight through the eyepiece on the NexYZ and upload to the Observatory on the spot — best for the Moon and bright planets.</p>
-      <p><b>🛰️ Telescope</b> — an operator console that drives a NexStar mount through a small local bridge: alignment assistant (send time/location, sync on stars), GoTo, manual slew, position readout, and tracking.</p>
-      <p><b>🚀 Missions</b> — a live Artemis II mission tracker with a projected position, trajectory, official NASA feed, timeline, and updates.</p>
+      <p><b>☀️ Space Weather</b> — current solar activity: storm scales, a live rotatable solar disk, a recent-activity time-lapse, flare watch, an aurora outlook, and a map of near-Earth asteroids passing close by.</p>
+      <p><b>☄️ Impacts</b> — the history of things that have struck Earth: major meteorites, impact craters, airbursts, asteroids spotted before they hit, and a live feed of recent fireballs.</p>
+      <p><b>🚀 Missions</b> — a catalogue of milestone space missions, crewed and uncrewed, each expandable into its full story, plus a live Artemis II tracker.</p>
+      <p><b>🛰️ Launches</b> — upcoming and recent rocket launches with site, operator, and purpose.</p>
+      <p><b>🌊 Currents</b> — a directory of the world's ongoing astronomical research programs and instruments.</p>
       <p><b>📚 Library</b> — readable reference pages: This Month's Sky (with a live "Tonight's Top Targets" list), the full 110-object Messier Catalog, Observing Guides tuned to this gear, and a Glossary.</p>
 
       <h2>How it was built</h2>
       <p>AstroLAB began as a single page lifted out of a larger "HAPPENING NOW" dashboard and was rebuilt from the ground up into its own site. It's deliberately simple under the hood — hand-written HTML, CSS, and vanilla JavaScript with no framework, a shared shell that injects the nav and footer on every page, and one cohesive design system.</p>
-      <p>It runs on <b>Cloudflare Pages</b> (static hosting). The Observatory's uploads, storage, and gallery data are powered by <b>Cloudflare Functions</b> and an <b>R2</b> bucket, with a passphrase-gated admin area; uploads can come from the admin form, straight from a phone's camera, or an automatic folder watcher, and EXIF is read on the server to fill in a shot's settings. Live data comes straight from public APIs in the browser; the astronomical calendar is proxied through a small Function. The Telescope feature adds a zero-dependency local Node "bridge" that relays the NexStar protocol over TCP to the mount.</p>
-      <p>It was built in phases — foundations, the Observatory and its upload backend, the Library, the telescope comms, and capture integrations — as an evolving personal project, and it keeps growing.</p>
-    </section>
-
-    <!-- COMPANION TOOLS -->
-    <section class="card legal">
-      <h2>Companion tools (run on your computer)</h2>
-      <p>Two small, zero-dependency Node scripts live alongside the site for the things a browser can't do on its own. Both run locally, talk to the site over the network, and need nothing installed beyond <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>.</p>
-      <p><b>🔭 Telescope bridge</b> — <code>bridge/astrolab-bridge.js</code>. Relays the NexStar protocol to your mount so the Telescope page can drive it. Run <code>node astrolab-bridge.js</code> (or <code>--sim</code> to try it with no hardware); full setup is in <code>bridge/README.md</code>.</p>
-      <p><b>📁 Folder watcher</b> — <code>tools/nexlab-watch.js</code>. Watches your iCap / AutoStakkert / RegiStax export folder and auto-uploads new finished stills and clips to the Observatory. Run <code>TOKEN=yourpassphrase node nexlab-watch.js "C:\path\to\exports"</code>. It skips non-web formats (TIFF, AVI, SER) with a reminder to export them to PNG/JPG/MP4.</p>
+      <p>It runs on <b>Cloudflare Pages</b> (static hosting) with a handful of small <b>Cloudflare Functions</b> that proxy and cache the feeds a browser can't fetch directly. Most live data comes straight from public APIs in the browser. There's no build step, no framework, and no database — just files.</p>
+      <p>It was built in phases as an evolving personal project, and it keeps growing.</p>
     </section>
 
     <!-- RESOURCES -->
@@ -142,12 +135,12 @@
     <!-- DATA SOURCES + LEGAL -->
     <section class="card legal" style="margin-top:32px">
       <h2>Credits &amp; data sources</h2>
-      <p>AstroLAB stands on a lot of open data and tools: <b>Launch Library 2</b> (The Space Devs) for launches, the <b>Spaceflight News API</b> for headlines, <b>NASA</b> resources for Artemis and imagery, <b>In-The-Sky.org</b> for the astronomical calendar, <b>D3-Celestial</b> for the star chart, and <b>Wikipedia</b> &amp; the <b>SEDS Messier Database</b> for catalog references. Hosting, storage, and serverless functions are provided by <b>Cloudflare</b>. A fuller list lives on the <a href="sources.html">Data Sources</a> page.</p>
+      <p>AstroLAB stands on a lot of open data and tools: <b>Launch Library 2</b> (The Space Devs) for launches, the <b>Spaceflight News API</b> for headlines, <b>NOAA SWPC</b> and <b>Helioviewer</b> for space weather and solar imagery, <b>NASA/JPL SSD-CNEOS</b> for near-Earth objects and fireballs, <b>NASA</b> resources for missions and imagery, <b>In-The-Sky.org</b> for the astronomical calendar, <b>Open-Meteo</b> for observing conditions, <b>D3-Celestial</b> for the star chart, <b>GeoNames</b> for place lookup, and <b>Wikipedia</b> &amp; the <b>SEDS Messier Database</b> for catalog references. Hosting, storage, and serverless functions are provided by <b>Cloudflare</b>. The full list with licences lives on the <a href="sources.html">Data Sources</a> page.</p>
 
       <h2>Disclaimers &amp; legal</h2>
-      <p><b>Personal, educational use.</b> AstroLAB is a personal, non-commercial project, built for one observer's own use and not intended for distribution. Content is provided for general information, education, and stargazing convenience only — not professional, navigational, or safety advice.</p>
+      <p><b>Personal, educational use.</b> AstroLAB is a personal, non-commercial project, shared freely in the hope it's useful to other amateur astronomers. Content is provided for general information, education, and stargazing convenience only — not professional, navigational, or safety advice.</p>
       <p><b>No warranty.</b> Astronomical, mission, and weather data may be delayed, incomplete, or inaccurate. Everything here is provided "as is" and "as available," without guarantees of accuracy, uptime, or fitness for any particular purpose.</p>
-      <p><b>Telescope control &amp; equipment.</b> The Telescope feature commands real hardware. You are responsible for supervising the mount at all times and for any damage to equipment, surroundings, or yourself. Always keep the STOP control within reach, and never leave a slewing telescope unattended.</p>
+      <p><b>Telescope &amp; equipment safety.</b> If you're driving a motorised mount — from any software — supervise it at all times. You are responsible for any damage to equipment, surroundings, or yourself. Keep a STOP control within reach, and never leave a slewing telescope unattended.</p>
       <p><b>⚠️ Solar safety.</b> Never point the telescope at the Sun without a proper full-aperture solar filter fitted over the front. Improper solar observing can cause instant, permanent blindness and damage equipment.</p>
       <p><b>Trademarks.</b> Celestron, NexStar, StarSense, SkyPortal, NexImage, and NexYZ are trademarks of Celestron, LLC. NASA, Artemis, and related names are property of the U.S. government / NASA. All other product names, logos, trademarks, and data remain the property of their respective owners. AstroLAB is independent and not affiliated with, endorsed by, or sponsored by any of them; references are for identification and educational purposes only.</p>
       <p><b>Liability.</b> To the maximum extent permitted by law, the operator of this site is not liable for any loss or damage arising from its use or from reliance on its data or controls.</p>

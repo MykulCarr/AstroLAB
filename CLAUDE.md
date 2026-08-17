@@ -40,3 +40,10 @@ updating docs as you go.
   local-only paths with a `functions/<dir>/_middleware.js` (returns 404);
   `_redirects` can't 404 an existing file.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.
+- **Session notes live at `docs/NOTES.md`**, not the repo root — `docs/` is 404'd,
+  so internal notes stay off the public site. Append there; don't create a new
+  root `NOTES.md`.
+- **Owner-only pages** (`/observatory/`, `/telescope/`) are gated by
+  `functions/lib/private-gate.js` and hidden from the nav by `astro-shell.js`.
+  It's concealment, not auth — never put anything sensitive behind it. Pages in a
+  subdirectory need **absolute** asset paths (`/assets/…`).

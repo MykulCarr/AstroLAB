@@ -18,36 +18,42 @@
   <main class="wrap">
     <section class="page-title">
       <h1>Privacy Policy</h1>
-      <div class="sub">Last updated: May 30, 2026</div>
+      <div class="sub">Last updated: August 17, 2026</div>
     </section>
 
     <section class="card legal">
       <h2>Overview</h2>
-      <p>AstroLAB is a personal astronomy dashboard and observatory gallery that runs in your browser. It is designed to minimize data collection.</p>
+      <p>AstroLAB is a personal astronomy dashboard that runs in your browser. There are no user accounts, no sign-in, and nothing you do here is tied to an identity. This page describes exactly what does happen, including the parts involving other companies.</p>
 
       <h2>Data Stored On Your Device</h2>
-      <p>The app stores your settings and lightweight cached content in your browser's localStorage so pages load faster and remember your preferences — such as theme and your observing location.</p>
+      <p>The site stores your settings and lightweight cached content in your browser's localStorage so pages load faster and remember your preferences — for example your observing location and recently fetched feed data. This stays on your device; it is not transmitted to us. Clearing your site data removes it.</p>
+      <p>The site sets no cookies during normal browsing. (The operator's own private pages use a single functional cookie to remember an unlock; ordinary visitors never receive it.)</p>
+
+      <h2>Hosting</h2>
+      <p>The site is hosted on <b>Cloudflare Pages</b>. As with any website, Cloudflare processes requests on our behalf and records standard technical information — including your IP address, user agent, and the URL requested — in its edge logs for delivery, caching, and abuse prevention. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.</p>
 
       <h2>Data Sent To Third Parties</h2>
-      <p>When you use the dashboard, your browser requests data from third-party providers, including NASA, Launch Library 2 (The Space Devs), the Spaceflight News API, and public astronomy reference services. Your IP address and request metadata may be visible to those providers as part of normal web requests.</p>
+      <p>Most live data is fetched by your browser directly from the provider, which means <b>your IP address and request metadata are visible to that provider</b>, exactly as if you had visited their site. Depending on which pages you open, that can include:</p>
+      <p>NOAA Space Weather Prediction Center · Helioviewer · the Spaceflight News API · NASA · Open-Meteo · jsDelivr (which serves the star-chart library, so it sees every visit to the sky chart) · and the other sources listed on the <a href="sources.html">Data Sources</a> page.</p>
+      <p><b>Open-Meteo receives your approximate or precise coordinates</b> when you request local observing conditions, because that is what the forecast is calculated from.</p>
 
-      <h2>Calendar / Feed Proxy</h2>
-      <p>Some feed requests (for example the astronomical calendar) may pass through a Cloudflare Worker proxy for CORS compatibility. The proxy fetches the data and returns it to your browser.</p>
+      <h2>Feed Proxies</h2>
+      <p>Some feeds are fetched server-side instead, through small Cloudflare Functions on this site, either because the provider doesn't allow direct browser requests or to cache the result. These cover launches, near-Earth objects and their orbits, fireball events, and the astronomical calendar. When a request goes through a proxy, the upstream provider sees our server rather than you — but the request still passes through Cloudflare's logs as described above.</p>
 
-      <h2>Cookies And Tracking</h2>
-      <p>This site does not use advertising cookies or behavioral profiling scripts. Privacy-preserving, aggregated analytics may be enabled for site operations. External links you open may use their own cookies under their own policies.</p>
+      <h2>Analytics</h2>
+      <p>This site uses <b>Cloudflare Web Analytics</b>, which is cookieless and does not fingerprint or track individuals across sites. It reports aggregate figures such as page views and referrers so we know which pages are used and whether anything is broken. There are no advertising cookies, no behavioural profiling, and nothing is sold or shared with advertisers.</p>
 
       <h2>Device Location (GPS)</h2>
-      <p>The app never requests your device's GPS position automatically. Location access is only initiated when you explicitly choose it for the sky chart or observing location, and only after you grant permission in your browser. You may deny or revoke that permission at any time. A manual place lookup makes no GPS request.</p>
+      <p>The site never requests your device's GPS position automatically. Location access happens only when you explicitly choose it for the sky chart or observing conditions, and only after you grant permission in your browser. You may deny or revoke that permission at any time. Searching for a place by name makes no GPS request. Your position is used to compute what's overhead and, for weather, is sent to Open-Meteo as described above; it is not stored on our servers.</p>
 
-      <h2>Uploaded Media</h2>
-      <p>If you upload photos or video to the Observatory, those files are stored only to provide the gallery feature. Capture and editing happen on your own devices and software before upload.</p>
+      <h2>External Links</h2>
+      <p>Pages link out to observatories, agencies, catalogs, and reference sites. Those sites have their own policies and may set their own cookies.</p>
 
       <h2>Data Retention</h2>
-      <p>Locally stored settings and caches stay in your browser until they expire naturally or you clear site data.</p>
+      <p>We hold no database of visitors. Locally stored settings and caches stay in your browser until they expire or you clear site data. Cloudflare's edge logs and aggregate analytics are retained according to Cloudflare's own retention schedule.</p>
 
       <h2>Contact</h2>
-      <p>For privacy questions, takedown requests, or corrections, contact: <a href="mailto:hn-station@protonmail.com">hn-station@protonmail.com</a>.</p>
+      <p>For privacy questions, takedown requests, or corrections, contact <span class="mailto" data-user="hn-station" data-domain="protonmail.com">hn-station <span aria-hidden="true">[at]</span> protonmail.com</span>.</p>
     </section>
   </main>
 
