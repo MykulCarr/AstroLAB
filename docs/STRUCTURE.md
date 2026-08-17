@@ -153,6 +153,14 @@ AstroLAB/
 │
 └─ tools/                     # LOCAL dev/ops scripts (/tools/* 404'd by middleware)
     ├─ nexlab-watch.js
+    ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
+    ├─ factcheck/             # mission-catalogue verification pipeline (see §6)
+    │   ├─ layer0-checks.js       # deterministic self-consistency — no model
+    │   ├─ layer1-extract.js      # prose → atomic claims (Ollama, local)
+    │   ├─ layer2-contradictions.js # figure disagreements (embeddings, local)
+    │   ├─ layer3-rank.js         # rank claims by risk before spending anything
+    │   ├─ layer3-provenance.js   # claim vs. source sentence, qualifier loss
+    │   └─ out/                   # claims.jsonl, verdicts.jsonl, embeddings cache
     └─ hooks/pre-commit       # warns when code changes w/o a docs/ update
 ```
 
@@ -205,7 +213,36 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   site (they're listed here for completeness).
 - **Lint before committing JS:** `npm run lint` (config in
   [eslint.config.mjs](eslint.config.mjs)) flags unused vars / dead code.
+- **Dates in `data/missions.json` are UTC.** Several launches and landings fall
+  on a different local date — Falcon 9's first landing was the evening of 21 Dec
+  2015 in Florida, 22 Dec UTC — and the catalogue uses the UTC day throughout.
+  `missions.html` states this on the page so the odd-looking dates read as
+  deliberate. When adding a mission, convert before entering the date.
 - **Docs are source of truth:** update the summaries in this `docs/` folder in
   the same commit as any major change (rule in [`/CLAUDE.md`](../CLAUDE.md)). A
   `tools/hooks/pre-commit` hook warns if code is committed without a doc update —
   install once with `git config core.hooksPath tools/hooks`.
+
+## 6. Fact-check pipeline (`tools/factcheck/`)
+
+Local-first verification of the 115-mission catalogue, ordered so everything
+decidable for free is decided before anything costs tokens. Layers 0–2 run
+entirely on localhost via Ollama; only the Layer 3 verification spends anything.
+
+| Layer | Does | Cost |
+| --- | --- | --- |
+| 0 | Self-consistency: crew counts vs crew list, launch stat vs `when`, link shape, placeholder text | free |
+| 1 | Prose → atomic claims, each naming its mission (`out/claims.jsonl`) | free, local |
+| 2 | Near-identical claims with disagreeing figures (`out/embeddings.json` cache) | free, local |
+| 3 | `layer3-rank.js` scores claims by risk; `layer3-provenance.js` pairs each claim with its source sentence; verification itself is manual/web (`out/verdicts.jsonl`) | tokens |
+
+Two rules learned the hard way, both documented in the scripts:
+
+- **Never verify a claim without reading the sentence it came from.** Layer 1
+  paraphrases, and a paraphrase can drop the qualifier that made the original
+  true. One claim read "first spacecraft to carry six people" (false — STS-9,
+  1983) from a source saying "most people aboard a single *commercial*
+  spacecraft" (true). "Correcting" the data there would have introduced an error.
+- **A clean result is a reason to check the checker.** Layer 0's first date rule
+  produced 32 false positives; Layer 2's first zero was measuring malformed
+  claims. Both looked like good news.

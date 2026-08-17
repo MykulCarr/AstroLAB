@@ -2375,7 +2375,7 @@
       {
         "date": "January 2003",
         "heading": "Fading into silence",
-        "body": "As its plutonium power source decayed, Pioneer 10's signal grew steadily weaker over three decades of tracking. The last confirmed signal was received on January 22, 2003, from roughly 12 billion kilometers away, after which the transmission faded below the threshold of detection."
+        "body": "As its plutonium power source decayed, Pioneer 10's signal grew steadily weaker over three decades of tracking. The last confirmed signal was received on January 23, 2003 UTC, from roughly 12 billion kilometers away, after which the transmission faded below the threshold of detection."
       }
     ],
     "firsts": {
@@ -2423,7 +2423,7 @@
       },
       {
         "label": "Last contact",
-        "value": "January 22, 2003"
+        "value": "January 23, 2003"
       },
       {
         "label": "Distance at last contact",
@@ -9287,7 +9287,7 @@
         "body": "For sixty years rockets were thrown away after a single use. SpaceX bet that flying the booster back and reusing it could change the economics of spaceflight."
       },
       {
-        "date": "Dec 21, 2015",
+        "date": "Dec 22, 2015",
         "heading": "Touchdown",
         "body": "After releasing 11 satellites, the Falcon 9 first stage reversed course and set down upright at Cape Canaveral — the first orbital-class booster ever recovered."
       },
@@ -9311,7 +9311,7 @@
     "stats": [
       {
         "label": "Date",
-        "value": "Dec 21, 2015",
+        "value": "Dec 22, 2015",
         "note": "Cape Canaveral"
       },
       {
@@ -9524,7 +9524,7 @@
     "significance": "Electron is Rocket Lab's small orbital rocket, built specifically to give individual satellites in the tens-to-hundreds-of-kilogram range a dedicated ride rather than a seat as secondary cargo on a larger launch. Its carbon-composite airframe and 3D-printed, battery-powered Rutherford engines were unusual manufacturing choices when the rocket debuted, and Electron went on to become one of the most frequently flown orbital rockets in the world — in several recent years only SpaceX's Falcon 9 has launched more often among US-flown rockets.",
     "story": [
       {
-        "date": "May 25, 2017",
+        "date": "May 24, 2017",
         "heading": "First flight, cut short",
         "body": "Electron's debut flight, nicknamed “It's a Test,” lifted off from Rocket Lab's own launch pad on the Mahia Peninsula in New Zealand, the world's first private orbital launch site. A ground equipment fault disrupted tracking data partway through the flight, and range safety rules called for the mission to be terminated before reaching orbit, even though the rocket itself had flown normally."
       },
@@ -9570,7 +9570,7 @@
     "stats": [
       {
         "label": "First launch",
-        "value": "May 25, 2017"
+        "value": "May 24, 2017"
       },
       {
         "label": "Height",

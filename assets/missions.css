@@ -175,6 +175,10 @@
 .mission-meta-row { color: var(--faint); font-size: 12px; margin: 2px 0 12px; }
 .mission-soon-note { color: var(--muted); font-size: 14px; margin: 0; padding: 6px 0 10px; }
 
+/* Why the odd date on one or two entries — stated once, quietly, rather than
+   per-card. */
+.missions-convention { color: var(--muted); font-size: 13px; line-height: 1.55; max-width: 62ch; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+
 /* ============================================================
    Mission catalogue — filter tabs + story cards (data-driven)
    ============================================================ */
