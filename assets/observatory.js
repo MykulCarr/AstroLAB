@@ -479,7 +479,7 @@
     } catch {}
     if (!data) {
       try {
-        const r = await fetch("data/observatory.json", { cache: "no-store" });
+        const r = await fetch("/data/observatory.json", { cache: "no-store" });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         data = await r.json();
       } catch (e) {
@@ -523,7 +523,7 @@
     if (!el) return;
     if (isAdmin()) {
       el.style.display = "";
-      el.innerHTML = `<span>📤</span><span><b>Admin mode.</b> Add captures at <a href="admin.html" style="color:var(--accent-2)">/admin</a>, or shoot through the eyepiece from your phone at <a href="capture.html" style="color:var(--accent-2)">/capture</a>.</span>`;
+      el.innerHTML = `<span>📤</span><span><b>Admin mode.</b> Add captures at <a href="/admin.html" style="color:var(--accent-2)">/admin</a>, or shoot through the eyepiece from your phone at <a href="/capture.html" style="color:var(--accent-2)">/capture</a>.</span>`;
     } else {
       el.style.display = "none";
     }

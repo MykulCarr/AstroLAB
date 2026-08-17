@@ -4,20 +4,29 @@
   "use strict";
 
   const NAV = [
-    { key: "index",       href: "index.html",       label: "The Record",  ico: "🏠" },
-    { key: "spaceweather",href: "spaceweather.html",label: "Space Weather", ico: "☀️" },
-    { key: "impacts",     href: "impacts.html",     label: "Impacts",     ico: "☄️" },
-    { key: "missions",    href: "missions.html",    label: "Missions",    ico: "🗺️" },
-    { key: "launches",    href: "launches.html",    label: "Launches",    ico: "🚀" },
-    { key: "currents",    href: "currents.html",    label: "Currents",    ico: "🌊" },
-    { key: "observatory", href: "observatory.html", label: "Observatory", ico: "🔭" },
-    { key: "sky",         href: "sky.html",         label: "The Sky",     ico: "🌌" },
-    { key: "telescope",   href: "telescope.html",   label: "Telescope",   ico: "🛰️" },
-    { key: "library",     href: "library.html",     label: "Library",     ico: "📚" },
+    { key: "index",       href: "/index.html",       label: "The Record",  ico: "🏠" },
+    { key: "spaceweather",href: "/spaceweather.html",label: "Space Weather", ico: "☀️" },
+    { key: "impacts",     href: "/impacts.html",     label: "Impacts",     ico: "☄️" },
+    { key: "missions",    href: "/missions.html",    label: "Missions",    ico: "🗺️" },
+    { key: "launches",    href: "/launches.html",    label: "Launches",    ico: "🚀" },
+    { key: "currents",    href: "/currents.html",    label: "Currents",    ico: "🌊" },
+    { key: "observatory", href: "/observatory/",     label: "Observatory", ico: "🔭" },
+    { key: "sky",         href: "/sky.html",         label: "The Sky",     ico: "🌌" },
+    { key: "telescope",   href: "/telescope/",       label: "Telescope",   ico: "🛰️" },
+    { key: "library",     href: "/library.html",     label: "Library",     ico: "📚" },
   ];
 
-  const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  const current = file === "" ? "index" : file.replace(/\.html$/, "");
+  /* Owner-only pages. They live in their own directories behind a 404 gate
+     (functions/lib/private-gate.js); this just keeps them out of the nav so the
+     public site shows no trace of them. The gate sets a JS-readable cookie
+     precisely so this check can work — it's concealment, not security. */
+  const PRIVATE = ["observatory", "telescope"];
+  const unlocked = document.cookie.split(";").some((c) => c.trim() === "astrolab_private=1");
+  const visible = (key) => unlocked || !PRIVATE.includes(key);
+
+  // Handles both /missions.html and directory URLs like /observatory/.
+  const seg = location.pathname.replace(/\/index\.html$/, "/").split("/").filter(Boolean).pop() || "index";
+  const current = seg.toLowerCase().replace(/\.html$/, "");
 
   const byKey = Object.fromEntries(NAV.map(n => [n.key, n]));
   const linkHtml = (key) => {
@@ -28,7 +37,7 @@
     return `<a href="${n.href}" class="${active ? "active" : ""}" data-key="${n.key}"><span class="ico" aria-hidden="true">${n.ico}</span>${n.label}${soon}</a>`;
   };
   // Two slim rows. Row 1: the personal observatory/sky tools; row 2: the live space feeds.
-  const ROW1 = ["index", "observatory", "sky", "telescope", "library"];
+  const ROW1 = ["index", "observatory", "sky", "telescope", "library"].filter(visible);
   const ROW2 = ["spaceweather", "impacts", "missions", "launches", "currents"];
   const navLinks =
     `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
@@ -83,7 +92,8 @@
      touches localhost, so there's no console noise or wasted requests.
      The Telescope page has its own prominent badge, so we skip it there.       */
   function setupBridgeBadge() {
-    if (current === "telescope" || !topbar) return;
+    // Also skipped when locked — the badge links to Telescope and would give it away.
+    if (current === "telescope" || !topbar || !unlocked) return;
     let rec;
     try { rec = JSON.parse(localStorage.getItem("astrolab_bridge_v1") || "null"); } catch { rec = null; }
     // Only activate if a bridge was seen in the last 24h (a sliding session window).
@@ -94,7 +104,7 @@
     const badge = document.createElement("a");
     badge.className = "astro-bridge-badge";
     badge.id = "astroBridgeBadge";
-    badge.href = "telescope.html";
+    badge.href = "/telescope/";
     badge.title = "Telescope mount status — click to open the console";
     badge.hidden = true;
     badge.innerHTML = `<span class="abb-dot" aria-hidden="true"></span><span class="abb-text">Mount</span>`;

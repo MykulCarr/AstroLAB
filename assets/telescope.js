@@ -190,7 +190,7 @@
     const openBtn = $("#telEyepieceOpen");
     if (!dlg || !frame || !openBtn || typeof dlg.showModal !== "function") return;
     openBtn.addEventListener("click", () => {
-      if (!frame.src) frame.src = "eyepiece-tool.html";
+      if (!frame.src) frame.src = "/eyepiece-tool.html";
       dlg.showModal();
     });
     $("#telEyepieceClose").addEventListener("click", () => dlg.close());

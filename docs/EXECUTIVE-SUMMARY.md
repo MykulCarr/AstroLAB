@@ -40,10 +40,16 @@ of the owner's own astrophotography.
 | **Missions** | A story-driven catalogue of milestone space missions — crewed and uncrewed, historic and ongoing — grouped by NASA, international agencies, or commercial operators, each expandable into its full story. Currently headlined by a live Artemis II tracker: trajectory animation, mission phase, and live news counting down to launch. |
 | **Launches** | Upcoming and recent rocket launches with site, operator, agency, and purpose — always fast because it's served from a cache. |
 | **Currents** | A curated directory of the world's ongoing astronomical research programs and instruments, filterable by theme and status. |
-| **Observatory** | The owner's own captured images — a browsable gallery with a private upload/admin flow. |
+| **Observatory** 🔒 | The owner's own captured images — a browsable gallery with a private upload/admin flow. |
 | **The Sky** | An interactive horizon-to-horizon star map to find and orient to any object, visible now or not. |
-| **Telescope** | A control console that talks to the owner's physical mount (via a small program running on their own computer). |
+| **Telescope** 🔒 | A control console that talks to the owner's physical mount (via a small program running on their own computer). |
 | **Library** | Reference hub → This Month (calendar), Messier catalog, Glossary, Guides. |
+
+🔒 **Observatory and Telescope are owner-only.** They don't appear in the
+navigation and return a normal "page not found" for anyone else. The owner
+unlocks them once per device by visiting the page with a key in the URL, which
+remembers the choice for a year. This hides them from visitors and search
+engines; it is not a security boundary, so nothing sensitive should go there.
 
 The main maps and live imagery — the near-Earth-object orbit map, the solar
 disk viewer, the aurora polar maps, and The Sky's star chart — can each be

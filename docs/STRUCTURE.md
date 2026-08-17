@@ -23,9 +23,9 @@ nav rows. The brand is pinned left; the two rows group the site by intent:
 ```text
 Row 1 — MY tools (observe & plan)      Row 2 — LIVE feeds (the wider cosmos)
   The Record   (index.html)              Space Weather (spaceweather.html)
-  Observatory  (observatory.html)        Impacts       (impacts.html)
+  Observatory  (/observatory/) 🔒        Impacts       (impacts.html)
   The Sky      (sky.html)                Missions      (missions.html)
-  Telescope    (telescope.html)          Launches      (launches.html)
+  Telescope    (/telescope/)   🔒        Launches      (launches.html)
   Library      (library.html)            Currents      (currents.html)
 ```
 
@@ -73,9 +73,9 @@ Page-specific files:
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) + [missions-data.js](assets/missions-data.js) | [missions.css](assets/missions.css) | bundled dataset + Spaceflight News API (Artemis II tracker) |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
-| Observatory | [observatory.html](observatory.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
+| Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
 | The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js) | [sky.css](assets/sky.css) | d3-celestial (CDN) |
-| Telescope | [telescope.html](telescope.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
+| Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
 | Library | [library.html](library.html) | *(shell only)* | [library.css](assets/library.css) | — |
 | · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js) | library.css | `data/astronomy-events.json` |
 | · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js) | library.css | `data/messier.json` |
@@ -93,7 +93,9 @@ Page-specific files:
 
 ```text
 AstroLAB/
-├─ *.html                     # one file per page (see table above)
+├─ *.html                     # one file per public page (see table above)
+├─ observatory/index.html     # 🔒 owner-only — gated by a Function
+├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ robots.txt
 ├─ wrangler.toml              # Pages project + R2 binding
@@ -134,6 +136,8 @@ AstroLAB/
 │   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
 │   ├─ media/[[path]].js      # streams Observatory media from R2
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
+│   ├─ lib/private-gate.js    # shared unlock logic for the owner-only pages
+│   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
 │   └─ {docs,bridge,tools}/_middleware.js  # 404 these subtrees (hide from public)
 │
 ├─ lib/
@@ -174,10 +178,11 @@ hook runs under Git for Windows) and `CLAUDE.md` (working rules — note: this o
 | `/media/*` | GET | — | Stream a media object from R2 |
 | `/api/upload` `/api/update` `/api/delete` `/api/storage` | POST/GET | passphrase | Observatory admin |
 | `/api/mpu-create` `/api/mpu-part` `/api/mpu-complete` | POST/PUT | passphrase | Large-file multipart upload |
+| `/observatory/` `/telescope/` | GET | `PRIVATE_KEY` cookie | Owner-only pages — 404 unless unlocked |
 
 **Bindings:** `MEDIA` (R2 bucket `astrolab`). Secrets are set in the Pages
 dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
-optional `LL2_TOKEN`).
+`PRIVATE_KEY`, optional `LL2_TOKEN`).
 
 ---
 
@@ -188,6 +193,10 @@ optional `LL2_TOKEN`).
 - **One script per page:** page logic lives in `assets/<page>.js` as an IIFE;
   shared helpers are the exception, not the rule.
 - **Library sub-pages** share `library.css`.
+- **Pages in a subdirectory must use absolute asset paths** (`/assets/…`, not
+  `assets/…`). Observatory and Telescope live one level down, where a relative
+  path would resolve to `/observatory/assets/…` and 404. This applies to
+  `fetch()` calls in their JS too.
 - **`bridge/` and `tools/`** run locally and are *not* part of the deployed
   site (they're listed here for completeness).
 - **Lint before committing JS:** `npm run lint` (config in

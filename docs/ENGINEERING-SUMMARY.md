@@ -101,6 +101,36 @@ Summary of auth tiers:
 - **Token-gated:** `/api/launches-seed`.
 - **Path-hiding middleware:** `functions/{docs,bridge,tools}/_middleware.js`
   return 404 for those subtrees (see below).
+- **Owner-only pages:** `functions/{observatory,telescope}/_middleware.js` gate
+  `/observatory/` and `/telescope/` (see next section).
+
+## Owner-only pages (hide, not secure)
+
+Observatory (a personal journal) and Telescope (drives real hardware) are not part
+of the public site. Both live in their own directory so the existing
+`_middleware.js` pattern can gate them; the shared logic is in
+[`functions/lib/private-gate.js`](../functions/lib/private-gate.js).
+
+| Request | Result |
+| ------- | ------ |
+| `?key=<PRIVATE_KEY>` | Sets cookie `astrolab_private=1` (1 year), 302 to the clean URL |
+| Cookie present | `next()` — page serves normally |
+| Neither | Serves `404.html` with status 404, identical to any missing page |
+| `?lock=1` | Clears the cookie — preview the site as the public sees it |
+
+`assets/astro-shell.js` reads the same cookie and filters both entries out of the
+nav when locked, so the public site shows no trace of them. It also suppresses the
+bridge-status badge, which links to Telescope.
+
+> **This is concealment, not authentication.** The cookie is deliberately
+> JS-readable (the nav needs it) and the key travels in a URL. It defeats crawlers
+> and casual discovery — nothing more. Don't put anything sensitive behind it; use
+> the `ADMIN_TOKEN` tier for that.
+
+`PRIVATE_KEY` is a Pages secret, never committed:
+`wrangler pages secret put PRIVATE_KEY --project-name astrolab`. **If it is unset,
+both pages 404 for everyone including the owner** — that's the failure mode to
+check first if they stop loading.
 
 ## Important behaviours & gotchas
 
@@ -115,7 +145,9 @@ Summary of auth tiers:
   so a direct upload never sweeps up a dependency tree.
 - **Defensive rendering:** space-weather panels load independently; wrap new
   panels in try/catch so one upstream outage can't blank the page.
-- **Clean URLs:** Pages 308-redirects `/page.html` → `/page`.
+- **Clean URLs:** Pages 308-redirects `/page.html` → `/page`. Because of this, any
+  new gated directory must be verified at *both* `/thing` and `/thing/` — a gate
+  that only catches one form leaves the page reachable.
 
 ## Tooling & conventions
 

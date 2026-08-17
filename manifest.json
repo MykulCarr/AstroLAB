@@ -33,13 +33,6 @@
             "icons": []
         },
         {
-            "name": "Observatory",
-            "short_name": "Observatory",
-            "description": "Gallery of telescope captures",
-            "url": "/observatory.html",
-            "icons": []
-        },
-        {
             "name": "Missions",
             "short_name": "Missions",
             "description": "Artemis II mission tracker",
