@@ -725,6 +725,11 @@
   const GROUP_LABEL = Object.fromEntries(GROUPS);
   let missionFilter = "all";
 
+  // The catalogue is fetched from data/missions.json rather than shipped as a
+  // script, so ~450 KB of mission prose doesn't block first paint. Populated
+  // once by boot() before anything renders. Schema: data/README.md.
+  let MISSIONS = [];
+
   // Order within a group: still-flying / upcoming missions first ("live"),
   // then completed/lost missions in chronological order. The sort key is read
   // from the `when` string (year, plus month when present), so entries can be
@@ -742,7 +747,7 @@
   function renderFilterTabs() {
     const mount = $("#missionsFilter");
     if (!mount) return;
-    const all = window.ASTRO_MISSIONS || [];
+    const all = MISSIONS;
     const count = (k) => (k === "all" ? all.length : all.filter((m) => m.group === k).length);
     const tabs = [["all", "All missions"], ...GROUPS].filter(([k]) => k === "all" || count(k) > 0);
     mount.innerHTML = tabs
@@ -761,7 +766,7 @@
   function renderMissions() {
     const mount = $("#missionsList");
     if (!mount) return;
-    const all = window.ASTRO_MISSIONS || [];
+    const all = MISSIONS;
     const list = missionFilter === "all" ? all : all.filter((m) => m.group === missionFilter);
     if (!list.length) {
       mount.innerHTML = `<p class="mission-soon-note">No missions in this group yet.</p>`;
@@ -786,9 +791,8 @@
   // ============================================================
   // Boot
   // ============================================================
-  function boot() {
-    renderFilterTabs();
-    renderMissions();
+  async function boot() {
+    // Delegated, so it can be wired before the tabs themselves exist.
     const filterBar = $("#missionsFilter");
     if (filterBar) filterBar.addEventListener("click", (ev) => {
       const btn = ev.target.closest(".mission-tab");
@@ -797,6 +801,23 @@
       renderFilterTabs();
       renderMissions();
     });
+
+    try {
+      const res = await fetch("/data/missions.json");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data) || !data.length) throw new Error("empty catalogue");
+      MISSIONS = data;
+    } catch {
+      const mount = $("#missionsList");
+      if (mount) {
+        mount.innerHTML = `<p class="mission-soon-note">The mission catalogue couldn't be loaded just now. Please refresh to try again.</p>`;
+      }
+      return;
+    }
+
+    renderFilterTabs();
+    renderMissions();
     setInterval(() => renderArtemisTracker(artemisTrackerData || { articles: [], watchItems: [], fetchedAt: 0 }), 60 * 1000);
     setInterval(() => loadArtemisTracker(true), CACHE.artemis.ttlMs);
   }

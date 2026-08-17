@@ -70,7 +70,7 @@ Page-specific files:
 | The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
-| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) + [missions-data.js](assets/missions-data.js) | [missions.css](assets/missions.css) | bundled dataset + Spaceflight News API (Artemis II tracker) |
+| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched) + Spaceflight News API (Artemis II tracker) |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
@@ -121,6 +121,7 @@ AstroLAB/
 ├─ brand/                     # logo kit: favicons, app icons, wordmark, logos
 │
 ├─ data/                      # static datasets (served as-is)
+│   ├─ missions.json          # mission catalogue (115 entries) — fetched by Missions
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms

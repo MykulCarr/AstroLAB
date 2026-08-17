@@ -1,3 +1,9 @@
+// SUPERSEDED — targets the old assets/missions-data.js JS format, which no
+// longer exists. The catalogue now lives in data/missions.json, so merging
+// drafts is plain JSON manipulation and needs no source-rewriting at all.
+// Kept only for its checkLink() helper, which the planned tools/check-links.js
+// should lift out. Do NOT run this against data/missions.json.
+//
 // Merge workflow-drafted mission story content into assets/missions-data.js.
 // Usage: node merge-missions.js <drafts.json> <missions-data.js path>
 // drafts.json: array of { id, ok, draft: { significance, story, firstsHeading, firsts,

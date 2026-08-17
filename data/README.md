@@ -1,6 +1,54 @@
-# Astronomy Events Data
+# AstroLAB Data Files
 
-This directory contains JSON data files for the AstroLab page.
+Static JSON datasets served as-is. Each is fetched at runtime by its page.
+
+## missions.json
+
+The mission catalogue rendered by [`assets/missions.js`](../assets/missions.js)
+into collapsible "mission story" cards on `missions.html`. A hand-curated list of
+the missions that mattered — milestones of discovery and innovation, crewed and
+uncrewed — organised by who flew them.
+
+It is a plain JSON **array** of mission objects, fetched after first paint. (It
+used to be `assets/missions-data.js`, a 450 KB render-blocking script; it was
+converted to data so it no longer delays the page.) Add a mission by appending an
+object.
+
+### Schema
+
+| Field | Required | Notes |
+| ----- | -------- | ----- |
+| `id` | ✓ | unique slug — used for anchors and the tracker hookup |
+| `name` | ✓ | display name |
+| `emoji` | ✓ | glyph in the summary row |
+| `group` | ✓ | `"nasa"` \| `"intl"` \| `"commercial"` |
+| `operator` | ✓ | agency/company in the byline, e.g. `"NASA / JPL"` |
+| `crewed` | ✓ | `true` = crewed, `false` = robotic |
+| `when` | ✓ | human-readable date/span. **Include a month where ordering matters** — the sort reads a year plus an optional month out of this string, so `"Jul 1969"` sorts after `"Mar 1969"` |
+| `status` | ✓ | `{ label, cls }`; `cls` ∈ `active-mission` \| `complete` \| `profile` \| `lost` |
+| `tagline` | ✓ | one line under the name in the summary row |
+| `vehicle` | | launch vehicle + spacecraft |
+| `significance` | | one bold paragraph: why this mission matters |
+| `story[]` | | narrative beats — `{ heading, date?, body }` |
+| `firsts` | | `{ heading?, items[] }` — accomplishments / records |
+| `challenges` | | `{ heading?, items[] }` — problems faced and the response |
+| `legacy` | | `{ heading?, items[] }` — lasting impact |
+| `stats[]` | | `{ label, value, note? }` — "by the numbers" |
+| `crew[]` | | `{ name, role }` |
+| `links[]` | | `{ label, url, note? }` — **verify these resolve**; see `tools/merge-missions.js` |
+| `tracker` | | live telemetry module id (only `"artemis2"` today) |
+
+Everything below `tagline` is optional: an entry with just the required fields
+renders cleanly as a stub, and the full story can be added later.
+
+Status labels in use: `COMPLETE`/`complete`, `ACTIVE`/`active-mission`,
+`LOST`/`lost`, `PLANNED`/`profile`.
+
+### Ordering
+
+Authoring order doesn't matter. `missions.js` sorts each group with still-flying
+and upcoming missions first, then completed/lost ones chronologically, deriving
+the key from `when`.
 
 ## astronomy-events.json
 
