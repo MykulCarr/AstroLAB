@@ -1653,7 +1653,7 @@
       "heading": "Firsts and records",
       "items": [
         "Second crewed mission to orbit the Moon, after Apollo 8",
-        "Fastest speed ever reached by a crewed vehicle, about 39,897 km/h (24,791 mph) on reentry, still a Guinness World Record",
+        "Fastest speed ever reached by a crewed vehicle — about 39,897 km/h (24,791 mph) on reentry by NASA's reckoning — and still unbeaten more than half a century later",
         "First live color television broadcasts sent from space"
       ]
     },
@@ -4013,7 +4013,7 @@
       {
         "date": "23 July 1999",
         "heading": "Launched aboard Columbia",
-        "body": "Chandra rode into orbit on Space Shuttle Columbia's STS-93 mission, commanded by Eileen Collins, the first woman to command a shuttle flight. At roughly 22,780 kilograms, it was the heaviest payload the Space Shuttle ever carried."
+        "body": "Chandra rode into orbit on Space Shuttle Columbia's STS-93 mission, commanded by Eileen Collins, the first woman to command a shuttle flight. At roughly 22,753 kilograms with its upper stage attached, it was the heaviest payload the Space Shuttle ever carried."
       },
       {
         "heading": "Named for an astrophysicist",
@@ -4070,8 +4070,8 @@
       },
       {
         "label": "Launch mass",
-        "value": "~22,780 kg",
-        "note": "heaviest payload ever flown on the Space Shuttle"
+        "value": "~22,753 kg",
+        "note": "with upper stage — heaviest payload ever flown on the Space Shuttle"
       },
       {
         "label": "Orbit",
