@@ -2,32 +2,26 @@
 
 ## 2026-08-16
 
-**Missions backfill (in progress, 103/115 done).** The Missions page had 93
+**Missions backfill — complete (115/115).** The Missions page had 93
 placeholder entries ("Full mission story coming soon"). Used a background
-multi-agent Workflow (93 parallel drafting agents, one per mission, JSON-schema
-structured output) to write full stories — significance, story beats,
-firsts/challenges/legacy, stats, crew, links — matching the existing hand-written
-style (Apollo 8, Apollo 11, Voyager 1, etc.). A Node merge script
-(`tools/merge-missions.js`) spliced the drafts back into
-`assets/missions-data.js`, live-checking every generated link via HTTP HEAD/GET
-and silently dropping any that didn't resolve (a handful did — e.g. Kepler,
-Deep Impact, Mir mission pages).
+multi-agent Workflow (one drafting agent per mission, JSON-schema structured
+output, run in three batches across two account session-limit resets) to write
+full stories — significance, story beats, firsts/challenges/legacy, stats,
+crew, links — matching the existing hand-written style (Apollo 8, Apollo 11,
+Voyager 1, etc.). A Node merge script (`tools/merge-missions.js`) spliced the
+drafts back into `assets/missions-data.js`, live-checking every generated link
+via HTTP HEAD/GET and silently dropping any that didn't resolve (about a dozen
+did — Kepler, Deep Impact, Mir, Electron, New Glenn, Explorer 1, and others —
+those entries just have no `links` block rather than a dead one).
+
+Every mission on the page now has a full story; `npm run lint` is clean.
 
 Ran into the account's session/usage limit twice mid-run ("You've hit your
 session limit"); resuming a Workflow via `resumeFromRunId` requires re-passing
 the full `args` array too — it is *not* carried over automatically, and omitting
 it throws `undefined is not an object (evaluating 'args.map')`. Completed
-agents replay from cache once `args` matches again.
-
-**10 missions still stub ("Full mission story coming soon"):** `aditya-l1`,
-`slim`, `electron`, `inspiration4`, `vss-unity`, `axiom-1`, `new-glenn`,
-`starliner-cft`, `im-1`, `beresheet`. To finish: regenerate the stub list from
-the current file (see the Node one-liner in `tools/merge-missions.js`'s header
-comment... actually just re-run the extraction script below), launch a fresh
-Workflow with the same schema/style prompt (see git history on this file's
-workflow script, or ask to re-derive it — it's a straightforward per-mission
-JSON-schema draft prompt), then run `node tools/merge-missions.js <drafts.json>
-assets/missions-data.js` followed by `npm run lint`.
+agents replay from cache once `args` matches again — this is how the run was
+split into three passes without redoing already-drafted missions.
 
 ## 2026-08-05
 

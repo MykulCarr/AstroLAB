@@ -186,7 +186,6 @@ async function main() {
       const checked = [];
       for (const l of links) {
         if (!/^https:\/\//.test(l.url)) continue;
-        // eslint-disable-next-line no-await-in-loop
         const ok = await checkLink(l.url);
         if (ok) checked.push(l);
         else console.log(`  dropped unverified link for ${entry.id}: ${l.url}`);

@@ -4559,8 +4559,98 @@
       links: [{ label: "ISRO page", url: "https://www.isro.gov.in/Chandrayaan3.html", note: "ISRO Chandrayaan-3" }],
     },
 
-    { id: "aditya-l1", name: "Aditya-L1", emoji: "☀️", group: "intl", operator: "ISRO", crewed: false, when: "2023 – present", status: LIVE, tagline: "India's first solar observatory" },
-    { id: "slim", name: "SLIM", emoji: "🌑", group: "intl", operator: "JAXA", crewed: false, when: "2024", status: DONE, tagline: "The “Moon Sniper” precision lunar lander" },
+    {
+      id: "aditya-l1",
+      name: "Aditya-L1",
+      emoji: "☀️",
+      group: "intl",
+      operator: "ISRO",
+      crewed: false,
+      when: "2023 – present",
+      status: LIVE,
+      tagline: "India's first solar observatory",
+      significance:
+        "Aditya-L1 is India's first space-based observatory dedicated to studying the Sun, parked in a halo orbit around the Sun-Earth L1 Lagrange point roughly 1.5 million kilometers from Earth. From that vantage point it watches the Sun continuously, without the day-night cycle or atmospheric interference that limit ground telescopes, gathering data on the solar corona, chromosphere, and solar wind. The mission made India one of only a few nations to operate a dedicated solar observatory at L1, and it arrived less than a month after Chandrayaan-3's Moon landing, capping a rapid run of ISRO successes.",
+      story: [
+        { date: "September 2, 2023", heading: "Launch from Sriharikota", body: "A PSLV-C57 rocket carried Aditya-L1 into orbit from the Satish Dhawan Space Centre, less than three weeks after Chandrayaan-3 touched down near the Moon's south pole. The spacecraft is named for Aditya, a Sanskrit word for the Sun, and carries seven instruments built to study solar radiation, particles, and magnetic fields." },
+        { heading: "The long cruise to L1", body: "After several loops around Earth to build up speed, Aditya-L1 fired its engines for a trans-Lagrangian injection and spent about 127 days coasting roughly 1.5 million kilometers toward the L1 point, the spot where the gravitational pull of the Sun and Earth balance." },
+        { date: "January 6, 2024", heading: "Halo orbit insertion", body: "Aditya-L1 fired its thrusters to settle into a halo orbit around L1, a wide loop that takes about six months to complete and never falls into Earth's or the Moon's shadow, giving the spacecraft an unbroken view of the Sun." },
+        { heading: "Watching an active Sun", body: "With its instruments switched on, Aditya-L1 began returning images of the solar corona and disk, including observations of coronal mass ejections and flares as the Sun approached the peak of its 11-year activity cycle." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "India's first dedicated mission to study the Sun",
+          "First Indian spacecraft placed in orbit around the Sun-Earth L1 point",
+          "Prime payload VELC is one of only a handful of coronagraphs worldwide built to image the Sun's corona from space",
+        ],
+      },
+      legacy: {
+        heading: "Legacy",
+        items: [
+          "Extends India's heliophysics and space weather research, complementing earlier solar instruments flown on other ISRO satellites",
+          "Joins a small international network of Sun-watching spacecraft near L1, alongside missions such as SOHO, adding an independent source of space weather data",
+        ],
+      },
+      stats: [
+        { label: "Launch date", value: "September 2, 2023" },
+        { label: "Launch vehicle", value: "PSLV-C57" },
+        { label: "Launch site", value: "Satish Dhawan Space Centre, Sriharikota" },
+        { label: "Distance to L1", value: "~1.5 million km" },
+        { label: "Transit time", value: "~127 days" },
+        { label: "Halo orbit period", value: "~178 days" },
+        { label: "Science payloads", value: "7 instruments" },
+      ],
+      links: [{ label: "ISRO — Aditya-L1 Mission", url: "https://www.isro.gov.in/Aditya_L1.html", note: "Official mission page" }],
+    },
+    {
+      id: "slim",
+      name: "SLIM",
+      emoji: "🌑",
+      group: "intl",
+      operator: "JAXA",
+      crewed: false,
+      when: "2024",
+      status: DONE,
+      tagline: "The “Moon Sniper” precision lunar lander",
+      significance:
+        "SLIM (Smart Lander for Investigating Moon) was JAXA's demonstration of pinpoint lunar landing, built to prove a spacecraft could touch down within about 100 meters of a chosen target instead of the multi-kilometer landing zones used by earlier Moon missions. Its landing in January 2024, however untidy, made Japan the fifth nation to soft-land a spacecraft on the Moon, and the mission became almost as well known for its stubborn survival afterward as for the landing itself.",
+      story: [
+        { heading: "A precision landing test", body: "SLIM was designed to match camera images of craters against an onboard lunar map in real time and steer itself to a small target zone, a capability JAXA hoped to reuse on future missions to scientifically valuable but hard-to-reach sites such as polar craters." },
+        { date: "7 September 2023", heading: "Launch with an X-ray telescope", body: "SLIM lifted off from Tanegashima Space Center on an H-IIA rocket, sharing the launch with JAXA's XRISM X-ray astronomy satellite, then spent about four months looping toward the Moon on a fuel-efficient trajectory." },
+        { date: "20 January 2024", heading: "Touchdown, tipped over", body: "In the early hours of 20 January 2024, Japan time, SLIM reached the surface near Shioli crater, but one of its two main engines lost thrust in the final seconds of descent and the lander came to rest tipped onto its nose instead of standing upright. JAXA later confirmed it had still hit its target with unprecedented accuracy for a lunar landing." },
+        { heading: "Small rovers, a brief blackout", body: "Moments before touchdown, SLIM released two small rovers, LEV-1 and the ball-shaped, transforming LEV-2 nicknamed SORA-Q, which photographed the lander on its side and relayed the images to Earth. With its solar panels facing away from the sun, SLIM ran on battery alone for a few hours before shutting down to wait for better lighting." },
+        { heading: "Waking through lunar nights", body: "About nine days after landing, sunlight finally reached SLIM's panels and JAXA revived it to resume surface observations. The lander went on to survive several freezing two-week lunar nights it had never been designed to endure, powering back on each lunar morning until it stopped responding later in 2024." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "Japan's first successful soft landing on the Moon, and the fifth country overall to achieve one",
+          "The most accurate lunar landing achieved up to that time, touching down close to a chosen target rather than within a multi-kilometer ellipse",
+          "LEV-2 (SORA-Q) became the first fully autonomous rover operated by Japan on the Moon, and captured the first robot-to-robot photograph taken on the lunar surface",
+        ],
+      },
+      challenges: {
+        heading: "A landing that didn't go to plan",
+        items: [
+          "Loss of thrust in one main engine during final descent left SLIM tipped onto its nose rather than landing upright",
+          "The unusual resting angle pointed its solar panels away from the sun, forcing an early shutdown on battery power alone within hours of landing",
+          "Engineers had to wait for the sun's angle to shift before power returned, then nursed the lander through repeated lunar nights it was never built to survive",
+        ],
+      },
+      legacy: {
+        heading: "Legacy",
+        items: [
+          "Proved that vision-based pinpoint landing works on the Moon, a capability future missions can use to target specific craters, poles, or resource-rich sites rather than broad safe zones",
+          "Became a symbol in Japan of engineering resilience after repeatedly reviving despite a rough landing and conditions it wasn't designed to survive",
+        ],
+      },
+      stats: [
+        { label: "Launch", value: "7 September 2023", note: "Tanegashima Space Center, H-IIA rocket, Japan time" },
+        { label: "Landing", value: "20 January 2024", note: "near Shioli crater, Japan time" },
+        { label: "Landing accuracy", value: "about 55 m from target", note: "later analysis suggested closer to 10 m" },
+      ],
+    },
     {
       id: "change-6",
       name: "Chang'e 6",
@@ -4874,7 +4964,56 @@
         { label: "Capsule capacity", value: "Up to 6 passengers" },
       ],
     },
-    { id: "electron", name: "Electron", emoji: "🚀", group: "commercial", operator: "Rocket Lab", crewed: false, when: "2018 – present", status: LIVE, tagline: "Dedicated small-satellite launcher" },
+    {
+      id: "electron",
+      name: "Electron",
+      emoji: "🚀",
+      group: "commercial",
+      operator: "Rocket Lab",
+      crewed: false,
+      when: "2018 – present",
+      status: LIVE,
+      tagline: "Dedicated small-satellite launcher",
+      significance:
+        "Electron is Rocket Lab's small orbital rocket, built specifically to give individual satellites in the tens-to-hundreds-of-kilogram range a dedicated ride rather than a seat as secondary cargo on a larger launch. Its carbon-composite airframe and 3D-printed, battery-powered Rutherford engines were unusual manufacturing choices when the rocket debuted, and Electron went on to become one of the most frequently flown orbital rockets in the world — in several recent years only SpaceX's Falcon 9 has launched more often among US-flown rockets.",
+      story: [
+        { date: "May 25, 2017", heading: "First flight, cut short", body: "Electron's debut flight, nicknamed “It's a Test,” lifted off from Rocket Lab's own launch pad on the Mahia Peninsula in New Zealand, the world's first private orbital launch site. A ground equipment fault disrupted tracking data partway through the flight, and range safety rules called for the mission to be terminated before reaching orbit, even though the rocket itself had flown normally." },
+        { date: "January 21, 2018", heading: "Reaching orbit", body: "On its second flight, “Still Testing,” Electron reached orbit for the first time. Tucked aboard was a secret extra payload: a small reflective geodesic sphere called the Humanity Star, launched as a brief naked-eye art piece that drew both public fascination and criticism from astronomers over light pollution before it burned up a couple of months later." },
+        { date: "2020–2022", heading: "Catching a falling booster", body: "Rocket Lab began experimenting with recovering and reusing Electron's first stage, first fishing spent boosters out of the ocean by parachute, then attempting to catch them mid-air with a helicopter. The first successful catch came in May 2022, though the crew released the booster into the sea after it handled differently on the line than in earlier tests." },
+        { date: "June 2022", heading: "A small-satellite rocket goes to the Moon", body: "Paired with Rocket Lab's own Lunar Photon upper stage, Electron launched NASA's CAPSTONE spacecraft toward the Moon to test the near rectilinear halo orbit later planned for NASA's Gateway station, an unusually ambitious deep-space assignment for a rocket normally used to reach low Earth orbit." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "First orbital-class rocket to fly with a 3D-printed engine as its primary propulsion, the Rutherford",
+          "First rocket engine to use an electric, battery-powered turbopump instead of a conventional gas-generator or turbine system",
+          "Launched from the world's first private orbital launch site, Rocket Lab Launch Complex 1 on New Zealand's Mahia Peninsula",
+          "Opened a second launch pad, Launch Complex 2 at Wallops Island, Virginia, flying its first US mission there in January 2023",
+        ],
+      },
+      challenges: {
+        heading: "Setbacks along the way",
+        items: [
+          "Electron has suffered a handful of in-flight failures over its history, including launches that failed to reach orbit due to an electrical connection fault and, separately, an engine computer issue, each grounding the fleet for months while Rocket Lab and regulators investigated before returning to flight.",
+          "Early helicopter recovery attempts caught the returning booster successfully but required releasing it into the ocean when its behaviour on the line didn't match ground testing, showing how much harder catching a rocket mid-air is than simulating it.",
+        ],
+      },
+      legacy: {
+        heading: "Legacy",
+        items: [
+          "Proved there was a real market for dedicated small-satellite launches rather than only rideshare slots on larger rockets, helping spark a wider small-launch industry.",
+          "Its engineering and flight-rate track record became the foundation for Rocket Lab's larger Neutron rocket and the company's growth into a broader space-systems business.",
+        ],
+      },
+      stats: [
+        { label: "First launch", value: "May 25, 2017" },
+        { label: "Height", value: "18 m (59 ft)" },
+        { label: "Diameter", value: "1.2 m (4 ft)" },
+        { label: "Stages", value: "2, plus an optional Kick Stage / Photon upper stage" },
+        { label: "Payload to low Earth orbit", value: "~300 kg", note: "to a 500 km sun-synchronous orbit" },
+        { label: "First-stage engines", value: "9 Rutherford engines" },
+      ],
+    },
 
     {
       id: "crew-dragon-demo2",
@@ -4908,9 +5047,171 @@
       links: [{ label: "Dragon", url: "https://www.spacex.com/vehicles/dragon/", note: "SpaceX" }],
     },
 
-    { id: "inspiration4", name: "Inspiration4", emoji: "🌍", group: "commercial", operator: "SpaceX", crewed: true, when: "Sep 2021", status: DONE, tagline: "First all-civilian crew to orbit the Earth" },
-    { id: "vss-unity", name: "VSS Unity (SpaceShipTwo)", emoji: "🚀", group: "commercial", operator: "Virgin Galactic", crewed: true, when: "2021 – present", status: LIVE, tagline: "Air-launched crewed suborbital tourism" },
-    { id: "axiom-1", name: "Axiom Mission 1", emoji: "🧑‍🚀", group: "commercial", operator: "Axiom Space / SpaceX", crewed: true, when: "Apr 2022", status: DONE, tagline: "First fully private crew to visit the ISS" },
+    {
+      id: "inspiration4",
+      name: "Inspiration4",
+      emoji: "🌍",
+      group: "commercial",
+      operator: "SpaceX",
+      crewed: true,
+      when: "Sep 2021",
+      status: DONE,
+      tagline: "First all-civilian crew to orbit the Earth",
+      significance:
+        "Inspiration4 was the first spaceflight to carry an entirely private crew into Earth orbit, with no professional astronaut aboard. Chartered by entrepreneur and Shift4 Payments founder Jared Isaacman and flown aboard a SpaceX Crew Dragon, the three-day flight doubled as a fundraiser for St. Jude Children's Research Hospital and became an early proof point for fully commercial human spaceflight.",
+      story: [
+        { heading: "Four seats, four ideals", body: "Isaacman purchased the entire flight and built the other three seats around themes of leadership, hope, generosity and prosperity. Hayley Arceneaux, a St. Jude physician assistant and childhood cancer survivor, represented hope; Chris Sembroski, a data engineer, received his seat when a friend who had won it in a St. Jude fundraising raffle passed it on to him; Sian Proctor, a geoscientist and artist, earned hers through a Shift4 Shop entrepreneur competition." },
+        { date: "September 15, 2021", heading: "Launch from Kennedy Space Center", body: "The crew launched atop a Falcon 9 in the Crew Dragon capsule Resilience, previously flown by NASA's Crew-1 astronauts, lifting off from historic pad 39A. It was the first orbital mission ever flown without a professional astronaut, pilot, or flight engineer aboard." },
+        { heading: "Three days in orbit", body: "Dragon carried the crew to an altitude of about 585 kilometers, higher than the International Space Station and the Hubble Space Telescope, marking the highest crewed Earth orbit since the space shuttle's final Hubble servicing mission in 2009. A cupola-style observation dome, fitted in place of Dragon's normal docking port, gave the crew wide views of Earth and space, and they ran onboard health experiments contributing to research on how spaceflight affects the body." },
+        { date: "September 18, 2021", heading: "Splashdown and results", body: "Dragon splashed down off the Florida coast after roughly three days in orbit. The mission's companion fundraising drive for St. Jude Children's Research Hospital surpassed its 200 million dollar goal." },
+      ],
+      firsts: {
+        heading: "Firsts and records",
+        items: [
+          "First orbital spaceflight crewed entirely by private citizens, with no professional astronauts aboard",
+          "Hayley Arceneaux became the youngest American to reach orbit at the time, the first person with a prosthetic body part in space, and the first childhood cancer survivor to fly to space",
+          "Sian Proctor became the first Black woman to pilot a spacecraft",
+        ],
+      },
+      challenges: {
+        heading: "Risks and a hidden fault",
+        items: [
+          "Flying a crew with only about six months of training compressed what professional astronauts normally spend years on, covering emergency procedures, microgravity operations and Dragon's systems in a short program before launch.",
+          "After splashdown, SpaceX disclosed that Dragon's toilet system had developed a leak in a waste-storage line during the flight, traced to a broken adhesive tube; the part was redesigned and fixed before the next crewed Dragon mission.",
+        ],
+      },
+      legacy: {
+        heading: "What it left behind",
+        items: [
+          "Demonstrated that a fully private, non-professional crew could safely fly an orbital mission, opening the door to later commercial flights such as Polaris Dawn and Axiom Space's crewed missions.",
+          "Raised more than 200 million dollars for St. Jude Children's Research Hospital.",
+        ],
+      },
+      stats: [
+        { label: "Crew size", value: "4", note: "all civilians, no professional astronauts" },
+        { label: "Duration", value: "about 3 days", note: "Sep 15–18, 2021" },
+        { label: "Peak altitude", value: "about 585 km (364 mi)", note: "higher than the ISS and Hubble" },
+        { label: "Spacecraft", value: "Crew Dragon Resilience", note: "previously flown on NASA's Crew-1" },
+        { label: "Funds raised", value: "200 million dollars+", note: "for St. Jude Children's Research Hospital" },
+      ],
+      crew: [
+        { name: "Jared Isaacman", role: "Commander" },
+        { name: "Sian Proctor", role: "Pilot" },
+        { name: "Hayley Arceneaux", role: "Chief Medical Officer" },
+        { name: "Chris Sembroski", role: "Mission Specialist" },
+      ],
+    },
+    {
+      id: "vss-unity",
+      name: "VSS Unity (SpaceShipTwo)",
+      emoji: "🚀",
+      group: "commercial",
+      operator: "Virgin Galactic",
+      crewed: true,
+      when: "2021 – present",
+      status: LIVE,
+      tagline: "Air-launched crewed suborbital tourism",
+      significance:
+        "VSS Unity is Virgin Galactic's SpaceShipTwo-class rocket plane, the vehicle that carried company founder Richard Branson to the edge of space in 2021 and opened the era of routine commercial suborbital space tourism. Air-launched from beneath the carrier aircraft VMS Eve and boosted by its own hybrid rocket motor, Unity has flown paying passengers, researchers, and, in 2021, one of the best-known names in the industry above the atmosphere and back to a runway landing. It replaced Virgin Galactic's first SpaceShipTwo, VSS Enterprise, which was destroyed in a fatal 2014 test flight.",
+      story: [
+        { date: "February 2016", heading: "A second SpaceShipTwo", body: "Unity was unveiled at Mojave Air and Space Port and named by physicist Stephen Hawking. It was Virgin Galactic's second SpaceShipTwo-class vehicle, built after the first, VSS Enterprise, broke apart during a 2014 test flight, killing co-pilot Michael Alsbury." },
+        { date: "December 13, 2018", heading: "First flight to space", body: "Piloted by Mark Stucky and CJ Sturckow, Unity fired its rocket motor to around 82 kilometers altitude, becoming the first crewed vehicle to launch from United States soil into space since the last Space Shuttle mission in 2011." },
+        { date: "July 11, 2021", heading: "Branson's flight", body: "On the Unity 22 mission, Unity carried Virgin Galactic founder Richard Branson and five crewmates to roughly 86 kilometers, beating fellow billionaire Jeff Bezos's Blue Origin flight by nine days and putting the nascent space-tourism industry on front pages worldwide." },
+        { date: "June 2023", heading: "Commercial service begins", body: "Nearly two years after Branson's flight, and after further safety upgrades, Unity flew Galactic 01, its first revenue-generating commercial spaceflight, carrying Italian researchers running microgravity experiments." },
+        { date: "June 2024", heading: "Final flight, then a pause", body: "Unity flew Galactic 07, its last spaceflight, after which Virgin Galactic grounded the vehicle to concentrate resources on building its larger, more efficient Delta-class spaceships." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "The December 2018 flight was the first crewed spaceflight launched from United States soil since the Space Shuttle programme ended in 2011.",
+          "Beth Moses, flying on Unity's February 2019 test flight, became the first woman to fly aboard a commercially built and launched spacecraft.",
+          "Unity 22 carried six people at once, a record at the time for the most people aboard a single commercial spacecraft.",
+        ],
+      },
+      challenges: {
+        heading: "Setbacks and scrutiny",
+        items: [
+          "Unity's design followed the loss of sister ship VSS Enterprise, which broke apart during a 2014 test flight and killed co-pilot Michael Alsbury; the accident delayed Virgin Galactic's programme by years and led to changes in the vehicle's feather re-entry system.",
+          "After the Branson flight, the US Federal Aviation Administration briefly grounded Virgin Galactic while it reviewed a report that Unity had dropped below its cleared descent corridor; flights resumed once the review closed.",
+          "Because Unity's flights typically top out around 80 to 90 kilometers, below the internationally recognised 100-kilometer Karman line, some commentators questioned whether its passengers had truly reached space, even though the flights cleared the US government's 50-mile threshold.",
+        ],
+      },
+      legacy: {
+        heading: "Legacy",
+        items: [
+          "Helped launch a commercial suborbital space tourism industry alongside Blue Origin's New Shepard, opening spaceflight to non-professional passengers and researchers.",
+          "Lessons from Unity's flight campaign are feeding into Virgin Galactic's next-generation Delta-class spaceships, intended to fly more often and more affordably.",
+        ],
+      },
+      stats: [
+        { label: "First spaceflight", value: "December 13, 2018" },
+        { label: "Peak altitude reached", value: "~86 km (53 mi)", note: "Unity 22, July 2021" },
+        { label: "Seating", value: "2 pilots + 4 passengers" },
+        { label: "Final flight before pause", value: "Galactic 07, June 2024" },
+      ],
+      crew: [
+        { name: "Richard Branson", role: "Founder Astronaut (Unity 22, 2021)" },
+        { name: "Dave Mackay", role: "Commander (Unity 22, 2021)" },
+        { name: "Michael Masucci", role: "Pilot (Unity 22, 2021)" },
+        { name: "Beth Moses", role: "Mission Specialist (Unity 22, 2021)" },
+        { name: "Colin Bennett", role: "Mission Specialist (Unity 22, 2021)" },
+        { name: "Sirisha Bandla", role: "Mission Specialist (Unity 22, 2021)" },
+      ],
+      links: [{ label: "Virgin Galactic", url: "https://www.virgingalactic.com/", note: "Official company site" }],
+    },
+    {
+      id: "axiom-1",
+      name: "Axiom Mission 1",
+      emoji: "🧑‍🚀",
+      group: "commercial",
+      operator: "Axiom Space / SpaceX",
+      crewed: true,
+      when: "Apr 2022",
+      status: DONE,
+      tagline: "First fully private crew to visit the ISS",
+      significance:
+        "Axiom Mission 1 was the first spaceflight to send an entirely private, non-government crew to the International Space Station, organized and sold as a commercial product by Axiom Space rather than flown as a government astronaut rotation. It served as an early proof of concept for Axiom's business model of chartering trips to the ISS and, eventually, launching its own commercial space station modules. Rather than simple tourism, the paying crew worked through a packed schedule of science experiments and outreach during their stay, showing private citizens could function as a working crew in orbit.",
+      story: [
+        { date: "April 8, 2022", heading: "Launch aboard Endeavour", body: "Axiom Mission 1 launched from Kennedy Space Center's Pad 39A aboard the SpaceX Crew Dragon capsule Endeavour, riding a Falcon 9 rocket into orbit and docking with the International Space Station about a day later." },
+        { heading: "A commander and three customers", body: "The crew was led by Michael López-Alegría, a veteran former NASA astronaut flying for Axiom Space, alongside three paying crew members: American entrepreneur Larry Connor, Canadian investor Mark Pathy, and Israeli former fighter pilot Eytan Stibbe." },
+        { heading: "Work aboard the station", body: "Over their time docked to the ISS the crew worked through dozens of science experiments and technology demonstrations contributed by research groups and companies from several countries, alongside educational outreach events." },
+        { date: "April 25, 2022", heading: "Delayed splashdown", body: "Poor weather off the Florida coast repeatedly pushed back undocking, stretching what was meant to be roughly an eight-day station stay into more than two weeks before Endeavour undocked and splashed down in the Atlantic." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "First spaceflight crewed entirely by private, non-government astronauts to visit the International Space Station",
+          "First commercial mission to the ISS organized end-to-end by a private company, Axiom Space, rather than a national space agency",
+          "Eytan Stibbe became the second Israeli citizen to fly in space, nearly two decades after Ilan Ramon",
+        ],
+      },
+      challenges: {
+        heading: "Challenges",
+        items: [
+          "Weather over the splashdown zone forced repeated delays to undocking, extending the mission well beyond its planned length and adding pressure to the station's tight visiting-vehicle schedule.",
+        ],
+      },
+      legacy: {
+        heading: "Legacy",
+        items: [
+          "Ax-1 set the template Axiom Space repeated with Ax-2, Ax-3, and Ax-4, each pairing a veteran commander with paying crew members bound for the ISS.",
+          "It demonstrated a workable model for private orbital spaceflight beyond government astronaut corps, a step toward Axiom's plans for its own commercial space station modules.",
+        ],
+      },
+      stats: [
+        { label: "Launch date", value: "April 8, 2022" },
+        { label: "Crew size", value: "4" },
+        { label: "Vehicle", value: "Crew Dragon Endeavour", note: "Falcon 9 rocket" },
+        { label: "Docked with ISS", value: "~15 days" },
+        { label: "Splashdown", value: "April 25, 2022", note: "Off the coast of Florida" },
+      ],
+      crew: [
+        { name: "Michael López-Alegría", role: "Commander" },
+        { name: "Larry Connor", role: "Pilot" },
+        { name: "Mark Pathy", role: "Mission Specialist" },
+        { name: "Eytan Stibbe", role: "Mission Specialist" },
+      ],
+    },
 
     {
       id: "starship",
@@ -4941,9 +5242,205 @@
       links: [{ label: "Starship", url: "https://www.spacex.com/vehicles/starship/", note: "SpaceX" }],
     },
 
-    { id: "new-glenn", name: "New Glenn", emoji: "🚀", group: "commercial", operator: "Blue Origin", crewed: false, when: "2025 – present", status: LIVE, tagline: "Heavy-lift, reusable orbital rocket" },
-    { id: "starliner-cft", name: "Starliner Crew Flight Test", emoji: "🧑‍🚀", group: "commercial", operator: "Boeing", crewed: true, when: "2024", status: DONE, tagline: "First crewed Starliner — crew returned on Dragon" },
-    { id: "im-1", name: "IM-1 Odysseus", emoji: "🌑", group: "commercial", operator: "Intuitive Machines", crewed: false, when: "Feb 2024", status: DONE, tagline: "First commercial spacecraft to land on the Moon" },
-    { id: "beresheet", name: "Beresheet", emoji: "🌑", group: "commercial", operator: "SpaceIL", crewed: false, when: "2019", status: LOST, tagline: "First privately funded Moon-landing attempt (crash-landed)" },
+    {
+      id: "new-glenn",
+      name: "New Glenn",
+      emoji: "🚀",
+      group: "commercial",
+      operator: "Blue Origin",
+      crewed: false,
+      when: "2025 – present",
+      status: LIVE,
+      tagline: "Heavy-lift, reusable orbital rocket",
+      significance:
+        "New Glenn is Blue Origin's first orbital-class rocket, a heavy-lift launcher built to carry satellites, deep-space probes, and eventually crews far beyond the suborbital hops of the company's earlier New Shepard vehicle. Its debut gave the United States a second domestic launcher, alongside SpaceX's Falcon family, capable of landing and reusing a booster this large, and it positions Blue Origin to compete for NASA, national security, and commercial satellite launch contracts.",
+      story: [
+        { date: "January 16, 2025", heading: "Reaching orbit on the first try", body: "New Glenn's seven BE-4 engines lifted the rocket off Launch Complex 36 at Cape Canaveral before dawn, carrying Blue Origin's own Blue Ring Pathfinder technology demonstrator attached to the upper stage. The vehicle reached orbit on its very first flight, a feat few new rockets manage." },
+        { heading: "Booster lost at sea", body: "The first-stage booster, nicknamed “So You're Telling Me There's a Chance,” attempted to land on the droneship Jacklyn in the Atlantic but was lost during descent. Recovering the booster was treated as a bonus goal rather than a requirement, so the mission itself was still declared a success." },
+        { date: "November 13, 2025", heading: "First booster landing", body: "On its second flight, New Glenn launched NASA's twin ESCAPADE spacecraft toward Mars and then brought its booster down safely on Jacklyn, the first time a New Glenn first stage was recovered." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "Reached orbit on its first launch attempt, something few orbital rockets have managed.",
+          "Flies one of the largest payload fairings ever put into service, about 7 meters across.",
+          "Recovered and landed its reusable first stage for the first time on only its second flight.",
+        ],
+      },
+      challenges: {
+        heading: "Setbacks",
+        items: [
+          "New Glenn's development ran years behind Blue Origin's original schedule before its 2025 debut.",
+          "The booster from the first launch was lost during its landing attempt on the droneship Jacklyn, though the primary orbital mission was unaffected.",
+        ],
+      },
+      legacy: {
+        heading: "Why it matters",
+        items: [
+          "Gives the United States a second reusable heavy-lift rocket alongside SpaceX's Falcon family, adding capacity and competition for NASA and commercial launches.",
+          "The BE-4 engine that powers New Glenn's first stage also flies on United Launch Alliance's Vulcan rocket, making it a foundation engine for two major U.S. launch systems.",
+        ],
+      },
+      stats: [
+        { label: "Height", value: "98 m (322 ft)" },
+        { label: "First-stage engines", value: "7 × BE-4", note: "liquid oxygen / liquefied natural gas" },
+        { label: "Payload to LEO", value: "~45,000 kg" },
+        { label: "Fairing diameter", value: "7 m (23 ft)" },
+        { label: "First launch", value: "January 16, 2025" },
+        { label: "First booster landing", value: "November 13, 2025", note: "NG-2 mission, on droneship Jacklyn" },
+      ],
+    },
+    {
+      id: "starliner-cft",
+      name: "Starliner Crew Flight Test",
+      emoji: "🧑‍🚀",
+      group: "commercial",
+      operator: "Boeing",
+      crewed: true,
+      when: "2024",
+      status: DONE,
+      tagline: "First crewed Starliner — crew returned on Dragon",
+      significance:
+        "The Crew Flight Test was Boeing's first attempt to launch astronauts on its CST-100 Starliner capsule, the final step toward certifying a second, independent crew vehicle to fly alongside SpaceX's Dragon for NASA. Butch Wilmore and Suni Williams reached the International Space Station safely, but helium leaks and failing thrusters discovered en route led NASA to judge Starliner too risky to bring them home again. The spacecraft returned to Earth empty while its crew stayed aboard the station for months longer than planned, making CFT one of the most closely watched setbacks in NASA's Commercial Crew Program.",
+      story: [
+        { date: "June 5, 2024", heading: "Launch on Atlas V", body: "After two earlier launch attempts were scrubbed, Wilmore and Williams lifted off from Cape Canaveral atop a ULA Atlas V rocket in the Starliner capsule Williams had named “Calypso,” becoming the first crew to fly Boeing's new spacecraft." },
+        { date: "June 6, 2024", heading: "Trouble on approach", body: "As Starliner closed in on the space station, engineers found helium leaks in its propulsion system and five of its 28 reaction-control thrusters failed, forcing controllers to pause the approach twice before the capsule docked safely." },
+        { heading: "An eight-day test stretches on", body: "What was planned as roughly a week-long stay extended for months while Boeing and NASA engineers investigated the thruster and helium problems on the ground, including test-firing a spare thruster at a New Mexico facility, trying to determine whether Starliner could be trusted to fly its crew home." },
+        { date: "September 6, 2024", heading: "Starliner sent home empty", body: "Unable to fully resolve the risk, NASA decided Wilmore and Williams would stay aboard the station and return later on a SpaceX Dragon. Starliner undocked and flew itself back to a safe landing at White Sands, New Mexico, with no one aboard." },
+        { date: "March 18, 2025", heading: "Home on Dragon", body: "Wilmore and Williams, folded into the Crew-9 mission as full station crew members, returned to Earth after 286 days in space — far longer than the roughly eight days originally planned." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "Wilmore and Williams became among the first astronauts to launch or land in four different types of crewed spacecraft over their careers — Space Shuttle, Soyuz, Starliner, and Dragon",
+          "First time NASA astronauts who launched on one company's crew capsule returned to Earth on a different company's",
+        ],
+      },
+      challenges: {
+        heading: "Problems and how they were handled",
+        items: [
+          "Helium leaks in the propulsion system, first noticed hours after launch, grew to five separate leaks by the time Starliner left the station",
+          "Five of 28 reaction-control thrusters failed during the docking approach; four were recovered in flight, but the underlying cause was never fully resolved before landing",
+          "Months of ground testing, including firing a spare thruster to failure at a New Mexico test facility, could not give NASA enough confidence in the thrusters for a crewed reentry, so the agency chose to bring Starliner home without its crew",
+        ],
+      },
+      legacy: {
+        heading: "Legacy",
+        items: [
+          "Delayed Starliner's path to routine operational missions for NASA, leaving SpaceX Dragon as the only certified U.S. crew vehicle to the station for years longer than planned",
+          "Turned what was meant to be a roughly week-long test flight into a nine-month stay that became one of the most closely followed astronaut stories of the decade",
+        ],
+      },
+      stats: [
+        { label: "Launch date", value: "June 5, 2024", note: "Cape Canaveral SLC-41, Atlas V" },
+        { label: "Crew", value: "2", note: "Wilmore, Williams" },
+        { label: "Planned mission length", value: "~8 days" },
+        { label: "Actual time in space", value: "286 days", note: "Jun 5, 2024 – Mar 18, 2025" },
+        { label: "Thrusters affected", value: "5 of 28", note: "reaction-control thrusters" },
+        { label: "Uncrewed return", value: "Sept 6, 2024", note: "landed at White Sands, NM" },
+      ],
+      crew: [
+        { name: "Barry “Butch” Wilmore", role: "Commander" },
+        { name: "Sunita “Suni” Williams", role: "Pilot" },
+      ],
+      links: [{ label: "NASA: Boeing Crew Flight Test", url: "https://www.nasa.gov/mission/boeing-crewflighttest/", note: "Official NASA mission overview" }],
+    },
+    {
+      id: "im-1",
+      name: "IM-1 Odysseus",
+      emoji: "🌑",
+      group: "commercial",
+      operator: "Intuitive Machines",
+      crewed: false,
+      when: "Feb 2024",
+      status: DONE,
+      tagline: "First commercial spacecraft to land on the Moon",
+      significance:
+        "IM-1 carried Intuitive Machines' Odysseus lander to the Moon in February 2024, making it the first commercially built and operated spacecraft to achieve a soft lunar landing, and the first American spacecraft to reach the Moon's surface since Apollo 17 in 1972. Flown under a NASA Commercial Lunar Payload Services contract, the mission showed that a private company could deliver a working lander to the Moon even after a landing that did not go entirely to plan.",
+      story: [
+        { date: "February 15, 2024", heading: "Launch from Florida", body: "Odysseus lifted off from Kennedy Space Center on a SpaceX Falcon 9 rocket, beginning a roughly week-long journey to lunar orbit." },
+        { heading: "A laser problem, fixed overnight", body: "Hours before landing, flight controllers found that Odysseus's own laser range-finding sensors could not fire because a safety switch had been left engaged before launch. Rather than abort, engineers rewrote the descent software to instead use NASA's Navigation Doppler Lidar, an experimental instrument riding along only as a technology demonstration, and uploaded the fix in time for landing." },
+        { date: "February 22, 2024", heading: "Touchdown near the south pole", body: "Odysseus landed inside a small crater near Malapert A, about 80 degrees south latitude, roughly a mile from its planned target. Coming down with some sideways drift on sloped ground, a landing leg caught and the lander tipped onto its side at roughly a 30-degree angle." },
+        { heading: "A week of science, on its side", body: "Every instrument aboard kept working despite the tip-over, though the tilted antenna slowed communications with Earth well below the planned data rate. Odysseus operated for about a week, returning images and data, before its batteries ran down as the two-week lunar night began on February 29." },
+      ],
+      firsts: {
+        heading: "Firsts",
+        items: [
+          "First commercially built and operated spacecraft to soft-land on the Moon",
+          "First American spacecraft on the Moon since Apollo 17 in 1972",
+          "First flight of Intuitive Machines' Nova-C lander design",
+          "Landed farther south than any prior lunar mission, close to the Moon's south pole",
+        ],
+      },
+      challenges: {
+        heading: "What almost went wrong",
+        items: [
+          "Odysseus's own laser range finders were disabled by a safety switch nobody had reset before launch; engineers avoided scrubbing the landing by rerouting descent navigation through a NASA lidar payload that had not been designed for that job.",
+          "The lander touched down with sideways drift on sloped ground and tipped onto its side, leaving its antenna poorly aimed at Earth and cutting the data rate well below what was planned.",
+        ],
+      },
+      legacy: {
+        heading: "Legacy",
+        items: [
+          "Validated NASA's CLPS approach of buying lunar deliveries as a commercial service rather than building landers itself.",
+          "Showed that a lunar mission could still return useful science after a landing went wrong, feeding directly into Intuitive Machines' later IM-2 flight.",
+        ],
+      },
+      stats: [
+        { label: "Launch", value: "Feb 15, 2024", note: "Falcon 9, Kennedy Space Center" },
+        { label: "Landing", value: "Feb 22, 2024", note: "near Malapert A crater, lunar south pole region" },
+        { label: "Landing latitude", value: "80.1° S" },
+        { label: "Lander height", value: "~4.3 m (14 ft)" },
+        { label: "Surface operations", value: "~7 days" },
+      ],
+      links: [{ label: "NASA: CLPS IM-1 Landing", url: "https://www.nasa.gov/event/clps-landing-intuitive-machines-im-1/", note: "NASA's mission page for the CLPS IM-1 landing" }],
+    },
+    {
+      id: "beresheet",
+      name: "Beresheet",
+      emoji: "🌑",
+      group: "commercial",
+      operator: "SpaceIL",
+      crewed: false,
+      when: "2019",
+      status: LOST,
+      tagline: "First privately funded Moon-landing attempt (crash-landed)",
+      significance:
+        "Beresheet was the first spacecraft built and funded by a private organization to attempt a Moon landing, developed by the Israeli nonprofit SpaceIL together with state-owned Israel Aerospace Industries. It never achieved the soft landing it was built for, but its crash still made Israel the fourth nation whose hardware ever reached the lunar surface, and its shoestring budget showed that a small non-governmental team could get most of the way to the Moon on private money alone.",
+      story: [
+        { date: "2011", heading: "Born from a prize", body: "SpaceIL formed in 2011 to compete for the Google Lunar X Prize, a 20 million dollar contest for the first privately funded Moon landing. The prize expired in 2018 with no winner, but SpaceIL kept building its lander anyway on donated funds." },
+        { date: "February 22, 2019", heading: "A long way around", body: "Beresheet launched on a SpaceX Falcon 9 from Cape Canaveral, sharing the ride with an Indonesian communications satellite. Rather than flying straight to the Moon, it spent about six weeks spiraling outward through progressively larger orbits of Earth, a fuel-efficient trajectory suited to its small size and light launch mass." },
+        { date: "April 4, 2019", heading: "Into lunar orbit", body: "Beresheet fired its engine to be captured by lunar gravity, making Israel the seventh nation to place a spacecraft in orbit around the Moon." },
+        { date: "April 11, 2019", heading: "Crash landing", body: "During final descent toward Mare Serenitatis, the Sea of Serenity, a gyroscope fault triggered an unplanned shutdown of the main engine. Ground controllers restarted it, but by then Beresheet had lost too much altitude and speed control to recover, and it struck the surface rather than landing softly." },
+      ],
+      firsts: {
+        heading: "Firsts and records",
+        items: [
+          "First spacecraft built and funded by a private organization to attempt a Moon landing",
+          "Made Israel the fourth country whose spacecraft reached the lunar surface, after the Soviet Union, the United States, and China",
+          "Among the smallest and lightest spacecraft ever to attempt a Moon landing, roughly the size of a washing machine",
+        ],
+      },
+      challenges: {
+        heading: "What went wrong",
+        items: [
+          "A malfunctioning inertial measurement unit set off a chain reaction that shut off the main engine partway through the landing burn. Engineers on the ground managed to restart it, but Beresheet was already too low and moving too fast to slow down in time, and the resulting impact destroyed the lander.",
+        ],
+      },
+      legacy: {
+        heading: "What remains",
+        items: [
+          "Beresheet carried a NASA-supplied laser retroreflector, a passive mirror array that needs no power and could still be used by future lunar missions to precisely locate the crash site",
+          "The near miss encouraged SpaceIL to explore a follow-up mission, and proved a modestly funded nonprofit team could design, build, and fly a spacecraft almost all the way to a Moon landing",
+        ],
+      },
+      stats: [
+        { label: "Cost", value: "~$100 million", note: "financed mostly by private donors" },
+        { label: "Launch mass", value: "585 kg", note: "fully fueled at liftoff" },
+        { label: "Earth to Moon", value: "48 days", note: "launch to landing attempt" },
+        { label: "Target site", value: "Mare Serenitatis", note: "Sea of Serenity" },
+      ],
+      links: [{ label: "NASA: Beresheet mission page", url: "https://science.nasa.gov/mission/beresheet", note: "overview and impact site details" }],
+    },
   ];
 })();
