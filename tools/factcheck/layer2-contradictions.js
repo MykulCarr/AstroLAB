@@ -49,7 +49,7 @@ for (const r of rows) {
   for (const c of r.claims || []) {
     const text = String(c.claim || "").trim();
     if (text.length < 12) continue;
-    claims.push({ missionId: r.missionId, group: r.group, type: canonType(c.type), field: c.field, text });
+    claims.push({ missionId: r.missionId, name: r.name, group: r.group, type: canonType(c.type), field: c.field, text });
   }
 }
 
@@ -65,6 +65,23 @@ function figures(s) {
   }
   for (const m of s.matchAll(/\b(\d[\d,]{3,})\b/g)) out.add("n" + m[1].replace(/,/g, ""));  // big bare numbers
   return out;
+}
+
+/* Two claims about *different* missions are only in conflict if they describe the
+   same fact. Embedding similarity alone can't tell that apart from a shared
+   sentence template: "Apollo 16 spent 71 hours on the lunar surface" and "Apollo
+   17 spent 75 hours on the lunar surface" score 0.93 and are both correct. The
+   first version of this check reported four such pairs, every one a false
+   positive. Same fact means one of two things, and nothing else: */
+const RECORD = /\b(first|only|farthest|furthest|longest|largest|fastest|highest|deepest|heaviest|record|youngest|oldest)\b/i;
+
+function sameFact(a, b) {
+  // 1. One entry cites the other by name — the case this check exists for
+  //    (Artemis II's record quoting Apollo 13's distance, say).
+  const names = (c) => String(c.name || "").toLowerCase();
+  if (a.text.toLowerCase().includes(names(b)) || b.text.toLowerCase().includes(names(a))) return true;
+  // 2. Both are superlative claims, so they may be competing for one record.
+  return RECORD.test(a.text) && RECORD.test(b.text);
 }
 
 // ---- embeddings (cached) ----------------------------------------------------
@@ -139,6 +156,8 @@ function unit(v) {
       const kinds = (s) => new Set([...s].map((f) => f.split(":")[0].replace(/^[yn]/, "")));
       const ka = kinds(a.figs), kb = kinds(b.figs);
       if (![...ka].some((k) => kb.has(k))) continue;
+
+      if (a.missionId !== b.missionId && !sameFact(a, b)) continue;
 
       hits.push({
         sim: +sim.toFixed(4),
