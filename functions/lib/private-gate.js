@@ -45,8 +45,11 @@ export async function privateGate({ request, env, next }) {
 
   // Unlock, then bounce to the clean URL so the key doesn't linger in history,
   // get bookmarked, or leak through a Referer header.
+  // Trim the secret: setting it via CLI can leave a trailing newline, which
+  // would otherwise fail every comparison and lock the owner out silently.
   const key = url.searchParams.get("key");
-  if (key && env.PRIVATE_KEY && key === env.PRIVATE_KEY) {
+  const expected = env.PRIVATE_KEY ? String(env.PRIVATE_KEY).trim() : "";
+  if (key && expected && key === expected) {
     url.searchParams.delete("key");
     return new Response(null, {
       status: 302,
