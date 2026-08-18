@@ -21,7 +21,10 @@ const FULL = process.argv.includes("--full");
 // whose :focus state is the thing being checked.
 const evalIdx = process.argv.indexOf("--eval");
 const EVAL = evalIdx > -1 ? process.argv[evalIdx + 1] : null;
-const args = process.argv.filter((a, i) => a !== "--full" && i !== evalIdx && i !== evalIdx + 1);
+// Guard on evalIdx > -1: without it, evalIdx + 1 === 0 strips argv[0] and
+// shifts every positional argument by one.
+const drop = evalIdx > -1 ? [evalIdx, evalIdx + 1] : [];
+const args = process.argv.filter((a, i) => a !== "--full" && !drop.includes(i));
 const [, , URL_ARG, OUT = "shot.png", W = "390", H = "844"] = args;
 if (!URL_ARG) { console.error("usage: node tools/shot.js <url> [out.png] [width] [height]"); process.exit(1); }
 
