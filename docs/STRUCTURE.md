@@ -95,6 +95,8 @@ Page-specific files:
 AstroLAB/
 ├─ *.html                     # one file per public page (see table above)
 ├─ observatory/index.html     # 🔒 owner-only — gated by a Function
+├─ observatory/data.json      # 🔒 seed data, gated with the page
+├─ _routes.json               # keeps the root middleware off static assets
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ _headers                   # CSP + security headers (static assets only)
@@ -126,7 +128,7 @@ AstroLAB/
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms
-│   └─ observatory.json       # observatory page seed data
+│   └─ (observatory seed data moved to observatory/data.json — gated)
 │
 ├─ functions/                 # Cloudflare Pages Functions (server-side)
 │   ├─ api/
@@ -142,6 +144,7 @@ AstroLAB/
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
+│   ├─ _middleware.js         # 404s root config files (CLAUDE.md, etc.)
 │   ├─ lib/private-gate.js    # shared unlock logic for the owner-only pages
 │   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
@@ -171,15 +174,29 @@ AstroLAB/
 ```
 
 Root config also includes `.gitattributes` (forces LF on `tools/hooks/*` so the
-hook runs under Git for Windows) and `CLAUDE.md` (working rules — note: this one
-*is* publicly served, by choice; it holds no secret values).
+hook runs under Git for Windows) and `CLAUDE.md` (working rules). Both are now
+404'd on the live site — see below.
 
 > **Not publicly served:** `wrangler pages deploy .` uploads the whole root and
 > Pages serves every static file (dotfiles included), and `_redirects` can't
 > 404 a file that exists. So a tiny `_middleware.js` Function in
-> `functions/{docs,bridge,tools}/` returns 404 for those subtrees — Functions
-> run before static serving, so the docs and local-only bridge/tools code stay
-> in the repo but are unreachable on the live site.
+> `functions/{docs,bridge,tools,lib}/` returns 404 for those subtrees —
+> Functions run before static serving, so the docs and local-only bridge/tools
+> code stay in the repo but are unreachable on the live site.
+>
+> That trick needs a *directory*. Root-level files (`CLAUDE.md`,
+> `package.json`, `eslint.config.mjs`, `wrangler.toml`, `.gitignore`,
+> `.gitattributes`) are handled by `functions/_middleware.js`, which 404s a
+> deny-list. `_routes.json` keeps that middleware off `/assets/*`, `/brand/*`
+> and `/data/*`, so it costs roughly one Function invocation per page view
+> rather than one per asset.
+>
+> **`.assetsignore` does not work here** — it was tried first; Pages ignored it
+> and served both the listed files and the ignore file itself.
+>
+> Observatory's seed data lives at `observatory/data.json`, *inside* the gated
+> directory, not `data/`. At the old path it was public, which handed anyone
+> the contents of a page that is otherwise hidden.
 
 ---
 
