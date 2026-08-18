@@ -6595,14 +6595,9 @@
     ],
     "links": [
       {
-        "label": "NASA Solar System Exploration: Luna 2",
-        "url": "https://solarsystem.nasa.gov/missions/luna-02/in-depth/",
+        "label": "Wikipedia — Luna 2",
+        "url": "https://en.wikipedia.org/wiki/Luna_2",
         "note": "Mission overview and facts"
-      },
-      {
-        "label": "NASA NSSDCA catalog entry",
-        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1959-014A",
-        "note": "Spacecraft data sheet"
       }
     ]
   },
@@ -6685,9 +6680,9 @@
     ],
     "links": [
       {
-        "label": "NASA NSSDCA — Luna 3",
-        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1959-008A",
-        "note": "Official mission fact sheet"
+        "label": "Wikipedia — Luna 3",
+        "url": "https://en.wikipedia.org/wiki/Luna_3",
+        "note": "Mission overview and the first far-side images"
       },
       {
         "label": "NASA Science — First Photo of the Lunar Far Side",
@@ -6860,9 +6855,9 @@
     ],
     "links": [
       {
-        "label": "NASA NSSDCA: Vostok 6",
-        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1963-023A",
-        "note": "Mission fact sheet"
+        "label": "Wikipedia — Vostok 6",
+        "url": "https://en.wikipedia.org/wiki/Vostok_6",
+        "note": "Mission overview and flight details"
       }
     ]
   },
@@ -7027,9 +7022,9 @@
     ],
     "links": [
       {
-        "label": "NASA NSSDCA — Luna 9",
-        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-006A",
-        "note": "Mission facts from NASA's spacecraft catalog"
+        "label": "Wikipedia — Luna 9",
+        "url": "https://en.wikipedia.org/wiki/Luna_9",
+        "note": "Mission overview and the first lunar soft landing"
       }
     ]
   },
@@ -7116,13 +7111,13 @@
     ],
     "links": [
       {
-        "label": "NASA Solar System Exploration: Venera 7",
-        "url": "https://solarsystem.nasa.gov/missions/venera-7/in-depth/",
+        "label": "Wikipedia — Venera 7",
+        "url": "https://en.wikipedia.org/wiki/Venera_7",
         "note": "Mission overview and surface data"
       },
       {
-        "label": "NASA NSSDCA: Venera 7 spacecraft record",
-        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-060A"
+        "label": "NASA Science — Venera missions",
+        "url": "https://science.nasa.gov/venus/"
       }
     ]
   },
@@ -7213,9 +7208,9 @@
     ],
     "links": [
       {
-        "label": "NASA: Lunokhod 1",
-        "url": "https://solarsystem.nasa.gov/missions/lunokhod-01/in-depth/",
-        "note": "NASA Solar System Exploration mission profile"
+        "label": "Wikipedia — Lunokhod 1",
+        "url": "https://en.wikipedia.org/wiki/Lunokhod_1",
+        "note": "Rover overview and surface operations"
       }
     ]
   },
@@ -8527,9 +8522,9 @@
     ],
     "links": [
       {
-        "label": "NASA NSSDCA — Chang'e 5",
-        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-087A",
-        "note": "Official mission fact sheet"
+        "label": "Wikipedia — Chang'e 5",
+        "url": "https://en.wikipedia.org/wiki/Chang%27e_5",
+        "note": "Mission overview and sample return"
       }
     ]
   },

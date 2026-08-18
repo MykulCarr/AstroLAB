@@ -41,7 +41,7 @@
       desc: "New microwave telescopes measuring the cosmic microwave background to probe cosmic inflation, neutrino mass and the contents of the early Universe." },
     { name: "South Pole Telescope (SPT)", host: "University of Chicago", loc: "Amundsen–Scott South Pole Station", cat: "cmb", status: "active", tags: ["CMB", "galaxy clusters"], url: "https://pole.uchicago.edu/",
       desc: "A 10 m telescope surveying the CMB and finding galaxy clusters via the Sunyaev–Zel'dovich effect from the exceptionally dry polar plateau." },
-    { name: "BICEP / Keck Array", host: "Harvard-Smithsonian CfA & Caltech/JPL", loc: "Amundsen–Scott South Pole Station", cat: "cmb", status: "active", tags: ["B-modes", "inflation"], url: "https://www.cfa.harvard.edu/CMB/bicep3/",
+    { name: "BICEP / Keck Array", host: "Harvard-Smithsonian CfA & Caltech/JPL", loc: "Amundsen–Scott South Pole Station", cat: "cmb", status: "active", tags: ["B-modes", "inflation"], url: "https://www.cfa.harvard.edu/facilities-technology/telescopes-instruments/bicep",
       desc: "Small-aperture telescopes hunting the primordial gravitational-wave signature — B-mode polarization — that cosmic inflation would imprint on the CMB." },
 
     // ---- Gravitational Waves ----

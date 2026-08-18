@@ -153,6 +153,7 @@ AstroLAB/
 │
 └─ tools/                     # LOCAL dev/ops scripts (/tools/* 404'd by middleware)
     ├─ nexlab-watch.js
+    ├─ check-links.js         # link-liveness sweep over every dataset/page (§6)
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
     ├─ factcheck/             # mission-catalogue verification pipeline (see §6)
     │   ├─ layer0-checks.js       # deterministic self-consistency — no model
@@ -235,6 +236,24 @@ entirely on localhost via Ollama; only the Layer 3 verification spends anything.
 | 1 | Prose → atomic claims, each naming its mission (`out/claims.jsonl`) | free, local |
 | 2 | Near-identical claims with disagreeing figures (`out/embeddings.json` cache) | free, local |
 | 3 | `layer3-rank.js` scores claims by risk; `layer3-provenance.js` pairs each claim with its source sentence; verification itself is manual/web (`out/verdicts.jsonl`) | tokens |
+
+### Link sweep — `node tools/check-links.js`
+
+Separate from the layers above and worth running before any deploy: scans every
+`data/*.json`, `assets/*.js`, and root `*.html` for outbound URLs and reports
+four buckets. Exit code is non-zero if anything is dead, so CI could gate on it.
+
+- **dead** — 4xx/5xx/DNS/timeout.
+- **lossy** — 200, but the redirect landed somewhere generic. *This is the
+  bucket that matters*: NASA retired the NSSDCA master catalogue, so nine deep
+  links returned 200 while dropping the visitor on an index page. A plain link
+  checker calls those healthy.
+- **inconclusive** — 403/429 (bot walls, e.g. timeanddate.com) and 400 (API
+  bases called without parameters). Never auto-"fix" these.
+- **redirected** — moved but intact; adopt the target when convenient.
+
+Known and deliberate: `helioviewer.org` redirects to an internal NASA hostname
+(their infrastructure, not ours) and stays as the canonical link.
 
 Two rules learned the hard way, both documented in the scripts:
 

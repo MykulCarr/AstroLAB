@@ -44,12 +44,12 @@
     JPN: { name: "Government of Japan · Space Activities Act", abbrev: "Japan Cabinet Office", url: "https://www8.cao.go.jp/space/english/index-e.html" },
     AUS: { name: "Australian Space Agency", abbrev: "ASA", url: "https://www.space.gov.au/" },
     KOR: { name: "Korea AeroSpace Administration", abbrev: "KASA", url: "https://www.kasa.go.kr/" },
-    NOR: { name: "Norwegian Space Agency", abbrev: "NOSA", url: "https://www.romsenter.no/eng" },
+    NOR: { name: "Norwegian Space Agency", abbrev: "NOSA", url: "https://www.romsenter.no/en" },
     SWE: { name: "Swedish National Space Agency", abbrev: "SNSA", url: "https://www.rymdstyrelsen.se/en/" },
     BRA: { name: "Brazilian Space Agency", abbrev: "AEB", url: "https://www.gov.br/aeb/" },
     MHL: { name: "FAA · Office of Commercial Space Transportation (Kwajalein, U.S.-operated)", abbrev: "FAA AST", url: "https://www.faa.gov/space" },
     ISR: { name: "Israel Space Agency", abbrev: "ISA", url: "https://www.space.gov.il/en" },
-    IRN: { name: "Iranian Space Agency", abbrev: "ISA (Iran)", url: "https://en.isa.ir/" },
+    IRN: { name: "Iranian Space Agency", abbrev: "ISA (Iran)", url: "https://en.wikipedia.org/wiki/Iranian_Space_Agency" },
     PRK: { name: "National Aerospace Technology Administration", abbrev: "NATA", url: "https://en.wikipedia.org/wiki/National_Aerospace_Technology_Administration" },
   };
 
