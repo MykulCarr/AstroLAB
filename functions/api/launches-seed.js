@@ -5,12 +5,19 @@
 //
 // POST /api/launches-seed?scope=upcoming|recent   header x-seed-token: <ADMIN_TOKEN>
 // body: { signature?, builtAt?, results: [ ...slimmed launches... ] }
+import { secretEquals } from "../lib/admin-auth.js";
+
 const KEY = { upcoming: "cache/launches-upcoming.json", recent: "cache/launches-recent.json" };
 
 export async function onRequestPost({ request, env }) {
   const token = request.headers.get("x-seed-token") || "";
-  const ok = (env.SEED_TOKEN && token === env.SEED_TOKEN) || (env.ADMIN_TOKEN && token === env.ADMIN_TOKEN);
-  if (!ok) return new Response("forbidden", { status: 403 });
+  // Both candidates are always compared, so the response time doesn't reveal
+  // which token matched — or that only one of the two is configured.
+  const [seedOk, adminOk] = await Promise.all([
+    env.SEED_TOKEN ? secretEquals(token, env.SEED_TOKEN) : Promise.resolve(false),
+    env.ADMIN_TOKEN ? secretEquals(token, env.ADMIN_TOKEN) : Promise.resolve(false),
+  ]);
+  if (!seedOk && !adminOk) return new Response("forbidden", { status: 403 });
   if (!env.MEDIA) return new Response("no R2 binding", { status: 500 });
 
   const scope = new URL(request.url).searchParams.get("scope") === "recent" ? "recent" : "upcoming";

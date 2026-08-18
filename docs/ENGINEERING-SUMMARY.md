@@ -98,7 +98,8 @@ Summary of auth tiers:
   `/api/launches`, `/api/captures`, `/media/*`. All six JSON proxies share
   `functions/lib/cors.js` (see below).
 - **Passphrase-gated (admin):** `/api/upload`, `/api/update`, `/api/delete`,
-  `/api/storage`, and the multipart trio `/api/mpu-{create,part,complete}`.
+  `/api/storage`, and the multipart trio `/api/mpu-{create,part,complete}` —
+  all via `requireAdmin()` in `functions/lib/admin-auth.js`.
 - **Token-gated:** `/api/launches-seed`.
 - **Path-hiding middleware:** `functions/{docs,bridge,tools}/_middleware.js`
   return 404 for those subtrees (see below).
@@ -125,6 +126,49 @@ Two things worth remembering before "fixing" this again:
 cache can serve one origin's allowance to another. For the same reason
 `/api/fireball` stores its cached copy *without* CORS headers and re-applies
 them per request.
+
+### Admin token — `functions/lib/admin-auth.js`
+
+Eight routes each compared `token !== env.ADMIN_TOKEN` inline. Now they call
+`requireAdmin(request, env)`, which compares SHA-256 digests in constant time:
+`!==` on strings stops at the first differing character, so response timing
+leaked how many leading characters of a guess were correct, and comparing
+digests also hides the length of the guess. `/api/launches-seed` uses
+`secretEquals()` directly and always evaluates both candidate tokens, so timing
+doesn't reveal which one matched.
+
+**Rate limiting is still the missing control, and it is deliberately open.**
+Constant-time comparison removes the timing signal; it does nothing to slow a
+guesser down. `GET /api/storage` remains an unlimited 401/200 oracle until a
+rule exists. This is dashboard configuration, not code:
+
+> Cloudflare dashboard → the zone → **Security → WAF → Rate limiting rules →
+> Create rule**. Match `URI Path starts with /api/`, choose a counting period
+> of 1 minute with a threshold around 60 requests per IP, action **Block** for
+> 10 minutes. Add a second, tighter rule for the admin routes — match
+> `URI Path` in `/api/storage /api/upload /api/update /api/delete`, ~10
+> requests per minute per IP. The free plan allows one rule, so if only one can
+> exist, make it the admin one.
+
+### Security headers — `_headers`
+
+CSP, HSTS, `Permissions-Policy`, `Referrer-Policy`, `nosniff`, and
+`frame-ancestors 'none'`. The CSP allowlist is derived from what the site
+actually loads, not guessed — adding a new third-party script, API, or media
+host will be blocked until it is listed.
+
+Three things to know before editing it:
+
+- `script-src` and `style-src` carry `'unsafe-inline'`. Two pages
+  (`index.html`, `eyepiece-tool.html`) have ~10 KB inline `<script>` blocks and
+  there are 36 inline `style=` attributes. Removing `'unsafe-inline'` means
+  externalising those first; hashes would break on every edit.
+- `media-src` must list `https://svs.gsfc.nasa.gov` — the Artemis II mission
+  video on the Missions page streams from NASA SVS via `<source src>`. A first
+  draft omitted it and would have shipped that video broken.
+- `_headers` is applied by the static-asset pipeline. Pages Functions build
+  their own responses, so anything that must hold on `/api/*` belongs in the
+  Function.
 
 ### `/api/fireball` cost
 

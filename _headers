@@ -1,0 +1,18 @@
+# Security headers for every response Cloudflare Pages serves.
+#
+# The CSP below is derived from what the site actually loads — see
+# docs/ENGINEERING-SUMMARY.md for the survey. Adding a new third-party script,
+# API, or font WILL be blocked until its host is listed here, which is the point.
+#
+# Note: `_headers` is applied by the static-asset pipeline. Pages Functions
+# build their own responses, so anything that must hold on /api/* is set in the
+# Function itself, not here.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: accelerometer=(), autoplay=(self), camera=(self), display-capture=(), encrypted-media=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://svs.gsfc.nasa.gov; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.helioviewer.org https://api.spaceflightnewsapi.net https://services.swpc.noaa.gov; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests

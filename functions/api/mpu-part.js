@@ -1,7 +1,8 @@
 // PUT /api/mpu-part?key=&uploadId=&part=N — upload one part. Body = raw bytes.
+import { requireAdmin } from "../lib/admin-auth.js";
 export async function onRequestPut({ request, env }) {
-  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!env.ADMIN_TOKEN || token !== env.ADMIN_TOKEN) return new Response("Unauthorized", { status: 401 });
+  const deny = await requireAdmin(request, env);
+  if (deny) return deny;
   if (!env.MEDIA) return new Response("Storage unavailable", { status: 500 });
 
   const url = new URL(request.url);

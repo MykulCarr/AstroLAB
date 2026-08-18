@@ -37,7 +37,7 @@
     GBR: { name: "UK Civil Aviation Authority", abbrev: "UK CAA", url: "https://www.caa.co.uk/space/" },
     FRA: { name: "CNES · French Space Operations Act", abbrev: "CNES", url: "https://cnes.fr/en" },
     GUF: { name: "CNES · French Space Operations Act", abbrev: "CNES", url: "https://cnes.fr/en" },
-    CHN: { name: "China National Space Administration", abbrev: "CNSA", url: "http://www.cnsa.gov.cn/english/" },
+    CHN: { name: "China National Space Administration", abbrev: "CNSA", url: "https://www.cnsa.gov.cn/english/" },
     RUS: { name: "Roscosmos", abbrev: "Roscosmos", url: "https://www.roscosmos.ru/" },
     KAZ: { name: "Roscosmos · Baikonur Cosmodrome", abbrev: "Roscosmos", url: "https://www.roscosmos.ru/" },
     IND: { name: "IN-SPACe", abbrev: "IN-SPACe", url: "https://www.inspace.gov.in/" },

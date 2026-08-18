@@ -4,8 +4,15 @@ import { corsHeaders } from "../lib/cors.js";
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
-  const yearParam = url.searchParams.get("year") || "";
-  const year = /^\d{4}$/.test(yearParam) ? yearParam : String(new Date().getUTCFullYear());
+
+  /* Clamp the year to a window we'd actually display. Accepting any 4-digit
+     value meant 10,000 distinct upstream URLs — and in-the-sky.org is a small
+     volunteer site, so an indexed crawler or a bored visitor walking the range
+     would hammer someone else's server on our behalf. Eight values instead. */
+  const now = new Date().getUTCFullYear();
+  const asked = parseInt(url.searchParams.get("year") || "", 10);
+  const year = String(Number.isFinite(asked) ? Math.min(now + 5, Math.max(now - 2, asked)) : now);
+
   const upstream = `https://in-the-sky.org/newscalyear_ical.php?year=${year}&maxdiff=7`;
 
   try {

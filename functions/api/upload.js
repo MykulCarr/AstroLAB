@@ -1,10 +1,11 @@
 // POST /api/upload — passphrase-gated. Writes media to R2 and appends the
 // capture to captures.json. Body: multipart (file + meta JSON).
+import { requireAdmin } from "../lib/admin-auth.js";
 import { parseExif, exifExposureLine } from "../../lib/exif.mjs";
 
 export async function onRequestPost({ request, env }) {
-  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!env.ADMIN_TOKEN || token !== env.ADMIN_TOKEN) return new Response("Unauthorized", { status: 401 });
+  const deny = await requireAdmin(request, env);
+  if (deny) return deny;
   if (!env.MEDIA) return new Response("Storage unavailable", { status: 500 });
 
   let form;

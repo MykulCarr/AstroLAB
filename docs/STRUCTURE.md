@@ -97,6 +97,7 @@ AstroLAB/
 ├─ observatory/index.html     # 🔒 owner-only — gated by a Function
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
+├─ _headers                   # CSP + security headers (static assets only)
 ├─ robots.txt
 ├─ wrangler.toml              # Pages project + R2 binding
 ├─ package.json               # `npm run lint` (ESLint via npx — no install)
@@ -140,6 +141,7 @@ AstroLAB/
 │   ├─ media/[[path]].js      # streams Observatory media from R2
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
+│   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
 │   ├─ lib/private-gate.js    # shared unlock logic for the owner-only pages
 │   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
@@ -155,6 +157,8 @@ AstroLAB/
 └─ tools/                     # LOCAL dev/ops scripts (/tools/* 404'd by middleware)
     ├─ nexlab-watch.js
     ├─ check-links.js         # link-liveness sweep over every dataset/page (§6)
+    ├─ check-csp.mjs          # verifies _headers CSP against what pages load
+    ├─ test-security.mjs      # unit tests for lib/cors.js + lib/admin-auth.js
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
     ├─ factcheck/             # mission-catalogue verification pipeline (see §6)
     │   ├─ layer0-checks.js       # deterministic self-consistency — no model
@@ -215,6 +219,11 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   site (they're listed here for completeness).
 - **Lint before committing JS:** `npm run lint` (config in
   [eslint.config.mjs](eslint.config.mjs)) flags unused vars / dead code.
+- **Before deploying, run the three checks** — none need a network service
+  beyond the link sweep, and each has caught a real bug:
+  `node tools/check-csp.mjs` (a new third-party resource that CSP would block),
+  `node tools/test-security.mjs` (CORS + admin-token logic),
+  `node tools/check-links.js` (dead and lossy outbound links).
 - **Dates in `data/missions.json` are UTC.** Several launches and landings fall
   on a different local date — Falcon 9's first landing was the evening of 21 Dec
   2015 in Florida, 22 Dec UTC — and the catalogue uses the UTC day throughout.
