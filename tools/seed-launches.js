@@ -17,8 +17,18 @@
 
    Usage (token never goes in the repo):
      SEED_TOKEN=<admin token> node tools/seed-launches.js
+     SEED_TOKEN=<admin token> node tools/seed-launches.js --check-token
      SEED_TOKEN=<admin token> node tools/seed-launches.js --dry-run
-     SITE=https://astrolaboratory.net SEED_TOKEN=... node tools/seed-launches.js */
+
+   PowerShell:
+     $env:SEED_TOKEN = "..."; node tools/seed-launches.js
+
+   LL2's anonymous tier allows roughly 15 requests an hour, and a full rebuild
+   needs about eight. Two runs in quick succession will therefore hit 429 — so
+   every page fetched is cached to tools/.launch-cache.json and reused for an
+   hour. A failed POST can then be retried without spending LL2 quota again. */
+
+const fs = require("fs");
 
 const LL2 = "https://ll.thespacedevs.com/2.3.0";
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
@@ -29,15 +39,65 @@ const WINDOW_DAYS = 365;   // how far back "recent" reaches — matches the Func
 const PAGE = 100;
 const MAX_PAGES = 8;
 
+const CHECK_TOKEN = process.argv.includes("--check-token");
+
 if (!TOKEN && !DRY) {
   console.error("Set SEED_TOKEN (or ADMIN_TOKEN) in the environment. Use --dry-run to build without posting.");
   process.exit(1);
 }
 
+/* Probe the token without spending any LL2 quota. The endpoint checks the
+   token before it looks at the body, so an empty result set separates the two
+   failures cleanly: 403 means the token is wrong, 400 means it was accepted
+   and only the (deliberately empty) payload was refused. */
+async function checkToken() {
+  const r = await fetch(`${SITE}/api/launches-seed?scope=upcoming`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-seed-token": TOKEN },
+    body: JSON.stringify({ results: [] }),
+  });
+  const body = (await r.text()).trim();
+  if (r.status === 403) {
+    console.log(`  token REJECTED (403 ${body})`);
+    console.log(`  The value in SEED_TOKEN does not match ADMIN_TOKEN or SEED_TOKEN in the Pages project.`);
+    console.log(`  Sent ${TOKEN.length} characters starting "${TOKEN.slice(0, 3)}…" — check for quotes or trailing spaces.`);
+    return false;
+  }
+  if (r.status === 400) { console.log(`  token accepted (400 ${body} — expected, the probe sends no launches)`); return true; }
+  console.log(`  unexpected ${r.status} ${body}`);
+  return false;
+}
+
+const CACHE_FILE = "tools/.launch-cache.json";
+const CACHE_TTL = 60 * 60 * 1000;
+let cache = {};
+try {
+  const raw = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
+  if (Date.now() - raw.t < CACHE_TTL) cache = raw.pages || {};
+} catch { /* no cache yet */ }
+const saveCache = () => { try { fs.writeFileSync(CACHE_FILE, JSON.stringify({ t: Date.now(), pages: cache })); } catch {} };
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* Retries on 429 rather than abandoning a half-built snapshot — LL2's window is
+   an hour, so the wait is worth it against re-running the whole thing later. */
 const fetchJson = async (url) => {
-  const r = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!r.ok) throw new Error(`LL2 ${r.status} on ${url.replace(LL2, "")}`);
-  return r.json();
+  if (cache[url]) return cache[url];
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const r = await fetch(url, { headers: { Accept: "application/json" } });
+    if (r.ok) {
+      const j = await r.json();
+      cache[url] = j; saveCache();
+      return j;
+    }
+    if (r.status === 429 && attempt < 3) {
+      const wait = attempt * 60;
+      console.log(`\n  LL2 rate-limited — waiting ${wait}s before retry ${attempt + 1}/3 (their window is hourly)`);
+      await sleep(wait * 1000);
+      continue;
+    }
+    throw new Error(`LL2 ${r.status} on ${url.replace(LL2, "")}`);
+  }
 };
 
 /* Must stay in step with slim() in functions/api/launches.js — the page reads
@@ -100,6 +160,12 @@ async function build(scope) {
 }
 
 (async () => {
+  if (!DRY) {
+    console.log("checking token first, so a rejected POST doesn't waste LL2 quota");
+    if (!await checkToken()) process.exit(1);
+    if (CHECK_TOKEN) return;
+  }
+
   for (const scope of ["upcoming", "recent"]) {
     const results = await build(scope);
     if (!results.length) { console.error(`  ${scope}: nothing returned — refusing to overwrite a good snapshot with an empty one`); continue; }
