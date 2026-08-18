@@ -2,12 +2,18 @@
 // JPL's API has no CORS headers, so the browser can't call it directly; this server hop
 // adds them and edge-caches the result (orbital elements barely change → cache 12 h).
 // GET /api/sbdb?des=2018%20GE  →  slim { des, name, epoch, a, e, i, om, w, ma, per, q, ad }
-const J = (obj, status = 200, cache = "no-store") => new Response(JSON.stringify(obj), {
+import { corsHeaders } from "../lib/cors.js";
+
+const json = (obj, status, cache, cors) => new Response(JSON.stringify(obj), {
   status,
-  headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache, "access-control-allow-origin": "*" },
+  headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache, ...cors },
 });
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
+  // Bound to this request so every J() below carries the right CORS answer.
+  const cors = corsHeaders(request, env);
+  const J = (obj, status = 200, cache = "no-store") => json(obj, status, cache, cors);
+
   const url = new URL(request.url);
   const des = (url.searchParams.get("des") || "").trim();
   if (!des) return J({ error: "missing des" }, 400);

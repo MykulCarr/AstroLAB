@@ -11,6 +11,7 @@
 //
 // GET /api/fireball?limit=20&sort=-date
 import { CITIES, COUNTRIES } from "../lib/cities.js";
+import { corsHeaders } from "../lib/cors.js";
 
 const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 
@@ -33,14 +34,52 @@ function bearing(lat1, lon1, lat2, lon2) {
   return COMPASS[Math.round(deg / 45) % 8];
 }
 
-// Nearest bundled city to a signed lat/lon. Linear scan (~12k rows) — trivial
-// for the ~20 rows per request, and only runs on an edge-cache miss.
-function nearestPlace(lat, lon) {
-  let best = null, bestD = Infinity;
+/* Cities bucketed by whole degree of latitude, built once per isolate rather
+   than per request. The previous version scanned all 12,181 rows for every
+   result row, so `?limit=50` cost ~609,000 haversine calls per request — and
+   `cf: { cacheTtl }` only cached the upstream JPL fetch, not this work, so it
+   ran again on every single hit. */
+const BANDS = (() => {
+  const m = new Map();
   for (const c of CITIES) {
-    const d = haversineKm(lat, lon, c[1], c[2]);
-    if (d < bestD) { bestD = d; best = c; }
+    const b = Math.floor(c[1]);
+    let list = m.get(b);
+    if (!list) m.set(b, list = []);
+    list.push(c);
   }
+  return m;
+})();
+
+// One degree of latitude on the sphere haversineKm assumes (R = 6371 km) is
+// 111.19 km. Rounding *down* keeps the bound below the true separation, so the
+// search stops a little late rather than a little early — never wrong.
+const KM_PER_DEG_LAT = 111.0;
+
+/* Nearest bundled city to a signed lat/lon.
+
+   Walks latitude bands outward from the query point and stops as soon as the
+   nearest possible city in the next band is further than the best already
+   found. A city in a band r steps away differs in latitude by at least (r-1)
+   degrees, and great-circle distance is never less than the latitude
+   separation — so the cut is exact, not approximate. Same answer as the linear
+   scan, typically after touching a few hundred rows instead of 12,181. */
+function nearestPlace(lat, lon) {
+  const home = Math.floor(lat);
+  let best = null, bestD = Infinity;
+
+  for (let r = 0; r <= 180; r++) {
+    if (best && (r - 1) * KM_PER_DEG_LAT > bestD) break;
+    const bands = r === 0 ? [home] : [home - r, home + r];
+    for (const b of bands) {
+      const list = BANDS.get(b);
+      if (!list) continue;
+      for (const c of list) {
+        const d = haversineKm(lat, lon, c[1], c[2]);
+        if (d < bestD) { bestD = d; best = c; }
+      }
+    }
+  }
+
   if (!best) return null;
   return {
     name: best[0],
@@ -50,7 +89,15 @@ function nearestPlace(lat, lon) {
   };
 }
 
-export async function onRequestGet({ request }) {
+/* CORS is applied per request, never stored, so one origin's allowance can't be
+   served to another from the cache. */
+function withCors(res, request, env) {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(corsHeaders(request, env))) out.headers.set(k, v);
+  return out;
+}
+
+export async function onRequestGet({ request, env, waitUntil }) {
   const url = new URL(request.url);
 
   const limRaw = parseInt(url.searchParams.get("limit") || "20", 10);
@@ -60,6 +107,17 @@ export async function onRequestGet({ request }) {
   const sortRaw = url.searchParams.get("sort") || "-date";
   const ok = /^-?(date|energy|impact-e|vel|alt)$/.test(sortRaw);
   const sort = ok ? sortRaw : "-date";
+
+  /* Cache the *composed* response, not just the upstream fetch. `cf: cacheTtl`
+     only ever cached JPL's reply, so the nearest-city enrichment was recomputed
+     on every hit. Keying on the normalised parameters means ?limit=999 and
+     ?limit=50 share one entry, and the whole surface is 50 limits x 10 sorts —
+     bounded, so the query string can't be varied to force endless misses. */
+  const cache = caches.default;
+  const cacheKey = new Request(`${url.origin}/api/fireball?limit=${limit}&sort=${encodeURIComponent(sort)}`, { method: "GET" });
+
+  const hit = await cache.match(cacheKey);
+  if (hit) return withCors(hit, request, env);
 
   const upstream = "https://ssd-api.jpl.nasa.gov/fireball.api?" + new URLSearchParams({
     limit: String(limit),
@@ -76,13 +134,16 @@ export async function onRequestGet({ request }) {
     const data = await r.json();
     enrichWithNearestPlace(data);
 
-    return new Response(JSON.stringify(data), {
+    const fresh = new Response(JSON.stringify(data), {
       headers: {
         "content-type": "application/json; charset=utf-8",
         "cache-control": "public, max-age=3600",
-        "access-control-allow-origin": "*"
       }
     });
+    const store = cache.put(cacheKey, fresh.clone()).catch(() => {});
+    if (typeof waitUntil === "function") waitUntil(store); else await store;
+
+    return withCors(fresh, request, env);
   } catch (e) {
     return new Response("Proxy error", { status: 502 });
   }

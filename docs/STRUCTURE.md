@@ -139,6 +139,7 @@ AstroLAB/
 │   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
 │   ├─ media/[[path]].js      # streams Observatory media from R2
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
+│   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/private-gate.js    # shared unlock logic for the owner-only pages
 │   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages

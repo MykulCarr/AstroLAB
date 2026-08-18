@@ -2,7 +2,9 @@
 // The CNEOS API has no CORS headers, so a browser fetch is blocked; this
 // server-side hop adds them. Key-free. Edge-cached 1h.
 // GET /api/neo?days=7&dist=0.05  (days 1–60, dist in AU 0.001–0.5)
-export async function onRequestGet({ request }) {
+import { corsHeaders } from "../lib/cors.js";
+
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
 
   const daysRaw = parseInt(url.searchParams.get("days") || "7", 10);
@@ -29,7 +31,7 @@ export async function onRequestGet({ request }) {
       headers: {
         "content-type": "application/json; charset=utf-8",
         "cache-control": "public, max-age=3600",
-        "access-control-allow-origin": "*"
+        ...corsHeaders(request, env)
       }
     });
   } catch (e) {

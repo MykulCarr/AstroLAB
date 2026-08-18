@@ -9,6 +9,7 @@
 //
 // GET /api/launches?scope=upcoming   → full upcoming list
 // GET /api/launches?scope=recent     → rolling window of recent past launches
+import { corsHeaders } from "../lib/cors.js";
 
 const LL2 = "https://ll.thespacedevs.com/2.3.0";
 const WINDOW_DAYS = 365;                 // how far back "recent" reaches
@@ -137,12 +138,12 @@ async function enrichProviders(rows, env) {
   for (const r of rows) { delete r._provId; delete r._provEmbedUrl; }
 }
 
-function respond(snap, stale = false) {
+function respond(snap, stale = false, cors = {}) {
   return new Response(J({ scope: snap.scope, count: snap.results.length, builtAt: snap.builtAt, stale, results: snap.results }), {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "public, max-age=300",
-      "access-control-allow-origin": "*"
+      ...cors
     }
   });
 }
@@ -174,6 +175,7 @@ async function seed(env, scope, key) {
 
 export async function onRequestGet({ request, env, waitUntil }) {
   LL2_AUTH = env.LL2_TOKEN ? `Token ${env.LL2_TOKEN}` : null;
+  const cors = corsHeaders(request, env);
   const url = new URL(request.url);
   const scope = url.searchParams.get("scope") === "recent" ? "recent" : "upcoming";
   const key = KEY[scope];
@@ -185,15 +187,15 @@ export async function onRequestGet({ request, env, waitUntil }) {
     if (now - (snap.checkedAt || 0) >= CHECK_INTERVAL && typeof waitUntil === "function") {
       waitUntil(refresh(env, scope, key, snap).catch(() => {}));
     }
-    return respond(snap, now - (snap.builtAt || 0) >= CHECK_INTERVAL);
+    return respond(snap, now - (snap.builtAt || 0) >= CHECK_INTERVAL, cors);
   }
 
   // No snapshot yet — must build synchronously this once (the only call that can fail).
   try {
-    return respond(await seed(env, scope, key));
+    return respond(await seed(env, scope, key), false, cors);
   } catch (e) {
     return new Response(J({ error: String(e.message || e), results: [] }), {
-      status: 502, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*" }
+      status: 502, headers: { "content-type": "application/json; charset=utf-8", ...cors }
     });
   }
 }

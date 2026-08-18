@@ -1,6 +1,8 @@
 // Cloudflare Pages Function — proxy the In-The-Sky.org annual iCal feed.
 // Server-side fetch sidesteps browser CORS; edge-cached 6h. GET /api/ical?year=2026
-export async function onRequestGet({ request }) {
+import { corsHeaders } from "../lib/cors.js";
+
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const yearParam = url.searchParams.get("year") || "";
   const year = /^\d{4}$/.test(yearParam) ? yearParam : String(new Date().getUTCFullYear());
@@ -17,7 +19,7 @@ export async function onRequestGet({ request }) {
       headers: {
         "content-type": "text/calendar; charset=utf-8",
         "cache-control": "public, max-age=21600",
-        "access-control-allow-origin": "*"
+        ...corsHeaders(request, env)
       }
     });
   } catch (e) {

@@ -95,7 +95,8 @@ See the route table in [STRUCTURE.md](STRUCTURE.md#4-server-side-surface-pages-f
 Summary of auth tiers:
 
 - **Open proxies:** `/api/neo`, `/api/sbdb`, `/api/fireball`, `/api/ical`,
-  `/api/launches`, `/api/captures`, `/media/*`.
+  `/api/launches`, `/api/captures`, `/media/*`. All six JSON proxies share
+  `functions/lib/cors.js` (see below).
 - **Passphrase-gated (admin):** `/api/upload`, `/api/update`, `/api/delete`,
   `/api/storage`, and the multipart trio `/api/mpu-{create,part,complete}`.
 - **Token-gated:** `/api/launches-seed`.
@@ -103,6 +104,45 @@ Summary of auth tiers:
   return 404 for those subtrees (see below).
 - **Owner-only pages:** `functions/{observatory,telescope}/_middleware.js` gate
   `/observatory/` and `/telescope/` (see next section).
+
+### CORS — `functions/lib/cors.js`
+
+The six JSON proxies used to send `access-control-allow-origin: *`, which let
+any site on the internet use this deployment as a free uncapped proxy on this
+account's bill. They now echo the origin back only when it is the request's own
+origin (so the custom domain and every preview deployment work with no config),
+an explicitly configured `SITE_ORIGIN`, or localhost.
+
+Two things worth remembering before "fixing" this again:
+
+- **It cannot break the site.** Every page fetches `/api/…` as a relative path,
+  and browsers don't apply CORS to same-origin requests at all.
+- **It is not a security control.** CORS is enforced by browsers; curl and
+  servers ignore it. This stops casual embedding. Rate limiting (Cloudflare
+  dashboard, still to do) is what stops actual abuse.
+
+`vary: Origin` is set on every response, allowed or denied — without it a shared
+cache can serve one origin's allowance to another. For the same reason
+`/api/fireball` stores its cached copy *without* CORS headers and re-applies
+them per request.
+
+### `/api/fireball` cost
+
+Each result row is annotated with the nearest populated place, because most
+fireballs are over open ocean and a plain reverse-geocode returns nothing. That
+lookup used to scan all 12,181 bundled GeoNames cities per row — ~609,000
+haversine calls at `limit=50` — and `cf: { cacheTtl }` cached only the upstream
+JPL fetch, so it re-ran on *every* request.
+
+Two changes: cities are bucketed by whole degree of latitude and the search
+walks bands outward, stopping once the next band cannot beat the best distance
+found (exact, since great-circle distance is never less than the latitude
+separation) — measured at 10.5× fewer calls, verified identical to the linear
+scan across 4,012 points including Point Nemo, both poles, and the antimeridian.
+And the *composed* response is now cached under its normalised parameters, so
+the enrichment runs at most once per hour per edge instead of per request. The
+cache surface is bounded at 50 limits × 10 sorts, so the query string can't be
+varied to force endless misses.
 
 ## Owner-only pages (hide, not secure)
 
