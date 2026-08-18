@@ -99,6 +99,7 @@ AstroLAB/
 ├─ _routes.json               # keeps the root middleware off static assets
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
+├─ sitemap.xml                # generated — see tools/gen-meta.js
 ├─ _headers                   # CSP + security headers (static assets only)
 ├─ robots.txt
 ├─ wrangler.toml              # Pages project + R2 binding
@@ -161,6 +162,10 @@ AstroLAB/
     ├─ nexlab-watch.js
     ├─ check-links.js         # link-liveness sweep over every dataset/page (§6)
     ├─ check-csp.mjs          # verifies _headers CSP against what pages load
+    ├─ gen-meta.js            # OG/Twitter/canonical tags + sitemap.xml
+    ├─ make-og-image.js       # renders og-card.html -> brand/astrolab-og.png
+    ├─ og-card.html           # source for the 1200x630 share card
+    ├─ shot.js                # screenshot a URL at a real device viewport
     ├─ test-security.mjs      # unit tests for lib/cors.js + lib/admin-auth.js
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
     ├─ factcheck/             # mission-catalogue verification pipeline (see §6)
@@ -236,11 +241,27 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   site (they're listed here for completeness).
 - **Lint before committing JS:** `npm run lint` (config in
   [eslint.config.mjs](eslint.config.mjs)) flags unused vars / dead code.
+- **Share metadata is generated, not hand-edited.** The block between
+  `<!-- share:start -->` and `<!-- share:end -->` in each page comes from
+  `node tools/gen-meta.js`; edits there are overwritten. Change a page's
+  `<title>` or `<meta name="description">` and re-run.
+- **Moving to a custom domain** is two edits and one command: `SITE` at the top
+  of `tools/gen-meta.js`, the `Sitemap:` line in `robots.txt`, then
+  `node tools/gen-meta.js`. Nothing else hard-codes the origin — the CORS check
+  matches the request's own origin, so it needs no change.
 - **Before deploying, run the three checks** — none need a network service
   beyond the link sweep, and each has caught a real bug:
   `node tools/check-csp.mjs` (a new third-party resource that CSP would block),
   `node tools/test-security.mjs` (CORS + admin-token logic),
   `node tools/check-links.js` (dead and lossy outbound links).
+  Add `node tools/gen-meta.js --check` when pages changed — it exits non-zero
+  if the share tags or sitemap are stale.
+- **Check mobile with `tools/shot.js`, not `chrome --screenshot`.** Plain
+  `--window-size=390,844` crops a *desktop-width* render, which looks exactly
+  like broken mobile CSS; and headless never applies `:focus` unless focus
+  emulation is on, which makes a working skip link look dead. Both cost real
+  debugging time here. `shot.js` sets device metrics and focus emulation, and
+  prints viewport vs document width so overflow is obvious.
 - **Dates in `data/missions.json` are UTC.** Several launches and landings fall
   on a different local date — Falcon 9's first landing was the evening of 21 Dec
   2015 in Florida, 22 Dec UTC — and the catalogue uses the UTC day throughout.

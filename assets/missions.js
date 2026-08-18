@@ -539,7 +539,10 @@
 
         <div class="artemis-banner">
           <div class="artemis-banner-copy">
-            <div>
+            <!-- The headline is the one line that changes meaningfully as the
+                 tracker refreshes; the panels around it re-render every minute
+                 and would be unbearable to announce. -->
+            <div role="status" aria-live="polite">
               <div class="artemis-banner-title" id="artemisStatusHeadline">Loading Artemis II mission tracker…</div>
               <div class="artemis-banner-note" id="artemisStatusNote">Projected position updates every minute from mission elapsed time. External updates refresh every 15 minutes.</div>
             </div>

@@ -84,6 +84,19 @@ body::before {
 /* ============================================================
    Topbar
    ============================================================ */
+/* Skip link — positioned off-screen until focused, then a normal visible
+   control. Moved rather than hidden with `display:none`, which would take it
+   out of the tab order and defeat the point. */
+.astro-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  padding: 10px 16px; border-radius: 0 0 var(--radius-sm) 0;
+  background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+  text-decoration: none;
+}
+.astro-skip:focus { left: 0; outline: 2px solid #fff; outline-offset: -4px; }
+/* The jump target must not draw a focus ring of its own — it isn't a control. */
+#main:focus { outline: none; }
+
 .astro-topbar {
   position: sticky; top: 0; z-index: 50;
   background: rgba(10,15,26,.72);

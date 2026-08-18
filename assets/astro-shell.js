@@ -46,7 +46,10 @@
   const topbar = document.getElementById("astro-topbar");
   if (topbar) {
     topbar.className = "astro-topbar";
+    // First focusable thing on the page, so a keyboard or screen-reader user
+    // can jump the two nav rows instead of tabbing ~14 links on every page.
     topbar.innerHTML = `
+      <a class="astro-skip" href="#main">Skip to main content</a>
       <div class="wrap">
         <a class="astro-brand" href="index.html" aria-label="AstroLAB — home">
           <img src="/brand/astrolab-wordmark.svg" alt="AstroLAB" />

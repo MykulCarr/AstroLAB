@@ -156,6 +156,26 @@
 /* ============================================================
    Collapsible mission blocks (Missions hub)
    ============================================================ */
+
+/* At phone widths the two status pills and the chevron eat ~180px of a 390px
+   row, squeezing the title and tagline to about five words a line and making
+   every card needlessly tall. Below 560px the pills drop to their own line.
+
+   Done with flex order plus a full-width pseudo-element as the line break,
+   rather than a grid: the two pills are separate siblings, so a grid would put
+   them in one cell and need a magic offset to keep them apart. */
+@media (max-width: 560px) {
+  .mission-summary { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+  /* Size from the space available, not from content: with the default
+     flex-basis:auto a long tagline claims its max-content width and pushes
+     the emoji onto a line of its own. */
+  .mission-id { flex: 1 1 0; min-width: 0; }
+  .mission-chevron { order: 1; }
+  .mission-summary::after { content: ""; flex: 0 0 100%; order: 2; }
+  .mission-summary > .mission-type { order: 3; }
+  .mission-summary > .badge { order: 4; }
+}
+
 .mission { border: 1px solid var(--border); border-radius: 16px; background: var(--panel); margin-bottom: 14px; overflow: hidden; }
 .mission-summary {
   list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none;

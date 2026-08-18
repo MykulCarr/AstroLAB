@@ -1,2 +1,14 @@
+# AstroLAB — https://astrolab-bud.pages.dev
+#
+# The owner-only pages are deliberately absent. They return 404 to anyone
+# without the unlock cookie, and listing them here would announce that they
+# exist — the opposite of the point.
+
 User-agent: *
 Allow: /
+
+# Proxy routes: nothing to index, and every crawl costs a Function invocation
+# plus an upstream request against someone else's rate limit.
+Disallow: /api/
+
+Sitemap: https://astrolab-bud.pages.dev/sitemap.xml

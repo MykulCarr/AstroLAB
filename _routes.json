@@ -1,5 +1,15 @@
 {
   "version": 1,
-  "include": ["/*"],
-  "exclude": ["/assets/*", "/brand/*", "/data/*", "/favicon.ico", "/robots.txt", "/manifest.json"]
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/assets/*",
+    "/brand/*",
+    "/data/*",
+    "/favicon.ico",
+    "/robots.txt",
+    "/manifest.json",
+    "/sitemap.xml"
+  ]
 }

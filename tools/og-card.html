@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Source for brand/astrolab-og.png (1200x630 social share card).
+     Regenerate:  node tools/make-og-image.js
+     Kept in tools/ rather than brand/ so it isn't served as a page. -->
+<html lang="en">
+<head><meta charset="utf-8" />
+<style>
+  @font-face { font-family: "sys"; src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(900px 520px at 82% 12%, rgba(230,35,122,.30), transparent 62%),
+      radial-gradient(760px 480px at 96% 66%, rgba(255,96,48,.24), transparent 60%),
+      radial-gradient(820px 620px at 12% 96%, rgba(139,92,246,.26), transparent 62%),
+      linear-gradient(150deg, #0a0f1a 0%, #0d1521 55%, #0b1020 100%);
+    font-family: sys, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: rgba(255,255,255,.95);
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 88px;
+  }
+  /* Star field — drawn, not an image, so the card stays self-contained. */
+  #stars { position: absolute; inset: 0; }
+  .logo { width: 430px; height: auto; display: block; margin-bottom: 34px; position: relative; }
+  h1 {
+    position: relative;
+    font-size: 52px; line-height: 1.16; font-weight: 300; letter-spacing: -.6px;
+    max-width: 20ch; color: rgba(255,255,255,.97);
+  }
+  h1 b { font-weight: 600; }
+  p {
+    position: relative; margin-top: 26px;
+    font-size: 25px; line-height: 1.45; color: rgba(255,255,255,.62); max-width: 30ch;
+  }
+  .rule { position: relative; width: 96px; height: 3px; margin-top: 34px; border-radius: 2px;
+    background: linear-gradient(90deg, #e6237a, #9b35e8 45%, #ff6030); }
+</style></head>
+<body>
+  <canvas id="stars" width="1200" height="630"></canvas>
+  <img class="logo" src="../brand/astrolab-wordmark.svg" alt="" />
+  <h1>Tonight&rsquo;s sky, <b>live</b>.</h1>
+  <p>Launches, space weather, impacts and mission history &mdash; in one place.</p>
+  <div class="rule"></div>
+  <script>
+    // Deterministic star field: same card every regeneration.
+    const c = document.getElementById("stars").getContext("2d");
+    let s = 20260818;
+    const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let i = 0; i < 340; i++) {
+      const x = rnd() * 1200, y = rnd() * 630, r = rnd() * 1.5 + .3;
+      c.globalAlpha = rnd() * .55 + .12;
+      c.fillStyle = i % 11 === 0 ? "#a78bfa" : i % 17 === 0 ? "#fb923c" : "#ffffff";
+      c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+    }
+  </script>
+</body></html>
