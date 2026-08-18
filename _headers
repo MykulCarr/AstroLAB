@@ -16,3 +16,18 @@
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: accelerometer=(), autoplay=(self), camera=(self), display-capture=(), encrypted-media=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://svs.gsfc.nasa.gov; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.helioviewer.org https://api.spaceflightnewsapi.net https://services.swpc.noaa.gov; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Pages defaults to `max-age=0, must-revalidate` for everything outside
+# /assets/*, so data/missions.json — 487 KB, fetched on every Missions view —
+# was revalidated on every request. These files change only when the site is
+# redeployed, so an hour of browser cache costs nothing and removes a
+# round trip from the critical path.
+/data/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# Logos, favicons and the share card change only on a brand update.
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
