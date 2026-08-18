@@ -10,6 +10,7 @@
     "/favicon.ico",
     "/robots.txt",
     "/manifest.json",
-    "/sitemap.xml"
+    "/sitemap.xml",
+    "/BingSiteAuth.xml"
   ]
 }
