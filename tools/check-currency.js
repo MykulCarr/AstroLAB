@@ -1,0 +1,107 @@
+/* Is anything the site presents as "current" actually out of date?
+   ---------------------------------------------------------------
+   A dashboard fails quietly. Nothing errors, nothing looks broken — the page
+   simply shows old numbers with a confident timestamp. That is worse than an
+   outage, because a visitor has no way to tell.
+
+   Found on the first run: the launch cache was 73 days old and still listing
+   June launches as upcoming, and both fixed-date entries in the events dataset
+   had already happened.
+
+   Checks live feeds for the age of their newest record, and static datasets for
+   entries that have simply expired. Exit code is non-zero if anything is over
+   its threshold, so this can gate a deploy.
+
+   Usage:  node tools/check-currency.js [--site https://astrolaboratory.net] */
+
+const fs = require("fs");
+
+const arg = (f, d) => { const i = process.argv.indexOf(f); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : d; };
+const SITE = arg("--site", "https://astrolaboratory.net").replace(/\/+$/, "");
+const UA = { "User-Agent": "AstroLAB-currency-check/1.0" };
+
+const HOUR = 3600e3, DAY = 24 * HOUR;
+const fmtAge = (ms) => (ms < 2 * DAY ? `${(ms / HOUR).toFixed(1)} h` : `${(ms / DAY).toFixed(1)} d`);
+
+const findings = [];
+const check = (name, ok, detail) => {
+  findings.push({ name, ok, detail });
+  console.log(`  ${ok ? "ok  " : "STALE"}  ${name.padEnd(26)} ${detail}`);
+};
+
+const getJSON = async (url) => {
+  const r = await fetch(url, { headers: UA });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+};
+
+(async () => {
+  console.log(`Currency check — ${SITE}\n`);
+  console.log("live feeds");
+
+  // Launch cache: the snapshot's own age, and whether its "next" launch is past.
+  try {
+    const j = await getJSON(`${SITE}/api/launches?scope=upcoming`);
+    const age = Date.now() - (j.builtAt || 0);
+    const soonest = (j.results || []).map((r) => r.net).filter(Boolean).sort()[0];
+    const pastSoonest = soonest && new Date(soonest) < new Date();
+    check("/api/launches", age < 2 * DAY && !pastSoonest,
+      `built ${fmtAge(age)} ago · ${j.count} upcoming · next ${soonest || "n/a"}${pastSoonest ? "  <-- ALREADY HAPPENED" : ""}`);
+  } catch (e) { check("/api/launches", false, `unreachable: ${e.message}`); }
+
+  // Fireballs are genuinely sporadic, so a quiet fortnight is normal, not stale.
+  try {
+    const j = await getJSON(`${SITE}/api/fireball?limit=3`);
+    const i = (j.fields || []).indexOf("date");
+    const age = Date.now() - new Date(j.data[0][i]).getTime();
+    check("/api/fireball", age < 30 * DAY, `newest event ${fmtAge(age)} ago`);
+  } catch (e) { check("/api/fireball", false, `unreachable: ${e.message}`); }
+
+  try {
+    const r = await fetch(`${SITE}/api/ical?year=${new Date().getUTCFullYear()}`, { headers: UA });
+    const t = await r.text();
+    const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+    const future = [...t.matchAll(/DTSTART:(\d{8})/g)].map((m) => m[1]).filter((d) => d >= stamp);
+    check("/api/ical", future.length > 0, `${future.length} events still upcoming this year`);
+  } catch (e) { check("/api/ical", false, `unreachable: ${e.message}`); }
+
+  try {
+    const j = await getJSON("https://api.spaceflightnewsapi.net/v4/articles/?limit=1&ordering=-published_at");
+    const age = Date.now() - new Date(j.results[0].published_at).getTime();
+    check("spaceflight news", age < 3 * DAY, `newest headline ${fmtAge(age)} ago`);
+  } catch (e) { check("spaceflight news", false, `unreachable: ${e.message}`); }
+
+  console.log("\nstatic datasets");
+
+  // Fixed-date events expire; recurring month/day ones roll over and never do.
+  try {
+    const d = JSON.parse(fs.readFileSync("data/astronomy-events.json", "utf8"));
+    const today = new Date().toISOString().slice(0, 10);
+    const future = (d.events || []).filter((e) => e.date >= today);
+    check("astronomy-events.json", future.length > 0,
+      `${future.length} of ${(d.events || []).length} fixed events still upcoming · lastUpdated ${d.lastUpdated || "?"}`);
+  } catch (e) { check("astronomy-events.json", false, e.message); }
+
+  // A mission flagged live should read as ongoing; Layer 0 enforces the inverse.
+  try {
+    const missions = JSON.parse(fs.readFileSync("data/missions.json", "utf8"));
+    const active = missions.filter((m) => m.status?.cls === "active-mission");
+    const odd = active.filter((m) => !/present|ongoing|en route/i.test(String(m.when)));
+    check("missions.json", odd.length === 0,
+      `${active.length} active${odd.length ? ` · not ongoing: ${odd.map((m) => m.id).join(", ")}` : ""}`);
+  } catch (e) { check("missions.json", false, e.message); }
+
+  /* Currents can only be checked by a human against the world — a telescope
+     that started observing last month still says "commissioning" until someone
+     looks. Report the counts so the claim is at least visible. */
+  try {
+    const src = fs.readFileSync("assets/currents.js", "utf8");
+    const rows = [...src.matchAll(/name:\s*"([^"]+)"[^}]*?status:\s*"(\w+)"/g)];
+    const pending = rows.filter(([, , st]) => st !== "active").map(([, n]) => n);
+    check("currents.js", true, `${rows.length} programs · ${pending.length} not yet active — verify against reality periodically`);
+  } catch (e) { check("currents.js", false, e.message); }
+
+  const stale = findings.filter((f) => !f.ok);
+  console.log(stale.length ? `\n${stale.length} stale:\n${stale.map((f) => `  - ${f.name}: ${f.detail}`).join("\n")}` : "\neverything current");
+  process.exitCode = stale.length ? 1 : 0;
+})();

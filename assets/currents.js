@@ -31,10 +31,10 @@
       desc: "Mapping the dark Universe over a third of the sky via weak gravitational lensing and galaxy clustering out to redshift ~2 to test dark energy and gravity." },
     { name: "Dark Energy Survey (DES)", host: "Fermilab + international collaboration", loc: "Cerro Tololo (CTIO), Chile", cat: "cosmology", status: "active", tags: ["DECam", "final analysis"], url: "https://www.darkenergysurvey.org/",
       desc: "Final cosmology analyses from a six-year wide-field imaging survey with the Dark Energy Camera, constraining dark energy from supernovae, lensing and clustering." },
-    { name: "Vera C. Rubin Observatory — LSST", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "commish", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/",
-      desc: "The Legacy Survey of Space and Time will image the entire southern sky every few nights for a decade, cataloguing billions of objects for dark energy, the Milky Way and transients." },
-    { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2 (in development)", cat: "cosmology", status: "building", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/",
-      desc: "A wide-field infrared survey telescope, in build for launch later this decade, targeting dark energy, microlensing exoplanets and a vast census of galaxies." },
+    { name: "Vera C. Rubin Observatory — LSST", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "active", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/",
+      desc: "The Legacy Survey of Space and Time began in June 2026 and will image the entire southern sky every few nights for a decade, cataloguing billions of objects for dark energy, the Milky Way and transients. Its first weeks of observing alone turned up more than 11,000 previously unknown asteroids." },
+    { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2 (awaiting launch)", cat: "cosmology", status: "building", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/",
+      desc: "A wide-field infrared survey telescope targeting dark energy, microlensing exoplanets and a vast census of galaxies. It arrived at Kennedy Space Center in June 2026 and is scheduled to launch on a Falcon Heavy in late August 2026, well ahead of its original schedule." },
 
     // ---- Cosmic Microwave Background ----
     { name: "Simons Observatory", host: "Simons Foundation / Princeton, UC San Diego et al.", loc: "Cerro Toco, Atacama, Chile", cat: "cmb", status: "commish", tags: ["CMB", "polarization"], url: "https://simonsobservatory.org/",

@@ -162,6 +162,8 @@ AstroLAB/
     ├─ nexlab-watch.js
     ├─ check-links.js         # link-liveness sweep over every dataset/page (§6)
     ├─ check-csp.mjs          # verifies _headers CSP against what pages load
+    ├─ check-currency.js      # is anything shown as "current" actually stale?
+    ├─ seed-launches.js       # rebuild the launch cache from a non-throttled IP
     ├─ gen-meta.js            # OG/Twitter/canonical tags + sitemap.xml
     ├─ make-og-image.js       # renders og-card.html -> brand/astrolab-og.png
     ├─ og-card.html           # source for the 1200x630 share card
@@ -253,7 +255,8 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   beyond the link sweep, and each has caught a real bug:
   `node tools/check-csp.mjs` (a new third-party resource that CSP would block),
   `node tools/test-security.mjs` (CORS + admin-token logic),
-  `node tools/check-links.js` (dead and lossy outbound links).
+  `node tools/check-links.js` (dead and lossy outbound links),
+  `node tools/check-currency.js` (stale feeds and expired dataset entries).
   Add `node tools/gen-meta.js --check` when pages changed — it exits non-zero
   if the share tags or sitemap are stale.
 - **Check mobile with `tools/shot.js`, not `chrome --screenshot`.** Plain
