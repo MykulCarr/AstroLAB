@@ -50,13 +50,22 @@ const END = "  <!-- share:end -->";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const oneLine = (s) => String(s).replace(/\s+/g, " ").trim();
 
+/* Source titles/descriptions are already HTML — help.html's <title> contains
+   a literal "&amp;". Escaping that again produced "&amp;amp;", which renders
+   as "&amp;" on a share card. Decode first, then escape exactly once. */
+const decode = (s) => String(s)
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+  .replace(/&nbsp;/g, " ")
+  .replace(/&amp;/g, "&");
+
 /** Pull the existing title and description out of a page. */
 function readMeta(html, file) {
   const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1];
   const desc = (html.match(/<meta\s+name="description"[\s\S]*?content="([\s\S]*?)"/) || [])[1];
   if (!title) throw new Error(`${file}: no <title>`);
   if (!desc) throw new Error(`${file}: no meta description`);
-  return { title: oneLine(title), desc: oneLine(desc) };
+  return { title: decode(oneLine(title)), desc: decode(oneLine(desc)) };
 }
 
 function block(url, title, desc) {
