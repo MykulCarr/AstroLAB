@@ -24,7 +24,7 @@ TOKEN=yourpassphrase node nexlab-watch.js "C:\path\to\exports"
 |-----|---------|---------|
 | `TOKEN` | — | Your Observatory upload passphrase (**required**) |
 | `WATCH_DIR` | — | Folder to watch (or pass as the first argument) |
-| `SITE` | `https://astrolab-bud.pages.dev` | Site base URL |
+| `SITE` | `https://astrolaboratory.net` | Site base URL |
 | `TYPE` | `planet` | Default object type (`planet`/`lunar`/`dso`/`solar`) |
 | `CAMERA` | `NexImage 20` | Default camera |
 | `TELESCOPE` | `NexStar 8SE` | Default telescope |

@@ -108,7 +108,7 @@
 
   /* ---------- renderers ---------- */
   function feedError(ids) {
-    ids.forEach((id) => { $(id).innerHTML = `<div class="tm-state">The live feed only loads on the deployed site (it needs the Cloudflare proxy). Check it at <a href="https://astrolab-bud.pages.dev/thismonth" style="color:var(--accent-2)">astrolab-bud.pages.dev</a>.</div>`; });
+    ids.forEach((id) => { $(id).innerHTML = `<div class="tm-state">The live feed only loads on the deployed site (it needs the Cloudflare proxy). Check it at <a href="https://astrolaboratory.net/thismonth" style="color:var(--accent-2)">astrolaboratory.net</a>.</div>`; });
   }
 
   function renderTargets(feed) {

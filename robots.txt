@@ -1,4 +1,4 @@
-# AstroLAB — https://astrolab-bud.pages.dev
+# AstroLAB — https://astrolaboratory.net
 #
 # The owner-only pages are deliberately absent. They return 404 to anyone
 # without the unlock cookie, and listing them here would announce that they
@@ -11,4 +11,4 @@ Allow: /
 # plus an upstream request against someone else's rate limit.
 Disallow: /api/
 
-Sitemap: https://astrolab-bud.pages.dev/sitemap.xml
+Sitemap: https://astrolaboratory.net/sitemap.xml

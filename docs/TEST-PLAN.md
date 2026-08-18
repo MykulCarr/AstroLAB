@@ -83,7 +83,7 @@ whenever pointing drifts — last sync wins (one-point model).
 Any network works — this talks to the live site, not the bridge. Have the
 admin passphrase handy.
 
-1. - [ ] On the phone, open **`astrolab-bud.pages.dev/capture`** → enter
+1. - [ ] On the phone, open **`astrolaboratory.net/capture`** → enter
          passphrase → **Unlock**.
          **Expect:** live camera preview appears (allow camera permission).
 2. - [ ] **Camera controls:** 🔄 switch front/back camera; zoom slider if

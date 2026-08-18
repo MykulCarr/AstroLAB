@@ -16,7 +16,7 @@
 
 const fs = require("fs");
 
-const SITE = "https://astrolab-bud.pages.dev";
+const SITE = "https://astrolaboratory.net";
 const OG_IMAGE = "/brand/astrolab-og.png";
 const CHECK = process.argv.includes("--check");
 

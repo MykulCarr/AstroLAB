@@ -20,16 +20,17 @@ const check = (desc, got, want) => {
 console.log("CORS policy — functions/lib/cors.js");
 
 const withOrigin = (url, origin) => new Request(url, origin ? { headers: { Origin: origin } } : {});
-const SITE = "https://astrolab-bud.pages.dev/api/fireball";
+const SITE = "https://astrolaboratory.net/api/fireball";
 
 const corsCases = [
   ["same-origin page fetch (no Origin header)", withOrigin(SITE), {}, null],
-  ["the site calling itself", withOrigin(SITE, "https://astrolab-bud.pages.dev"), {}, "https://astrolab-bud.pages.dev"],
+  ["the site calling itself", withOrigin(SITE, "https://astrolaboratory.net"), {}, "https://astrolaboratory.net"],
+  // Previews stay on *.pages.dev even after the custom domain is attached.
   ["a preview deployment calling itself", withOrigin("https://abc.astrolab-bud.pages.dev/api/neo", "https://abc.astrolab-bud.pages.dev"), {}, "https://abc.astrolab-bud.pages.dev"],
   ["a future custom domain calling itself", withOrigin("https://astrolab.example/api/neo", "https://astrolab.example"), {}, "https://astrolab.example"],
   ["someone else's site hotlinking the API", withOrigin(SITE, "https://evil.example"), {}, null],
-  ["a lookalike domain", withOrigin(SITE, "https://astrolab-bud.pages.dev.evil.example"), {}, null],
-  ["http downgrade of our own host", withOrigin(SITE, "http://astrolab-bud.pages.dev"), {}, null],
+  ["a lookalike domain", withOrigin(SITE, "https://astrolaboratory.net.evil.example"), {}, null],
+  ["http downgrade of our own host", withOrigin(SITE, "http://astrolaboratory.net"), {}, null],
   ["local development", withOrigin(SITE, "http://localhost:8788"), {}, "http://localhost:8788"],
   ["127.0.0.1 development", withOrigin(SITE, "http://127.0.0.1:3000"), {}, "http://127.0.0.1:3000"],
   ["configured SITE_ORIGIN, API on another host", withOrigin("https://api.astrolab.example/api/neo", "https://astrolab.example"), { SITE_ORIGIN: "https://astrolab.example" }, "https://astrolab.example"],

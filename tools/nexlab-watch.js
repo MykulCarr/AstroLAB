@@ -11,7 +11,7 @@
    Config (env):
      WATCH_DIR    folder to watch (or pass as the first argument)
      TOKEN        your upload passphrase            (required)
-     SITE         site base URL   (default https://astrolab-bud.pages.dev)
+     SITE         site base URL   (default https://astrolaboratory.net)
      TYPE         default object type planet|lunar|dso|solar  (default planet)
      CAMERA       default camera   (default "NexImage 20")
      TELESCOPE    default scope    (default "NexStar 8SE")
@@ -24,7 +24,7 @@ const path = require("path");
 
 const CFG = {
   dir: process.env.WATCH_DIR || process.argv[2],
-  site: (process.env.SITE || "https://astrolab-bud.pages.dev").replace(/\/+$/, ""),
+  site: (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, ""),
   token: process.env.TOKEN || "",
   type: process.env.TYPE || "planet",
   camera: process.env.CAMERA || "NexImage 20",
