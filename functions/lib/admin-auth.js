@@ -43,7 +43,26 @@ export function bearer(request) {
  *   if (deny) return deny;
  */
 export async function requireAdmin(request, env) {
-  if (!env.ADMIN_TOKEN) return new Response("Unauthorized", { status: 401 });
+  if (!env.ADMIN_TOKEN) return await deny();
   const ok = await secretEquals(bearer(request), env.ADMIN_TOKEN);
-  return ok ? null : new Response("Unauthorized", { status: 401 });
+  return ok ? null : await deny();
+}
+
+/* Every rejection waits a second before answering.
+
+   This is not the real control — Cloudflare rate limiting is — but the rule on
+   this zone was measured serving 80 guesses in 348 ms without blocking one, so
+   relying on it alone would have been relying on nothing. A delay here is
+   independent of any dashboard setting.
+
+   It costs almost nothing to run: Workers bill CPU time, and waiting isn't CPU.
+   It costs an attacker everything, because guesses stop being free — and the
+   one person who ever sees it is the owner mistyping a passphrase once.
+
+   The delay is deliberately flat rather than escalating: tracking attempts
+   would need shared state this project doesn't have, and a fixed second is
+   already the difference between thousands of guesses a second and one. */
+function deny() {
+  return new Promise((resolve) =>
+    setTimeout(() => resolve(new Response("Unauthorized", { status: 401 })), 1000));
 }
