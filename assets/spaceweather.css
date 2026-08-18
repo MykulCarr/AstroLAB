@@ -11,7 +11,7 @@
 .sw-hint { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: -6px 0 16px; max-width: 880px; }
 .sw-hint b { color: var(--text); font-weight: 700; }
 /* ---- NOAA storm scales: current level + that scale's 3-day forecast, per card ---- */
-.sw-scales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sw-scales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
 .sw-scale { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; position: relative; overflow: hidden; }
 .sw-scale::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--lvl, var(--good)); }
 .sw-scale .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .7px; color: var(--faint); font-weight: 700; }
@@ -78,7 +78,7 @@
 .sw-cyc-line { fill: none; stroke: #fb923c; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .sw-cyc-peak { fill: #fff; stroke: #fb923c; stroke-width: 2; }
 .sw-cyc-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); margin-top: 4px; }
-.sw-cyc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sw-cyc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: start; }
 .sw-cyc-tile { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 11px; text-align: center; }
 .sw-cyc-tile .k { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--faint); font-weight: 700; }
 .sw-cyc-tile .v { font-size: 20px; font-weight: 800; color: #fff; margin: 3px 0 1px; font-variant-numeric: tabular-nums; }
@@ -131,7 +131,10 @@
 .sw-frmeta { font-size: 11px; color: var(--faint); margin-top: 3px; }
 .sw-frnote { font-size: 11.5px; color: var(--faint); line-height: 1.5; margin-top: 14px; }
 
-.sw-sun-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+/* align-items: start so an opened disclosure grows only its own tile. Grid
+   items stretch to the tallest in the row by default, which made one open
+   explanation leave three neighbours full of empty space. */
+.sw-sun-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; align-items: start; }
 .sw-stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px 15px; }
 .sw-stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); font-weight: 700; display: flex; align-items: center; gap: 6px; }
 .sw-stat .v { font-size: 23px; font-weight: 800; color: #fff; margin: 5px 0 1px; font-variant-numeric: tabular-nums; }
@@ -264,3 +267,113 @@
   .sw-neo-map { max-width: 480px; margin: 0 auto; }
   .sw-cycle-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   "What is this?" disclosures
+   ============================================================
+   Every number on this page can now be tapped to explain itself. Built on
+   native <details>/<summary> rather than a popover: keyboard and screen-reader
+   behaviour comes for free, there is no positioning to get wrong near a screen
+   edge, and it behaves the same at 390px as at 1350px. The trade is that the
+   grid reflows when one opens, which is the accepted cost of the choice. */
+.sw-stat.has-why, .sw-scale, .sw-cyc-tile.has-why { cursor: pointer; }
+.sw-stat.has-why > summary,
+.sw-scale > summary,
+.sw-cyc-tile.has-why > summary {
+  list-style: none;                    /* Firefox */
+  position: relative;
+}
+/* Reserve the chevron's space on the label line only. Padding the whole
+   summary narrowed every line, which was enough to wrap "ACTIVE REGIONS" onto
+   two lines and knock that tile out of alignment with its row. */
+.sw-stat.has-why > summary > .k,
+.sw-scale > summary > .k,
+.sw-cyc-tile.has-why > summary > .k { padding-right: 18px; }
+.sw-stat.has-why > summary::-webkit-details-marker,
+.sw-scale > summary::-webkit-details-marker,
+.sw-cyc-tile.has-why > summary::-webkit-details-marker { display: none; }
+
+/* Chevron sits top-right and rotates when open. */
+.sw-stat.has-why > summary::after,
+.sw-scale > summary::after,
+.sw-cyc-tile.has-why > summary::after {
+  content: "▾";
+  position: absolute; top: 0; right: 0;
+  font-size: 12px; color: var(--faint);
+  transition: transform .18s ease, color .18s ease;
+}
+.sw-stat.has-why[open] > summary::after,
+.sw-scale[open] > summary::after,
+.sw-cyc-tile.has-why[open] > summary::after { transform: rotate(180deg); color: var(--muted); }
+
+.sw-stat.has-why:hover > summary::after,
+.sw-scale:hover > summary::after,
+.sw-cyc-tile.has-why:hover > summary::after { color: var(--text); }
+
+/* Keyboard users must be able to see what they're on. */
+.sw-stat.has-why > summary:focus-visible,
+.sw-scale > summary:focus-visible,
+.sw-cyc-tile.has-why > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.sw-why {
+  margin-top: 11px; padding-top: 11px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px; line-height: 1.55; color: var(--muted);
+}
+
+/* ---- compact storm-scale cards -----------------------------------------
+   Previously ~230px tall each, mostly whitespace, which pushed the live solar
+   imagery below the fold. The forecast is now one row instead of a stacked
+   block of boxes. */
+.sw-scale { padding: 12px 14px; }
+.sw-scale-now { margin-top: 3px; }
+.sw-scale-now .lvl { font-size: 22px; }
+.sw-scale-fc { margin-top: 8px; padding-top: 8px; display: flex; align-items: center; gap: 10px; }
+.sw-scale-fc .sw-fc-lbl { flex: 0 0 auto; }
+.sw-scale-fc .sw-fcp-row { margin-top: 0; flex: 1 1 auto; gap: 5px; }
+.sw-scale-fc .sw-fcp { flex-direction: row; gap: 4px; padding: 3px 6px; font-size: 11.5px; justify-content: center; }
+
+@media (max-width: 760px) {
+  .sw-scales { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* ---- alerts, now expandable to NOAA's own text -------------------------- */
+/* .sw-alert is a flex row; as a <details> that would lay the summary and the
+   body out side by side, so the row moves onto the summary itself. */
+.sw-alert.has-why { display: block; padding: 0; }
+.sw-alert.has-why > summary { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; }
+.sw-alert.has-why > summary > .a-body { padding-right: 18px; }
+/* Without a chevron nothing tells a reader these open, so the NOAA detail
+   below them would never be found. */
+.sw-alert.has-why > summary { position: relative; list-style: none; cursor: pointer; }
+.sw-alert.has-why > summary::-webkit-details-marker { display: none; }
+.sw-alert.has-why > summary::after {
+  content: "▾"; position: absolute; right: 14px; top: 12px;
+  font-size: 12px; line-height: 1; color: var(--faint); transition: transform .18s ease, color .18s ease;
+}
+.sw-alert.has-why[open] > summary::after { transform: rotate(180deg); color: var(--muted); }
+.sw-alert.has-why:hover > summary::after { color: var(--text); }
+.sw-alert.has-why > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius-sm); }
+.sw-alert.has-why > .sw-why { margin: 0; padding: 12px 14px 13px; }
+
+.sw-alert-raw {
+  margin: 0 0 10px; font: inherit; font-size: 12.5px; line-height: 1.55;
+  white-space: pre-wrap;      /* NOAA sends hard line breaks that carry meaning */
+  overflow-wrap: anywhere;    /* long codes shouldn't force a sideways scroll */
+  color: var(--muted);
+}
+
+/* ---- flare-watch panel explainer ---------------------------------------- */
+.sw-frwhy { margin: 0 0 12px; }
+.sw-frwhy > summary { position: relative; padding-right: 18px; list-style: none; cursor: pointer; display: inline-block; }
+.sw-frwhy > summary::-webkit-details-marker { display: none; }
+.sw-frwhy > summary .k { font-size: 12px; color: var(--accent-2); font-weight: 600; }
+.sw-frwhy > summary:hover .k { text-decoration: underline; }
+.sw-frwhy > summary::after { content: "▾"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 11px; line-height: 1; color: var(--faint); transition: transform .18s ease; }
+.sw-frwhy[open] > summary::after { transform: translateY(-50%) rotate(180deg); }
+.sw-frwhy > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
+.sw-frwhy .sw-why { border-top: none; padding-top: 6px; margin-top: 4px; }
+.sw-frwhy .sw-why p { margin: 0 0 9px; max-width: 74ch; }
+.sw-frwhy .sw-why p:last-child { margin-bottom: 0; }
+.sw-frwhy .sw-why b { color: var(--text); }
+.sw-frwhy .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95em; color: var(--cool); }

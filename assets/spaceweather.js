@@ -35,11 +35,40 @@
 
   /* ───────────────────────── NOAA scales (R/S/G) ───────────────────────── */
   const SCALE_META = {
-    R: { name: "Radio Blackouts", blurb: "HF radio & GPS degradation from solar flares." },
-    S: { name: "Solar Radiation", blurb: "Energetic-particle storms affecting satellites & polar flights." },
-    G: { name: "Geomagnetic", blurb: "Geomagnetic storms — power grids, satellites & aurora." },
+    R: {
+      name: "Radio Blackouts",
+      why: "Shortwave radio blackouts caused by X-rays from solar flares, graded R1 (minor) to R5 (extreme). The higher the grade, the more of the daylit side of Earth loses HF radio and low-frequency navigation, and the longer it takes to come back.",
+    },
+    S: {
+      name: "Solar Radiation",
+      why: "Storms of energetic particles arriving from the Sun, graded S1 to S5. These are a hazard to satellites and, at the higher grades, add to the radiation dose on flights over the poles.",
+    },
+    G: {
+      name: "Geomagnetic",
+      why: "Disturbances in Earth's magnetic field, graded G1 to G5. Higher grades mean more strain on power grids and satellite operations — and aurora visible much further from the poles than usual.",
+    },
   };
   const lvlWord = ["none", "minor", "moderate", "strong", "severe", "extreme"];
+
+  /* Plain-language answer to "what am I actually looking at?" for every number
+     on this page. Every panel reads from here, so a term is explained the same
+     way wherever it appears — and there's one place to correct it.
+
+     Keyed by a slug of the tile label (emoji and case stripped), so adding a
+     tile without a hint degrades to no disclosure rather than breaking. */
+  const WHY = {
+    "x-ray flux": "How much X-ray energy the Sun is putting out, graded A, B, C, M, then X — each letter ten times the one before. C-class is routine. M and X flares can black out shortwave radio on the daylit side of Earth, and are what drive the R scale above.",
+    "solar wind": "The speed and density of charged particles streaming off the Sun. Faster, denser wind pushes harder on Earth's magnetic field, so a jump here often comes before a rise in Kp.",
+    "imf bz": "The north–south tilt of the magnetic field carried by the solar wind. When it points south (a negative number) it links up with Earth's own field and lets energy pour in — the single best short-term hint that aurora is coming.",
+    "kp index": "How disturbed Earth's magnetic field is, from 0 to 9, averaged over three hours. Around 5 counts as a geomagnetic storm; from about 6 or 7 the aurora can be seen well away from the poles.",
+    "active regions": "Sunspot groups currently facing Earth. More regions — and more magnetically tangled ones — mean a better chance of flares over the next few days.",
+    "f10.7 flux": "The Sun's radio brightness at a wavelength of 10.7 cm. It tracks overall solar activity, can be measured through cloud, and is used to model how much drag satellites will feel.",
+    "proton flux": "Energetic protons arriving from the Sun. High levels are a radiation hazard for satellites and for crews on polar flights, and drive the S scale above.",
+    "electron flux": "High-energy electrons in Earth's outer radiation belt. Sustained high levels can build up static charge deep inside satellites and damage their electronics.",
+  };
+
+  /* "☀️ X-ray flux" -> "x-ray flux" */
+  const whyKey = (label) => String(label).replace(/[^\w\s.+-]/gu, "").trim().toLowerCase();
 
   const sLvl = (node) => { const n = node && node.Scale != null ? parseInt(node.Scale, 10) : 0; return Number.isFinite(n) ? n : 0; };
 
@@ -51,12 +80,22 @@
       const s = sLvl(d[key]);
       return `<span class="sw-fcp lvl-${s}"><i>${esc(dayLabels[i])}</i>${esc(key)}${s}</span>`;
     }).join("");
+    /* These three cards used to run ~230px tall each and were mostly empty
+       space, pushing the live solar imagery — the reason most people open this
+       page — below the fold. Now one line for the current level, one for the
+       forecast, and the explanation behind a disclosure.
+
+       The old `title` attribute did carry a blurb, but a native tooltip needs a
+       mouse hover, so on a phone that text was simply unreachable. */
     return `
-      <div class="sw-scale lvl-${lvl}" title="${esc(SCALE_META[key].blurb)}">
-        <div class="k">${esc(key)} · ${esc(SCALE_META[key].name)}</div>
-        <div class="sw-scale-now"><span class="lvl">${esc(key)}<b>${lvl}</b></span><span class="txt">${esc(text)}</span></div>
-        ${days.length ? `<div class="sw-scale-fc"><span class="sw-fc-lbl">Next 3 days</span><div class="sw-fcp-row">${pills}</div></div>` : ""}
-      </div>`;
+      <details class="sw-scale lvl-${lvl}">
+        <summary>
+          <div class="k">${esc(key)} · ${esc(SCALE_META[key].name)}</div>
+          <div class="sw-scale-now"><span class="lvl">${esc(key)}<b>${lvl}</b></span><span class="txt">${esc(text)}</span></div>
+          ${days.length ? `<div class="sw-scale-fc"><span class="sw-fc-lbl">3-day</span><div class="sw-fcp-row">${pills}</div></div>` : ""}
+        </summary>
+        <div class="sw-why">${esc(SCALE_META[key].why)}</div>
+      </details>`;
   }
 
   async function loadScales() {
@@ -170,8 +209,20 @@
   async function loadSun() {
     renderSun();
     const host = $("#swSunStats");
-    const stat = (cls, k, v, unit, s) =>
-      `<div class="sw-stat ${cls || ""}"><div class="k">${k}</div><div class="v">${v}${unit ? `<small> ${unit}</small>` : ""}</div><div class="s">${s || ""}</div></div>`;
+    /* A tile with an explanation becomes a <details> so tapping it unfolds the
+       "what is this?" text underneath. Native disclosure rather than a custom
+       popover: it is keyboard-accessible and screen-reader-correct for free,
+       needs no positioning logic, and behaves identically at 390px and 1350px.
+       Tiles with no entry in WHY stay plain divs — nothing to open. */
+    const stat = (cls, k, v, unit, s) => {
+      const body = `<div class="k">${k}</div><div class="v">${v}${unit ? `<small> ${unit}</small>` : ""}</div><div class="s">${s || ""}</div>`;
+      const why = WHY[whyKey(k)];
+      if (!why) return `<div class="sw-stat ${cls || ""}">${body}</div>`;
+      return `<details class="sw-stat has-why ${cls || ""}">
+        <summary>${body}</summary>
+        <div class="sw-why">${esc(why)}</div>
+      </details>`;
+    };
 
     const cells = [];
 
@@ -417,6 +468,14 @@
         </div>
         <span class="sw-frsum">${regs.length} region${regs.length === 1 ? "" : "s"} · 24 h flares: ${c24} C · ${m24} M · ${x24} X</span>
       </div>
+      <details class="sw-frwhy has-why">
+        <summary><span class="k">What am I looking at?</span></summary>
+        <div class="sw-why">
+          <p><b>Active regions</b> are knots of tangled magnetic field on the Sun, seen as sunspot groups. NOAA numbers each one — the <b>AR</b> label — and gives its position on the disk, so <span class="mono">N12W45</span> means 12° north of the equator and 45° west of the centre line.</p>
+          <p><b>Flare odds</b> are NOAA's forecast that a given region produces a flare of each class in the next 24 hours. <b>C</b> is routine and harmless from the ground; <b>M</b> can disturb shortwave radio; <b>X</b> is the strongest class and can black it out on the daylit side.</p>
+          <p>The <b>24 h flares</b> count in the header is what actually fired in the last day, not a forecast. Colour marks how complex a region's magnetism is — the tangled ones are the ones that flare.</p>
+        </div>
+      </details>
       <div class="sw-frbody">
         <div class="sw-frdisk">
           ${view("disk", `${svg}<div class="sw-frlegend">${legend}</div>`)}
@@ -900,13 +959,31 @@
   /* ───────────────────────── SWPC alerts feed ───────────────────────── */
   function parseAlert(msg) {
     const lines = String(msg).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    const head = lines.find((l) => /^(ALERT|WARNING|WATCH|SUMMARY|EXTENDED WARNING|CONTINUED (ALERT|WARNING)|CANCEL)\b/i.test(l)) || lines[0] || "Space weather message";
+    /* NOAA prefixes vary more than a fixed list can keep up with — ALERT,
+       WATCH, EXTENDED WARNING, CONTINUED WATCH and so on. Matching an optional
+       qualifier plus the keyword covers every combination, so titles don't end
+       up with a stray "WATCH:" still attached while their neighbours are clean. */
+    const PREFIX = /^(?:(?:CONTINUED|EXTENDED|CANCEL)\s+)?(?:ALERT|WARNING|WATCH|SUMMARY|CANCEL)\b\s*:?\s*/i;
+    const head = lines.find((l) => PREFIX.test(l)) || lines[0] || "Space weather message";
     let kind = "summary";
     if (/warning/i.test(head)) kind = "warning";
     else if (/watch/i.test(head)) kind = "watch";
     else if (/alert/i.test(head)) kind = "alert";
-    const title = head.replace(/^(ALERT|WARNING|WATCH|SUMMARY|EXTENDED WARNING|CONTINUED ALERT|CONTINUED WARNING|CANCEL)\s*:?\s*/i, "");
-    return { kind, title: title || head };
+    const title = head.replace(PREFIX, "");
+    return { kind, title: title || head, detail: alertDetail(lines, head) };
+  }
+
+  /* NOAA's full message carries the genuinely useful part — how long the
+     warning runs, what it may disrupt, and how far from the poles aurora might
+     be seen — but it arrives wrapped in routing metadata and a boilerplate
+     footer. Strip those and keep the substance; the headline is already shown
+     above, so drop that line too rather than repeat it. */
+  function alertDetail(lines, head) {
+    const NOISE = /^(Space Weather Message Code|Serial Number|Extension to Serial Number|NOAA Space Weather Scale descriptions|www\.swpc\.noaa\.gov)/i;
+    return lines
+      .filter((l) => l !== head && !NOISE.test(l))
+      .join("\n")
+      .trim();
   }
 
   async function loadAlerts() {
@@ -917,21 +994,34 @@
       const items = [];
       for (const a of data) {
         const when = utc(a.issue_datetime);
-        const { kind, title } = parseAlert(a.message);
+        const { kind, title, detail } = parseAlert(a.message);
         const dedup = kind + "|" + title;
         if (seen.has(dedup)) continue;
         seen.add(dedup);
-        items.push({ kind, title, when });
+        items.push({ kind, title, when, detail });
         if (items.length >= 8) break;
       }
-      host.innerHTML = items.length ? items.map((i) => `
-        <div class="sw-alert">
+
+      /* Each alert opens to NOAA's own text. Previously the message was parsed
+         for a headline and then discarded, so the useful half — validity
+         window, likely impacts, how far south aurora might reach — never
+         reached the page at all. */
+      const row = (i) => {
+        const head = `
           <span class="badge badge-${i.kind}">${esc(i.kind)}</span>
           <div class="a-body">
             <div class="a-title">${esc(i.title)}</div>
             <div class="a-time">${esc(i.when.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))} · ${esc(relTime(i.when))}</div>
+          </div>`;
+        if (!i.detail) return `<div class="sw-alert">${head}</div>`;
+        return `<details class="sw-alert has-why">
+          <summary>${head}</summary>
+          <div class="sw-why"><pre class="sw-alert-raw">${esc(i.detail)}</pre>
+            <a href="https://www.swpc.noaa.gov/noaa-scales-explanation" target="_blank" rel="noopener">What NOAA's scales mean ↗</a>
           </div>
-        </div>`).join("") : `<div class="sw-err">No active space-weather alerts. All quiet.</div>`;
+        </details>`;
+      };
+      host.innerHTML = items.length ? items.map(row).join("") : `<div class="sw-err">No active space-weather alerts. All quiet.</div>`;
     } catch (e) {
       host.innerHTML = `<div class="sw-err">Alerts feed is unavailable right now.</div>`;
     }
@@ -971,7 +1061,17 @@
       const peakIdx = peak ? monthly.findIndex((d) => d.t === peak.t) : -1;
       const peakDot = peakIdx >= 0 ? `<circle cx="${sx(peakIdx).toFixed(1)}" cy="${sy(monthly[peakIdx].s).toFixed(1)}" r="3.5" class="sw-cyc-peak"/>` : "";
 
-      const tile = (k, v, s) => `<div class="sw-cyc-tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+      const CYCLE_WHY = {
+        "Current SSN": "The sunspot number for the most recent month, smoothed to strip out day-to-day noise. It is the standard yardstick for how active the Sun is right now.",
+        "Cycle 25 peak": "The highest smoothed sunspot number this cycle has reached so far, and the month it happened. A cycle's peak is only ever confirmed in hindsight, once activity has clearly turned down.",
+        "Trend": "Whether the last six months have averaged higher or lower than the six before them — a rough read on which side of the peak we are on.",
+      };
+      const tile = (k, v, s) => {
+        const why = CYCLE_WHY[k];
+        const body = `<div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div>`;
+        if (!why) return `<div class="sw-cyc-tile">${body}</div>`;
+        return `<details class="sw-cyc-tile has-why"><summary>${body}</summary><div class="sw-why">${esc(why)}</div></details>`;
+      };
 
       host.innerHTML = `
         <div class="sw-cycle-head"><h3>Solar cycle &amp; trends</h3><span class="meta">Solar Cycle 25 · NOAA/SWPC</span></div>
