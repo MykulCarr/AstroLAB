@@ -21,7 +21,8 @@ export async function onRequestGet({ request, env }) {
       cf: { cacheTtl: 21600, cacheEverything: true }
     });
     if (!r.ok) return new Response(`Upstream ${r.status}`, { status: 502 });
-    const body = await r.text();
+
+    const body = trimIcal(await r.text());
     return new Response(body, {
       headers: {
         "content-type": "text/calendar; charset=utf-8",
@@ -32,4 +33,30 @@ export async function onRequestGet({ request, env }) {
   } catch (e) {
     return new Response("Proxy error", { status: 502 });
   }
+}
+
+/* A year of the upstream feed is ~178 KB, and 43% of that is DESCRIPTION prose
+   neither consumer reads — index.html and thismonth.js parse only SUMMARY,
+   DTSTART, URL and UID. DTSTAMP is another 7% nobody uses.
+
+   Dropping them roughly halves the download for every visitor while leaving
+   valid iCal, so no parser has to change.
+
+   iCal folds long values across lines, with continuations starting in a space
+   or tab. Dropping a property therefore means dropping its continuation lines
+   too — otherwise the orphaned remnants parse as garbage properties. */
+const DROP = /^(DESCRIPTION|DTSTAMP|X-[A-Z-]+)[;:]/i;
+
+function trimIcal(text) {
+  const out = [];
+  let dropping = false;
+  for (const line of text.split(/\r?\n/)) {
+    if (/^[ \t]/.test(line)) {          // folded continuation of the line above
+      if (!dropping) out.push(line);
+      continue;
+    }
+    dropping = DROP.test(line);
+    if (!dropping) out.push(line);
+  }
+  return out.join("\r\n");
 }

@@ -99,7 +99,7 @@
     const all = [];
     for (const y of years) {
       try {
-        const r = await fetch(`/api/ical?year=${y}`, { cache: "no-store" });
+        const r = await fetch(`/api/ical?year=${y}`);
         if (r.ok) all.push(...parseIcal(await r.text()));
       } catch {}
     }

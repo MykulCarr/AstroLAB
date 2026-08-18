@@ -193,16 +193,32 @@
       return out;
     }
 
+    /* One year of the In-The-Sky feed is ~170 KB. This used to fetch the current
+       year AND the next one unconditionally — 334 KB on every first visit — when
+       the page only ever shows the next handful of events plus one month of
+       calendar. Fetch next year only when this year is running out of them,
+       which is true for a few weeks in December rather than all year.
+
+       `cache: "no-store"` was also forcing a fresh download every time, throwing
+       away the 6-hour cache the proxy already sets. */
+    async function fetchIcalYear(year) {
+      try {
+        const r = await fetch(`/api/ical?year=${year}`);
+        if (!r.ok) return [];
+        return parseIcalText(await r.text(), "https://in-the-sky.org/newscal.php");
+      } catch (e) { return []; }
+    }
+
     async function fetchInTheSkyEvents() {
       const year = new Date().getFullYear();
-      const events = [];
-      for (let off = 0; off <= 1; off++) {
-        try {
-          const r = await fetch(`/api/ical?year=${year + off}`, { cache: "no-store" });
-          if (!r.ok) continue;
-          events.push(...parseIcalText(await r.text(), "https://in-the-sky.org/newscal.php"));
-        } catch (e) { /* ignore */ }
-      }
+      const events = await fetchIcalYear(year);
+
+      // The cards show 6 upcoming events; reach into next year only if this
+      // year can no longer supply them.
+      const today = new Date().toISOString().slice(0, 10);
+      const remaining = events.filter(e => e.date >= today).length;
+      if (remaining < 8) events.push(...await fetchIcalYear(year + 1));
+
       return events;
     }
 
@@ -229,7 +245,7 @@
     async function loadEventsAndCalendar() {
       let data;
       try {
-        const r = await fetch("data/astronomy-events.json", { cache: "no-store" });
+        const r = await fetch("data/astronomy-events.json");
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         data = await r.json();
       } catch (e) {
