@@ -97,6 +97,7 @@ AstroLAB/
 ├─ observatory/index.html     # 🔒 owner-only — gated by a Function
 ├─ observatory/data.json      # 🔒 seed data, gated with the page
 ├─ _routes.json               # keeps the root middleware off static assets
+├─ .github/workflows/         # scheduled launch-cache reseed (404'd, see §6)
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ sitemap.xml                # generated — see tools/gen-meta.js
@@ -197,6 +198,10 @@ hook runs under Git for Windows) and `CLAUDE.md` (working rules). Both are now
 > deny-list. `_routes.json` keeps that middleware off `/assets/*`, `/brand/*`
 > and `/data/*`, so it costs roughly one Function invocation per page view
 > rather than one per asset.
+>
+> Whole trees that ship with the upload but must not be served — `.github/`,
+> `.vscode/`, `.claude/` — are matched by prefix in that same middleware, since
+> a dotted directory cannot have a `functions/` counterpart.
 >
 > **`.assetsignore` does not work here** — it was tried first; Pages ignored it
 > and served both the listed files and the ignore file itself.

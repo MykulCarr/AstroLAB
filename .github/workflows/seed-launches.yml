@@ -1,0 +1,58 @@
+# Keep the launch cache current without paying for LL2.
+#
+# Why this exists: Launch Library 2 allows 15 requests an hour per IP, and
+# Cloudflare's shared egress address is permanently over that, so the Pages
+# Function can never refresh its own snapshot. It falls back to serving the
+# stale copy — which is correct behaviour, and is how the cache reached 73 days
+# old while still listing June launches as upcoming. Nothing was watching.
+#
+# A GitHub runner has its own address and is not throttled, so it can do what
+# Cloudflare cannot: fetch LL2 and push a fresh snapshot to /api/launches-seed.
+#
+# Paid alternative: The Space Devs' Patreon raises the limit (45/hr at $6.30/mo,
+# up to 500/hr), which would let the Function refresh itself and make this file
+# unnecessary. Worth revisiting if the site gets busy.
+
+name: Seed launch cache
+
+on:
+  schedule:
+    # Every six hours. Launch times slip within a day, so daily would show
+    # times that had already moved.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:        # and a Run workflow button for when you want it now
+
+# No repository contents are written — this only calls the site's API.
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-launches
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"     # built-in fetch; the script has no dependencies
+
+      - name: Rebuild and push the launch snapshot
+        env:
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          SITE: https://astrolaboratory.net
+        run: |
+          if [ -z "$SEED_TOKEN" ]; then
+            echo "SEED_TOKEN repository secret is not set — see docs/tools.md"
+            exit 1
+          fi
+          node tools/seed-launches.js
+
+      # A failed run emails whoever owns the repo. That notification is the
+      # point: the previous outage went unnoticed for over two months.
+      - name: Confirm the site now serves current data
+        run: node tools/check-currency.js --site https://astrolaboratory.net

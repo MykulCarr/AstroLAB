@@ -26,9 +26,16 @@ const HIDDEN = new Set([
   "/_routes.json",
 ]);
 
+/* Whole trees that arrive with the upload and have no business being served.
+   The directory-middleware trick used for docs/ and tools/ needs a real
+   directory under functions/, which a dotted name can't be — so these are
+   matched by prefix here instead. */
+const HIDDEN_PREFIXES = ["/.github/", "/.vscode/", "/.claude/"];
+
 export const onRequest = async (context) => {
   const { pathname } = new URL(context.request.url);
-  if (!HIDDEN.has(pathname)) return context.next();
+  const hidden = HIDDEN.has(pathname) || HIDDEN_PREFIXES.some((p) => pathname.startsWith(p));
+  if (!hidden) return context.next();
 
   const res = await fetch(new URL("/404.html", context.request.url));
   return new Response(res.body, {
