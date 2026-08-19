@@ -44,7 +44,13 @@ jobs:
       - name: Rebuild and push the launch snapshot
         env:
           SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
-          SITE: https://astrolaboratory.net
+          # Deliberately the pages.dev host, not the custom domain. Cloudflare
+          # serves a managed bot challenge to datacenter IPs on the zone, so a
+          # runner's POST to astrolaboratory.net never reaches the Function --
+          # it gets an HTML "Just a moment..." page and reads as a 403. The
+          # pages.dev hostname sits outside the zone, so zone security settings
+          # do not apply. Same Pages project, same R2 bucket, same result.
+          SITE: https://astrolab-bud.pages.dev
         run: |
           if [ -z "$SEED_TOKEN" ]; then
             echo "SEED_TOKEN repository secret is not set — see docs/tools.md"
@@ -55,4 +61,4 @@ jobs:
       # A failed run emails whoever owns the repo. That notification is the
       # point: the previous outage went unnoticed for over two months.
       - name: Confirm the site now serves current data
-        run: node tools/check-currency.js --site https://astrolaboratory.net
+        run: node tools/check-currency.js --site https://astrolab-bud.pages.dev
