@@ -1,43 +1,199 @@
 {
   "terms": [
-    { "t": "Aperture", "c": "Optics", "d": "The diameter of a telescope's main lens or mirror — the single biggest factor in how much light it gathers and how much detail it can resolve. Your NexStar 8SE has an 8-inch (203 mm) aperture." },
-    { "t": "Focal length", "c": "Optics", "d": "The distance light travels inside the optics before coming to focus. The 8SE is 2032 mm. Longer focal length = more magnification with a given eyepiece, and a narrower field of view." },
-    { "t": "Focal ratio (f/number)", "c": "Optics", "d": "Focal length divided by aperture (the 8SE is f/10). 'Fast' (low f/number) scopes give brighter, wider views good for deep-sky; 'slow' (high f/number) scopes give high magnification good for planets." },
-    { "t": "Magnification", "c": "Optics", "d": "Telescope focal length ÷ eyepiece focal length. A 25 mm eyepiece on the 8SE gives 2032 ÷ 25 ≈ 81×. Useful magnification tops out around 2× aperture in mm (~400× on the 8SE) and is limited by the atmosphere." },
-    { "t": "Barlow lens", "c": "Optics", "d": "A lens that multiplies focal length (e.g. 2× or 2.5×), increasing magnification and image scale. Essential for planetary imaging with the NexImage 20 to reach a high effective f-ratio (~f/20–f/25)." },
-    { "t": "Eyepiece", "c": "Optics", "d": "The removable lens you look through. Its focal length (in mm) sets the magnification; shorter = more power, narrower view." },
-    { "t": "Exit pupil", "c": "Optics", "d": "The width of the light beam leaving the eyepiece (aperture ÷ magnification, in mm). Keep it under ~7 mm so light isn't wasted; very small exit pupils dim the image and reveal floaters." },
-    { "t": "True field of view", "c": "Optics", "d": "How much sky you actually see, in degrees. Roughly the eyepiece's apparent field ÷ magnification. Low power = wide field (good for star clusters and the Moon)." },
-    { "t": "Magnitude", "c": "Sky", "d": "A logarithmic brightness scale where smaller (and negative) numbers are brighter. Each step of 1 is ~2.5× in brightness. The faintest naked-eye stars are about mag 6 under dark skies." },
-    { "t": "Limiting magnitude", "c": "Sky", "d": "The faintest object you can detect with a given setup and sky. Depends on aperture, magnification, your eyes, and especially light pollution." },
-    { "t": "Surface brightness", "c": "Sky", "d": "How bright an extended object (galaxy, nebula) appears spread over its area. A galaxy can have a 'bright' total magnitude yet be hard to see because that light is smeared across a large patch." },
-    { "t": "Seeing", "c": "Observing", "d": "The steadiness of the atmosphere. Bad seeing makes stars boil and planets shimmer. It's the limiting factor for planetary detail and high magnification, and is rated on scales like Pickering (1–10) or Antoniadi (I–V)." },
-    { "t": "Transparency", "c": "Observing", "d": "How clear and haze-free the air is. Good transparency matters most for faint deep-sky objects. Note: nights with great transparency often have poor seeing, and vice-versa." },
-    { "t": "Bortle scale", "c": "Observing", "d": "A 1–9 rating of night-sky darkness, from Bortle 1 (pristine wilderness) to Bortle 9 (inner city). Most suburban backyards are Bortle 5–7." },
-    { "t": "Light pollution", "c": "Observing", "d": "Artificial skyglow that washes out faint objects. It hits galaxies and nebulae hardest; the Moon and planets cut through it fine." },
-    { "t": "Dark adaptation", "c": "Observing", "d": "Your eyes' shift to night sensitivity, taking 20–30 minutes and easily ruined by white light. Use a dim red light to preserve it." },
-    { "t": "Averted vision", "c": "Observing", "d": "Looking slightly to the side of a faint object so its light falls on the more sensitive part of your retina — a trick that reveals detail you can't see staring straight at it." },
-    { "t": "Collimation", "c": "Optics", "d": "The precise alignment of a telescope's optics. A miscollimated scope shows blurry, comet-like stars. SCTs like the 8SE are collimated with the three small screws on the secondary mirror." },
-    { "t": "Airy disk", "c": "Optics", "d": "The tiny central blob a perfect optical system makes from a point of light, surrounded by faint diffraction rings. Seeing it cleanly on a star is the goal when collimating." },
-    { "t": "Alt-azimuth mount", "c": "Mounts", "d": "A mount that moves up/down (altitude) and left/right (azimuth). Simple and intuitive — the 8SE's single-fork mount is alt-az. Downside: it introduces field rotation for long exposures." },
-    { "t": "Equatorial mount", "c": "Mounts", "d": "A mount aligned to Earth's axis so a single motor tracks the sky without field rotation — preferred for long-exposure deep-sky imaging. An 8SE can sit on a wedge to mimic this." },
-    { "t": "GoTo", "c": "Mounts", "d": "A computerized mount that slews to objects you select after an alignment. The NexStar hand controller (or the SkyPortal app over WiFi) drives the 8SE's GoTo." },
-    { "t": "SkyAlign", "c": "Mounts", "d": "Celestron's alignment routine: center any three bright objects and the mount figures out where it's pointing — no need to name the stars." },
-    { "t": "Tracking", "c": "Mounts", "d": "The mount's slow, continuous motion that counters Earth's rotation to keep an object centered in the eyepiece or camera." },
-    { "t": "Field rotation", "c": "Imaging", "d": "On an alt-az mount, the view slowly rotates as it tracks, smearing long exposures at the frame edges. It limits un-wedged 8SE exposures to tens of seconds." },
-    { "t": "Lucky imaging", "c": "Imaging", "d": "Shooting thousands of short video frames of a planet, then keeping only the sharpest few percent captured during instants of steady seeing. The core technique behind NexImage planetary shots." },
-    { "t": "Stacking", "c": "Imaging", "d": "Combining many frames into one to boost signal and beat down noise — done in AutoStakkert!3 for planets, or Sequator/DeepSkyStacker for deep-sky." },
-    { "t": "Wavelet sharpening", "c": "Imaging", "d": "A processing step (in RegiStax 6) that pulls fine detail out of a stacked planetary image by enhancing different scales of structure. Easy to overdo — go gently." },
-    { "t": "ROI (Region of Interest)", "c": "Imaging", "d": "Cropping the camera sensor to just the planet, which shrinks file size and lets you capture at a much higher frame rate — more frames means a better stack." },
-    { "t": "Gain", "c": "Imaging", "d": "The camera's signal amplification (its 'ISO'). Higher gain brightens a faint, fast-shutter image but adds noise — balance it against exposure for the cleanest result." },
-    { "t": "Afocal / eyepiece projection", "c": "Imaging", "d": "Photographing through the eyepiece by holding a camera up to it — exactly what the NexYZ does with a phone. Quick and effective for the Moon and bright planets." },
-    { "t": "Prime focus", "c": "Imaging", "d": "Putting a camera sensor directly at the telescope's focus with no eyepiece, using the scope as a giant telephoto lens. The NexImage 20 works this way (often with a Barlow)." },
-    { "t": "Conjunction", "c": "Sky", "d": "When two bodies appear close together in the sky, sharing the same right ascension. Planet–planet and Moon–planet conjunctions make great wide-field sights." },
-    { "t": "Opposition", "c": "Sky", "d": "When a planet sits opposite the Sun, rising at sunset and visible all night — also its closest, biggest, and brightest. The best time to observe Mars, Jupiter, or Saturn." },
-    { "t": "Greatest elongation", "c": "Sky", "d": "The point when Mercury or Venus appears farthest from the Sun in the sky, making it easiest to spot in twilight." },
-    { "t": "Occultation", "c": "Sky", "d": "When one body passes in front of another — the Moon occulting a star or planet, for instance. The reappearance from behind the Moon's dark limb is sudden and dramatic." },
-    { "t": "Terminator", "c": "Sky", "d": "The line dividing day and night on the Moon or a planet. Along the lunar terminator, low sunlight throws long shadows that make craters and mountains pop — the best place to observe and image." },
-    { "t": "Apparent diameter", "c": "Sky", "d": "How big an object looks in the sky, measured in arcminutes (') or arcseconds (\"). The Moon is about 30'; Jupiter peaks near 50\"." },
-    { "t": "Messier / NGC / IC", "c": "Sky", "d": "The big deep-sky catalogs. Messier (M) lists 110 showpieces; the NGC adds ~7,840 objects and the IC ~5,386 more. Many objects carry several designations (M31 = NGC 224)." }
+    {
+      "t": "Aperture",
+      "c": "Optics",
+      "d": "The diameter of a telescope's main lens or mirror — the single biggest factor in how much light it gathers and how much detail it can resolve. A Celestron NexStar 8SE, the scope used throughout these guides, has an 8-inch (203 mm) aperture."
+    },
+    {
+      "t": "Focal length",
+      "c": "Optics",
+      "d": "The distance light travels inside the optics before coming to focus. The 8SE is 2032 mm. Longer focal length = more magnification with a given eyepiece, and a narrower field of view."
+    },
+    {
+      "t": "Focal ratio (f/number)",
+      "c": "Optics",
+      "d": "Focal length divided by aperture (the 8SE is f/10). 'Fast' (low f/number) scopes give brighter, wider views good for deep-sky; 'slow' (high f/number) scopes give high magnification good for planets."
+    },
+    {
+      "t": "Magnification",
+      "c": "Optics",
+      "d": "Telescope focal length ÷ eyepiece focal length. A 25 mm eyepiece on the 8SE gives 2032 ÷ 25 ≈ 81×. Useful magnification tops out around 2× aperture in mm (~400× on the 8SE) and is limited by the atmosphere."
+    },
+    {
+      "t": "Barlow lens",
+      "c": "Optics",
+      "d": "A lens that multiplies focal length (e.g. 2× or 2.5×), increasing magnification and image scale. Essential for planetary imaging with the NexImage 20 to reach a high effective f-ratio (~f/20–f/25)."
+    },
+    {
+      "t": "Eyepiece",
+      "c": "Optics",
+      "d": "The removable lens you look through. Its focal length (in mm) sets the magnification; shorter = more power, narrower view."
+    },
+    {
+      "t": "Exit pupil",
+      "c": "Optics",
+      "d": "The width of the light beam leaving the eyepiece (aperture ÷ magnification, in mm). Keep it under ~7 mm so light isn't wasted; very small exit pupils dim the image and reveal floaters."
+    },
+    {
+      "t": "True field of view",
+      "c": "Optics",
+      "d": "How much sky you actually see, in degrees. Roughly the eyepiece's apparent field ÷ magnification. Low power = wide field (good for star clusters and the Moon)."
+    },
+    {
+      "t": "Magnitude",
+      "c": "Sky",
+      "d": "A logarithmic brightness scale where smaller (and negative) numbers are brighter. Each step of 1 is ~2.5× in brightness. The faintest naked-eye stars are about mag 6 under dark skies."
+    },
+    {
+      "t": "Limiting magnitude",
+      "c": "Sky",
+      "d": "The faintest object you can detect with a given setup and sky. Depends on aperture, magnification, your eyes, and especially light pollution."
+    },
+    {
+      "t": "Surface brightness",
+      "c": "Sky",
+      "d": "How bright an extended object (galaxy, nebula) appears spread over its area. A galaxy can have a 'bright' total magnitude yet be hard to see because that light is smeared across a large patch."
+    },
+    {
+      "t": "Seeing",
+      "c": "Observing",
+      "d": "The steadiness of the atmosphere. Bad seeing makes stars boil and planets shimmer. It's the limiting factor for planetary detail and high magnification, and is rated on scales like Pickering (1–10) or Antoniadi (I–V)."
+    },
+    {
+      "t": "Transparency",
+      "c": "Observing",
+      "d": "How clear and haze-free the air is. Good transparency matters most for faint deep-sky objects. Note: nights with great transparency often have poor seeing, and vice-versa."
+    },
+    {
+      "t": "Bortle scale",
+      "c": "Observing",
+      "d": "A 1–9 rating of night-sky darkness, from Bortle 1 (pristine wilderness) to Bortle 9 (inner city). Most suburban backyards are Bortle 5–7."
+    },
+    {
+      "t": "Light pollution",
+      "c": "Observing",
+      "d": "Artificial skyglow that washes out faint objects. It hits galaxies and nebulae hardest; the Moon and planets cut through it fine."
+    },
+    {
+      "t": "Dark adaptation",
+      "c": "Observing",
+      "d": "Your eyes' shift to night sensitivity, taking 20–30 minutes and easily ruined by white light. Use a dim red light to preserve it."
+    },
+    {
+      "t": "Averted vision",
+      "c": "Observing",
+      "d": "Looking slightly to the side of a faint object so its light falls on the more sensitive part of your retina — a trick that reveals detail you can't see staring straight at it."
+    },
+    {
+      "t": "Collimation",
+      "c": "Optics",
+      "d": "The precise alignment of a telescope's optics. A miscollimated scope shows blurry, comet-like stars. SCTs like the 8SE are collimated with the three small screws on the secondary mirror."
+    },
+    {
+      "t": "Airy disk",
+      "c": "Optics",
+      "d": "The tiny central blob a perfect optical system makes from a point of light, surrounded by faint diffraction rings. Seeing it cleanly on a star is the goal when collimating."
+    },
+    {
+      "t": "Alt-azimuth mount",
+      "c": "Mounts",
+      "d": "A mount that moves up/down (altitude) and left/right (azimuth). Simple and intuitive — the 8SE's single-fork mount is alt-az. Downside: it introduces field rotation for long exposures."
+    },
+    {
+      "t": "Equatorial mount",
+      "c": "Mounts",
+      "d": "A mount aligned to Earth's axis so a single motor tracks the sky without field rotation — preferred for long-exposure deep-sky imaging. An 8SE can sit on a wedge to mimic this."
+    },
+    {
+      "t": "GoTo",
+      "c": "Mounts",
+      "d": "A computerized mount that slews to objects you select after an alignment. The NexStar hand controller (or the SkyPortal app over WiFi) drives the 8SE's GoTo."
+    },
+    {
+      "t": "SkyAlign",
+      "c": "Mounts",
+      "d": "Celestron's alignment routine: center any three bright objects and the mount figures out where it's pointing — no need to name the stars."
+    },
+    {
+      "t": "Tracking",
+      "c": "Mounts",
+      "d": "The mount's slow, continuous motion that counters Earth's rotation to keep an object centered in the eyepiece or camera."
+    },
+    {
+      "t": "Field rotation",
+      "c": "Imaging",
+      "d": "On an alt-az mount, the view slowly rotates as it tracks, smearing long exposures at the frame edges. It limits un-wedged 8SE exposures to tens of seconds."
+    },
+    {
+      "t": "Lucky imaging",
+      "c": "Imaging",
+      "d": "Shooting thousands of short video frames of a planet, then keeping only the sharpest few percent captured during instants of steady seeing. The core technique behind NexImage planetary shots."
+    },
+    {
+      "t": "Stacking",
+      "c": "Imaging",
+      "d": "Combining many frames into one to boost signal and beat down noise — done in AutoStakkert!3 for planets, or Sequator/DeepSkyStacker for deep-sky."
+    },
+    {
+      "t": "Wavelet sharpening",
+      "c": "Imaging",
+      "d": "A processing step (in RegiStax 6) that pulls fine detail out of a stacked planetary image by enhancing different scales of structure. Easy to overdo — go gently."
+    },
+    {
+      "t": "ROI (Region of Interest)",
+      "c": "Imaging",
+      "d": "Cropping the camera sensor to just the planet, which shrinks file size and lets you capture at a much higher frame rate — more frames means a better stack."
+    },
+    {
+      "t": "Gain",
+      "c": "Imaging",
+      "d": "The camera's signal amplification (its 'ISO'). Higher gain brightens a faint, fast-shutter image but adds noise — balance it against exposure for the cleanest result."
+    },
+    {
+      "t": "Afocal vs eyepiece projection",
+      "c": "Imaging",
+      "d": "Two ways of shooting through an eyepiece, often muddled together. Afocal keeps the camera's own lens and points it into the eyepiece — exactly what a phone on a NexYZ bracket does, and quick and effective for the Moon and bright planets. Eyepiece projection removes the camera lens instead and lets the eyepiece throw the image straight onto the sensor, giving more magnification but a dimmer picture."
+    },
+    {
+      "t": "Prime focus",
+      "c": "Imaging",
+      "d": "Putting a camera sensor directly at the telescope's focus with no eyepiece, using the scope as a giant telephoto lens. The NexImage 20 works this way (often with a Barlow)."
+    },
+    {
+      "t": "Conjunction",
+      "c": "Sky",
+      "d": "When two bodies appear close together in the sky, sharing the same right ascension. Planet–planet and Moon–planet conjunctions make great wide-field sights."
+    },
+    {
+      "t": "Opposition",
+      "c": "Sky",
+      "d": "When a planet sits opposite the Sun, rising at sunset and visible all night — also its closest, biggest, and brightest. The best time to observe Mars, Jupiter, or Saturn."
+    },
+    {
+      "t": "Greatest elongation",
+      "c": "Sky",
+      "d": "The point when Mercury or Venus appears farthest from the Sun in the sky, making it easiest to spot in twilight."
+    },
+    {
+      "t": "Occultation",
+      "c": "Sky",
+      "d": "When one body passes in front of another — the Moon occulting a star or planet, for instance. The reappearance from behind the Moon's dark limb is sudden and dramatic."
+    },
+    {
+      "t": "Terminator",
+      "c": "Sky",
+      "d": "The line dividing day and night on the Moon or a planet. Along the lunar terminator, low sunlight throws long shadows that make craters and mountains pop — the best place to observe and image."
+    },
+    {
+      "t": "Apparent diameter",
+      "c": "Sky",
+      "d": "How big an object looks in the sky, measured in arcminutes (') or arcseconds (\"). The Moon is about 30'; Jupiter peaks near 50\"."
+    },
+    {
+      "t": "Messier / NGC / IC",
+      "c": "Sky",
+      "d": "The big deep-sky catalogs. Messier (M) lists 110 showpieces; the NGC adds ~7,840 objects and the IC ~5,386 more. Many objects carry several designations (M31 = NGC 224)."
+    }
   ]
 }
