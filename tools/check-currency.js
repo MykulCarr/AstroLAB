@@ -44,9 +44,14 @@ const getJSON = async (url) => {
     const j = await getJSON(`${SITE}/api/launches?scope=upcoming`);
     const age = Date.now() - (j.builtAt || 0);
     const soonest = (j.results || []).map((r) => r.net).filter(Boolean).sort()[0];
-    const pastSoonest = soonest && new Date(soonest) < new Date();
+    /* A launch that fired an hour ago legitimately stays in LL2's upcoming feed
+       until the status is confirmed, so "next is in the past" only means a
+       stale cache once it is well past — a day's grace, not zero. The first
+       version had no tolerance and flagged a freshly seeded snapshot. */
+    const behind = soonest ? Date.now() - new Date(soonest).getTime() : 0;
+    const pastSoonest = behind > DAY;
     check("/api/launches", age < 2 * DAY && !pastSoonest,
-      `built ${fmtAge(age)} ago · ${j.count} upcoming · next ${soonest || "n/a"}${pastSoonest ? "  <-- ALREADY HAPPENED" : ""}`);
+      `built ${fmtAge(age)} ago · ${j.count} upcoming · next ${soonest || "n/a"}${pastSoonest ? `  <-- ${fmtAge(behind)} IN THE PAST` : ""}`);
   } catch (e) { check("/api/launches", false, `unreachable: ${e.message}`); }
 
   // Fireballs are genuinely sporadic, so a quiet fortnight is normal, not stale.
