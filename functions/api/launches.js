@@ -14,6 +14,13 @@ import { corsHeaders } from "../lib/cors.js";
 const LL2 = "https://ll.thespacedevs.com/2.3.0";
 const WINDOW_DAYS = 365;                 // how far back "recent" reaches
 const CHECK_INTERVAL = 15 * 60 * 1000;   // don't probe LL2 more than ~4×/hr per scope
+/* When the data itself becomes questionable — a different thing entirely from
+   when we next look for updates. `stale` used to be set from CHECK_INTERVAL, so
+   the page said "cached" from sixteen minutes after every rebuild onward. A
+   warning that is always on is not a warning: it read identically when the
+   snapshot was fresh and when it was 73 days old and listing June launches as
+   upcoming. Two missed six-hourly reseeds is a real signal. */
+const STALE_AFTER = 12 * 60 * 60 * 1000;
 const PAGE = 100;                        // LL2 max page size
 const MAX_PAGES = 8;                     // hard cap on pages per rebuild (safety)
 const MAX_AGENCY_FETCH = 5;              // provider links to resolve per build (rest fill in later)
@@ -187,7 +194,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
     if (now - (snap.checkedAt || 0) >= CHECK_INTERVAL && typeof waitUntil === "function") {
       waitUntil(refresh(env, scope, key, snap).catch(() => {}));
     }
-    return respond(snap, now - (snap.builtAt || 0) >= CHECK_INTERVAL, cors);
+    return respond(snap, now - (snap.builtAt || 0) >= STALE_AFTER, cors);
   }
 
   // No snapshot yet — must build synchronously this once (the only call that can fail).

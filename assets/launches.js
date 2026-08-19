@@ -186,7 +186,7 @@
     const total = d.results.length;
     const n = state.view.length;
     const filtered = n !== total;
-    metaEl.textContent = `${n.toLocaleString()}${filtered ? ` of ${total.toLocaleString()}` : ""} ${noun()} · updated ${ago(d.builtAt)}${d.stale ? " · cached" : ""}`;
+    metaEl.textContent = `${n.toLocaleString()}${filtered ? ` of ${total.toLocaleString()}` : ""} ${noun()} · updated ${ago(d.builtAt)}${d.stale ? " · may be out of date" : ""}`;
   }
 
   function resetFilters() {
