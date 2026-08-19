@@ -29,8 +29,14 @@ const check = (name, ok, detail) => {
   console.log(`  ${ok ? "ok  " : "STALE"}  ${name.padEnd(26)} ${detail}`);
 };
 
+/* 429 means we asked too often, not that the data is old. Reporting our own
+   rate-limiting as staleness would be the check crying wolf — the same trap as
+   the link sweep treating bot walls as dead links. */
+class Throttled extends Error {}
+
 const getJSON = async (url) => {
   const r = await fetch(url, { headers: UA });
+  if (r.status === 429) throw new Throttled("rate-limited by the provider — not a staleness signal");
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 };
@@ -74,7 +80,28 @@ const getJSON = async (url) => {
     const j = await getJSON("https://api.spaceflightnewsapi.net/v4/articles/?limit=1&ordering=-published_at");
     const age = Date.now() - new Date(j.results[0].published_at).getTime();
     check("spaceflight news", age < 3 * DAY, `newest headline ${fmtAge(age)} ago`);
-  } catch (e) { check("spaceflight news", false, `unreachable: ${e.message}`); }
+  } catch (e) { check("spaceflight news", e instanceof Throttled, e.message); }
+
+  /* Externally hosted images embedded in a page, checked by Last-Modified. The
+     Sodankyla all-sky frame was four months old while the page called it "live"
+     -- a whole class of staleness the feed checks above cannot see, because the
+     browser loads those images directly and they never pass through this site. */
+  const IMAGES = [
+    ["NOAA aurora oval N", "https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg", 6 * HOUR],
+    ["NOAA aurora oval S", "https://services.swpc.noaa.gov/images/aurora-forecast-southern-hemisphere.jpg", 6 * HOUR],
+    // Arctic cameras stop for the midnight sun, so months of silence is normal
+    // in summer. Flagged only past a year, which would mean genuinely gone.
+    ["Sodankyla all-sky", "https://www.sgo.fi/Data/RealTime/Kuvat/skyi_SOD_latest.jpg", 365 * DAY],
+  ];
+  for (const [name, url, limit] of IMAGES) {
+    try {
+      const r = await fetch(url, { headers: UA });
+      const lm = r.headers.get("last-modified");
+      const age = lm ? Date.now() - new Date(lm).getTime() : null;
+      check(name, r.ok && (age === null || age < limit),
+        `HTTP ${r.status}${age === null ? " - no Last-Modified" : ` - frame ${fmtAge(age)} old`}`);
+    } catch (e) { check(name, false, `unreachable: ${e.message}`); }
+  }
 
   console.log("\nstatic datasets");
 

@@ -523,7 +523,7 @@
   const AUR_CAMS = [
     { nm: "Poker Flat", pl: "Alaska, USA 🇺🇸", lon: "≈147°W", ds: "UAF Geophysical Institute all-sky & live cameras at Poker Flat.", url: "https://allsky.gi.alaska.edu/" },
     { nm: "AuroraMAX", pl: "Yellowknife, Canada 🇨🇦", lon: "≈114°W", ds: "Canadian Space Agency live aurora camera over the Northwest Territories.", url: "https://www.asc-csa.gc.ca/eng/astronomy/northern-lights/" },
-    { nm: "Sodankylä", pl: "Lapland, Finland 🇫🇮", lon: "≈27°E", ds: "Sodankylä Geophysical Observatory all-sky camera — live frame shown.", url: "https://www.sgo.fi/Data/RealTime/allsky.php", img: "https://www.sgo.fi/Data/RealTime/Kuvat/skyi_SOD_latest.jpg" },
+    { nm: "Sodankylä", pl: "Lapland, Finland 🇫🇮", lon: "≈27°E", ds: "Sodankylä Geophysical Observatory all-sky camera. At 67°N the camera stands down through the midnight-sun months, so between about May and August the latest frame dates from spring.", url: "https://www.sgo.fi/Data/RealTime/allsky.php", img: "https://www.sgo.fi/Data/RealTime/Kuvat/skyi_SOD_latest.jpg" },
   ];
   function renderAuroraCams() {
     const host = $("#swAurCams"); if (!host) return;
