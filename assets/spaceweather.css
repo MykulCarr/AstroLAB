@@ -211,7 +211,21 @@
 .sw-neo-zoom { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
 .sw-neo-zoom button { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: rgba(12,16,26,.9); color: var(--text); font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .15s; }
 .sw-neo-zoom button:hover { background: var(--panel-2); border-color: var(--border-2); }
+.sw-neo-zoom button.on { background: rgba(90,160,255,.3); border-color: var(--accent-2); }
+/* Earth-centred close-up: the traced pass drawn to scale against the Moon's orbit */
+.sw-cu-ring { fill: none; stroke: rgba(160,190,255,.4); stroke-width: 1; stroke-dasharray: 6 5; }
+.sw-cu-ring.geo { stroke: rgba(255,255,255,.2); stroke-dasharray: 2 3; }
+.sw-cu-lbl { fill: var(--faint); font-size: 9.5px; text-anchor: middle; paint-order: stroke; stroke: rgba(5,8,14,.85); stroke-width: 2.5px; }
+.sw-cu-lbl.earth { fill: #9cc2ff; font-weight: 700; }
+.sw-cu-lbl.start, .sw-cu-miss.start { text-anchor: start; }
+.sw-cu-title { fill: var(--text); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: rgba(5,8,14,.85); stroke-width: 3px; }
+.sw-cu-track { fill: none; stroke-width: 2.2; }
+.sw-cu-tick { stroke: rgba(255,255,255,.4); stroke-width: 1; }
+.sw-cu-missline { stroke: rgba(255,255,255,.5); stroke-width: 1; stroke-dasharray: 3 3; }
+.sw-cu-miss { fill: #fff; font-size: 10.5px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: rgba(5,8,14,.9); stroke-width: 3px; }
+.sw-cu-scale { stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
 .sw-neo-maplegend { font-size: 11.5px; color: var(--faint); margin-top: 9px; text-align: center; line-height: 1.5; }
+.sw-neo-maplegend b { color: var(--text); }
 .sw-neo-tip { position: absolute; z-index: 6; pointer-events: none; background: rgba(12,16,26,.97); border: 1px solid var(--border-2); border-radius: 10px; padding: 9px 11px; font-size: 12px; min-width: 220px; box-shadow: 0 8px 28px rgba(0,0,0,.5); }
 .sw-neo-tip b { color: #fff; font-size: 13px; display: block; margin-bottom: 5px; }
 .sw-neo-tip .r { display: flex; justify-content: space-between; gap: 14px; margin-top: 3px; }

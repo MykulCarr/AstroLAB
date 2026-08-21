@@ -599,18 +599,51 @@
   // so stroke widths and labels stay crisp at any zoom (no viewBox scaling). Persists across refresh.
   const NEO_S = 360, NEO_C = NEO_S / 2;
   let neoT = { z: 1, panX: 0, panY: 0, rot: 0 };
-  let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip, defZ }
+  let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip, defZ, legend, cuBtn }
   let neoUserInteracted = false; // once true, stop forcing the default zoom on refresh
   let neoSel = null, neoSelDes = null, neoHover = null; // traced object: locked index (click) / its designation / transient hover
+  // Earth-centred close-up (🌙): swaps the heliocentric frame for a to-scale flyby
+  // diagram of the traced object — Earth fixed at the centre, the Moon's orbit as the
+  // yardstick. Zoom/pan/rotate keep working; toggling back restores the saved view.
+  const MOON_KM = 384400, EARTH_R_KM = 6371, GEO_KM = 42164;
+  let neoCU = false, neoSaveT = null;
+  const NEO_LEGEND = `Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · each coloured line &amp; dot is a listed asteroid (matching swatch). Click a line, dot, or list entry to trace its path — it marks ◦ current position and ✦ closest approach to Earth. Hover for live distance. Scroll / pinch / +− to zoom, drag to pan, ↺↻ to rotate, 🌙 for an Earth-centred close-up of the traced pass.`;
   // Per-object line colours so each listed asteroid maps to its orbit (and a swatch in the list).
   const NEO_COLORS = ["#5eead4", "#a78bfa", "#f472b6", "#fbbf24", "#38bdf8", "#4ade80", "#fb7185", "#c084fc", "#facc15", "#22d3ee", "#e879f9", "#a3e635", "#fb923c", "#60a5fa", "#34d399", "#f0abfc"];
   const neoColor = (i) => NEO_COLORS[((i % NEO_COLORS.length) + NEO_COLORS.length) % NEO_COLORS.length];
+  // How wide the close-up frame is (km each side of Earth): the pass itself, or the
+  // Moon's orbit when the pass is wider — so the Moon ring is always a visible yardstick.
+  const cuFrameKm = (o) => Math.max(o.missAU * AU_KM, MOON_KM) * 1.35;
+  // px per data unit at z = 1 — AU in the solar-system frame, km in the close-up.
+  function neoBaseScale() {
+    if (!neoState) return 1;
+    const o = neoCU && neoSel != null ? neoState.objsGeo[neoSel] : null;
+    return o ? (NEO_C - 18) / cuFrameKm(o) : neoState.sc0;
+  }
+  // Both frames share one projection: rotate about the origin, then scale + pan → screen.
+  function neoProject() {
+    const sc = neoBaseScale() * neoT.z, cr = Math.cos(neoT.rot || 0), sr = Math.sin(neoT.rot || 0);
+    return [(x, y) => { const rx = x * cr - y * sr, ry = x * sr + y * cr; return [NEO_C + neoT.panX + rx * sc, NEO_C + neoT.panY - ry * sc]; }, sc];
+  }
+  // Legend text and the 🌙 button's pressed state follow whichever frame is showing.
+  function neoSetLegend(html, key) {
+    const l = neoState && neoState.legend;
+    if (!l || l.dataset.k === key) return;
+    l.innerHTML = html; l.dataset.k = key;
+  }
+  function neoSetCUBtn() {
+    const b = neoState && neoState.cuBtn;
+    if (!b) return;
+    b.classList.toggle("on", neoCU);
+    b.setAttribute("aria-pressed", neoCU ? "true" : "false");
+  }
   function neoRenderScene() {
     if (!neoState) return;
-    const { scene, sc0, planetsGeo, objsGeo } = neoState;
-    const sc = sc0 * neoT.z, cr = Math.cos(neoT.rot || 0), sr = Math.sin(neoT.rot || 0);
-    // rotate (about the Sun) then scale + pan → screen
-    const P = (x, y) => { const rx = x * cr - y * sr, ry = x * sr + y * cr; return [NEO_C + neoT.panX + rx * sc, NEO_C + neoT.panY - ry * sc]; };
+    neoSetCUBtn();
+    if (neoCU) return neoRenderCloseup();
+    neoSetLegend(NEO_LEGEND, "solar");
+    const { scene, planetsGeo, objsGeo } = neoState;
+    const [P, sc] = neoProject();
     const [sx, sy] = P(0, 0);
     const active = neoSel != null ? neoSel : neoHover;   // the object whose path is being traced, or null
     const hasA = active != null;
@@ -646,10 +679,13 @@
   }
   function neoZoomAt(factor, ux, uy) {
     if (!neoState) return;
-    const sc = neoState.sc0 * neoT.z;
+    const base = neoBaseScale();
+    const sc = base * neoT.z;
     const dataX = (ux - NEO_C - neoT.panX) / sc, dataY = -(uy - NEO_C - neoT.panY) / sc;
-    const z2 = Math.min(14, Math.max(1, neoT.z * factor));
-    const sc2 = neoState.sc0 * z2;
+    // The close-up starts framed on the Moon's orbit, so it needs far more headroom than
+    // the solar view to reach Earth-scale detail on a pass measured in thousands of km.
+    const z2 = Math.min(neoCU ? 60 : 14, Math.max(1, neoT.z * factor));
+    const sc2 = base * z2;
     // Keep rot — dropping it here was leaving neoT.rot undefined, so cos/sin(NaN) flung the
     // whole map to the top-left on the first zoom/pinch with no way to pan back.
     neoT = { z: z2, rot: neoT.rot || 0, panX: z2 === 1 ? 0 : ux - NEO_C - dataX * sc2, panY: z2 === 1 ? 0 : uy - NEO_C + dataY * sc2 };
@@ -669,9 +705,156 @@
     if (!neoState) return;
     const o = neoState.objsGeo[i];
     if (!o) return;
+    // In the close-up the traced object IS the frame, so a click switches subject
+    // (refitting the view) instead of clearing the selection out from under it.
+    if (neoCU) {
+      if (i === neoSel) return;
+      neoSel = i; neoSelDes = o.des; neoHover = null;
+      neoT = { z: 1, panX: 0, panY: 0, rot: neoT.rot || 0 };
+      neoRenderScene(); neoHighlightList();
+      return;
+    }
     if (neoSel === i) { neoSel = null; neoSelDes = null; }
     else { neoSel = i; neoSelDes = o.des; }
     neoHover = null;
+    neoRenderScene();
+    neoHighlightList();
+  }
+
+  /* -- Earth-centred close-up --------------------------------------------
+     A flyby at these distances is a straight line to the eye, so the diagram is
+     built from JPL's own published numbers — miss distance and relative speed —
+     rather than from our two-body propagation, whose geocentric error can be a
+     good fraction of a lunar distance. Everything quantitative (the miss gap,
+     the hour ticks, where the object is now) is therefore accurate; only the
+     compass orientation of the path is schematic, and the legend says so. */
+  const niceStep = (target) => {                     // round 1/2/5 number <= target
+    const p = Math.pow(10, Math.floor(Math.log10(target))), m = target / p;
+    return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p;
+  };
+  const kmStr = (km) => km >= 1e6 ? `${(km / 1e6).toFixed(2)} M km` : `${(Math.round(km / 1000) * 1000).toLocaleString()} km`;
+  const TICK_H = [0.25, 0.5, 1, 2, 3, 6, 12, 24, 48, 72, 120, 240, 480];
+  const hStr = (h) => h < 1 ? `${Math.round(h * 60)} min` : h < 48 ? `${+h.toFixed(1)} h` : `${+(h / 24).toFixed(1)} d`;
+  function durStr(days) {
+    const h = Math.abs(days) * 24;
+    if (h < 1) return `${Math.round(h * 60)} min`;
+    if (h < 48) return `${Math.floor(h)} h ${Math.round((h % 1) * 60)} min`;
+    return `${Math.floor(h / 24)} d ${Math.round(h % 24)} h`;
+  }
+  // Ring captions hang below the ring; once a ring outgrows the canvas the caption slides
+  // to where the ring crosses the bottom edge, so a zoomed-in ring is never left unnamed.
+  function ringLabelAt(ex, ey, rad) {
+    if (ey + rad <= NEO_S - 16) return [ex, ey + rad + 12];
+    const y = NEO_S - 26, dx2 = rad * rad - (y - ey) * (y - ey);   // above the scale bar's row
+    if (dx2 <= 0) return null;
+    const x = ex - Math.sqrt(dx2) + 30;
+    return x > 14 && x < NEO_S - 14 ? [x, y] : null;
+  }
+  function neoRenderCloseup() {
+    const { scene, objsGeo } = neoState;
+    const o = neoSel != null ? objsGeo[neoSel] : null;
+    if (!o) { neoCU = false; neoRenderScene(); return; }   // object gone after a refresh -> fall back
+    const [P, sc] = neoProject();                          // sc = px per km here
+    const missKm = o.missAU * AU_KM, R = cuFrameKm(o);
+    const v = Number.isFinite(o.v) && o.v > 0 ? o.v : null; // km/s, drives ticks + "now"
+    const f = (n) => n.toFixed(1);
+    const [ex, ey] = P(0, 0);
+    let g = "", hug = Math.max(2.5, EARTH_R_KM * sc);
+
+    // Reference rings. The Moon's orbit is the yardstick this whole view exists for, so it
+    // draws at any size — on a 15 LD pass it shrinks to a dot round Earth, which is the point.
+    // Geostationary only joins in once it's big enough to read.
+    [{ km: MOON_KM, cls: "moon", lbl: "Moon's orbit", min: 3 }, { km: GEO_KM, cls: "geo", lbl: "geostationary", min: 26 }].forEach((r) => {
+      const rad = r.km * sc;
+      if (rad < r.min || rad > 4000) return;
+      if (rad < 18) hug = Math.max(hug, rad);          // a ring this tight shares Earth's space
+      g += `<circle cx="${f(ex)}" cy="${f(ey)}" r="${f(rad)}" class="sw-cu-ring ${r.cls}"/>`;
+      const lp = ringLabelAt(ex, ey, rad);
+      if (lp) g += `<text x="${f(lp[0])}" y="${f(lp[1])}" class="sw-cu-lbl">${r.lbl}</text>`;
+    });
+
+    const er = Math.max(2.5, EARTH_R_KM * sc);
+    g += `<circle cx="${f(ex)}" cy="${f(ey)}" r="${f(er)}" fill="#5aa0ff" stroke="rgba(0,0,0,.55)"/>`
+      + `<text x="${f(ex - hug - 6)}" y="${f(ey + 3.5)}" class="sw-cu-lbl earth">Earth</text>`;
+
+    // the pass: a straight track at the published miss distance, arrow = direction of travel
+    const [ax, ay] = P(-R * 3, missKm), [bx, by] = P(R * 3, missKm);
+    g += `<line x1="${f(ax)}" y1="${f(ay)}" x2="${f(bx)}" y2="${f(by)}" class="sw-cu-track" style="stroke:${o.color}"/>`;
+    const tp = P(R * 0.78, missKm), t2 = P(R * 0.66, missKm + R * 0.035), t3 = P(R * 0.66, missKm - R * 0.035);
+    g += `<polygon points="${f(tp[0])},${f(tp[1])} ${f(t2[0])},${f(t2[1])} ${f(t3[0])},${f(t3[1])}" style="fill:${o.color}"/>`;
+
+    // hours before/after closest approach, ticked along the track
+    if (v) {
+      const want = R / (v * 3600) / 2.2;                 // hours per tick to get ~2 a side
+      const stepH = TICK_H.find((h) => h >= want) || TICK_H[TICK_H.length - 1];
+      for (let k = -3; k <= 3; k++) {
+        const x = k * stepH * 3600 * v;
+        if (!k || Math.abs(x) > R * 1.05) continue;
+        const a1 = P(x, missKm - R * 0.022), a2 = P(x, missKm + R * 0.022), al = P(x, missKm + R * 0.075);
+        if (al[0] > 296 && al[1] < 196) continue;        // that corner belongs to the button cluster
+        g += `<line x1="${f(a1[0])}" y1="${f(a1[1])}" x2="${f(a2[0])}" y2="${f(a2[1])}" class="sw-cu-tick"/>`
+          + `<text x="${f(al[0])}" y="${f(al[1])}" class="sw-cu-lbl">${k > 0 ? "+" : "−"}${hStr(Math.abs(k) * stepH)}</text>`;
+      }
+    }
+
+    // closest approach, with the miss distance drawn as the gap it actually is
+    const [cx, cy] = P(0, missKm);
+    const missTxt = o.missAU * AU_LD < 0.25 ? kmStr(missKm) : `${(o.missAU * AU_LD).toFixed(2)} LD`;
+    const roomy = missKm * sc > 22;                        // is the gap tall enough to label inside?
+    const gx = cx - ex, gy = cy - ey, glen = Math.hypot(gx, gy) || 1;   // perpendicular, in px
+    const ml = roomy ? [(ex + cx) / 2 - gy / glen * 8, (ey + cy) / 2 + gx / glen * 8] : [cx, cy - 23];
+    g += `<line x1="${f(ex)}" y1="${f(ey)}" x2="${f(cx)}" y2="${f(cy)}" class="sw-cu-missline"/>`
+      + `<text x="${f(ml[0])}" y="${f(ml[1])}" class="sw-cu-miss${roomy ? " start" : ""}">${missTxt}</text>`
+      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="5" class="sw-neo-ca" style="stroke:${o.color}"/>`
+      + `<text x="${f(cx)}" y="${f(cy - 10)}" class="sw-neo-annolbl">closest</text>`;
+
+    // where it is right now, when that still falls on the drawn stretch of track
+    const dtNow = o.cdJD != null ? nowJD() - o.cdJD : null;  // + = the pass already happened
+    if (dtNow != null && v) {
+      const xNow = dtNow * v * 86400;
+      if (Math.abs(xNow) <= R * 3) {
+        const n = P(xNow, missKm);
+        g += `<circle cx="${f(n[0])}" cy="${f(n[1])}" r="8.5" class="sw-neo-nowring" style="stroke:${o.color}"/>`
+          + `<text x="${f(n[0])}" y="${f(n[1] + 19)}" class="sw-neo-annolbl now">now</text>`;
+      }
+    }
+
+    // scale bar — screen space, so rotation doesn't skew it
+    const bar = niceStep(110 / sc), bw = bar * sc, y0 = NEO_S - 16;
+    g += `<line x1="14" y1="${y0}" x2="${f(14 + bw)}" y2="${y0}" class="sw-cu-scale"/>`
+      + `<line x1="14" y1="${y0 - 4}" x2="14" y2="${y0 + 4}" class="sw-cu-scale"/>`
+      + `<line x1="${f(14 + bw)}" y1="${y0 - 4}" x2="${f(14 + bw)}" y2="${y0 + 4}" class="sw-cu-scale"/>`
+      + `<text x="14" y="${y0 - 7}" class="sw-cu-lbl start">${kmStr(bar)}</text>`
+      + `<text x="14" y="20" class="sw-cu-title">${esc(o.name)}</text>`;
+    scene.innerHTML = g;
+
+    const ld = o.missAU * AU_LD;
+    const when = dtNow == null ? "" : ` (${dtNow >= 0 ? durStr(dtNow) + " ago" : "in " + durStr(dtNow)})`;
+    const vsMoon = ld < 1 ? `${Math.round(ld * 100)}% of the Moon's distance` : `${ld.toFixed(1)}× the Moon's distance`;
+    neoSetLegend(`<b>${esc(o.name)}</b> · closest ${esc(o.cdStr)}${when} · <b>${ld.toFixed(2)} LD</b> (${kmStr(missKm)}) — ${vsMoon}${v ? " · " + Math.round(v) + " km/s" : ""}<br>
+      Earth-centred close-up, drawn to scale from JPL's miss distance and relative speed. Dashed ring = the Moon's orbit; ticks mark time before and after closest approach. Distances are true — the path's compass orientation is schematic. Zoom, pan and rotate still work; press 🌙 again for the solar-system view.`, "cu:" + o.des + ":" + neoSel);
+  }
+  // The toggle: into the close-up (tracing the tightest pass if nothing is traced yet),
+  // or back out to exactly the solar-system view that was on screen before.
+  function neoToggleCloseup() {
+    if (!neoState) return;
+    if (neoCU) {
+      neoCU = false;
+      neoT = neoSaveT || { z: neoState.defZ, panX: 0, panY: 0, rot: 0 };
+      neoSaveT = null;
+      neoRenderScene();
+      return;
+    }
+    if (neoSel == null) {
+      let best = null, bd = Infinity;
+      neoState.objsGeo.forEach((o) => { if (o.missAU < bd) { bd = o.missAU; best = o.i; } });
+      if (best == null) return;
+      neoSel = best; neoSelDes = neoState.objsGeo[best].des;
+    }
+    neoHover = null;
+    neoSaveT = Object.assign({}, neoT);
+    neoCU = true;
+    neoT = { z: 1, panX: 0, panY: 0, rot: 0 };
     neoRenderScene();
     neoHighlightList();
   }
@@ -771,7 +954,12 @@
         curLD: (curAU * AU_LD).toFixed(1), curAU: curAU.toFixed(4),
         v: Math.round(o.v).toLocaleString(), size: sizeStr(estDiameter(o.h)),
       };
-      return { i, des: o.des, color: neoColor(i), pts: orbitPoints(o.el), pos: [pos[0], pos[1]], ca: ca ? [ca[0], ca[1]] : null, near: o.dist * AU_LD < 5 };
+      return {
+        i, des: o.des, name: o.el.name || o.des, color: neoColor(i),
+        pts: orbitPoints(o.el), pos: [pos[0], pos[1]], ca: ca ? [ca[0], ca[1]] : null,
+        near: o.dist * AU_LD < 5,
+        missAU: o.dist, v: o.v, cdJD: cj, cdStr: neoDate(o.cd),   // close-up inputs (JPL's own figures)
+      };
     });
 
     host.innerHTML = `
@@ -782,22 +970,28 @@
         <button type="button" data-z="rotl" aria-label="Rotate left">↺</button>
         <button type="button" data-z="rotr" aria-label="Rotate right">↻</button>
         <button type="button" data-z="reset" aria-label="Reset view">⌖</button>
+        <button type="button" data-z="cu" id="swNeoCU" aria-pressed="false" aria-label="Earth close-up of the traced pass" title="Close-up: how close it passes Earth, against the Moon's orbit">🌙</button>
         <button type="button" class="astro-expand-btn" id="swNeoExpand" aria-label="Expand map">⛶</button>
       </div>
       <div class="sw-neo-tip" id="swNeoTip" hidden></div>
-      <div class="sw-neo-maplegend">Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · each coloured line &amp; dot is a listed asteroid (matching swatch). Click a line, dot, or list entry to trace its path — it marks ◦ current position and ✦ closest approach to Earth. Hover for live distance. Scroll / pinch / +− to zoom, drag to pan, ↺↻ to rotate.</div>`;
+      <div class="sw-neo-maplegend" data-k="solar">${NEO_LEGEND}</div>`;
 
     // Default to a closer view (frame ~Earth's orbit) so distances read clearly, not the
     // whole 3-AU box. Stays put once the user has zoomed/panned themselves.
     const defZ = Math.min(6, Math.max(1, maxAU / 1.2));
     const svg = host.querySelector("svg");
     const tipEl = host.querySelector("#swNeoTip");
-    neoState = { scene: svg.querySelector(".sw-neo-scene"), sc0, planetsGeo, objsGeo, tip, defZ };
+    neoState = {
+      scene: svg.querySelector(".sw-neo-scene"), sc0, planetsGeo, objsGeo, tip, defZ,
+      legend: host.querySelector(".sw-neo-maplegend"), cuBtn: host.querySelector("#swNeoCU"),
+    };
     // Re-bind any locked selection to its object's new index (a refresh can re-order the set).
     neoSel = neoSelDes != null ? objsGeo.findIndex((o) => o.des === neoSelDes) : -1;
     if (neoSel < 0) { neoSel = null; neoSelDes = null; }
+    // A refresh can drop the traced object; the close-up has nothing to frame without it.
+    if (neoCU && neoSel == null) { neoCU = false; neoT = neoSaveT || { z: defZ, panX: 0, panY: 0, rot: 0 }; neoSaveT = null; }
     neoHover = null;
-    if (!neoUserInteracted) neoT = { z: defZ, panX: 0, panY: 0, rot: 0 };
+    if (!neoUserInteracted && !neoCU) neoT = { z: defZ, panX: 0, panY: 0, rot: 0 };
     neoRenderScene();
 
     const toUser = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * NEO_S, (e.clientY - r.top) / r.height * NEO_S, r]; };
@@ -880,7 +1074,8 @@
     host.querySelectorAll(".sw-neo-zoom button").forEach((b) => b.addEventListener("click", () => {
       neoUserInteracted = true;
       const z = b.dataset.z;
-      if (z === "reset") { neoT = { z: neoState.defZ, panX: 0, panY: 0, rot: 0 }; neoRenderScene(); }
+      if (z === "cu") neoToggleCloseup();
+      else if (z === "reset") { neoT = { z: neoCU ? 1 : neoState.defZ, panX: 0, panY: 0, rot: 0 }; neoRenderScene(); }
       else if (z === "rotl") { neoT.rot -= Math.PI / 12; neoRenderScene(); }
       else if (z === "rotr") { neoT.rot += Math.PI / 12; neoRenderScene(); }
       else neoZoomAt(z === "in" ? 1.4 : 1 / 1.4, NEO_C, NEO_C);
