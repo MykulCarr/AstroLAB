@@ -254,6 +254,13 @@ check first if they stop loading.
   so a direct upload never sweeps up a dependency tree.
 - **Defensive rendering:** space-weather panels load independently; wrap new
   panels in try/catch so one upstream outage can't blank the page.
+- **The currency check retries before it cries wolf.** `tools/check-currency.js`
+  gates the seed workflow, so a third party's bad minute emails the owner about
+  data that was never stale — one 504 from the news API did exactly that. Each
+  request is now bounded (15 s) and retried 3× with a 3 s backoff: a 429 is
+  forgiven outright, a 5xx only if it clears. Bodies the check doesn't read are
+  cancelled; an unread one holds its socket open and once left the job idling
+  four minutes past its final line, against a 10-minute cap.
 - **Clean URLs:** Pages 308-redirects `/page.html` → `/page`. Because of this, any
   new gated directory must be verified at *both* `/thing` and `/thing/` — a gate
   that only catches one form leaves the page reachable.

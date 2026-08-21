@@ -34,9 +34,41 @@ const check = (name, ok, detail) => {
    the link sweep treating bot walls as dead links. */
 class Throttled extends Error {}
 
-const getJSON = async (url) => {
-  const r = await fetch(url, { headers: UA });
-  if (r.status === 429) throw new Throttled("rate-limited by the provider — not a staleness signal");
+/* A gateway timing out is not a staleness signal either, but unlike a 429 it
+   might be the front edge of a real outage — so retry rather than forgive. A
+   blip passes quietly; a source still down after three tries fails the run,
+   which is the email this check exists to send. Found the hard way: one 504
+   from the news API failed a run whose data was entirely current, and the API
+   was answering again minutes later.
+
+   The timeout matters as much as the retries. That same 504 took 50 s to
+   arrive, and an unread body holds its socket open, so the run idled for four
+   minutes after printing its last line — within sight of the workflow's
+   10-minute cap. Bound every attempt, and drain every body we don't read. */
+const ATTEMPTS = 3, BACKOFF = 3000, TIMEOUT = 15000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const fetchRetry = async (name, url) => {
+  for (let attempt = 1; ; attempt++) {
+    let fail;
+    try {
+      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(TIMEOUT) });
+      if (r.status === 429) throw new Throttled("rate-limited by the provider — not a staleness signal");
+      if (r.status < 500) return r;            // 2xx/3xx/4xx are answers, not outages
+      await r.body?.cancel();                  // nothing here reads an error body
+      fail = new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      if (e instanceof Throttled) throw e;
+      fail = e.name === "TimeoutError" ? new Error(`no response in ${TIMEOUT / 1000}s`) : e;
+    }
+    if (attempt === ATTEMPTS) throw new Error(`${fail.message} after ${ATTEMPTS} attempts`);
+    console.log(`  ...   ${name.padEnd(26)} ${fail.message} — retrying in ${BACKOFF / 1000}s`);
+    await sleep(BACKOFF);
+  }
+};
+
+const getJSON = async (name, url) => {
+  const r = await fetchRetry(name, url);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 };
@@ -47,7 +79,7 @@ const getJSON = async (url) => {
 
   // Launch cache: the snapshot's own age, and whether its "next" launch is past.
   try {
-    const j = await getJSON(`${SITE}/api/launches?scope=upcoming`);
+    const j = await getJSON("/api/launches", `${SITE}/api/launches?scope=upcoming`);
     const age = Date.now() - (j.builtAt || 0);
     const soonest = (j.results || []).map((r) => r.net).filter(Boolean).sort()[0];
     /* A launch that fired an hour ago legitimately stays in LL2's upcoming feed
@@ -62,14 +94,14 @@ const getJSON = async (url) => {
 
   // Fireballs are genuinely sporadic, so a quiet fortnight is normal, not stale.
   try {
-    const j = await getJSON(`${SITE}/api/fireball?limit=3`);
+    const j = await getJSON("/api/fireball", `${SITE}/api/fireball?limit=3`);
     const i = (j.fields || []).indexOf("date");
     const age = Date.now() - new Date(j.data[0][i]).getTime();
     check("/api/fireball", age < 30 * DAY, `newest event ${fmtAge(age)} ago`);
   } catch (e) { check("/api/fireball", false, `unreachable: ${e.message}`); }
 
   try {
-    const r = await fetch(`${SITE}/api/ical?year=${new Date().getUTCFullYear()}`, { headers: UA });
+    const r = await fetchRetry("/api/ical", `${SITE}/api/ical?year=${new Date().getUTCFullYear()}`);
     const t = await r.text();
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
     const future = [...t.matchAll(/DTSTART:(\d{8})/g)].map((m) => m[1]).filter((d) => d >= stamp);
@@ -77,7 +109,7 @@ const getJSON = async (url) => {
   } catch (e) { check("/api/ical", false, `unreachable: ${e.message}`); }
 
   try {
-    const j = await getJSON("https://api.spaceflightnewsapi.net/v4/articles/?limit=1&ordering=-published_at");
+    const j = await getJSON("spaceflight news", "https://api.spaceflightnewsapi.net/v4/articles/?limit=1&ordering=-published_at");
     const age = Date.now() - new Date(j.results[0].published_at).getTime();
     check("spaceflight news", age < 3 * DAY, `newest headline ${fmtAge(age)} ago`);
   } catch (e) { check("spaceflight news", e instanceof Throttled, e.message); }
@@ -95,8 +127,9 @@ const getJSON = async (url) => {
   ];
   for (const [name, url, limit] of IMAGES) {
     try {
-      const r = await fetch(url, { headers: UA });
+      const r = await fetchRetry(name, url);
       const lm = r.headers.get("last-modified");
+      await r.body?.cancel();   // only the header is wanted; don't hold the socket for a JPEG
       const age = lm ? Date.now() - new Date(lm).getTime() : null;
       check(name, r.ok && (age === null || age < limit),
         `HTTP ${r.status}${age === null ? " - no Last-Modified" : ` - frame ${fmtAge(age)} old`}`);
