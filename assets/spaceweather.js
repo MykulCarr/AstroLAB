@@ -1121,7 +1121,7 @@
         const swatch = mi != null ? `<span class="sw-neo-swatch" style="background:${neoColor(mi)}" title="This asteroid's path on the map"></span>` : "";
         const origin = o.cls ? `<span title="Orbit class">${esc(o.cls)}</span>` : "";
         const loc = (o.ra != null) ? `<span title="Current sky position">📍 RA ${raStr(o.ra)} · Dec ${decStr(o.dec)}</span>` : "";
-        const skyLink = (o.ra != null) ? `<a href="sky.html?ra=${(o.ra * 15).toFixed(3)}&dec=${o.dec.toFixed(3)}&name=${encodeURIComponent(o.des)}">🔭 Find in sky</a>` : "";
+        const skyLink = (o.ra != null) ? `<a href="/sky?ra=${(o.ra * 15).toFixed(3)}&dec=${o.dec.toFixed(3)}&name=${encodeURIComponent(o.des)}">🔭 Find in sky</a>` : "";
         const jpl = `<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(o.des)}" target="_blank" rel="noopener">JPL ↗</a>`;
         return `
           <div class="sw-neo ${near ? "near" : ""}"${mi != null ? ` data-i="${mi}" tabindex="0" role="button" aria-pressed="false" title="Trace this asteroid's path on the map"` : ""}>

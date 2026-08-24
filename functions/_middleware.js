@@ -32,8 +32,28 @@ const HIDDEN = new Set([
    matched by prefix here instead. */
 const HIDDEN_PREFIXES = ["/.github/", "/.vscode/", "/.claude/"];
 
+/* www and the apex both resolve to this project, so every page was served
+   twice under two hostnames. The canonical tags point at the apex, so Google
+   treated the www copies as duplicates rather than ranking them — but they
+   still burn crawl budget. Pages' `_redirects` cannot match on hostname
+   (domain-level redirects are explicitly unsupported), and this middleware
+   already runs once per page view, so the 301 costs nothing extra here.
+
+   Caveat: `_routes.json` excludes the static asset paths, so www copies of
+   /robots.txt, /sitemap.xml and /assets/* are not redirected. Both files list
+   apex URLs regardless, and crawlers reach pages through HTML links, which do
+   redirect. */
+const APEX = "astrolaboratory.net";
+
 export const onRequest = async (context) => {
-  const { pathname } = new URL(context.request.url);
+  const url = new URL(context.request.url);
+  if (url.hostname === `www.${APEX}`) {
+    url.hostname = APEX;
+    url.protocol = "https:"; // an http://www request would otherwise take a second hop through HSTS
+    return Response.redirect(url.toString(), 301);
+  }
+
+  const { pathname } = url;
   const hidden = HIDDEN.has(pathname) || HIDDEN_PREFIXES.some((p) => pathname.startsWith(p));
   if (!hidden) return context.next();
 

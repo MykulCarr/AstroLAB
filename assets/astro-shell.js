@@ -4,16 +4,16 @@
   "use strict";
 
   const NAV = [
-    { key: "index",       href: "/index.html",       label: "The Record",  ico: "🏠" },
-    { key: "spaceweather",href: "/spaceweather.html",label: "Space Weather", ico: "☀️" },
-    { key: "impacts",     href: "/impacts.html",     label: "Impacts",     ico: "☄️" },
-    { key: "missions",    href: "/missions.html",    label: "Missions",    ico: "🗺️" },
-    { key: "launches",    href: "/launches.html",    label: "Launches",    ico: "🚀" },
-    { key: "currents",    href: "/currents.html",    label: "Currents",    ico: "🌊" },
-    { key: "observatory", href: "/observatory/",     label: "Observatory", ico: "🔭" },
-    { key: "sky",         href: "/sky.html",         label: "The Sky",     ico: "🌌" },
-    { key: "telescope",   href: "/telescope/",       label: "Telescope",   ico: "🛰️" },
-    { key: "library",     href: "/library.html",     label: "Library",     ico: "📚" },
+    { key: "index",        href: "/",             label: "The Record",    ico: "🏠" },
+    { key: "spaceweather", href: "/spaceweather", label: "Space Weather", ico: "☀️" },
+    { key: "impacts",      href: "/impacts",      label: "Impacts",       ico: "☄️" },
+    { key: "missions",     href: "/missions",     label: "Missions",      ico: "🗺️" },
+    { key: "launches",     href: "/launches",     label: "Launches",      ico: "🚀" },
+    { key: "currents",     href: "/currents",     label: "Currents",      ico: "🌊" },
+    { key: "observatory",  href: "/observatory/", label: "Observatory",   ico: "🔭" },
+    { key: "sky",          href: "/sky",          label: "The Sky",       ico: "🌌" },
+    { key: "telescope",    href: "/telescope/",   label: "Telescope",     ico: "🛰️" },
+    { key: "library",      href: "/library",      label: "Library",       ico: "📚" },
   ];
 
   /* Owner-only pages. They live in their own directories behind a 404 gate
@@ -51,7 +51,7 @@
     topbar.innerHTML = `
       <a class="astro-skip" href="#main">Skip to main content</a>
       <div class="wrap">
-        <a class="astro-brand" href="index.html" aria-label="AstroLAB — home">
+        <a class="astro-brand" href="/" aria-label="AstroLAB — home">
           <img src="/brand/astrolab-wordmark.svg" alt="AstroLAB" />
         </a>
         <button class="astro-burger" id="astroBurger" aria-label="Menu" aria-expanded="false">
@@ -78,10 +78,10 @@
           <span>© ${new Date().getFullYear()} — a personal observatory &amp; sky guide</span>
         </div>
         <span class="links">
-          <a href="help.html">Help &amp; About</a>
-          <a href="sources.html">Data Sources</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
+          <a href="/help">Help &amp; About</a>
+          <a href="/sources">Data Sources</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
         </span>
       </div>`;
   }

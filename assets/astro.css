@@ -317,6 +317,14 @@ body::before {
 .page-title { padding: 44px 0 4px; }
 .page-title h1 { font-size: 34px; margin: 0 0 6px; font-weight: 800; }
 .page-title .sub { color: var(--faint); font-size: 13px; }
+/* Standing prose beneath a JS-rendered page. Lives in the served HTML so the
+   page still says something real before its data arrives — and to a crawler,
+   which was seeing barely 30 words on pages like /glossary and /messier. */
+.page-note { max-width: 62ch; margin: 30px 0 8px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; line-height: 1.6; }
+.page-note h2 { font-size: 15px; font-weight: 700; color: var(--text); margin: 0 0 8px; }
+.page-note p { margin: 0 0 10px; }
+.page-note p:last-child { margin-bottom: 0; }
+
 .legal { margin: 18px 0; }
 .legal h2 { font-size: 18px; margin: 24px 0 6px; font-weight: 700; }
 .legal h2:first-child { margin-top: 4px; }

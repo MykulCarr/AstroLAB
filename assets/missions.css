@@ -197,8 +197,6 @@
 
 /* Why the odd date on one or two entries — stated once, quietly, rather than
    per-card. */
-.missions-convention { color: var(--muted); font-size: 13px; line-height: 1.55; max-width: 62ch; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
-
 /* ============================================================
    Mission catalogue — filter tabs + story cards (data-driven)
    ============================================================ */

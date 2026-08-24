@@ -22,11 +22,11 @@ nav rows. The brand is pinned left; the two rows group the site by intent:
 
 ```text
 Row 1 — MY tools (observe & plan)      Row 2 — LIVE feeds (the wider cosmos)
-  The Record   (index.html)              Space Weather (spaceweather.html)
-  Observatory  (/observatory/) 🔒        Impacts       (impacts.html)
-  The Sky      (sky.html)                Missions      (missions.html)
-  Telescope    (/telescope/)   🔒        Launches      (launches.html)
-  Library      (library.html)            Currents      (currents.html)
+  The Record   (/)                       Space Weather (/spaceweather)
+  Observatory  (/observatory/) 🔒        Impacts       (/impacts)
+  The Sky      (/sky)                    Missions      (/missions)
+  Telescope    (/telescope/)   🔒        Launches      (/launches)
+  Library      (/library)                Currents      (/currents)
 ```
 
 ```text
@@ -146,7 +146,7 @@ AstroLAB/
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
-│   ├─ _middleware.js         # 404s root config files (CLAUDE.md, etc.)
+│   ├─ _middleware.js         # www→apex 301 + 404s root config files (CLAUDE.md, etc.)
 │   ├─ lib/private-gate.js    # shared unlock logic for the owner-only pages
 │   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
@@ -195,7 +195,9 @@ hook runs under Git for Windows) and `CLAUDE.md` (working rules). Both are now
 > That trick needs a *directory*. Root-level files (`CLAUDE.md`,
 > `package.json`, `eslint.config.mjs`, `wrangler.toml`, `.gitignore`,
 > `.gitattributes`) are handled by `functions/_middleware.js`, which 404s a
-> deny-list. `_routes.json` keeps that middleware off `/assets/*`, `/brand/*`
+> deny-list. That same middleware 301s `www.astrolaboratory.net` to the apex —
+> Pages' `_redirects` cannot match on hostname, and this Function is already
+> running once per page view. `_routes.json` keeps that middleware off `/assets/*`, `/brand/*`
 > and `/data/*`, so it costs roughly one Function invocation per page view
 > rather than one per asset.
 >
@@ -244,6 +246,18 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `assets/…`). Observatory and Telescope live one level down, where a relative
   path would resolve to `/observatory/assets/…` and 404. This applies to
   `fetch()` calls in their JS too.
+- **Link to other AstroLAB pages without the `.html`** — `/messier`, not
+  `messier.html`. Pages 308s the extensioned form to the clean one, which the
+  sitemap and canonical tags already use, so the old style made Googlebot crawl
+  a redirect on every link; Search Console flagged it as "Page with redirect" in
+  August 2026. Use an absolute path (`/help`) so the link also works from
+  `/observatory/` and `/telescope/`.
+- **A JS-rendered page needs standing prose in the HTML.** Pages whose content
+  arrives by `fetch` served barely 30 words to a crawler, which reads as thin
+  content. `/glossary`, `/messier`, `/launches`, `/missions` and `/sky` each end
+  with a `<section class="page-note">` — a heading and a paragraph or two of real
+  background, styled once by `.page-note` in `astro.css`. Give any new data-driven
+  page the same, and write it for a reader, not a crawler.
 - **`bridge/` and `tools/`** run locally and are *not* part of the deployed
   site (they're listed here for completeness).
 - **Lint before committing JS:** `npm run lint` (config in

@@ -188,6 +188,32 @@ unlock cookie, and a `Disallow:` line would announce that they exist.
 `robots.txt` does disallow `/api/` — crawling it indexes nothing and costs a
 Function invocation plus an upstream request each time.
 
+**Internal links are extensionless, and that is load-bearing.** Pages serves
+`/spaceweather.html` as a 308 to `/spaceweather`, while the sitemap and every
+canonical tag name the clean URL. For months the nav in `astro-shell.js` linked
+to the `.html` form, so Googlebot met a redirect on every link on every page and
+Search Console raised *"Page with redirect"* against both properties (August
+2026). Nav, footer, brand and in-page links all use the clean path now. When
+adding a link to another AstroLAB page, write `/messier`, never `messier.html` —
+the redirect still works for humans, but it costs a crawl hop each time.
+
+**www 301s to the apex** in `functions/_middleware.js`. Both hostnames resolve to
+this Pages project, so every page was previously served twice; the canonicals
+pointed at the apex, so the duplicates were not ranked, but they still consumed
+crawl budget. Pages' `_redirects` cannot match on hostname — domain-level
+redirects are explicitly unsupported — and the root middleware already runs once
+per page view, so the redirect lives there for free. Caveat: `_routes.json`
+excludes the static asset paths, so www copies of `/robots.txt`, `/sitemap.xml`
+and `/assets/*` are not redirected. Both files name apex URLs regardless.
+
+**Pages carry static prose because crawlers see the page before the JavaScript
+does.** `/glossary` served 23 words of real text, `/messier` 34, `/launches` 39 —
+everything else arrived by `fetch`. Google renders JS, but thin first-pass HTML is
+the usual road to *"Crawled – currently not indexed"*. Each of those pages now
+ends with a `.page-note` block (styled once in `astro.css`) carrying a couple of
+paragraphs of genuine background, which lifted them to 130–240 words before any
+script runs. It is real page copy, not crawler bait — write it that way.
+
 **Accessibility.** `astro-shell.js` injects a skip link as the first focusable
 element on every page, targeting `#main` (added to every `<main>`).
 `aria-live` is deliberately narrow: the Space Weather update stamp and alerts
