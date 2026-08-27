@@ -74,3 +74,70 @@ does **not** reliably emulate a narrow mobile viewport — use Playwright's
 **Next up:** nothing queued from this session. The two pre-existing open
 items (real-hardware test of the mount bridge, real-hardware test of the
 phone-capture flow) are still open in `TODO.md`.
+
+## 2026-08-27 — Privacy audit: what leaves the browser, and what the gate missed
+
+Prompted by the open TODO ("is my site collecting any data … can u identify any
+data being sent out"), and modelled on the same pass just done in happening-now.
+
+**The headline: the site collects nothing of its own.** No accounts, no visitor
+cookies, no visitor database, no forms, no `sendBeacon`, no WebSocket, and every
+write route is behind `requireAdmin`. The `/api/*` proxies forward none of the
+visitor's headers or IP upstream, so JPL and In-The-Sky see the Worker, not the
+reader — that is a real privacy feature, not an accident. No Google or Bing
+involvement beyond search-console verification.
+
+Four things were wrong anyway.
+
+1. **The star chart loaded from jsDelivr** — six scripts, a stylesheet and
+   ~1.3 MB of catalogs on every `/sky` visit. Third-party *executable* code, and
+   a per-visitor record handed to a CDN. Now vendored to
+   `assets/vendor/d3-celestial-0.7.35/`. `celestial.js` requests all nine data
+   files unconditionally whatever the config says — that's why all nine are
+   copied. `cdn.jsdelivr.net` is out of the CSP entirely.
+2. **Cloudflare Web Analytics had never once run.** Pages injects the beacon from
+   `static.cloudflareinsights.com`; the CSP didn't list it, so the browser
+   blocked it on every page view since launch. Nothing surfaced the failure —
+   a blocked script is silent — while `privacy.html` told visitors it ran. Both
+   hosts added; `privacy.html` now says outright that the section was wrong.
+3. **Two destinations were undisclosed** — DigitalOcean Spaces (a rocket
+   thumbnail per card on Launches) and `sgo.fi`'s all-sky camera, plus
+   Cloudflare's `/cdn-cgi/` bot-detection script and NEL reporting. All named now.
+4. **The owner-only gate covered the pages and nothing else.** `/observatory/`
+   404'd correctly while `/api/captures` handed any unauthenticated GET the whole
+   manifest and `/media/*` streamed every file. `/capture` and `/admin` were
+   served to anyone. Now four gates share one cookie.
+
+### Things worth remembering
+
+- **A page gate is not a data gate.** Gating `/observatory/` felt done and wasn't;
+  what the page *fetches* needed gating separately. Ask that question every time.
+- `/media/*` was also answering `cache-control: public`, which invites a shared
+  cache to hand an owner-only file to a browser with no cookie. Now `private`.
+- **Uploads keep originals byte for byte** (`admin.js` posts the `File` as-is;
+  only the canvas thumbnail loses metadata), so an original still carries camera
+  EXIF, GPS included. The one image live today has EXIF but no GPS. Fine behind
+  the gate; strip EXIF first if `/media/*` is ever opened up.
+- `wrangler pages dev` would not serve this project at all — even untouched
+  assets 404'd, on both `pages dev .` and `pages dev`. Worked around by
+  exercising the middleware modules directly in Node with synthetic `Request`s,
+  which turned out to be a sharper test anyway: locked/unlocked on all four
+  surfaces, public pages and hidden config files unaffected, `?key=`/`?lock=1`
+  still behaving. Worth revisiting why dev is broken before the next Functions
+  change — losing local Functions testing is a real cost.
+- **I repeated the mistake this file already warns about.** Used
+  `chrome --headless --screenshot --window-size=390,844` for the phone check,
+  which does not honour the viewport meta tag, and reported a "pre-existing 390px
+  overflow" on `/sky` off the back of it. That claim is unverified — treat it as
+  unknown, not as a known bug. What *is* sound is the comparison: local and
+  production rendered pixel-identical under the identical method (259,114 vs
+  259,121 bytes), so the vendoring changed nothing visually. Use Playwright
+  device presets when phone-width behaviour actually matters.
+
+**Next up:** the four commits are on `main` and **not deployed** — production
+still serves the old code, so `/api/captures`, `/media/*`, `/capture` and
+`/admin` are open right now. `wrangler pages deploy . --project-name astrolab
+--branch main` finishes it. After deploying, confirm from a private window that
+all five owner-only paths 404, then confirm in an unlocked window that the
+Observatory gallery still loads its thumbnails — that media-with-cookie path is
+the one thing verified only against the middleware, not end-to-end in a browser.
