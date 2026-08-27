@@ -26,6 +26,18 @@ const HIDDEN = new Set([
   "/.gitignore",
   "/.gitattributes",
   "/_routes.json",
+
+  /* Being in `.gitignore` does NOT keep a file off the site. `wrangler pages
+     deploy .` uploads the working directory and never reads .gitignore, so an
+     ignored file is invisible in the repo and served in production — which is
+     how these two shipped: the list above was built by looking at what git
+     tracks. Both were live and returning 200. TODO.md is the private task list
+     (it also carried a line naming which endpoints were still open), and the
+     workspace file leaks local paths.
+
+     When adding to this list, work from `ls`, not from `git ls-files`. */
+  "/TODO.md",
+  "/AstroLAB.code-workspace",
 ]);
 
 /* Whole trees that arrive with the upload and have no business being served.

@@ -101,6 +101,11 @@ does not gate what the page fetches. The full list is in the header comment of
 - **Everything in the deploy root is public, including dotfiles.** Hide
   local-only paths with a `functions/<dir>/_middleware.js` (returns 404);
   `_redirects` can't 404 an existing file.
+- **`.gitignore` does not keep a file off the site.** `wrangler pages deploy .`
+  uploads the working directory and never reads `.gitignore`, so an ignored file
+  is invisible in the repo *and* served in production. `TODO.md` and
+  `AstroLAB.code-workspace` both shipped this way and were returning 200 until
+  2026-08-27. When auditing what is public, work from `ls`, not `git ls-files`.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.
 - **Session notes live at `docs/NOTES.md`**, not the repo root — `docs/` is 404'd,
   so internal notes stay off the public site. Append there; don't create a new

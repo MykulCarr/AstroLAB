@@ -149,7 +149,9 @@ AstroLAB/
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
-│   ├─ _middleware.js         # www→apex 301, 404s root config files, gates /capture + /admin
+│   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored
+│   │                         #   ones — .gitignore does not stop the deploy), gates
+│   │                         #   /capture + /admin
 │   ├─ lib/private-gate.js    # shared unlock logic (pages, /media/*, /api/captures)
 │   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
