@@ -7,6 +7,10 @@ export async function onRequestGet({ params, env }) {
   const headers = new Headers();
   obj.writeHttpMetadata(headers);
   headers.set("etag", obj.httpEtag);
-  headers.set("cache-control", "public, max-age=31536000, immutable");
+  /* `private`, not `public`: these are owner-only now (see _middleware.js), and
+     a shared cache told it may store them could hand one to a browser that
+     never carried the unlock cookie. The owner's own browser still caches for
+     a year, which is all this needed to do. */
+  headers.set("cache-control", "private, max-age=31536000, immutable");
   return new Response(obj.body, { headers });
 }
