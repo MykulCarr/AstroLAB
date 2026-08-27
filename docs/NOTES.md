@@ -168,3 +168,10 @@ have caught, both worth remembering:
 Verified live after deploy: `/observatory/`, `/telescope/`, `/capture`,
 `/admin`, `/api/captures` all 404 without the cookie; `/TODO.md`,
 `/AstroLAB.code-workspace`, `/CLAUDE.md` all 404; ten public pages all 200.
+
+Edge cache purged and re-verified the same day. Final state on production, with
+no unlock cookie: all four owner-only pages, `/api/captures`, and every
+`/media/*` path (originals and thumbs) return 404; `/TODO.md`,
+`/AstroLAB.code-workspace` and `/CLAUDE.md` return 404; fifteen public pages
+return 200; the star chart loads from `/assets/vendor/`; and `script-src` lists
+only `'self'`, `'unsafe-inline'` and `static.cloudflareinsights.com`.
