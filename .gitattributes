@@ -1,2 +1,7 @@
 # Keep shell hooks LF so they run under Git for Windows' bundled sh.
 tools/hooks/* text eol=lf
+
+# Vendored third-party code is a verbatim copy of an upstream package
+# (see assets/vendor/README.md) — the whole point is that the bytes match, so
+# keep Git's autocrlf away from it or a fresh clone no longer does.
+assets/vendor/** -text
