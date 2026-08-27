@@ -345,7 +345,7 @@
     const geopos = (Number.isFinite(userLat) && Number.isFinite(userLon)) ? [userLat, userLon] : [40, -98];
     Celestial.display({
       container: "celestial-map",
-      datapath: "https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/",
+      datapath: "/assets/vendor/d3-celestial-0.7.35/data/",
       width: 0,
       projection: "stereographic",
       transform: "horizontal",

@@ -10,7 +10,9 @@ const unused = ["warn", { args: "none", varsIgnorePattern: "^_", caughtErrors: "
 const rules = { "no-unused-vars": unused, "no-unreachable": "warn" };
 
 export default [
-  { ignores: ["node_modules/**", "brand/**", "data/**", ".wrangler/**", ".vscode/**", ".claude/**"] },
+  // assets/vendor/** is third-party code copied in verbatim (see
+  // assets/vendor/README.md). Linting it reports on someone else's minifier.
+  { ignores: ["node_modules/**", "brand/**", "data/**", "assets/vendor/**", ".wrangler/**", ".vscode/**", ".claude/**"] },
 
   {
     // Browser scripts — loaded via <script>, written as classic IIFEs.

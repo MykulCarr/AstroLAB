@@ -4,6 +4,13 @@
 # docs/ENGINEERING-SUMMARY.md for the survey. Adding a new third-party script,
 # API, or font WILL be blocked until its host is listed here, which is the point.
 #
+# That cuts both ways, and it did: Pages injects the Cloudflare Web Analytics
+# beacon from static.cloudflareinsights.com into every page, and for months the
+# CSP didn't list it — so the browser blocked it, no analytics were ever
+# collected, and privacy.html described a beacon that never ran. If you turn
+# Web Analytics off in the Pages dashboard, take these two hosts back out and
+# fix privacy.html to match, or the same silent mismatch comes back.
+#
 # Note: `_headers` is applied by the static-asset pipeline. Pages Functions
 # build their own responses, so anything that must hold on /api/* is set in the
 # Function itself, not here.
@@ -15,7 +22,7 @@
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: accelerometer=(), autoplay=(self), camera=(self), display-capture=(), encrypted-media=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://svs.gsfc.nasa.gov; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.helioviewer.org https://api.spaceflightnewsapi.net https://services.swpc.noaa.gov; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://svs.gsfc.nasa.gov; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.helioviewer.org https://api.spaceflightnewsapi.net https://services.swpc.noaa.gov; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Pages defaults to `max-age=0, must-revalidate` for everything outside
 # /assets/*, so data/missions.json — 487 KB, fetched on every Missions view —
@@ -28,6 +35,13 @@
 # Logos, favicons and the share card change only on a brand update.
 /brand/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Vendored third-party libraries — 2.6 MB of d3-celestial for the sky chart,
+# which used to come from jsDelivr. The version is in the path, so a given URL
+# can never change contents and `immutable` is safe: upgrading means a new
+# folder, a new URL, and no stale cache to bust.
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /sitemap.xml
   Cache-Control: public, max-age=3600

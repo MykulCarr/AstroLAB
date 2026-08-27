@@ -1,7 +1,18 @@
-/* Hide-not-secure gate for the owner-only pages (/observatory/, /telescope/).
-   These aren't secret — they're just personal, so they shouldn't be part of the
-   public site or turn up in search results. Anyone without the unlock sees the
-   normal 404, exactly like /docs/*, /bridge/*, and /tools/*.
+/* Hide-not-secure gate for the owner-only surfaces. These aren't secret — they
+   are just personal, so they shouldn't be part of the public site or turn up in
+   search results. Anyone without the unlock sees the normal 404, exactly like
+   /docs/*, /bridge/*, and /tools/*.
+
+   What it covers, and why it has to be all of them: hiding only /observatory/
+   hid the page and nothing else. /api/captures still answered with the whole
+   manifest — every title, date, gear note and media path — and /media/* still
+   streamed each file to anyone who asked. The page was a curtain in front of an
+   open door. The full list is now:
+
+     /observatory/, /telescope/   the pages          (their own _middleware)
+     /capture, /admin             the upload pages   (root _middleware)
+     /api/captures                the manifest       (checked in the route)
+     /media/*                     the files          (its own _middleware)
 
    This is deliberately NOT authentication: the cookie is readable by JS (so
    astro-shell.js can hide the nav links) and the key travels in a URL. It stops
@@ -17,10 +28,14 @@
 const COOKIE = "astrolab_private";
 const MAX_AGE = 60 * 60 * 24 * 365; // a year — you shouldn't have to re-enter it
 
-const isUnlocked = (request) =>
+/** True when the caller carries the unlock cookie. */
+export const isUnlocked = (request) =>
   (request.headers.get("Cookie") || "").split(";").some((c) => c.trim() === `${COOKIE}=1`);
 
-async function notFound(request) {
+/* The real 404 page, byte for byte. A route that answers differently — a bare
+   "Not found", or a JSON error — tells a prober that something is there to
+   find, which is the whole thing this gate is trying to avoid. */
+export async function notFound(request) {
   const res = await fetch(new URL("/404.html", request.url));
   return new Response(res.body, {
     status: 404,

@@ -30,6 +30,68 @@ fixing the doc is part of "done," not optional follow-up. A weekly scheduled
 audit (`.claude/scheduled_tasks`) is a safety net, **not** a substitute for
 updating docs as you go.
 
+## Privacy posture — what leaves a visitor's browser
+
+Audited 2026-08-27. The site collects **nothing** about visitors of its own: no
+accounts, no visitor cookies, no visitor database, no tracking script of its
+own, no forms, no `sendBeacon`, no WebSocket. Every write route is behind
+`requireAdmin`. Keep it that way — three rules follow from the audit.
+
+- **Never point client code at a third-party asset host.** It is not the obvious
+  trackers that leak, it is the convenient ones. The sky chart used to pull six
+  scripts, a stylesheet and ~1.3 MB of catalogs from `cdn.jsdelivr.net`, which
+  handed a CDN a record of every visit to `/sky` — and executable code on the
+  page, so also a supply-chain risk. It is now in `assets/vendor/`. Fonts,
+  icons, embeds and image CDNs are all the same trap: vendor them or proxy them.
+- **Prefer the Function as a shield.** `/api/{launches,neo,sbdb,fireball,ical}`
+  forward **none** of the visitor's headers or IP upstream, so JPL and
+  In-The-Sky see the Worker rather than the reader. That is a real privacy
+  feature — don't "fix" it by passing headers through.
+- **The CSP is load-bearing, in both directions.** It is derived from what the
+  site actually loads, so a new host is blocked until listed — which is the
+  point, and also how Cloudflare Web Analytics sat silently blocked for months
+  while `privacy.html` claimed it ran. Adding a host and updating `privacy.html`
+  are one change, never two.
+
+What still legitimately leaves the browser, and why:
+
+| Destination | Carries | Why |
+| --- | --- | --- |
+| Cloudflare | edge logs (IP/UA/URL), NEL error reports, the `/cdn-cgi/` bot-detection script, the Web Analytics beacon | hosting + cookieless analytics |
+| `api.spaceflightnewsapi.net` | IP + referrer | headlines, on **every home page view** |
+| `api.open-meteo.com`, `geocoding-api.open-meteo.com` | **precise lat/lon** | observing conditions and place lookup — the only third party that gets a location |
+| `services.swpc.noaa.gov` | IP + referrer | space-weather readings and the auroral-oval images |
+| `api.helioviewer.org` | IP + referrer | 16 solar frames per filter on Space Weather |
+| `www.sgo.fi` | IP + referrer | the Sodankylä all-sky frame |
+| `svs.gsfc.nasa.gov` | IP + referrer | Artemis II still + mp4 on Missions |
+| `thespacedevs-prod.nyc3.digitaloceanspaces.com` | IP + referrer | one rocket thumbnail per card on Launches |
+
+Every one of those is named in `privacy.html`. If you add a destination, add it
+there too — that page is part of the change, not follow-up.
+
+**Uploads keep originals byte for byte.** `assets/admin.js` posts the `File`
+as-is; only the thumbnail goes through a canvas, which is what strips metadata.
+So an original in R2 still carries whatever EXIF the camera wrote, GPS included.
+That is why `/media/*` is gated (see below) — if you ever un-gate it, strip EXIF
+first.
+
+**Two things deliberately not done**, so they don't get re-proposed as ideas:
+
+- *Proxying the launch thumbnails* through a Function like the rest. DigitalOcean
+  Spaces is The Space Devs' image host, not an ad network, and a proxy would put
+  every thumbnail on the Functions free tier. Disclosure was judged proportionate.
+  Revisit only if the volume or the host changes.
+- *Removing `'unsafe-inline'`* from `script-src`. Two pages carry ~10 KB of
+  inline `<script>` and there are 36 inline `style=` attributes; hashes would
+  break on every edit. See docs/ENGINEERING-SUMMARY.md.
+
+### The owner-only surface is four gates, not one
+
+`/observatory/` and `/telescope/` 404'd correctly while `/api/captures` served
+the entire manifest to anyone and `/media/*` streamed every file. Gating a page
+does not gate what the page fetches. The full list is in the header comment of
+`functions/lib/private-gate.js` — read it before adding anything to that surface.
+
 ## Other standing rules
 
 - **Lint before committing JS:** `npm run lint`. No `node_modules` in the repo —

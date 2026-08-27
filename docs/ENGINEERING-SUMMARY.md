@@ -43,7 +43,7 @@
 | **Launches** | `assets/launches.js` | `/api/launches` → R2 cache | Two scopes (upcoming/recent), chunked rendering, client-side sort/filter. Never calls LL2 directly (see caching below). |
 | **Currents** | `assets/currents.js` | bundled `STUDIES` list | Curated research programs; filter chips by theme + status (active/commish/building). |
 | **Observatory** | `assets/observatory.js` | `/api/captures`, `/media/*` | Reads the manifest, streams media from R2; lightbox gallery. |
-| **The Sky** | `assets/sky.js` | d3-celestial (CDN) | Interactive all-sky map; geolocation via `functions/lib/cities.js`. |
+| **The Sky** | `assets/sky.js` | d3-celestial (self-hosted) | Interactive all-sky map; geolocation via `functions/lib/cities.js`. |
 | **Telescope** | `assets/telescope.js` | local **bridge** (`bridge/astrolab-bridge.js`) | Talks to a Node program on the owner's machine that drives the mount over TCP using the **Celestron AUX packet protocol** (what CPWI/SkyPortal speak — the WiFi module does *not* answer the ASCII hand-controller protocol; verified on real hardware). The bridge does the sky math itself (RA/Dec ⇄ Alt/Az from site + clock), one-point sync alignment via software offsets, and a 3-second software tracking loop (slow-goto nudges). It **auto-discovers the mount** on the LAN (subnet scan + AUX version query on port 2000; last-known IP and site cached in tmp); `MOUNT_HOST` pins a specific IP / `1.2.3.4` for AP mode. Gotcha: the mount accepts one controller at a time — so the page's Connect/Disconnect toggle (`/connect`, `/disconnect`) releases/retakes the mount without stopping the bridge (page reloads poll only, so they don't steal a released mount back). A top-bar badge polls reachability. |
 | **Library** | static + `thismonth/messier/glossary.js` | `data/*.json` | This Month → events JSON; Messier → `messier.json`; Glossary → `glossary.json`. |
 
@@ -157,7 +157,7 @@ CSP, HSTS, `Permissions-Policy`, `Referrer-Policy`, `nosniff`, and
 actually loads, not guessed — adding a new third-party script, API, or media
 host will be blocked until it is listed.
 
-Three things to know before editing it:
+Four things to know before editing it:
 
 - `script-src` and `style-src` carry `'unsafe-inline'`. Two pages
   (`index.html`, `eyepiece-tool.html`) have ~10 KB inline `<script>` blocks and
@@ -166,6 +166,14 @@ Three things to know before editing it:
 - `media-src` must list `https://svs.gsfc.nasa.gov` — the Artemis II mission
   video on the Missions page streams from NASA SVS via `<source src>`. A first
   draft omitted it and would have shipped that video broken.
+- **`script-src` must list `https://static.cloudflareinsights.com`, and
+  `connect-src` `https://cloudflareinsights.com`.** Pages injects the Cloudflare
+  Web Analytics beacon into every page from that host. The CSP did not list it
+  from launch until 2026-08-27, so the browser blocked it on every page view:
+  no analytics were ever collected, nothing surfaced the failure, and
+  `privacy.html` described a beacon that never ran. If Web Analytics is ever
+  switched off in the Pages dashboard, remove both hosts *and* fix
+  `privacy.html` in the same change — the mismatch is invisible otherwise.
 - `_headers` is applied by the static-asset pipeline. Pages Functions build
   their own responses, so anything that must hold on `/api/*` belongs in the
   Function.
@@ -239,12 +247,28 @@ the enrichment runs at most once per hour per edge instead of per request. The
 cache surface is bounded at 50 limits × 10 sorts, so the query string can't be
 varied to force endless misses.
 
-## Owner-only pages (hide, not secure)
+## Owner-only surface (hide, not secure)
 
-Observatory (a personal journal) and Telescope (drives real hardware) are not part
-of the public site. Both live in their own directory so the existing
-`_middleware.js` pattern can gate them; the shared logic is in
-[`functions/lib/private-gate.js`](../functions/lib/private-gate.js).
+Observatory (a personal journal), Telescope (drives real hardware) and the two
+upload pages are not part of the public site. The shared logic is in
+[`functions/lib/private-gate.js`](../functions/lib/private-gate.js), applied at
+four places:
+
+| Surface | Gated by |
+| ------- | -------- |
+| `/observatory/`, `/telescope/` | their own `_middleware.js` (directory pattern) |
+| `/capture`, `/admin` | `functions/_middleware.js` — they sit at the root, where the directory pattern can't reach; matched after stripping `.html` and a trailing slash |
+| `/api/captures` | `isUnlocked()` checked in the route |
+| `/media/*` | `functions/media/_middleware.js` |
+
+**It has to be all of them.** Until 2026-08-27 only the two pages were gated,
+which hid the curtain and not the door: `/api/captures` answered any
+unauthenticated GET with the entire manifest — every title, target, gear note,
+date and media path — and `/media/*` streamed each file to anyone holding one of
+those paths. Uploads also keep originals byte for byte (`assets/admin.js` posts
+the `File` as-is; only the canvas-generated thumbnail loses metadata), so an
+original still carries whatever EXIF the camera wrote, GPS included. Fine behind
+the gate; not fine in front of it.
 
 | Request | Result |
 | ------- | ------ |

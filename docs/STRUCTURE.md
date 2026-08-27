@@ -74,15 +74,15 @@ Page-specific files:
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
-| The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js) | [sky.css](assets/sky.css) | d3-celestial (CDN) |
+| The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
 | Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
 | Library | [library.html](library.html) | *(shell only)* | [library.css](assets/library.css) | — |
 | · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js) | library.css | `data/astronomy-events.json` |
 | · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js) | library.css | `data/messier.json` |
 | · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js) | library.css | `data/glossary.json` |
 | · Guides | [guides.html](guides.html) | *(static)* | library.css | — |
-| Capture (admin) | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
-| Admin | [admin.html](admin.html) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/delete APIs |
+| Capture 🔒 | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
+| Admin 🔒 | [admin.html](admin.html) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/delete APIs |
 | Help / Sources / Privacy / Terms | `help/sources/privacy/terms.html` | *(static)* | library.css | — |
 | 404 | [404.html](404.html) | *(static)* | — | — |
 | Eyepiece Tool | [eyepiece-tool.html](eyepiece-tool.html) | *(self-contained)* | — | — |
@@ -121,7 +121,9 @@ AstroLAB/
 │   ├─ astro-shell.js         # ← shared: topbar, nav, footer (every page)
 │   ├─ astro-expand.js        # ← shared: "pop out" overlay for maps/graphics
 │   ├─ astro.css              # ← shared: shell layout + brand theme vars
-│   └─ <page>.{js,css}        # per-page modules
+│   ├─ <page>.{js,css}        # per-page modules
+│   └─ vendor/                # third-party code copied in, served first-party
+│       └─ d3-celestial-0.7.35/  # star chart lib + 9 data files (was jsDelivr)
 │
 ├─ brand/                     # logo kit: favicons, app icons, wordmark, logos
 │
@@ -143,11 +145,12 @@ AstroLAB/
 │   │   ├─ upload.js update.js delete.js storage.js   # admin (passphrase)
 │   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
 │   ├─ media/[[path]].js      # streams Observatory media from R2
+│   ├─ media/_middleware.js   # gates /media/* behind the unlock cookie
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
-│   ├─ _middleware.js         # www→apex 301 + 404s root config files (CLAUDE.md, etc.)
-│   ├─ lib/private-gate.js    # shared unlock logic for the owner-only pages
+│   ├─ _middleware.js         # www→apex 301, 404s root config files, gates /capture + /admin
+│   ├─ lib/private-gate.js    # shared unlock logic (pages, /media/*, /api/captures)
 │   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
 │   └─ {docs,bridge,tools}/_middleware.js  # 404 these subtrees (hide from public)
@@ -223,11 +226,16 @@ hook runs under Git for Windows) and `CLAUDE.md` (working rules). Both are now
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
 | `/api/ical` | GET | — | Annual celestial-event calendar proxy |
-| `/api/captures` | GET | — | Observatory media manifest |
-| `/media/*` | GET | — | Stream a media object from R2 |
+| `/api/captures` | GET | `PRIVATE_KEY` cookie | Observatory media manifest |
+| `/media/*` | GET | `PRIVATE_KEY` cookie | Stream a media object from R2 |
 | `/api/upload` `/api/update` `/api/delete` `/api/storage` | POST/GET | passphrase | Observatory admin |
 | `/api/mpu-create` `/api/mpu-part` `/api/mpu-complete` | POST/PUT | passphrase | Large-file multipart upload |
-| `/observatory/` `/telescope/` | GET | `PRIVATE_KEY` cookie | Owner-only pages — 404 unless unlocked |
+| `/observatory/` `/telescope/` `/capture` `/admin` | GET | `PRIVATE_KEY` cookie | Owner-only pages — 404 unless unlocked |
+
+The whole owner-only surface sits behind one cookie: the four pages, the
+manifest, and the media files. Gating only the pages left `/api/captures`
+listing every capture and `/media/*` serving every file to anyone who asked —
+see the header comment in `functions/lib/private-gate.js`.
 
 **Bindings:** `MEDIA` (R2 bucket `astrolab`). Secrets are set in the Pages
 dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,

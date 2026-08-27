@@ -45,11 +45,13 @@ of the owner's own astrophotography.
 | **Telescope** 🔒 | A control console that talks to the owner's physical mount (via a small program running on their own computer). |
 | **Library** | Reference hub → This Month (calendar), Messier catalog, Glossary, Guides. |
 
-🔒 **Observatory and Telescope are owner-only.** They don't appear in the
-navigation and return a normal "page not found" for anyone else. The owner
-unlocks them once per device by visiting the page with a key in the URL, which
-remembers the choice for a year. This hides them from visitors and search
-engines; it is not a security boundary, so nothing sensitive should go there.
+🔒 **Observatory and Telescope are owner-only**, along with the two pages used
+to upload to them. They don't appear in the navigation and return a normal
+"page not found" for anyone else. The owner unlocks them once per device by
+visiting the page with a key in the URL, which remembers the choice for a year.
+The lock covers the captured photos and videos themselves, not just the pages
+that show them. This hides everything from visitors and search engines; it is
+not a security boundary, so nothing sensitive should go there.
 
 The main maps and live imagery — the near-Earth-object orbit map, the solar
 disk viewer, the aurora polar maps, and The Sky's star chart — can each be

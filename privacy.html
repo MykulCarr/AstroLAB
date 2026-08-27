@@ -34,7 +34,7 @@
   <main id="main" tabindex="-1" class="wrap">
     <section class="page-title">
       <h1>Privacy Policy</h1>
-      <div class="sub">Last updated: August 17, 2026</div>
+      <div class="sub">Last updated: August 27, 2026</div>
     </section>
 
     <section class="card legal">
@@ -47,17 +47,20 @@
 
       <h2>Hosting</h2>
       <p>The site is hosted on <b>Cloudflare Pages</b>. As with any website, Cloudflare processes requests on our behalf and records standard technical information — including your IP address, user agent, and the URL requested — in its edge logs for delivery, caching, and abuse prevention. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.</p>
+      <p>Two Cloudflare pieces run in your browser as part of that hosting: a bot-detection script loaded from this domain on every page, and network error reporting, which tells Cloudflare when a request to this site failed. Neither is under our control and neither is used to build a profile of you.</p>
 
       <h2>Data Sent To Third Parties</h2>
       <p>Most live data is fetched by your browser directly from the provider, which means <b>your IP address and request metadata are visible to that provider</b>, exactly as if you had visited their site. Depending on which pages you open, that can include:</p>
-      <p>NOAA Space Weather Prediction Center · Helioviewer · the Spaceflight News API · NASA · Open-Meteo · jsDelivr (which serves the star-chart library, so it sees every visit to the sky chart) · and the other sources listed on the <a href="/sources">Data Sources</a> page.</p>
-      <p><b>Open-Meteo receives your approximate or precise coordinates</b> when you request local observing conditions, because that is what the forecast is calculated from.</p>
+      <p>NOAA Space Weather Prediction Center (space-weather readings and the auroral-oval images) · Helioviewer (solar imagery) · the Spaceflight News API (headlines on the home page) · NASA (imagery and video on the Missions page) · Open-Meteo (observing conditions and place lookup) · Sodankyl&auml; Geophysical Observatory in Finland (the all-sky camera frame on the Space Weather page) · DigitalOcean Spaces (which hosts the rocket photos on the Launches page for The Space Devs) · and the other sources listed on the <a href="/sources">Data Sources</a> page.</p>
+      <p><b>Open-Meteo receives your approximate or precise coordinates</b> when you request local observing conditions, because that is what the forecast is calculated from. No other third party on that list receives your location.</p>
+      <p>The star chart is the one place this used to be worse: its library and catalogs came from a public CDN, so that CDN saw every visit to the sky chart. They are now served from this site instead.</p>
 
       <h2>Feed Proxies</h2>
       <p>Some feeds are fetched server-side instead, through small Cloudflare Functions on this site, either because the provider doesn't allow direct browser requests or to cache the result. These cover launches, near-Earth objects and their orbits, fireball events, and the astronomical calendar. When a request goes through a proxy, the upstream provider sees our server rather than you — but the request still passes through Cloudflare's logs as described above.</p>
 
       <h2>Analytics</h2>
       <p>This site uses <b>Cloudflare Web Analytics</b>, which is cookieless and does not fingerprint or track individuals across sites. It reports aggregate figures such as page views and referrers so we know which pages are used and whether anything is broken. There are no advertising cookies, no behavioural profiling, and nothing is sold or shared with advertisers.</p>
+      <p>In the interest of being straight about it: from launch until August 27, 2026 this section was wrong in our favour. The site's own security policy blocked the analytics script, so no page views were ever recorded, while this page said they were. The policy has been corrected and the measurement now runs as described.</p>
 
       <h2>Device Location (GPS)</h2>
       <p>The site never requests your device's GPS position automatically. Location access happens only when you explicitly choose it for the sky chart or observing conditions, and only after you grant permission in your browser. You may deny or revoke that permission at any time. Searching for a place by name makes no GPS request. Your position is used to compute what's overhead and, for weather, is sent to Open-Meteo as described above; it is not stored on our servers.</p>
