@@ -261,6 +261,15 @@ four places:
 | `/api/captures` | `isUnlocked()` checked in the route |
 | `/media/*` | `functions/media/_middleware.js` |
 
+**Gating a route does not evict what the edge already cached.** `/media/*` used
+to answer `cache-control: public, max-age=31536000, immutable`, so Cloudflare
+held those objects at the edge for a year. After the gate shipped, a
+cache-busted request 404'd correctly while the bare URL still returned the
+cached image — `cf-cache-status: HIT`, `Age:` climbing. The header is now
+`private`, which stops *new* responses being shared, but existing entries have
+to be purged by hand (Cloudflare dashboard → Caching → Purge Cache). **Any time
+a public route becomes private, purge it in the same sitting.**
+
 **It has to be all of them.** Until 2026-08-27 only the two pages were gated,
 which hid the curtain and not the door: `/api/captures` answered any
 unauthenticated GET with the entire manifest — every title, target, gear note,

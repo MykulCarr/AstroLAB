@@ -85,6 +85,12 @@ first.
   inline `<script>` and there are 36 inline `style=` attributes; hashes would
   break on every edit. See docs/ENGINEERING-SUMMARY.md.
 
+**Making a public route private is two steps, not one.** Changing the route only
+changes future responses; Cloudflare still serves whatever it cached under the
+old headers. `/media/*` demonstrated it live — gated, and still returning the
+image from edge cache. Purge in the same sitting, then re-check with the bare
+URL, not a cache-busted one.
+
 ### The owner-only surface is four gates, not one
 
 `/observatory/` and `/telescope/` 404'd correctly while `/api/captures` served

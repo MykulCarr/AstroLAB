@@ -141,3 +141,30 @@ still serves the old code, so `/api/captures`, `/media/*`, `/capture` and
 all five owner-only paths 404, then confirm in an unlocked window that the
 Observatory gallery still loads its thumbnails — that media-with-cookie path is
 the one thing verified only against the middleware, not end-to-end in a browser.
+
+### Deploy, same day — two things the deploy itself turned up
+
+Deployed at last. Two problems surfaced that the local verification could not
+have caught, both worth remembering:
+
+1. **`TODO.md` and `AstroLAB.code-workspace` were live on the public site**,
+   returning 200. Both are in `.gitignore`, and `wrangler pages deploy .` never
+   reads `.gitignore` — it uploads the working directory. So they were invisible
+   in the repo *and* served in production, and the `HIDDEN` list in
+   `functions/_middleware.js` missed them precisely because that list was built
+   from what git tracks. Caught in the pre-deploy check, which mattered: the
+   TODO line added an hour earlier named exactly which owner-only endpoints were
+   still open, and would have gone public in the deploy meant to close them.
+   **Audit what is public with `ls`, not `git ls-files`.**
+2. **The gate shipped, and `/media/*` kept serving anyway.** The old response
+   carried `cache-control: public, max-age=31536000, immutable`, so Cloudflare
+   had the objects at the edge for a year. A cache-busted request 404'd while
+   the bare URL returned `cf-cache-status: HIT`. Only one URL is affected —
+   `/media/neo-tokyo-2020-01-01-sy9h9.jpg`, warmed by my own EXIF check earlier
+   in the session; the other five media paths were never requested and 404
+   cleanly. Needs a manual purge (dashboard → Caching → Purge Cache); no API
+   token on this machine. **Turning a public route private is two steps.**
+
+Verified live after deploy: `/observatory/`, `/telescope/`, `/capture`,
+`/admin`, `/api/captures` all 404 without the cookie; `/TODO.md`,
+`/AstroLAB.code-workspace`, `/CLAUDE.md` all 404; ten public pages all 200.
