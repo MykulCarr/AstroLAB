@@ -577,6 +577,20 @@
       if (suggestionsList) { suggestionsList.style.display = "none"; suggestionsList.innerHTML = ""; }
     }
 
+    // animate's "zoom" param is a RELATIVE factor — it runs the same internal
+    // function zoomBy() does — not an absolute level. Multiplying the current
+    // zoom by the target's factor therefore compounded: sitting at 2.0x, M31's
+    // 2.5 asked for 5, was applied as another ×5, and hit the 8x ceiling, so a
+    // few jumps in a row pinned the map at maximum magnification. Zeroing the
+    // zoom first makes the factor absolute, so a target always arrives at the
+    // same magnification however you got there.
+    //
+    // Order and durations are d3-celestial's own sequence for constellation
+    // jumps: reset, centre, zoom, every step duration 0. Centre in the middle
+    // means the map pans at 1x and only zooms once it arrives, which reads far
+    // better than zooming into the sky you're leaving. duration only *delays*
+    // the next step — it can't shorten the underlying transition — so 0 lets
+    // the steps chain as soon as each finishes. The whole flight takes ~5s.
     function jumpToObject(target) {
       if (!target || !window.Celestial) return;
       try {
@@ -585,18 +599,21 @@
         const currentZoom = Celestial.zoomBy();
         const baseZoom = Number.isFinite(currentZoom) && currentZoom > 0 ? currentZoom : 1;
         const zoomFactor = Number.isFinite(target.zoomFactor) && target.zoomFactor > 0 ? target.zoomFactor : 1.5;
-        const targetZoom = Math.min(baseZoom * zoomFactor, 10);
+        const flyTo = (center) => Celestial.animate([
+          { param: "zoom", value: 1 / baseZoom, duration: 0 },
+          { param: "center", value: center, duration: 0 },
+          { param: "zoom", value: Math.min(zoomFactor, 10), duration: 0 },
+        ], false);
         if (target.planetId) {
           const timeInput = $("#time")?.value;
           const now = timeInput ? new Date(timeInput) : new Date();
           const planet = Celestial.getPlanet(target.planetId, now);
           if (planet?.ephemeris?.pos) {
             const center = planet.ephemeris.pos;
-            const safeCenter2 = center.length === 2 ? [center[0], center[1], 0] : center;
-            Celestial.animate([{ param: "center", value: safeCenter2, duration: 700 }, { param: "zoom", value: targetZoom, duration: 700 }], false);
+            flyTo(center.length === 2 ? [center[0], center[1], 0] : center);
           }
         } else if (safeCenter) {
-          Celestial.animate([{ param: "center", value: safeCenter, duration: 700 }, { param: "zoom", value: targetZoom, duration: 700 }], false);
+          flyTo(safeCenter);
         }
       } catch (err) { console.error("Jump error:", err); }
     }
@@ -660,18 +677,28 @@
         try {
           const lat = Number.isFinite(userLat) ? userLat : 40;
           const lon = Number.isFinite(userLon) ? userLon : -98;
-          if (typeof Celestial.apply === "function") {
-            Celestial.apply({ follow: "zenith", location: true, geopos: [lat, lon] });
-          } else if (typeof Celestial.location === "function") {
-            Celestial.location([lat, lon]);
+          const recentre = () => {
+            if (typeof Celestial.apply === "function") {
+              Celestial.apply({ follow: "zenith", location: true, geopos: [lat, lon] });
+            } else if (typeof Celestial.location === "function") {
+              Celestial.location([lat, lon]);
+            }
+            applySkyDateFromInput();
+            if (typeof Celestial.redraw === "function") Celestial.redraw();
+          };
+          // Celestial.date() and redraw() cancel a zoom transition still in
+          // flight, so resetting the zoom next to the recentre silently did
+          // nothing at all: Home put you back over your head but left you at
+          // whatever magnification the last jump set, with only the slider to
+          // get out of it. Reset the zoom first and hang the recentre off
+          // animate()'s own step callback, so the redraw can't land until the
+          // zoom has finished.
+          const cur = typeof Celestial.zoomBy === "function" ? Celestial.zoomBy() : 1;
+          if (Number.isFinite(cur) && cur > 0 && Math.abs(cur - 1) > 0.01) {
+            Celestial.animate([{ param: "zoom", value: 1 / cur, duration: 0, callback: recentre }], false);
+          } else {
+            recentre();
           }
-          // reset zoom back to 1x
-          if (typeof Celestial.zoomBy === "function") {
-            const cur = Celestial.zoomBy();
-            if (Number.isFinite(cur) && cur > 0 && Math.abs(cur - 1) > 0.01) Celestial.zoomBy(1 / cur);
-          }
-          applySkyDateFromInput();
-          if (typeof Celestial.redraw === "function") Celestial.redraw();
           if (zoomSlider) { zoomSlider.value = "1.0"; if (zoomLabel) zoomLabel.textContent = "1.0x"; }
         } catch (err) { console.error("Recenter error:", err); }
       });

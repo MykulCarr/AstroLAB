@@ -153,6 +153,14 @@
 .skySearchInput { flex: 1; box-sizing: border-box; }
 
 .sky-stage { padding: 0 16px; }
+/* On a phone the map was boxed in by .wrap's 20px and the stage's own 16px —
+   316px of sky inside a 390px screen. The stage holds nothing but the map, so
+   dropping its padding lets the chart run to the panel's inner edge: 348px,
+   a tenth wider and about a fifth more sky by area. The hint and the go-to
+   panel sit outside .sky-stage and keep their gutters. */
+@media (max-width: 640px) {
+  .sky-stage { padding: 0; }
+}
 .sky-mapcol { width: 100%; max-width: 720px; margin: 0 auto; }
 .sky-mapcol .skyMapShell { margin: 0 auto; }
 
