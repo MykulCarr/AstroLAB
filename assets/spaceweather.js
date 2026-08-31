@@ -12,7 +12,8 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const SWPC = "https://services.swpc.noaa.gov";
-  const REFRESH_MS = 5 * 60 * 1000;
+  const REFRESH_MS = 5 * 60 * 1000;     // live panels: scales, sun, cycle, alerts
+  const NEO_MS = 30 * 60 * 1000;        // close approaches span 7 days — no rush
 
   async function getJSON(url) {
     const r = await fetch(url, { cache: "no-store" });
@@ -1301,13 +1302,39 @@
     $("#swUpdated").innerHTML = `<span class="dot"></span>Updated ${esc(new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))} · auto-refreshes every 5 min`;
   }
 
-  function refreshAll() {
+  /* Both timers no-op while the tab is in the background. A background
+     `setInterval` is throttled by the browser, not stopped, so without this a
+     tab left open all day kept pulling 16 Helioviewer frames every 5 minutes —
+     load that scaled with open tabs rather than with readers.
+
+     The timestamps are what make the pause invisible, and they cover the two
+     cases a bare visibility check gets wrong. A page opened in a background tab
+     (ctrl-click, restored session) starts hidden, so nothing loads until it is
+     first revealed — `last*` of 0 reads as infinitely stale and both panels
+     fill on arrival. And returning to a tab only refetches what has actually
+     expired, so alt-tabbing repeatedly can't hammer the upstream APIs. */
+  const visible = () => document.visibilityState === "visible";
+  let lastLive = 0, lastNeo = 0;
+
+  function refreshLive() {
+    if (!visible()) return;
+    lastLive = Date.now();
     loadScales();
     loadSun();      // also triggers aurora
     loadSolarCycle();
     loadAlerts();
-    loadNeo();
     stamp();
+  }
+
+  function refreshNeo() {
+    if (!visible()) return;
+    lastNeo = Date.now();
+    loadNeo();
+  }
+
+  function refreshAll() {
+    refreshLive();
+    refreshNeo();
   }
 
   const rangeEl = $("#swNeoRange");
@@ -1321,5 +1348,11 @@
   }
 
   refreshAll();
-  setInterval(refreshAll, REFRESH_MS);
+  setInterval(refreshLive, REFRESH_MS);
+  setInterval(refreshNeo, NEO_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (!visible()) return;
+    if (Date.now() - lastLive >= REFRESH_MS) refreshLive();
+    if (Date.now() - lastNeo >= NEO_MS) refreshNeo();
+  });
 })();

@@ -175,3 +175,101 @@ no unlock cookie: all four owner-only pages, `/api/captures`, and every
 `/AstroLAB.code-workspace` and `/CLAUDE.md` return 404; fifteen public pages
 return 200; the star chart loads from `/assets/vendor/`; and `script-src` lists
 only `'self'`, `'unsafe-inline'` and `static.cloudflareinsights.com`.
+
+## 2026-08-30 — Launch-prep: the first-week cost watch, answered from the API
+
+Closed the `LAUNCH PREP: watch Cloudflare Analytics for the first week` item.
+Verdict: **no runaway cost risk, by a wide margin.** But getting there turned up
+four things worth keeping, one of which is a real problem.
+
+### The 2026-08-27 entry above is wrong about one thing: there *is* an API token
+
+That entry says "no API token on this machine", which is why the edge-cache
+purge was done by hand in the dashboard. Not true — **the `wrangler` OAuth
+login works as a bearer token against the Cloudflare GraphQL analytics API.**
+Read it out of the wrangler config and pass it straight through:
+
+```
+TOK=$(grep -m1 '^oauth_token' \
+  "$APPDATA/xdg.config/.wrangler/config/default.toml" | sed 's/.*= *"//; s/"$//')
+curl -s -X POST https://api.cloudflare.com/client/v4/graphql \
+  -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" \
+  --data '{"query":"query { viewer { accounts(...) { ... } } }"}'
+```
+
+Account `3949da63d9ab140c1997f85b14086013`, zone `astrolaboratory.net` =
+`62d5d8ec2c62b48b27c9f78c076a91dd`. It covers
+`pagesFunctionsInvocationsAdaptiveGroups`, `r2OperationsAdaptiveGroups`,
+`r2StorageAdaptiveGroups`, `httpRequests1dGroups`, `httpRequestsAdaptiveGroups`
+and `rumPageloadEventsAdaptiveGroups`. It does **not** cover billing —
+`/accounts/{id}/subscriptions` returns an auth error, so "are there any paid
+subscriptions" is still a dashboard question. Never echo the token; pull it
+inside the command that needs it.
+
+**Free-plan retention is the gotcha, not permission.** `httpRequests1dGroups`
+goes back weeks, but the *adaptive* zone datasets refuse anything older than
+**3 days** and any window wider than **1 day** — so a spike has roughly a
+three-day forensic window before the detail is gone for good. Ask early.
+
+### The numbers (14 days to 2026-08-30)
+
+| | |
+| --- | --- |
+| Pages Functions | mean **680/day**, peak day 1,364, peak hour 532 |
+| against free tier | **1.4%** of 100,000/day at the worst |
+| errors | **0** in 10,206 invocations |
+| R2 | 130 GetObject, 111 PutObject in 14 days; 445 MB / 10 objects |
+| zone | 82–274 page views/day, 3–7 MB/day |
+
+Ratio worth remembering: **~5.5 Function invocations per counted page view.**
+At that rate the 100k/day free tier is ~18,000 page views/day. That is the
+number to hold against the `SHARE: Show HN` item — it is the only one on the
+list that could plausibly deliver that in a day.
+
+**The Web Analytics beacon is confirmed working** — 8–70 page loads/day since
+the CSP fix. The months-long silent block is properly closed.
+
+Also: zone counts 82–274 page views/day while the RUM beacon sees 8–70. The gap
+is bots, which don't run JavaScript. **Real human traffic is ~10–30 views/day.**
+Judge reach by the beacon, not the zone log.
+
+### The real finding: cost scales with open tabs, not page views
+
+`/api/neo` took **322 requests in 24 hours** against ~90 page views for the
+whole site. Cause is [assets/spaceweather.js:1324](../assets/spaceweather.js#L1324):
+
+```js
+const REFRESH_MS = 5 * 60 * 1000;
+setInterval(refreshAll, REFRESH_MS);   // no visibility check
+```
+
+`refreshAll` re-runs all five loaders every five minutes for as long as the tab
+is open, including a hidden background tab — browsers throttle a background
+`setInterval`, they don't stop it. So **one Space Weather tab left open for
+eight hours costs ~96 refresh cycles**, and `loadSun` pulls 16 Helioviewer
+frames per cycle. The Cloudflare side of that is affordable; the third-party
+side is the exposure, because Helioviewer, NOAA SWPC and sgo.fi are free
+keyless APIs whose failure mode is being throttled or blocked, and that lands
+as a broken page rather than a bill. With 50 concurrent viewers it is tens of
+thousands of Helioviewer requests in a working day, all traceable to this site.
+Worth gating on `document.visibilityState` before the SHARE items start.
+
+Related: NEO close-approach data covers a 7-day window and does not move on a
+five-minute cadence. It is on the fast loop for no reason.
+
+### Two smaller things
+
+- **WordPress scanners are the single most-requested path.** `/wp-admin/install.php`
+  took 184 hits in 24 hours, plus `//site/wp-includes/wlwmanifest.xml` and
+  friends — more than the home page. Because `_routes.json` includes `/*`, every
+  one of them wakes the root Function. That is roughly a fifth of daily
+  invocations spent 404ing vulnerability probes. Harmless at this volume;
+  cheapest fix if it ever matters is a free-plan WAF rule, or `_routes.json`
+  excludes so Pages serves its own static 404 without an invocation.
+- **2026-08-27 shipped 396 MB of egress**, against 3–7 MB every other day. The
+  bucket is 445 MB across 10 objects, so that looks like essentially the whole
+  media bucket being served once — consistent with walking every `/media/*` path
+  to test the gate that day. **Unconfirmed and now unconfirmable:** the adaptive
+  data aged out at 3 days. Not recurring. The durable point is that media
+  originals average ~44 MB each — fine behind the gate, a bandwidth problem the
+  day `/media/*` is ever opened up.

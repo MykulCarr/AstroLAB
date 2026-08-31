@@ -37,7 +37,7 @@
 | Feature | Client | Server / data | Notes |
 | ------- | ------ | ------------- | ----- |
 | **The Record** | inline JS in `index.html` | Spaceflight News API (headlines), `/api/ical` (calendar), `data/astronomy-events.json` | Calendar proxied to dodge CORS; events JSON is a static fallback dataset. |
-| **Space Weather** | `assets/spaceweather.js` | NOAA SWPC (indices/flares), Helioviewer `takeScreenshot` (solar disk + 16-frame time-lapse), NOAA OVATION (aurora ovals), Sodankylä all-sky still, `/api/neo` + `/api/sbdb` (near-Earth objects) | Solar disk is drag-rotatable; aurora shows N+S polar ovals plus 3 Arctic cams. The **near-Earth-object alerts** panel draws a top-down orbit map: geometry is re-rendered on a fixed viewBox under a `{z, panX, panY, rot}` transform (strokes stay crisp at any zoom). `neoZoomAt` must preserve `rot` — dropping it made `cos/sin(NaN)` fling the map to the top-left. Pan = 1 pointer, pinch-zoom = 2 pointers, wheel/`+−` also zoom, `↺↻` rotate. Each listed asteroid gets a stable colour: its orbit line + dot and the list-card swatch share it (`neoColor(i)`, index = position in the first 16 mappable objects). Click a line/dot/card (or hover) to **trace** that object — its path is highlighted and marked with ◦ current position and ✦ closest-approach point (`helioXYZ` at the close-approach JD); the locked selection survives 5-min refreshes by designation (`neoSelDes`). The 🌙 button (`neoToggleCloseup`) swaps the heliocentric frame for an **Earth-centred close-up** of the traced object (auto-tracing the tightest pass if none is traced): Earth fixed at the centre, the Moon's orbit as a dashed reference ring, geostationary added once it's big enough to label, the pass as a straight track at its published miss distance with hour/day ticks either side of closest approach. Both frames share `neoProject()`; `neoBaseScale()` returns AU-per-px in the solar view and km-per-px in the close-up (frame = `max(miss, 1 LD) × 1.35`), so zoom/pan/rotate need no special-casing. **The close-up is drawn from JPL's own miss distance and relative speed, not from `helioXYZ`** — two-body propagation's geocentric error can be a good fraction of a lunar distance, which would visibly contradict the quoted figure; only the path's compass orientation is schematic, and the legend says so. Toggling off restores the exact solar-system transform saved on the way in (`neoSaveT`). Render is wrapped defensively so one failing panel doesn't abort the others. |
+| **Space Weather** | `assets/spaceweather.js` | NOAA SWPC (indices/flares), Helioviewer `takeScreenshot` (solar disk + 16-frame time-lapse), NOAA OVATION (aurora ovals), Sodankylä all-sky still, `/api/neo` + `/api/sbdb` (near-Earth objects) | Solar disk is drag-rotatable; aurora shows N+S polar ovals plus 3 Arctic cams. The **near-Earth-object alerts** panel draws a top-down orbit map: geometry is re-rendered on a fixed viewBox under a `{z, panX, panY, rot}` transform (strokes stay crisp at any zoom). `neoZoomAt` must preserve `rot` — dropping it made `cos/sin(NaN)` fling the map to the top-left. Pan = 1 pointer, pinch-zoom = 2 pointers, wheel/`+−` also zoom, `↺↻` rotate. Each listed asteroid gets a stable colour: its orbit line + dot and the list-card swatch share it (`neoColor(i)`, index = position in the first 16 mappable objects). Click a line/dot/card (or hover) to **trace** that object — its path is highlighted and marked with ◦ current position and ✦ closest-approach point (`helioXYZ` at the close-approach JD); the locked selection survives panel refreshes by designation (`neoSelDes`). The 🌙 button (`neoToggleCloseup`) swaps the heliocentric frame for an **Earth-centred close-up** of the traced object (auto-tracing the tightest pass if none is traced): Earth fixed at the centre, the Moon's orbit as a dashed reference ring, geostationary added once it's big enough to label, the pass as a straight track at its published miss distance with hour/day ticks either side of closest approach. Both frames share `neoProject()`; `neoBaseScale()` returns AU-per-px in the solar view and km-per-px in the close-up (frame = `max(miss, 1 LD) × 1.35`), so zoom/pan/rotate need no special-casing. **The close-up is drawn from JPL's own miss distance and relative speed, not from `helioXYZ`** — two-body propagation's geocentric error can be a good fraction of a lunar distance, which would visibly contradict the quoted figure; only the path's compass orientation is schematic, and the legend says so. Toggling off restores the exact solar-system transform saved on the way in (`neoSaveT`). Render is wrapped defensively so one failing panel doesn't abort the others. |
 | **Impacts** | `assets/impacts.js` | `/api/fireball` | Curated meteorite/crater/airburst/predicted-impact catalogue (static `EVENTS`, 6 categories) + live JPL CNEOS fireball/bolide feed. |
 | **Missions** | `assets/missions.js` | `data/missions.json` (fetched); Spaceflight News API (Artemis II updates) | Mission catalogue is static curated data **fetched after first paint**, grouped by interest (`nasa`/`intl`/`commercial`) and sorted live-first. If the fetch fails the page says so rather than rendering empty. Layered on top: a live Artemis II tracker (trajectory animation, phase chips, countdown stats, news strip) that polls the Spaceflight News API client-side, cached 15 min in `localStorage`. |
 | **Launches** | `assets/launches.js` | `/api/launches` → R2 cache | Two scopes (upcoming/recent), chunked rendering, client-side sort/filter. Never calls LL2 directly (see caching below). |
@@ -61,13 +61,34 @@ straight to true fullscreen.
 
 Two things a panel-specific integration has to handle itself:
 
-- **Panels that redraw on a timer** (the NEO map and aurora ovals refresh
-  every 5 min) reprint a fresh trigger button in place — `wireExpand` guards
+- **Panels that redraw on a timer** (the aurora ovals refresh every 5 min,
+  the NEO map every 30) reprint a fresh trigger button in place — `wireExpand` guards
   against this by checking whether the panel is already inside an overlay
   before opening a second one, and hides the trigger (`hidden` attribute; see
   `astro.css` for why a plain `display` rule would otherwise outrank it)
   while its panel is expanded, so it can't reappear redundant inside its own
   overlay.
+- **Space Weather's timers stop when the tab is hidden.** `refreshLive` (scales,
+  sun, solar cycle, alerts) runs every 5 min and `refreshNeo` every 30; both
+  return early unless `document.visibilityState === "visible"`. Without the
+  guard a background tab kept running — browsers throttle a background
+  `setInterval`, they don't stop it — so one tab left open for a workday pulled
+  ~96 rounds of 16 Helioviewer frames. That made upstream load scale with *open
+  tabs* rather than with readers, and the exposure is the free keyless APIs
+  (Helioviewer, NOAA SWPC, sgo.fi) throttling the site, not a Cloudflare bill.
+  NEO is on the slower timer because close-approach data covers a 7-day window
+  and cannot change in five minutes.
+
+  **A bare visibility check is not enough** — it breaks two cases, which is why
+  `lastLive`/`lastNeo` timestamps gate the `visibilitychange` handler. A page
+  opened in a background tab (ctrl-click, restored session) starts hidden, so
+  the initial `refreshAll()` no-ops and *nothing ever loads*; a `last*` of 0
+  reads as infinitely stale, so both panels fill on first reveal. And a handler
+  that refreshed unconditionally would refetch on every alt-tab, so returning to
+  a tab only refetches what has actually expired. Both cases, plus the hidden
+  60-minute case, are asserted by `docs/sw-refresh-test.mjs` — a Playwright
+  virtual-clock test with every upstream call stubbed, so it runs in seconds and
+  hits no real API. Run it after touching the orchestration block.
 - **Canvas-based graphics don't resize for free.** The Sky's map is a
   d3-celestial canvas (`adaptable: true`), which only recomputes its size on
   a real `window` `resize` event — moving it into the overlay doesn't fire
