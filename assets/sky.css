@@ -169,7 +169,10 @@
 .sky-tsec-n { margin-right: auto; font-size: 11px; font-weight: 700; color: var(--faint); }
 .sky-tsec-chev { color: var(--muted); font-size: 12px; transition: transform .2s ease; }
 .sky-tsec[open] .sky-tsec-chev { transform: rotate(180deg); }
-.sky-tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; padding: 2px 12px 12px; }
+/* 150px min plus the section's own 24px of padding left only one column inside
+   a ~316px phone column, which doubled the height of an open category — the
+   opposite of the point. 140px gets the second column back at 390px. */
+.sky-tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 5px; padding: 2px 12px 12px; }
 .sky-tbtn { display: block; width: 100%; text-align: left; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 7px 10px; font-size: 12.5px; cursor: pointer; transition: .12s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sky-tbtn:hover { background: rgba(139,92,246,.18); border-color: var(--border-2); }
 .sky-tbtn.active { background: var(--link); color: #06121f; border-color: var(--link); box-shadow: 0 0 12px rgba(59,130,246,.5); }
