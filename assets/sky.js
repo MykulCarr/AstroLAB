@@ -484,33 +484,55 @@
     const slugify = (s) => s.toLowerCase().replace(/[^\w]+/g, "-").replace(/(^-|-$)/g, "");
     const skySearchCatalog = SKY_TARGETS.map((t) => ({ id: slugify(t.label), label: t.label, aliases: t.aliases || [], target: t }));
 
-    // Render the categorised go-to panels that flank the map (desktop) / stack under it (mobile).
+    // The go-to panel under the map. All 87 targets at once is a wall of buttons
+    // at any width, so each category is a collapsible <details> — closed on a
+    // first visit, and which ones you left open is remembered per browser, like
+    // the observing location. Native <details> means keyboard and screen-reader
+    // behaviour comes for free.
+    const SKY_OPEN_KEY = "astrolab_sky_open";
     (function renderTargetPanels() {
-      const left = $("#skyTargetsLeft"), right = $("#skyTargetsRight");
-      if (!left && !right) return;
+      const panel = $("#skyTargets");
+      if (!panel) return;
       const groups = {};
       SKY_TARGETS.forEach((t, i) => { (groups[t.cat] = groups[t.cat] || []).push(i); });
-      const section = (cat) => {
-        const ids = groups[cat] || [];
-        if (!ids.length) return "";
-        return `<div class="sky-tgroup"><div class="sky-tgroup-title">${cat} <span class="sky-tgroup-n">${ids.length}</span></div>` +
-          `<div class="sky-tgrid">` +
-          ids.map((i) => `<button type="button" class="sky-tbtn" data-tid="${i}">${SKY_TARGETS[i].label}</button>`).join("") +
-          `</div></div>`;
-      };
-      if (left) left.innerHTML = ["Solar System", "Bright Stars", "Constellations"].map(section).join("");
-      if (right) right.innerHTML = ["Galaxies", "Nebulae", "Star Clusters"].map(section).join("");
-      [left, right].forEach((panel) => {
-        if (!panel) return;
-        panel.addEventListener("click", (e) => {
-          const btn = e.target.closest(".sky-tbtn");
-          if (!btn) return;
-          const t = SKY_TARGETS[parseInt(btn.dataset.tid, 10)];
-          if (!t) return;
-          btn.classList.add("active");
-          setTimeout(() => btn.classList.remove("active"), 1200);
-          jumpToObject(t, t.label);
+      const cats = ["Solar System", "Bright Stars", "Constellations", "Galaxies", "Nebulae", "Star Clusters"]
+        .filter((c) => (groups[c] || []).length);
+      if (!cats.length) return;
+
+      // A stored list can name a category that no longer exists; filtering
+      // against cats keeps a stale or hand-edited value from mattering.
+      let open = [];
+      try { open = JSON.parse(localStorage.getItem(SKY_OPEN_KEY) || "[]"); } catch { /* private mode */ }
+      if (!Array.isArray(open)) open = [];
+      open = open.filter((c) => cats.includes(c));
+
+      panel.innerHTML = cats.map((c) =>
+        `<details class="sky-tsec" data-cat="${c}"${open.includes(c) ? " open" : ""}>` +
+        `<summary class="sky-tsec-head"><span class="sky-tsec-title">${c}</span>` +
+        `<span class="sky-tsec-n">${groups[c].length}</span>` +
+        `<span class="sky-tsec-chev" aria-hidden="true">▾</span></summary>` +
+        `<div class="sky-tgrid">` +
+        groups[c].map((i) => `<button type="button" class="sky-tbtn" data-tid="${i}">${SKY_TARGETS[i].label}</button>`).join("") +
+        `</div></details>`
+      ).join("");
+
+      // `toggle` doesn't bubble, so it's bound per <details> rather than once
+      // on the panel the way the button clicks are.
+      panel.querySelectorAll(".sky-tsec").forEach((sec) => {
+        sec.addEventListener("toggle", () => {
+          const nowOpen = [...panel.querySelectorAll(".sky-tsec[open]")].map((d) => d.dataset.cat);
+          try { localStorage.setItem(SKY_OPEN_KEY, JSON.stringify(nowOpen)); } catch { /* private mode */ }
         });
+      });
+
+      panel.addEventListener("click", (e) => {
+        const btn = e.target.closest(".sky-tbtn");
+        if (!btn) return;
+        const t = SKY_TARGETS[parseInt(btn.dataset.tid, 10)];
+        if (!t) return;
+        btn.classList.add("active");
+        setTimeout(() => btn.classList.remove("active"), 1200);
+        jumpToObject(t, t.label);
       });
     })();
 

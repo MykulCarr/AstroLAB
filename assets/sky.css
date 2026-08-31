@@ -94,9 +94,9 @@
    min-width (we drive location/date with our own controls and size the map ourselves). */
 #celestial-form, #celestial-date { display: none !important; }
 #celestial-map { min-width: 0 !important; overflow: hidden; }
-/* Expanded view: the 720px caps above exist to keep the map from crowding the
-   two target panels in the normal 3-column layout — irrelevant once it's
-   alone in the overlay, so let it fill the available space instead. Setting
+/* Expanded view: the 720px caps above keep the map to a sane size in the page
+   — irrelevant once it's alone in the overlay, so let it fill the available
+   space instead. Setting
    height:100% + width:auto lets the aspect-ratio derive width from height,
    and max-width clamps it back down on a tall/narrow (mobile) overlay where
    height would otherwise overshoot the available width. */
@@ -132,23 +132,44 @@
 .zoomControlSlider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); cursor: pointer; box-shadow: 0 0 10px rgba(59,130,246,.8); border: 2px solid rgba(255,255,255,.2); }
 .zoomControlValue { font-size: 11px; color: var(--link); font-weight: 900; min-width: 40px; text-align: right; letter-spacing: .5px; }
 
+/* At phone widths the bar's five children want ~393px inside a ~316px column,
+   which pushed the ⛶ expand button right off the panel — and .sky-panel's
+   overflow:hidden clips it, so it was unreachable rather than merely scrolled
+   out of view. Give the slider its own row and drop the "ZOOM" caption: the
+   slider needs no label sitting beside a live 1.0x readout. */
+@media (max-width: 560px) {
+  .zoomControlBar { flex-wrap: wrap; row-gap: 9px; padding: 9px 12px; }
+  .zoomControlLabel { display: none; }
+  .zoomHomeBtn { order: 1; }
+  .zoomControlValue { order: 2; margin-left: auto; }
+  .zoomControlBar .astro-expand-btn { order: 3; }
+  .zoomControlSlider { order: 4; flex: 1 1 100%; }
+}
+
 /* ============================================================
    Search + stage (map flanked by target panels)
    ============================================================ */
 .skySearchRow { display: flex; gap: 8px; padding: 0 16px; margin-bottom: 14px; align-items: center; }
 .skySearchInput { flex: 1; box-sizing: border-box; }
 
-.sky-stage { display: grid; grid-template-columns: minmax(180px, 240px) 1fr minmax(180px, 240px); gap: 16px; align-items: start; padding: 0 16px; }
+.sky-stage { padding: 0 16px; }
 .sky-mapcol { width: 100%; max-width: 720px; margin: 0 auto; }
 .sky-mapcol .skyMapShell { margin: 0 auto; }
 
-.sky-targets { max-height: 720px; overflow-y: auto; padding-right: 4px; }
-.sky-targets::-webkit-scrollbar { width: 8px; }
-.sky-targets::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
-.sky-tgroup + .sky-tgroup { margin-top: 14px; }
-.sky-tgroup-title { position: sticky; top: 0; background: #11182b; padding: 5px 2px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent-2); z-index: 1; }
-.sky-tgroup-n { color: var(--faint); font-weight: 600; margin-left: 2px; }
-.sky-tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; margin-top: 6px; }
+/* Go-to panel: one collapsible <details> per category, closed by default.
+   Same accordion idiom as the observing guides — summary row, hidden native
+   marker, chevron that flips on [open]. */
+.sky-targets { display: block; padding: 14px 16px 0; border-top: 1px solid var(--border); margin-top: 16px; }
+.sky-tsec { border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); margin-bottom: 8px; overflow: hidden; }
+.sky-tsec > summary { list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; display: flex; align-items: center; gap: 9px; padding: 11px 14px; }
+.sky-tsec > summary::-webkit-details-marker { display: none; }
+.sky-tsec > summary:hover { background: rgba(139,92,246,.12); }
+.sky-tsec > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sky-tsec-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent-2); }
+.sky-tsec-n { margin-right: auto; font-size: 11px; font-weight: 700; color: var(--faint); }
+.sky-tsec-chev { color: var(--muted); font-size: 12px; transition: transform .2s ease; }
+.sky-tsec[open] .sky-tsec-chev { transform: rotate(180deg); }
+.sky-tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; padding: 2px 12px 12px; }
 .sky-tbtn { display: block; width: 100%; text-align: left; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 7px 10px; font-size: 12.5px; cursor: pointer; transition: .12s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sky-tbtn:hover { background: rgba(139,92,246,.18); border-color: var(--border-2); }
 .sky-tbtn.active { background: var(--link); color: #06121f; border-color: var(--link); box-shadow: 0 0 12px rgba(59,130,246,.5); }
@@ -171,13 +192,6 @@
 /* ============================================================
    Responsive
    ============================================================ */
-/* Stack the stage on narrower screens: map first, then target panels underneath. */
-@media (max-width: 980px) {
-  .sky-stage { grid-template-columns: 1fr; gap: 14px; }
-  .sky-mapcol { order: -1; }
-  .sky-targets { max-height: none; overflow: visible; padding-right: 0; }
-}
-
 @media (max-width: 860px) {
   .sky-controls-head { align-items: stretch; }
   .sky-inputs { width: 100%; }
