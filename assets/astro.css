@@ -258,7 +258,13 @@ body::before {
    Calendar
    ============================================================ */
 .cal { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+/* minmax(0, 1fr), not 1fr: a bare `1fr` means `minmax(auto, 1fr)`, and that
+   `auto` floor stops a track shrinking below its content. The event chips are
+   `white-space: nowrap`, so each column grew to fit the longest title and the
+   seven of them pushed the page 400px wider than an iPhone at 390px. A zero
+   minimum lets the tracks shrink, which is what finally lets `.cal-evt`'s
+   existing `overflow: hidden` + `text-overflow: ellipsis` do their job. */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cal-dow { text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--faint); padding-bottom: 4px; }
 .cal-cell { min-height: 88px; border-radius: 9px; border: 1px solid transparent; padding: 6px; font-size: 12px; color: var(--muted); position: relative; display: flex; flex-direction: column; }
 .cal-cell.in { border-color: var(--border); background: rgba(255,255,255,.02); }

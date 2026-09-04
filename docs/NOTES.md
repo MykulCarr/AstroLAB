@@ -311,8 +311,13 @@ Worse, the fallback message lied. `thismonth.js` assumed the only reason a feed
 could be empty was a `file://` preview, so **production told visitors "the live
 feed only loads on the deployed site — check it at astrolaboratory.net"**, on
 astrolaboratory.net. Three of the page's four panels said that for two days
-while the header still read "live from the In-The-Sky.org global calendar". The
-home page failed more quietly, dropping to its six curated fallback events.
+while the header still read "live from the In-The-Sky.org global calendar".
+
+On the home page the damage was narrower than it first looked. The six event
+*cards* are built from `data/astronomy-events.json` by design and were never
+live; what actually broke was the **calendar grid**, which merges the feed on
+top of the curated set and quietly lost 34 populated days. Worth stating
+plainly because the cards look like the live feature and are not.
 
 ### The fix — the one already in the repo
 
@@ -358,3 +363,29 @@ entirely and made the shared module genuinely single-source.
 **Still open:** worth emailing in-the-sky.org — it is a volunteer site and
 AstroLAB is not what Anubis is aimed at. If they allowlist us or point at a
 supported feed, the seeder becomes belt-and-braces rather than the only path.
+
+### The fix un-masked a mobile bug that the outage had been hiding
+
+With the calendar repopulated, the home page overflowed **400px horizontally at
+390px wide**. Not a regression from this change, and not pre-existing in any
+simple sense either — it needed events to appear at all:
+
+| state | cell width | overflow |
+| --- | --- | --- |
+| feed blocked (the last two days) | 40px | 0px |
+| feed restored | 102px | 400px |
+
+`.cal-grid` used `grid-template-columns: repeat(7, 1fr)`. A bare `1fr` means
+`minmax(auto, 1fr)`, and that `auto` floor stops a track shrinking below its
+content — so with `white-space: nowrap` chips in the cells, every column grew to
+fit the longest event title and seven of them burst the viewport. `.cal-evt`
+already had `overflow: hidden` and `text-overflow: ellipsis`; they had simply
+never been reachable, because the track always widened instead. One word —
+`minmax(0, 1fr)` — and the ellipsis finally engages.
+
+Verified at 390px (iPhone 13), 393px (Pixel 5) and 1280px: zero overflow
+everywhere, chips ellipsised on phones, full titles still shown on desktop.
+
+**The general lesson:** an outage can hide a layout bug, because empty panels
+always fit. Any check of "does this page work on a phone" is only as good as the
+data behind it — measure with the feed populated, or you are measuring nothing.

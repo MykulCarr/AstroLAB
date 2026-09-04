@@ -124,6 +124,17 @@ Two things a panel-specific integration has to handle itself:
   60-minute case, are asserted by `docs/sw-refresh-test.mjs` — a Playwright
   virtual-clock test with every upstream call stubbed, so it runs in seconds and
   hits no real API. Run it after touching the orchestration block.
+- **`1fr` grid tracks do not shrink; `minmax(0, 1fr)` does.** A bare `1fr` is
+  `minmax(auto, 1fr)`, and that `auto` floor keeps a track at least as wide as
+  its content. The home page calendar (`.cal-grid`, 7 columns of `nowrap` event
+  chips) therefore grew each column to the longest title and pushed the page
+  400px past a 390px viewport — while `.cal-evt`'s `overflow: hidden` and
+  `text-overflow: ellipsis` sat unreachable, because the track widened instead
+  of the text clipping. Any grid whose cells hold non-wrapping content wants an
+  explicit zero minimum. It stayed hidden for two days because the In-The-Sky
+  outage left the calendar empty, and empty cells always fit: **measure phone
+  layout with the data present, or you are measuring nothing.**
+
 - **Canvas-based graphics don't resize for free.** The Sky's map is a
   d3-celestial canvas (`adaptable: true`), which only recomputes its size on
   a real `window` `resize` event — moving it into the overlay doesn't fire
