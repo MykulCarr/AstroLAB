@@ -1,6 +1,19 @@
-// Cloudflare Pages Function — proxy the In-The-Sky.org annual iCal feed.
-// Server-side fetch sidesteps browser CORS; edge-cached 6h. GET /api/ical?year=2026
+// Cloudflare Pages Function — serve the In-The-Sky.org annual sky calendar.
+// GET /api/ical?year=2026
+//
+// R2 first, upstream second. in-the-sky.org deployed Anubis (an anti-scraper
+// proof-of-work interstitial) in early September 2026; it challenges browser-
+// like User-Agents and, from Cloudflare's egress, challenges regardless of what
+// the Worker sends. So the snapshot is built by a GitHub runner — which is
+// waved through — and pushed to R2 by tools/seed-ical.js. See ical-seed.js.
+//
+// The upstream path is kept rather than deleted: it costs a few lines, covers a
+// year nobody has seeded yet, and takes over again by itself if in-the-sky.org
+// ever stops challenging us.
 import { corsHeaders } from "../lib/cors.js";
+import { trimIcal, isCalendar, icalKey } from "../lib/ical.js";
+
+const CACHE = "public, max-age=21600";   // 6 h, matching the seed schedule
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
@@ -11,52 +24,43 @@ export async function onRequestGet({ request, env }) {
      would hammer someone else's server on our behalf. Eight values instead. */
   const now = new Date().getUTCFullYear();
   const asked = parseInt(url.searchParams.get("year") || "", 10);
-  const year = String(Number.isFinite(asked) ? Math.min(now + 5, Math.max(now - 2, asked)) : now);
+  const year = Number.isFinite(asked) ? Math.min(now + 5, Math.max(now - 2, asked)) : now;
 
-  const upstream = `https://in-the-sky.org/newscalyear_ical.php?year=${year}&maxdiff=7`;
+  const send = (body, source, extra = {}) => new Response(body, {
+    headers: {
+      "content-type": "text/calendar; charset=utf-8",
+      "cache-control": CACHE,
+      "x-ical-source": source,          // so the currency check can tell how it was served
+      ...extra,
+      ...corsHeaders(request, env),
+    },
+  });
+
+  if (env.MEDIA) {
+    const o = await env.MEDIA.get(icalKey(year));
+    // `uploaded` is the seed time, which is the age that actually matters —
+    // a snapshot the runner stopped refreshing is the failure mode to catch.
+    if (o) return send(o.body, "r2", { "last-modified": o.uploaded.toUTCString() });
+  }
 
   try {
-    const r = await fetch(upstream, {
-      headers: { "Accept": "text/calendar, text/plain, */*" },
-      cf: { cacheTtl: 21600, cacheEverything: true }
+    const r = await fetch(`https://in-the-sky.org/newscalyear_ical.php?year=${year}&maxdiff=7`, {
+      headers: {
+        "Accept": "text/calendar, text/plain, */*",
+        /* Anubis waves through clients that identify themselves plainly and
+           challenges anything that looks like a browser. This does not get us
+           past it from Cloudflare — that is why the seeder exists — but it is
+           the right thing to send a small volunteer site either way. */
+        "User-Agent": "AstroLAB/1.0 (+https://astrolaboratory.net; astronomy calendar proxy)",
+      },
+      cf: { cacheTtl: 21600, cacheEverything: true },
     });
     if (!r.ok) return new Response(`Upstream ${r.status}`, { status: 502 });
 
-    const body = trimIcal(await r.text());
-    return new Response(body, {
-      headers: {
-        "content-type": "text/calendar; charset=utf-8",
-        "cache-control": "public, max-age=21600",
-        ...corsHeaders(request, env)
-      }
-    });
+    const text = await r.text();
+    if (!isCalendar(text)) return new Response("Upstream did not return a calendar", { status: 502 });
+    return send(trimIcal(text), "upstream");
   } catch (e) {
     return new Response("Proxy error", { status: 502 });
   }
-}
-
-/* A year of the upstream feed is ~178 KB, and 43% of that is DESCRIPTION prose
-   neither consumer reads — index.html and thismonth.js parse only SUMMARY,
-   DTSTART, URL and UID. DTSTAMP is another 7% nobody uses.
-
-   Dropping them roughly halves the download for every visitor while leaving
-   valid iCal, so no parser has to change.
-
-   iCal folds long values across lines, with continuations starting in a space
-   or tab. Dropping a property therefore means dropping its continuation lines
-   too — otherwise the orphaned remnants parse as garbage properties. */
-const DROP = /^(DESCRIPTION|DTSTAMP|X-[A-Z-]+)[;:]/i;
-
-function trimIcal(text) {
-  const out = [];
-  let dropping = false;
-  for (const line of text.split(/\r?\n/)) {
-    if (/^[ \t]/.test(line)) {          // folded continuation of the line above
-      if (!dropping) out.push(line);
-      continue;
-    }
-    dropping = DROP.test(line);
-    if (!dropping) out.push(line);
-  }
-  return out.join("\r\n");
 }

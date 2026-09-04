@@ -107,8 +107,19 @@
   }
 
   /* ---------- renderers ---------- */
+  /* This used to say the feed "only loads on the deployed site" and point at
+     astrolaboratory.net. That is true of a file:// preview and nonsense
+     anywhere else — when in-the-sky.org started serving a bot challenge to the
+     proxy, production told its own visitors to go to the page they were
+     already on, and the real outage stayed invisible. Only claim the local
+     explanation when we are actually running locally. */
+  const isLocalPreview = location.protocol === "file:";
+
   function feedError(ids) {
-    ids.forEach((id) => { $(id).innerHTML = `<div class="tm-state">The live feed only loads on the deployed site (it needs the Cloudflare proxy). Check it at <a href="https://astrolaboratory.net/thismonth" style="color:var(--accent-2)">astrolaboratory.net</a>.</div>`; });
+    const msg = isLocalPreview
+      ? `The live feed needs the Cloudflare proxy, so it only loads on the deployed site. Check it at <a href="https://astrolaboratory.net/thismonth" style="color:var(--accent-2)">astrolaboratory.net</a>.`
+      : `Sky events are unavailable right now — the In-The-Sky.org calendar didn't load. Moon phases above are computed locally and remain correct.`;
+    ids.forEach((id) => { $(id).innerHTML = `<div class="tm-state">${msg}</div>`; });
   }
 
   function renderTargets(feed) {

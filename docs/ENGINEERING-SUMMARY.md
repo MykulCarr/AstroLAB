@@ -15,8 +15,15 @@
             └───────────────────────┬──────────────────────────┘
                                     │ server-side fetch (hides keys, caches)
         ┌───────────────────────────┼───────────────────────────────┐
-   NOAA SWPC / Helioviewer / OVATION   NASA-JPL (NEO/SBDB/CNEOS)   The Space Devs
-   In-The-Sky.org iCal                 Spaceflight News API        (Launch Library 2)
+   NOAA SWPC / Helioviewer / OVATION   NASA-JPL (NEO/SBDB/CNEOS)   Spaceflight News API
+
+   Two upstreams refuse Cloudflare's shared egress — Launch Library 2 rate-limits
+   it, in-the-sky.org serves it a bot challenge — so a GitHub runner fetches them
+   instead and pushes snapshots into R2, which the Functions then read:
+
+   GitHub Actions (every 6 h) ──▶ /api/launches-seed ──▶ R2 cache/launches-*.json
+     seed-launches.js, seed-ical.js   /api/ical-seed        R2 cache/ical-<year>.ics
+     then check-currency.js verifies the site actually serves fresh data
 ```
 
 - **No framework, no build.** Each page is a static `.html` that loads one
@@ -36,7 +43,7 @@
 
 | Feature | Client | Server / data | Notes |
 | ------- | ------ | ------------- | ----- |
-| **The Record** | inline JS in `index.html` | Spaceflight News API (headlines), `/api/ical` (calendar), `data/astronomy-events.json` | Calendar proxied to dodge CORS; events JSON is a static fallback dataset. |
+| **The Record** | inline JS in `index.html` | Spaceflight News API (headlines), `/api/ical` (calendar), `data/astronomy-events.json` | Calendar served from an R2 snapshot seeded by GitHub Actions (see the Anubis gotcha below); events JSON is a static fallback dataset. |
 | **Space Weather** | `assets/spaceweather.js` | NOAA SWPC (indices/flares), Helioviewer `takeScreenshot` (solar disk + 16-frame time-lapse), NOAA OVATION (aurora ovals), Sodankylä all-sky still, `/api/neo` + `/api/sbdb` (near-Earth objects) | Solar disk is drag-rotatable; aurora shows N+S polar ovals plus 3 Arctic cams. The **near-Earth-object alerts** panel draws a top-down orbit map: geometry is re-rendered on a fixed viewBox under a `{z, panX, panY, rot}` transform (strokes stay crisp at any zoom). `neoZoomAt` must preserve `rot` — dropping it made `cos/sin(NaN)` fling the map to the top-left. Pan = 1 pointer, pinch-zoom = 2 pointers, wheel/`+−` also zoom, `↺↻` rotate. Each listed asteroid gets a stable colour: its orbit line + dot and the list-card swatch share it (`neoColor(i)`, index = position in the first 16 mappable objects). Click a line/dot/card (or hover) to **trace** that object — its path is highlighted and marked with ◦ current position and ✦ closest-approach point (`helioXYZ` at the close-approach JD); the locked selection survives panel refreshes by designation (`neoSelDes`). The 🌙 button (`neoToggleCloseup`) swaps the heliocentric frame for an **Earth-centred close-up** of the traced object (auto-tracing the tightest pass if none is traced): Earth fixed at the centre, the Moon's orbit as a dashed reference ring, geostationary added once it's big enough to label, the pass as a straight track at its published miss distance with hour/day ticks either side of closest approach. Both frames share `neoProject()`; `neoBaseScale()` returns AU-per-px in the solar view and km-per-px in the close-up (frame = `max(miss, 1 LD) × 1.35`), so zoom/pan/rotate need no special-casing. **The close-up is drawn from JPL's own miss distance and relative speed, not from `helioXYZ`** — two-body propagation's geocentric error can be a good fraction of a lunar distance, which would visibly contradict the quoted figure; only the path's compass orientation is schematic, and the legend says so. Toggling off restores the exact solar-system transform saved on the way in (`neoSaveT`). Render is wrapped defensively so one failing panel doesn't abort the others. |
 | **Impacts** | `assets/impacts.js` | `/api/fireball` | Curated meteorite/crater/airburst/predicted-impact catalogue (static `EVENTS`, 6 categories) + live JPL CNEOS fireball/bolide feed. |
 | **Missions** | `assets/missions.js` | `data/missions.json` (fetched); Spaceflight News API (Artemis II updates) | Mission catalogue is static curated data **fetched after first paint**, grouped by interest (`nasa`/`intl`/`commercial`) and sorted live-first. If the fetch fails the page says so rather than rendering empty. Layered on top: a live Artemis II tracker (trajectory animation, phase chips, countdown stats, news strip) that polls the Spaceflight News API client-side, cached 15 min in `localStorage`. |
@@ -68,6 +75,34 @@ Two things a panel-specific integration has to handle itself:
   `astro.css` for why a plain `display` rule would otherwise outrank it)
   while its panel is expanded, so it can't reappear redundant inside its own
   overlay.
+- **A bot challenge is an HTTP 200, so `r.ok` will happily accept one.**
+  in-the-sky.org deployed Anubis — an anti-scraper proof-of-work interstitial —
+  in early September 2026. It challenges clients whose User-Agent looks like a
+  browser and waves through anything that identifies itself plainly. From
+  Cloudflare's egress it challenges *regardless* of what the Worker sends,
+  verified by deploying a polite User-Agent and still being handed the
+  challenge; a GitHub runner is let through untouched.
+
+  The old `/api/ical` checked only `r.ok`, so it relabelled a 7 KB HTML
+  challenge page `text/calendar`, both consumers parsed zero events out of it,
+  and the edge cached that for six hours. Nothing threw. This Month showed three
+  empty panels for two days, and — worse — its error message assumed the only
+  possible cause was a `file://` preview, so **production told visitors to go to
+  the page they were already on.** The home page degraded silently to its six
+  curated fallback events. What caught it was `tools/check-currency.js` running
+  in the seed workflow, which is the entire reason that step exists.
+
+  Three lessons, all now enforced in code: **validate the shape of a response,
+  not just its status** (`isCalendar` in `functions/lib/ical.js`); **an error
+  message must not assert a cause it has not checked** (`thismonth.js` only
+  claims the local-preview explanation when `location.protocol === "file:"`);
+  and when an upstream blocks Cloudflare's shared egress, the fix is already in
+  the repo — **seed it from a GitHub runner**, exactly as the launch cache does.
+  `tools/seed-ical.js` posts the current and next year to `/api/ical-seed`,
+  which trims and stores them at `cache/ical-<year>.ics`; `/api/ical` reads R2
+  first and keeps the upstream path only as a fallback for an unseeded year or
+  the day the challenge is lifted.
+
 - **Space Weather's timers stop when the tab is hidden.** `refreshLive` (scales,
   sun, solar cycle, alerts) runs every 5 min and `refreshNeo` every 30; both
   return early unless `document.visibilityState === "visible"`. Without the

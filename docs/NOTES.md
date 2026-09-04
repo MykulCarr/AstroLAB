@@ -273,3 +273,88 @@ five-minute cadence. It is on the fast loop for no reason.
   data aged out at 3 days. Not recurring. The durable point is that media
   originals average ~44 MB each — fine behind the gate, a bandwidth problem the
   day `/media/*` is ever opened up.
+
+## 2026-09-04 — The sky calendar went blank, and the workflow email was right
+
+A "Seed launch cache: All jobs have failed" email. The seeding was fine; what
+failed was `check-currency.js` at the end of the workflow, reporting
+`/api/ical: 0 events still upcoming this year`. It was correct, and it had been
+correct since 2026-09-02 — four failed runs before the mail got opened.
+
+### What happened
+
+**in-the-sky.org deployed Anubis**, the proof-of-work interstitial small sites
+use against AI scrapers. It challenges clients whose User-Agent looks like a
+browser and waves through anything that identifies itself plainly:
+
+| From | UA | Result |
+| --- | --- | --- |
+| This machine | curl / descriptive | 182 KB, 513 events |
+| This machine | browser | 7.5 KB challenge |
+| **Cloudflare Worker** | *anything, including descriptive* | **7.5 KB challenge** |
+| **GitHub runner** | curl / descriptive | **182 KB, 513 events** |
+
+I was wrong first: I assumed a polite `User-Agent` on the Worker's fetch would
+fix it, deployed that to a preview, and it still got the challenge — from
+Cloudflare's egress the UA makes no difference. Worth the ten minutes; it would
+have been a bad thing to recommend on a hunch. Uncached years failed too, so it
+was not a stale-cache artifact either.
+
+### Why it was silent for two days
+
+**Anubis answers with HTTP 200.** `/api/ical` checked only `r.ok`, so it took a
+7 KB HTML page, relabelled it `text/calendar`, and returned it. Both consumers
+parse zero events out of that, and the edge cached it for six hours. Nothing
+threw anywhere.
+
+Worse, the fallback message lied. `thismonth.js` assumed the only reason a feed
+could be empty was a `file://` preview, so **production told visitors "the live
+feed only loads on the deployed site — check it at astrolaboratory.net"**, on
+astrolaboratory.net. Three of the page's four panels said that for two days
+while the header still read "live from the In-The-Sky.org global calendar". The
+home page failed more quietly, dropping to its six curated fallback events.
+
+### The fix — the one already in the repo
+
+Same shape as the launch cache, because it is the same problem: an upstream that
+will not talk to Cloudflare's shared egress but will talk to a GitHub runner.
+
+- `tools/seed-ical.js` fetches the current and next year, POSTs them raw.
+- `functions/api/ical-seed.js` (mirrors `launches-seed.js`) validates, trims,
+  and stores at `cache/ical-<year>.ics`.
+- `functions/api/ical.js` reads R2 first; upstream stays as a fallback for an
+  unseeded year, and takes over by itself if the challenge is ever lifted.
+- `functions/lib/ical.js` holds the trim, the calendar check and the R2 key, so
+  the writer and reader cannot disagree about any of them.
+- One more step in the workflow, now named **Seed caches** rather than
+  "Seed launch cache" — the file name stays so the run history is continuous.
+
+Trimming happens in the endpoint, not the seeder. First attempt had the tool
+`await import()` the shared lib, which works but makes Node print a
+MODULE_TYPELESS_PACKAGE_JSON warning into the CI log — noise in the one place
+whose job is a clean signal. Moving the trim server-side removed the import
+entirely and made the shared module genuinely single-source.
+
+### Three rules this earned
+
+1. **Validate the shape of a response, not just its status.** A 200 proves the
+   server answered, not that it answered *you*. Anything crossing a trust
+   boundary gets a sanity check on the body — `isCalendar` here.
+2. **An error message must not assert a cause it has not checked.** The
+   local-preview text now only appears when `location.protocol === "file:"`.
+   A wrong explanation is worse than "something went wrong": it sent the reader
+   in a circle and made the outage look like a known limitation.
+3. **When an upstream blocks Cloudflare's egress, seed it from a runner.**
+   That is now twice. Assume it will happen a third time.
+
+### Verified
+
+- Preview deploy: empty R2 → honest 502; `/api/ical-seed` 403s with no token,
+  a wrong token, and an out-of-range year; GET on the seed route 404s.
+- `node tools/seed-ical.js --dry-run` → 2026: 513 events, 2027: 454, ~48%
+  smaller after trim.
+- Post-deploy production checks are in the commit that follows.
+
+**Still open:** worth emailing in-the-sky.org — it is a volunteer site and
+AstroLAB is not what Anubis is aimed at. If they allowlist us or point at a
+supported feed, the seeder becomes belt-and-braces rather than the only path.

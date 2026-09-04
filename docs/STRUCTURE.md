@@ -11,7 +11,8 @@ gallery of my own captures, and reference tools for planning what to look at.
 - **Deploy:** `wrangler pages deploy . --project-name astrolab --branch main`
   (direct upload — no CI build).
 - **Storage:** R2 bucket `astrolab`, bound as `MEDIA`, holds Observatory media,
-  the `captures.json` manifest, and the launch cache (`cache/launches-*.json`).
+  the `captures.json` manifest, the launch cache (`cache/launches-*.json`) and
+  the sky-events calendar (`cache/ical-<year>.ics`).
 
 ---
 
@@ -140,7 +141,8 @@ AstroLAB/
 │   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
 │   │   ├─ neo.js sbdb.js   # NASA/JPL proxies (Space Weather NEO map)
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
-│   │   ├─ ical.js            # In-The-Sky.org calendar proxy (Record)
+│   │   ├─ ical.js            # sky-events calendar reader (R2, upstream fallback)
+│   │   ├─ ical-seed.js       # token-gated calendar seeder (POST)
 │   │   ├─ captures.js        # Observatory manifest (R2)
 │   │   ├─ upload.js update.js delete.js storage.js   # admin (passphrase)
 │   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
@@ -148,6 +150,7 @@ AstroLAB/
 │   ├─ media/_middleware.js   # gates /media/* behind the unlock cookie
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
+│   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
 │   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
 │   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored
 │   │                         #   ones — .gitignore does not stop the deploy), gates
@@ -170,6 +173,7 @@ AstroLAB/
     ├─ check-csp.mjs          # verifies _headers CSP against what pages load
     ├─ check-currency.js      # is anything shown as "current" actually stale?
     ├─ seed-launches.js       # rebuild the launch cache from a non-throttled IP
+    ├─ seed-ical.js           # rebuild the sky calendar from an un-challenged IP
     ├─ gen-meta.js            # OG/Twitter/canonical tags + sitemap.xml
     ├─ make-og-image.js       # renders og-card.html -> brand/astrolab-og.png
     ├─ og-card.html           # source for the 1200x630 share card
@@ -227,7 +231,8 @@ hook runs under Git for Windows) and `CLAUDE.md` (working rules). Both are now
 | `/api/launches-seed` | POST | `x-seed-token` | Rebuild the launch cache (bypasses LL2 rate limit) |
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
-| `/api/ical` | GET | — | Annual celestial-event calendar proxy |
+| `/api/ical` | GET | — | Annual celestial-event calendar, read from R2 (falls back to upstream) |
+| `/api/ical-seed` | POST | `x-seed-token` | Rebuild the sky calendar (bypasses in-the-sky.org's bot challenge) |
 | `/api/captures` | GET | `PRIVATE_KEY` cookie | Observatory media manifest |
 | `/media/*` | GET | `PRIVATE_KEY` cookie | Stream a media object from R2 |
 | `/api/upload` `/api/update` `/api/delete` `/api/storage` | POST/GET | passphrase | Observatory admin |

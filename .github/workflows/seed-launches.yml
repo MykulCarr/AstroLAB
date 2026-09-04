@@ -1,4 +1,7 @@
-# Keep the launch cache current without paying for LL2.
+# Keep the caches Cloudflare cannot refresh itself current.
+#
+# Two upstreams now refuse Cloudflare's shared egress for different reasons, and
+# a GitHub runner gets past both — so this one workflow seeds both caches.
 #
 # Why this exists: Launch Library 2 allows 15 requests an hour per IP, and
 # Cloudflare's shared egress address is permanently over that, so the Pages
@@ -13,7 +16,9 @@
 # up to 500/hr), which would let the Function refresh itself and make this file
 # unnecessary. Worth revisiting if the site gets busy.
 
-name: Seed launch cache
+# The file keeps its old name so the run history and the notification thread
+# stay continuous; only what it does has grown.
+name: Seed caches
 
 on:
   schedule:
@@ -58,7 +63,20 @@ jobs:
           fi
           node tools/seed-launches.js
 
+      # Same problem, different upstream. in-the-sky.org runs Anubis, an
+      # anti-scraper interstitial that challenges Cloudflare's egress no matter
+      # what User-Agent the Worker sends, but waves a runner through. It answers
+      # a challenge with HTTP 200 and HTML, so the old proxy served a bot page
+      # relabelled `text/calendar` and This Month sat three-quarters empty for
+      # two days. See tools/seed-ical.js.
+      - name: Rebuild and push the sky-calendar snapshot
+        env:
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          SITE: https://astrolab-bud.pages.dev
+        run: node tools/seed-ical.js
+
       # A failed run emails whoever owns the repo. That notification is the
-      # point: the previous outage went unnoticed for over two months.
+      # point: the previous outage went unnoticed for over two months, and the
+      # calendar outage above was caught by this step within hours.
       - name: Confirm the site now serves current data
         run: node tools/check-currency.js --site https://astrolab-bud.pages.dev
