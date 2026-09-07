@@ -103,6 +103,17 @@ Two things a panel-specific integration has to handle itself:
   first and keeps the upstream path only as a fallback for an unseeded year or
   the day the challenge is lifted.
 
+  **The seeder distinguishes a blip from an answer.** Run 34163482164 died with
+  the two-word log `fetch failed` — Node's fetch reports every network-layer
+  failure that way and hides the real reason (`ECONNRESET`, `ENOTFOUND`, a TLS
+  error) in `e.cause`, so both seeders now unwrap it before printing. The fetch
+  also had no timeout, and a single blip against a small volunteer site failed
+  the whole run and sent the notification email. `fetchYear` now retries three
+  times with a 30 s timeout and a 10/20 s backoff, but **only** for a network
+  error or a 5xx: a bot challenge or a 4xx is a real answer, and retrying it
+  would be both rude and pointless. What did work is the guard — the run
+  refused to post, and R2 kept the good snapshot (514 + 454 events) throughout.
+
 - **Space Weather's timers stop when the tab is hidden.** `refreshLive` (scales,
   sun, solar cycle, alerts) runs every 5 min and `refreshNeo` every 30; both
   return early unless `document.visibilityState === "visible"`. Without the

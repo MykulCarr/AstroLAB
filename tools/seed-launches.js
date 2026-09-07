@@ -41,6 +41,11 @@ const MAX_PAGES = 8;
 
 const CHECK_TOKEN = process.argv.includes("--check-token");
 
+/* Node's fetch reports every network-layer failure as the bare "fetch failed"
+   and hides the real reason in e.cause; unwrap it or a failed run logs two
+   words you can do nothing with. Same helper in tools/seed-ical.js. */
+const describe = (e) => (e.cause ? `${e.message} (${e.cause.message || e.cause.code || e.cause})` : e.message);
+
 if (!TOKEN && !DRY) {
   console.error("Set SEED_TOKEN (or ADMIN_TOKEN) in the environment. Use --dry-run to build without posting.");
   process.exit(1);
@@ -184,4 +189,4 @@ async function build(scope) {
     console.log(`  ${scope}: POST ${r.status} ${text.slice(0, 120)}`);
     if (!r.ok) process.exitCode = 1;
   }
-})().catch((e) => { console.error(e.message); process.exit(1); });
+})().catch((e) => { console.error(describe(e)); process.exit(1); });

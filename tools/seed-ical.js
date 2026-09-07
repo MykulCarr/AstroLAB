@@ -58,11 +58,44 @@ async function checkToken(year) {
   return false;
 }
 
+/* Node's fetch reports every network-layer failure as the bare string "fetch
+   failed" and hides the real reason (ECONNRESET, ENOTFOUND, a TLS error) in
+   e.cause. Run 34163482164 died that way and logged two words you could do
+   nothing with, so unwrap the cause everywhere an error is printed. */
+const describe = (e) => (e.cause ? `${e.message} (${e.cause.message || e.cause.code || e.cause})` : e.message);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* One blip should not lose the run and send a failure email — but in-the-sky.org
+   is a small volunteer site, so retry sparingly and only for a network error or
+   a 5xx. A bot challenge or a 4xx is a real answer: retrying it is rude and
+   would not change the outcome. */
 async function fetchYear(year) {
-  const r = await fetch(`https://in-the-sky.org/newscalyear_ical.php?year=${year}&maxdiff=7`, {
-    headers: { "Accept": "text/calendar, text/plain, */*", "User-Agent": UA },
-  });
-  if (!r.ok) throw new Error(`upstream HTTP ${r.status}`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetchYearOnce(year);
+    } catch (e) {
+      if (attempt === 3 || !e.transient) throw e;
+      console.error(`  ${year}: ${describe(e)} — retrying in ${attempt * 10}s (${attempt}/2)`);
+      await sleep(attempt * 10_000);
+    }
+  }
+}
+
+async function fetchYearOnce(year) {
+  let r;
+  try {
+    /* No timeout before this, so a hung connection sat until the job's own
+       10-minute limit and reported nothing useful. */
+    r = await fetch(`https://in-the-sky.org/newscalyear_ical.php?year=${year}&maxdiff=7`, {
+      headers: { "Accept": "text/calendar, text/plain, */*", "User-Agent": UA },
+      signal: AbortSignal.timeout(30_000),
+    });
+  } catch (e) {
+    e.transient = true;   // DNS, reset, TLS, timeout — all worth another go
+    throw e;
+  }
+  if (!r.ok) throw Object.assign(new Error(`upstream HTTP ${r.status}`), { transient: r.status >= 500 });
   const text = await r.text();
   /* The challenge page is a 200, so this is the check that matters. Failing
      here is correct: it stops a challenge page being posted over a good
@@ -96,4 +129,4 @@ async function fetchYear(year) {
     console.log(`  ${year}: POST ${r.status} ${(await r.text()).slice(0, 160)}`);
     if (!r.ok) process.exitCode = 1;
   }
-})().catch((e) => { console.error(e.message); process.exit(1); });
+})().catch((e) => { console.error(describe(e)); process.exit(1); });
