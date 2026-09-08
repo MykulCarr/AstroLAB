@@ -389,3 +389,51 @@ everywhere, chips ellipsised on phones, full titles still shown on desktop.
 **The general lesson:** an outage can hide a layout bug, because empty panels
 always fit. Any check of "does this page work on a phone" is only as good as the
 data behind it — measure with the feed populated, or you are measuring nothing.
+
+## 2026-09-08 — The seeder emailed about someone else's reboot
+
+Two failure emails overnight (runs `34163482164` at 21:32 and `34187746064` at
+04:39), then two clean runs. The second log was the useful one, because the
+retry logic added on the 4th did its job and printed the real cause three times:
+
+```
+2026: fetch failed (Connect Timeout Error (attempted address: in-the-sky.org:443, timeout: 10000ms))
+```
+
+**Nothing was wrong with AstroLAB, and nothing was wrong with the data.** The
+currency check run afterwards showed the calendar seeded 4.4 h ago with 173
+events still upcoming. in-the-sky.org is a single box (`93.93.128.240`, no AAAA,
+no CDN) and it simply stopped answering for a few minutes.
+
+Three things follow, and they generalise past this seeder.
+
+**A minute is not patience.** The old backoff was 10 s then 20 s, which rides out
+a dropped packet and nothing else. What actually happens to a small self-hosted
+site is a reboot, and the signature is a *connect* timeout — no SYN-ACK at all,
+not a slow reply. Backoff is now 30/60/120 s. Note the 10 s in the log is
+undici's own connect timeout, not the script's 30 s `AbortSignal`: raising the
+signal would have changed nothing, and there is no knob for the other. Ten
+seconds to open a socket is already generous.
+
+**A refresh that didn't happen is not stale data.** This was the real bug. The
+snapshot in R2 covers a whole year; missing one six-hourly run is invisible to
+every visitor. Failing the job for it meant an email about a third party's bad
+minute — and, worse, it *skipped the currency check*, so the one step that could
+have said "the site is fine" never ran. The seeder now logs the reason and exits
+0 when the upstream won't answer, skips the second year without asking again,
+and stays fatal for a bot challenge or a 4xx, which are real answers that won't
+fix themselves.
+
+**Silence needs a watcher, or it's just silence.** Exiting 0 on unreachable
+trades a false alarm for the risk of a real outage going quiet — in-the-sky.org
+firewalling Azure ranges for good would look identical, run after run, and the
+existing check ("are there upcoming events this year?") wouldn't notice for
+months. So `check-currency.js` now reads the `last-modified` on `/api/ical`,
+which `functions/api/ical.js` was already setting from the R2 object's upload
+time, and fails past 3 days — a dozen missed runs. The infrastructure for that
+was in place; nothing was reading it. And the check now runs with
+`if: ${{ !cancelled() }}`, because a watchdog the first failure switches off is
+not a watchdog.
+
+Job timeout 10 → 15 min to leave room for the longer waits. Verified: dry run
+514 + 454 events, currency check all green including `seeded 4.4 h ago`.

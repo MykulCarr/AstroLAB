@@ -100,12 +100,26 @@ const getJSON = async (name, url) => {
     check("/api/fireball", age < 30 * DAY, `newest event ${fmtAge(age)} ago`);
   } catch (e) { check("/api/fireball", false, `unreachable: ${e.message}`); }
 
+  /* Two ways the sky calendar goes wrong, and the obvious one is the slower to
+     show. Running out of events is months away; the runner quietly losing its
+     route to in-the-sky.org is today — and tools/seed-ical.js now skips a run it
+     cannot complete rather than emailing about every blip, which is only safe
+     because this notices when the skips stop being blips. `last-modified` is the
+     R2 seed time (functions/api/ical.js sets it from the object's upload); it is
+     absent when the Function fell through to a live upstream fetch, which is by
+     definition not a stale snapshot. */
   try {
     const r = await fetchRetry("/api/ical", `${SITE}/api/ical?year=${new Date().getUTCFullYear()}`);
     const t = await r.text();
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
     const future = [...t.matchAll(/DTSTART:(\d{8})/g)].map((m) => m[1]).filter((d) => d >= stamp);
-    check("/api/ical", future.length > 0, `${future.length} events still upcoming this year`);
+    const lm = r.headers.get("last-modified");
+    const seeded = lm ? Date.now() - new Date(lm).getTime() : null;
+    // The seed runs every six hours, so three days is a dozen missed runs in a
+    // row — comfortably past a bad afternoon, well short of the year running out.
+    const fresh = seeded === null || seeded < 3 * DAY;
+    check("/api/ical", future.length > 0 && fresh,
+      `${future.length} events still upcoming this year · ${seeded === null ? "served live from upstream" : `seeded ${fmtAge(seeded)} ago`}`);
   } catch (e) { check("/api/ical", false, `unreachable: ${e.message}`); }
 
   try {

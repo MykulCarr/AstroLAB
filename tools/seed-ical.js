@@ -69,15 +69,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* One blip should not lose the run and send a failure email — but in-the-sky.org
    is a small volunteer site, so retry sparingly and only for a network error or
    a 5xx. A bot challenge or a 4xx is a real answer: retrying it is rude and
-   would not change the outcome. */
+   would not change the outcome.
+
+   The waits are minutes, not seconds. The site is a single box in the UK with no
+   CDN in front of it, and what we actually see when it fails is a connect
+   timeout — nothing answering at all — which is a reboot or a network hiccup on
+   their end, not a slow reply. Three and a half minutes of patience rides that
+   out; the original thirty seconds did not, and four requests is still polite
+   for a machine that is not even answering them. */
+const BACKOFF = [30, 60, 120];         // seconds between tries; its length sets the count
+
 async function fetchYear(year) {
-  for (let attempt = 1; ; attempt++) {
+  for (let attempt = 0; ; attempt++) {
     try {
       return await fetchYearOnce(year);
     } catch (e) {
-      if (attempt === 3 || !e.transient) throw e;
-      console.error(`  ${year}: ${describe(e)} — retrying in ${attempt * 10}s (${attempt}/2)`);
-      await sleep(attempt * 10_000);
+      const wait = BACKOFF[attempt];
+      if (!wait || !e.transient) throw e;
+      console.error(`  ${year}: ${describe(e)} — retrying in ${wait}s (${attempt + 1}/${BACKOFF.length})`);
+      await sleep(wait * 1000);
     }
   }
 }
@@ -86,7 +96,12 @@ async function fetchYearOnce(year) {
   let r;
   try {
     /* No timeout before this, so a hung connection sat until the job's own
-       10-minute limit and reported nothing useful. */
+       limit and reported nothing useful. Note this bounds the whole request and
+       not the connect: undici gives up on an unanswered SYN after its own 10 s,
+       which is where "Connect Timeout Error … timeout: 10000ms" in the log comes
+       from, not from here. Ten seconds to open a socket is already generous — a
+       box that has not answered by then is down, not slow — so there is nothing
+       to raise. */
     r = await fetch(`https://in-the-sky.org/newscalyear_ical.php?year=${year}&maxdiff=7`, {
       headers: { "Accept": "text/calendar, text/plain, */*", "User-Agent": UA },
       signal: AbortSignal.timeout(30_000),
@@ -112,9 +127,35 @@ async function fetchYearOnce(year) {
 
   if (!DRY && !await checkToken(thisYear)) process.exit(1);
 
+  /* Once the site has stopped answering, it has stopped answering for both
+     years — so don't spend another three minutes proving it, and don't knock on
+     a door nobody is behind. */
+  let unreachable = null;
+
   for (const year of years) {
+    if (unreachable) { console.error(`  ${year}: skipped — upstream still unreachable`); continue; }
+
     // Posted raw; /api/ical-seed trims it with the same module the reader uses.
-    const body = await fetchYear(year);
+    let body;
+    try {
+      body = await fetchYear(year);
+    } catch (e) {
+      /* A refresh we could not make is not a calendar gone wrong. The snapshot
+         in R2 covers this whole year and the next, so missing one run changes
+         nothing a visitor can see — failing here would email about someone
+         else's server being briefly unreachable, and would skip the currency
+         check that is the actual watchdog. So an unreachable upstream is a skip,
+         and check-currency.js decides whether the calendar has really gone
+         stale: it fails once the served snapshot stops being refreshed, which is
+         the difference between a blip and the runner route being closed. A
+         challenge page or a 4xx still fails here, because that means the
+         workaround this script exists to be has stopped working. */
+      if (!e.transient) throw e;
+      unreachable = e;
+      console.error(`  ${year}: upstream unreachable — ${describe(e)}`);
+      console.error("  keeping the snapshot already in R2; the currency check below is what fails if it has gone stale");
+      continue;
+    }
     const events = (body.match(/^BEGIN:VEVENT/gmi) || []).length;
     if (!events) { console.error(`  ${year}: no events — refusing to overwrite a good snapshot`); process.exitCode = 1; continue; }
 

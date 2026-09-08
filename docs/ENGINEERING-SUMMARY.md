@@ -108,11 +108,32 @@ Two things a panel-specific integration has to handle itself:
   failure that way and hides the real reason (`ECONNRESET`, `ENOTFOUND`, a TLS
   error) in `e.cause`, so both seeders now unwrap it before printing. The fetch
   also had no timeout, and a single blip against a small volunteer site failed
-  the whole run and sent the notification email. `fetchYear` now retries three
-  times with a 30 s timeout and a 10/20 s backoff, but **only** for a network
-  error or a 5xx: a bot challenge or a 4xx is a real answer, and retrying it
-  would be both rude and pointless. What did work is the guard — the run
-  refused to post, and R2 kept the good snapshot (514 + 454 events) throughout.
+  the whole run and sent the notification email. `fetchYear` retries, but
+  **only** for a network error or a 5xx: a bot challenge or a 4xx is a real
+  answer, and retrying it would be both rude and pointless. What did work is the
+  guard — the run refused to post, and R2 kept the good snapshot (514 + 454
+  events) throughout.
+
+  **And an unreachable upstream is a skip, not a failure.** Run 34187746064 then
+  failed the *retries* — three connect timeouts to `in-the-sky.org:443` in a
+  minute — and the two runs after it succeeded untouched. in-the-sky.org is one
+  box in the UK on a single A record with no CDN, so what a failure looks like
+  is nothing answering the SYN at all: a reboot, not a slow reply. Two changes
+  follow. The backoff is now 30/60/120 s, because a minute is too short a window
+  to ride out a machine restarting; and once a year has exhausted it, the seeder
+  **prints the reason and exits 0**, leaving the snapshot already in R2 — a
+  refresh that did not happen is not a stale calendar, and a whole-year snapshot
+  loses nothing by missing one six-hourly run. The second year is skipped
+  without another request, since the site is either answering or it is not.
+
+  That silence is only safe because something else is watching: `check-currency.js`
+  now reads the `last-modified` on `/api/ical` — which `functions/api/ical.js`
+  sets from the R2 object's upload time — and **fails if the served snapshot is
+  more than 3 days old**, a dozen missed runs in a row. So a blip is quiet and
+  the runner route closing for good still emails within days, rather than in the
+  months it would take this year's events to run out. Note the timeout in that
+  log is undici's own 10 s connect timeout, not the script's 30 s
+  `AbortSignal` — there is no knob to raise, and none worth raising.
 
 - **Space Weather's timers stop when the tab is hidden.** `refreshLive` (scales,
   sun, solar cycle, alerts) runs every 5 min and `refreshNeo` every 30; both
@@ -397,7 +418,11 @@ check first if they stop loading.
   request is now bounded (15 s) and retried 3× with a 3 s backoff: a 429 is
   forgiven outright, a 5xx only if it clears. Bodies the check doesn't read are
   cancelled; an unread one holds its socket open and once left the job idling
-  four minutes past its final line, against a 10-minute cap.
+  four minutes past its final line, against what was then a 10-minute cap (now
+  15, to leave room for the seeders' longer backoffs). The check also runs with
+  `if: ${{ !cancelled() }}`, so a seeder failing above it doesn't switch off the
+  step that says what the site is actually serving — the job still fails, the
+  email just arrives with the diagnosis in it.
 - **Clean URLs:** Pages 308-redirects `/page.html` → `/page`. Because of this, any
   new gated directory must be verified at *both* `/thing` and `/thing/` — a gate
   that only catches one form leaves the page reachable.

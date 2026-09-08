@@ -33,3 +33,27 @@ TOKEN=yourpassphrase node nexlab-watch.js "C:\path\to\exports"
 
 Everything it uploads can be re-titled or edited later from the gallery's admin
 controls. The matching telescope-control helper lives in [`../bridge/`](../bridge/README.md).
+
+## seed-launches.js / seed-ical.js — refresh the caches Cloudflare can't
+
+Two upstreams refuse Cloudflare's shared egress: Launch Library 2 rate-limits it,
+and in-the-sky.org challenges it with Anubis. A GitHub runner has its own address
+and gets past both, so `.github/workflows/seed-launches.yml` runs these every six
+hours and pushes the results into R2. You rarely need to run them by hand.
+
+```
+SEED_TOKEN=<seed or admin token> node tools/seed-ical.js
+SEED_TOKEN=<...> node tools/seed-launches.js
+node tools/seed-ical.js --dry-run          # build without posting; no token needed
+```
+
+`SEED_TOKEN` is a repository secret on GitHub and a Pages secret on Cloudflare —
+the two must match, and neither belongs in the repo. `ADMIN_TOKEN` also works.
+
+**When a run emails you, read which step failed.** The seeders treat an upstream
+that won't answer as a skip, not a failure: they log the reason, leave the
+snapshot already in R2 alone, and exit 0, because a refresh that didn't happen is
+not stale data. So a red run means something that won't fix itself — a bot
+challenge, a 4xx, a rejected token — or the last step, `check-currency.js`,
+finding that what the site actually serves has gone out of date. That last step
+runs even when a seeder above it failed, so the email carries the diagnosis.

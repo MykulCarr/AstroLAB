@@ -38,7 +38,10 @@ concurrency:
 jobs:
   seed:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Room for both seeders to sit out an upstream that has gone quiet: the sky
+    # calendar now waits out three and a half minutes of silence before giving
+    # up on a year, and the currency check retries every source it reads.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -78,5 +81,12 @@ jobs:
       # A failed run emails whoever owns the repo. That notification is the
       # point: the previous outage went unnoticed for over two months, and the
       # calendar outage above was caught by this step within hours.
+      #
+      # It runs even when a seeder above failed, because a seeder failing is
+      # exactly when you most want to know what the site is actually serving —
+      # and a step that only runs after a clean sweep is a watchdog the first
+      # blip switches off. The job still fails if a seeder did; this only adds
+      # the diagnosis to the email.
       - name: Confirm the site now serves current data
+        if: ${{ !cancelled() }}
         run: node tools/check-currency.js --site https://astrolab-bud.pages.dev
