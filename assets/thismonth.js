@@ -67,6 +67,25 @@
       </div>`;
   }
 
+  /* ---------- tonight's digest ---------- */
+  /* Written once a day by tools/build-digest.js (GitHub Actions), which asks
+     the ai-engine for a short blurb and falls back to a plain-data summary
+     when the engine — reachable only over Tailscale, and on a machine that
+     sleeps — doesn't answer. /api/digest already hides anything missing or
+     more than 36h old, so a `null` body here just means "nothing to show
+     yet," not a broken feed; the section stays hidden rather than showing an
+     error for what is, deliberately, a nice-to-have. */
+  async function renderDigest() {
+    let d;
+    try {
+      const r = await fetch("/api/digest");
+      d = r.ok ? await r.json() : null;
+    } catch { d = null; }
+    if (!d || !d.text) return;
+    $("#tmDigest").innerHTML = `<span class="k">Tonight</span><div class="text">${esc(d.text)}</div>`;
+    $("#tmDigestSection").hidden = false;
+  }
+
   /* ---------- iCal feed ---------- */
   function inferType(t) {
     const s = t.toLowerCase();
@@ -176,6 +195,7 @@
   async function boot() {
     $("#tmAsOf").textContent = fmtFull(today);
     renderMoon();
+    renderDigest();  // independent of the feed below; never blocks it
     const feed = await getFeed();
     if (!feed.length) { feedError(["#tmTop", "#tmPlanets", "#tmEvents"]); return; }
     renderTargets(feed);

@@ -57,3 +57,32 @@ not stale data. So a red run means something that won't fix itself — a bot
 challenge, a 4xx, a rejected token — or the last step, `check-currency.js`,
 finding that what the site actually serves has gone out of date. That last step
 runs even when a seeder above it failed, so the email carries the diagnosis.
+
+## build-digest.js — tonight's sky, best-effort from the ai-engine
+
+`.github/workflows/sky-digest.yml` runs this once a day. It reads AstroLAB's
+own `/api/ical` and today's moon phase, asks the ai-engine (the AI Engine and
+Tools project, on a NUC reachable only over Tailscale) for a short observing
+blurb, and posts whichever text it ends up with to `/api/digest-seed`.
+
+```
+SEED_TOKEN=<seed or admin token> node tools/build-digest.js
+node tools/build-digest.js --dry-run       # build without posting; no token needed
+```
+
+The engine call is **never load-bearing** — the NUC sleeps, and even awake it
+might be unreachable from wherever this runs. Any failure to reach it or parse
+a usable answer back falls straight through to a plain-data fallback ("Tonight:
+Waxing Gibbous, 78% illuminated…") built from the same feed, and *that* gets
+published instead. The job only fails if the final POST to `/api/digest-seed`
+fails — an unreachable engine is a normal day, not an error.
+
+Config: `AI_ENGINE_URL` (default `http://100.95.244.105:8800`), `SITE` (the
+workflow uses the `.pages.dev` host, like the seeders above, to sidestep
+Cloudflare's bot challenge on the custom domain from a datacenter IP).
+
+**GitHub Actions secrets this workflow needs**, beyond `SEED_TOKEN`:
+`TAILSCALE_OAUTH_CLIENT_ID` and `TAILSCALE_OAUTH_SECRET` — an OAuth client
+from the Tailscale admin console (Settings → OAuth clients), scoped to create
+devices tagged `tag:ci`. The action joins the run to the tailnet as a
+temporary, auto-approved device for the duration of the job only.

@@ -1,0 +1,63 @@
+# Publish "tonight's sky" — a short AI-written observing blurb for the top of
+# /thismonth, built once a day from AstroLAB's own calendar data plus a
+# best-effort call to the ai-engine.
+#
+# Why a GitHub runner: the ai-engine (AI Engine and Tools project) runs on a
+# NUC that's reachable only over its owner's Tailscale network, never from the
+# public internet or from Cloudflare's egress. The `tailscale/github-action`
+# step below joins this run to that tailnet as a temporary, auto-approved
+# device so tools/build-digest.js can reach it directly; no inbound port is
+# opened on the NUC for this.
+#
+# The NUC also sleeps, so this workflow can join the tailnet cleanly and still
+# find nothing answering at the other end. That's an expected outcome, not a
+# failure — see the file header in tools/build-digest.js for what happens then.
+name: Sky-tonight digest
+
+on:
+  schedule:
+    # Once a day, timed to land before evening in the Eastern US.
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sky-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"     # built-in fetch; the script has no dependencies
+
+      # Ephemeral + tagged: this device disappears from the tailnet as soon as
+      # the run ends, so it never accumulates as something to clean up later.
+      - name: Join the tailnet
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TAILSCALE_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TAILSCALE_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Build and publish tonight's digest
+        env:
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          # Same reason as the other seeders (see seed-launches.yml): a
+          # datacenter IP hitting the custom domain meets Cloudflare's managed
+          # bot challenge before it ever reaches the Function.
+          SITE: https://astrolab-bud.pages.dev
+          AI_ENGINE_URL: http://100.95.244.105:8800
+        run: |
+          if [ -z "$SEED_TOKEN" ]; then
+            echo "SEED_TOKEN repository secret is not set — see docs/tools.md"
+            exit 1
+          fi
+          node tools/build-digest.js

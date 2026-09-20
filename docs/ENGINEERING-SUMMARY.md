@@ -52,7 +52,7 @@
 | **Observatory** | `assets/observatory.js` | `/api/captures`, `/media/*` | Reads the manifest, streams media from R2; lightbox gallery. |
 | **The Sky** | `assets/sky.js` | d3-celestial (self-hosted) | Interactive all-sky map; geolocation via `functions/lib/cities.js`. The **go-to panel** below the map holds 87 targets in six categories — far too many to show at once, so each category is a collapsible `<details>`, closed on a first visit (same accordion idiom as the observing guides). Which ones you left open is remembered in `localStorage` under `astrolab_sky_open` as a JSON array; it's filtered against the live category list on read, so a stale or hand-edited value can't matter. `toggle` doesn't bubble, so it's bound per `<details>` rather than once on the panel the way the target clicks are. **d3-celestial's zoom is relative, and a redraw cancels it.** `animate`'s `zoom` step runs the same internal function `zoomBy()` does, so its `value` is a *factor*, never an absolute level — multiplying the current zoom by a target's `zoomFactor` compounded, and a few jumps in a row pinned the map at the 8x ceiling. `jumpToObject` now resets to 1 first (`zoom 1/current` → `center` → `zoom factor`, every step `duration: 0`), which is d3-celestial's own sequence for constellation jumps: the factor becomes absolute and idempotent, and the map pans at 1x before zooming rather than zooming into the sky it's leaving. `duration` only *delays* the following step, it can't shorten the underlying transition, so a flight takes ~5s either way. Separately, `Celestial.date()` + `redraw()` cancel any zoom transition still in flight — which is why Home recentred but never reset the zoom. Home now runs the zoom reset first and hangs its recentre off `animate`'s per-step `callback`, so the redraw can't land early. **Any edit to a page's own JS/CSS needs a `?v=` bump** on that page's asset URLs, in the same commit (see `sky.html`): Pages serves `/assets/*` with `max-age=14400` while an HTML page revalidates on every request, so for up to four hours a returning visitor keeps the old script and stylesheet. It is worst when the markup changed too and the new HTML meets stale JS. Here that combination rendered the go-to panel empty — the old script looked for `#skyTargetsLeft`/`#skyTargetsRight`, found neither and returned early. Only `/assets/vendor/*` is safe without it, since its version lives in the path. **The zoom bar wraps below 560px**: its five children want ~393px inside a ~316px column on a phone, which pushed the ⛶ expand button outside `.sky-panel`'s `overflow: hidden` — clipped, so unreachable rather than merely scrolled away. |
 | **Telescope** | `assets/telescope.js` | local **bridge** (`bridge/astrolab-bridge.js`) | Talks to a Node program on the owner's machine that drives the mount over TCP using the **Celestron AUX packet protocol** (what CPWI/SkyPortal speak — the WiFi module does *not* answer the ASCII hand-controller protocol; verified on real hardware). The bridge does the sky math itself (RA/Dec ⇄ Alt/Az from site + clock), one-point sync alignment via software offsets, and a 3-second software tracking loop (slow-goto nudges). It **auto-discovers the mount** on the LAN (subnet scan + AUX version query on port 2000; last-known IP and site cached in tmp); `MOUNT_HOST` pins a specific IP / `1.2.3.4` for AP mode. Gotcha: the mount accepts one controller at a time — so the page's Connect/Disconnect toggle (`/connect`, `/disconnect`) releases/retakes the mount without stopping the bridge (page reloads poll only, so they don't steal a released mount back). A top-bar badge polls reachability. |
-| **Library** | static + `thismonth/messier/glossary.js` | `data/*.json` | This Month → events JSON; Messier → `messier.json`; Glossary → `glossary.json`. |
+| **Library** | static + `thismonth/messier/glossary.js` | `data/*.json` | This Month → events JSON; Messier → `messier.json`; Glossary → `glossary.json`. This Month also shows a "Tonight" blurb from `/api/digest` when one exists (see the digest gotcha below) — the block is `hidden` in the markup and only revealed if a usable response comes back, so a missing digest is invisible rather than an empty box. |
 
 ## Pop-out expand for maps & graphics
 
@@ -194,8 +194,8 @@ See the route table in [STRUCTURE.md](STRUCTURE.md#4-server-side-surface-pages-f
 Summary of auth tiers:
 
 - **Open proxies:** `/api/neo`, `/api/sbdb`, `/api/fireball`, `/api/ical`,
-  `/api/launches`, `/api/captures`, `/media/*`. All six JSON proxies share
-  `functions/lib/cors.js` (see below).
+  `/api/digest`, `/api/launches`, `/api/captures`, `/media/*`. The JSON ones
+  share `functions/lib/cors.js` (see below).
 - **Passphrase-gated (admin):** `/api/upload`, `/api/update`, `/api/delete`,
   `/api/storage`, and the multipart trio `/api/mpu-{create,part,complete}` —
   all via `requireAdmin()` in `functions/lib/admin-auth.js`.
@@ -426,6 +426,20 @@ check first if they stop loading.
 - **Clean URLs:** Pages 308-redirects `/page.html` → `/page`. Because of this, any
   new gated directory must be verified at *both* `/thing` and `/thing/` — a gate
   that only catches one form leaves the page reachable.
+- **The sky-tonight digest is the one feature that depends on a machine
+  Cloudflare can never reach.** The ai-engine (AI Engine and Tools project)
+  answers only on its owner's Tailscale network, and even there it can be
+  asleep. `.github/workflows/sky-digest.yml` joins that tailnet for the one job
+  that needs it (`tailscale/github-action`, an ephemeral device tagged
+  `tag:ci`), then runs `tools/build-digest.js` once a day. The engine call is
+  never load-bearing: any failure to reach it, or a reply with no recognisable
+  answer field, falls straight through to a plain-data blurb built from
+  AstroLAB's own `/api/ical` + moon phase, and that's what gets published
+  instead. `/api/digest` (R2 only, no live upstream to fall back to the way
+  `/api/ical` has one) returns `null` if the digest is missing or more than 36h
+  old, and `thismonth.js` treats `null` the same as "nothing to show" — the
+  block just stays hidden, exactly like an unreachable feed elsewhere on the
+  site. See `docs/tools.md` for the secrets this workflow needs.
 
 ## Tooling & conventions
 

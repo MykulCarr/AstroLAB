@@ -78,7 +78,7 @@ Page-specific files:
 | The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
 | Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
 | Library | [library.html](library.html) | *(shell only)* | [library.css](assets/library.css) | — |
-| · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js) | library.css | `data/astronomy-events.json` |
+| · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js) | library.css | `data/astronomy-events.json`, `/api/digest` |
 | · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js) | library.css | `data/messier.json` |
 | · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js) | library.css | `data/glossary.json` |
 | · Guides | [guides.html](guides.html) | *(static)* | library.css | — |
@@ -98,7 +98,7 @@ AstroLAB/
 ├─ observatory/index.html     # 🔒 owner-only — gated by a Function
 ├─ observatory/data.json      # 🔒 seed data, gated with the page
 ├─ _routes.json               # keeps the root middleware off static assets
-├─ .github/workflows/         # scheduled launch-cache reseed (404'd, see §6)
+├─ .github/workflows/         # scheduled cache/digest reseeds (404'd, see §6)
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ sitemap.xml                # generated — see tools/gen-meta.js
@@ -143,6 +143,8 @@ AstroLAB/
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
 │   │   ├─ ical.js            # sky-events calendar reader (R2, upstream fallback)
 │   │   ├─ ical-seed.js       # token-gated calendar seeder (POST)
+│   │   ├─ digest.js          # tonight's-sky digest reader (R2 only, hides if stale)
+│   │   ├─ digest-seed.js     # token-gated digest seeder (POST)
 │   │   ├─ captures.js        # Observatory manifest (R2)
 │   │   ├─ upload.js update.js delete.js storage.js   # admin (passphrase)
 │   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
@@ -151,6 +153,7 @@ AstroLAB/
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
+│   ├─ lib/digest.js          # digest R2 key + validity check (digest.js + digest-seed.js)
 │   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
 │   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored
 │   │                         #   ones — .gitignore does not stop the deploy), gates
@@ -174,6 +177,7 @@ AstroLAB/
     ├─ check-currency.js      # is anything shown as "current" actually stale?
     ├─ seed-launches.js       # rebuild the launch cache from a non-throttled IP
     ├─ seed-ical.js           # rebuild the sky calendar from an un-challenged IP
+    ├─ build-digest.js        # tonight's-sky blurb: ai-engine, best-effort, always falls back
     ├─ gen-meta.js            # OG/Twitter/canonical tags + sitemap.xml
     ├─ make-og-image.js       # renders og-card.html -> brand/astrolab-og.png
     ├─ og-card.html           # source for the 1200x630 share card
@@ -234,6 +238,8 @@ All three are 404'd on the live site — see below.
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
 | `/api/ical` | GET | — | Annual celestial-event calendar, read from R2 (falls back to upstream) |
 | `/api/ical-seed` | POST | `x-seed-token` | Rebuild the sky calendar (bypasses in-the-sky.org's bot challenge) |
+| `/api/digest` | GET | — | Tonight's-sky blurb, read from R2 (`null` if missing or >36h stale) |
+| `/api/digest-seed` | POST | `x-seed-token` | Publish tonight's digest, built by `tools/build-digest.js` |
 | `/api/captures` | GET | `PRIVATE_KEY` cookie | Observatory media manifest |
 | `/media/*` | GET | `PRIVATE_KEY` cookie | Stream a media object from R2 |
 | `/api/upload` `/api/update` `/api/delete` `/api/storage` | POST/GET | passphrase | Observatory admin |

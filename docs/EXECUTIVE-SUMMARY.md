@@ -43,7 +43,7 @@ of the owner's own astrophotography.
 | **Observatory** 🔒 | The owner's own captured images — a browsable gallery with a private upload/admin flow. |
 | **The Sky** | An interactive horizon-to-horizon star map to find and orient to any object, visible now or not. |
 | **Telescope** 🔒 | A control console that talks to the owner's physical mount (via a small program running on their own computer). |
-| **Library** | Reference hub → This Month (calendar), Messier catalog, Glossary, Guides. |
+| **Library** | Reference hub → This Month (calendar, plus a short daily "Tonight" blurb written by an AI helper when it's reachable), Messier catalog, Glossary, Guides. |
 
 🔒 **Observatory and Telescope are owner-only**, along with the two pages used
 to upload to them. They don't appear in the navigation and return a normal
