@@ -191,8 +191,9 @@ AstroLAB/
 ```
 
 Root config also includes `.gitattributes` (forces LF on `tools/hooks/*` so the
-hook runs under Git for Windows) and `CLAUDE.md` (working rules). Both are now
-404'd on the live site — see below.
+hook runs under Git for Windows), `CLAUDE.md` (working rules) and `STATUS.md`
+(this project's own health/next line, collected by the Projects Dashboard sync).
+All three are 404'd on the live site — see below.
 
 > **Not publicly served:** `wrangler pages deploy .` uploads the whole root and
 > Pages serves every static file (dotfiles included), and `_redirects` can't
@@ -201,7 +202,7 @@ hook runs under Git for Windows) and `CLAUDE.md` (working rules). Both are now
 > Functions run before static serving, so the docs and local-only bridge/tools
 > code stay in the repo but are unreachable on the live site.
 >
-> That trick needs a *directory*. Root-level files (`CLAUDE.md`,
+> That trick needs a *directory*. Root-level files (`CLAUDE.md`, `STATUS.md`,
 > `package.json`, `eslint.config.mjs`, `wrangler.toml`, `.gitignore`,
 > `.gitattributes`) are handled by `functions/_middleware.js`, which 404s a
 > deny-list. That same middleware 301s `www.astrolaboratory.net` to the apex —

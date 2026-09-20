@@ -38,6 +38,11 @@ const HIDDEN = new Set([
      When adding to this list, work from `ls`, not from `git ls-files`. */
   "/TODO.md",
   "/AstroLAB.code-workspace",
+
+  /* STATUS.md is tracked, not gitignored, so it would have been caught by the
+     old git-based sweep — but it is still a file this project writes about
+     itself for the Projects Dashboard, not something a visitor should read. */
+  "/STATUS.md",
 ]);
 
 /* Whole trees that arrive with the upload and have no business being served.
