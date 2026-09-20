@@ -437,3 +437,23 @@ not a watchdog.
 
 Job timeout 10 → 15 min to leave room for the longer waits. Verified: dry run
 514 + 454 events, currency check all green including `seeded 4.4 h ago`.
+
+## 2026-09-20 — Reminder emails: decided against, closing the TODO
+
+Checked the standing question from `TODO.md` (whether AstroLAB needs the
+reminder-email pattern the Projects Dashboard uses for things that expire
+silently). Went looking for a manual step or a deadline here and found none:
+
+- The only recurring job (`Seed caches`) already runs on a schedule and
+  already fails loudly — `check-currency.js` emails on staleness, and the
+  seeder itself emails on a real failure (a bot challenge or a 4xx), just not
+  on a transient network blip (see 2026-09-08 above).
+- Secrets (`ADMIN_TOKEN`, `SEED_TOKEN`, `PRIVATE_KEY`, `LL2_TOKEN`) are static
+  Cloudflare Pages secrets with no rotation policy and no expiry date to miss.
+- The one genuinely manual step in the docs — purge the edge cache when a
+  public route becomes private — is event-triggered by a code change, not
+  time-triggered, so a scheduled reminder can't watch for it; it's already a
+  standing rule in `CLAUDE.md` instead.
+
+Nothing here fails silently on a clock. Closing the TODO rather than building
+a reminder system with nothing to watch.
