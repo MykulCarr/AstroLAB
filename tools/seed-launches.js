@@ -180,13 +180,31 @@ async function build(scope) {
 
     if (DRY) { console.log(`  ${scope}: dry run, not posted`); continue; }
 
-    const r = await fetch(`${SITE}/api/launches-seed?scope=${scope}`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-seed-token": TOKEN },
-      body: JSON.stringify({ builtAt: Date.now(), results }),
-    });
-    const text = await r.text();
-    console.log(`  ${scope}: POST ${r.status} ${text.slice(0, 120)}`);
-    if (!r.ok) process.exitCode = 1;
+    await postResults(scope, results);
   }
 })().catch((e) => { console.error(describe(e)); process.exit(1); });
+
+/* Run 35562807975 built 369 upcoming launches fine, then the POST to our own
+   site died with ECONNRESET — a network blip, not a bad token or bad data.
+   That was uncaught, so it aborted the script before "recent" ever got a
+   turn. Retry a couple of times; a real HTTP failure (4xx/5xx) still just
+   flags process.exitCode and moves on, same as before. */
+async function postResults(scope, results) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const r = await fetch(`${SITE}/api/launches-seed?scope=${scope}`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-seed-token": TOKEN },
+        body: JSON.stringify({ builtAt: Date.now(), results }),
+      });
+      const text = await r.text();
+      console.log(`  ${scope}: POST ${r.status} ${text.slice(0, 120)}`);
+      if (!r.ok) process.exitCode = 1;
+      return;
+    } catch (e) {
+      if (attempt === 3) { console.error(`  ${scope}: POST failed — ${describe(e)}`); process.exitCode = 1; return; }
+      console.log(`  ${scope}: POST failed (${describe(e)}) — retrying`);
+      await sleep(5000);
+    }
+  }
+}
