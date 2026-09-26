@@ -408,6 +408,9 @@ check first if they stop loading.
   (`_middleware.js`), which runs *before* static serving and returns a 404.
 - **`bridge/` and `tools/` run on the owner's machine**, not on Cloudflare —
   they're in the repo for convenience and 404'd from the live site.
+  The bridge tees its console output, timestamped, to `~/astrolab-bridge.log`
+  (home folder, not the repo — the deploy root is public); it's the only record
+  of a failed connection, since the site never sees the bridge.
 - **No `node_modules` in the project.** Linting runs via `npx` (`npm run lint`)
   so a direct upload never sweeps up a dependency tree.
 - **Defensive rendering:** space-weather panels load independently; wrap new

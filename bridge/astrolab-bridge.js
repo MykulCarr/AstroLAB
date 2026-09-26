@@ -31,6 +31,22 @@ const os = require("os");
 const fs = require("fs");
 const path = require("path");
 
+// Timestamped log file, so a failed night can be diagnosed afterwards. Every
+// line the bridge prints to the console is copied here (partial lines like
+// "Connecting… " are joined to their result). Lives in your home folder, not
+// the repo, because everything in the deploy root is public.
+const LOG_FILE = path.join(os.homedir(), "astrolab-bridge.log");
+try { if (fs.statSync(LOG_FILE).size > 1e6) fs.renameSync(LOG_FILE, LOG_FILE + ".old"); } catch {}
+let pending = "";
+const consoleWrite = process.stdout.write.bind(process.stdout);
+process.stdout.write = (chunk, ...rest) => {
+  pending += chunk;
+  const lines = pending.split("\n"); pending = lines.pop();
+  const stamped = lines.filter((l) => l.trim()).map((l) => `${new Date().toISOString()}  ${l}\n`).join("");
+  if (stamped) try { fs.appendFileSync(LOG_FILE, stamped); } catch {}
+  return consoleWrite(chunk, ...rest);
+};
+
 const CFG = {
   port: Number(process.env.PORT || 8765),
   mountHost: process.env.MOUNT_HOST || "auto",
@@ -200,8 +216,8 @@ class AuxMount {
           this.connected = true; sock.setTimeout(0); resolve();
         });
         sock.setTimeout(6000, () => sock.destroy(new Error("timed out"))); // fail fast if unreachable
-        sock.on("error", (e) => { this.connected = false; reject(e); });
-        sock.on("close", () => { this.connected = false; });
+        sock.on("error", (e) => { this.connected = false; console.log(`Mount socket error: ${e.message}`); reject(e); });
+        sock.on("close", () => { if (this.connected) console.log("Mount connection dropped."); this.connected = false; });
       }).finally(() => { this.connecting = null; });
     }
     return this.connecting;
@@ -465,13 +481,14 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/sync") { await mount.sync(Number(b.ra), Number(b.dec)); return json(res, 200, { ok: true }); }
     if (url.pathname === "/setsite") { await mount.setSite(Number(b.lat), Number(b.lon)); return json(res, 200, { ok: true }); }
     if (url.pathname === "/tracking") { await mount.setTracking(!!b.on); return json(res, 200, { ok: true }); }
-    if (url.pathname === "/connect") { await mount.take(); return json(res, 200, { ok: true }); }
-    if (url.pathname === "/disconnect") { await mount.release(); return json(res, 200, { ok: true }); }
+    if (url.pathname === "/connect") { console.log("Telescope page asked to (re)connect."); await mount.take(); return json(res, 200, { ok: true }); }
+    if (url.pathname === "/disconnect") { console.log("Telescope page released the mount."); await mount.release(); return json(res, 200, { ok: true }); }
     return json(res, 404, { error: "not found" });
-  } catch (e) { return json(res, 500, { error: String(e.message || e) }); }
+  } catch (e) { console.log(`${url.pathname} failed: ${e.message || e}`); return json(res, 500, { error: String(e.message || e) }); }
 });
 
 (async () => {
+  console.log(`--- bridge starting (${CFG.sim ? "sim" : "real mount"}, port ${CFG.port}) ---`);
   if (!CFG.sim) {
     const host = await resolveMountHost(CFG.mountPort);
     mount = new AuxMount(host, CFG.mountPort);

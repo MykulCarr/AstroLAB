@@ -34,50 +34,78 @@ Then open the **Telescope** page on AstroLAB and click **Connect**
 (default `http://localhost:8765`). You'll see a simulated mount you can GoTo
 and slew — handy for learning the controls.
 
-## Run it for real
+## Run it for real — step by step
 
-1. **Power on** the mount with the tube level and (roughly) pointed north —
-   no hand-controller alignment needed; you align from the Telescope page
-   (send location, GoTo a bright star, center it, Sync). **Close CPWI /
-   SkyPortal** — the mount talks to one app at a time.
-2. **Put the mount on your Wi-Fi.** In the SkyPortal app, set the WiFi module to
-   *join your home network* ("connect to existing network" / Station mode), and
-   make sure this computer is on that same Wi-Fi. This keeps the computer's
-   internet on, so the AstroLAB site still loads while you observe.
-3. **Run the bridge — it finds the mount for you.** Double-click
-   `start-bridge.cmd` (Windows), or:
+Each step says **where** you do it: 📱 phone, 🔭 the mount itself, or 💻 the
+PC (the bridge only listens on `127.0.0.1`, so the browser driving the mount
+must be on the same PC that runs the bridge — the phone can't drive it).
 
-   ```sh
-   node astrolab-bridge.js
-   ```
+**One-time setup — put the mount on your home Wi-Fi**
 
-   It scans your network, connects, and remembers the mount for next time. No IP
-   to look up.
-4. Open the **Telescope** page and **Connect** (default `http://localhost:8765`).
+1. 🔭 Power on the mount, tube level and roughly pointed north. No hand-controller
+   alignment is needed; you align from the Telescope page.
+2. 📱 Open the Celestron **SkyPortal** app → connect to the mount's own
+   `Celestron-####` Wi-Fi → in the app's WiFi settings choose *connect to existing
+   network* (Station mode) and pick your home Wi-Fi.
+3. 📱 Join your phone back to home Wi-Fi, confirm the app still sees the mount,
+   then **fully close the app** (swipe it away). The mount serves one controller
+   at a time, so a phone app that is still open will block the bridge.
 
-### If it can't find the mount
+**Every session**
 
-The bridge prints the subnets it scanned and whether anything answered, e.g.
-`Looking for your mount on 192.168.0.0/24… not found.` Use that to tell which
-case you're in:
+4. 🔭 Power on the mount. Wait ~30 seconds for its Wi-Fi module to join.
+5. 📱 **Force-close the Celestron app** if it is open (see step 3).
+6. 💻 Make sure the PC is on the **same Wi-Fi** as the mount (not a guest network).
+7. 💻 Double-click `bridge/start-bridge.cmd` (or run `node bridge/astrolab-bridge.js`).
+   A black window opens and **must stay open** while you observe.
+8. 💻 Read the window. The good outcome is, in order:
+   `Checking last-known mount… still there.` (or `Looking for your mount on
+   192.168.x.0/24… found at 192.168.x.x.`) → `Connecting to …… connected.` →
+   `🔭 AstroLAB bridge running`. If you see `not found` or `FAILED`, jump to
+   *If it can't connect* below.
+9. 💻 In your browser open the AstroLAB **Telescope** page. The URL box should read
+   `http://localhost:8765`; click **Connect**. The badge changes from *Bridge
+   offline* to connected and the console panels appear.
+10. 💻 **Alignment Assistant → 1. Site:** click **📍 Use my location** (or type lat/lon
+    and click **Send**). The bridge needs this for all its sky math.
+11. 💻 **Alignment Assistant → 2. Star:** pick a bright star, click **GoTo**, then use
+    the ▲ ◀ ▶ ▼ pad (**Manual Slew**, rate slider 1–9) until it is centred in the
+    eyepiece, then click **✓ Center & Sync here**. *Alignment* now shows aligned.
+12. 💻 Tick **Tracking**. Choose a target under **GoTo** and click **GoTo selected
+    target** (or enter RA/Dec and click **GoTo coordinates**).
+13. 💻 Keep eyes on the scope while it slews. **■ STOP / ABORT** stops it instantly.
+14. 💻 To use the phone app again, release the mount from the Telescope page (the
+    bridge keeps running), then open the app. Take it back with the page's Connect.
+15. 💻 When finished, close the black bridge window, then power off the mount.
 
-- **Still in AP mode?** By default Celestron WiFi modules broadcast their *own*
-  `Celestron-####` / `SkyPortal` network and sit at `1.2.3.4` — they are **not**
-  on your home Wi-Fi until you switch them to Station mode (step 2 above). Check
-  your phone's Wi-Fi list: if you see a `Celestron-####` network, the mount is in
-  AP mode. Either switch it to join your home network, or use AP mode (below).
-- Confirm the mount is powered on and on the **same Wi-Fi** as this computer.
-- Only one app can talk to the mount at a time — close the **SkyPortal** app on
-  your phone if it's connected.
-- Pin the IP yourself to skip discovery (PowerShell):
+### If it can't connect
+
+Everything the bridge prints is also saved with timestamps to
+**`astrolab-bridge.log` in your user folder** (`C:\Users\<you>\astrolab-bridge.log`;
+the previous one is kept as `.log.old` once it passes 1 MB). It records each
+start, discovery result, connect success or failure, dropped mount connection,
+and any command that failed — so after a bad night, open that file first.
+
+Match what the window (or log) said:
+
+- **`Nothing answered on port 2000`** — the mount isn't reachable. Check it is
+  powered and ~30 s have passed, the PC is on the same Wi-Fi, then power-cycle
+  the mount.
+- **`…has port 2000 open but didn't answer as a Celestron mount`** — another app
+  is holding it. Force-close the phone app, then restart the bridge.
+- **`FAILED (timed out)` / `ECONNREFUSED`** — same two causes; also try
+  power-cycling the mount, which clears a stuck connection.
+- **Phone shows a `Celestron-####` network** — the mount is still in AP mode
+  (step 2 not done). Either redo step 2, or use AP mode below.
+- **Pin the IP** to skip discovery (PowerShell):
 
   ```powershell
   $env:MOUNT_HOST="192.168.1.42"; node astrolab-bridge.js
   ```
 
-- Prefer the mount's own **Direct-Connect / AP** network instead (it broadcasts
-  a `Celestron-####` Wi-Fi; this computer then has no internet)? Join that
-  network and use the AP default: `$env:MOUNT_HOST="1.2.3.4"; node astrolab-bridge.js`.
+- **Prefer the mount's own Direct-Connect / AP network** (this PC then has no
+  internet)? Join the `Celestron-####` Wi-Fi from the PC and use the AP default:
+  `$env:MOUNT_HOST="1.2.3.4"; node astrolab-bridge.js`.
 
 ## Config (environment variables)
 
