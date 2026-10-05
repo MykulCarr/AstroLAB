@@ -101,6 +101,8 @@ AstroLAB/
 ├─ .github/workflows/         # scheduled cache/digest reseeds (404'd, see §6)
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
+├─ sw.js                      # service worker: install eligibility + offline fallback only
+├─ offline.html               # shown by sw.js when a page load fails offline
 ├─ sitemap.xml                # generated — see tools/gen-meta.js
 ├─ _headers                   # CSP + security headers (static assets only)
 ├─ robots.txt

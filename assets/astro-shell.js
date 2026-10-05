@@ -156,4 +156,12 @@
     poll = setInterval(probe, 10000);
   }
   setupBridgeBadge();
+
+  /* PWA: link the manifest and register the service worker so Chrome offers
+     "Install app". Done here so every page gets it from one place. */
+  const mf = document.createElement("link");
+  mf.rel = "manifest";
+  mf.href = "/manifest.json";
+  document.head.appendChild(mf);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 })();

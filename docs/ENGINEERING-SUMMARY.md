@@ -444,6 +444,16 @@ check first if they stop loading.
   block just stays hidden, exactly like an unreachable feed elsewhere on the
   site. See `docs/tools.md` for the secrets this workflow needs.
 
+## Installable app (PWA)
+
+`assets/astro-shell.js` injects `<link rel="manifest">` and registers `/sw.js` on
+every page, so Chrome offers "Install app". `sw.js` is **not a cache**: all
+content is live data, so it handles only failed page navigations (serving
+`/offline.html`) and passes everything else through. Don't add page or API
+caching there without thinking about stale launch / space-weather data. `/sw.js`
+and `/offline.html` are excluded in `_routes.json` so the root middleware
+doesn't run on them.
+
 ## Tooling & conventions
 
 - **Lint:** `npm run lint` / `npm run lint:fix` — ESLint 9 flat config

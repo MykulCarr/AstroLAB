@@ -10,6 +10,9 @@
     "/favicon.ico",
     "/robots.txt",
     "/manifest.json",
+    "/sw.js",
+    "/offline",
+    "/offline.html",
     "/sitemap.xml",
     "/BingSiteAuth.xml"
   ]
