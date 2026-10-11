@@ -33,8 +33,8 @@
       desc: "Final cosmology analyses from a six-year wide-field imaging survey with the Dark Energy Camera, constraining dark energy from supernovae, lensing and clustering." },
     { name: "Vera C. Rubin Observatory — LSST", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "active", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/",
       desc: "The Legacy Survey of Space and Time began in June 2026 and will image the entire southern sky every few nights for a decade, cataloguing billions of objects for dark energy, the Milky Way and transients. Its first weeks of observing alone turned up more than 11,000 previously unknown asteroids." },
-    { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2 (awaiting launch)", cat: "cosmology", status: "building", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/",
-      desc: "A wide-field infrared survey telescope targeting dark energy, microlensing exoplanets and a vast census of galaxies. It arrived at Kennedy Space Center in June 2026 and is scheduled to launch on a Falcon Heavy in late August 2026, well ahead of its original schedule." },
+    { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2", cat: "cosmology", status: "commish", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/",
+      desc: "A wide-field infrared survey telescope targeting dark energy, microlensing exoplanets and a vast census of galaxies. It launched on a Falcon Heavy on 30 August 2026, months ahead of its original schedule, and is now in its roughly three-month checkout before science observations begin." },
 
     // ---- Cosmic Microwave Background ----
     { name: "Simons Observatory", host: "Simons Foundation / Princeton, UC San Diego et al.", loc: "Cerro Toco, Atacama, Chile", cat: "cmb", status: "commish", tags: ["CMB", "polarization"], url: "https://simonsobservatory.org/",
@@ -45,8 +45,8 @@
       desc: "Small-aperture telescopes hunting the primordial gravitational-wave signature — B-mode polarization — that cosmic inflation would imprint on the CMB." },
 
     // ---- Gravitational Waves ----
-    { name: "Advanced LIGO", host: "Caltech & MIT — LIGO Laboratory (NSF)", loc: "Hanford, WA & Livingston, LA", cat: "gw", status: "active", tags: ["interferometer", "O4 run"], url: "https://www.ligo.caltech.edu/",
-      desc: "Twin 4 km laser interferometers detecting gravitational waves from merging black holes and neutron stars; the O4 observing run is logging detections at a steady cadence." },
+    { name: "Advanced LIGO", host: "Caltech & MIT — LIGO Laboratory (NSF)", loc: "Hanford, WA & Livingston, LA", cat: "gw", status: "commish", tags: ["interferometer", "post-O4 upgrades"], url: "https://www.ligo.caltech.edu/",
+      desc: "Twin 4 km laser interferometers that detect gravitational waves from merging black holes and neutron stars. The O4 run ended in November 2025 after about 300 candidate signals; the detectors are now in an upgrade and commissioning phase ahead of the next observing run." },
     { name: "Virgo", host: "European Gravitational Observatory (EGO)", loc: "Cascina, Italy", cat: "gw", status: "active", tags: ["interferometer"], url: "https://www.virgo-gw.eu/",
       desc: "A 3 km interferometer that, with LIGO and KAGRA, forms a global network triangulating gravitational-wave sources on the sky." },
     { name: "KAGRA", host: "University of Tokyo — ICRR", loc: "Kamioka mine, Japan", cat: "gw", status: "active", tags: ["underground", "cryogenic"], url: "https://gwcenter.icrr.u-tokyo.ac.jp/en/",
