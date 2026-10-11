@@ -100,7 +100,7 @@ AstroLAB/
 ├─ observatory/index.html     # 🔒 owner-only — gated by a Function
 ├─ observatory/data.json      # 🔒 seed data, gated with the page
 ├─ _routes.json               # keeps the root middleware off static assets
-├─ .github/workflows/         # scheduled cache/digest reseeds (404'd, see §6)
+├─ .github/workflows/         # scheduled reseeds, curation check, weekly digest (404'd, see §6)
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ sw.js                      # service worker: install eligibility + offline fallback only
@@ -309,7 +309,12 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `node tools/check-csp.mjs` (a new third-party resource that CSP would block),
   `node tools/test-security.mjs` (CORS + admin-token logic),
   `node tools/check-links.js` (dead and lossy outbound links),
-  `node tools/check-currency.js` (stale feeds and expired dataset entries).
+  `node tools/check-currency.js` (stale feeds and expired dataset entries),
+  `node tools/check-curated.js` (hand-curated files untouched for 30 days, or
+  sentences still looking ahead to a past date — runs weekly as the "Curation
+  check" workflow and emails on failure),
+  `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub
+  issues; thresholds in `tools/alerts.config.json`).
   Add `node tools/gen-meta.js --check` when pages changed — it exits non-zero
   if the share tags or sitemap are stale.
 - **Check mobile with `tools/shot.js`, not `chrome --screenshot`.** Plain

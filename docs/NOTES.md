@@ -463,3 +463,8 @@ a reminder system with nothing to watch.
 - New `/fireballs` page. Archive of all CNEOS fireballs since 1988 in R2 `history/fireballs.json` (merge-only, seeded by the "Seed caches" workflow); nightly Global Meteor Network summaries in `history/meteors.json` (backfilled 60 days).
 - `tools/check-curated.js` + weekly "Curation check" workflow: flags curated files with no commit in 30 days and future-tense sentences whose date has passed. Control-tested against the old Currents file (it caught Roman). First real run flagged `data/missions.json` (54 days).
 - Picked up next: alerts (owner-only first; needs a channel decision — ntfy push vs email), refresh Missions, UAP brainstorm, optional map overlay of GMN meteors.
+
+## 2026-10-11 (later) — Missions pass and owner alerts
+- Missions: MAVEN → LOST (Dec 2025, declared unrecoverable June 2026), Unity → RETIRED, New Shepard → PAUSED (Jan 2026, ≥2 yrs), Artemis III restructured into a late-2027 Earth-orbit test with the first landing on Artemis IV (2028). **Not verified, left alone:** Juno's status after its extended mission expired 30 Sep 2025; Starship Flight 14 (late Sep, secondary sources only); New Glenn's May 2026 static-fire explosion (single source); Artemis III crew names.
+- Alerts: `tools/alerts.mjs` opens GitHub issues assigned to the owner (GitHub emails them). Instant step in "Seed caches", weekly digest workflow (Sundays). Control-tested by forcing a low threshold (issues #1, #2, closed as tests); repeat run correctly skipped them.
+- Pick up next: visitor subscriptions (needs a privacy decision), optional GMN meteor overlay on the map, Juno status check.
