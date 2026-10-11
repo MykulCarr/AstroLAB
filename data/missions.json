@@ -13,7 +13,7 @@
       "cls": "complete"
     },
     "tagline": "Crewed lunar flyby • SLS Block 1 + Orion",
-    "significance": "Humanity's return to deep space. In April 2026, Artemis II carried four astronauts on a free-return loop around the Moon — the first crewed voyage beyond low-Earth orbit since Apollo 17 in 1972. The nine-day flight proved Orion with a crew aboard and set the stage for a lunar landing on Artemis III.",
+    "significance": "Humanity's return to deep space. In April 2026, Artemis II carried four astronauts on a free-return loop around the Moon — the first crewed voyage beyond low-Earth orbit since Apollo 17 in 1972. The nine-day flight proved Orion with a crew aboard and set the stage for Artemis III, now a crewed Earth-orbit test, and the first landing on Artemis IV.",
     "story": [
       {
         "date": "Apr 1, 2026",
@@ -61,7 +61,7 @@
     "legacy": {
       "heading": "Why it matters",
       "items": [
-        "Cleared Orion + SLS for Artemis III, the first crewed lunar landing since 1972",
+        "Cleared Orion + SLS for Artemis III, now a crewed Earth-orbit test ahead of the first landing on Artemis IV",
         "Returned humans to deep space and re-opened the cislunar frontier",
         "Validated the life-support, comms, and entry systems for sustained Moon-to-Mars operations"
       ]
@@ -142,30 +142,30 @@
     "group": "nasa",
     "operator": "NASA",
     "crewed": true,
-    "vehicle": "SLS + Orion + Starship HLS",
-    "when": "Planned · ~2027",
+    "vehicle": "SLS + Orion (+ commercial lander tests)",
+    "when": "Planned · late 2027",
     "status": {
       "label": "PLANNED",
       "cls": "profile"
     },
-    "tagline": "First crewed lunar landing since 1972",
-    "significance": "The Artemis program's headline goal: return humans to the lunar surface — this time near the south pole, where shadowed craters may hold water ice — and land the first woman and first person of colour on the Moon.",
+    "tagline": "Crewed Orion test in Earth orbit — the first landing moves to Artemis IV",
+    "significance": "Originally the mission to land astronauts on the Moon, Artemis III was restructured in 2026 into a crewed test flight in low-Earth orbit. It will exercise Orion alongside one or both commercial lunar landers (SpaceX and Blue Origin) before NASA commits to a landing — the first since 1972 is now targeted for Artemis IV in 2028.",
     "story": [
       {
         "heading": "The plan",
-        "body": "Orion carries the crew to lunar orbit, where they transfer to a Starship Human Landing System for the descent near the lunar south pole, then return to Orion for the trip home."
+        "body": "Orion carries the crew to low-Earth orbit to rehearse rendezvous, docking and operations with the commercial Human Landing Systems under development. NASA made the change to buy more development and testing time for the landers; its independent safety panel has questioned whether even this schedule is realistic."
       },
       {
-        "heading": "Why the south pole",
+        "heading": "Why the south pole (Artemis IV)",
         "body": "Permanently shadowed polar craters are cold traps that may hold billions of tonnes of water ice — a potential source of drinking water, breathable oxygen, and rocket propellant for a sustained presence."
       }
     ],
     "firsts": {
       "heading": "Goals",
       "items": [
-        "First crewed lunar landing since Apollo 17 (1972)",
-        "First woman and first person of colour to walk on the Moon",
-        "First crewed visit to the lunar south-pole region"
+        "First crewed test of Orion with a commercial lunar lander",
+        "Prove rendezvous and docking before a landing attempt",
+        "Clear the way for Artemis IV: the first crewed landing since Apollo 17, near the lunar south pole (targeted 2028)"
       ]
     },
     "legacy": {
@@ -5427,10 +5427,10 @@
     "group": "nasa",
     "operator": "NASA",
     "crewed": false,
-    "when": "2013 – present",
+    "when": "Nov 2013 – Dec 2025",
     "status": {
-      "label": "ACTIVE",
-      "cls": "active-mission"
+      "label": "LOST",
+      "cls": "lost"
     },
     "tagline": "Studying how Mars lost its atmosphere",
     "significance": "MAVEN (Mars Atmosphere and Volatile Evolution) was NASA's first mission built specifically to study the upper atmosphere of Mars and find out how the planet lost most of the air and water it likely had billions of years ago. By measuring how fast gas is still escaping into space today, the mission worked backward to reconstruct why a once warmer, wetter Mars became the cold, dry world seen now. It operated for more than eleven years, far past its planned one-year mission, and also relayed data from NASA's surface rovers before contact with it was unexpectedly lost.",
@@ -9421,10 +9421,10 @@
     "group": "commercial",
     "operator": "Blue Origin",
     "crewed": true,
-    "when": "2015 – present",
+    "when": "2015 – paused Jan 2026",
     "status": {
-      "label": "ACTIVE",
-      "cls": "active-mission"
+      "label": "PAUSED",
+      "cls": "complete"
     },
     "tagline": "Reusable suborbital tourism vehicle",
     "significance": "New Shepard is Blue Origin's fully autonomous, reusable rocket and capsule system, named for Alan Shepard, the first American in space. It was the first vehicle to launch past the edge of space and land its booster upright for reuse, and it went on to carry Blue Origin's founder, researchers, and paying customers on brief suborbital hops above the Kármán line. Alongside Virgin Galactic, it helped open a commercial market for suborbital space tourism.",
@@ -9450,9 +9450,14 @@
         "body": "An uncrewed research flight suffered a booster engine failure during ascent. The capsule's escape motor fired automatically, pulling it clear and returning it safely by parachute with no one aboard, and the failure grounded New Shepard for over a year while Blue Origin investigated."
       },
       {
-        "date": "2023 to present",
+        "date": "2023 to January 2026",
         "heading": "Flights resume",
         "body": "New Shepard returned to flight in December 2023 and has since flown further crewed tourism and research missions, including Ed Dwight, who at 90 became the oldest person to reach space, and, in April 2025, an all-female crew, the first since Valentina Tereshkova's solo flight in 1963."
+      },
+      {
+        "date": "January 30, 2026",
+        "heading": "Flights paused",
+        "body": "After its 38th flight, NS-38 on January 22, 2026, Blue Origin announced a pause of at least two years in New Shepard operations, redirecting resources to its human lunar programme. Flights already booked were left unaddressed in the announcement."
       }
     ],
     "firsts": {
@@ -9500,6 +9505,11 @@
       {
         "label": "Capsule capacity",
         "value": "Up to 6 passengers"
+      },
+      {
+        "label": "Flights flown",
+        "value": "38",
+        "note": "last: NS-38, January 22, 2026"
       }
     ]
   },
@@ -9778,10 +9788,10 @@
     "group": "commercial",
     "operator": "Virgin Galactic",
     "crewed": true,
-    "when": "2021 – present",
+    "when": "2018 – Jun 2024",
     "status": {
-      "label": "ACTIVE",
-      "cls": "active-mission"
+      "label": "RETIRED",
+      "cls": "complete"
     },
     "tagline": "Air-launched crewed suborbital tourism",
     "significance": "VSS Unity is Virgin Galactic's SpaceShipTwo-class rocket plane, the vehicle that carried company founder Richard Branson to the edge of space in 2021 and opened the era of routine commercial suborbital space tourism. Air-launched from beneath the carrier aircraft VMS Eve and boosted by its own hybrid rocket motor, Unity has flown paying passengers, researchers, and, in 2021, one of the best-known names in the industry above the atmosphere and back to a runway landing. It replaced Virgin Galactic's first SpaceShipTwo, VSS Enterprise, which was destroyed in a fatal 2014 test flight.",
@@ -10013,7 +10023,7 @@
       },
       {
         "heading": "The Artemis lander",
-        "body": "A version of Starship was selected as the crewed lunar lander for Artemis III and beyond, tying the program's future to its success."
+        "body": "A version of Starship was selected as the crewed lunar lander for the Artemis landings, tying the program's future to its success."
       }
     ],
     "firsts": {
