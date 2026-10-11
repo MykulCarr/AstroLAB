@@ -147,6 +147,8 @@ AstroLAB/
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
 │   │   ├─ fireball-seed.js # POST: merge fireballs into R2 archive (token-gated)
 │   │   ├─ fireball-archive.js # GET: serve the R2 archive
+│   │   ├─ meteor-seed.js   # POST: merge GMN daily summaries into R2 (token-gated)
+│   │   ├─ meteor-archive.js # GET: serve the meteor summaries
 │   │   ├─ ical.js            # sky-events calendar reader (R2, upstream fallback)
 │   │   ├─ ical-seed.js       # token-gated calendar seeder (POST)
 │   │   ├─ digest.js          # tonight's-sky digest reader (R2 only, hides if stale)
@@ -243,6 +245,8 @@ All three are 404'd on the live site — see below.
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
 | `/api/fireball-archive` | GET | — | Full CNEOS history from R2 (`history/fireballs.json`) |
+| `/api/meteor-archive` | GET | — | Nightly Global Meteor Network summaries from R2 (`history/meteors.json`) |
+| `/api/meteor-seed` | POST | `x-seed-token` | Merge-by-date meteor summaries, called by the seed workflow |
 | `/api/fireball-seed` | POST | `x-seed-token` | Merge-only archive update, called by the seed workflow |
 | `/api/ical` | GET | — | Annual celestial-event calendar, read from R2 (falls back to upstream) |
 | `/api/ical-seed` | POST | `x-seed-token` | Rebuild the sky calendar (bypasses in-the-sky.org's bot challenge) |

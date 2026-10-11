@@ -151,7 +151,40 @@
     } catch { $("#fbShowers").innerHTML = `<div class="imp-err">Shower calendar unavailable.</div>`; }
   }
 
+  /* ---- everyday meteors (Global Meteor Network daily summaries) ---- */
+  const SHOWERS = { spo: "Sporadic (no shower)", PER: "Perseids", GEM: "Geminids", ORI: "Orionids", LEO: "Leonids", QUA: "Quadrantids", LYR: "Lyrids",
+    STA: "Southern Taurids", NTA: "Northern Taurids", SDA: "S. δ-Aquariids", ETA: "η-Aquariids", DRA: "Draconids", URS: "Ursids", EGE: "ε-Geminids",
+    SOA: "Southern ο-Aquariids", NOA: "Northern ο-Aquariids", ACL: "α-Capricornids", CTA: "Taurids (all)", KCG: "κ-Cygnids", AUR: "Aurigids", OCT: "October Camelopardalids", NUE: "ν-Eridanids", SPE: "Sept. ε-Perseids" };
+  const showerName = (c) => SHOWERS[c] || c;
+
+  function renderMeteors(m) {
+    const days = m.days;                       // newest first
+    const nights = days.slice(0, 60).reverse();
+    const full = days.slice(2);                // skip the two still-filling days for totals
+    const week = days.slice(2, 9);
+    const avg = Math.round(full.slice(0, 30).reduce((a, d) => a + d.count, 0) / Math.max(1, Math.min(30, full.length)));
+    const tiles = [[days[0].count.toLocaleString(), `On ${days[0].date} (filling in)`], [full[0].count.toLocaleString(), `On ${full[0].date}`],
+      [avg.toLocaleString(), "Average per night, 30 nights"]];
+    $("#mtStats").innerHTML = tiles.map(([n, l]) => `<div class="imp-stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+
+    const max = Math.max(...nights.map((d) => d.count));
+    $("#mtBars").innerHTML = nights.map((d) =>
+      `<div class="fb-yr" title="${d.date}: ${d.count.toLocaleString()} meteors"><i style="height:${Math.max(2, (d.count / max) * 100)}px"></i><span>${d.date.slice(5)}</span></div>`).join("");
+
+    const tot = {};
+    for (const d of week) for (const [c, n] of Object.entries(d.showers)) { tot[c] = (tot[c] || 0) + n; }
+    const weekAll = week.reduce((a, d) => a + d.count, 0);
+    $("#mtShowers").innerHTML = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c, n]) =>
+      `<div class="fb-row"><b>${esc(showerName(c))}</b><span>${n.toLocaleString()} · ${Math.round((n / weekAll) * 100)}%</span></div>`).join("");
+
+    const big = week.flatMap((d) => d.top.map((t) => ({ date: d.date, t }))).sort((a, b) => b.t[5] - a.t[5]).slice(0, 6);
+    $("#mtTop").innerHTML = big.map(({ date, t }) =>
+      `<div class="fb-row"><b>${esc(date)} ${esc(t[0])} UTC</b><span>${t[5] >= 1 ? t[5].toFixed(1) + " kg" : Math.round(t[5] * 1000) + " g"} · ${t[4]} km/s · ${esc(showerName(t[6]))}</span></div>`).join("");
+  }
+
   async function init() {
+    fetch("/api/meteor-archive").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(renderMeteors)
+      .catch(() => { $("#mtStats").innerHTML = `<div class="imp-err">Nightly meteor summaries are unavailable right now.</div>`; });
     renderShowers();
     try {
       const [arch, world] = await Promise.all([
