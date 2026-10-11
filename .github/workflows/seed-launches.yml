@@ -26,6 +26,10 @@ on:
     # times that had already moved.
     - cron: "17 */6 * * *"
   workflow_dispatch:        # and a Run workflow button for when you want it now
+    inputs:
+      meteor_days:
+        description: "Days of Global Meteor Network data to (re)summarise — raise for a one-off backfill"
+        default: "3"
 
 # No repository contents are written — this only calls the site's API.
 permissions:
@@ -86,6 +90,14 @@ jobs:
           SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
           SITE: https://astrolab-bud.pages.dev
         run: node tools/seed-fireballs.mjs
+
+      # Daily summaries of the Global Meteor Network's ~4,000 meteors a night.
+      # Re-posts the last three days because GMN fills a day in over several.
+      - name: Archive meteor summaries
+        env:
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          SITE: https://astrolab-bud.pages.dev
+        run: node tools/seed-meteors.mjs --days ${{ inputs.meteor_days || 3 }}
 
       # A failed run emails whoever owns the repo. That notification is the
       # point: the previous outage went unnoticed for over two months, and the
