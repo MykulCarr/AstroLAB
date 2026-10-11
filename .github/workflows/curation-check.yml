@@ -1,0 +1,26 @@
+# Weekly nudge for the content no feed can keep fresh: the hand-curated lists
+# (Currents, Missions, Impacts). Fails — and so emails the repo owner — when a
+# curated file has had no commit for 30 days, or when a sentence still looks
+# ahead to a date that has passed. See tools/check-curated.js.
+name: Curation check
+
+on:
+  schedule:
+    - cron: "23 14 * * 1"     # Mondays, mid-morning UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0       # the age check reads git history
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: node tools/check-curated.js

@@ -66,6 +66,8 @@
       desc: "Caught hours before entry by the Catalina Sky Survey, this roughly 1 m object burned up in a brilliant green fireball over the Philippines — green usually points to nickel-rich metal burning up in the upper atmosphere." },
     { name: "2024 XA1", when: "3 Dec 2024", year: 2024.92, loc: "Sakha Republic, Siberia, Russia", cat: "predicted", tags: ["predicted impact", "~1,000 km from Tunguska", "10-hour warning"], url: "https://en.wikipedia.org/wiki/2024_XA1",
       desc: "Found ten hours before impact, this small meteoroid fell over a remote stretch of Siberia roughly 1,000 km from where the Tunguska object detonated 116 years earlier — closing out a year with more predicted impacts than any before it." },
+    { name: "2026 RW1", when: "6 Sep 2026", year: 2026.68, loc: "Indian Ocean, off northwest Australia", cat: "predicted", tags: ["13th predicted impact", "~0.6–1.3 m", "~7-hour warning"], url: "https://www.skyatnightmagazine.com/news/asteroid-2026-rw1-impact",
+      desc: "Spotted by the Mount Lemmon Survey in Arizona roughly seven hours before it burned up over the Indian Ocean — counted as the 13th asteroid ever found before striking Earth. Size estimates run from about 0.6 to 1.3 m. Early commentary suggests it may be the first Aten-group asteroid caught in space before impact; the earlier twelve were all Apollo-group, but that claim is still tentative." },
 
     // ── Witnessed falls ──
     { name: "Ensisheim", when: "7 Nov 1492", year: 1492, loc: "Alsace, France", cat: "fall", tags: ["oldest preserved fall", "127 kg", "stony"], url: "https://en.wikipedia.org/wiki/Ensisheim_(meteorite)",
