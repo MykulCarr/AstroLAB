@@ -1,0 +1,179 @@
+/* Fireballs & Meteors — the CNEOS archive (/api/fireball-archive) as a world map,
+   a per-year chart and a sortable log, plus the next meteor-shower peaks from
+   data/astronomy-events.json. Same-origin only; no third-party calls. */
+(() => {
+  "use strict";
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DAY = 864e5, PAGE = 24;
+
+  let events = [];      // parsed rows, newest first
+  let land = [];        // world polygons [[lon,lat],...]
+  let shown = PAGE;
+  let dots = [];        // screen positions of what the map currently draws, for hit-testing
+
+  function parse(data) {
+    const F = Object.fromEntries(data.fields.map((f, i) => [f, i]));
+    const num = (v) => (v == null ? null : parseFloat(v));
+    return data.data.map((r) => {
+      const lat = num(r[F.lat]), lon = num(r[F.lon]);
+      return {
+        t: new Date(r[F.date].replace(" ", "T") + "Z").getTime(),
+        kt: num(r[F["impact-e"]]),
+        alt: num(r[F.alt]), vel: num(r[F.vel]),
+        lat: lat == null ? null : lat * (r[F["lat-dir"]] === "S" ? -1 : 1),
+        lon: lon == null ? null : lon * (r[F["lon-dir"]] === "W" ? -1 : 1),
+        place: r[F["near-place"]], country: r[F["near-country"]],
+        dist: r[F["near-dist-km"]], brg: r[F["near-bearing"]],
+      };
+    });
+  }
+
+  const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  const fmtKt = (kt) => (kt == null ? "—" : `${kt >= 1 ? kt.toFixed(kt < 10 ? 1 : 0) : kt.toFixed(2)} kt`);
+  const near = (e) => {
+    if (!e.place) return "";
+    const where = e.country ? `${e.place}, ${e.country}` : e.place;
+    const mi = e.dist != null ? Math.round(e.dist * 0.621371) : 0;
+    return mi >= 1 ? `${mi.toLocaleString()} mi ${e.brg || ""} of ${where}` : `at ${where}`;
+  };
+
+  /* ---- stats ---- */
+  function renderStats() {
+    const yr = new Date().getUTCFullYear();
+    const biggest = events.reduce((a, e) => ((e.kt || 0) > (a.kt || 0) ? e : a), events[0]);
+    const tiles = [
+      [events.length.toLocaleString(), "Events since 1988"],
+      [events.filter((e) => new Date(e.t).getUTCFullYear() === yr).length, `In ${yr} so far`],
+      [fmtKt(biggest.kt), `Biggest (${new Date(biggest.t).getUTCFullYear()})`],
+      [fmtDate(events[0].t), "Latest"],
+    ];
+    $("#fbStats").innerHTML = tiles.map(([n, l]) => `<div class="imp-stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+  }
+
+  /* ---- map ---- */
+  const filtered = () => {
+    const days = $("#fbPeriod").value, min = parseFloat($("#fbMin").value);
+    const cutoff = days === "all" ? 0 : Date.now() - parseInt(days, 10) * DAY;
+    return events.filter((e) => e.lat != null && e.t >= cutoff && (e.kt || 0) >= min);
+  };
+
+  function drawMap() {
+    const cv = $("#fbMap"), dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth, H = Math.round(W / 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const g = cv.getContext("2d");
+    g.scale(dpr, dpr);
+    const X = (lon) => ((lon + 180) / 360) * W, Y = (lat) => ((90 - lat) / 180) * H;
+
+    g.fillStyle = "#0a0f1a"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(255,255,255,.06)"; g.lineWidth = 1;
+    for (let lon = -150; lon <= 150; lon += 30) { g.beginPath(); g.moveTo(X(lon), 0); g.lineTo(X(lon), H); g.stroke(); }
+    for (let lat = -60; lat <= 60; lat += 30) { g.beginPath(); g.moveTo(0, Y(lat)); g.lineTo(W, Y(lat)); g.stroke(); }
+    g.fillStyle = "#1c2740"; g.strokeStyle = "#2c3a5c";
+    for (const poly of land) {
+      g.beginPath();
+      poly.forEach(([lon, lat], i) => (i ? g.lineTo(X(lon), Y(lat)) : g.moveTo(X(lon), Y(lat))));
+      g.closePath(); g.fill(); g.stroke();
+    }
+
+    dots = [];
+    const k = Math.max(0.4, Math.min(1, W / 800));   // smaller dots on a phone-width map
+    // Biggest last so they sit on top of the small ones.
+    for (const e of filtered().sort((a, b) => (a.kt || 0) - (b.kt || 0))) {
+      const r = k * (2 + 2.2 * Math.log10(1 + (e.kt || 0) * 20)), x = X(e.lon), y = Y(e.lat);
+      const a = Math.min(0.95, 0.35 + Math.log10(1 + (e.kt || 0) * 10) * 0.3);
+      g.fillStyle = `rgba(251,146,60,${a})`; g.strokeStyle = "rgba(255,230,200,.8)"; g.lineWidth = 0.8;
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke();
+      dots.push({ x, y, e });
+    }
+  }
+
+  function tip(ev) {
+    const box = $("#fbMap").getBoundingClientRect(), t = $("#fbTip");
+    const px = ev.clientX - box.left, py = ev.clientY - box.top;
+    let best = null, bd = 16 * 16;
+    for (const d of dots) { const dd = (d.x - px) ** 2 + (d.y - py) ** 2; if (dd < bd) { bd = dd; best = d; } }
+    if (!best) { t.hidden = true; return; }
+    const e = best.e;
+    t.innerHTML = `<b>${esc(fmtDate(e.t))}</b>${esc(fmtKt(e.kt))}${e.place ? `<br>${esc(near(e))}` : ""}`;
+    t.hidden = false;
+    t.style.left = `${Math.max(4, Math.min(px + 12, box.width - 230))}px`;
+    t.style.top = `${Math.max(py - 10, 4)}px`;
+  }
+
+  /* ---- per-year bars ---- */
+  function renderYears() {
+    const by = {};
+    for (const e of events) { const y = new Date(e.t).getUTCFullYear(); by[y] = (by[y] || 0) + 1; }
+    const years = Object.keys(by).map(Number).sort((a, b) => a - b), max = Math.max(...Object.values(by));
+    $("#fbYears").innerHTML = years.map((y) =>
+      `<div class="fb-yr" title="${y}: ${by[y]} events"><i style="height:${Math.max(2, (by[y] / max) * 100)}px"></i><span>${y}</span></div>`).join("");
+  }
+
+  /* ---- log ---- */
+  function renderList() {
+    const byEnergy = $("#fbSort").value === "energy";
+    const sorted = events.slice().sort(byEnergy ? (a, b) => (b.kt || 0) - (a.kt || 0) : (a, b) => b.t - a.t);
+    $("#fbList").innerHTML = sorted.slice(0, shown).map((e) => {
+      const loc = e.lat == null ? "Location not reported" : `${Math.abs(e.lat).toFixed(1)}°${e.lat < 0 ? "S" : "N"}, ${Math.abs(e.lon).toFixed(1)}°${e.lon < 0 ? "W" : "E"}`;
+      return `<div class="imp-fb ${(e.kt || 0) >= 5 ? "big" : ""}">
+        <div class="fb-date">☄️ ${esc(fmtDate(e.t))}</div>
+        <div class="fb-loc">${esc(loc)}</div>
+        ${e.place ? `<div class="fb-near">📍 ${esc(near(e))}</div>` : ""}
+        <div class="imp-fb-rows">
+          <div class="imp-fb-row"><span class="k">Impact energy</span><span class="v">${esc(fmtKt(e.kt))}</span></div>
+          <div class="imp-fb-row"><span class="k">Altitude</span><span class="v">${e.alt != null ? `${(e.alt * 0.621371).toFixed(1)} mi` : "—"}</span></div>
+          <div class="imp-fb-row"><span class="k">Velocity</span><span class="v">${e.vel != null ? `${Math.round(e.vel * 2236.936).toLocaleString()} mph` : "—"}</span></div>
+        </div></div>`;
+    }).join("");
+    $("#fbMore").innerHTML = shown < sorted.length
+      ? `<button class="imp-expand-btn" type="button">Show more <span class="caret">▼</span></button>` : "";
+  }
+
+  /* ---- upcoming shower peaks (recurring dates, no feed needed) ---- */
+  async function renderShowers() {
+    try {
+      const j = await (await fetch("/data/astronomy-events.json")).json();
+      const now = new Date(), y = now.getUTCFullYear();
+      const next = (j.recurringEvents || []).filter((e) => e.type === "meteor").map((e) => {
+        let d = Date.UTC(y, e.month - 1, e.day);
+        if (d < now.getTime() - DAY) d = Date.UTC(y + 1, e.month - 1, e.day);
+        return { ...e, d };
+      }).sort((a, b) => a.d - b.d).slice(0, 4);
+      $("#fbShowers").innerHTML = next.map((e) => {
+        const days = Math.max(0, Math.round((e.d - now.getTime()) / DAY));
+        return `<a class="fb-shower" href="${esc(e.url)}" target="_blank" rel="noopener">
+          <b>${esc(e.title)}</b><div class="when">${esc(e.dateDisplay)} · ${days === 0 ? "peaking now" : `in ${days} days`}</div>
+          <p>${esc(e.description)}</p></a>`;
+      }).join("");
+    } catch { $("#fbShowers").innerHTML = `<div class="imp-err">Shower calendar unavailable.</div>`; }
+  }
+
+  async function init() {
+    renderShowers();
+    try {
+      const [arch, world] = await Promise.all([
+        fetch("/api/fireball-archive").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+        fetch("/assets/vendor/world/land-110m.json").then((r) => r.json()).catch(() => []),
+      ]);
+      events = parse(arch); land = world;
+      $("#fbUpdated").textContent = ` Archive updated ${fmtDate(Date.parse(arch.updatedAt))}.`;
+      renderStats(); drawMap(); renderYears(); renderList();
+    } catch {
+      $("#fbList").innerHTML = `<div class="imp-err">The fireball archive is unavailable right now.</div>`;
+    }
+  }
+
+  $("#fbPeriod").addEventListener("change", drawMap);
+  $("#fbMin").addEventListener("change", drawMap);
+  $("#fbSort").addEventListener("change", () => { shown = PAGE; renderList(); });
+  $("#fbMore").addEventListener("click", (ev) => { if (ev.target.closest("button")) { shown += PAGE; renderList(); } });
+  $("#fbMap").addEventListener("pointermove", tip);
+  $("#fbMap").addEventListener("pointerdown", tip);
+  $("#fbMap").addEventListener("pointerleave", () => { $("#fbTip").hidden = true; });
+  let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => events.length && drawMap(), 150); });
+
+  init();
+})();

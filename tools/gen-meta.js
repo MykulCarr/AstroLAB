@@ -28,6 +28,7 @@ const PAGES = [
   ["index.html", "/", "1.0", "daily"],
   ["spaceweather.html", "/spaceweather", "0.9", "hourly"],
   ["impacts.html", "/impacts", "0.8", "daily"],
+  ["fireballs.html", "/fireballs", "0.8", "daily"],
   ["missions.html", "/missions", "0.8", "weekly"],
   ["launches.html", "/launches", "0.9", "daily"],
   ["currents.html", "/currents", "0.6", "weekly"],

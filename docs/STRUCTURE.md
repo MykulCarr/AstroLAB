@@ -48,6 +48,7 @@ AstroLAB
 └─ Live feeds (Row 2)
     ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
     ├─ Impacts ........ meteorites, craters, airbursts + live fireballs
+    ├─ Fireballs ...... CNEOS archive since 1988: map, per-year chart, log, shower peaks
     ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + live Artemis II tracker
     ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
     └─ Currents ....... ocean/Earth science studies feed
@@ -70,6 +71,7 @@ Page-specific files:
 | ---- | ---- | --------- | --- | -------------- |
 | The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
+| Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched) + Spaceflight News API (Artemis II tracker) |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
@@ -143,6 +145,8 @@ AstroLAB/
 │   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
 │   │   ├─ neo.js sbdb.js   # NASA/JPL proxies (Space Weather NEO map)
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
+│   │   ├─ fireball-seed.js # POST: merge fireballs into R2 archive (token-gated)
+│   │   ├─ fireball-archive.js # GET: serve the R2 archive
 │   │   ├─ ical.js            # sky-events calendar reader (R2, upstream fallback)
 │   │   ├─ ical-seed.js       # token-gated calendar seeder (POST)
 │   │   ├─ digest.js          # tonight's-sky digest reader (R2 only, hides if stale)
@@ -238,6 +242,8 @@ All three are 404'd on the live site — see below.
 | `/api/launches-seed` | POST | `x-seed-token` | Rebuild the launch cache (bypasses LL2 rate limit) |
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
+| `/api/fireball-archive` | GET | — | Full CNEOS history from R2 (`history/fireballs.json`) |
+| `/api/fireball-seed` | POST | `x-seed-token` | Merge-only archive update, called by the seed workflow |
 | `/api/ical` | GET | — | Annual celestial-event calendar, read from R2 (falls back to upstream) |
 | `/api/ical-seed` | POST | `x-seed-token` | Rebuild the sky calendar (bypasses in-the-sky.org's bot challenge) |
 | `/api/digest` | GET | — | Tonight's-sky blurb, read from R2 (`null` if missing or >36h stale) |
