@@ -457,3 +457,9 @@ silently). Went looking for a manual step or a deadline here and found none:
 
 Nothing here fails silently on a clock. Closing the TODO rather than building
 a reminder system with nothing to watch.
+
+## 2026-10-11 — fireball archive, meteors, curation check
+- Currents fixed (Roman launched 30 Aug; LIGO O4 ended Nov 2025). Impacts list: added 2026 RW1 (13th predicted impact). 11th/12th predicted impacts unverified — not added.
+- New `/fireballs` page. Archive of all CNEOS fireballs since 1988 in R2 `history/fireballs.json` (merge-only, seeded by the "Seed caches" workflow); nightly Global Meteor Network summaries in `history/meteors.json` (backfilled 60 days).
+- `tools/check-curated.js` + weekly "Curation check" workflow: flags curated files with no commit in 30 days and future-tense sentences whose date has passed. Control-tested against the old Currents file (it caught Roman). First real run flagged `data/missions.json` (54 days).
+- Picked up next: alerts (owner-only first; needs a channel decision — ntfy push vs email), refresh Missions, UAP brainstorm, optional map overlay of GMN meteors.
