@@ -470,3 +470,5 @@ a reminder system with nothing to watch.
 - Pick up next: visitor subscriptions (needs a privacy decision), optional GMN meteor overlay on the map, Juno status check.
 - Open-questions list added (`tools/open-questions.json`): unconfirmed facts (Juno, New Glenn cause, the 11th/12th pre-impact asteroids, Voyager 2, Odyssey, Chandra/Hubble, Mars fleet, deep-space cruisers, LRO/NH/Parker/TESS, Roman checkout) are reported by every weekly curation check until resolved or set to `paused`. Verified this session: Artemis III crew (NASA, 9 Jun 2026), New Glenn explosion (28 May 2026), Starship Flight 14 (28 Sep 2026).
 - Pending decision: swap GitHub-issue alerts for real email (Gmail SMTP via curl + three secrets the owner adds).
+- Open questions no longer turn the curation check red: they are listed each run and repeated in the weekly digest email ("Still unconfirmed"). The check fails only if one sits open 60 days (forces resolve-or-pause). Control-tested both ways.
+- Email alerts confirmed working by the owner (Gmail SMTP -> ALERT_TO). Issue fallback only applies if the SMTP secrets are removed.

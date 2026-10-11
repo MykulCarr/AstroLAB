@@ -46,9 +46,12 @@ for (const f of FILES) {
   });
 }
 
-/* Open questions: things we searched for and could not confirm. Every one still
-   "open" is reported (and fails the run) each week until it is resolved or set to
-   "paused". See tools/open-questions.json. */
+/* Open questions: things we searched for and could not confirm. Each "open" one is
+   listed every run (and in the weekly digest email) until it is resolved or set
+   to "paused", but it does NOT fail the run — red should mean "a file went
+   stale". The exception is an item open for STALE_Q days: that fails once, to
+   force a decision between resolving it and pausing it. See tools/open-questions.json. */
+const STALE_Q = 60;
 const QFILE = process.env.OPEN_QUESTIONS || "tools/open-questions.json";
 if (fs.existsSync(QFILE)) {
   const qs = JSON.parse(fs.readFileSync(QFILE, "utf8")).questions || [];
@@ -57,7 +60,9 @@ if (fs.existsSync(QFILE)) {
   console.log(`\n  open questions: ${qs.filter((q) => q.status !== "paused").length} open, ${paused.length} paused`);
   for (const q of qs) {
     if (q.status === "paused") { console.log(`    (paused) ${q.about} — ${q.note || ""}`); continue; }
-    problems.push(`OPEN, unconfirmed ${days(q.since)} d: ${q.about} — ${q.question} [last searched ${q.lastChecked}; ${q.note}]`);
+    const age = days(q.since);
+    console.log(`    (open ${age} d) ${q.about} — ${q.question}`);
+    if (age >= STALE_Q) problems.push(`"${q.about}" has been unconfirmed for ${age} days — resolve it, or set it to "paused" if no official word is coming`);
   }
 }
 

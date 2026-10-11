@@ -114,8 +114,8 @@ does not gate what the page fetches. The full list is in the header comment of
   2026-08-27. When auditing what is public, work from `ls`, not `git ls-files`.
 - **Open questions** live in `tools/open-questions.json`: facts we searched for
   and could not confirm (Juno's status, New Glenn's cause, …). The weekly
-  "Curation check" lists every `open` one and fails until it is answered. On a
-  curation pass, re-search each one: fix the page and delete the entry, or set
+  "Curation check" lists every `open` one and the weekly digest email repeats
+  them; the check fails only if one sits unresolved for 60 days. On a curation pass, re-search each one: fix the page and delete the entry, or set
   `status: "paused"` with a note when no official word is ever expected. Never
   state an unconfirmed fact as settled — label the page as unconfirmed instead.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.

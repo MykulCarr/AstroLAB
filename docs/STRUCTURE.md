@@ -314,7 +314,8 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `node tools/check-currency.js` (stale feeds and expired dataset entries),
   `node tools/check-curated.js` (hand-curated files untouched for 30 days, or
   sentences still looking ahead to a past date, plus every `open` entry in
-  `tools/open-questions.json` — runs weekly as the "Curation check" workflow and
+  `tools/open-questions.json` (listed, and repeated in the weekly digest; fails only
+  after 60 days unresolved) — runs weekly as the "Curation check" workflow and
   emails on failure),
   `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub
   issues; thresholds in `tools/alerts.config.json`).

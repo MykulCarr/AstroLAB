@@ -152,6 +152,12 @@ function missionChanges() {
   } catch (e) { return [`(could not compare: ${e.message.split("\n")[0]})`]; }
 }
 
+// Facts we searched for and could not confirm (tools/open-questions.json); the digest repeats them weekly.
+function openQuestions() {
+  try { return JSON.parse(readFileSync(new URL("./open-questions.json", import.meta.url), "utf8")).questions.filter((q) => q.status !== "paused"); }
+  catch { return []; }
+}
+
 async function weekly() {
   const now = Date.now(), wk = now - 7 * 864e5;
   const fb = (await fireballs()).filter((e) => e.t >= wk);
@@ -182,6 +188,8 @@ async function weekly() {
     `\n**Coming in the next 7 days: ${up.length}**${watched.length ? "\n" + watched.map(line).join("\n") : "\n- (none match your watch list; see the full schedule)"}`,
     `\n## 🛰️ Missions we updated`,
     missions.length ? missions.map((m) => `- ${m}`).join("\n") : "No changes this week.",
+    `\n## ❓ Still unconfirmed`,
+    openQuestions().map((q) => `- **${q.about}** — ${q.question} _(open ${Math.floor((now - Date.parse(q.since)) / 864e5)} days)_`).join("\n") || "Nothing outstanding.",
     `\n---\nFull pages: ${PUBLIC}/fireballs · ${PUBLIC}/launches · ${PUBLIC}/missions\nChange what gets alerted in \`tools/alerts.config.json\`.`,
   ].join("\n");
   await send(`📬 AstroLAB weekly — week ending ${day(now)}`, body);
