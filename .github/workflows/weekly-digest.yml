@@ -1,0 +1,31 @@
+# The weekly summary: fireballs, meteor nights, launches and mission changes,
+# opened as one GitHub issue assigned to the owner (which GitHub emails).
+# See tools/alerts.mjs. Re-running the same week is harmless — the title is the
+# dedupe key.
+name: Weekly digest
+
+on:
+  schedule:
+    - cron: "7 15 * * 0"      # Sundays, mid-afternoon UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0       # "missions we updated" compares against a week-old commit
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Open the weekly digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE: https://astrolab-bud.pages.dev
+        run: node tools/alerts.mjs weekly
