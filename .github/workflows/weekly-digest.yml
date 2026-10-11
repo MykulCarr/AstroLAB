@@ -1,5 +1,5 @@
 # The weekly summary: fireballs, meteor nights, launches and mission changes,
-# opened as one GitHub issue assigned to the owner (which GitHub emails).
+# sent as an email (or, until the SMTP secrets exist, opened as a GitHub issue).
 # See tools/alerts.mjs. Re-running the same week is harmless — the title is the
 # dedupe key.
 name: Weekly digest
@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "7 15 * * 0"      # Sundays, mid-afternoon UTC
   workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Send one test email instead of the digest (checks the SMTP secrets work)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,8 +29,21 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - name: Open the weekly digest
+      - name: Send the weekly digest
+        if: ${{ !inputs.test_email }}
         env:
           GH_TOKEN: ${{ github.token }}
           SITE: https://astrolab-bud.pages.dev
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
         run: node tools/alerts.mjs weekly
+
+      - name: Send a test email
+        if: ${{ inputs.test_email }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: node tools/alerts.mjs test

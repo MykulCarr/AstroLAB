@@ -115,6 +115,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SITE: https://astrolab-bud.pages.dev
+          # Email delivery, once these three repository secrets exist; until then
+          # alerts fall back to GitHub issues. SEED_TOKEN keeps the sent-alert log.
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
           MIN_KT: ${{ inputs.alert_min_kt }}
           LOOKBACK: ${{ inputs.alert_lookback_days }}
         run: |

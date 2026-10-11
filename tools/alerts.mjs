@@ -1,18 +1,27 @@
-/* Email alerts and the weekly digest, delivered as GitHub issues.
-   --------------------------------------------------------------
-   An issue assigned to the owner is emailed by GitHub — no SMTP password, no
-   third-party mail service, no dependency. The cost is that the mail looks like
-   an issue notification, and "immediate" means "within one 6-hour seeder run".
+/* Owner alerts and the weekly digest — sent as email, or as GitHub issues until
+   email is configured.
+   ------------------------------------------------------------------------
+   EMAIL (preferred): set SMTP_USER (the sending Gmail address), SMTP_PASS (a
+   Google *app password*, not the account password) and ALERT_TO (where to
+   deliver; any address, e.g. Proton). The message goes out through
+   smtp.gmail.com using `curl`, so there is no dependency to install. Override
+   the server with SMTP_URL (default smtps://smtp.gmail.com:465).
+   FALLBACK: with no SMTP_USER set, each alert is opened as a GitHub issue
+   assigned to the owner, which GitHub emails. Nothing goes silent while email
+   is being set up.
 
-   Usage (needs the `gh` CLI and GH_TOKEN with issues:write — both present on a
-   GitHub runner; locally `gh auth login` is enough):
+   Repeats are prevented by remembering what was already sent: email keeps its
+   list in R2 via /api/alert-log (needs SEED_TOKEN); issue mode uses the
+   existing issue titles.
+
+   Usage:
      node tools/alerts.mjs instant [--dry-run] [--min-kt 1] [--lookback-days 7]
      node tools/alerts.mjs weekly  [--dry-run]
+     node tools/alerts.mjs test                  # sends one test email, nothing else
 
-   Thresholds and keywords live in tools/alerts.config.json.
-   Repeat runs are safe: an alert whose title already exists as an issue is skipped. */
+   Thresholds and keywords live in tools/alerts.config.json. */
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
 const PUBLIC = "https://astrolaboratory.net";
@@ -23,6 +32,11 @@ const CFG = JSON.parse(readFileSync(new URL("./alerts.config.json", import.meta.
 const minKt = arg("--min-kt") ?? CFG.fireballMinKt;
 const lookback = arg("--lookback-days") ?? CFG.fireballLookbackDays;
 
+const { SMTP_USER, SMTP_PASS, ALERT_TO, SEED_TOKEN } = process.env;
+const SMTP_URL = process.env.SMTP_URL || "smtps://smtp.gmail.com:465";
+const EMAIL = Boolean(SMTP_USER && SMTP_PASS && ALERT_TO);
+const LOCAL_SINK = /^smtp:\/\/(localhost|127\.)/.test(SMTP_URL);   // plain SMTP is only allowed to a local test sink
+
 const gh = (...a) => execFileSync("gh", a, { encoding: "utf8" });
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" });
 const getJson = async (path) => {
@@ -32,17 +46,47 @@ const getJson = async (path) => {
 };
 const day = (t) => new Date(t).toISOString().slice(0, 10);
 
-// Existing issue titles are the memory that stops a repeat run re-sending an alert.
-let seen = new Set();
-if (!DRY) {
-  gh("label", "create", "alert", "--color", "f59e0b", "--description", "AstroLAB alert or digest", "--force");
-  seen = new Set(JSON.parse(gh("issue", "list", "--label", "alert", "--state", "all", "--limit", "500", "--json", "title")).map((i) => i.title));
+/* ---- delivery ---- */
+const b64 = (s, wrap) => { const x = Buffer.from(s, "utf8").toString("base64"); return wrap ? x.replace(/(.{76})/g, "$1\r\n") : x; };
+
+// The message goes to a temp file because curl reads its config (the password) from stdin.
+// The password never appears on the command line, where any process on the runner could read it.
+function sendMail(subject, text) {
+  const b = `From: AstroLAB <${SMTP_USER}>\r\nTo: ${ALERT_TO}\r\nSubject: =?UTF-8?B?${b64(subject)}?=\r\nDate: ${new Date().toUTCString()}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(text, true)}\r\n`;
+  const f = `${process.env.RUNNER_TEMP || process.env.TEMP || "/tmp"}/astrolab-alert-${process.pid}.eml`;
+  writeFileSync(f, b);
+  try {
+    execFileSync("curl", ["--silent", "--show-error", "--fail", ...(LOCAL_SINK ? [] : ["--ssl-reqd"]), "--url", SMTP_URL, "--mail-from", SMTP_USER, "--mail-rcpt", ALERT_TO, "--upload-file", f, "-K", "-"],
+      { input: `user = "${SMTP_USER}:${SMTP_PASS}"\n`, stdio: ["pipe", "inherit", "inherit"] });
+  } finally { unlinkSync(f); }
 }
-function send(title, body) {
+
+// The memory that stops a repeat run re-sending an alert.
+let seen = new Set();
+const logHeaders = { "x-seed-token": SEED_TOKEN || "", "content-type": "application/json", "User-Agent": "AstroLAB-alerts/1.0" };
+if (!DRY && mode !== "test") {
+  if (EMAIL) {
+    const r = await fetch(`${SITE}/api/alert-log`, { headers: logHeaders });
+    if (!r.ok) throw new Error(`alert-log read failed (${r.status}) — is SEED_TOKEN set?`);
+    seen = new Set((await r.json()).sent);
+  } else {
+    gh("label", "create", "alert", "--color", "f59e0b", "--description", "AstroLAB alert or digest", "--force");
+    seen = new Set(JSON.parse(gh("issue", "list", "--label", "alert", "--state", "all", "--limit", "500", "--json", "title")).map((i) => i.title));
+  }
+}
+
+async function send(title, body) {
   if (seen.has(title)) { console.log(`skip (already sent): ${title}`); return 0; }
-  console.log(`${DRY ? "would send" : "sending"}: ${title}`);
-  if (DRY) console.log(body.replace(/^/gm, "    "));
-  if (!DRY) gh("issue", "create", "--title", title, "--body", `@${CFG.owner}\n\n${body}`, "--label", "alert", "--assignee", CFG.owner);
+  console.log(`${DRY ? "would send" : "sending"} (${EMAIL ? "email" : "issue"}): ${title}`);
+  if (DRY) { console.log(body.replace(/^/gm, "    ")); seen.add(title); return 1; }
+  if (EMAIL) {
+    sendMail(title, body);
+    // Only remember it once it has really gone: a failed send is retried next run.
+    const r = await fetch(`${SITE}/api/alert-log`, { method: "POST", headers: logHeaders, body: JSON.stringify({ keys: [title] }) });
+    if (!r.ok) console.error(`warning: sent, but could not record it (${r.status}) — it may repeat next run`);
+  } else {
+    gh("issue", "create", "--title", title, "--body", `@${CFG.owner}\n\n${body}`, "--label", "alert", "--assignee", CFG.owner);
+  }
   seen.add(title);
   return 1;
 }
@@ -73,7 +117,7 @@ async function instant() {
   const cutoff = Date.now() - lookback * 864e5;
   for (const e of await fireballs()) {
     if (e.t < cutoff || (e.kt ?? 0) < minKt) continue;
-    sent += send(`☄️ Fireball ${kt(e.kt)} — ${e.date} UTC`,
+    sent += await send(`☄️ Fireball ${kt(e.kt)} — ${e.date} UTC`,
       `A fireball of **${kt(e.kt)}** was logged by NASA/JPL CNEOS.\n\n- When: ${e.date} UTC\n- Where: ${where(e)}\n` +
       `- Altitude: ${e.alt != null ? e.alt + " km" : "—"}, speed: ${e.vel != null ? e.vel + " km/s" : "—"}\n` +
       (e.lat != null ? `- Map: https://www.google.com/maps?q=${e.lat},${e.lon}\n` : "") +
@@ -84,7 +128,7 @@ async function instant() {
   for (const l of up) {
     const t = Date.parse(l.net);
     if (!(t > Date.now() && t <= soon) || !wanted(l.name)) continue;
-    sent += send(`🚀 Launch within ${CFG.launchHoursAhead}h: ${l.name} — ${l.net.slice(0, 16).replace("T", " ")} UTC`,
+    sent += await send(`🚀 Launch within ${CFG.launchHoursAhead}h: ${l.name} — ${l.net.slice(0, 16).replace("T", " ")} UTC`,
       `**${l.name}** is scheduled within ${CFG.launchHoursAhead} hours.\n\n- Status: ${l.statusName}\n- When: ${l.net}\n- Provider: ${l.provider || "—"}\n- Pad: ${l.place || l.site || "—"}\n` +
       `\nAll launches: ${PUBLIC}/launches\n\n_Launch times slip; this alert is re-sent if the time changes._`);
   }
@@ -140,9 +184,15 @@ async function weekly() {
     missions.length ? missions.map((m) => `- ${m}`).join("\n") : "No changes this week.",
     `\n---\nFull pages: ${PUBLIC}/fireballs · ${PUBLIC}/launches · ${PUBLIC}/missions\nChange what gets alerted in \`tools/alerts.config.json\`.`,
   ].join("\n");
-  send(`📬 AstroLAB weekly — week ending ${day(now)}`, body);
+  await send(`📬 AstroLAB weekly — week ending ${day(now)}`, body);
 }
 
 if (mode === "instant") await instant();
 else if (mode === "weekly") await weekly();
-else { console.error("usage: node tools/alerts.mjs instant|weekly [--dry-run]"); process.exit(1); }
+else if (mode === "test") {
+  if (!EMAIL) { console.error("Email is not configured: set SMTP_USER, SMTP_PASS and ALERT_TO."); process.exit(1); }
+  sendMail("✅ AstroLAB test email", `If you can read this, alert email works.
+
+Sent ${new Date().toISOString()} from the GitHub runner.`);
+  console.log(`test email sent to ${ALERT_TO}`);
+} else { console.error("usage: node tools/alerts.mjs instant|weekly|test [--dry-run]"); process.exit(1); }
