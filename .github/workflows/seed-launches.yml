@@ -78,6 +78,15 @@ jobs:
           SITE: https://astrolab-bud.pages.dev
         run: node tools/seed-ical.js
 
+      # Keeps our own copy of every CNEOS fireball since 1988 in R2 (history/
+      # fireballs.json). Merge-only on the server, so a row once archived is
+      # never lost. See tools/seed-fireballs.mjs.
+      - name: Archive new fireballs
+        env:
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          SITE: https://astrolab-bud.pages.dev
+        run: node tools/seed-fireballs.mjs
+
       # A failed run emails whoever owns the repo. That notification is the
       # point: the previous outage went unnoticed for over two months, and the
       # calendar outage above was caught by this step within hours.
