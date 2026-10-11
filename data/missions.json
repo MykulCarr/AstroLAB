@@ -153,7 +153,7 @@
     "story": [
       {
         "heading": "The plan",
-        "body": "Orion carries the crew to low-Earth orbit to rehearse rendezvous, docking and operations with the commercial Human Landing Systems under development. NASA made the change to buy more development and testing time for the landers; its independent safety panel has questioned whether even this schedule is realistic."
+        "body": "Orion carries the crew to low-Earth orbit to rehearse rendezvous, docking and operations with the commercial Human Landing Systems under development. NASA made the change to buy more development and testing time for the landers; its independent safety panel has questioned whether even this schedule is realistic. NASA named the crew on June 9, 2026 and describes a flight of about two weeks, with Bob Hines training as backup."
       },
       {
         "heading": "Why the south pole (Artemis IV)",
@@ -179,6 +179,29 @@
         "label": "Mission page",
         "url": "https://www.nasa.gov/mission/artemis-iii/",
         "note": "Official NASA Artemis III"
+      },
+      {
+        "label": "Crew announcement",
+        "url": "https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/",
+        "note": "NASA release, June 2026"
+      }
+    ],
+    "crew": [
+      {
+        "name": "Randy Bresnik",
+        "role": "Commander (NASA)"
+      },
+      {
+        "name": "Luca Parmitano",
+        "role": "Pilot (ESA)"
+      },
+      {
+        "name": "Frank Rubio",
+        "role": "Mission Specialist (NASA)"
+      },
+      {
+        "name": "Andre Douglas",
+        "role": "Mission Specialist (NASA)"
       }
     ]
   },
@@ -5265,10 +5288,10 @@
     "group": "nasa",
     "operator": "NASA / JPL",
     "crewed": false,
-    "when": "Aug 2011 – present",
+    "when": "Aug 2011 – 2025 (status unconfirmed)",
     "status": {
-      "label": "ACTIVE",
-      "cls": "active-mission"
+      "label": "UNCONFIRMED",
+      "cls": "profile"
     },
     "tagline": "Polar orbiter peering beneath Jupiter's clouds",
     "significance": "Juno is NASA's mission to look beneath Jupiter's dense cloud tops and map what lies inside the solar system's largest planet: its core, its deep atmosphere, and its enormous magnetic field. Flying a highly elliptical polar orbit that dips inside the planet's radiation belts on every pass, it produced the first detailed picture of Jupiter's interior and reshaped ideas about how gas giants form. The mission is part of NASA's New Frontiers program and takes its name from the Roman goddess who could see through the clouds her husband Jupiter drew around himself to hide his mischief.",
@@ -5290,6 +5313,11 @@
       {
         "heading": "Extended mission to the moons",
         "body": "With its Jupiter science underway, NASA extended Juno's mission and added close flybys of Ganymede, Europa, and Io, giving the mission its first near looks at those moons since the Galileo spacecraft two decades earlier."
+      },
+      {
+        "date": "September 30, 2025",
+        "heading": "Extended mission ends — status unconfirmed",
+        "body": "NASA's extension of Juno ran through September 30, 2025, or until the spacecraft's end of life. That date coincided with a U.S. government shutdown, and the White House's 2026 budget request proposed ending the mission. NASA has not publicly said whether Juno is still operating, has been powered down, or is being deorbited, and reports conflict. As of October 2026 we could find no official statement, so this page cannot tell you its current state."
       }
     ],
     "firsts": {
@@ -5342,6 +5370,11 @@
         "label": "Power source",
         "value": "Three solar arrays",
         "note": "Record distance for a solar-powered spacecraft at launch"
+      },
+      {
+        "label": "Current status",
+        "value": "Unconfirmed",
+        "note": "no official NASA statement found since the extension ended, Sep 30, 2025"
       }
     ],
     "links": [
@@ -10024,6 +10057,11 @@
       {
         "heading": "The Artemis lander",
         "body": "A version of Starship was selected as the crewed lunar lander for the Artemis landings, tying the program's future to its success."
+      },
+      {
+        "date": "September 28, 2026",
+        "heading": "Flight 14 reaches orbit",
+        "body": "Starship reached Earth orbit for the first time and deployed 26 Starlink V3 satellites. One of the ship's six engines shut down early, so controllers cut the planned ten-hour mission short; the ship splashed down in the ocean north of Hawaii about three hours after liftoff, and was not caught. The booster also ended in the Gulf of Mexico."
       }
     ],
     "firsts": {
@@ -10061,6 +10099,11 @@
         "label": "Status",
         "value": "Flight testing",
         "note": "Artemis lander variant"
+      },
+      {
+        "label": "Latest flight",
+        "value": "Flight 14 — Sept 28, 2026",
+        "note": "first orbit; 26 Starlink V3 deployed; no ship catch"
       }
     ],
     "links": [
@@ -10080,8 +10123,8 @@
     "crewed": false,
     "when": "2025 – present",
     "status": {
-      "label": "ACTIVE",
-      "cls": "active-mission"
+      "label": "GROUNDED",
+      "cls": "profile"
     },
     "tagline": "Heavy-lift, reusable orbital rocket",
     "significance": "New Glenn is Blue Origin's first orbital-class rocket, a heavy-lift launcher built to carry satellites, deep-space probes, and eventually crews far beyond the suborbital hops of the company's earlier New Shepard vehicle. Its debut gave the United States a second domestic launcher, alongside SpaceX's Falcon family, capable of landing and reusing a booster this large, and it positions Blue Origin to compete for NASA, national security, and commercial satellite launch contracts.",
@@ -10099,6 +10142,11 @@
         "date": "November 13, 2025",
         "heading": "First booster landing",
         "body": "On its second flight, New Glenn launched NASA's twin ESCAPADE spacecraft toward Mars and then brought its booster down safely on Jacklyn, the first time a New Glenn first stage was recovered."
+      },
+      {
+        "date": "May 28, 2026",
+        "heading": "Static-fire explosion",
+        "body": "During a static-fire test at Launch Complex 36, a New Glenn first stage and its upper stage exploded, destroying the vehicle and damaging the pad; no payload was aboard. Blue Origin has not announced a root cause. Jeff Bezos has said the company expects to fly again in December 2026."
       }
     ],
     "firsts": {
@@ -10113,7 +10161,8 @@
       "heading": "Setbacks",
       "items": [
         "New Glenn's development ran years behind Blue Origin's original schedule before its 2025 debut.",
-        "The booster from the first launch was lost during its landing attempt on the droneship Jacklyn, though the primary orbital mission was unaffected."
+        "The booster from the first launch was lost during its landing attempt on the droneship Jacklyn, though the primary orbital mission was unaffected.",
+        "A May 28, 2026 static-fire explosion at Launch Complex 36 destroyed a booster and upper stage and damaged the pad, grounding the rocket; Blue Origin is targeting a return to flight around December 2026, with the cause still under investigation."
       ]
     },
     "legacy": {
