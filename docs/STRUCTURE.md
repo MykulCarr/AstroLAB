@@ -311,8 +311,9 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `node tools/check-links.js` (dead and lossy outbound links),
   `node tools/check-currency.js` (stale feeds and expired dataset entries),
   `node tools/check-curated.js` (hand-curated files untouched for 30 days, or
-  sentences still looking ahead to a past date — runs weekly as the "Curation
-  check" workflow and emails on failure),
+  sentences still looking ahead to a past date, plus every `open` entry in
+  `tools/open-questions.json` — runs weekly as the "Curation check" workflow and
+  emails on failure),
   `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub
   issues; thresholds in `tools/alerts.config.json`).
   Add `node tools/gen-meta.js --check` when pages changed — it exits non-zero

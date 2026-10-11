@@ -46,6 +46,21 @@ for (const f of FILES) {
   });
 }
 
+/* Open questions: things we searched for and could not confirm. Every one still
+   "open" is reported (and fails the run) each week until it is resolved or set to
+   "paused". See tools/open-questions.json. */
+const QFILE = process.env.OPEN_QUESTIONS || "tools/open-questions.json";
+if (fs.existsSync(QFILE)) {
+  const qs = JSON.parse(fs.readFileSync(QFILE, "utf8")).questions || [];
+  const days = (d) => Math.floor((now - Date.parse(d)) / 864e5);
+  const paused = qs.filter((q) => q.status === "paused");
+  console.log(`\n  open questions: ${qs.filter((q) => q.status !== "paused").length} open, ${paused.length} paused`);
+  for (const q of qs) {
+    if (q.status === "paused") { console.log(`    (paused) ${q.about} — ${q.note || ""}`); continue; }
+    problems.push(`OPEN, unconfirmed ${days(q.since)} d: ${q.about} — ${q.question} [last searched ${q.lastChecked}; ${q.note}]`);
+  }
+}
+
 if (problems.length) {
   console.log(`\n${problems.length} thing(s) need a human:`);
   problems.forEach((p) => console.log(`  - ${p}`));
