@@ -472,3 +472,8 @@ a reminder system with nothing to watch.
 - Pending decision: swap GitHub-issue alerts for real email (Gmail SMTP via curl + three secrets the owner adds).
 - Open questions no longer turn the curation check red: they are listed each run and repeated in the weekly digest email ("Still unconfirmed"). The check fails only if one sits open 60 days (forces resolve-or-pause). Control-tested both ways.
 - Email alerts confirmed working by the owner (Gmail SMTP -> ALERT_TO). Issue fallback only applies if the SMTP secrets are removed.
+
+### Wrap-up 2026-10-11
+Done this session: Currents fixes; `/fireballs` page + merge-only R2 fireball archive (1,074 events) + nightly Global Meteor Network summaries; Impacts refresh (2026 RW1); Missions pass (MAVEN lost, Unity retired, New Shepard paused, New Glenn grounded, Starship Flight 14, Artemis III restructured with crew, Juno UNCONFIRMED); weekly curation check with 30-day age + passed-date drift + open-questions list; owner email alerts and weekly digest (Gmail SMTP, confirmed received); `STATUS.md` refreshed.
+Decisions: alerts are owner-only; visitor subscriptions deferred (need stored contact details, conflicts with the no-visitor-data rule). Proton not used as a sender (SMTP needs a paid plan/Bridge); it can still receive.
+Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the fireball map; (3) pin workflows from `ubuntu-latest` before the 19 Oct 2026 migration to Ubuntu 26 if desired; (4) visitor subscriptions decision.
