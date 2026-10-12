@@ -63,7 +63,11 @@
 
   function drawMap() {
     const cv = $("#fbMap"), dpr = window.devicePixelRatio || 1;
-    const W = cv.clientWidth, H = Math.round(W / 2);
+    // Full screen: fit the 2:1 map inside the box (a landscape phone is wider than 2:1 allows tall).
+    const box = $("#fbMapBox"), full = box.classList.contains("fb-full");
+    cv.style.width = "";
+    const W = full ? Math.floor(Math.min(box.clientWidth, box.clientHeight * 2)) : cv.clientWidth, H = Math.round(W / 2);
+    if (full) cv.style.width = `${W}px`;
     cv.width = W * dpr; cv.height = H * dpr;
     const g = cv.getContext("2d");
     g.scale(dpr, dpr);
@@ -113,8 +117,9 @@
       ? `<b>${esc(fmtDate(m.t))}</b>${esc(fmtKg(m.kg))} · ${m.v} km/s · ${esc(showerName(m.shower))}<br>Global Meteor Network`
       : `<b>${esc(fmtDate(e.t))}</b>${esc(fmtKt(e.kt))}${e.place ? `<br>${esc(near(e))}` : ""}`;
     t.hidden = false;
-    t.style.left = `${Math.max(4, Math.min(px + 12, box.width - 230))}px`;
-    t.style.top = `${Math.max(py - 10, 4)}px`;
+    const cv = $("#fbMap");   // offsets: in full screen the canvas is centred inside its box
+    t.style.left = `${cv.offsetLeft + Math.max(4, Math.min(px + 12, box.width - 230))}px`;
+    t.style.top = `${cv.offsetTop + Math.max(py - 10, 4)}px`;
   }
 
   /* ---- per-year bars ---- */
@@ -187,7 +192,7 @@
 
     const max = Math.max(...nights.map((d) => d.count));
     $("#mtBars").innerHTML = nights.map((d) =>
-      `<div class="fb-yr" title="${d.date}: ${d.count.toLocaleString()} meteors"><i style="height:${Math.max(2, (d.count / max) * 100)}px"></i><span>${d.date.slice(5)}</span></div>`).join("");
+      `<div class="fb-yr" title="${d.date}: ${d.count.toLocaleString()} meteors"><i style="height:calc(${Math.max(2, (d.count / max) * 100)}px * var(--bs, 1))"></i><span>${d.date.slice(5)}</span></div>`).join("");
 
     const tot = {};
     for (const d of week) for (const [c, n] of Object.entries(d.showers)) { tot[c] = (tot[c] || 0) + n; }
@@ -200,7 +205,38 @@
       `<div class="fb-row"><b>${esc(date)} ${esc(t[0])} UTC</b><span>${t[5] >= 1 ? t[5].toFixed(1) + " kg" : Math.round(t[5] * 1000) + " g"} · ${t[4]} km/s · ${esc(showerName(t[6]))}</span></div>`).join("");
   }
 
+  /* ---- full-screen view for the map and the nightly bars ----
+     Native fullscreen where the browser has it (and a landscape lock on Android);
+     otherwise a fixed overlay, which is all iOS Safari allows on a non-video element. */
+  function setupExpand(box) {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "fb-expand"; btn.textContent = "⤢"; btn.setAttribute("aria-label", "Full screen");
+    box.append(btn);
+    const fit = () => {
+      box.style.setProperty("--bs", box.classList.contains("fb-full") ? Math.max(1, (window.innerHeight - 150) / 150) : 1);
+      if (box.id === "fbMapBox" && events.length) drawMap();
+    };
+    const enter = () => {
+      box.classList.add("fb-full"); document.documentElement.classList.add("fb-noscroll");
+      if (box.requestFullscreen) box.requestFullscreen().catch(() => {});
+      screen.orientation?.lock?.("landscape").catch(() => {});
+      btn.textContent = "✕"; btn.setAttribute("aria-label", "Exit full screen"); fit();
+    };
+    const exit = () => {
+      if (!box.classList.contains("fb-full")) return;
+      box.classList.remove("fb-full"); document.documentElement.classList.remove("fb-noscroll");
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      screen.orientation?.unlock?.();
+      btn.textContent = "⤢"; btn.setAttribute("aria-label", "Full screen"); fit();
+    };
+    btn.addEventListener("click", () => (box.classList.contains("fb-full") ? exit() : enter()));
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) exit(); });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") exit(); });
+    window.addEventListener("resize", () => box.classList.contains("fb-full") && setTimeout(fit, 150));
+  }
+
   async function init() {
+    document.querySelectorAll(".fb-box").forEach(setupExpand);
     fetch("/api/meteor-archive").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(renderMeteors)
       .catch(() => { $("#mtStats").innerHTML = `<div class="imp-err">Nightly meteor summaries are unavailable right now.</div>`; });
     renderShowers();

@@ -64,7 +64,7 @@
           <label id="fbGmnWrap" class="fb-check" hidden><input type="checkbox" id="fbGmn" /> Faint meteors</label>
         </div>
       </div>
-      <div class="fb-map-wrap"><canvas id="fbMap" aria-label="World map of fireball events"></canvas>
+      <div class="fb-map-wrap fb-box" id="fbMapBox"><canvas id="fbMap" aria-label="World map of fireball events"></canvas>
         <div id="fbTip" class="fb-tip" hidden></div></div>
       <p class="meta fb-legend">Orange dots are fireballs — size and brightness grow with energy. Blue dots (optional) are the biggest camera-tracked meteors of each night, mostly grams, so far smaller. Tap or hover a dot for details.</p>
     </section>
@@ -86,7 +86,7 @@
         streaks — the Global Meteor Network's hobbyist cameras triangulate thousands of them every night, and we keep a
         daily summary. The last two days are still filling in as stations upload.</p>
       <div class="imp-stats" id="mtStats"></div>
-      <div id="mtBars" class="fb-years"></div>
+      <div class="fb-box" id="mtBox"><div id="mtBars" class="fb-years"></div></div>
       <p class="meta fb-legend">Meteors triangulated per night, last 60 nights. Clear skies and moonless nights count more.</p>
       <div class="fb-two">
         <div><h3 class="fb-sub">Busiest showers, last 7 nights</h3><div id="mtShowers"></div></div>
