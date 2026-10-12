@@ -477,3 +477,10 @@ a reminder system with nothing to watch.
 Done this session: Currents fixes; `/fireballs` page + merge-only R2 fireball archive (1,074 events) + nightly Global Meteor Network summaries; Impacts refresh (2026 RW1); Missions pass (MAVEN lost, Unity retired, New Shepard paused, New Glenn grounded, Starship Flight 14, Artemis III restructured with crew, Juno UNCONFIRMED); weekly curation check with 30-day age + passed-date drift + open-questions list; owner email alerts and weekly digest (Gmail SMTP, confirmed received); `STATUS.md` refreshed.
 Decisions: alerts are owner-only; visitor subscriptions deferred (need stored contact details, conflicts with the no-visitor-data rule). Proton not used as a sender (SMTP needs a paid plan/Bridge); it can still receive.
 Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the fireball map; (3) pin workflows from `ubuntu-latest` before the 19 Oct 2026 migration to Ubuntu 26 if desired; (4) visitor subscriptions decision.
+
+## 2026-10-12 — Skywatch, What's New, map overlay
+- Fireballs: faint-meteor overlay (GMN top-12/night) + full-screen view for the map and nightly bars (landscape lock works on Android only; iOS gets the overlay).
+- `/skywatch`: lookalike cards + AARO FY2025 / NASA 2023 record (`data/uap.json`, figures from press coverage; open question `aaro-fy2025-pdf`). No citizen-sightings map: NUFORC terms reportedly forbid copying; TODO to ask permission.
+- What's New: `tools/build-feed.mjs` -> `/api/feed-seed` -> R2 `history/feed.json`; home strip + `/new`. Auto by rule; hide via `tools/feed-rules.json`. No nav badges (would add a Function call per page view).
+- Decision: visitor subscriptions will NOT be built (TODO #42 closed).
+- Open questions rechecked 12 Oct: none resolved; Roman recheck due Dec 2026, BepiColombo after 21 Nov.
