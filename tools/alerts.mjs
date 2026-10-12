@@ -85,7 +85,9 @@ async function send(title, body) {
     const r = await fetch(`${SITE}/api/alert-log`, { method: "POST", headers: logHeaders, body: JSON.stringify({ keys: [title] }) });
     if (!r.ok) console.error(`warning: sent, but could not record it (${r.status}) — it may repeat next run`);
   } else {
-    gh("issue", "create", "--title", title, "--body", `@${CFG.owner}\n\n${body}`, "--label", "alert", "--assignee", CFG.owner);
+    const url = gh("issue", "create", "--title", title, "--body", `@${CFG.owner}\n\n${body}`, "--label", "alert", "--assignee", CFG.owner).trim();
+    // The creation email is the delivery; closing keeps the Issues tab at zero. Dedup reads --state all, so closed is fine.
+    gh("issue", "close", url);
   }
   seen.add(title);
   return 1;
