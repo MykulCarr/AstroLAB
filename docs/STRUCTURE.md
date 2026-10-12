@@ -47,6 +47,7 @@ AstroLAB
 │
 └─ Live feeds (Row 2)
     ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
+    ├─ Skywatch ....... "what did I see?" lookalikes + official UAP record
     ├─ Impacts ........ meteorites, craters, airbursts + live fireballs
     ├─ Fireballs ...... CNEOS archive since 1988: map, per-year chart, log, shower peaks
     ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + live Artemis II tracker
@@ -72,6 +73,7 @@ Page-specific files:
 | The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
+| Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched) + Spaceflight News API (Artemis II tracker) |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |

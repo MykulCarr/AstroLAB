@@ -1,0 +1,20 @@
+/* Skywatch — lookalike cards + the official record. Builds on astro.css + impacts.css. */
+.sw-caveat { max-width: 780px; margin: 12px 0 0; padding: 12px 14px; font-size: 13.5px; color: var(--muted); background: var(--panel); border: 1px solid var(--border-2); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); }
+.sw-caveat b { color: #fff; }
+
+.sw-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.sw-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.sw-card h3 { margin: 0; font-size: 15px; color: #fff; }
+.sw-card .sw-time { align-self: flex-start; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--accent-2); }
+.sw-card p { margin: 0; font-size: 13px; color: var(--muted); }
+.sw-card p b { color: var(--text); }
+.sw-card a { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 600; }
+
+.sw-rec { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+.sw-rec h3 { margin: 0 0 2px; font-size: 16px; color: #fff; }
+.sw-rec .meta { margin: 0 0 4px; }
+.sw-rec ul { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+.sw-rec li { margin-bottom: 6px; }
+.sw-disputed { margin: 12px 0 0; font-size: 13px; padding: 10px 12px; border: 1px dashed var(--border-2); border-radius: var(--radius-sm); color: var(--muted); }
+.sw-disputed b { color: #fff; }
+.sw-src { margin: 12px 0 0; font-size: 12.5px; color: var(--faint); }

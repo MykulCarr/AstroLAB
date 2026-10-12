@@ -1,0 +1,143 @@
+{
+  "_note": "Curated, sourced figures for /skywatch. Every number needs a link. Where sources disagree, say so in `disputed` rather than picking one. Re-check against the primary PDF when possible (see tools/open-questions.json).",
+  "updated": "2026-10-12",
+  "aaro": {
+    "title": "AARO annual report, fiscal year 2025",
+    "who": "All-domain Anomaly Resolution Office (U.S. Department of Defense)",
+    "period": "2 Jun 2024 – 30 May 2025",
+    "released": "21 Jul 2026 (months later than the usual cycle)",
+    "stats": [
+      {
+        "n": "319",
+        "l": "new reports received (284 from the period, 35 older)"
+      },
+      {
+        "n": "114",
+        "l": "of those resolved as conventional"
+      },
+      {
+        "n": "256",
+        "l": "older cases also resolved"
+      },
+      {
+        "n": "370",
+        "l": "total resolutions this cycle"
+      }
+    ],
+    "points": [
+      "Every resolved case was attributed to conventional causes — AARO reports no evidence of advanced foreign technology and none of recovered non-human material.",
+      "Satellite sunlight glints were the biggest single explanation: a new analysis method resolved 238 cases as satellite flaring, older ones included.",
+      "Most unresolved reports sit in an “active archive” because there was too little data to say anything; nine were flagged for further analysis.",
+      "Two reports described electronic interference involving operating aircraft. AARO has not determined a cause.",
+      "Volume fell sharply from the year before (757 reports in FY2024, inflated by a backlog of older pilot reports).",
+      "Separately, AARO logged 50 drone notifications near U.S. nuclear, weapons and launch sites (18 the year before). None were classed as UAP."
+    ],
+    "disputed": "How many new reports stayed unresolved depends on who is counting: 205 (319 − 114, as a Senate press release puts it) or 191 in the active archive (another analysis). We show neither as settled.",
+    "sources": [
+      {
+        "t": "AARO (official site)",
+        "u": "https://www.aaro.mil/"
+      },
+      {
+        "t": "The Black Vault: report summary",
+        "u": "https://theblackvault.com/documentarchive/aaro-releases-fy2025-uap-report-months-after-statutory-deadline-citing-319-new-cases-and-expanded-satellite-analysis"
+      },
+      {
+        "t": "New Space Economy: what the report reveals",
+        "u": "https://newspaceeconomy.ca/2026/07/21/what-does-the-fy-2025-aaro-uap-report-reveal-about-unidentified-anomalous-phenomena/"
+      }
+    ],
+    "caveat": "Figures come from press coverage of the report, not from the PDF itself."
+  },
+  "nasa": {
+    "title": "NASA independent study on UAP (2023)",
+    "text": "A 16-member outside panel reported in September 2023 that it found no evidence UAP are extraterrestrial — and that the main obstacle is poor data: few calibrated sensors, inconsistent reports. Its advice was better, standardised measurements, not a verdict. NASA then named a UAP research director.",
+    "source": {
+      "t": "NASA UAP study",
+      "u": "https://science.nasa.gov/uap/"
+    }
+  },
+  "lookalikes": [
+    {
+      "ico": "🛰️",
+      "name": "Satellite train (Starlink)",
+      "time": "minutes",
+      "look": "A line of evenly spaced lights gliding in single file, all the same speed and brightness.",
+      "tell": "Most visible in the weeks after a launch, at dusk or before dawn. Steady, silent, no blinking.",
+      "link": "/launches",
+      "linkText": "Recent launches"
+    },
+    {
+      "ico": "🚀",
+      "name": "International Space Station",
+      "time": "minutes",
+      "look": "A very bright, steady white “star” crossing the sky in 3–6 minutes, then fading as it enters Earth's shadow.",
+      "tell": "Never blinks, never changes direction, always travels west to east. NASA publishes pass times for your town.",
+      "link": "https://spotthestation.nasa.gov/",
+      "linkText": "NASA Spot the Station"
+    },
+    {
+      "ico": "✨",
+      "name": "Satellite glint / flare",
+      "time": "seconds",
+      "look": "A star-like point that brightens for a few seconds, then fades, moving in a straight line.",
+      "tell": "A satellite catching sunlight at just the right angle. AARO resolved 238 cases this way in its latest report.",
+      "link": "/sky",
+      "linkText": "Check the sky chart"
+    },
+    {
+      "ico": "🪐",
+      "name": "Planets (Venus, Jupiter, Mars)",
+      "time": "hours",
+      "look": "An unusually bright “star” that seems to follow you, or flashes red and green low on the horizon.",
+      "tell": "It stays put among the stars, rises and sets on schedule, and the flashing is atmospheric twinkle. Venus is the classic false alarm.",
+      "link": "/sky",
+      "linkText": "See what's up tonight"
+    },
+    {
+      "ico": "🌠",
+      "name": "Meteor or fireball",
+      "time": "seconds",
+      "look": "A bright streak that appears, sometimes breaks into pieces or turns green, and is gone in a few seconds.",
+      "tell": "Quick and silent, often trailing a glow. Fireballs that bright are logged by U.S. government sensors.",
+      "link": "/fireballs",
+      "linkText": "Fireball archive"
+    },
+    {
+      "ico": "☄️",
+      "name": "Re-entering rocket or satellite",
+      "time": "minutes",
+      "look": "Several glowing fragments travelling together on a slow, level path, sometimes for a minute or more.",
+      "tell": "Far slower than a meteor, and the pieces stay in formation. Often reported in the news within hours.",
+      "link": "/fireballs",
+      "linkText": "Compare with fireballs"
+    },
+    {
+      "ico": "🌀",
+      "name": "Rocket launch plume",
+      "time": "minutes",
+      "look": "A glowing spiral, ring or jellyfish-shaped cloud in the twilight sky, sometimes hundreds of miles from the pad.",
+      "tell": "Sunlight hitting exhaust or a venting upper stage high above you. Check whether a launch happened in the last hour or two.",
+      "link": "/launches",
+      "linkText": "Launch schedule"
+    },
+    {
+      "ico": "✈️",
+      "name": "Aircraft and drones",
+      "time": "minutes",
+      "look": "Moving lights, often red and green with a white strobe; a landing light pointing at you can look like a hovering orb.",
+      "tell": "Aircraft lights blink in a pattern and you can usually hear them. Drones hover and can carry bright lights.",
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "ico": "🎈",
+      "name": "Balloons and lanterns",
+      "time": "minutes",
+      "look": "A dim orange or white glow drifting slowly with the wind, sometimes rising or fading out.",
+      "tell": "Moves with the breeze, makes no sound, burns out. High-altitude weather balloons can glint silver in daytime.",
+      "link": "",
+      "linkText": ""
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+/* Skywatch — renders data/uap.json (curated, sourced). Same-origin only. */
+(() => {
+  "use strict";
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const link = (l) => `<a href="${esc(l.u)}"${l.u.startsWith("http") ? ` target="_blank" rel="noopener"` : ""}>${esc(l.t)}</a>`;
+  const TIMES = ["all", "seconds", "minutes", "hours"];
+  let list = [], pick = "all";
+
+  function cards() {
+    $("#swCards").innerHTML = list.filter((c) => pick === "all" || c.time === pick).map((c) => `
+      <article class="sw-card">
+        <h3>${c.ico} ${esc(c.name)}</h3><span class="sw-time">Lasts ${esc(c.time)}</span>
+        <p><b>Looks like:</b> ${esc(c.look)}</p><p><b>Tell-tale:</b> ${esc(c.tell)}</p>
+        ${c.link ? link({ u: c.link, t: c.linkText }) : ""}
+      </article>`).join("");
+    $("#swFilter").innerHTML = TIMES.map((t) =>
+      `<button type="button" class="imp-chip ${t === pick ? "active" : ""}" data-t="${t}">${t === "all" ? "Any length" : `Lasted ${t}`}</button>`).join("");
+  }
+
+  function record(d) {
+    const a = d.aaro, n = d.nasa;
+    $("#swAaro").innerHTML = `<div class="sw-rec"><h3>${esc(a.title)}</h3>
+      <p class="meta">${esc(a.who)} · covers ${esc(a.period)} · released ${esc(a.released)}</p>
+      <div class="imp-stats">${a.stats.map((s) => `<div class="imp-stat"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("")}</div>
+      <ul>${a.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      <p class="sw-disputed"><b>Sources disagree.</b> ${esc(a.disputed)}</p>
+      <p class="sw-src">${esc(a.caveat)} Sources: ${a.sources.map(link).join(" · ")}</p></div>`;
+    $("#swNasa").innerHTML = `<div class="sw-rec"><h3>${esc(n.title)}</h3><p class="meta" style="margin:6px 0 0">${esc(n.text)}</p>
+      <p class="sw-src">Source: ${link(n.source)}</p></div>`;
+    $("#swUpdated").textContent = ` Curated figures last checked ${d.updated}.`;
+  }
+
+  $("#swFilter").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    pick = b.dataset.t; cards();
+  });
+
+  fetch("/data/uap.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => { list = d.lookalikes; cards(); record(d); })
+    .catch(() => { $("#swCards").innerHTML = `<div class="imp-err">Couldn't load this page's data right now.</div>`; });
+})();

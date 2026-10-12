@@ -1,6 +1,9 @@
 {
   "_how": "Things we searched for and could not confirm. Every weekly curation check lists each \"open\" item and fails until it is resolved: delete the entry once the page is corrected, or set status to \"paused\" (with a note) to stop being asked — e.g. no official word is ever expected. Paused items are listed but do not fail the check.",
   "questions": [
+    { "id": "aaro-fy2025-pdf", "about": "Skywatch page (data/uap.json)", "status": "open", "since": "2026-10-12", "lastChecked": "2026-10-12",
+      "question": "Do the AARO FY2025 figures (319 new reports, 114 + 256 = 370 resolved, 238 satellite flares, 205 vs 191 unresolved) match the primary report PDF on aaro.mil?",
+      "note": "Figures taken from press coverage (Black Vault, New Space Economy, a Senate release) because the PDF was not read. The page says so." },
     { "id": "juno-status", "about": "Juno (missions page, labelled UNCONFIRMED)", "status": "open", "since": "2026-10-11", "lastChecked": "2026-10-12",
       "question": "Is Juno still operating, powered down, or deorbited since its extension ended 30 Sep 2025?",
       "note": "Rechecked 12 Oct 2026: still no official NASA statement; only 2025 shutdown-era reports and an unverified July 2026 article saying it ends in September." },

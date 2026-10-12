@@ -8,6 +8,7 @@
     { key: "spaceweather", href: "/spaceweather", label: "Space Weather", ico: "☀️" },
     { key: "impacts",      href: "/impacts",      label: "Impacts",       ico: "☄️" },
     { key: "fireballs",    href: "/fireballs",    label: "Fireballs",     ico: "🌠" },
+    { key: "skywatch",     href: "/skywatch",     label: "Skywatch",      ico: "👁️" },
     { key: "missions",     href: "/missions",     label: "Missions",      ico: "🗺️" },
     { key: "launches",     href: "/launches",     label: "Launches",      ico: "🚀" },
     { key: "currents",     href: "/currents",     label: "Currents",      ico: "🌊" },
@@ -39,7 +40,7 @@
   };
   // Two slim rows. Row 1: the personal observatory/sky tools; row 2: the live space feeds.
   const ROW1 = ["index", "observatory", "sky", "telescope", "library"].filter(visible);
-  const ROW2 = ["spaceweather", "impacts", "fireballs", "missions", "launches", "currents"];
+  const ROW2 = ["spaceweather", "impacts", "fireballs", "skywatch", "missions", "launches", "currents"];
   const navLinks =
     `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
     `<div class="astro-nav-row">${ROW2.map(linkHtml).join("")}</div>`;
