@@ -1,0 +1,13 @@
+{
+  "_how": "Rules for the 'What's new' feed (tools/build-feed.mjs). Items post automatically. To remove one, add its id to `hidden` and commit; the next seed run purges it. `manual` items are hand-written notes (id, t = ISO time, title, detail, href starting with /, sig 1-3). Launch keywords come from alerts.config.json.",
+  "fireballKt": { "high": 10, "notable": 1 },
+  "fireballDays": 14,
+  "launchDaysAhead": 7,
+  "launchDaysBack": 3,
+  "busyMeteorFactor": 1.5,
+  "hidden": [],
+  "manual": [
+    { "id": "site:skywatch", "t": "2026-10-12T20:00:00Z", "sig": 2, "title": "New page: Skywatch — what did I see?", "detail": "The usual suspects behind odd lights in the sky, plus what AARO and NASA have actually concluded about UAP.", "href": "/skywatch" },
+    { "id": "site:fireball-meteor-overlay", "t": "2026-10-12T14:00:00Z", "sig": 1, "title": "Fireball map: faint-meteor overlay and full-screen view", "detail": "Switch on the nightly camera-tracked meteors and expand the map or chart to full screen.", "href": "/fireballs" }
+  ]
+}

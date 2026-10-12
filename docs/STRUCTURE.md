@@ -73,6 +73,7 @@ Page-specific files:
 | The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
+| What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched) + Spaceflight News API (Artemis II tracker) |
@@ -149,6 +150,8 @@ AstroLAB/
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
 │   │   ├─ fireball-seed.js # POST: merge fireballs into R2 archive (token-gated)
 │   │   ├─ fireball-archive.js # GET: serve the R2 archive
+│   │   ├─ feed-seed.js     # POST: merge what's-new items into R2 (token-gated)
+│   │   ├─ feed.js          # GET: serve the what's-new feed
 │   │   ├─ meteor-seed.js   # POST: merge GMN daily summaries into R2 (token-gated)
 │   │   ├─ meteor-archive.js # GET: serve the meteor summaries
 │   │   ├─ alert-log.js     # GET/POST: sent-alert memory for email alerts (token-gated)
@@ -248,6 +251,8 @@ All three are 404'd on the live site — see below.
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
 | `/api/fireball-archive` | GET | — | Full CNEOS history from R2 (`history/fireballs.json`) |
+| `/api/feed` | GET | — | What's-new items from R2 (`history/feed.json`) |
+| `/api/feed-seed` | POST | seed/admin token | Merge feed items (by id), apply the hide-list |
 | `/api/alert-log` | GET, POST | `x-seed-token` | Sent-alert memory for email alerts (R2 `history/alerts-sent.json`) |
 | `/api/meteor-archive` | GET | — | Nightly Global Meteor Network summaries from R2 (`history/meteors.json`) |
 | `/api/meteor-seed` | POST | `x-seed-token` | Merge-by-date meteor summaries, called by the seed workflow |

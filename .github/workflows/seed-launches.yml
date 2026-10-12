@@ -55,6 +55,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0     # build-feed.mjs reads data/missions.json history
 
       - uses: actions/setup-node@v7
         with:
@@ -105,6 +107,16 @@ jobs:
           SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
           SITE: https://astrolab-bud.pages.dev
         run: node tools/seed-meteors.mjs --days ${{ inputs.meteor_days || 3 }}
+
+      # The "What's new" feed (home strip and /new): fireballs, launches, mission
+      # changes, busy meteor nights. Rules and the hide-list: tools/feed-rules.json.
+      # Runs after the archives so it sees the freshest data.
+      - name: Build the what's-new feed
+        if: ${{ !cancelled() }}
+        env:
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          SITE: https://astrolab-bud.pages.dev
+        run: node tools/build-feed.mjs
 
       # Email alerts (as GitHub issues assigned to the owner) for a new fireball
       # over the threshold or a watched launch inside 24 hours. Runs after the
