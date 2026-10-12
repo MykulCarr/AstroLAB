@@ -1,6 +1,9 @@
 /* Fireballs & Meteors — builds on astro.css and impacts.css (stat tiles, fb cards). */
 .fb-controls { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .fb-legend { margin: 8px 0 0; }
+.fb-check { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.fb-check[hidden] { display: none; }
+.fb-check input { width: 18px; height: 18px; accent-color: #38bdf8; }
 
 .fb-map-wrap { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 #fbMap { display: block; width: 100%; height: auto; touch-action: manipulation; cursor: crosshair; }

@@ -11,6 +11,7 @@
   let events = [];      // parsed rows, newest first
   let land = [];        // world polygons [[lon,lat],...]
   let shown = PAGE;
+  let gmn = [];         // brightest everyday meteors [{t, lat, lon, kg, v, shower}], from the nightly summaries
   let dots = [];        // screen positions of what the map currently draws, for hit-testing
 
   function parse(data) {
@@ -32,6 +33,7 @@
 
   const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
   const fmtKt = (kt) => (kt == null ? "—" : `${kt >= 1 ? kt.toFixed(kt < 10 ? 1 : 0) : kt.toFixed(2)} kt`);
+  const fmtKg = (kg) => (kg >= 1 ? kg.toFixed(1) + " kg" : Math.round(kg * 1000) + " g");
   const near = (e) => {
     if (!e.place) return "";
     const where = e.country ? `${e.place}, ${e.country}` : e.place;
@@ -88,6 +90,16 @@
       g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke();
       dots.push({ x, y, e });
     }
+
+    if ($("#fbGmn").checked) {
+      const days = $("#fbPeriod").value, cutoff = days === "all" ? 0 : Date.now() - parseInt(days, 10) * DAY;
+      g.fillStyle = "rgba(56,189,248,.55)";
+      for (const m of gmn.filter((m) => m.t >= cutoff)) {
+        const x = X(m.lon), y = Y(m.lat);
+        g.beginPath(); g.arc(x, y, 1.6 * k + 0.6, 0, 7); g.fill();
+        dots.push({ x, y, m });
+      }
+    }
   }
 
   function tip(ev) {
@@ -96,8 +108,10 @@
     let best = null, bd = 16 * 16;
     for (const d of dots) { const dd = (d.x - px) ** 2 + (d.y - py) ** 2; if (dd < bd) { bd = dd; best = d; } }
     if (!best) { t.hidden = true; return; }
-    const e = best.e;
-    t.innerHTML = `<b>${esc(fmtDate(e.t))}</b>${esc(fmtKt(e.kt))}${e.place ? `<br>${esc(near(e))}` : ""}`;
+    const e = best.e, m = best.m;
+    t.innerHTML = m
+      ? `<b>${esc(fmtDate(m.t))}</b>${esc(fmtKg(m.kg))} · ${m.v} km/s · ${esc(showerName(m.shower))}<br>Global Meteor Network`
+      : `<b>${esc(fmtDate(e.t))}</b>${esc(fmtKt(e.kt))}${e.place ? `<br>${esc(near(e))}` : ""}`;
     t.hidden = false;
     t.style.left = `${Math.max(4, Math.min(px + 12, box.width - 230))}px`;
     t.style.top = `${Math.max(py - 10, 4)}px`;
@@ -159,6 +173,10 @@
 
   function renderMeteors(m) {
     const days = m.days;                       // newest first
+    gmn = days.flatMap((d) => d.top.map((t) => ({ t: Date.parse(`${d.date}T${t[0]}Z`), lat: t[1], lon: t[2], v: t[4], kg: t[5], shower: t[6] })))
+      .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
+    $("#fbGmnWrap").hidden = false;
+    if (events.length) drawMap();
     const nights = days.slice(0, 60).reverse();
     const full = days.slice(2);                // skip the two still-filling days for totals
     const week = days.slice(2, 9);
@@ -201,6 +219,7 @@
 
   $("#fbPeriod").addEventListener("change", drawMap);
   $("#fbMin").addEventListener("change", drawMap);
+  $("#fbGmn").addEventListener("change", drawMap);
   $("#fbSort").addEventListener("change", () => { shown = PAGE; renderList(); });
   $("#fbMore").addEventListener("click", (ev) => { if (ev.target.closest("button")) { shown += PAGE; renderList(); } });
   $("#fbMap").addEventListener("pointermove", tip);
