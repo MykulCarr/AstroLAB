@@ -32,10 +32,13 @@ updating docs as you go.
 
 ## Privacy posture — what leaves a visitor's browser
 
-Audited 2026-08-27. The site collects **nothing** about visitors of its own: no
-accounts, no visitor cookies, no visitor database, no tracking script of its
-own, no forms, no `sendBeacon`, no WebSocket. Every write route is behind
-`requireAdmin`. Keep it that way — three rules follow from the audit.
+Audited 2026-08-27. The site keeps **nothing** about individual visitors: no
+accounts, no visitor cookies, no visitor database, no forms, no WebSocket.
+Every write route is behind `requireAdmin`. Since 2026-10-19 the one exception
+by design is **site-analytics** (`analytics.happening-now.net`, our own
+collector): a `sendBeacon` of anonymous daily counters, no ID, no cookie, off
+for DNT/GPC and skipped on owner-only pages — see docs/ENGINEERING-SUMMARY.md.
+Keep it that way — three rules follow from the audit.
 
 - **Never point client code at a third-party asset host.** It is not the obvious
   trackers that leak, it is the convenient ones. The sky chart used to pull six
@@ -58,6 +61,7 @@ What still legitimately leaves the browser, and why:
 | Destination | Carries | Why |
 | --- | --- | --- |
 | Cloudflare | edge logs (IP/UA/URL), NEL error reports, the `/cdn-cgi/` bot-detection script, the Web Analytics beacon | hosting + cookieless analytics |
+| `analytics.happening-now.net` | IP (hashed with a daily-destroyed salt), section names, time-on-page ranges, outbound hostnames | our own anonymous usage counters, every public page |
 | `api.spaceflightnewsapi.net` | IP + referrer | headlines, on **every home page view** |
 | `api.open-meteo.com`, `geocoding-api.open-meteo.com` | **precise lat/lon** | observing conditions and place lookup — the only third party that gets a location |
 | `services.swpc.noaa.gov` | IP + referrer | space-weather readings and the auroral-oval images |

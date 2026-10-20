@@ -126,7 +126,7 @@ AstroLAB/
 │   └─ tools.md               # local dev/ops scripts
 │
 ├─ assets/                    # all page CSS + JS
-│   ├─ astro-shell.js         # ← shared: topbar, nav, footer (every page)
+│   ├─ astro-shell.js         # ← shared: topbar, nav, footer, PWA, site-analytics (every page)
 │   ├─ astro-expand.js        # ← shared: "pop out" overlay for maps/graphics
 │   ├─ astro.css              # ← shared: shell layout + brand theme vars
 │   ├─ <page>.{js,css}        # per-page modules

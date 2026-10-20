@@ -166,4 +166,15 @@
   mf.href = "/manifest.json";
   document.head.appendChild(mf);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+
+  /* Anonymous usage counters (site-analytics, our own collector — see
+     privacy.html). Skipped on owner-only pages so their names never show up
+     in the counts. The script itself stands down on localhost and for DNT/GPC. */
+  const top = location.pathname.split("/")[1] || "";
+  if (!PRIVATE.includes(top)) {
+    const sa = document.createElement("script");
+    sa.defer = true;
+    sa.src = "https://analytics.happening-now.net/analytics.js";
+    document.head.appendChild(sa);
+  }
 })();
