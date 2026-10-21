@@ -5,6 +5,8 @@
   "description": "AstroLAB — a personal observatory & sky guide (static site on Cloudflare Pages).",
   "scripts": {
     "lint": "npx --yes eslint@9 .",
-    "lint:fix": "npx --yes eslint@9 . --fix"
+    "lint:fix": "npx --yes eslint@9 . --fix",
+    "deploy": "npx --yes wrangler pages deploy . --project-name astrolab --branch main",
+    "deploy:beta": "npx --yes wrangler pages deploy . --project-name astrolab --branch beta"
   }
 }

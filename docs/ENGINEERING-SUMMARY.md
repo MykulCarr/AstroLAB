@@ -38,6 +38,16 @@
 - **Deploy = direct upload:** `wrangler pages deploy . --project-name astrolab
   --branch main`. No CI build step; `pages_build_output_dir = "."` means the repo
   root *is* the site.
+- **Beta = the `beta` branch of the same Pages project:** `npm run deploy:beta`
+  uploads exactly what production would, to `beta.astrolaboratory.net` (behind
+  Cloudflare Access). Every non-`main` deploy runs in Pages' *preview*
+  environment, which `wrangler.toml` binds to its own bucket `astrolab-beta` —
+  never the live one — and which has its own `ADMIN_TOKEN`/`SEED_TOKEN` (unset =
+  all writes refused). No cron or email reaches it: the GitHub Actions jobs only
+  ever call the apex. `astro-shell.js` loads site-analytics only on the apex
+  hostname, so beta visits aren't counted.
+  *Gotcha:* a separate Pages project for beta would read the same
+  `wrangler.toml` and bind the **live** bucket — that's why it's a branch.
 
 ## How each feature works
 

@@ -6,3 +6,11 @@ compatibility_date = "2024-11-01"
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "astrolab"
+
+# Beta (`npm run deploy:beta` -> the `beta` branch -> beta.astrolaboratory.net)
+# and every other non-main deploy run in Pages' preview environment. It gets
+# its own bucket so a beta can never read or write live data. Bindings don't
+# inherit into an env block, so this one must be complete on its own.
+[[env.preview.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "astrolab-beta"

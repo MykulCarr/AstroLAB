@@ -9,7 +9,9 @@ gallery of my own captures, and reference tools for planning what to look at.
   `pages_build_output_dir = "."` — the repo root *is* the served site; dotfiles
   and `node_modules/` are not served.
 - **Deploy:** `wrangler pages deploy . --project-name astrolab --branch main`
-  (direct upload — no CI build).
+  (direct upload — no CI build), or `npm run deploy`.
+- **Beta:** `npm run deploy:beta` → `beta` branch → `beta.astrolaboratory.net`
+  (Cloudflare Access). Preview env binds `MEDIA` to the `astrolab-beta` bucket.
 - **Storage:** R2 bucket `astrolab`, bound as `MEDIA`, holds Observatory media,
   the `captures.json` manifest, the launch cache (`cache/launches-*.json`) and
   the sky-events calendar (`cache/ical-<year>.ics`).
@@ -111,8 +113,8 @@ AstroLAB/
 ├─ sitemap.xml                # generated — see tools/gen-meta.js
 ├─ _headers                   # CSP + security headers (static assets only)
 ├─ robots.txt
-├─ wrangler.toml              # Pages project + R2 binding
-├─ package.json               # `npm run lint` (ESLint via npx — no install)
+├─ wrangler.toml              # Pages project + R2 binding (live + beta bucket)
+├─ package.json               # lint, deploy, deploy:beta (all via npx — no install)
 ├─ eslint.config.mjs          # flat config: browser=script, server=module
 │
 ├─ docs/                      # human docs — 404'd by a Function, not served

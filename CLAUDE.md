@@ -107,6 +107,9 @@ does not gate what the page fetches. The full list is in the header comment of
 - **Lint before committing JS:** `npm run lint`. No `node_modules` in the repo —
   linting runs via `npx` so direct-upload deploys stay clean.
 - **Deploy:** `wrangler pages deploy . --project-name astrolab --branch main`.
+- **Beta first:** `npm run deploy:beta` puts the same build on
+  `beta.astrolaboratory.net` (behind Access, own `astrolab-beta` bucket). Try
+  risky changes there before deploying `main`.
 - **Don't hand-roll the top bar/footer** — `assets/astro-shell.js` owns them.
 - **Everything in the deploy root is public, including dotfiles.** Hide
   local-only paths with a `functions/<dir>/_middleware.js` (returns 404);
