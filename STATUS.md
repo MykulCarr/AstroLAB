@@ -4,9 +4,9 @@ Read by the Projects Dashboard's sync. Only the `key: value` lines are parsed;
 prose around them is ignored. Rewrite this at the end of a session — a STATUS
 older than the last commit counts against the project in the ranking.
 
-updated: 2026-10-11
+updated: 2026-10-21
 health: ok
-next: Work the 10 open questions in tools/open-questions.json (first real chance: BepiColombo's Mercury arrival after 21 Nov 2026), then decide on visitor alert subscriptions
+next: Work the open questions in tools/open-questions.json (first real chance: BepiColombo's Mercury arrival after 21 Nov 2026); try risky changes on the beta first
 blocked:
 capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star map, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts and weekly digest
 

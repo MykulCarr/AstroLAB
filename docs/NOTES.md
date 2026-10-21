@@ -484,3 +484,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - What's New: `tools/build-feed.mjs` -> `/api/feed-seed` -> R2 `history/feed.json`; home strip + `/new`. Auto by rule; hide via `tools/feed-rules.json`. No nav badges (would add a Function call per page view).
 - Decision: visitor subscriptions will NOT be built (TODO #42 closed).
 - Open questions rechecked 12 Oct: none resolved; Roman recheck due Dec 2026, BepiColombo after 21 Nov.
+
+## 2026-10-21 — Beta
+- Added a beta per the global "beta for anything live" rule: the `beta` branch of the same Pages project -> `beta.astrolaboratory.net`. `wrangler.toml` `[env.preview]` binds `MEDIA` to its own bucket `astrolab-beta` (verified: beta digest empty, live full). `npm run deploy:beta` / `npm run deploy`.
+- Decision: a branch, not a second Pages project, because a second project would read the same `wrangler.toml` and bind the live bucket.
+- Access: custom-domain app on `beta.astrolaboratory.net` + Pages "Preview access" (covers `*.astrolab-bud.pages.dev`). Verified all 302 to login; live still 200. Note the pages.dev subdomain is `astrolab-bud`.
+- Preview env has its own `ADMIN_TOKEN` (stored at `~/.astrolab-beta-admin-token` on OEMMEO, not in the repo); no `SEED_TOKEN`, so seeded sections show fallbacks on beta.
+- site-analytics now loads only on the apex hostname.
+- Pick up next: open questions (BepiColombo after 21 Nov); real-hardware tests when at the scope.
