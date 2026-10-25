@@ -224,6 +224,7 @@ All three are 404'd on the live site — see below.
 > code stay in the repo but are unreachable on the live site.
 >
 > That trick needs a *directory*. Root-level files (`CLAUDE.md`, `STATUS.md`,
+> the git-ignored `TODO.md` and `YOUR-TURN.md`,
 > `package.json`, `eslint.config.mjs`, `wrangler.toml`, `.gitignore`,
 > `.gitattributes`) are handled by `functions/_middleware.js`, which 404s a
 > deny-list. That same middleware 301s `www.astrolaboratory.net` to the apex —

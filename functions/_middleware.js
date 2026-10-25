@@ -37,6 +37,7 @@ const HIDDEN = new Set([
 
      When adding to this list, work from `ls`, not from `git ls-files`. */
   "/TODO.md",
+  "/YOUR-TURN.md",
   "/AstroLAB.code-workspace",
 
   /* STATUS.md is tracked, not gitignored, so it would have been caught by the

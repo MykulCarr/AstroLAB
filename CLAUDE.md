@@ -126,6 +126,11 @@ does not gate what the page fetches. The full list is in the header comment of
   `status: "paused"` with a note when no official word is ever expected. Never
   state an unconfirmed fact as settled — label the page as unconfirmed instead.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.
+- **`YOUR-TURN.md` (git-ignored)** is the checklist of steps only Mike can do —
+  hardware tests, sign-ins, posting, watching for replies. Add a line whenever
+  you need him; tick one off only after checking it's really done, not on his
+  word alone. Project work stays in `TODO.md`. It is 404'd on the site by
+  `functions/_middleware.js`, because `.gitignore` alone would not keep it off.
 - **Session notes live at `docs/NOTES.md`**, not the repo root — `docs/` is 404'd,
   so internal notes stay off the public site. Append there; don't create a new
   root `NOTES.md`.

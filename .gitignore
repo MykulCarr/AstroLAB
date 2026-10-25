@@ -24,4 +24,5 @@ node_modules/
 *.code-workspace
 astrolab.doc
 TODO.md
+YOUR-TURN.md
 tools/.launch-cache.json
