@@ -664,6 +664,8 @@
     const recap = window.MissionRecap && MissionRecap.applies(m) ? MissionRecap.html(m) : "";
     // Missions with launches still to come open with the live launch tracker.
     const launch = window.MissionLaunch && MissionLaunch.applies(m) ? MissionLaunch.html(m) : "";
+    // Active probes get a "where it is now" panel, filled only if /api/probes tracks them.
+    const probe = window.MissionProbe && MissionProbe.applies(m) ? MissionProbe.html(m) : "";
     const beats = (m.story || []).map((b) => `
       <div class="story-beat">
         <span class="beat-dot" aria-hidden="true"></span>
@@ -687,6 +689,7 @@
     return `
       <div class="mission-overline">${overline}</div>
       ${lead}
+      ${probe}
       ${launch}
       ${recap}
       <div class="story-grid">
@@ -817,6 +820,7 @@
       if (!ev.target.open) return;
       window.MissionRecap?.hydrate(ev.target);
       window.MissionLaunch?.hydrate(ev.target);
+      window.MissionProbe?.hydrate(ev.target);
     }, true);
 
     try {
