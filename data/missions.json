@@ -203,6 +203,9 @@
         "name": "Andre Douglas",
         "role": "Mission Specialist (NASA)"
       }
+    ],
+    "launches": [
+      "| Artemis III"
     ]
   },
   {
@@ -8730,6 +8733,11 @@
         "label": "Orbit altitude",
         "value": "340–450 km"
       }
+    ],
+    "launches": [
+      "Shenzhou",
+      "Tianzhou",
+      "Mengzhou"
     ]
   },
   {
@@ -9631,6 +9639,9 @@
         "label": "First-stage engines",
         "value": "9 Rutherford engines"
       }
+    ],
+    "launches": [
+      "Electron |"
     ]
   },
   {
@@ -10112,6 +10123,9 @@
         "url": "https://www.spacex.com/vehicles/starship/",
         "note": "SpaceX"
       }
+    ],
+    "launches": [
+      "Starship |"
     ]
   },
   {
@@ -10199,6 +10213,9 @@
         "value": "November 13, 2025",
         "note": "NG-2 mission, on droneship Jacklyn"
       }
+    ],
+    "launches": [
+      "New Glenn |"
     ]
   },
   {

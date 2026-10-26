@@ -16,7 +16,8 @@
   const COUNT_MS = 1100;
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const esc = (str) => { const d = document.createElement("div"); d.textContent = str == null ? "" : String(str); return d.innerHTML; };
+  // Escapes quotes too, because some of this text lands inside attributes.
+  const esc = (str) => String(str == null ? "" : str).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
   const applies = (m) => FINISHED.has(m.status?.label) && Array.isArray(m.story) && m.story.length >= 2;
 

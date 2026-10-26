@@ -662,6 +662,8 @@
 
     // Finished missions open with the recap, which carries the story beats and the stat tiles.
     const recap = window.MissionRecap && MissionRecap.applies(m) ? MissionRecap.html(m) : "";
+    // Missions with launches still to come open with the live launch tracker.
+    const launch = window.MissionLaunch && MissionLaunch.applies(m) ? MissionLaunch.html(m) : "";
     const beats = (m.story || []).map((b) => `
       <div class="story-beat">
         <span class="beat-dot" aria-hidden="true"></span>
@@ -685,6 +687,7 @@
     return `
       <div class="mission-overline">${overline}</div>
       ${lead}
+      ${launch}
       ${recap}
       <div class="story-grid">
         <div class="story-main">
@@ -810,8 +813,10 @@
 
     // `toggle` doesn't bubble, so listen in the capture phase to catch every card opening.
     const list = $("#missionsList");
-    if (list && window.MissionRecap) list.addEventListener("toggle", (ev) => {
-      if (ev.target.open) MissionRecap.hydrate(ev.target);
+    if (list) list.addEventListener("toggle", (ev) => {
+      if (!ev.target.open) return;
+      window.MissionRecap?.hydrate(ev.target);
+      window.MissionLaunch?.hydrate(ev.target);
     }, true);
 
     try {
