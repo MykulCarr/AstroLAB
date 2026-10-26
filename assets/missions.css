@@ -146,6 +146,31 @@
 .recap-details { min-height: 3.2em; }
 .recap-detail { font-size: 14px; line-height: 1.55; color: var(--muted); padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid rgba(148,163,184,.16); }
 .recap-detail strong { color: var(--text); }
+/* flight replay (Moon missions) — Earth–Moon drawing inside the recap */
+.replay { margin-bottom: 14px; }
+.replay-stage { border-radius: 12px; overflow: hidden; border: 1px solid rgba(148,163,184,.18); background: radial-gradient(circle at 20% 18%, rgba(59,130,246,.16), transparent 34%), linear-gradient(180deg, #020617 0%, #081023 60%, #101c35 100%); }
+.replay-stage svg { display: block; width: 100%; height: auto; }
+.rp-path { fill: none; stroke: rgba(148,163,184,.35); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.rp-flown { fill: none; stroke: #f59e0b; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.rp-tick { fill: #f8fafc; stroke: rgba(15,23,42,.8); stroke-width: 2; }
+.rp-glow { fill: rgba(251,146,60,.28); }
+.rp-dot { fill: #f97316; stroke: #fff7ed; stroke-width: 2.5; }
+.rp-lm { fill: #fde68a; stroke: #0f172a; stroke-width: 1.5; }
+.rp-label { fill: rgba(226,232,240,.85); font-size: 15px; font-weight: 700; }
+/* At phone width the drawing shrinks to ~40%; keep lines, dots and labels readable. */
+/* (Not vector-effect: non-scaling-stroke — it breaks the pathLength-based dash on .rp-flown.) */
+@media (max-width: 560px) {
+  .rp-path { stroke-width: 7; } .rp-flown { stroke-width: 9; }
+  .rp-dot { r: 13px; } .rp-glow { r: 24px; } .rp-tick { r: 7px; } .rp-lm { r: 9px; }
+  .rp-label { font-size: 30px; }
+}
+.replay-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 10px 2px 6px; }
+.replay-clock { font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; color: #fde68a; }
+.replay-event { font-size: 14px; color: var(--text); }
+.replay-scrub { width: 100%; accent-color: #f97316; min-height: 28px; }
+.replay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.replay-play { min-height: 36px; }
+.replay-note { font-size: 12px; color: var(--faint); }
 .recap-stats { margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 
 /* live panels (launch tracker, probe position) — open the card for ongoing missions */

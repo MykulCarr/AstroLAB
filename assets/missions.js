@@ -199,6 +199,7 @@
       const data = await res.json();
       if (!Array.isArray(data) || !data.length) throw new Error("empty catalogue");
       MISSIONS = data;
+      window.MissionReplay?.setCatalogue(data);
     } catch {
       const mount = $("#missionsList");
       if (mount) {

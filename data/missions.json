@@ -132,7 +132,43 @@
         "url": "https://www.nasa.gov/missions/artemis-ii/arow/",
         "note": "NASA's real-time outreach tool"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "free-return",
+      "parking": "heo",
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "SLS lifts off from Kennedy's Launch Complex 39B"
+        },
+        {
+          "h": 25.2,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "after a day of checkout in high Earth orbit"
+        },
+        {
+          "h": 91.35,
+          "at": "arrive:0.9",
+          "label": "Farther than Apollo 13",
+          "detail": "passes the 1970 crewed distance record of 248,655 mi"
+        },
+        {
+          "h": 96.42,
+          "at": "farside:0.5",
+          "label": "Closest approach",
+          "detail": "about 4,067 mi above the far side; a record 252,756 mi from Earth two minutes later"
+        },
+        {
+          "h": 217.53,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean, 9 days 1 hour 32 minutes after launch"
+        }
+      ]
+    }
   },
   {
     "id": "artemis-3",
@@ -1841,7 +1877,64 @@
         "url": "https://www.nasa.gov/mission/apollo-11/",
         "note": "NASA Apollo 11"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy's Launch Complex 39A"
+        },
+        {
+          "h": 2.74,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "the S-IVB sends Columbia and Eagle toward the Moon"
+        },
+        {
+          "h": 75.83,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 102.76,
+          "at": "orbit:0.4",
+          "label": "Eagle lands",
+          "detail": "Tranquility Base; Collins stays in orbit aboard Columbia",
+          "lm": "down"
+        },
+        {
+          "h": 109.41,
+          "at": "orbit:0.5",
+          "label": "First steps",
+          "detail": "Armstrong steps onto the Moon, Aldrin follows"
+        },
+        {
+          "h": 124.37,
+          "at": "orbit:0.75",
+          "label": "Eagle lifts off",
+          "detail": "to rejoin Columbia in lunar orbit",
+          "lm": "up"
+        },
+        {
+          "h": 135.4,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "the burn for home, again behind the Moon"
+        },
+        {
+          "h": 195.31,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean, 8 days 3 hours after launch"
+        }
+      ]
+    }
   },
   {
     "id": "apollo-12",
