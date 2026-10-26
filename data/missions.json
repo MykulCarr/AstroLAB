@@ -1562,7 +1562,50 @@
         "url": "https://www.nasa.gov/mission/apollo-8/",
         "note": "NASA Apollo 8"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "the first crewed Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 2.93,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "the first time people leave Earth orbit"
+        },
+        {
+          "h": 69.14,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 75.79,
+          "at": "orbit:0.3",
+          "label": "Earthrise",
+          "detail": "Anders photographs the Earth rising over the lunar horizon"
+        },
+        {
+          "h": 89.32,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "after ten orbits, on Christmas morning (UTC)"
+        },
+        {
+          "h": 147.01,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean"
+        }
+      ]
+    }
   },
   {
     "id": "apollo-9",
@@ -1774,7 +1817,50 @@
         "url": "https://www.nasa.gov/mission/apollo-10/",
         "note": "Official NASA mission overview"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 2.66,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "Charlie Brown and Snoopy head for the Moon"
+        },
+        {
+          "h": 75.93,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 100.7,
+          "at": "orbit:0.45",
+          "label": "Snoopy's low pass",
+          "detail": "the lunar module dips to about 47,400 ft above the surface, the landing rehearsed without landing"
+        },
+        {
+          "h": 137.61,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "the burn for home"
+        },
+        {
+          "h": 192.06,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean"
+        }
+      ]
+    }
   },
   {
     "id": "apollo-11",
@@ -1890,7 +1976,7 @@
           "detail": "Saturn V lifts off from Kennedy's Launch Complex 39A"
         },
         {
-          "h": 2.74,
+          "h": 2.84,
           "at": "tli",
           "label": "Translunar injection",
           "detail": "the S-IVB sends Columbia and Eagle toward the Moon"
@@ -1905,7 +1991,7 @@
           "h": 102.76,
           "at": "orbit:0.4",
           "label": "Eagle lands",
-          "detail": "Tranquility Base; Collins stays in orbit aboard Columbia",
+          "detail": "Tranquility Base; the command module pilot stays in orbit aboard Columbia",
           "lm": "down"
         },
         {
@@ -1925,13 +2011,13 @@
           "h": 135.4,
           "at": "orbit",
           "label": "Transearth injection",
-          "detail": "the burn for home, again behind the Moon"
+          "detail": "the burn for home"
         },
         {
           "h": 195.31,
           "at": "splashdown",
           "label": "Splashdown",
-          "detail": "Pacific Ocean, 8 days 3 hours after launch"
+          "detail": "Pacific Ocean"
         }
       ]
     }
@@ -2045,7 +2131,58 @@
         "url": "https://www.nasa.gov/missions/apollo/apollo-12-the-pinpoint-mission/",
         "note": "NASA feature on the precision landing"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 2.89,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "the S-IVB sends Yankee Clipper and Intrepid toward the Moon"
+        },
+        {
+          "h": 83.42,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 110.54,
+          "at": "orbit:0.4",
+          "label": "Intrepid lands",
+          "detail": "Ocean of Storms, beside Surveyor 3; the command module pilot stays in orbit aboard Yankee Clipper",
+          "lm": "down"
+        },
+        {
+          "h": 142.06,
+          "at": "orbit:0.75",
+          "label": "Intrepid lifts off",
+          "detail": "to rejoin Yankee Clipper in lunar orbit",
+          "lm": "up"
+        },
+        {
+          "h": 172.45,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "the burn for home"
+        },
+        {
+          "h": 244.61,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean"
+        }
+      ]
+    }
   },
   {
     "id": "apollo-13",
@@ -2153,7 +2290,49 @@
         "url": "https://www.nasa.gov/mission/apollo-13/",
         "note": "NASA Apollo 13"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "free-return",
+      "parking": "leo",
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 2.69,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "Odyssey and Aquarius head for Fra Mauro"
+        },
+        {
+          "h": 55.91,
+          "at": "arrive:0.7",
+          "label": "Oxygen tank explodes",
+          "detail": "“Houston, we've had a problem” — the landing is off; Aquarius becomes the lifeboat"
+        },
+        {
+          "h": 77.13,
+          "at": "farside:0.5",
+          "label": "Around the far side",
+          "detail": "about 158 mi above the surface, and a record 248,655 mi from Earth"
+        },
+        {
+          "h": 79.46,
+          "at": "farside:0.9",
+          "label": "PC+2 burn",
+          "detail": "Aquarius's engine speeds up the trip home"
+        },
+        {
+          "h": 142.91,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean — all three crew safe"
+        }
+      ]
+    }
   },
   {
     "id": "apollo-14",
@@ -2267,7 +2446,58 @@
         "url": "https://www.nasa.gov/mission/apollo-14/",
         "note": "Official NASA mission overview"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 2.62,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "the S-IVB sends Kitty Hawk and Antares toward the Moon"
+        },
+        {
+          "h": 81.94,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 108.25,
+          "at": "orbit:0.4",
+          "label": "Antares lands",
+          "detail": "Fra Mauro; the command module pilot stays in orbit aboard Kitty Hawk",
+          "lm": "down"
+        },
+        {
+          "h": 141.76,
+          "at": "orbit:0.75",
+          "label": "Antares lifts off",
+          "detail": "to rejoin Kitty Hawk in lunar orbit",
+          "lm": "up"
+        },
+        {
+          "h": 148.6,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "the burn for home"
+        },
+        {
+          "h": 216.03,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean"
+        }
+      ]
+    }
   },
   {
     "id": "mariner-9",
@@ -2459,7 +2689,58 @@
         "url": "https://www.nasa.gov/mission/apollo-15/",
         "note": "Official NASA mission overview"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 2.93,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "the S-IVB sends Endeavour and Falcon toward the Moon"
+        },
+        {
+          "h": 78.53,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 104.71,
+          "at": "orbit:0.4",
+          "label": "Falcon lands",
+          "detail": "Hadley–Apennine; the command module pilot stays in orbit aboard Endeavour",
+          "lm": "down"
+        },
+        {
+          "h": 171.62,
+          "at": "orbit:0.75",
+          "label": "Falcon lifts off",
+          "detail": "to rejoin Endeavour in lunar orbit",
+          "lm": "up"
+        },
+        {
+          "h": 223.81,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "the burn for home"
+        },
+        {
+          "h": 295.2,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean"
+        }
+      ]
+    }
   },
   {
     "id": "pioneer-10",
@@ -2656,7 +2937,58 @@
         "name": "Charles Duke",
         "role": "Lunar Module Pilot"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 2.66,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "the S-IVB sends Casper and Orion toward the Moon"
+        },
+        {
+          "h": 74.47,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 104.49,
+          "at": "orbit:0.4",
+          "label": "Orion lands",
+          "detail": "the Descartes highlands; the command module pilot stays in orbit aboard Casper",
+          "lm": "down"
+        },
+        {
+          "h": 175.53,
+          "at": "orbit:0.75",
+          "label": "Orion lifts off",
+          "detail": "to rejoin Casper in lunar orbit",
+          "lm": "up"
+        },
+        {
+          "h": 200.36,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "the burn for home"
+        },
+        {
+          "h": 265.85,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean"
+        }
+      ]
+    }
   },
   {
     "id": "apollo-17",
@@ -2739,7 +3071,58 @@
         "url": "https://www.nasa.gov/mission/apollo-17/",
         "note": "NASA Apollo 17"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "leo",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Saturn V lifts off from Kennedy Space Center"
+        },
+        {
+          "h": 3.31,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "the S-IVB sends America and Challenger toward the Moon"
+        },
+        {
+          "h": 86.35,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "burn made behind the Moon, out of contact with Earth"
+        },
+        {
+          "h": 110.37,
+          "at": "orbit:0.4",
+          "label": "Challenger lands",
+          "detail": "Taurus–Littrow; the command module pilot stays in orbit aboard America",
+          "lm": "down"
+        },
+        {
+          "h": 185.36,
+          "at": "orbit:0.75",
+          "label": "Challenger lifts off",
+          "detail": "to rejoin America in lunar orbit",
+          "lm": "up"
+        },
+        {
+          "h": 234.04,
+          "at": "orbit",
+          "label": "Transearth injection",
+          "detail": "the burn for home"
+        },
+        {
+          "h": 301.87,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean"
+        }
+      ]
+    }
   },
   {
     "id": "mariner-10",
