@@ -130,15 +130,12 @@
 .recap-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .recap-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .55px; color: var(--muted); font-weight: 700; margin-right: auto; }
 .recap-head .badge { margin-right: 0; }
-.recap-play { min-height: 36px; }
 .recap-line { list-style: none; margin: 0 0 12px; padding: 0 0 6px; display: flex; overflow-x: auto; scrollbar-width: thin; }
 .recap-line li { flex: 1 0 104px; position: relative; }
-/* the segment joining this dot to the next one; it draws in on open */
-.recap-line li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border-2); transform-origin: left; transform: scaleX(0); transition: transform .45s ease calc(var(--i) * .18s), background .3s; }
-.recap.is-shown .recap-line li::after { transform: scaleX(1); }
+/* the segment joining this dot to the next one */
+.recap-line li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border-2); }
 .recap-line li.is-past::after { background: var(--accent); }
-.recap-dot { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 72px; padding: 0 4px; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-align: center; opacity: 0; transition: opacity .3s ease calc(var(--i) * .18s), color .2s; }
-.recap.is-shown .recap-dot { opacity: 1; }
+.recap-dot { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 72px; padding: 0 4px; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-align: center; }
 .recap-dot::before { content: ""; width: 14px; height: 14px; margin: 8px 0 2px; border-radius: 50%; background: var(--bg-2); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(139,92,246,.12); transition: transform .2s, background .2s; }
 .recap-line li.is-past .recap-dot::before { background: var(--accent); }
 .recap-dot[aria-pressed="true"] { color: var(--text); }
@@ -150,9 +147,6 @@
 .recap-detail { font-size: 14px; line-height: 1.55; color: var(--muted); padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid rgba(148,163,184,.16); }
 .recap-detail strong { color: var(--text); }
 .recap-stats { margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
-@media (prefers-reduced-motion: reduce) {
-  .recap-line li::after, .recap-dot { transition: none; }
-}
 
 /* live panels (launch tracker, probe position) — open the card for ongoing missions */
 .live-panel { border: 1px solid rgba(37,99,235,.4); border-radius: 14px; background: linear-gradient(180deg, rgba(37,99,235,.12), transparent 70%), var(--panel-2); padding: 14px; margin-bottom: 18px; }
