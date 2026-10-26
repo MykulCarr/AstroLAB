@@ -660,6 +660,8 @@
     const lead = m.significance ? `<p class="story-lead">${esc(m.significance)}</p>` : "";
     if (!hasDetail) return `<div class="mission-overline">${overline}</div>${lead}`;
 
+    // Finished missions open with the recap, which carries the story beats and the stat tiles.
+    const recap = window.MissionRecap && MissionRecap.applies(m) ? MissionRecap.html(m) : "";
     const beats = (m.story || []).map((b) => `
       <div class="story-beat">
         <span class="beat-dot" aria-hidden="true"></span>
@@ -683,15 +685,16 @@
     return `
       <div class="mission-overline">${overline}</div>
       ${lead}
+      ${recap}
       <div class="story-grid">
         <div class="story-main">
-          ${beats ? `<section class="story-section"><h3 class="story-h">The story</h3><div class="story-beats">${beats}</div></section>` : ""}
+          ${beats && !recap ? `<section class="story-section"><h3 class="story-h">The story</h3><div class="story-beats">${beats}</div></section>` : ""}
           ${listCard("Challenges faced", m.challenges, "is-challenge")}
         </div>
         <aside class="story-side">
-          ${listCard("Accomplishments &amp; firsts", m.firsts, "is-first")}
-          ${listCard("Key takeaways &amp; legacy", m.legacy, "is-legacy")}
-          ${stats ? `<section class="story-card"><h4 class="story-card-h">By the numbers</h4><div class="artemis-stats-grid">${stats}</div></section>` : ""}
+          ${listCard("Accomplishments & firsts", m.firsts, "is-first")}
+          ${listCard("Key takeaways & legacy", m.legacy, "is-legacy")}
+          ${stats && !recap ? `<section class="story-card"><h4 class="story-card-h">By the numbers</h4><div class="artemis-stats-grid">${stats}</div></section>` : ""}
           ${crew ? `<section class="story-card"><h4 class="story-card-h">Crew</h4><ul class="mission-crew">${crew}</ul></section>` : ""}
           ${links ? `<section class="story-card"><h4 class="story-card-h">Explore</h4><div class="mission-links">${links}</div></section>` : ""}
         </aside>
@@ -804,6 +807,12 @@
       renderFilterTabs();
       renderMissions();
     });
+
+    // `toggle` doesn't bubble, so listen in the capture phase to catch every card opening.
+    const list = $("#missionsList");
+    if (list && window.MissionRecap) list.addEventListener("toggle", (ev) => {
+      if (ev.target.open) MissionRecap.hydrate(ev.target);
+    }, true);
 
     try {
       const res = await fetch("/data/missions.json");

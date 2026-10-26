@@ -78,7 +78,7 @@ Page-specific files:
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
-| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched) + Spaceflight News API (Artemis II tracker) |
+| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched) + Spaceflight News API (Artemis II tracker) |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |

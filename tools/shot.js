@@ -23,7 +23,10 @@ const evalIdx = process.argv.indexOf("--eval");
 const EVAL = evalIdx > -1 ? process.argv[evalIdx + 1] : null;
 // Guard on evalIdx > -1: without it, evalIdx + 1 === 0 strips argv[0] and
 // shifts every positional argument by one.
-const drop = evalIdx > -1 ? [evalIdx, evalIdx + 1] : [];
+// --wait <ms> holds the shot after --eval, for animations that take a while to finish.
+const waitIdx = process.argv.indexOf("--wait");
+const WAIT = waitIdx > -1 ? Number(process.argv[waitIdx + 1]) : 300;
+const drop = [...(evalIdx > -1 ? [evalIdx, evalIdx + 1] : []), ...(waitIdx > -1 ? [waitIdx, waitIdx + 1] : [])];
 const args = process.argv.filter((a, i) => a !== "--full" && !drop.includes(i));
 const [, , URL_ARG, OUT = "shot.png", W = "390", H = "844"] = args;
 if (!URL_ARG) { console.error("usage: node tools/shot.js <url> [out.png] [width] [height]"); process.exit(1); }
@@ -101,7 +104,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Viewport-only by default: --full on a long page produces a 57,000px image
   // that is useless to look at.
-  if (EVAL) { await send("Runtime.evaluate", { expression: EVAL }); await wait(300); }
+  if (EVAL) { await send("Runtime.evaluate", { expression: EVAL }); await wait(WAIT); }
 
   const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: FULL });
   fs.writeFileSync(OUT, Buffer.from(shot.data, "base64"));
