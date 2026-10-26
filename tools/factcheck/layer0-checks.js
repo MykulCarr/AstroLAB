@@ -151,9 +151,8 @@ for (const m of missions) {
 }
 
 // ---- cross-mission checks ---------------------------------------------------
-const byTracker = missions.filter((m) => m.tracker);
-for (const m of byTracker) {
-  if (m.tracker !== "artemis2") add(m.id, "medium", "unknown-tracker", `tracker "${m.tracker}" has no module`);
+for (const m of missions.filter((m) => m.tracker)) {
+  add(m.id, "medium", "unknown-tracker", `tracker "${m.tracker}" has no module (the Artemis II tracker was removed 2026-10)`);
 }
 const dupeNames = {};
 for (const m of missions) (dupeNames[m.name] = dupeNames[m.name] || []).push(m.id);

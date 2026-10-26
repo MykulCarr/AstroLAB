@@ -67,7 +67,6 @@ What still legitimately leaves the browser, and why:
 | `services.swpc.noaa.gov` | IP + referrer | space-weather readings and the auroral-oval images |
 | `api.helioviewer.org` | IP + referrer | 16 solar frames per filter on Space Weather |
 | `www.sgo.fi` | IP + referrer | the Sodankylä all-sky frame |
-| `svs.gsfc.nasa.gov` | IP + referrer | Artemis II still + mp4 on Missions |
 | `thespacedevs-prod.nyc3.digitaloceanspaces.com` | IP + referrer | one rocket thumbnail per card on Launches |
 
 Every one of those is named in `privacy.html`. If you add a destination, add it

@@ -18,7 +18,7 @@ object.
 
 | Field | Required | Notes |
 | ----- | -------- | ----- |
-| `id` | ✓ | unique slug — used for anchors and the tracker hookup |
+| `id` | ✓ | unique slug — used for anchors, and the key `functions/api/probes.js` tracks a probe by |
 | `name` | ✓ | display name |
 | `emoji` | ✓ | glyph in the summary row |
 | `group` | ✓ | `"nasa"` \| `"intl"` \| `"commercial"` |
@@ -36,7 +36,6 @@ object.
 | `stats[]` | | `{ label, value, note? }` — "by the numbers" |
 | `crew[]` | | `{ name, role }` |
 | `links[]` | | `{ label, url, note? }` — **verify these resolve**; see `tools/merge-missions.js` |
-| `tracker` | | live telemetry module id (only `"artemis2"` today) |
 | `launches` | | substrings matched against Launch Library names (`"Vehicle \| Mission"`, case-insensitive) — opts the card into the live launch tracker, e.g. `["Starship \|"]` |
 
 Everything below `tagline` is optional: an entry with just the required fields
