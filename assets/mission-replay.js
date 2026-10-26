@@ -11,6 +11,9 @@
        "events": [ { "h": 0, "at": "start", "label": "Launch" }, … ]
      }
 
+   `approx: true` marks an event known only to the day (placed at 12:00 UTC);
+   a mission with one, or longer than 20 days, shows "Day N" instead of a clock.
+
    Each event pins a mission time (`h`, hours after launch) to a point
    on the path: `at` names the end of a path segment, optionally with a
    fraction of the way along it ("orbit:0.4"). Between two events the
@@ -51,6 +54,18 @@
     return pts;
   };
   const angleFrom = (c, p) => Math.atan2(p[1] - c.y, p[0] - c.x);
+  // Like circle(), but the radius follows r(u) for u from 0 to 1 along the turns, so one
+  // orbit can blend smoothly into a wider or tighter one instead of jumping.
+  const spiral = (c, r, from, turns, n = 90) => {
+    const pts = [];
+    const steps = Math.max(8, Math.round(n * Math.abs(turns)));
+    for (let i = 1; i <= steps; i++) {
+      const u = i / steps, t = from + u * turns * TAU;
+      pts.push([c.x + r(u) * Math.cos(t), c.y + r(u) * Math.sin(t)]);
+    }
+    return pts;
+  };
+  const dist = (c, p) => Math.hypot(p[0] - c.x, p[1] - c.y);
   // Quadratic/cubic Bézier sampled into points (skipping the start, which is the previous end).
   const bez = (p0, c1, c2, p3, n = 60) => {
     const pts = [];
@@ -78,10 +93,12 @@
     },
     // Orbit-raising loops that stretch toward the Moon (Chandrayaan, Beresheet).
     phasing: (p, o) => {
-      const pts = [], n = o.phasing || 4;
+      const pts = circle(E, E.r + 12, angleFrom(E, p), 0.5, 30), n = o.phasing || 4;
       for (let k = 1; k <= n; k++) {
-        const a = lerp(80, 260, k / n), b = lerp(55, 95, k / n), cx = E.x + a - 70;
-        for (let i = 1; i <= 90; i++) {
+        const a = lerp(80, 260, k / n), b = lerp(55, 95, k / n), cx = E.x + a - E.r - 12;
+        // The last loop stops at its far end, which is where it leaves for the Moon.
+        const steps = k === n ? 45 : 90;
+        for (let i = 1; i <= steps; i++) {
           const t = Math.PI + (i / 90) * TAU;
           pts.push([cx + a * Math.cos(t), E.y + b * Math.sin(t)]);
         }
@@ -92,20 +109,28 @@
     out: (p) => bez(p, [p[0] + 160, p[1] + 150], [M.x - 200, M.y + 160], [M.x, M.y + 50]),
     // The swing round the far side: below the Moon, out past it, back over the top.
     farSide: (p, o) => circle(M, o.flybyR || 50, angleFrom(M, p), -0.5, 50),
+    // From the far end of a stretched Earth orbit across to the Moon (phased missions).
+    transfer: (p) => bez(p, [p[0] + 120, p[1] + 10], [M.x - 140, M.y + 80], [M.x, M.y + 50]),
     // Home: back above the line, ending at the Earth's surface.
     home: (p) => bez(p, [M.x - 220, M.y - 170], [E.x + 220, E.y - 160], [E.x + 30, E.y - E.r + 8]),
     // Arrives underneath and leaves from the top (the extra half turn), so the way
     // home doesn't cut across the Moon.
     moonOrbit: (p, o) => circle(M, 50, angleFrom(M, p), -((o.loops || 3) + 0.5), 60),
     // Artemis I's distant retrograde orbit: a wide loop well beyond the Moon.
-    dro: (p) => circle(M, 120, angleFrom(M, p), -0.75, 70),
-    // The long way round (GRAIL, SLIM): out past the Moon toward the Sun-Earth L1 region and back.
-    lowEnergy: (p) => bez(p, [520, -140], [1080, 40], [M.x + 60, M.y - 40], 120),
-    capture: (p) => {
-      const pts = [], start = angleFrom(M, p);
-      for (let k = 0; k < 3; k++) pts.push(...circle(M, lerp(90, 50, k / 2), start - k * TAU, -1, 50));
-      return pts;
+    dro: (p) => {
+      const r0 = dist(M, p);
+      // One and a half turns, so the return flyby starts underneath and finishes on top,
+      // and the way home doesn't cross the Moon.
+      return spiral(M, (u) => (u < 0.1 ? lerp(r0, 120, u / 0.1) : u > 0.9 ? lerp(120, r0, (u - 0.9) / 0.1) : 120), angleFrom(M, p), -1.5, 140);
     },
+    // The long way round (GRAIL, SLIM): out past the Moon toward the Sun-Earth L1 region and back.
+    lowEnergy: (p) => bez(p, [560, 10], [960, 30], [M.x + 70, M.y - 50], 120),
+    // Captured into a loose orbit that tightens over a few turns.
+    capture: (p) => {
+      const r0 = dist(M, p);
+      return spiral(M, (u) => (u < 0.15 ? lerp(r0, 95, u / 0.15) : lerp(95, 45, (u - 0.15) / 0.85)), angleFrom(M, p), -3, 70);
+    },
+    direct: (p) => bez(p, [p[0] + 160, p[1] + 150], [M.x - 190, M.y + 110], [M.x - M.r * 0.75, M.y + M.r * 0.6]),
     toSurface: (p) => bez(p, [p[0] - 40, p[1] + 10], [M.x - M.r - 30, M.y + 20], [M.x - M.r + 3, M.y + 6], 40),
     // Luna 3: round the far side, then out on a long arc that never comes home.
     drift: (p) => bez(p, [M.x - 140, M.y - 170], [E.x + 320, E.y - 200], [E.x + 160, E.y - 150]),
@@ -116,9 +141,9 @@
     "free-return":  (o) => [park(o), ["out", "arrive"], ["farSide", "farside"], ["home", "splashdown"]],
     "orbit-return": (o) => [park(o), ["out", "loi"], ["moonOrbit", "orbit"], ["home", "splashdown"]],
     "dro-return":   (o) => [park(o), ["out", "arrive"], ["farSide", "flyby"], ["dro", "dro"], ["farSide", "flyby2"], ["home", "splashdown"]],
-    "direct":       (o) => [park(o), ["out", "arrive"], ...oneWayEnd(o)],
+    "direct":       (o) => [park(o), ["direct", "surface"]],
     "direct-orbit": (o) => [park(o), ["out", "loi"], ["moonOrbit", "orbit"], ...oneWayEnd(o)],
-    "phased":       (o) => [["phasing", "tli"], ["out", "loi"], ["capture", "orbit"], ...oneWayEnd(o)],
+    "phased":       (o) => [["phasing", "tli"], ["transfer", "loi"], ["capture", "orbit"], ...oneWayEnd(o)],
     "low-energy":   (o) => [park(o), ["lowEnergy", "loi"], ["capture", "orbit"], ...oneWayEnd(o)],
     "flyby-loop":   (o) => [park(o), ["out", "arrive"], ["farSide", "farside"], ["drift", "end"]],
   };
@@ -164,10 +189,13 @@
     return [lerp(path.pts[lo][0], path.pts[hi][0], t), lerp(path.pts[lo][1], path.pts[hi][1], t)];
   }
 
-  function clock(h) {
+  // Long missions, and any with an event known only to the day, show mission days:
+  // an hour-and-minute clock would claim precision the sources don't have.
+  function clock(h, days) {
+    if (days) return `Day ${Math.floor(h / 24) + 1}`;
     const mins = Math.round(h * 60);
     const d = Math.floor(mins / 1440), hr = Math.floor((mins % 1440) / 60), mi = mins % 60;
-    return d >= 30 ? `T+ ${d}d` : `T+ ${d ? `${d}d ` : ""}${hr}h ${mi}m`;
+    return `T+ ${d ? `${d}d ` : ""}${hr}h ${mi}m`;
   }
 
   // State at path fraction f: mission time, the latest event passed, and whether a lander is down.
@@ -235,7 +263,7 @@
     root.querySelector(".rp-craft").setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     root.querySelector(".rp-flown").setAttribute("stroke-dasharray", `${(f * 1000).toFixed(1)} 1000`);
     root.querySelector(".rp-lm").setAttribute("visibility", s.lmDown ? "visible" : "hidden");
-    root.querySelector(".replay-clock").textContent = clock(s.h);
+    root.querySelector(".replay-clock").textContent = clock(s.h, model.dayClock);
     root.querySelector(".replay-event").textContent = s.event.detail ? `${s.event.label} — ${s.event.detail}` : s.event.label;
     root.querySelector(".replay-scrub").value = Math.round(f * 1000);
     // Events already passed light up; the one just reached pulses.
@@ -255,7 +283,12 @@
     const m = window.MissionReplay.lookup(root.dataset.replay);
     if (!m) return;
     const path = buildPath(m.replay);
-    const model = { name: m.name, path, events: m.replay.events.map((e) => ({ ...e, f: path.fractionAt(e.at) })) };
+    const ev = m.replay.events;
+    const model = {
+      name: m.name, path,
+      events: ev.map((e) => ({ ...e, f: path.fractionAt(e.at) })),
+      dayClock: ev[ev.length - 1].h > 20 * 24 || ev.some((e) => e.approx),
+    };
     root.querySelector(".replay-stage").innerHTML = svg(model);
     draw(root, model, 1);
 

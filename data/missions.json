@@ -604,7 +604,31 @@
         "url": "https://science.nasa.gov/mission/ranger-7/",
         "note": "Official NASA mission page"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "direct",
+      "parking": "leo",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Atlas-Agena from Cape Kennedy"
+        },
+        {
+          "h": 68.31,
+          "at": "surface:0.97",
+          "label": "Cameras on",
+          "detail": "4,308 pictures in the final 17 minutes"
+        },
+        {
+          "h": 68.59,
+          "at": "surface",
+          "label": "Impact",
+          "detail": "the first close-up pictures of the lunar surface"
+        }
+      ]
+    }
   },
   {
     "id": "gemini-3",
@@ -1163,7 +1187,25 @@
         "url": "https://science.nasa.gov/mission/surveyor-1/",
         "note": "Mission overview"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "direct",
+      "parking": "none",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Atlas-Centaur, straight to the Moon with no parking orbit"
+        },
+        {
+          "h": 63.61,
+          "at": "surface",
+          "label": "Soft landing",
+          "detail": "in Oceanus Procellarum, the first American soft landing"
+        }
+      ]
+    }
   },
   {
     "id": "gemini-12",
@@ -5757,7 +5799,38 @@
         "url": "https://science.nasa.gov/mission/grail/",
         "note": "Official NASA mission overview"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "low-energy",
+      "parking": "none",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "twin probes Ebb and Flow on one Delta II"
+        },
+        {
+          "h": 2686.85,
+          "at": "loi",
+          "label": "Ebb enters lunar orbit",
+          "detail": "after a low-energy route out past the Sun–Earth L1 point; Flow follows a day later",
+          "approx": true
+        },
+        {
+          "h": 4294.85,
+          "at": "orbit",
+          "label": "Gravity mapping begins",
+          "approx": true
+        },
+        {
+          "h": 11145.33,
+          "at": "surface",
+          "label": "Planned impact",
+          "detail": "both probes flown into a mountain near the north pole to end the mission"
+        }
+      ]
+    }
   },
   {
     "id": "juno",
@@ -6804,7 +6877,60 @@
         "url": "https://www.nasa.gov/mission/artemis-i/",
         "note": "Official mission overview"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "dro-return",
+      "parking": "leo",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "the first flight of SLS, carrying an uncrewed Orion"
+        },
+        {
+          "h": 1.49,
+          "at": "tli",
+          "label": "Translunar injection"
+        },
+        {
+          "h": 126.15,
+          "at": "flyby:0.5",
+          "label": "Outbound flyby",
+          "detail": "about 81 mi above the surface, setting up the distant orbit"
+        },
+        {
+          "h": 231.07,
+          "at": "flyby",
+          "label": "Distant retrograde orbit",
+          "detail": "Orion settles into a wide orbit far beyond the Moon"
+        },
+        {
+          "h": 293.2,
+          "at": "dro:0.4",
+          "label": "Farthest from Earth",
+          "detail": "432,210 km (268,563 mi), a record for a spacecraft built to carry people",
+          "approx": true
+        },
+        {
+          "h": 375.09,
+          "at": "dro",
+          "label": "Leaves the distant orbit"
+        },
+        {
+          "h": 465.92,
+          "at": "flyby2:0.5",
+          "label": "Return flyby",
+          "detail": "about 80 mi above the surface"
+        },
+        {
+          "h": 610.88,
+          "at": "splashdown",
+          "label": "Splashdown",
+          "detail": "Pacific Ocean, off Baja California"
+        }
+      ]
+    }
   },
   {
     "id": "psyche",
@@ -7110,7 +7236,25 @@
         "url": "https://en.wikipedia.org/wiki/Luna_2",
         "note": "Mission overview and facts"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "direct",
+      "parking": "none",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "from Baikonur"
+        },
+        {
+          "h": 38.38,
+          "at": "surface",
+          "label": "Impact",
+          "detail": "the first human-made object to reach another world"
+        }
+      ]
+    }
   },
   {
     "id": "luna-3",
@@ -7199,7 +7343,37 @@
         "label": "NASA Science — First Photo of the Lunar Far Side",
         "url": "https://science.nasa.gov/resource/first-photo-of-the-lunar-far-side/"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "flyby-loop",
+      "parking": "none",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "from Baikonur"
+        },
+        {
+          "h": 61.54,
+          "at": "farside:0.25",
+          "label": "Closest approach",
+          "detail": "about 6,200 km from the Moon"
+        },
+        {
+          "h": 74.77,
+          "at": "farside:0.7",
+          "label": "Photographs the far side",
+          "detail": "the first look at the side always turned away from Earth"
+        },
+        {
+          "h": 443.27,
+          "at": "end",
+          "label": "Contact lost",
+          "approx": true
+        }
+      ]
+    }
   },
   {
     "id": "vostok-1",
@@ -7537,7 +7711,25 @@
         "url": "https://en.wikipedia.org/wiki/Luna_9",
         "note": "Mission overview and the first lunar soft landing"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "direct",
+      "parking": "leo",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "from Baikonur"
+        },
+        {
+          "h": 79.06,
+          "at": "surface",
+          "label": "Soft landing",
+          "detail": "the first on another world; its first pictures followed hours later"
+        }
+      ]
+    }
   },
   {
     "id": "venera-7",
@@ -7723,7 +7915,38 @@
         "url": "https://en.wikipedia.org/wiki/Lunokhod_1",
         "note": "Rover overview and surface operations"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "direct-orbit",
+      "parking": "leo",
+      "loops": 2,
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Luna 17, from Baikonur"
+        },
+        {
+          "h": 117.27,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "approx": true
+        },
+        {
+          "h": 157.05,
+          "at": "surface",
+          "label": "Luna 17 lands",
+          "detail": "in the Sea of Rains"
+        },
+        {
+          "h": 159.73,
+          "at": "surface",
+          "label": "Lunokhod 1 rolls off",
+          "detail": "the first rover on another world"
+        }
+      ]
+    }
   },
   {
     "id": "salyut-1",
@@ -8501,7 +8724,43 @@
         "label": "ISRO: Chandrayaan-1 mission page",
         "url": "https://www.isro.gov.in/PSLV_C11_chandrayaan_1.html"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "phased",
+      "phasing": 5,
+      "end": "orbit",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "PSLV from Sriharikota"
+        },
+        {
+          "h": 310.57,
+          "at": "tli",
+          "label": "Last orbit-raising burn",
+          "detail": "the fifth, sending it to the Moon"
+        },
+        {
+          "h": 418.48,
+          "at": "loi",
+          "label": "Lunar orbit insertion"
+        },
+        {
+          "h": 566.15,
+          "at": "orbit:0.5",
+          "label": "Moon Impact Probe",
+          "detail": "released to crash near the south pole, sampling the thin lunar atmosphere on the way down"
+        },
+        {
+          "h": 7459.13,
+          "at": "orbit",
+          "label": "Contact lost",
+          "detail": "after 312 days, having helped confirm water on the Moon"
+        }
+      ]
+    }
   },
   {
     "id": "gaia",
@@ -8947,7 +9206,31 @@
         "value": "Yutu-2",
         "note": "designed for 3 months, operated for years"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "direct-orbit",
+      "parking": "none",
+      "loops": 2,
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Long March 3B from Xichang"
+        },
+        {
+          "h": 110.37,
+          "at": "loi",
+          "label": "Lunar orbit insertion"
+        },
+        {
+          "h": 632.05,
+          "at": "surface",
+          "label": "Lands on the far side",
+          "detail": "Von Kármán crater, the first soft landing there, talking to Earth through the Queqiao relay"
+        }
+      ]
+    }
   },
   {
     "id": "change-5",
@@ -9037,7 +9320,56 @@
         "url": "https://en.wikipedia.org/wiki/Chang%27e_5",
         "note": "Mission overview and sample return"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "none",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Long March 5 from Wenchang"
+        },
+        {
+          "h": 112.46,
+          "at": "loi",
+          "label": "Lunar orbit insertion"
+        },
+        {
+          "h": 186.68,
+          "at": "orbit:0.35",
+          "label": "Lands",
+          "detail": "in Oceanus Procellarum near Mons Rümker; the orbiter waits above",
+          "lm": "down"
+        },
+        {
+          "h": 234.66,
+          "at": "orbit:0.55",
+          "label": "Ascent stage lifts off",
+          "detail": "carrying about 1.7 kg of samples",
+          "lm": "up"
+        },
+        {
+          "h": 289.2,
+          "at": "orbit:0.7",
+          "label": "Docks in lunar orbit",
+          "detail": "the first robotic rendezvous around the Moon"
+        },
+        {
+          "h": 461.35,
+          "at": "orbit",
+          "label": "Leaves for Earth"
+        },
+        {
+          "h": 549.48,
+          "at": "splashdown",
+          "label": "Capsule lands",
+          "detail": "Inner Mongolia, with the first lunar samples returned since 1976"
+        }
+      ]
+    }
   },
   {
     "id": "tianwen-1",
@@ -9281,7 +9613,45 @@
         "url": "https://www.isro.gov.in/Chandrayaan3.html",
         "note": "ISRO Chandrayaan-3"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "phased",
+      "phasing": 5,
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "LVM3 from Sriharikota"
+        },
+        {
+          "h": 410.91,
+          "at": "tli",
+          "label": "Translunar injection",
+          "detail": "after five burns stretching the Earth orbit",
+          "approx": true
+        },
+        {
+          "h": 530.91,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "approx": true
+        },
+        {
+          "h": 818.91,
+          "at": "orbit",
+          "label": "Vikram separates",
+          "detail": "from the propulsion module",
+          "approx": true
+        },
+        {
+          "h": 963.46,
+          "at": "surface",
+          "label": "Vikram lands",
+          "detail": "near the south pole, the first landing there and India's first on the Moon"
+        }
+      ]
+    }
   },
   {
     "id": "aditya-l1",
@@ -9447,7 +9817,31 @@
         "value": "about 55 m from target",
         "note": "later analysis suggested closer to 10 m"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "low-energy",
+      "parking": "leo",
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "H-IIA from Tanegashima"
+        },
+        {
+          "h": 2624.15,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "detail": "after a long, fuel-saving loop"
+        },
+        {
+          "h": 3231.63,
+          "at": "surface",
+          "label": "Lands",
+          "detail": "within about 100 m of its target, Japan's first Moon landing, though it came to rest on its nose after losing an engine"
+        }
+      ]
+    }
   },
   {
     "id": "change-6",
@@ -9533,7 +9927,56 @@
         "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/First_detection_of_negative_ions_on_the_Moon",
         "note": "ESA-backed NILS instrument results from Chang'e 6"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "orbit-return",
+      "parking": "none",
+      "loops": 3,
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Long March 5 from Wenchang"
+        },
+        {
+          "h": 112.74,
+          "at": "loi",
+          "label": "Lunar orbit insertion"
+        },
+        {
+          "h": 708.93,
+          "at": "orbit:0.35",
+          "label": "Lands on the far side",
+          "detail": "in Apollo crater, South Pole–Aitken basin, talking to Earth through Queqiao-2",
+          "lm": "down"
+        },
+        {
+          "h": 758.18,
+          "at": "orbit:0.55",
+          "label": "Ascent stage lifts off",
+          "detail": "with the first samples ever taken from the far side",
+          "lm": "up"
+        },
+        {
+          "h": 813.34,
+          "at": "orbit:0.7",
+          "label": "Docks in lunar orbit"
+        },
+        {
+          "h": 1154.54,
+          "at": "orbit",
+          "label": "Leaves for Earth",
+          "approx": true
+        },
+        {
+          "h": 1268.66,
+          "at": "splashdown",
+          "label": "Capsule lands",
+          "detail": "Inner Mongolia"
+        }
+      ]
+    }
   },
   {
     "id": "juice",
@@ -10891,7 +11334,32 @@
         "url": "https://www.nasa.gov/event/clps-landing-intuitive-machines-im-1/",
         "note": "NASA's mission page for the CLPS IM-1 landing"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "direct-orbit",
+      "parking": "leo",
+      "loops": 2,
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "Falcon 9 from Kennedy"
+        },
+        {
+          "h": 149.91,
+          "at": "loi",
+          "label": "Lunar orbit insertion",
+          "approx": true
+        },
+        {
+          "h": 185.3,
+          "at": "surface",
+          "label": "Odysseus lands",
+          "detail": "near the south pole, tipping onto its side: the first commercial Moon landing"
+        }
+      ]
+    }
   },
   {
     "id": "beresheet",
@@ -10978,6 +11446,38 @@
         "url": "https://science.nasa.gov/mission/beresheet",
         "note": "overview and impact site details"
       }
-    ]
+    ],
+    "replay": {
+      "profile": "phased",
+      "phasing": 4,
+      "events": [
+        {
+          "h": 0.0,
+          "at": "start",
+          "label": "Launch",
+          "detail": "riding along on a Falcon 9"
+        },
+        {
+          "h": 610.25,
+          "at": "tli",
+          "label": "Last orbit-raising burn",
+          "detail": "the fourth, after weeks of stretching its Earth orbit",
+          "approx": true
+        },
+        {
+          "h": 994.25,
+          "at": "loi",
+          "label": "Captured by the Moon",
+          "detail": "the first privately funded spacecraft in lunar orbit",
+          "approx": true
+        },
+        {
+          "h": 1169.63,
+          "at": "surface",
+          "label": "Crashes on landing",
+          "detail": "the main engine cut out during the descent"
+        }
+      ]
+    }
   }
 ]
