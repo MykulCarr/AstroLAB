@@ -30,10 +30,14 @@
   const W = 980, TOP = 40, H = 340;
   const E = { x: 170, y: 215, r: 46 };   // Earth
   const M = { x: 790, y: 200, r: 28 };   // Moon
-  const PLAY_MS = 14000;
+  // Replay steps from event to event: an eased move, then a pause on the event so it
+  // can be read. Leg time follows path length, within bounds, so a short hop still
+  // registers and a long coast doesn't drag.
+  const HOLD_MS = 3000, LEG_MIN_MS = 2500, LEG_MAX_MS = 6000, PX_PER_MS = 0.12;
 
   const esc = (str) => String(str == null ? "" : str).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => 0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, t))) / 2;
   const TAU = Math.PI * 2;
 
   // ---- path segments: each takes the current end point and returns new points ----
@@ -183,9 +187,10 @@
 
   function svg(model) {
     const d = model.path.pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-    const ticks = model.events.slice(1).map((e) => {
+    const ticks = model.events.map((e, i) => {
+      if (!i) return "";
       const [x, y] = pointAt(model.path, e.f);
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="rp-tick"></circle>`;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="rp-tick" data-i="${i}"></circle>`;
     }).join("");
     return `
       <svg viewBox="0 ${TOP} ${W} ${H}" role="img" aria-label="${esc(model.name)} flight path, drawn to show its shape rather than to scale">
@@ -233,6 +238,12 @@
     root.querySelector(".replay-clock").textContent = clock(s.h);
     root.querySelector(".replay-event").textContent = s.event.detail ? `${s.event.label} — ${s.event.detail}` : s.event.label;
     root.querySelector(".replay-scrub").value = Math.round(f * 1000);
+    // Events already passed light up; the one just reached pulses.
+    root.querySelectorAll(".rp-tick").forEach((t) => {
+      const i = +t.dataset.i;
+      t.classList.toggle("is-reached", model.events[i].f <= f + 1e-6);
+      t.classList.toggle("is-current", model.events[i] === s.event);
+    });
   }
 
   // Called by the recap when its card opens. Starts at the end of the flight, so the
@@ -250,16 +261,30 @@
 
     let raf = null;
     const btn = root.querySelector(".replay-play");
-    const stop = () => { cancelAnimationFrame(raf); raf = null; btn.textContent = "▶ Replay the flight"; };
+    const stop = () => { cancelAnimationFrame(raf); raf = null; root.classList.remove("is-playing"); btn.textContent = "▶ Replay the flight"; };
+    const legMs = (a, b) => Math.min(LEG_MAX_MS, Math.max(LEG_MIN_MS, ((b - a) * path.total) / PX_PER_MS));
+
+    // Two states: "move" eases toward events[next]; "hold" rests on events[next].
     btn.addEventListener("click", () => {
       if (raf) return stop();
-      const from = +root.querySelector(".replay-scrub").value >= 1000 ? 0 : +root.querySelector(".replay-scrub").value / 1000;
-      const t0 = performance.now() - from * PLAY_MS;
+      const ev = model.events;
+      let f = +root.querySelector(".replay-scrub").value / 1000;
+      if (f >= ev[ev.length - 1].f) f = 0;        // at the end: start over from launch
+      let next = f === 0 ? 0 : ev.findIndex((e) => e.f > f + 1e-6);
+      let phase = f === 0 ? "hold" : "move", from = f, t0 = performance.now();
       btn.textContent = "❚❚ Pause";
+      root.classList.add("is-playing");
+      draw(root, model, f);
       const frame = (now) => {
-        const f = Math.min(1, (now - t0) / PLAY_MS);
-        draw(root, model, f);
-        if (f < 1) raf = requestAnimationFrame(frame); else stop();
+        if (phase === "move") {
+          const t = (now - t0) / legMs(from, ev[next].f);
+          draw(root, model, t >= 1 ? ev[next].f : lerp(from, ev[next].f, ease(t)));
+          if (t >= 1) { phase = "hold"; t0 = now; }
+        } else if (now - t0 >= HOLD_MS) {
+          if (next >= ev.length - 1) return stop();
+          from = ev[next].f; next++; phase = "move"; t0 = now;
+        }
+        raf = requestAnimationFrame(frame);
       };
       raf = requestAnimationFrame(frame);
     });

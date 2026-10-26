@@ -153,6 +153,11 @@
 .rp-path { fill: none; stroke: rgba(148,163,184,.35); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .rp-flown { fill: none; stroke: #f59e0b; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 .rp-tick { fill: #f8fafc; stroke: rgba(15,23,42,.8); stroke-width: 2; }
+.rp-tick { transition: fill .3s; transform-box: fill-box; transform-origin: center; }
+.rp-tick.is-reached { fill: #f59e0b; }
+.replay.is-playing .rp-tick.is-current { animation: rpPulse 1.4s ease-out infinite; }
+@keyframes rpPulse { 0% { transform: scale(1); } 40% { transform: scale(1.9); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .replay.is-playing .rp-tick.is-current { animation: none; } }
 .rp-glow { fill: rgba(251,146,60,.28); }
 .rp-dot { fill: #f97316; stroke: #fff7ed; stroke-width: 2.5; }
 .rp-lm { fill: #fde68a; stroke: #0f172a; stroke-width: 1.5; }
