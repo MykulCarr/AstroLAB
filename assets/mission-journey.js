@@ -87,17 +87,32 @@
       return `<circle cx="${CX}" cy="${CY}" r="${r.toFixed(1)}" class="jm-ring"/>
         <text x="${(CX + s * (r * 0.71 + 4)).toFixed(1)}" y="${(CY - r * 0.71 - 4).toFixed(1)}" class="jm-label" text-anchor="${s > 0 ? "start" : "end"}">${pname}</text>`;
     }).join("");
-    const d = model.px.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+    const all = model.px.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
     const ticks = model.events.map((e, i) => (i ? `<circle cx="${e.xy[0].toFixed(1)}" cy="${e.xy[1].toFixed(1)}" r="5" class="rp-tick" data-i="${i}"/>` : "")).join("");
     return `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)}'s path round the Sun since launch, seen from above, distances compressed">
         ${rings}
         <circle cx="${CX}" cy="${CY}" r="9" class="jm-sun"/>
-        <path d="${d}" class="rp-path"/>
-        <path d="${d}" class="rp-flown" pathLength="1000" stroke-dasharray="0 1000"/>
+        <path d="${all}" class="jm-quiet"/>
+        <path d="${runs(model, model.px.length - 1)}" class="rp-path"/>
+        <path d="" class="rp-flown"/>
         ${ticks}
         <g class="rp-craft"><circle r="13" class="rp-glow"/><circle r="6.5" class="rp-dot"/></g>
       </svg>`;
+  }
+
+  // SVG path data for the significant laps only, from launch up to fractional index fi.
+  // Quiet laps break the line, so they show only as the faint full path underneath.
+  function runs(model, fi) {
+    let d = "", pen = false;
+    for (let i = 0; i < model.px.length - 1 && i <= fi; i++) {
+      if (!model.sig[i]) { pen = false; continue; }
+      const end = i + 1 <= fi ? model.px[i + 1] : at(model, fi).xy;
+      if (!pen) d += `M${model.px[i][0].toFixed(1)} ${model.px[i][1].toFixed(1)}`;
+      d += `L${end[0].toFixed(1)} ${end[1].toFixed(1)}`;
+      pen = true;
+    }
+    return d;
   }
 
   // How far along the drawn path (0–1) a fractional index is.
@@ -111,7 +126,7 @@
     let cur = model.events[0];
     for (const e of model.events) if (e.fi <= fi + 1e-6) cur = e;
     root.querySelector(".rp-craft").setAttribute("transform", `translate(${xy[0].toFixed(1)} ${xy[1].toFixed(1)})`);
-    root.querySelector(".rp-flown").setAttribute("stroke-dasharray", `${(along(model, fi) * 1000).toFixed(1)} 1000`);
+    root.querySelector(".rp-flown").setAttribute("d", runs(model, fi));
     root.querySelector(".replay-clock").textContent = fmtDay(ms);
     root.querySelector(".replay-event").textContent = cur.detail ? `${cur.label} — ${cur.detail}` : cur.label;
     root.querySelector(".replay-scrub").value = Math.round((fi / (model.px.length - 1)) * 1000);
@@ -122,8 +137,33 @@
     });
   }
 
+  // Samples are days apart, which is too coarse where a probe swings fast round the Sun:
+  // Parker sweeps over 130° between two samples at perihelion, and a straight line between
+  // them cuts across the Sun. Where consecutive samples are more than ~7° apart as seen
+  // from the Sun, fill in points by interpolating angle and (log) distance — a sweep round
+  // the Sun, which is how the probe actually got there.
+  const MAX_STEP = 0.12;   // radians
+  function densify(pts) {
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0, d0] = pts[i - 1], [x1, y1, d1] = pts[i];
+      const a0 = Math.atan2(y0, x0);
+      let da = Math.atan2(y1, x1) - a0;
+      if (da > Math.PI) da -= 2 * Math.PI;
+      if (da < -Math.PI) da += 2 * Math.PI;
+      const n = Math.ceil(Math.abs(da) / MAX_STEP);
+      const l0 = Math.log(Math.hypot(x0, y0)), l1 = Math.log(Math.hypot(x1, y1));
+      for (let k = 1; k < n; k++) {
+        const t = k / n, r = Math.exp(lerp(l0, l1, t)), a = a0 + da * t;
+        out.push([r * Math.cos(a), r * Math.sin(a), lerp(d0, d1, t)]);
+      }
+      out.push(pts[i]);
+    }
+    return out;
+  }
+
   function build(m, data) {
-    const pts = data.pts;
+    const pts = densify(data.pts);
     const maxAu = Math.max(...pts.map(([x, y]) => Math.hypot(x, y)), 1.1);
     const scale = scaleFor(maxAu);
     const px = pts.map(scale.map);
@@ -141,6 +181,20 @@
       const fi = indexOf(model, e.ms);
       return { ...e, fi, xy: at(model, fi).xy };
     });
+    // Laps round the Sun, counted by unwrapping the angle. A lap stays at full strength if
+    // something happened on it, or if it is the current one; the rest — a Mars orbiter's
+    // 25 years riding along with Mars, Parker's uneventful loops — fade into the background.
+    const lap = [0];
+    let turned = 0;
+    for (let i = 1; i < pts.length; i++) {
+      let step = Math.atan2(pts[i][1], pts[i][0]) - Math.atan2(pts[i - 1][1], pts[i - 1][0]);
+      if (step > Math.PI) step -= 2 * Math.PI;
+      if (step < -Math.PI) step += 2 * Math.PI;
+      turned += step;
+      lap.push(Math.floor(Math.abs(turned) / (2 * Math.PI)));
+    }
+    const busy = new Set(model.events.map((e) => lap[Math.round(e.fi)]));
+    model.sig = lap.map((l) => busy.has(l));
     return model;
   }
 
