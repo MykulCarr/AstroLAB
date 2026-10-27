@@ -45,6 +45,8 @@
     const launch = window.MissionLaunch && MissionLaunch.applies(m) ? MissionLaunch.html(m) : "";
     // Active probes get a "where it is now" panel, filled only if /api/probes tracks them.
     const probe = window.MissionProbe && MissionProbe.applies(m) ? MissionProbe.html(m) : "";
+    // …and a map of the path they have flown, from launch to today.
+    const journey = window.MissionJourney && MissionJourney.applies(m) ? MissionJourney.html(m) : "";
     const beats = (m.story || []).map((b) => `
       <div class="story-beat">
         <span class="beat-dot" aria-hidden="true"></span>
@@ -69,6 +71,7 @@
       <div class="mission-overline">${overline}</div>
       ${lead}
       ${probe}
+      ${journey}
       ${launch}
       ${recap}
       <div class="story-grid">
@@ -191,6 +194,7 @@
       window.MissionRecap?.hydrate(ev.target);
       window.MissionLaunch?.hydrate(ev.target);
       window.MissionProbe?.hydrate(ev.target);
+      window.MissionJourney?.hydrate(ev.target);
     }, true);
 
     try {

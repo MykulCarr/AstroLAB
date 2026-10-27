@@ -3873,7 +3873,35 @@
         "url": "https://voyager.jpl.nasa.gov/",
         "note": "Official JPL mission site with real-time spacecraft status"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "1979-07-09",
+          "label": "Jupiter flyby",
+          "detail": "finds Io's volcanoes still erupting four months after Voyager 1"
+        },
+        {
+          "date": "1981-08-26",
+          "label": "Saturn flyby"
+        },
+        {
+          "date": "1986-01-24",
+          "label": "Uranus",
+          "detail": "still the only visit, finding 10 new moons"
+        },
+        {
+          "date": "1989-08-25",
+          "label": "Neptune",
+          "detail": "still the only visit; Triton turns out to have geysers"
+        },
+        {
+          "date": "2018-11-05",
+          "label": "Interstellar space",
+          "detail": "the second probe to cross the heliopause"
+        }
+      ]
+    }
   },
   {
     "id": "voyager-1",
@@ -3963,7 +3991,36 @@
         "url": "https://voyager.jpl.nasa.gov/mission/status/",
         "note": "JPL live Voyager status"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "1979-03-05",
+          "label": "Jupiter flyby",
+          "detail": "closest approach; discovers active volcanoes on Io"
+        },
+        {
+          "date": "1980-11-12",
+          "label": "Saturn and Titan",
+          "detail": "the Titan flyby bends its path up out of the planets' plane for good"
+        },
+        {
+          "date": "1990-02-14",
+          "label": "Pale Blue Dot",
+          "detail": "turns its camera back to photograph Earth from about 6 billion km"
+        },
+        {
+          "date": "1998-02-17",
+          "label": "Most distant human-made object",
+          "detail": "passes Pioneer 10"
+        },
+        {
+          "date": "2012-08-25",
+          "label": "Interstellar space",
+          "detail": "crosses the heliopause, the edge of the Sun's bubble"
+        }
+      ]
+    }
   },
   {
     "id": "sts-1",
@@ -4890,7 +4947,15 @@
         "label": "NASA — 2001 Mars Odyssey",
         "url": "https://mars.nasa.gov/odyssey/"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2001-10-24",
+          "label": "Enters Mars orbit"
+        }
+      ]
+    }
   },
   {
     "id": "messenger",
@@ -5169,7 +5234,15 @@
         "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/",
         "note": "Overview, instruments, and latest science news"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2006-03-10",
+          "label": "Enters Mars orbit"
+        }
+      ]
+    }
   },
   {
     "id": "new-horizons",
@@ -5239,7 +5312,26 @@
         "url": "https://science.nasa.gov/mission/new-horizons/",
         "note": "NASA New Horizons"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2007-02-28",
+          "label": "Jupiter gravity assist",
+          "detail": "cuts about three years off the trip"
+        },
+        {
+          "date": "2015-07-14",
+          "label": "Pluto flyby",
+          "detail": "the first close look at Pluto and Charon"
+        },
+        {
+          "date": "2019-01-01",
+          "label": "Arrokoth",
+          "detail": "the most distant object ever explored up close"
+        }
+      ]
+    }
   },
   {
     "id": "phoenix",
@@ -5508,7 +5600,16 @@
         "url": "https://science.nasa.gov/mission/lro/",
         "note": "NASA Science"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2009-06-23",
+          "label": "Enters lunar orbit",
+          "detail": "from here it travels round the Sun with the Earth and Moon"
+        }
+      ]
+    }
   },
   {
     "id": "kepler",
@@ -6002,7 +6103,16 @@
         "url": "https://science.nasa.gov/mission/msl-curiosity/",
         "note": "NASA Curiosity"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2012-08-06",
+          "label": "Lands in Gale Crater",
+          "detail": "by sky crane; from here its path is Mars's own"
+        }
+      ]
+    }
   },
   {
     "id": "maven",
@@ -6375,7 +6485,31 @@
         "url": "https://parkersolarprobe.jhuapl.edu/",
         "note": "Mission operations site"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2018-10-03",
+          "label": "First Venus flyby",
+          "detail": "the first of seven, each pulling its orbit closer to the Sun"
+        },
+        {
+          "date": "2018-11-06",
+          "label": "First perihelion",
+          "detail": "already closer to the Sun than any spacecraft before it"
+        },
+        {
+          "date": "2021-04-28",
+          "label": "Touches the Sun",
+          "detail": "first flight through the corona, the Sun's upper atmosphere"
+        },
+        {
+          "date": "2024-12-24",
+          "label": "Record close pass",
+          "detail": "about 6.1 million km from the surface at roughly 690,000 km/h"
+        }
+      ]
+    }
   },
   {
     "id": "insight",
@@ -6541,7 +6675,21 @@
         "url": "https://science.nasa.gov/mission/mars-2020-perseverance/",
         "note": "NASA Perseverance"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2021-02-18",
+          "label": "Lands in Jezero Crater",
+          "detail": "from here its path is Mars's own"
+        },
+        {
+          "date": "2021-04-19",
+          "label": "Ingenuity flies",
+          "detail": "the first powered flight on another world"
+        }
+      ]
+    }
   },
   {
     "id": "lucy",
@@ -6619,7 +6767,34 @@
         "url": "https://science.nasa.gov/mission/lucy/",
         "note": "Official mission page"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2022-10-16",
+          "label": "Earth flyby"
+        },
+        {
+          "date": "2023-11-01",
+          "label": "Dinkinesh",
+          "detail": "a bonus asteroid, which turned out to have a contact-binary moon"
+        },
+        {
+          "date": "2024-12-12",
+          "label": "Earth flyby",
+          "detail": "the second, flinging it toward the Trojans"
+        },
+        {
+          "date": "2025-04-20",
+          "label": "Donaldjohanson",
+          "detail": "main-belt asteroid flyby"
+        }
+      ],
+      "next": {
+        "when": "August 2027",
+        "label": "First Trojan asteroid, Eurybates"
+      }
+    }
   },
   {
     "id": "dart",
@@ -6785,7 +6960,21 @@
         "url": "https://science.nasa.gov/mission/webb/",
         "note": "NASA Webb"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2022-01-24",
+          "label": "Arrives at L2",
+          "detail": "1.5 million km from Earth, where it travels round the Sun with us"
+        },
+        {
+          "date": "2022-07-12",
+          "label": "First images released",
+          "detail": "the start of science"
+        }
+      ]
+    }
   },
   {
     "id": "artemis-1",
@@ -7011,7 +7200,20 @@
         "url": "https://science.nasa.gov/mission/psyche/",
         "note": "official NASA mission page"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2026-05-15",
+          "label": "Mars flyby",
+          "detail": "a gravity assist about 4,500 km above the surface"
+        }
+      ],
+      "next": {
+        "when": "2029",
+        "label": "Arrives at the asteroid Psyche"
+      }
+    }
   },
   {
     "id": "europa-clipper",
@@ -7091,7 +7293,20 @@
         "url": "https://europa.nasa.gov/",
         "note": "Official mission site"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2025-03-01",
+          "label": "Mars flyby",
+          "detail": "gravity assist"
+        }
+      ],
+      "next": {
+        "when": "3 December 2026",
+        "label": "Earth flyby, then Jupiter in April 2030"
+      }
+    }
   },
   {
     "id": "sputnik-1",
@@ -8394,7 +8609,16 @@
         "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express",
         "note": "Official ESA mission page"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2003-12-25",
+          "label": "Enters Mars orbit",
+          "detail": "the same day its Beagle 2 lander was lost"
+        }
+      ]
+    }
   },
   {
     "id": "shenzhou-5",
@@ -9124,7 +9348,52 @@
         "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo",
         "note": "Official ESA mission page"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2020-04-10",
+          "label": "Earth flyby"
+        },
+        {
+          "date": "2020-10-15",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2021-08-10",
+          "label": "Second Venus flyby"
+        },
+        {
+          "date": "2021-10-01",
+          "label": "Mercury flyby 1"
+        },
+        {
+          "date": "2022-06-23",
+          "label": "Mercury flyby 2"
+        },
+        {
+          "date": "2023-06-19",
+          "label": "Mercury flyby 3"
+        },
+        {
+          "date": "2024-09-04",
+          "label": "Mercury flyby 4"
+        },
+        {
+          "date": "2024-12-01",
+          "label": "Mercury flyby 5"
+        },
+        {
+          "date": "2025-01-08",
+          "label": "Mercury flyby 6",
+          "detail": "the last before arrival"
+        }
+      ],
+      "next": {
+        "when": "21 November 2026",
+        "label": "Mercury orbit insertion"
+      }
+    }
   },
   {
     "id": "change-4",
@@ -10066,7 +10335,29 @@
         "label": "ESA — JUICE mission",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice"
       }
-    ]
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2024-08-20",
+          "label": "Moon and Earth flyby",
+          "detail": "the first ever lunar-Earth gravity assist"
+        },
+        {
+          "date": "2025-08-31",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2026-09-28",
+          "label": "Earth flyby",
+          "detail": "about 8,640 km up, bending its path 20°"
+        }
+      ],
+      "next": {
+        "when": "January 2029",
+        "label": "Last Earth flyby, then Jupiter in 2031"
+      }
+    }
   },
   {
     "id": "falcon-1",

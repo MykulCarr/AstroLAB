@@ -169,6 +169,14 @@
   .rp-dot { r: 13px; } .rp-glow { r: 24px; } .rp-tick { r: 7px; } .rp-lm { r: 9px; }
   .rp-label { font-size: 30px; }
 }
+/* journey map (missions still flying) — real path round the Sun */
+.journey { border: 1px solid rgba(37,99,235,.4); border-radius: 14px; background: linear-gradient(180deg, rgba(37,99,235,.12), transparent 70%), var(--panel-2); padding: 14px; margin-bottom: 18px; }
+.journey .replay-stage { min-height: 120px; }
+.journey .replay-stage svg { max-height: 520px; margin: 0 auto; }
+.jm-ring { fill: none; stroke: rgba(148,163,184,.22); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.jm-label { fill: rgba(203,213,225,.7); font-size: 14px; font-weight: 600; }
+.jm-sun { fill: #fbbf24; filter: drop-shadow(0 0 8px rgba(251,191,36,.7)); }
+@media (max-width: 560px) { .jm-label { font-size: 22px; } .jm-ring { stroke-width: 3; } }
 .replay-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 10px 2px 6px; }
 .replay-clock { font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; color: #fde68a; }
 .replay-event { font-size: 14px; color: var(--text); }

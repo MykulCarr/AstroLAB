@@ -78,7 +78,7 @@ Page-specific files:
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
-| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
+| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js) | [currents.css](assets/currents.css) | bundled studies list |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
@@ -254,6 +254,7 @@ All three are 404'd on the live site — see below.
 | `/api/launches-seed` | POST | `x-seed-token` | Rebuild the launch cache (bypasses LL2 rate limit) |
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
+| `/api/probe-paths` | GET | — | One probe's path round the Sun since launch (`?id=`), JPL Horizons, R2 `cache/probe-path/<id>.json`, rebuilt daily |
 | `/api/probes` | GET | — | Deep-space probe positions from JPL Horizons, R2 snapshot (`cache/probes.json`) rebuilt every 6 h |
 | `/api/fireball-archive` | GET | — | Full CNEOS history from R2 (`history/fireballs.json`) |
 | `/api/feed` | GET | — | What's-new items from R2 (`history/feed.json`) |

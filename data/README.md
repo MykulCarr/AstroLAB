@@ -37,6 +37,7 @@ object.
 | `crew[]` | | `{ name, role }` |
 | `links[]` | | `{ label, url, note? }` — **verify these resolve**; see `tools/merge-missions.js` |
 | `replay` | | flight-replay data for a Moon mission: `profile`, optional `parking`/`loops`/`end`, and `events` `[{h, at, label, detail?, lm?}]` — see the header of `assets/mission-replay.js` |
+| `journey` | | journey-map events for a tracked probe: `{events: [{date, label, detail?}], next?: {when, label}}` — the probe must also be listed in `functions/lib/horizons.js` |
 | `launches` | | substrings matched against Launch Library names (`"Vehicle \| Mission"`, case-insensitive) — opts the card into the live launch tracker, e.g. `["Starship \|"]` |
 
 Everything below `tagline` is optional: an entry with just the required fields
