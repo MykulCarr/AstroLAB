@@ -92,12 +92,19 @@ const getJSON = async (name, url) => {
       `built ${fmtAge(age)} ago · ${j.count} upcoming · next ${soonest || "n/a"}${pastSoonest ? `  <-- ${fmtAge(behind)} IN THE PAST` : ""}`);
   } catch (e) { check("/api/launches", false, `unreachable: ${e.message}`); }
 
-  // Fireballs are genuinely sporadic, so a quiet fortnight is normal, not stale.
+  /* Fireballs are sporadic and CNEOS publishes in batches, so no age is "too
+     old" on its own — a 30-day rule failed a run (2026-11-03) whose copy matched
+     NASA's exactly; NASA simply had nothing newer than 4 Oct. The real question
+     is whether we're behind the source, so ask the source. (Our copy is
+     edge-cached 1 h, so an event NASA posted in the last hour can trip this
+     once; the next run clears it.) */
   try {
-    const j = await getJSON("/api/fireball", `${SITE}/api/fireball?limit=3`);
-    const i = (j.fields || []).indexOf("date");
-    const age = Date.now() - new Date(j.data[0][i]).getTime();
-    check("/api/fireball", age < 30 * DAY, `newest event ${fmtAge(age)} ago`);
+    const newest = (j) => j.data?.[0]?.[(j.fields || []).indexOf("date")] || "";
+    const ours = newest(await getJSON("/api/fireball", `${SITE}/api/fireball?limit=3`));
+    const nasa = newest(await getJSON("/api/fireball", "https://ssd-api.jpl.nasa.gov/fireball.api?limit=1"));
+    const age = Date.now() - new Date(ours).getTime();
+    check("/api/fireball", ours >= nasa,
+      `newest event ${fmtAge(age)} ago${ours < nasa ? `  <-- NASA has ${nasa}` : " · matches NASA"}`);
   } catch (e) { check("/api/fireball", false, `unreachable: ${e.message}`); }
 
   /* Two ways the sky calendar goes wrong, and the obvious one is the slower to

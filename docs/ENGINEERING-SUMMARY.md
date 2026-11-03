@@ -439,6 +439,10 @@ check first if they stop loading.
   so a direct upload never sweeps up a dependency tree.
 - **Defensive rendering:** space-weather panels load independently; wrap new
   panels in try/catch so one upstream outage can't blank the page.
+- **Fireball freshness is judged against NASA, not the calendar.** CNEOS posts
+  sporadically and in batches, so a fixed 30-day age rule failed a run
+  (2026-11-03) whose copy matched NASA's exactly. `check-currency.js` now also
+  asks the JPL API for its newest event and is stale only if ours is older.
 - **The currency check retries before it cries wolf.** `tools/check-currency.js`
   gates the seed workflow, so a third party's bad minute emails the owner about
   data that was never stale — one 504 from the news API did exactly that. Each
