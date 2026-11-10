@@ -38,6 +38,15 @@
 - **Deploy = direct upload:** `wrangler pages deploy . --project-name astrolab
   --branch main`. No CI build step; `pages_build_output_dir = "."` means the repo
   root *is* the site.
+- **Every deploy leaves a permanent copy** at `<hash>.astrolab-bud.pages.dev`,
+  running that build's code against the *current* bindings. They all answer 302
+  to the Access login, but that one rule is the only thing guarding them, so
+  `npm run deploy` / `deploy:beta` finish by running `tools/prune-deploys.mjs`,
+  which deletes all but the newest 5 plus whatever is live (rollback still
+  works). `npm run prune` alone is a dry run that lists each copy with its HTTP
+  status — anything but 302 on an old copy means the guard has slipped. The
+  copy holding the `beta` alias refuses deletion and is skipped on purpose. A
+  bare `wrangler pages deploy` skips the prune; use the npm scripts.
 - **Beta = the `beta` branch of the same Pages project:** `npm run deploy:beta`
   uploads exactly what production would, to `beta.astrolaboratory.net` (behind
   Cloudflare Access). Every non-`main` deploy runs in Pages' *preview*

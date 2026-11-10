@@ -105,7 +105,9 @@ does not gate what the page fetches. The full list is in the header comment of
 
 - **Lint before committing JS:** `npm run lint`. No `node_modules` in the repo —
   linting runs via `npx` so direct-upload deploys stay clean.
-- **Deploy:** `wrangler pages deploy . --project-name astrolab --branch main`.
+- **Deploy:** `npm run deploy` (= `wrangler pages deploy . --project-name
+  astrolab --branch main`, then `tools/prune-deploys.mjs` deletes all but the
+  newest 5 deployment copies). `npm run prune` on its own is a dry run.
 - **Beta first:** `npm run deploy:beta` puts the same build on
   `beta.astrolaboratory.net` (behind Access, own `astrolab-beta` bucket). Try
   risky changes there before deploying `main`.

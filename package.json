@@ -6,7 +6,8 @@
   "scripts": {
     "lint": "npx --yes eslint@9 .",
     "lint:fix": "npx --yes eslint@9 . --fix",
-    "deploy": "npx --yes wrangler pages deploy . --project-name astrolab --branch main",
-    "deploy:beta": "npx --yes wrangler pages deploy . --project-name astrolab --branch beta"
+    "deploy": "npx --yes wrangler pages deploy . --project-name astrolab --branch main && npm run prune -- --yes",
+    "deploy:beta": "npx --yes wrangler pages deploy . --project-name astrolab --branch beta && npm run prune -- --yes",
+    "prune": "node tools/prune-deploys.mjs astrolab"
   }
 }

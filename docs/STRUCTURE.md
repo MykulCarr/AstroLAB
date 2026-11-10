@@ -9,7 +9,8 @@ gallery of my own captures, and reference tools for planning what to look at.
   `pages_build_output_dir = "."` — the repo root *is* the served site; dotfiles
   and `node_modules/` are not served.
 - **Deploy:** `wrangler pages deploy . --project-name astrolab --branch main`
-  (direct upload — no CI build), or `npm run deploy`.
+  (direct upload — no CI build), or `npm run deploy` — preferred, because it
+  also prunes old deployment copies afterwards (`npm run prune` = dry run).
 - **Beta:** `npm run deploy:beta` → `beta` branch → `beta.astrolaboratory.net`
   (Cloudflare Access). Preview env binds `MEDIA` to the `astrolab-beta` bucket.
 - **Storage:** R2 bucket `astrolab`, bound as `MEDIA`, holds Observatory media,
@@ -114,7 +115,7 @@ AstroLAB/
 ├─ _headers                   # CSP + security headers (static assets only)
 ├─ robots.txt
 ├─ wrangler.toml              # Pages project + R2 binding (live + beta bucket)
-├─ package.json               # lint, deploy, deploy:beta (all via npx — no install)
+├─ package.json               # lint, deploy, deploy:beta, prune (all via npx — no install)
 ├─ eslint.config.mjs          # flat config: browser=script, server=module
 │
 ├─ docs/                      # human docs — 404'd by a Function, not served
@@ -200,6 +201,7 @@ AstroLAB/
     ├─ og-card.html           # source for the 1200x630 share card
     ├─ shot.js                # screenshot a URL at a real device viewport
     ├─ test-security.mjs      # unit tests for lib/cors.js + lib/admin-auth.js
+    ├─ prune-deploys.mjs      # delete old Pages deployment copies (dry run unless --yes)
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
     ├─ factcheck/             # mission-catalogue verification pipeline (see §6)
     │   ├─ layer0-checks.js       # deterministic self-consistency — no model
