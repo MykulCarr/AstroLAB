@@ -45,7 +45,7 @@ of the owner's own astrophotography.
 | **Currents** | A curated directory of the world's ongoing astronomical research programs and instruments, filterable by theme and status. |
 | **Observatory** 🔒 | The owner's own captured images — a browsable gallery with a private upload/admin flow. |
 | **The Sky** | An interactive horizon-to-horizon star map to find and orient to any object, visible now or not. |
-| **Telescope** 🔒 | A control console that talks to the owner's physical mount (via a small program running on their own computer). |
+| **Telescope** 🔒 | A control console that talks to the owner's physical mount (via a small program running on their own computer). Alongside it, a small sky-alerts script on that computer pings the owner's Home Assistant when it's worth going outside: aurora, clear skies, a bright ISS pass, or a major sky event. |
 | **Library** | Reference hub → This Month (calendar, plus a short daily "Tonight" blurb written by an AI helper when it's reachable), Messier catalog, Glossary, Guides. |
 
 🔒 **Observatory and Telescope are owner-only**, along with the two pages used

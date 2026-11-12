@@ -444,6 +444,24 @@ check first if they stop loading.
   The bridge tees its console output, timestamped, to `~/astrolab-bridge.log`
   (home folder, not the repo — the deploy root is public); it's the only record
   of a failed connection, since the site never sees the bridge.
+- **`bridge/sky-alerts.js`** ("worth going outside" pings) is a separate script
+  from the bridge, because the bridge only runs while the owner is already at
+  the mount. Windows Task Scheduler runs it every 30 min (`conhost --headless`,
+  so no window flashes). It checks NOAA Kp (dark + Kp ≥ threshold), Open-Meteo
+  hourly cloud (3+ dark hours ≤ 20%), the ISS (CelesTrak elements, cached 12 h
+  in state as CelesTrak asks; SGP4 via vendored `bridge/vendor/satellite-js-5.0.0`;
+  low-precision Sun + cylindrical Earth shadow for "lit ISS, dark sky"), and the
+  site's own `/api/ical`, filtered to ~50 events a year (major showers, eclipses,
+  planet–planet conjunctions, occultations of planets, oppositions, elongations,
+  comet peaks — the feed has ~500, mostly noise). Each new alert is POSTed as
+  `{event,title,message,at,url}` to a Home Assistant webhook on the LAN. The
+  public site never reaches Home Assistant, and must not. Config
+  (`~/astrolab-alerts.json`: webhook, lat/lon, thresholds), sent-keys state and
+  log all live in the home folder, because the webhook URL is effectively a
+  password. Each check is try/caught alone so one dead source doesn't silence
+  the rest; an alert that fails to send isn't marked sent, so it retries next
+  run. `--dry-run` prints, `--test` sends one ping; `require()`-ing the file
+  exposes the checks without running them, for forcing each one to fire.
 - **No `node_modules` in the project.** Linting runs via `npx` (`npm run lint`)
   so a direct upload never sweeps up a dependency tree.
 - **Defensive rendering:** space-weather panels load independently; wrap new

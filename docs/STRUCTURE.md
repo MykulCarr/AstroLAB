@@ -186,7 +186,9 @@ AstroLAB/
 │
 ├─ bridge/                    # LOCAL telescope bridge — relays mount commands
 │   ├─ astrolab-bridge.js     #   (runs on my machine; /bridge/* 404'd by middleware)
-│   └─ start-bridge.cmd       #   double-click starter (Windows)
+│   ├─ start-bridge.cmd       #   double-click starter (Windows)
+│   ├─ sky-alerts.js          #   "worth going outside" pings → Home Assistant webhook (Task Scheduler, 30 min)
+│   └─ vendor/satellite-js-5.0.0/  # SGP4 for ISS passes (MIT, verbatim copy)
 │
 └─ tools/                     # LOCAL dev/ops scripts (/tools/* 404'd by middleware)
     ├─ nexlab-watch.js

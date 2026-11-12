@@ -120,6 +120,30 @@ Keep your eyes on the scope while slewing. Hit **STOP / ABORT** immediately if
 it heads toward the tripod legs, a cable, or the ground. The bridge listens
 only on `127.0.0.1`, so nothing off your computer can command the mount.
 
+## Sky alerts → Home Assistant
+
+`sky-alerts.js` is a separate script that pings your Home Assistant when it's
+worth going outside: **aurora** (NOAA Kp at or above your threshold while it's
+dark), **clear skies** (3+ dark hours under 20% cloud tonight), a **bright ISS
+pass** (above 40°, lit by the Sun, dark sky, ~45–75 min warning) and **major
+sky events** (big meteor showers, eclipses, planet conjunctions and the like,
+up to 12 h ahead). It runs every 30 minutes from Windows Task Scheduler (task
+"AstroLAB sky alerts"), so it only works while this PC is on.
+
+Setup:
+1. In Home Assistant, make an automation with a **Webhook** trigger and copy
+   its URL (`http://homeassistant.local:8123/api/webhook/<id>`). The alert
+   arrives as `trigger.json` with `event` (`aurora` / `clear` / `iss` /
+   `sky-event` / `test`), `title`, `message`, `at` and sometimes `url`.
+2. Fill in `~/astrolab-alerts.json` (your home folder; **never** the repo,
+   because the webhook URL works like a password): `webhook`, `lat`, `lon`, and
+   optionally `auroraKp` (6), `issMinAlt` (40), `cloudMax` (20), `clearHours` (3).
+3. `node bridge/sky-alerts.js --test` sends one test ping; `--dry-run` shows
+   what a real run would send. Every run logs to `~/astrolab-alerts.log`.
+
+It talks to Home Assistant only on your own network. The public site never
+does.
+
 ## API (for the curious)
 - `GET /status` → `{connected, kind, ra, dec, az, alt, slewing, tracking, version}`
 - `POST /goto` `{ra, dec}` (degrees)
