@@ -61,7 +61,7 @@ What still legitimately leaves the browser, and why:
 | Destination | Carries | Why |
 | --- | --- | --- |
 | Cloudflare | edge logs (IP/UA/URL), NEL error reports, the `/cdn-cgi/` bot-detection script, the Web Analytics beacon | hosting + cookieless analytics |
-| `analytics.happening-now.net` | IP (hashed with a daily-destroyed salt), section names, time-on-page ranges, outbound hostnames | our own anonymous usage counters, every public page |
+| `analytics.happening-now.net` | IP (hashed with a daily-destroyed salt), section names, time-on-page ranges, outbound hostnames, country + city (Cloudflare’s guess; cities under 5 visits grouped) | our own anonymous usage counters, every public page |
 | `api.spaceflightnewsapi.net` | IP + referrer | headlines, on **every home page view** |
 | `api.open-meteo.com`, `geocoding-api.open-meteo.com` | **precise lat/lon** | observing conditions and place lookup — the only third party that gets a location |
 | `services.swpc.noaa.gov` | IP + referrer | space-weather readings and the auroral-oval images |
