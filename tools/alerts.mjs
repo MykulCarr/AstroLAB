@@ -22,6 +22,7 @@
    Thresholds and keywords live in tools/alerts.config.json. */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { newsHits } from "./news-vs-pages.mjs";
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
 const PUBLIC = "https://astrolaboratory.net";
@@ -160,6 +161,16 @@ function openQuestions() {
   catch { return []; }
 }
 
+// Headlines naming something on Missions/Currents (tools/news-vs-pages.mjs), so news that dates a page gets noticed.
+async function newsSection() {
+  try {
+    const hits = await newsHits(7);
+    if (!hits.length) return "No headlines this week named anything on our pages.";
+    return hits.slice(0, 12).map((h) => `- **${h.label}** (${h.page}) — ${h.articles.length} headline${h.articles.length > 1 ? "s" : ""}\n` +
+      h.articles.slice(0, 2).map((a) => `  - ${a.date} ${a.title} — ${a.url}`).join("\n")).join("\n");
+  } catch (e) { return `(news feed unavailable: ${e.message})`; }
+}
+
 async function weekly() {
   const now = Date.now(), wk = now - 7 * 864e5;
   const fb = (await fireballs()).filter((e) => e.t >= wk);
@@ -190,6 +201,8 @@ async function weekly() {
     `\n**Coming in the next 7 days: ${up.length}**${watched.length ? "\n" + watched.map(line).join("\n") : "\n- (none match your watch list; see the full schedule)"}`,
     `\n## 🛰️ Missions we updated`,
     missions.length ? missions.map((m) => `- ${m}`).join("\n") : "No changes this week.",
+    `\n## 📰 In the news — do these pages need an edit?`,
+    await newsSection(),
     `\n## ❓ Still unconfirmed`,
     openQuestions().map((q) => `- **${q.about}** — ${q.question} _(open ${Math.floor((now - Date.parse(q.since)) / 864e5)} days)_`).join("\n") || "Nothing outstanding.",
     `\n---\nFull pages: ${PUBLIC}/fireballs · ${PUBLIC}/launches · ${PUBLIC}/missions\nChange what gets alerted in \`tools/alerts.config.json\`.`,

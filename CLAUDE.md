@@ -126,6 +126,12 @@ does not gate what the page fetches. The full list is in the header comment of
   them; the check fails only if one sits unresolved for 60 days. On a curation pass, re-search each one: fix the page and delete the entry, or set
   `status: "paused"` with a note when no official word is ever expected. Never
   state an unconfirmed fact as settled — label the page as unconfirmed instead.
+- **Staying current with the news:** start every curation pass with
+  `node tools/news-vs-pages.mjs --days 14` (the weekly digest repeats it as "In
+  the news"). It lists headlines naming a Missions/Currents entry; check each
+  against the page and update it from an official source (NASA/ESA/JAXA, the
+  operator), not the headline alone. Edit `data/missions.json` one entry at a
+  time — re-serialising the whole file rewrites `0.0` as `0` across replays.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.
 - **`YOUR-TURN.md` (git-ignored)** is the checklist of steps only Mike can do —
   hardware tests, sign-ins, posting, watching for replies. Add a line whenever

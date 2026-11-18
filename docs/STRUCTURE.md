@@ -336,7 +336,10 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   after 60 days unresolved) — runs weekly as the "Curation check" workflow and
   emails on failure),
   `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub
-  issues; thresholds in `tools/alerts.config.json`).
+  issues; thresholds in `tools/alerts.config.json`),
+  `node tools/news-vs-pages.mjs [--days 7]` (this week’s headlines that name a
+  Missions/Currents entry — the digest’s “In the news” section; run it at the
+  start of a curation pass).
   Add `node tools/gen-meta.js --check` when pages changed — it exits non-zero
   if the share tags or sitemap are stale.
 - **Check mobile with `tools/shot.js`, not `chrome --screenshot`.** Plain
