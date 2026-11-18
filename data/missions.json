@@ -178,7 +178,7 @@
     "operator": "NASA",
     "crewed": true,
     "vehicle": "SLS + Orion (+ commercial lander tests)",
-    "when": "Planned · late 2027",
+    "when": "Planned · 2027",
     "status": {
       "label": "PLANNED",
       "cls": "profile"
@@ -189,6 +189,11 @@
       {
         "heading": "The plan",
         "body": "Orion carries the crew to low-Earth orbit to rehearse rendezvous, docking and operations with the commercial Human Landing Systems under development. NASA made the change to buy more development and testing time for the landers; its independent safety panel has questioned whether even this schedule is realistic. NASA named the crew on June 9, 2026 and describes a flight of about two weeks, with Bob Hines training as backup."
+      },
+      {
+        "date": "October 2026",
+        "heading": "Two landers, one flight",
+        "body": "NASA laid out the sequence for the planned 14-day flight: Blue Origin launches a Blue Moon test lander to Earth orbit and Orion docks with it; SpaceX then launches a Version 3 Starship lander test vehicle, and Orion undocks from Blue Moon to dock with Starship. The core stage was stacked with its boosters at Kennedy on October 28."
       },
       {
         "heading": "Why the south pole (Artemis IV)",
@@ -219,6 +224,10 @@
         "label": "Crew announcement",
         "url": "https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/",
         "note": "NASA release, June 2026"
+      },
+      {
+        "label": "NASA: plans to accelerate Artemis (Oct 2026)",
+        "url": "https://www.nasa.gov/missions/artemis/nasa-shares-plans-to-accelerate-artemis-return-to-moon/"
       }
     ],
     "crew": [
@@ -11445,6 +11454,11 @@
         "date": "September 28, 2026",
         "heading": "Flight 14 reaches orbit",
         "body": "Starship reached Earth orbit for the first time and deployed 26 Starlink V3 satellites. One of the ship's six engines shut down early, so controllers cut the planned ten-hour mission short; the ship splashed down in the ocean north of Hawaii about three hours after liftoff, and was not caught. The booster also ended in the Gulf of Mexico."
+      },
+      {
+        "date": "November 13–14, 2026",
+        "heading": "Flight 15: a ship caught from orbit",
+        "body": "Starship 42 reached orbit, deployed 26 Starlink V3 satellites and circled Earth 14 times before flying back to Starbase, where the tower's arms caught it — the first time a spacecraft returning from orbit has been caught out of the air. The booster's planned catch the day before was called off when its guidance judged it out of position, and it was diverted to splash down in the Gulf; SpaceX is investigating why."
       }
     ],
     "firsts": {
@@ -11485,8 +11499,8 @@
       },
       {
         "label": "Latest flight",
-        "value": "Flight 14 — Sept 28, 2026",
-        "note": "first orbit; 26 Starlink V3 deployed; no ship catch"
+        "value": "Flight 15 — Nov 13, 2026",
+        "note": "ship caught by the tower after 14 orbits; booster diverted to the Gulf"
       }
     ],
     "links": [
@@ -11494,6 +11508,10 @@
         "label": "Starship",
         "url": "https://www.spacex.com/vehicles/starship/",
         "note": "SpaceX"
+      },
+      {
+        "label": "SpacePolicyOnline: SpaceX catches a Starship (Nov 2026)",
+        "url": "https://spacepolicyonline.com/news/spacex-catches-a-starship/"
       }
     ],
     "launches": [
