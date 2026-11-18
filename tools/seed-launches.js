@@ -85,7 +85,9 @@ const saveCache = () => { try { fs.writeFileSync(CACHE_FILE, JSON.stringify({ t:
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* Retries on 429 rather than abandoning a half-built snapshot — LL2's window is
-   an hour, so the wait is worth it against re-running the whole thing later. */
+   an hour, so the wait is worth it against re-running the whole thing later.
+   Also retries 5xx: LL2's gateway sometimes times out (504) on one page out of
+   five, and that single page used to fail the whole scheduled run. */
 const fetchJson = async (url) => {
   if (cache[url]) return cache[url];
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -99,6 +101,11 @@ const fetchJson = async (url) => {
       const wait = attempt * 60;
       console.log(`\n  LL2 rate-limited — waiting ${wait}s before retry ${attempt + 1}/3 (their window is hourly)`);
       await sleep(wait * 1000);
+      continue;
+    }
+    if (r.status >= 500 && attempt < 3) {
+      console.log(`\n  LL2 ${r.status} — waiting 20s before retry ${attempt + 1}/3`);
+      await sleep(20000);
       continue;
     }
     throw new Error(`LL2 ${r.status} on ${url.replace(LL2, "")}`);

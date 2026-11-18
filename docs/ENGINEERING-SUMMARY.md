@@ -470,6 +470,11 @@ check first if they stop loading.
   sporadically and in batches, so a fixed 30-day age rule failed a run
   (2026-11-03) whose copy matched NASA's exactly. `check-currency.js` now also
   asks the JPL API for its newest event and is stale only if ours is older.
+- **The launch seeder retries LL2's 5xx, not just its 429.** LL2's gateway
+  times out (504, after ~60 s) on roughly one page in a few runs; with no retry
+  that one page failed the whole "Seed caches" run and emailed the owner — five
+  times in November 2026. `tools/seed-launches.js` now waits 20 s and retries a
+  5xx up to twice. Fetched pages are cached, so a retry costs one request.
 - **The currency check retries before it cries wolf.** `tools/check-currency.js`
   gates the seed workflow, so a third party's bad minute emails the owner about
   data that was never stale — one 504 from the news API did exactly that. Each
