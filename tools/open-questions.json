@@ -7,8 +7,8 @@
     { "id": "bepicolombo-arrival", "about": "BepiColombo (missions page, arrival beats marked planned)", "status": "open", "since": "2026-11-18", "lastChecked": "2026-11-18",
       "question": "Did BepiColombo enter Mercury orbit on 21 Nov 2026, and did MPO and Mio separate on 9-10 Dec as planned?",
       "note": "Replaces the broader deep-space-cruisers question (opened 2026-10-11), resolved 18 Nov 2026: Clipper, Psyche, Lucy and JUICE all confirmed from Sep-Oct 2026 NASA/ESA releases. After 10 Dec, update the two planned beats and drop the planned labels." },
-    { "id": "roman-checkout", "about": "Roman Space Telescope (Currents page, labelled Commissioning)", "status": "open", "since": "2026-10-11", "lastChecked": "2026-10-12",
+    { "id": "roman-checkout", "about": "Roman Space Telescope (Currents page, labelled Commissioning)", "status": "open", "since": "2026-10-11", "lastChecked": "2026-11-18",
       "question": "Has Roman finished its roughly three-month checkout and begun science observations (expected around Dec 2026)?",
-      "note": "Rechecked 12 Oct 2026: launched 30 Aug on Falcon Heavy; about 90 days of commissioning after L2 arrival (early Dec); first images expected early 2027, so checkout is not finished yet. Re-check Dec 2026." }
+      "note": "Rechecked 18 Nov 2026: NASA will release the first images on 7 Dec 2026 at AGU (NASA media advisory 17 Nov). Currents now says so. After 7 Dec: set status to active, rewrite the desc, and delete this entry." }
   ]
 }
