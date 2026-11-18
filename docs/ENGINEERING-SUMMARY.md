@@ -49,7 +49,10 @@
   bare `wrangler pages deploy` skips the prune; use the npm scripts.
 - **Beta = the `beta` branch of the same Pages project:** `npm run deploy:beta`
   uploads exactly what production would, to `beta.astrolaboratory.net` (behind
-  Cloudflare Access). Every non-`main` deploy runs in Pages' *preview*
+  Cloudflare Access, team `happening-now`; login is GitHub or an emailed
+  one-time PIN, and a reusable Allow policy lists the owner’s emails — an app
+  with **no** policy refuses everyone *and* silently sends no PIN, which is why
+  codes “never arrived” until 2026-11-18). Every non-`main` deploy runs in Pages' *preview*
   environment, which `wrangler.toml` binds to its own bucket `astrolab-beta` —
   never the live one — and which has its own `ADMIN_TOKEN`/`SEED_TOKEN` (unset =
   all writes refused). No cron or email reaches it: the GitHub Actions jobs only
