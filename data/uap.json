@@ -1,9 +1,9 @@
 {
   "_note": "Curated, sourced figures for /skywatch. Every number needs a link. Where sources disagree, say so in `disputed` rather than picking one. Re-check against the primary PDF when possible (see tools/open-questions.json).",
-  "updated": "2026-10-12",
+  "updated": "2026-11-18",
   "aaro": {
     "title": "AARO annual report, fiscal year 2025",
-    "who": "All-domain Anomaly Resolution Office (U.S. Department of Defense)",
+    "who": "All-domain Anomaly Resolution Office (U.S. Department of Defense, issuing as the Department of War)",
     "period": "2 Jun 2024 – 30 May 2025",
     "released": "21 Jul 2026 (months later than the usual cycle)",
     "stats": [
@@ -25,18 +25,21 @@
       }
     ],
     "points": [
-      "Every resolved case was attributed to conventional causes — AARO reports no evidence of advanced foreign technology and none of recovered non-human material.",
+      "Every resolved case was put down to ordinary objects — balloons, birds, satellites, aircraft, drones, plus one rocket launch and one person in a jet pack. AARO says none showed advanced foreign capabilities or breakthrough technology.",
       "Satellite sunlight glints were the biggest single explanation: a new analysis method resolved 238 cases as satellite flaring, older ones included.",
-      "Most unresolved reports sit in an “active archive” because there was too little data to say anything; nine were flagged for further analysis.",
+      "Of the 205 new reports not resolved, 191 went to an “active archive” because there was too little data to say anything; nine were flagged for further analysis and three more are recommended for closure.",
       "Two reports described electronic interference involving operating aircraft. AARO has not determined a cause.",
       "Volume fell sharply from the year before (757 reports in FY2024, inflated by a backlog of older pilot reports).",
       "Separately, AARO logged 50 drone notifications near U.S. nuclear, weapons and launch sites (18 the year before). None were classed as UAP."
     ],
-    "disputed": "How many new reports stayed unresolved depends on who is counting: 205 (319 − 114, as a Senate press release puts it) or 191 in the active archive (another analysis). We show neither as settled.",
     "sources": [
       {
-        "t": "AARO (official site)",
-        "u": "https://www.aaro.mil/"
+        "t": "AARO FY2025 report (PDF)",
+        "u": "https://www.aaro.mil/Portals/136/PDFs/FY25%20UAP%20Annual%20Report/AARO_FY2025_Consolidated_Annual_Report_on_UAP.pdf"
+      },
+      {
+        "t": "FY2024 report (PDF)",
+        "u": "https://media.defense.gov/2024/Nov/14/2003583603/-1/-1/0/FY24-CONSOLIDATED-ANNUAL-REPORT-ON-UAP-508.PDF"
       },
       {
         "t": "The Black Vault: report summary",
@@ -47,7 +50,7 @@
         "u": "https://newspaceeconomy.ca/2026/07/21/what-does-the-fy-2025-aaro-uap-report-reveal-about-unidentified-anomalous-phenomena/"
       }
     ],
-    "caveat": "Figures come from press coverage of the report, not from the PDF itself."
+    "caveat": "Figures checked against the report itself."
   },
   "nasa": {
     "title": "NASA independent study on UAP (2023)",

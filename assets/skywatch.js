@@ -25,8 +25,8 @@
       <p class="meta">${esc(a.who)} · covers ${esc(a.period)} · released ${esc(a.released)}</p>
       <div class="imp-stats">${a.stats.map((s) => `<div class="imp-stat"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("")}</div>
       <ul>${a.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-      <p class="sw-disputed"><b>Sources disagree.</b> ${esc(a.disputed)}</p>
-      <p class="sw-src">${esc(a.caveat)} Sources: ${a.sources.map(link).join(" · ")}</p></div>`;
+      ${a.disputed ? `<p class="sw-disputed"><b>Sources disagree.</b> ${esc(a.disputed)}</p>` : ""}
+      <p class="sw-src">${a.caveat ? esc(a.caveat) + " " : ""}Sources: ${a.sources.map(link).join(" · ")}</p></div>`;
     $("#swNasa").innerHTML = `<div class="sw-rec"><h3>${esc(n.title)}</h3><p class="meta" style="margin:6px 0 0">${esc(n.text)}</p>
       <p class="sw-src">Source: ${link(n.source)}</p></div>`;
     $("#swUpdated").textContent = ` Curated figures last checked ${d.updated}.`;
