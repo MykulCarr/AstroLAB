@@ -1,9 +1,6 @@
 {
   "_how": "Things we searched for and could not confirm. Every weekly curation check lists each \"open\" item and fails until it is resolved: delete the entry once the page is corrected, or set status to \"paused\" (with a note) to stop being asked — e.g. no official word is ever expected. Paused items are listed but do not fail the check.",
   "questions": [
-    { "id": "new-glenn-cause", "about": "New Glenn (missions page, labelled GROUNDED)", "status": "open", "since": "2026-10-11", "lastChecked": "2026-10-12",
-      "question": "Has Blue Origin named the cause of the 28 May 2026 explosion, and has New Glenn returned to flight (target: December 2026)?",
-      "note": "Rechecked 12 Oct 2026: Orlando Sentinel (6-7 Aug) reports an engine valve as the culprit, aft first stage per CEO Limp; full text not read, no Blue Origin statement seen. Return to flight still targeted by end of 2026." },
     { "id": "impacts-11-12", "about": "Impacts page, predicted impacts", "status": "open", "since": "2026-10-11", "lastChecked": "2026-10-11",
       "question": "What are the 11th and 12th asteroids detected before impact (between 2024 XA1 and 2026 RW1)? One report mentions a 15 May 2026 event over New Guinea.",
       "note": "No verified list found; none added to the page." },

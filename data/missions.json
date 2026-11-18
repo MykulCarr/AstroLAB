@@ -11376,9 +11376,19 @@
         "body": "On its second flight, New Glenn launched NASA's twin ESCAPADE spacecraft toward Mars and then brought its booster down safely on Jacklyn, the first time a New Glenn first stage was recovered."
       },
       {
+        "date": "April 19, 2026",
+        "heading": "First reused booster — but the payload is lost",
+        "body": "New Glenn's third flight reused the booster from NG-2, the first time a New Glenn first stage had flown twice, and landed it on Jacklyn again. The upper stage, though, left AST SpaceMobile's BlueBird 7 satellite in the wrong orbit and it was declared lost. The FAA grounded the rocket until late May."
+      },
+      {
         "date": "May 28, 2026",
         "heading": "Static-fire explosion",
-        "body": "During a static-fire test at Launch Complex 36, a New Glenn first stage and its upper stage exploded, destroying the vehicle and damaging the pad; no payload was aboard. Blue Origin has not announced a root cause. Jeff Bezos has said the company expects to fly again in December 2026."
+        "body": "During a static-fire test at Launch Complex 36, a New Glenn first stage and its upper stage exploded, destroying the vehicle and badly damaging the company's only New Glenn pad; no payload was aboard. In August, CEO Dave Limp said the failure began at the main oxygen valve on one of the seven BE-4 engines, and that a small modification to the valve would be retrofitted to existing engines — including the BE-4s that power ULA's Vulcan."
+      },
+      {
+        "date": "November 5, 2026",
+        "heading": "Return to flight slips to January 2027",
+        "body": "Blue Origin had aimed to fly again before the end of 2026. Limp told staff the pad rebuild was slowed by summer weather and the return to flight moved to January 2027. The same week the company unveiled upgrades for later rockets: a third stage (GS3) for high-energy orbits and Northstar, a more powerful successor to the BE-4."
       }
     ],
     "firsts": {
@@ -11394,7 +11404,8 @@
       "items": [
         "New Glenn's development ran years behind Blue Origin's original schedule before its 2025 debut.",
         "The booster from the first launch was lost during its landing attempt on the droneship Jacklyn, though the primary orbital mission was unaffected.",
-        "A May 28, 2026 static-fire explosion at Launch Complex 36 destroyed a booster and upper stage and damaged the pad, grounding the rocket; Blue Origin is targeting a return to flight around December 2026, with the cause still under investigation."
+        "Its third flight (April 2026) landed its reused booster but lost its payload when the upper stage underperformed.",
+        "A May 28, 2026 static-fire explosion at Launch Complex 36, traced to a BE-4 main oxygen valve, destroyed a booster and upper stage and damaged the pad. The return to flight has slipped from late 2026 to January 2027."
       ]
     },
     "legacy": {
@@ -11430,10 +11441,25 @@
         "label": "First booster landing",
         "value": "November 13, 2025",
         "note": "NG-2 mission, on droneship Jacklyn"
+      },
+      {
+        "label": "Flights",
+        "value": "3",
+        "note": "NG-3 (Apr 2026) lost its payload"
       }
     ],
     "launches": [
       "New Glenn |"
+    ],
+    "links": [
+      {
+        "label": "Spaceflight Now: engine valve behind the explosion",
+        "url": "https://spaceflightnow.com/2026/08/06/blue-origin-identifies-engine-issue-behind-new-glenn-explosion/"
+      },
+      {
+        "label": "The Next Web: return to flight delayed to January",
+        "url": "https://thenextweb.com/news/blue-origin-new-glenn-return-to-flight-delayed-january"
+      }
     ]
   },
   {
