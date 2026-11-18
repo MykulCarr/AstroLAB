@@ -5347,6 +5347,11 @@
         "date": "2019",
         "heading": "Deeper still",
         "body": "It flew past Arrokoth, a pristine 'contact binary' — the most distant object ever explored up close."
+      },
+      {
+        "date": "June 2026",
+        "heading": "Waking from a year's sleep",
+        "body": "After 321 days in hibernation, its longest ever, New Horizons woke in good health about 9.5 billion km from Earth and began sending home data gathered in the Kuiper Belt, including ultraviolet measurements of hydrogen in the outer heliosphere."
       }
     ],
     "firsts": {
@@ -5384,6 +5389,10 @@
         "label": "Mission site",
         "url": "https://science.nasa.gov/mission/new-horizons/",
         "note": "NASA New Horizons"
+      },
+      {
+        "label": "NASA: New Horizons wakes from hibernation (Jul 2026)",
+        "url": "https://science.nasa.gov/missions/new-horizons/nasas-new-horizons-spacecraft-wakes-from-hibernation-in-good-health/"
       }
     ],
     "journey": {
@@ -5620,6 +5629,11 @@
       {
         "heading": "Revisiting Apollo",
         "body": "LROC's narrow angle cameras photographed all six Apollo landing sites clearly enough to pick out the abandoned descent stages, science instruments, and the faint trails worn into the dust by the astronauts' boots."
+      },
+      {
+        "date": "September 2026",
+        "heading": "A once-in-a-century crater",
+        "body": "Comparing before-and-after images, the LRO team found McGetchin, a fresh crater about 222 m wide and 43 m deep on the Moon's eastern edge, blasted out by an impact sometime between April 11 and May 22, 2024. Strikes that large are thought to happen about once a century. Seventeen years in, LRO is still working; NASA plans to buy a commercial orbiter to eventually take over its role."
       }
     ],
     "firsts": {
@@ -5672,6 +5686,10 @@
         "label": "LRO mission overview",
         "url": "https://science.nasa.gov/mission/lro/",
         "note": "NASA Science"
+      },
+      {
+        "label": "NASA: LRO spots a once-in-century crater (Sep 2026)",
+        "url": "https://science.nasa.gov/solar-system/moon/nasas-moon-orbiter-spots-new-once-in-century-moon-crater/"
       }
     ],
     "journey": {
@@ -6422,6 +6440,11 @@
       {
         "heading": "Extended mission",
         "body": "With its primary survey complete, TESS has been extended multiple times, revisiting parts of the sky to catch longer-period planets and building a growing catalogue of TESS Objects of Interest (TOIs) for follow-up by ground and space telescopes."
+      },
+      {
+        "date": "2026",
+        "heading": "Still finding new kinds of worlds",
+        "body": "In its sixth year of extended operations, TESS released its most complete view of the sky yet (May 2026) and turned up two “super-puff” giants, Jupiter-sized planets with roughly the density of cotton candy — the puffiest yet found (June 2026)."
       }
     ],
     "firsts": {
@@ -6473,6 +6496,10 @@
         "label": "NASA TESS mission page",
         "url": "https://science.nasa.gov/mission/tess/",
         "note": "Official NASA science mission overview"
+      },
+      {
+        "label": "NASA: TESS finds the puffiest planets (Jun 2026)",
+        "url": "https://science.nasa.gov/missions/tess/nasas-tess-mission-reveals-the-puffiest-planets-ever-found/"
       }
     ]
   },
@@ -6509,6 +6536,11 @@
         "date": "Dec 24, 2024",
         "heading": "Closest approach yet",
         "body": "On Christmas Eve 2024 the probe passed within about 6.1 million kilometers of the Sun's visible surface, its closest approach to date, reaching roughly 690,000 kilometers an hour in the process."
+      },
+      {
+        "date": "2026",
+        "heading": "Extended into 2029",
+        "body": "Its primary mission complete, Parker keeps diving past the Sun on the same record-close orbit — its 28th and 29th close passes came on June 8 and September 4, 2026. NASA's 2026 heliophysics review extended the mission into 2029."
       }
     ],
     "firsts": {
@@ -6566,6 +6598,10 @@
         "label": "JHU Applied Physics Laboratory",
         "url": "https://parkersolarprobe.jhuapl.edu/",
         "note": "Mission operations site"
+      },
+      {
+        "label": "NASA Parker blog: extended into 2029 (Sep 2026)",
+        "url": "https://science.nasa.gov/blogs/parker-solar-probe/2026/09/10/after-latest-swing-past-sun-nasas-parker-solar-probe-checks-in/"
       }
     ],
     "journey": {
