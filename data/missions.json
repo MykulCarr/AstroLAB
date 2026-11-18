@@ -4924,6 +4924,11 @@
         "date": "2010 – present",
         "heading": "Record-setting relay",
         "body": "In December 2010 Odyssey passed Mars Global Surveyor to become the longest-operating spacecraft ever at Mars, a record it still holds. It continues to relay communications for surface missions including Curiosity and Perseverance."
+      },
+      {
+        "date": "2026",
+        "heading": "A quarter-century at Mars",
+        "body": "Odyssey marked 25 years since launch in April 2026 and 25 years in Mars orbit that October, with more than 100,000 orbits and over a million THEMIS infrared images behind it. It is still at work, relaying data for the rovers and studying clouds, fog and frost. Its fuel, once feared nearly gone, turned out to be under-counted: a 2023 review found heaters had been making the tanks look emptier than they were."
       }
     ],
     "firsts": {
@@ -4973,6 +4978,14 @@
       {
         "label": "NASA — 2001 Mars Odyssey",
         "url": "https://mars.nasa.gov/odyssey/"
+      },
+      {
+        "label": "NASA: Odyssey celebrates 25 years",
+        "url": "https://science.nasa.gov/mission/odyssey/odyssey-celebrates-25-years/"
+      },
+      {
+        "label": "NASA: the fuel-gauge puzzle (2023)",
+        "url": "https://www.nasa.gov/missions/odyssey/engineers-keep-an-eye-on-fuel-supply-of-nasas-oldest-mars-orbiter/"
       }
     ],
     "journey": {
