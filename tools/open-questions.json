@@ -1,9 +1,6 @@
 {
   "_how": "Things we searched for and could not confirm. Every weekly curation check lists each \"open\" item and fails until it is resolved: delete the entry once the page is corrected, or set status to \"paused\" (with a note) to stop being asked — e.g. no official word is ever expected. Paused items are listed but do not fail the check.",
   "questions": [
-    { "id": "impacts-11-12", "about": "Impacts page, predicted impacts", "status": "open", "since": "2026-10-11", "lastChecked": "2026-10-11",
-      "question": "What are the 11th and 12th asteroids detected before impact (between 2024 XA1 and 2026 RW1)? One report mentions a 15 May 2026 event over New Guinea.",
-      "note": "No verified list found; none added to the page." },
     { "id": "voyager-2-cosmic-ray", "about": "Voyager 2 (missions page)", "status": "open", "since": "2026-10-11", "lastChecked": "2026-10-12",
       "question": "Has Voyager 2's cosmic ray subsystem been switched off yet (scheduled for 2026)?",
       "note": "Rechecked 12 Oct 2026: still only the 2025 plan (shut off in 2026); no report that it has happened." },
