@@ -36,6 +36,7 @@ object.
 | `stats[]` | | `{ label, value, note? }` — "by the numbers" |
 | `crew[]` | | `{ name, role }` |
 | `links[]` | | `{ label, url, note? }` — **verify these resolve**; see `tools/merge-missions.js` |
+| `checked` | | `{ date: "YYYY-MM-DD", source, url?, changed? }` — when the entry was last verified and against what; renders a “✓ Checked … · source” line at the foot of the card. `changed: true` (the check edited the content) also shows an “Updated” chip in the header for 30 days. Set it on every curation edit |
 | `replay` | | flight-replay data for a Moon mission: `profile`, optional `parking`/`loops`/`end`, and `events` `[{h, at, label, detail?, lm?}]` — see the header of `assets/mission-replay.js` |
 | `journey` | | journey-map events for a tracked probe: `{events: [{date, label, detail?}], next?: {when, label}}` — the probe must also be listed in `functions/lib/horizons.js` |
 | `launches` | | substrings matched against Launch Library names (`"Vehicle \| Mission"`, case-insensitive) — opts the card into the live launch tracker, e.g. `["Starship \|"]` |

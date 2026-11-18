@@ -250,7 +250,13 @@
     ],
     "launches": [
       "| Artemis III"
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/missions/artemis/nasa-shares-plans-to-accelerate-artemis-return-to-moon/",
+      "changed": true
+    }
   },
   {
     "id": "explorer-1",
@@ -3919,6 +3925,12 @@
           "detail": "the second probe to cross the heliopause"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/mission/voyager/instruments/",
+      "changed": true
     }
   },
   {
@@ -4056,6 +4068,12 @@
           "detail": "crosses the heliopause, the edge of the Sun's bubble"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/mission/voyager/instruments/",
+      "changed": true
     }
   },
   {
@@ -4559,7 +4577,13 @@
         "label": "Planetary Society: FY2026 budget as enacted",
         "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA via The Register",
+      "url": "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622",
+      "changed": true
+    }
   },
   {
     "id": "mars-pathfinder",
@@ -4749,7 +4773,13 @@
         "label": "Planetary Society: FY2026 budget as enacted",
         "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "The Planetary Society",
+      "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget",
+      "changed": true
+    }
   },
   {
     "id": "stardust",
@@ -5028,6 +5058,12 @@
           "label": "Enters Mars orbit"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/mission/odyssey/odyssey-celebrates-25-years/",
+      "changed": true
     }
   },
   {
@@ -5324,6 +5360,12 @@
           "label": "Enters Mars orbit"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/photojournal/nasas-hirise-captures-perseverance-marking-a-milestone-on-mars/",
+      "changed": true
     }
   },
   {
@@ -5422,6 +5464,12 @@
           "detail": "the most distant object ever explored up close"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/missions/new-horizons/nasas-new-horizons-spacecraft-wakes-from-hibernation-in-good-health/",
+      "changed": true
     }
   },
   {
@@ -5709,6 +5757,12 @@
           "detail": "from here it travels round the Sun with the Earth and Moon"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/solar-system/moon/nasas-moon-orbiter-spots-new-once-in-century-moon-crater/",
+      "changed": true
     }
   },
   {
@@ -6143,7 +6197,13 @@
         "label": "NASA: Juno’s Thebe close-up (May 2026)",
         "url": "https://science.nasa.gov/photojournal/nasas-juno-misson-captures-jupiter-moon-thebe/"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/photojournal/nasas-juno-misson-captures-jupiter-moon-thebe/",
+      "changed": true
+    }
   },
   {
     "id": "curiosity",
@@ -6221,6 +6281,12 @@
           "detail": "by sky crane; from here its path is Mars's own"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA Curiosity blog",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5072-5076-the-return-of-the-polygons/",
+      "changed": false
     }
   },
   {
@@ -6510,7 +6576,13 @@
         "label": "NASA: TESS finds the puffiest planets (Jun 2026)",
         "url": "https://science.nasa.gov/missions/tess/nasas-tess-mission-reveals-the-puffiest-planets-ever-found/"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/missions/tess/nasas-tess-mission-reveals-the-puffiest-planets-ever-found/",
+      "changed": true
+    }
   },
   {
     "id": "parker",
@@ -6636,6 +6708,12 @@
           "detail": "about 6.1 million km from the surface at roughly 690,000 km/h"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/blogs/parker-solar-probe/2026/09/10/after-latest-swing-past-sun-nasas-parker-solar-probe-checks-in/",
+      "changed": true
     }
   },
   {
@@ -6820,6 +6898,12 @@
           "detail": "the first powered flight on another world"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "SpacePolicyOnline",
+      "url": "https://spacepolicyonline.com/news/nasa-looking-for-new-ways-to-return-perseverance-samples-from-mars/",
+      "changed": true
     }
   },
   {
@@ -6934,6 +7018,12 @@
         "when": "August 2027",
         "label": "First Trojan asteroid, Eurybates"
       }
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/blogs/lucy/2026/10/28/nasas-lucy-reaches-trojan-asteroid-region-5-years-after-launch/",
+      "changed": true
     }
   },
   {
@@ -7362,6 +7452,12 @@
         "when": "2029",
         "label": "Arrives at the asteroid Psyche"
       }
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/photojournal/nasas-psyche-mission-images-details-of-martian-surface-during-flyby/",
+      "changed": true
     }
   },
   {
@@ -7460,6 +7556,12 @@
         "when": "3 December 2026",
         "label": "Earth flyby, then Jupiter in April 2030"
       }
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "Wikipedia (NASA schedule)",
+      "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
+      "changed": true
     }
   },
   {
@@ -8772,6 +8874,12 @@
           "detail": "the same day its Beagle 2 lander was lost"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "ESA",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_s_oddest_cloud_may_be_even_odder_than_we_thought",
+      "changed": false
     }
   },
   {
@@ -9556,6 +9664,12 @@
         "when": "21 November 2026",
         "label": "Mercury orbit insertion"
       }
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "ESA",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+      "changed": true
     }
   },
   {
@@ -10529,6 +10643,12 @@
         "when": "January 2029",
         "label": "Last Earth flyby, then Jupiter in 2031"
       }
+    },
+    "checked": {
+      "date": "2026-11-18",
+      "source": "ESA",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Successful_Earth_flyby_improves_Juice_s_course_to_Jupiter",
+      "changed": true
     }
   },
   {
@@ -11516,7 +11636,13 @@
     ],
     "launches": [
       "Starship |"
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "SpacePolicyOnline",
+      "url": "https://spacepolicyonline.com/news/spacex-catches-a-starship/",
+      "changed": true
+    }
   },
   {
     "id": "new-glenn",
@@ -11632,7 +11758,13 @@
         "label": "The Next Web: return to flight delayed to January",
         "url": "https://thenextweb.com/news/blue-origin-new-glenn-return-to-flight-delayed-january"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "Spaceflight Now",
+      "url": "https://spaceflightnow.com/2026/11/05/blue-origin-reveals-new-kick-stage-engines-for-its-new-glenn-rockets/",
+      "changed": true
+    }
   },
   {
     "id": "starliner-cft",
