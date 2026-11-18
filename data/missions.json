@@ -5940,10 +5940,10 @@
     "group": "nasa",
     "operator": "NASA / JPL",
     "crewed": false,
-    "when": "Aug 2011 – 2025 (status unconfirmed)",
+    "when": "Aug 2011 – present",
     "status": {
-      "label": "UNCONFIRMED",
-      "cls": "profile"
+      "label": "ACTIVE",
+      "cls": "active-mission"
     },
     "tagline": "Polar orbiter peering beneath Jupiter's clouds",
     "significance": "Juno is NASA's mission to look beneath Jupiter's dense cloud tops and map what lies inside the solar system's largest planet: its core, its deep atmosphere, and its enormous magnetic field. Flying a highly elliptical polar orbit that dips inside the planet's radiation belts on every pass, it produced the first detailed picture of Jupiter's interior and reshaped ideas about how gas giants form. The mission is part of NASA's New Frontiers program and takes its name from the Roman goddess who could see through the clouds her husband Jupiter drew around himself to hide his mischief.",
@@ -5968,8 +5968,13 @@
       },
       {
         "date": "September 30, 2025",
-        "heading": "Extended mission ends — status unconfirmed",
-        "body": "NASA's extension of Juno ran through September 30, 2025, or until the spacecraft's end of life. That date coincided with a U.S. government shutdown, and the White House's 2026 budget request proposed ending the mission. NASA has not publicly said whether Juno is still operating, has been powered down, or is being deorbited, and reports conflict. As of October 2026 we could find no official statement, so this page cannot tell you its current state."
+        "heading": "Past its end date, still flying",
+        "body": "NASA’s extension of Juno ran through September 30, 2025. That date coincided with a U.S. government shutdown, and the White House’s 2026 budget request proposed ending the mission, so for months there was no word on whether it was still running. It was: Juno kept making close passes of Jupiter and its moons through 2026. We have not found a NASA announcement of a formal new extension."
+      },
+      {
+        "date": "May 1, 2026",
+        "heading": "Close pass of Thebe",
+        "body": "Juno passed about 5,000 kilometers from Thebe, the second largest of Jupiter’s small inner moons, and imaged it with its navigation star camera at roughly 3 kilometers per pixel. Thebe sits at the outer edge of Jupiter’s faint rings and is thought to feed one of them with dust."
       }
     ],
     "firsts": {
@@ -6025,14 +6030,18 @@
       },
       {
         "label": "Current status",
-        "value": "Unconfirmed",
-        "note": "no official NASA statement found since the extension ended, Sep 30, 2025"
+        "value": "Operating",
+        "note": "NASA released its May 1, 2026 Thebe close-up and July 2026 Io results; no formal extension announced that we have found"
       }
     ],
     "links": [
       {
         "label": "NASA: Juno mission overview",
         "url": "https://science.nasa.gov/mission/juno/"
+      },
+      {
+        "label": "NASA: Juno’s Thebe close-up (May 2026)",
+        "url": "https://science.nasa.gov/photojournal/nasas-juno-misson-captures-jupiter-moon-thebe/"
       }
     ]
   },
