@@ -4477,6 +4477,16 @@
         "date": "2009",
         "heading": "Five servicing missions",
         "body": "A succession of Shuttle crews upgraded Hubble's instruments and kept it alive — the only space telescope ever serviced by astronauts."
+      },
+      {
+        "date": "June 2024",
+        "heading": "Down to one gyroscope",
+        "body": "After a gyroscope kept faulting, NASA switched Hubble to point using just one of its remaining gyros, keeping another in reserve. It costs some observing efficiency — the telescope takes longer to slew between targets and can no longer track solar-system objects closer than Mars — but stretches how long Hubble can keep working."
+      },
+      {
+        "date": "October 2026",
+        "heading": "Reboost, service or deorbit?",
+        "body": "With no engines of its own, Hubble is slowly sinking: NASA puts the odds of reentry at about 50% by the end of 2033. In late October 2026 it asked industry for ideas — raising the telescope to at least 600 km, servicing it, or grappling it for a controlled reentry. It is a request for information, not a commitment. Congress funded Hubble at $98.3 million for fiscal 2026, above the White House's $85 million request."
       }
     ],
     "firsts": {
@@ -4492,7 +4502,9 @@
       "items": [
         "A spherical-aberration flaw in the primary mirror blurred its first images",
         "Required corrective optics installed by spacewalkers on the 1993 servicing mission",
-        "Kept operational across five Shuttle servicing missions through 2009"
+        "Kept operational across five Shuttle servicing missions through 2009",
+        "Its orbit is decaying and it has no propulsion, so without a reboost it will eventually reenter uncontrolled.",
+        "Budget requests since 2025 have proposed deep cuts to its operations; Congress has so far restored most of the money."
       ]
     },
     "legacy": {
@@ -4529,6 +4541,14 @@
         "label": "Hubble site",
         "url": "https://science.nasa.gov/mission/hubble/",
         "note": "NASA Hubble"
+      },
+      {
+        "label": "The Register: NASA ponders servicing or deorbit (Oct 2026)",
+        "url": "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622"
+      },
+      {
+        "label": "Planetary Society: FY2026 budget as enacted",
+        "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget"
       }
     ]
   },
@@ -4674,7 +4694,7 @@
       "heading": "Threats along the way",
       "items": [
         "Reaching its working orbit depended on a precise two-stage rocket firing, first an Inertial Upper Stage booster and then Chandra's own engine; a failure at either step would have stranded the telescope in a useless orbit, but both firings went as planned.",
-        "NASA's proposed 2025 budget would have cut Chandra's funding so deeply that mission managers warned it could no longer keep operating; sustained pushback from astronomers and members of Congress won the observatory a funding reprieve, though its long-term future remains uncertain."
+        "NASA's proposed 2025 budget would have cut Chandra so deeply that managers warned it could not keep operating, and the White House's 2026 request proposed cancelling it outright. Congress kept it flying both times — $63 million for fiscal 2026 — but the 2027 request again leaves it out, and that budget is still being decided."
       ]
     },
     "legacy": {
@@ -4715,6 +4735,10 @@
       {
         "label": "Chandra X-ray Observatory — NASA Science",
         "url": "https://www.nasa.gov/mission/chandra-x-ray-observatory/"
+      },
+      {
+        "label": "Planetary Society: FY2026 budget as enacted",
+        "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget"
       }
     ]
   },
