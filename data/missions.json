@@ -5244,6 +5244,11 @@
       {
         "heading": "Still on duty",
         "body": "MRO continues to relay data from active Mars surface missions and to extend its long term record of the planet's changing surface, making it one of the longest serving spacecraft ever to operate at Mars."
+      },
+      {
+        "date": "2026",
+        "heading": "Twenty years at Mars",
+        "body": "On March 10, 2026, exactly 20 years after it entered orbit, MRO's HiRISE camera imaged the layered terrain near Mars's south pole. That June it picked out Perseverance as a speck at the end of its own tracks, a day before the rover passed a marathon's distance driven."
       }
     ],
     "firsts": {
@@ -5263,7 +5268,7 @@
     "legacy": {
       "heading": "Legacy",
       "items": [
-        "Its HiRISE image archive is a working atlas of Mars still used to plan landing sites for later missions, including elements of the planned Mars Sample Return effort.",
+        "Its HiRISE image archive is a working atlas of Mars still used to plan landing sites for later missions, including studies for a future return of Perseverance's samples.",
         "It changed how missions to Mars communicate, relaying most of the data sent home by NASA's rovers and landers rather than requiring each one to talk to Earth directly."
       ]
     },
@@ -5297,6 +5302,10 @@
         "label": "NASA MRO mission page",
         "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/",
         "note": "Overview, instruments, and latest science news"
+      },
+      {
+        "label": "NASA: HiRISE spots Perseverance (June 2026)",
+        "url": "https://science.nasa.gov/photojournal/nasas-hirise-captures-perseverance-marking-a-milestone-on-mars/"
       }
     ],
     "journey": {
@@ -6709,7 +6718,7 @@
       },
       {
         "heading": "Caching the future",
-        "body": "The rover is drilling and sealing rock cores, building a depot of samples a later mission aims to bring home."
+        "body": "The rover is drilling and sealing rock cores, building a collection of samples meant to come back to Earth one day. NASA cancelled the original Mars Sample Return plan over its cost (estimates had reached $11 billion), and in January 2027 a NASA team begins a year-long study of new ways to bring them home."
       }
     ],
     "firsts": {
@@ -6722,7 +6731,7 @@
     "legacy": {
       "items": [
         "Ingenuity flew dozens of times, far beyond its planned five",
-        "Building the sample cache central to Mars Sample Return"
+        "Building the sample cache for a future return to Earth"
       ]
     },
     "stats": [
@@ -6747,6 +6756,10 @@
         "label": "Mission site",
         "url": "https://science.nasa.gov/mission/mars-2020-perseverance/",
         "note": "NASA Perseverance"
+      },
+      {
+        "label": "SpacePolicyOnline: new ways to return the samples (Nov 2026)",
+        "url": "https://spacepolicyonline.com/news/nasa-looking-for-new-ways-to-return-perseverance-samples-from-mars/"
       }
     ],
     "journey": {
