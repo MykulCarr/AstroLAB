@@ -6813,6 +6813,11 @@
         "body": "A second main-belt flyby target, asteroid Donaldjohanson, is named for the paleoanthropologist who discovered the Lucy fossil. The close pass served as a dress rehearsal for the spacecraft's instruments ahead of the main event: the Trojan encounters."
       },
       {
+        "date": "October 2026",
+        "heading": "First into the Trojan swarm",
+        "body": "Five years after launch and more than 3.5 billion km travelled, Lucy became the first spacecraft to enter the region of the Jupiter Trojans. In August it had begun pointing its cameras at its future targets; the first, Eurybates and its small moon Queta, is due in August 2027."
+      },
+      {
         "date": "2027–2033",
         "heading": "Trojans still to come",
         "body": "Lucy is now heading toward its primary targets, the Jupiter Trojans, with flybys of Eurybates and Polymele planned for 2027, Leucus and Orus in 2028, and a finale at the binary pair Patroclus and Menoetius in 2033."
@@ -6852,6 +6857,10 @@
         "label": "NASA: Lucy mission overview",
         "url": "https://science.nasa.gov/mission/lucy/",
         "note": "Official mission page"
+      },
+      {
+        "label": "NASA Lucy blog: reaching the Trojan region",
+        "url": "https://science.nasa.gov/blogs/lucy/2026/10/28/nasas-lucy-reaches-trojan-asteroid-region-5-years-after-launch/"
       }
     ],
     "journey": {
@@ -7235,6 +7244,11 @@
       {
         "heading": "A long, quiet cruise",
         "body": "Powered by solar-electric ion thrusters, Psyche is spiraling outward on a low-thrust trajectory that includes a Mars gravity-assist flyby in 2026 to bend its path toward the asteroid belt. Arrival at 16 Psyche is planned for 2029, when the spacecraft will settle into a series of closer and closer orbits to map the asteroid's shape, composition, and magnetic field."
+      },
+      {
+        "date": "May 15, 2026",
+        "heading": "Slingshot past Mars",
+        "body": "Psyche swung past Mars for its gravity assist, imaging the planet's growing crescent on approach and its surface with the multispectral imager — a working test of the instruments it will turn on the asteroid in 2029."
       }
     ],
     "firsts": {
@@ -7285,6 +7299,10 @@
         "label": "NASA Psyche mission",
         "url": "https://science.nasa.gov/mission/psyche/",
         "note": "official NASA mission page"
+      },
+      {
+        "label": "NASA: Psyche images Mars during flyby",
+        "url": "https://science.nasa.gov/photojournal/nasas-psyche-mission-images-details-of-martian-surface-during-flyby/"
       }
     ],
     "journey": {
@@ -7324,6 +7342,11 @@
       {
         "heading": "A long, looping journey",
         "body": "Rather than fly straight to Jupiter, the spacecraft uses gravity-assist flybys of Mars in 2025 and Earth in 2026 to build up speed, covering roughly 2.9 billion kilometres (1.8 billion miles) before reaching Jupiter in April 2030."
+      },
+      {
+        "date": "planned December 3, 2026",
+        "heading": "One last look at home",
+        "body": "After a Mars gravity assist in March 2025, Clipper swings past Earth in early December 2026 for the final boost toward Jupiter, arriving in April 2030. The pass doubles as the one chance to calibrate its magnetometer against a well-known magnetic field — Earth's."
       },
       {
         "heading": "Dozens of close passes",
@@ -9386,9 +9409,14 @@
         "body": "In April 2024 an electrical glitch cut the power available to the transfer module's ion thrusters. Mission engineers worked out a revised, lower-thrust trajectory that kept BepiColombo on course but pushed the planned Mercury orbit insertion back from late 2025 to November 2026."
       },
       {
-        "date": "planned November 2026",
-        "heading": "Arrival and orbit split",
-        "body": "Once captured by Mercury's gravity, the transfer module will separate and burn up, and the two orbiters will settle into their own polar orbits to begin parallel studies of the planet's surface, composition, and magnetosphere."
+        "date": "September 3, 2026",
+        "heading": "Transfer module let go",
+        "body": "Still more than three million kilometres from Mercury, the ion-driven transfer module that had carried the stack for eight years separated as planned, starting a months-long arrival sequence. From here the main orbiter's own chemical thrusters do the steering."
+      },
+      {
+        "date": "planned November 21, 2026",
+        "heading": "Into Mercury orbit",
+        "body": "The two-orbiter stack is due to be captured into Mercury orbit on 21 November. ESA's Mercury Planetary Orbiter and Japan's Mio are then to separate on 9–10 December, each settling into its own polar orbit, with science operations expected to begin in April 2027."
       }
     ],
     "firsts": {
@@ -9433,6 +9461,10 @@
         "label": "ESA — BepiColombo mission",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo",
         "note": "Official ESA mission page"
+      },
+      {
+        "label": "ESA: latest updates on the arrival",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
       }
     ],
     "journey": {
@@ -10363,6 +10395,11 @@
         "body": "Because no rocket can send a probe this heavy straight to Jupiter, JUICE is using a chain of gravity-assist flybys past the Moon, Earth, and Venus to build up speed, including the first-ever lunar-Earth double gravity assist in August 2024."
       },
       {
+        "date": "September 28, 2026",
+        "heading": "Back past Earth",
+        "body": "JUICE skimmed the outer edge of Earth's atmosphere for its next-to-last gravity assist, bending its course toward Jupiter while using almost no fuel. Along the way it photographed the Moon's limb to rehearse the optical navigation it will need for close passes of Jupiter's icy moons."
+      },
+      {
         "date": "July 2031 (planned)",
         "heading": "Arrival at Jupiter",
         "body": "JUICE is due to reach the Jupiter system in mid-2031, then spend several years making repeated flybys of Callisto and Europa before finally braking into orbit around Ganymede around the end of 2034, the mission's ultimate destination."
@@ -10420,6 +10457,10 @@
       {
         "label": "ESA — JUICE mission",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice"
+      },
+      {
+        "label": "ESA: Earth flyby improves JUICE's course",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Successful_Earth_flyby_improves_Juice_s_course_to_Jupiter"
       }
     ],
     "journey": {
