@@ -3822,6 +3822,11 @@
         "date": "November 5, 2018",
         "heading": "Into interstellar space",
         "body": "Voyager 2 crossed the heliopause, the boundary where the solar wind gives way to interstellar gas, becoming only the second human-made object after Voyager 1 to leave the Sun's bubble of influence. It continues to send back data on the interstellar environment as part of the ongoing Voyager Interstellar Mission."
+      },
+      {
+        "date": "2024–2026",
+        "heading": "Powering down, one instrument at a time",
+        "body": "To stretch its fading power supply, NASA switched off Voyager 2's plasma science instrument on September 26, 2024 and its low-energy charged particle instrument on March 24, 2025. The cosmic ray instrument is scheduled to follow in 2026; NASA's status page (last updated April 2026) still lists it as on."
       }
     ],
     "firsts": {
@@ -3872,6 +3877,10 @@
         "label": "NASA Voyager mission site",
         "url": "https://voyager.jpl.nasa.gov/",
         "note": "Official JPL mission site with real-time spacecraft status"
+      },
+      {
+        "label": "NASA: Voyager instrument status",
+        "url": "https://science.nasa.gov/mission/voyager/instruments/"
       }
     ],
     "journey": {
@@ -3938,6 +3947,16 @@
         "date": "2012",
         "heading": "Into interstellar space",
         "body": "Voyager 1 crossed the heliopause, the boundary where the Sun's bubble of solar wind gives way to the interstellar medium — the first spacecraft ever to do so."
+      },
+      {
+        "date": "2025–2026",
+        "heading": "Trading instruments for time",
+        "body": "With its plutonium power supply fading by about 4 watts a year, the team switched off Voyager 1's cosmic ray instrument on February 25, 2025 and its low-energy charged particle instrument on April 17, 2026. The magnetometer and plasma wave instrument are still running."
+      },
+      {
+        "date": "November 18, 2026",
+        "heading": "One light-day from Earth",
+        "body": "At 10:16 UTC, Voyager 1 became the first human-made object one light-day from Earth — about 25.9 billion km, so far that a command sent from the ground takes a full 24 hours to arrive, and an answer another 24 to come back."
       }
     ],
     "firsts": {
@@ -3966,8 +3985,8 @@
     "stats": [
       {
         "label": "Distance",
-        "value": "24+ billion km",
-        "note": "And climbing every second"
+        "value": "25.9+ billion km",
+        "note": "One light-day, passed Nov 18, 2026"
       },
       {
         "label": "Launched",
@@ -3981,8 +4000,8 @@
       },
       {
         "label": "Signal delay",
-        "value": "~22 h",
-        "note": "One-way, light-speed"
+        "value": "24+ h",
+        "note": "One-way, light-speed, and growing"
       }
     ],
     "links": [
@@ -3990,6 +4009,14 @@
         "label": "Mission status",
         "url": "https://voyager.jpl.nasa.gov/mission/status/",
         "note": "JPL live Voyager status"
+      },
+      {
+        "label": "NASA: Voyager instrument status",
+        "url": "https://science.nasa.gov/mission/voyager/instruments/"
+      },
+      {
+        "label": "Spaceflight Now: one light-day from Earth",
+        "url": "https://spaceflightnow.com/2026/11/18/nasas-voyager-1-is-one-light-day-from-earth/"
       }
     ],
     "journey": {
