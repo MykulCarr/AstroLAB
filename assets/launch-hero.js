@@ -51,39 +51,29 @@
     el.classList.toggle("soon", l.t - Date.now() < 864e5);
   }
 
-  /* Seven days from today, local time. Tap a day to list its launches underneath. */
+  /* Seven days from today, local time, as agenda rows: one slim row per day that has
+     launches, each launch a chip (time + mission) that jumps to its card. Empty days
+     fold into one line, so the strip is only as tall as the week is busy. */
   function renderWeek(rows) {
     const start = new Date(); start.setHours(0, 0, 0, 0);
     const days = Array.from({ length: 7 }, (_, i) => {
       const d0 = new Date(start); d0.setDate(d0.getDate() + i);
       const d1 = new Date(d0); d1.setDate(d1.getDate() + 1);
-      return { d0, items: rows.filter((l) => l.t >= Math.max(d0, Date.now() - 36e5) && l.t < d1) };
+      return { i, d0, items: rows.filter((l) => l.t >= Math.max(d0, Date.now() - 36e5) && l.t < d1) };
     });
+    // Built by hand: en-US formats {weekday, day} as "20 Fri".
+    const label = (d) => (d.i === 0 ? "Today" : `${d.d0.toLocaleDateString(undefined, { weekday: "short" })} ${d.d0.getDate()}`);
     const total = days.reduce((n, d) => n + d.items.length, 0);
-    let pick = days.findIndex((d) => d.items.length);
-    const draw = () => {
-      week.innerHTML = `
-        <div class="lw-head"><h2>This week</h2><span class="meta">${total} launch${total === 1 ? "" : "es"} in the next 7 days</span></div>
-        <div class="lw-days" role="tablist" aria-label="Launches by day">
-          ${days.map((d, i) => `<button type="button" role="tab" class="lw-day${i === pick ? " active" : ""}${d.items.length ? "" : " empty"}" data-i="${i}" aria-selected="${i === pick}">
-            <span class="lw-dow">${i === 0 ? "Today" : d.d0.toLocaleDateString(undefined, { weekday: "short" })}</span>
-            <span class="lw-date">${d.d0.getDate()}</span>
-            <span class="lw-dots" aria-label="${d.items.length} launches">${"<i></i>".repeat(Math.min(d.items.length, 4))}${d.items.length > 4 ? `<b>+${d.items.length - 4}</b>` : ""}</span>
-          </button>`).join("")}
-        </div>
-        <div class="lw-list">${pick < 0 ? `<div class="lw-none">No launches scheduled this week.</div>`
-          : days[pick].items.map((l) => { const { rocket, mission } = split(l.name); return `
-            <button type="button" class="lw-item" data-reveal="${esc(l.id)}">
-              <span class="lw-time">${esc(timeOf(l.t))}</span>
-              <span class="lw-name"><b>${esc(mission)}</b><small>${esc(rocket)}${l.provider ? " · " + esc(l.provider) : ""}</small></span>
-              <span class="pill ${tone(l.status)}">${esc(l.status || "—")}</span>
-            </button>`; }).join("") || `<div class="lw-none">Nothing on this day.</div>`}</div>`;
-    };
-    draw();
-    week.addEventListener("click", (e) => {
-      const day = e.target.closest(".lw-day");
-      if (day) { pick = Number(day.dataset.i); draw(); }
-    });
+    const busy = days.filter((d) => d.items.length), quiet = days.filter((d) => !d.items.length);
+    // A TBD/TBC time is a placeholder, so show the status instead of a precise-looking clock.
+    const chip = (l) => { const { rocket, mission } = split(l.name); const firm = l.status === "GO" || l.status === "IN FLIGHT";
+      return `<button type="button" class="lw-chip ${tone(l.status)}" data-reveal="${esc(l.id)}" title="${esc(`${mission} · ${rocket}${l.provider ? " · " + l.provider : ""} · ${l.status}`)}">
+        <span class="lw-t">${esc(firm ? timeOf(l.t) : l.status)}</span><span class="lw-m">${esc(mission)}</span></button>`; };
+    week.innerHTML = `
+      <div class="lw-head"><h2>This week</h2><span class="meta">${total} launch${total === 1 ? "" : "es"} in the next 7 days</span></div>
+      ${busy.map((d) => `<div class="lw-row"><span class="lw-day">${esc(label(d))}</span><div class="lw-chips">${d.items.map(chip).join("")}</div></div>`).join("")
+        || `<div class="lw-none">No launches scheduled this week.</div>`}
+      ${busy.length && quiet.length ? `<div class="lw-none">No launches ${quiet.map((d) => esc(label(d))).join(" · ")}</div>` : ""}`;
   }
 
   document.addEventListener("click", (e) => {
