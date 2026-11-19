@@ -130,12 +130,25 @@
     }
 
     if (window.SkyInfo) { SkyInfo.markUp($("#skyTargets")); SkyInfo.refresh(); }
+    renderTonight();
 
     const c = await cloudsAt(date);
     $("#cloudPill").textContent = c === null ? "☁️ Clouds: —"
       : c === undefined ? "☁️ Clouds: no forecast that far"
       : `☁️ Clouds ${Math.round(c)}% at ${new Intl.DateTimeFormat("en-GB", { timeZone: userTz, hour: "2-digit", minute: "2-digit" }).format(date)}`;
   }
+
+  // Set the chart to a moment (used by the Tonight list).
+  function setChartDate(d) {
+    $("#time").value = SkyAstro.toZonedInput(d, userTz);
+    $("#hourSlider").value = Number($("#time").value.slice(11, 13));
+    applySkyDateFromInput();
+    updateSkyPills();
+  }
+
+  // Tonight is a whole-night calculation, so wait until the slider settles.
+  let tonightTimer = null;
+  const renderTonight = () => { clearTimeout(tonightTimer); tonightTimer = setTimeout(() => window.SkyTonight && SkyTonight.render(), 400); };
 
   // Changing place can change the zone. Keep the same moment and rewrite the
   // box in the new zone's clock, so the sky doesn't jump.
@@ -149,15 +162,10 @@
   }
 
   // ============================================================
-  // Highlights & resources
+  // More resources (outside links). What's up tonight is computed beside the
+  // chart by sky-tonight.js; the fixed "Tonight's Highlights" links are gone.
   // ============================================================
   function loadHighlightsResources() {
-    const highlights = [
-      { title: "🪐 Planets", subtitle: "Visibility tonight", url: "https://in-the-sky.org/solarsystem.php" },
-      { title: "☄️ Meteors", subtitle: "Active showers", url: "https://in-the-sky.org/newscal.php" },
-      { title: "🛰️ ISS", subtitle: "Overhead passes", url: "https://www.heavens-above.com/" },
-      { title: "🌙 Moon Phases", subtitle: "Lunar calendar", url: "https://www.timeanddate.com/moon/phases" }
-    ];
     const resources = [
       { title: "🌍 In-The-Sky", subtitle: "Sky events", url: "https://in-the-sky.org/" },
       { title: "🔭 Heavens-Above", subtitle: "Satellites", url: "https://www.heavens-above.com/" },
@@ -169,20 +177,14 @@
       { title: "🌟 ClearDarkSky", subtitle: "Viewing forecast", url: "https://www.cleardarksky.com/" },
       { title: "🛰️ N2YO", subtitle: "Live satellites", url: "https://www.n2yo.com/" }
     ];
-    const highlightMount = $("#tonightHighlightsGrid");
-    const resourceMount = $("#astroResourcesGrid");
-    if (!highlightMount || !resourceMount) return;
-    const renderItems = (items, minHeight) => items.map(item => `
-      <div class="astrolab-item" style="cursor:pointer; padding:8px; min-height:${minHeight}px; display:flex; flex-direction:column; justify-content:center; transition:all .15s ease;"
-           data-url="${escapeHtml(item.url)}">
-        <div class="t" style="font-size:12px; margin-bottom:2px; font-weight:600;">${item.title}</div>
-        <div class="s" style="font-size:10px; line-height:1.3;">${item.subtitle}</div>
-      </div>`).join("");
-    highlightMount.innerHTML = renderItems(highlights, 62);
-    resourceMount.innerHTML = renderItems(resources, 60);
-    document.querySelectorAll("#tonightHighlightsGrid .astrolab-item[data-url], #astroResourcesGrid .astrolab-item[data-url]").forEach(el => {
-      el.addEventListener("click", () => window.open(el.dataset.url, "_blank", "noopener,noreferrer"));
-    });
+    const mount = $("#astroResourcesGrid");
+    if (!mount) return;
+    // Real links, so they work from the keyboard and can be opened in a new tab.
+    mount.innerHTML = resources.map((item) => `
+      <a class="astrolab-item sky-res" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
+        <span class="t">${item.title}</span>
+        <span class="s">${item.subtitle}</span>
+      </a>`).join("");
   }
 
   // ============================================================
@@ -555,6 +557,16 @@
         fly: (t) => jumpToObject(t, t.label),
       });
       SkyInfo.markUp($("#skyTargets"));
+    }
+    if (window.SkyTonight) {
+      SkyTonight.init({
+        mount: $("#skyTonight"), targets: SKY_TARGETS, chartDate, setChartDate,
+        place: () => (hasLocation() ? [userLat, userLon] : [40, -98]),
+        tz: () => userTz,
+        fly: (t) => jumpToObject(t, t.label),
+        show: (t) => window.SkyInfo && SkyInfo.show(t),
+      });
+      renderTonight();
     }
 
     const skySearch = $("#skySearch");
