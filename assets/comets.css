@@ -128,3 +128,4 @@
 .cm-big-map svg.solo .cm-comet:not(.on) { display: none; }
 .cm-swatch.all { background: conic-gradient(#f472b6 0 25%, #34d399 0 50%, #fbbf24 0 75%, #a78bfa 0); }
 .cm-showall span { font-weight: 700; }
+.cm-inview summary #cmInviewLabel { display: inline-flex; align-items: center; gap: 8px; }

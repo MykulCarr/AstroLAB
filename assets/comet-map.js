@@ -86,7 +86,7 @@
       sub: "Top-down view of the solar system out to Saturn · tap a comet, or pick one from the list",
       body: `<div class="cm-big"><div class="cm-big-map">${svg(list, now, true)}</div>
         <div class="cm-big-side">
-          <details class="cm-inview"><summary>All ${list.length} comets in this view</summary>
+          <details class="cm-inview"><summary><span id="cmInviewLabel">All ${list.length} comets in this view</span></summary>
             <div class="cm-inview-list"><button type="button" class="cm-inview-row cm-showall on" data-ci="all"><i class="cm-swatch all"></i><span>Show all comets</span><small>${list.length}</small></button>${list.map(({ c }, n) => {
               const r = CometOrbit.helio(c, new Date(now)).r;
               return `<button type="button" class="cm-inview-row" data-ci="${n}"><i class="cm-swatch c${n % 4}"></i><span>${esc(c.name)}</span><small>${r.toFixed(1)} AU</small></button>`;
@@ -99,12 +99,15 @@
     // "Show all comets" brings the rest back. The list row and the map agree on what's on.
     const svgEl = sheet.querySelector(".cm-big-map svg"), infoEl = sheet.querySelector("#cmBigInfo");
     const intro = infoEl.innerHTML;
+    const menu = sheet.querySelector(".cm-inview"), label = sheet.querySelector("#cmInviewLabel");
     const pick = (n) => {
       sheet.querySelectorAll(".on[data-ci]").forEach((g) => g.classList.remove("on"));
       sheet.querySelectorAll(`[data-ci="${n}"]`).forEach((g) => g.classList.add("on"));
       svgEl.classList.toggle("solo", n !== "all");
-      if (n === "all") { infoEl.innerHTML = intro; return; }
-      sheet.querySelector(`.cm-inview-row[data-ci="${n}"]`)?.scrollIntoView({ block: "nearest" });
+      // The menu folds shut and says what it's showing; the info sits right under it.
+      menu.open = false;
+      if (n === "all") { label.textContent = `All ${list.length} comets in this view`; infoEl.innerHTML = intro; return; }
+      label.innerHTML = `<i class="cm-swatch c${+n % 4}"></i> Showing: ${esc(list[+n].c.name)}`;
       info(list[+n].c, infoEl);
     };
     sheet.addEventListener("click", (e) => { const g = e.target.closest("[data-ci]"); if (g) pick(g.dataset.ci); });
