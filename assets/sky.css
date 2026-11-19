@@ -523,3 +523,15 @@
   .sky-block { padding: 12px; gap: 10px; }
   .sky-title h2 { font-size: 22px; }
 }
+
+/* Where & when must fit its card: no forced input widths, a normal font in
+   the date box, and on desktop the GPS button shrinks to its pin. */
+.astrolab-sky-card .sky-location-group input,
+.astrolab-sky-card .sky-datetime-group input { min-width: 0; flex: 1 1 0; }
+.astrolab-sky-card .sky-datetime-group input { font-family: inherit; font-size: 12.5px; padding: 0 8px; }
+.astrolab-sky-card .sky-location-group .btn,
+.astrolab-sky-card .sky-datetime-group .btn { flex: 0 0 auto; padding: 0 12px; }
+@media (min-width: 1200px) {
+  .sky-btn-geo .sky-btn-txt { display: none; }
+  .astrolab-sky-card .sky-btn-geo { width: var(--sky-h); padding: 0; }
+}
