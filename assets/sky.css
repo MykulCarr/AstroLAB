@@ -535,3 +535,12 @@
   .sky-btn-geo .sky-btn-txt { display: none; }
   .astrolab-sky-card .sky-btn-geo { width: var(--sky-h); padding: 0; }
 }
+
+/* Back to the site's own width (1180px) so the panel lines up with every
+   other section; the side columns slim down so the map keeps its size. */
+@media (min-width: 1200px) {
+  main.sky-wide { max-width: var(--maxw); }
+  .astrolab-sky-card .sky-stage { grid-template-columns: 255px auto 255px; column-gap: 24px; padding: 16px 12px 0; }
+  .astrolab-sky-card .sky-mapcol .skyMapShell { width: min(490px, max(340px, calc((100vh - 170px) * .9))); }
+  .astrolab-sky-card .sky-datetime-group input { font-size: 12px; padding: 0 6px; }
+}
