@@ -557,3 +557,23 @@
 .astrolab-sky-card .sky-sel select,
 .astrolab-sky-card .btn,
 .astrolab-sky-card .sky-datetime-group input { font-size: 12.5px; font-family: inherit; }
+
+/* Observing tools (assets/sky-tools.js): only inside the full view. */
+.sky-tools { display: none; }
+.sky-full .sky-tools { display: grid; }
+.sky-tl, .sky-layers { display: grid; gap: 6px; }
+.sky-tl-label { font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+.sky-tl-row { display: grid; grid-template-columns: repeat(3, var(--sky-h, 38px)) minmax(0, 1fr); gap: 6px; }
+.sky-tl-row .btn { width: var(--sky-h, 38px); height: var(--sky-h, 38px); padding: 0; border-radius: 10px; font-size: 14px; }
+.sky-tl-row .sky-tl-play[aria-pressed="true"], .sky-night-btn[aria-pressed="true"] { background: rgba(139,92,246,.35); border-color: var(--accent-2); }
+.sky-tl-speed { height: var(--sky-h, 38px); min-width: 0; font-size: 12.5px; }
+.sky-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer; min-height: 26px; }
+.sky-check input { accent-color: #8b5cf6; width: 16px; height: 16px; }
+.sky-mag { display: grid; grid-template-columns: auto minmax(0, 1fr) 2.2em; align-items: center; gap: 8px; font-size: 12.5px; }
+.sky-mag input { accent-color: #8b5cf6; min-width: 0; }
+.sky-full .sky-controls { overflow-y: auto; }
+
+/* Night vision: the whole full view in deep red — keeps dark-adapted eyes.
+   A filter on the sheet tints the canvas and every control alike. */
+.sky-night .sky-full .astro-expand-sheet { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(.6); }
+.sky-night .sky-full { background: #000; }

@@ -515,6 +515,9 @@
       });
       SkyInfo.markUp($("#skyTargets"));
     }
+    // Full-view observing tools: night vision, time-lapse, layers (assets/sky-tools.js).
+    if (window.SkyTools) SkyTools.init({ mount: $("#skyTools"), chartDate, setChartDate });
+
     if (window.SkyTonight) {
       SkyTonight.init({
         mount: $("#skyTonight"), targets: SKY_TARGETS, chartDate, setChartDate,
@@ -713,7 +716,8 @@
         window.dispatchEvent(new Event("resize"));
         if (window.Celestial && typeof Celestial.redraw === "function") Celestial.redraw();
       };
-      window.astroExpandWire(expandBtn, mapCol, { onOpen: nudge, onClose: nudge, className: "sky-full" });
+      // Closing the full view pauses any running time-lapse.
+      window.astroExpandWire(expandBtn, mapCol, { onOpen: nudge, onClose: () => { nudge(); if (window.SkyTools) SkyTools.stop(); }, className: "sky-full" });
     }
 
     // Deep link from other pages (e.g. the NEO map's "Find in sky"):
