@@ -88,7 +88,9 @@
     const sc = (r) => (Math.sqrt(Math.min(r, RMAX) / RMAX)) * R;   // sqrt so the inner planets don't vanish
     const pt = (x, y) => { const r = Math.hypot(x, y), k = r ? sc(r) / r : 0; return [C + x * k, C - y * k]; };
     const planets = [["Mercury", 0.387], ["Venus", 0.723], ["Earth", 1], ["Mars", 1.524], ["Jupiter", 5.203]];
-    const rings = planets.map(([nm, a]) => `<circle cx="${C}" cy="${C}" r="${sc(a).toFixed(1)}" class="cm-ring"/><text x="${C + 3}" y="${(C - sc(a) - 3).toFixed(1)}" class="cm-ringlbl">${nm}</text>`).join("");
+    // Ring labels sit along the lower-left diagonal: stacked straight up they crowded Earth.
+    const ang = 232 * Math.PI / 180;
+    const rings = planets.map(([nm, a]) => `<circle cx="${C}" cy="${C}" r="${sc(a).toFixed(1)}" class="cm-ring"/><text x="${(C + sc(a) * Math.cos(ang)).toFixed(1)}" y="${(C - sc(a) * Math.sin(ang) + 11).toFixed(1)}" class="cm-ringlbl" text-anchor="middle">${nm}</text>`).join("");
     const E = CometOrbit.earth(new Date(now)), [ex, ey] = pt(E.x, E.y);
     const paths = list.map(({ c }, n) => {
       const pts = [];

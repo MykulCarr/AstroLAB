@@ -219,6 +219,7 @@ AstroLAB/
     ├─ shot.js                # screenshot a URL at a real device viewport
     ├─ test-security.mjs      # unit tests for lib/cors.js + lib/admin-auth.js
     ├─ prune-deploys.mjs      # delete old Pages deployment copies (dry run unless --yes)
+    ├─ beta-shot.mjs          # phone + desktop screenshots of a beta page, and its script errors
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
     ├─ factcheck/             # mission-catalogue verification pipeline (see §6)
     │   ├─ layer0-checks.js       # deterministic self-consistency — no model

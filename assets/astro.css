@@ -315,7 +315,7 @@ body::before {
 .page-title .sub { color: var(--faint); font-size: 13px; }
 /* Standing prose beneath a JS-rendered page. Lives in the served HTML so the
    page still says something real before its data arrives — and to a crawler,
-   which was seeing barely 30 words on pages like /glossary and /messier. */
+   which was seeing barely 30 words on pages like /glossary and /messier.
    The site's one About format (first used on /sky): a full-width card with a
    header bar and its paragraphs side by side — as many columns as fit at ~260px,
    so two paragraphs make two columns and four make four, one column on a phone.

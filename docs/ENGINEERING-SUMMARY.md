@@ -311,6 +311,19 @@ Four things to know before editing it:
   M13 skipped η Herculis. Checked on M31, M13, M57, M42, M1, M33: each now follows the
   textbook route. Directions are up/down/left/right from alt-az at the chart's time; when
   the target is below the horizon they fall back to compass points, and the panel says so.
+- **Seeing beta (`tools/beta-shot.mjs`).** A Cloudflare Access *service token* (Zero Trust →
+  Service Auth, plus a Service Auth policy on the beta app) gets a machine past the login;
+  its id/secret live in `~/.astrolab-beta-access.json`, never the repo or the chat. The
+  script drives headless Chrome over the DevTools protocol (Node's built-in WebSocket) and
+  adds the token **only** to requests for the beta host — a global extra header would send
+  the secret to every third party the page calls. Output: full-page PNGs at 390 px and
+  1440 px in the temp folder (not the repo: the deploy uploads the working tree whatever
+  `.gitignore` says) and every console error / exception. In Git Bash run it with
+  `MSYS_NO_PATHCONV=1`, or "/comets" arrives as a Windows path. First run caught what no
+  test did: a stray comment line had silently voided the whole `.page-note` rule, so every
+  About section was missing its card.
+- **CSS has no linter here.** `npm run lint` checks JS only; a bad comment or brace in a
+  stylesheet fails silently, rule by rule. After a CSS edit, screenshot the page.
 - **`sun-moon.js` accuracy:** the Moon uses the 14 largest Meeus (ch. 47) longitude terms.
   Check any edit against Meeus Example 47.a (1992-04-12 0h TD, λ = 133.163°) and a known
   eclipse (elongation ≈ 0°/180°): a first version had four term signs flipped and was
