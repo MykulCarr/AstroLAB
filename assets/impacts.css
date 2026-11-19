@@ -84,3 +84,9 @@
 .imp-sources a { color: var(--accent-2); }
 
 @media (max-width: 560px) { .imp-grid { grid-template-columns: 1fr; } .imp-count { margin-left: 0; width: 100%; } }
+
+/* Provenance (assets/provenance.js): 30-day "Updated" chip + "Checked … · source" line */
+.imp-card-head { flex-wrap: wrap; }
+.imp-updated { font-size: 10.5px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); white-space: nowrap; }
+.imp-checked { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+.imp-checked a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

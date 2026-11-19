@@ -25,19 +25,7 @@
       </section>`;
   }
 
-  /* Provenance: `checked: {date, source, url?, changed?}` says when the entry was
-     last verified and against what. A check that changed the content also earns
-     an "Updated" chip in the card header for 30 days, so returning readers can
-     spot what moved. Dates are YYYY-MM-DD, read as UTC so they never shift a day. */
-  const UPDATED_DAYS = 30;
-  const fmtDay = (iso, opts) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
-  const recentlyUpdated = (c) => c && c.changed && Date.now() - Date.parse(`${c.date}T00:00:00Z`) < UPDATED_DAYS * 864e5;
-  function checkedHTML(c) {
-    if (!c || !c.date) return "";
-    const src = c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>` : esc(c.source || "");
-    return `<p class="mission-checked"><span aria-hidden="true">✓</span> Checked ${esc(fmtDay(c.date, { day: "numeric", month: "short", year: "numeric" }))}${src ? ` · ${src}` : ""}</p>`;
-  }
-
+  // "✓ Checked … · source" and the 30-day "Updated" chip come from assets/provenance.js.
   function missionStoryHTML(m) {
     const overline = [m.crewed ? "Crewed" : "Uncrewed", m.operator || m.agency, m.vehicle, m.when]
       .filter(Boolean).map(esc).join(" &middot; ");
@@ -115,12 +103,12 @@
             </div>
             <span class="mission-type ${m.crewed ? "is-crewed" : "is-robotic"}">${m.crewed ? "Crewed" : "Uncrewed"}</span>
             <span class="badge ${esc(m.status?.cls || "profile")}">${esc(m.status?.label || "")}</span>
-            ${recentlyUpdated(m.checked) ? `<span class="badge is-updated">Updated ${esc(fmtDay(m.checked.date, { day: "numeric", month: "short" }))}</span>` : ""}
+            ${Provenance.chip(m.checked, "badge is-updated")}
             <span class="mission-chevron" aria-hidden="true">▾</span>
           </summary>
           <div class="mission-body">
             ${missionStoryHTML(m)}
-            ${checkedHTML(m.checked)}
+            ${Provenance.line(m.checked, "mission-checked")}
           </div>
         </details>
       </section>`;

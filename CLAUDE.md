@@ -132,7 +132,8 @@ does not gate what the page fetches. The full list is in the header comment of
   against the page and update it from an official source (NASA/ESA/JAXA, the
   operator), not the headline alone. Edit `data/missions.json` one entry at a
   time — re-serialising the whole file rewrites `0.0` as `0` across replays.
-  Every entry you verify gets `checked: {date, source, url, changed}` (schema in
+  Every entry you verify — Missions, Currents or Impacts — gets
+  `checked: {date, source, url, changed}` (rendered by `assets/provenance.js`; schema in
   `data/README.md`) — the reader sees it, so name the source you actually used.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.
 - **`YOUR-TURN.md` (git-ignored)** is the checklist of steps only Mike can do —

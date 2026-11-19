@@ -33,7 +33,7 @@
       desc: "Final cosmology analyses from a six-year wide-field imaging survey with the Dark Energy Camera, constraining dark energy from supernovae, lensing and clustering." },
     { name: "Vera C. Rubin Observatory — LSST", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "active", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/",
       desc: "The Legacy Survey of Space and Time began in June 2026 and will image the entire southern sky every few nights for a decade, cataloguing billions of objects for dark energy, the Milky Way and transients. Its first weeks of observing alone turned up more than 11,000 previously unknown asteroids." },
-    { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2", cat: "cosmology", status: "commish", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/",
+    { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2", cat: "cosmology", status: "commish", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/", checked: { date: "2026-11-18", source: "NASA", url: "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/", changed: true },
       desc: "A wide-field infrared survey telescope targeting dark energy, microlensing exoplanets and a vast census of galaxies. It launched on a Falcon Heavy on 30 August 2026, months ahead of its original schedule, and is finishing its roughly three-month checkout. NASA is scheduled to release its first images on December 7, 2026, with science observations to follow." },
 
     // ---- Cosmic Microwave Background ----
@@ -220,6 +220,7 @@
         <div class="cur-card-head">
           <h3>${esc(s.name)}</h3>
           <span class="pill status-${s.status}">${esc(STATUS_LABEL[s.status])}</span>
+          ${Provenance.chip(s.checked, "pill is-updated")}
         </div>
         <div class="cur-host">${esc(s.host)}</div>
         <div class="cur-loc">📍 ${esc(s.loc)} · ${esc(CAT_LABEL[s.cat])}</div>
@@ -228,6 +229,7 @@
           <div class="cur-tags">${tags}</div>
           <a class="cur-link" href="${esc(s.url)}" target="_blank" rel="noopener">Official site ↗</a>
         </div>
+        ${Provenance.line(s.checked, "cur-checked")}
       </article>`;
   }
 
