@@ -106,7 +106,7 @@
 .sky-full .sky-mapcol { display: flex; flex-direction: column; align-items: center; min-height: 0; max-width: none; height: 100%; }
 .sky-full .skyMapShell { flex: 1 1 auto; width: auto; height: 100%; max-width: 100%; min-height: 0; margin: 0; }
 .sky-full .zoomControlBar { width: 100%; }
-.sky-full .sky-side { height: 100%; max-height: none; overflow-y: auto; }
+.sky-full .sky-side { height: 100%; max-height: none; display: flex; flex-direction: column; overflow: hidden; }
 .sky-full .sky-targets { border-top: 0; margin: 0; padding: 0; }
 @media (max-width: 860px) {
   .sky-full .sky-stage { grid-template-columns: 1fr; padding: 0; }
@@ -178,9 +178,10 @@
   .sky-stage { display: grid; grid-template-columns: auto 320px; justify-content: center; gap: 22px; align-items: stretch; }
   .sky-stage > .sky-mapcol { width: min(650px, max(340px, calc((100vh - 170px) * .9)), calc(100vw - 460px)); margin: 0; }
   .sky-stage > .sky-mapcol .skyMapShell { width: 100%; }
-  .sky-stage > .sky-side { contain: size; overflow-y: auto; padding-right: 6px; }
+  .sky-stage > .sky-side { contain: size; display: flex; flex-direction: column; overflow: hidden; }
   .sky-stage > .sky-side .sky-targets { border-top: 0; margin-top: 0; padding: 0; }
   .sky-stage > .sky-side .sky-tgrid { grid-template-columns: 1fr 1fr; }
+  .sky-stage > .sky-controls { grid-column: 1 / -1; padding: 0 0 6px; }
 }
 .sky-mapcol .skyMapShell { margin: 0 auto; }
 
@@ -342,3 +343,53 @@
 .zoomControlSlider { min-width: 0; }
 .zoomControlValue { flex: 0 0 auto; }
 .zoomControlBar .astro-expand-btn { flex: 0 0 auto; }
+
+/* ============================================================
+   Desktop, ≥ 1200px: three columns, using the width instead of the height.
+   [ controls & readouts | map + vertical zoom | Jump to + Tonight ]
+   Moving the controls beside the map frees the height they used to take,
+   so the whole section fits a laptop screen. The page gets wider than the
+   site's usual 1180px here (main.sky-wide).
+   ============================================================ */
+.sky-side .sky-targets { flex: none; }
+.sky-jump-detail { max-height: 220px; overflow-y: auto; }
+.sky-side .sky-tonight { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+/* The chart sits in the middle of its frame, not at the top with a band below. */
+.skyChart { display: flex; align-items: center; justify-content: center; }
+
+@media (min-width: 1200px) {
+  main.sky-wide { max-width: 1560px; }
+  .sky-stage { grid-template-columns: 270px auto 320px; gap: 24px; }
+  .sky-stage > .sky-controls { grid-column: auto; padding: 2px 0 0; gap: 14px; }
+  .sky-stage > .sky-controls .sky-controls-head { flex-direction: column; align-items: stretch; gap: 12px; }
+  .sky-stage > .sky-controls .sky-inputs { flex-direction: column; width: 100%; }
+  .sky-stage > .sky-controls .sky-location-group,
+  .sky-stage > .sky-controls .sky-datetime-group { width: 100%; }
+  .sky-stage > .sky-controls .sky-location-group input,
+  .sky-stage > .sky-controls .sky-datetime-group input { flex: 1; min-width: 0; }
+  .sky-stage > .sky-controls .sky-status { flex-direction: column; align-items: stretch; }
+  .sky-stage > .sky-controls .sky-status-pill { white-space: normal; border-radius: 10px; }
+
+  /* Map column: search across the top, then the map with the zoom bar
+     standing upright beside it. Only on the page — the full view keeps
+     its own layout. */
+  .astrolab-sky-card .sky-stage > .sky-mapcol { width: auto; display: grid; grid-template-columns: auto 58px; column-gap: 10px; align-content: start; }
+  .astrolab-sky-card .sky-mapcol > .skySearchRow { grid-column: 1 / -1; }
+  .astrolab-sky-card .sky-mapcol .skyMapShell { width: min(650px, max(340px, calc((100vh - 170px) * .9))); margin: 0; }
+  .astrolab-sky-card .zoomControlBar { flex-direction: column; align-items: center; gap: 10px; padding: 10px 6px; border-bottom: 0; border-left: 2px solid var(--link); border-radius: 12px; }
+  .astrolab-sky-card .zoomControlLabel { display: none; }
+  .astrolab-sky-card .zoomHomeBtn { white-space: normal; padding: 6px 4px; font-size: 10px; line-height: 1.2; width: 100%; }
+  .astrolab-sky-card .zoomControlSlider { writing-mode: vertical-lr; direction: rtl; flex: 1 1 auto; width: 6px; height: auto; min-height: 120px; }
+  .astrolab-sky-card .zoomControlValue { min-width: 0; text-align: center; }
+
+  /* Full view: the same three columns, edge to edge. */
+  .sky-full .sky-stage { grid-template-columns: 270px minmax(0, 1fr) 320px; }
+  .sky-full .sky-stage > .sky-controls { overflow-y: auto; }
+}
+@media (min-width: 861px) and (max-width: 1199px) {
+  .sky-full .sky-stage > .sky-controls { grid-column: 1 / -1; }
+  .sky-full .sky-stage { grid-template-rows: auto minmax(0, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) {
+  .sky-stage > .sky-controls { grid-column: 1 / -1; }
+}
