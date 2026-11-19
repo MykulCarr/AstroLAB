@@ -14,8 +14,10 @@
   const pad3 = (n) => String(n).padStart(3, "0");
 
   let objects = [], view = [];
-  let filters = { cat: "all", season: "all", con: "all", q: "" };
+  let filters = { cat: "all", season: "all", con: "all", q: "", tonight: "" };
   let sortMode = "num";
+  let tonight = null;   // MessierTonight.compute() — null without a saved place
+  const T = () => window.MessierTonight;
 
   /* ---------- filtering ---------- */
   function applyFilters() {
@@ -24,8 +26,10 @@
       (filters.cat === "all" || o.cat === filters.cat) &&
       (filters.season === "all" || o.season === filters.season) &&
       (filters.con === "all" || o.con === filters.con) &&
+      (!filters.tonight || (tonight && tonight[o.n] && tonight[o.n].max >= 20)) &&
       (!q || `m${o.n} ${o.name} ${o.ngc} ${o.con} ${o.type}`.toLowerCase().includes(q)));
     view.sort((a, b) =>
+      sortMode === "tonight" && tonight ? (tonight[b.n]?.max ?? -90) - (tonight[a.n]?.max ?? -90) :
       sortMode === "bright" ? a.mag - b.mag :
       sortMode === "name" ? (a.name || "zzz" + a.n).localeCompare(b.name || "zzz" + b.n) :
       a.n - b.n);
@@ -48,8 +52,12 @@
       Object.keys(CAT_LABEL).map((c) => chip("cat", c, CAT_LABEL[c], filters.cat === c)).join("");
     $("#msSeasonFilter").innerHTML = `<span class="ms-filter-label">Season</span>` +
       chip("season", "all", "All", filters.season === "all") +
-      SEASONS.map((s) => chip("season", s, s, filters.season === s)).join("");
-    document.querySelectorAll(".ms-chip").forEach((b) => b.addEventListener("click", () => {
+      SEASONS.map((s) => chip("season", s, s, filters.season === s)).join("") +
+      // Tonight needs a place: without one, point to where it is set.
+      (tonight
+        ? chip("tonight", filters.tonight ? "" : "1", "🌙 Up tonight", Boolean(filters.tonight))
+        : `<a class="ms-chip ms-chip-link" href="/sky">🌙 Set your place for “up tonight”</a>`);
+    document.querySelectorAll(".ms-chip[data-group]").forEach((b) => b.addEventListener("click", () => {
       filters[b.dataset.group] = b.dataset.val;
       applyFilters(); renderFilters(); renderGrid();
     }));
@@ -64,14 +72,18 @@
   function renderGrid() {
     $("#msCount").textContent = `${view.length} of ${objects.length}`;
     if (!view.length) { $("#msGrid").innerHTML = `<div class="tm-state">No objects match these filters.</div>`; return; }
-    $("#msGrid").innerHTML = view.map((o) => `
+    $("#msGrid").innerHTML = view.map((o) => {
+      const t = tonight && T().label(tonight[o.n]);
+      return `
       <button class="ms-card" data-n="${o.n}">
         <span class="ms-icon ${o.cat}" aria-hidden="true">${ICON[o.cat]}</span>
         <span class="ms-card-body">
           <span class="ms-card-name"><b>M${o.n}</b>${o.name ? ` · ${esc(o.name)}` : ""}</span>
           <span class="ms-card-meta">${esc(o.type)} · ${esc(o.con)} · mag ${o.mag}</span>
+          ${t ? `<span class="ms-tonight ${t.tone}">${esc(t.text)}</span>` : ""}
         </span>
-      </button>`).join("");
+      </button>`;
+    }).join("");
     $("#msGrid").querySelectorAll(".ms-card").forEach((c) => c.addEventListener("click", () => openDetail(Number(c.dataset.n))));
   }
 
@@ -86,6 +98,18 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.classList.contains("open")) closeModal(); });
   }
   function closeModal() { $("#msModal").classList.remove("open"); document.body.style.overflow = ""; }
+
+  // "Tonight" in the detail sheet: up now, or how high it climbs and when.
+  function tonightLine(o) {
+    if (!tonight) return `<p class="ms-tonight-line">🌙 <a href="/sky">Set your place on The Sky</a> to see when it's up tonight.</p>`;
+    const t = tonight[o.n];
+    if (!t) return "";
+    const now = t.now > 0 ? ` It is ${Math.round(t.now)}° up right now.` : "";
+    const where = T().loc.label ? ` from ${esc(T().loc.label)}` : "";
+    return t.max > 0
+      ? `<p class="ms-tonight-line">🌙 Tonight${where}: highest <b>${Math.round(t.max)}°</b> at <b>${esc(T().clock(t.at))}</b>.${now}${t.max < 20 ? " Low — needs a clear, flat horizon." : ""}</p>`
+      : `<p class="ms-tonight-line">🌙 Not above the horizon after dark tonight${where} — try ${esc(o.season.toLowerCase())} evenings.</p>`;
+  }
 
   function openDetail(n) {
     const o = objects.find((x) => x.n === n);
@@ -107,6 +131,8 @@
       </div>
       <div class="ms-facts">${rows.map(([k, v]) => `<div class="ms-fact"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
       ${o.note ? `<p class="ms-note">${esc(o.note)}</p>` : ""}
+      ${tonightLine(o)}
+      ${Number.isFinite(o.ra) ? `<a class="ms-sky-btn" href="/sky?ra=${o.ra}&amp;dec=${o.dec}&amp;name=${encodeURIComponent(`M${o.n}${o.name ? " " + o.name : ""}`)}">🌌 Show on the Sky chart</a>` : ""}
       <div class="ms-links">
         <a class="ms-link" href="https://en.wikipedia.org/wiki/Messier_${o.n}" target="_blank" rel="noopener">Wikipedia ↗</a>
         <a class="ms-link" href="http://www.messier.seds.org/m/m${pad3(o.n)}.html" target="_blank" rel="noopener">SEDS database ↗</a>
@@ -126,6 +152,8 @@
       $("#msGrid").innerHTML = `<div class="tm-state">Couldn't load the catalog (${esc(e.message)}).</div>`;
       return;
     }
+    tonight = window.MessierTonight ? MessierTonight.compute(objects) : null;
+    if (tonight) $("#msSort").insertAdjacentHTML("beforeend", `<option value="tonight">Highest tonight</option>`);
     renderStats();
     renderFilters();
     renderConSelect();

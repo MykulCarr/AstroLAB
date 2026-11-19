@@ -232,3 +232,17 @@ a.lib-card:hover { transform: translateY(-3px); border-color: var(--border-2); b
   .tn-hrs { font-size: 12px; }
   .tn-moon { font-size: 12px; } .tn-moon small { font-size: 10px; }
 }
+
+/* ---------- Messier: tonight at your place (messier-tonight.js) ---------- */
+.ms-tonight { display: inline-block; align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--faint); }
+.ms-tonight.up { color: #a7f3d0; border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.10); }
+.ms-tonight.low { color: #fed7aa; border-color: rgba(251,146,60,.40); }
+.ms-chip-link { text-decoration: none; color: var(--accent-2); }
+.ms-tonight-line { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+.ms-tonight-line a { color: var(--accent-2); }
+.ms-sky-btn {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 14px; border-radius: 12px;
+  font-weight: 750; font-size: 15px; color: #fff; text-decoration: none;
+  background: linear-gradient(90deg, var(--accent), var(--cool));
+}
+.ms-sky-btn:hover { filter: brightness(1.1); }

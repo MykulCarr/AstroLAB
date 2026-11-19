@@ -92,7 +92,7 @@ Page-specific files:
 | Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
 | Library | [library.html](library.html) | [library.js](assets/library.js) | [library.css](assets/library.css) | the data files it indexes (see ENGINEERING-SUMMARY) |
 | · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js), [thismonth-nights.js](assets/thismonth-nights.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | library.css | `/api/ical`, `/api/digest` |
-| · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js) | library.css | `data/messier.json` |
+| · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js), [messier-tonight.js](assets/messier-tonight.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | library.css | `data/messier.json` (incl. J2000 `ra`/`dec`) |
 | · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js) | library.css | `data/glossary.json` |
 | · Guides | [guides.html](guides.html) | *(static)* | library.css | — |
 | Capture 🔒 | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
