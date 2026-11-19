@@ -544,3 +544,16 @@
   .astrolab-sky-card .sky-mapcol .skyMapShell { width: min(490px, max(340px, calc((100vh - 170px) * .9))); }
   .astrolab-sky-card .sky-datetime-group input { font-size: 12px; padding: 0 6px; }
 }
+
+/* The fields' row was an implicit grid column sized to the date box's
+   natural width, so it outgrew its card. Cap it at the card's width. */
+.astrolab-sky-card .sky-inputs { grid-template-columns: minmax(0, 1fr); }
+.astrolab-sky-card .sky-location-group,
+.astrolab-sky-card .sky-datetime-group { min-width: 0; width: 100%; }
+
+/* One text size for every box in the panel — location, date, search,
+   dropdowns and buttons alike. */
+.astrolab-sky-card .input,
+.astrolab-sky-card .sky-sel select,
+.astrolab-sky-card .btn,
+.astrolab-sky-card .sky-datetime-group input { font-size: 12.5px; font-family: inherit; }
