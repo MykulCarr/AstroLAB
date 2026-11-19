@@ -734,3 +734,14 @@
   }
   .sky-full .sky-stage > .sky-side { grid-column: 4; grid-row: 1 / span 2; align-self: stretch; height: auto; display: flex; flex-direction: column; gap: 12px; overflow: hidden; contain: size; }
 }
+
+/* About this chart: a full-width card like the resources one above it, its four
+   paragraphs side by side rather than one narrow column stranded in a corner. */
+.sky-about-cols {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 26px;
+  padding: 16px 20px 18px; color: var(--muted); font-size: 13px; line-height: 1.6;
+}
+.sky-about-cols p { margin: 0; }
+.sky-about-cols b { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+@media (max-width: 1100px) { .sky-about-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .sky-about-cols { grid-template-columns: 1fr; padding: 14px 16px 16px; } }
