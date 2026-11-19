@@ -64,6 +64,13 @@
   hostname, so beta visits aren't counted.
   *Gotcha:* a separate Pages project for beta would read the same
   `wrangler.toml` and bind the **live** bucket — that's why it's a branch.
+  *Gotcha:* since nothing seeds `astrolab-beta`, anything read from R2 is empty
+  there — Launches (LL2 throttles Cloudflare egress, so the cold build fails) and
+  What's New showed "unavailable"/nothing. Fixed 2026-11-19 by a one-off copy of
+  `cache/launches-{upcoming,recent}.json`, `cache/launch-agencies.json` and
+  `history/feed.json` from `astrolab` to `astrolab-beta` (`wrangler r2 object get`
+  → `put --remote`). Launches then self-refresh on beta; the feed stays a frozen copy.
+  Repeat the copy if a beta section reads empty.
 
 ## How each feature works
 
