@@ -90,5 +90,14 @@
     return best;
   }
 
-  window.CometOrbit = { helio, observe, earth, peak };
+  // Speed around the Sun, km/s (vis-viva: v² = GM(2/r − 1/a), with 1/a = (1 − e)/q so it
+  // also holds for open orbits). 1 AU/day = 1731.46 km/s.
+  function speed(c, date) {
+    const r = helio(c, date).r;
+    return Math.sqrt(K * K * Math.max(0, 2 / r - (1 - c.e) / c.q)) * 1731.46;
+  }
+  // Heading toward the Sun (before perihelion) or away from it (after).
+  const inbound = (c, date) => date.getTime() < c.tp;
+
+  window.CometOrbit = { helio, observe, earth, peak, speed, inbound };
 })();

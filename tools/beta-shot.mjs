@@ -23,7 +23,9 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 
 const args = process.argv.slice(2);
-const path = args.find((a) => a.startsWith("/")) || "/";
+const paths = args.filter((a) => a.startsWith("/"));
+const path = paths[0] || "/";
+const widthsOnly = args.includes("--widths");   // no shots: each page's content width at 1440 px
 const local = args.includes("--local");
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : join(tmpdir(), "astrolab-beta-shots");
 const BASE = local ? "http://127.0.0.1:8788" : "https://beta.astrolaboratory.net";
@@ -92,6 +94,19 @@ try {
     }));
     await send("Fetch.enable", { patterns: [{ urlPattern: "https://beta.astrolaboratory.net/*" }] });
   }
+  if (widthsOnly) {
+    const at = args.includes("--at") ? Number(args[args.indexOf("--at") + 1]) : 1440;
+    await send("Emulation.setDeviceMetricsOverride", { width: at, height: 1000, deviceScaleFactor: 1, mobile: false });
+    for (const p of paths) {
+      const loaded = new Promise((r) => on("Page.loadEventFired", r));
+      await send("Page.navigate", { url: BASE + p });
+      await Promise.race([loaded, sleep(15000)]);
+      await sleep(1200);
+      const { result } = await send("Runtime.evaluate", { returnByValue: true, expression:
+        "(() => { const m = document.querySelector('main'); if (!m) return 'no <main>'; const r = m.getBoundingClientRect(); const kids = [...m.children].filter((k) => k.offsetHeight > 40).map((k) => Math.round(k.getBoundingClientRect().width)); return Math.round(r.width) + 'px · ' + m.className + ' · sections ' + [...new Set(kids)].join('/'); })()" });
+      console.log(`${p.padEnd(16)} ${result.result?.value ?? result.value}`);
+    }
+  } else {
   mkdirSync(out, { recursive: true });
   const name = (path.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "") || "home");
   for (const [label, w, h, mobile] of SIZES) {
@@ -100,6 +115,12 @@ try {
     await send("Page.navigate", { url: BASE + path });
     await Promise.race([loaded, sleep(20000)]);
     await sleep(3500);   // live data, fonts, the sky chart
+    // --click "<css selector>": press something first (a pop-up, a tab) and shoot the result.
+    if (args.includes("--click")) {
+      const sel = args[args.indexOf("--click") + 1];
+      await send("Runtime.evaluate", { expression: `document.querySelector(${JSON.stringify(sel)})?.click()` });
+      await sleep(2500);
+    }
     // Chrome's own measure of the whole page (scrollHeight misses pages whose body scrolls).
     const { result: lm } = await send("Page.getLayoutMetrics");
     const full = Math.min(8000, Math.max(h, Math.ceil(lm.cssContentSize?.height || lm.contentSize?.height || h)));
@@ -108,7 +129,10 @@ try {
     const shot = await send("Page.captureScreenshot", { format: "png" });
     const file = join(out, `${name}-${label}.png`);
     writeFileSync(file, Buffer.from(shot.result.data, "base64"));
-    console.log(`${label} ${w}×${full}: ${file}`);
+    // How wide the page's content column is — pages should agree (see the width check).
+    const { result: mw } = await send("Runtime.evaluate", { expression: "Math.round(document.querySelector('main')?.getBoundingClientRect().width || 0)", returnByValue: true });
+    console.log(`${label} ${w}×${full}: ${file} · main ${mw.result?.value ?? mw.value}px wide`);
+  }
   }
   console.log(problems.length ? `\n${problems.length} problem(s) on the page:\n  ${[...new Set(problems)].join("\n  ")}` : "\nNo script errors.");
   ws.close();

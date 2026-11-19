@@ -9,7 +9,8 @@
        body,                             // HTML, already escaped by the caller
        actions: [{ label, href, primary, external, onClick }],
        onClose,                          // called once when it closes
-     })
+       wide,                             // true: up to 1100 px, for maps and charts
+     }) → the card element, for interactive content
      AstroModal.close()
      AstroModal.esc(text)                // the escaper callers use for `body` */
 (() => {
@@ -42,7 +43,7 @@
     onClose = o.onClose || null;
     const facts = (o.facts || []).filter((f) => f && f[1] != null && f[1] !== "");
     const actions = o.actions || [];
-    d.innerHTML = `<div class="am-sheet">
+    d.innerHTML = `<div class="am-sheet${o.wide ? " am-wide" : ""}">
       <button type="button" class="am-close" aria-label="Close">✕</button>
       <div class="am-head">${o.icon ? `<span class="am-icon" aria-hidden="true">${esc(o.icon)}</span>` : ""}
         <div><h2>${esc(o.title)}</h2>${o.sub ? `<div class="am-sub">${esc(o.sub)}</div>` : ""}</div></div>
@@ -56,7 +57,9 @@
     d.querySelectorAll("button[data-i]").forEach((b) => { b.onclick = () => actions[+b.dataset.i].onClick?.(); });
     document.documentElement.classList.add("am-open");
     d.showModal();
-    d.querySelector(".am-sheet").scrollTop = 0;
+    const sheet = d.querySelector(".am-sheet");
+    sheet.scrollTop = 0;
+    return sheet;   // for pages whose pop-up content is interactive (the Comets big map)
   }
 
   const close = () => { if (dlg && dlg.open) dlg.close(); };

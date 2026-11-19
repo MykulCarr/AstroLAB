@@ -14,8 +14,6 @@
 
   // What it takes to see a comet of a given (predicted) magnitude.
   const reach = (m) => (m <= 6 ? ["Naked eye", "eye"] : m <= 9 ? ["Binoculars", "bino"] : m <= 12 ? ["Small telescope", "scope"] : ["Large telescope", "big"]);
-  // Short name for labels: "C/2025 A6 (Lemmon)" → "Lemmon", "161P/Hartley-IRAS" → "161P".
-  const short = (n) => (n.match(/\(([^)]+)\)/) || [])[1] || n.split("/")[0];
 
   function skySide(o, sunRa) {
     if (o.elong < 25) return "too close to the Sun to see";
@@ -48,11 +46,13 @@
   let nowTonight = () => null;
 
   /* ---------- the pop-up card for one comet (astro-modal.js) ---------- */
-  function openComet(c, now, tonightRow) {
-    const o = CometOrbit.observe(c, new Date(now));
+  // Everything one comet's card says — shared by its pop-up and the big map's side panel.
+  function details(c, now, tonightRow) {
+    const d = new Date(now);
+    const o = CometOrbit.observe(c, d);
     const pk = CometOrbit.peak(c);
     const lvl = o.mag > 16 ? "Too faint to see right now" : reach(o.mag)[0];
-    const sunRa = SunMoon.at(new Date(now)).sun[0];
+    const sunRa = SunMoon.at(d).sun[0];
     // Orbit: an ellipse returns (period = a^1.5 years); e ≥ 1 passes once and leaves.
     const orbit = c.e < 1
       ? (() => { const a = c.q / (1 - c.e), p = Math.pow(a, 1.5); return p < 200 ? `returns every ${p.toFixed(1)} years` : `long-period — roughly ${Math.round(p / 100) * 100} years round`; })()
@@ -60,13 +60,16 @@
     const tonight = !window.MessierTonight || !MessierTonight.loc ? "Set your place on The Sky to see this"
       : tonightRow && tonightRow.max >= 10 ? `highest ${Math.round(tonightRow.max)}° at ${MessierTonight.clock(tonightRow.at)}`
       : tonightRow ? "not above the horizon after dark" : "";
-    const id = encodeURIComponent(c.name.replace(/\s*\(.*\)$/, ""));
-    AstroModal.open({
-      icon: "💫", title: c.name,
-      sub: `${lvl} · mag ~${o.mag.toFixed(1)} now (predicted)`,
+    const v = CometOrbit.speed(c, d);
+    const heading = CometOrbit.inbound(c, d) ? `heading in towards the Sun (closest ${fmtDate(c.tp)})` : `heading back out, away from the Sun`;
+    const des = c.name.replace(/\s*\(.*\)$/, "").replace(/^(\d+P)\/.*/, "$1");
+    return {
+      o, lvl, des,
       facts: [
         ["In the sky", skySide(o, sunRa)],
         ["Tonight", tonight],
+        ["Journey", heading],
+        ["Speed", `${v.toFixed(1)} km/s around the Sun (${Math.round(v * 3600).toLocaleString()} km/h)`],
         ["From the Sun", `${o.r.toFixed(2)} AU`],
         ["From Earth", `${o.delta.toFixed(2)} AU (${Math.round(o.delta * 389.17)} times the Moon's distance)`],
         ["Closest to Sun", `${fmtDate(c.tp)} · ${c.q.toFixed(2)} AU`],
@@ -74,41 +77,62 @@
           + (pk.glare < pk.peak ? `${pk.peak <= 30 ? " · " : ""}~${pk.glare.toFixed(1)} right beside the Sun, where only space telescopes see it` : "")],
         ["Orbit", orbit],
       ],
-      body: `<p>Brightness here is a forecast from the Minor Planet Center's fitted formula; comets often run a magnitude or two away from it, and can flare or fade without warning.</p>`,
       actions: [
         { label: "🌌 Find in the sky", href: findHref(c, o), primary: true },
-        { label: "JPL orbit details", href: `https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${id}`, external: true },
+        { label: "JPL orbit details", href: `https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(des)}`, external: true },
       ],
-    });
+    };
   }
 
-  /* ---------- orbit map: top-down view of the ecliptic, square-root distance scale ---------- */
+  /* Size, if JPL has measured it (most comets: no), and what comets are made of.
+     The make-up is the typical comet's, said as such — only a few comets visited by
+     spacecraft have had their own measured. */
+  const MAKEUP = `<div class="cm-makeup"><b>What it's made of</b>
+    <ul><li>🧊 <b>Ices</b> — mostly water, with frozen carbon dioxide and carbon monoxide</li>
+    <li>🪨 <b>Dust and rock</b> — silicate grains, often more of it than ice</li>
+    <li>🧪 <b>Organic compounds</b> — carbon-rich molecules; Rosetta found the amino acid glycine at 67P</li></ul>
+    <p>Near the Sun the ices turn straight to gas, puffing out the glowing <b>coma</b> and two tails: a curved, yellowish <b>dust tail</b> and a straight, bluish <b>ion tail</b> pointing away from the Sun. This is the typical comet; this one's own make-up hasn't been measured.</p></div>`;
+  async function sizeLine(des) {
+    try {
+      const r = await fetch(`/api/sbdb?des=${encodeURIComponent(des)}&phys=1`);
+      const p = r.ok ? (await r.json()).phys : null;
+      if (p && p.diameter) return `Nucleus about <b>${p.diameter} km</b> across${p.rotation ? `, spinning once every ${p.rotation.toFixed(1)} hours` : ""}${p.density ? `, density ${p.density} g/cm³ (lighter than water ice)` : ""} — measured, per JPL.`;
+    } catch { /* fall through */ }
+    return "Its nucleus hasn't been measured — most comet nuclei are 1 to 10 km across, hidden inside the glowing coma.";
+  }
+  const factRows = (facts) => facts.filter((f) => f[1]).map(([k, v]) => `<div class="am-fact"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("");
+
+  function openComet(c, now, tonightRow) {
+    const d = details(c, now, tonightRow);
+    const sheet = AstroModal.open({
+      icon: "💫", title: c.name,
+      sub: `${d.lvl} · mag ~${d.o.mag.toFixed(1)} now (predicted)`,
+      facts: d.facts,
+      body: `<p class="cm-size" id="cmSize">Looking up its size…</p>${MAKEUP}<p class="cm-note">Brightness is a forecast from the Minor Planet Center's fitted formula; comets often run a magnitude or two away from it, and can flare or fade without warning.</p>`,
+      actions: d.actions,
+    });
+    sizeLine(d.des).then((t) => { const el = sheet.querySelector("#cmSize"); if (el) el.innerHTML = t; });
+  }
+
+  // The big map's side panel: the same card, in place.
+  function mapInfo(list, now) {
+    return (c, el) => {
+      const n = list.findIndex((x) => x.c === c), d = details(c, now, nowTonight(n));
+      el.innerHTML = `<h3>💫 ${esc(c.name)}</h3><p class="am-sub">${esc(d.lvl)} · mag ~${d.o.mag.toFixed(1)} now (predicted)</p>
+        <div class="am-facts">${factRows(d.facts)}</div>
+        <p class="cm-size">Looking up its size…</p>${MAKEUP}
+        <div class="am-actions">${d.actions.map((a) => `<a class="am-btn${a.primary ? " primary" : ""}" href="${esc(a.href)}"${a.external ? ' target="_blank" rel="noopener"' : ""}>${esc(a.label)}${a.external ? " ↗" : ""}</a>`).join("")}</div>`;
+      sizeLine(d.des).then((t) => { const s = el.querySelector(".cm-size"); if (s && el.contains(s)) s.innerHTML = t; });
+    };
+  }
+
+
+  /* ---------- orbit map (comet-map.js): small here, tap to enlarge ---------- */
   function renderMap(list, now) {
-    const SIZE = 400, C = SIZE / 2, RMAX = 6, R = C - 16;
-    const sc = (r) => (Math.sqrt(Math.min(r, RMAX) / RMAX)) * R;   // sqrt so the inner planets don't vanish
-    const pt = (x, y) => { const r = Math.hypot(x, y), k = r ? sc(r) / r : 0; return [C + x * k, C - y * k]; };
-    const planets = [["Mercury", 0.387], ["Venus", 0.723], ["Earth", 1], ["Mars", 1.524], ["Jupiter", 5.203]];
-    // Ring labels sit along the lower-left diagonal: stacked straight up they crowded Earth.
-    const ang = 232 * Math.PI / 180;
-    const rings = planets.map(([nm, a]) => `<circle cx="${C}" cy="${C}" r="${sc(a).toFixed(1)}" class="cm-ring"/><text x="${(C + sc(a) * Math.cos(ang)).toFixed(1)}" y="${(C - sc(a) * Math.sin(ang) + 11).toFixed(1)}" class="cm-ringlbl" text-anchor="middle">${nm}</text>`).join("");
-    const E = CometOrbit.earth(new Date(now)), [ex, ey] = pt(E.x, E.y);
-    const paths = list.map(({ c }, n) => {
-      const pts = [];
-      for (let t = now - 240 * DAY; t <= now + 240 * DAY; t += 4 * DAY) {
-        const p = CometOrbit.helio(c, new Date(t));
-        if (p.r <= RMAX) pts.push(pt(p.x, p.y).map((v) => v.toFixed(1)).join(","));
-      }
-      const p = CometOrbit.helio(c, new Date(now)), [x, y] = pt(p.x, p.y);
-      return `<polyline points="${pts.join(" ")}" class="cm-path c${n % 4}"/>
-        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" class="cm-dot c${n % 4}"/>
-        <text x="${(x + 7).toFixed(1)}" y="${(y + 4).toFixed(1)}" class="cm-lbl">${esc(short(c.name))}</text>`;
-    }).join("");
-    $("#cmMap").innerHTML = `<svg viewBox="0 0 ${SIZE} ${SIZE}" role="img" aria-label="Top-down map of the inner solar system with the comets listed above on their orbits">
-      ${rings}
-      <circle cx="${C}" cy="${C}" r="7" class="cm-sun"/>
-      <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" class="cm-earth"/><text x="${(ex + 7).toFixed(1)}" y="${(ey - 6).toFixed(1)}" class="cm-lbl">Earth</text>
-      ${paths}
-    </svg>`;
+    $("#cmMap").innerHTML = `${CometMap.svg(list, now, false)}<button type="button" class="cm-enlarge" id="cmEnlarge">⛶ Enlarge — whole journeys, tap a comet</button>`;
+    const open = () => CometMap.openBig(list, now, mapInfo(list, now));
+    $("#cmEnlarge").onclick = open;
+    $("#cmMap").querySelector("svg").addEventListener("click", open);
   }
 
   /* ---------- coming to the Sun in the next 12 months ---------- */

@@ -2,6 +2,8 @@
 // JPL's API has no CORS headers, so the browser can't call it directly; this server hop
 // adds them and edge-caches the result (orbital elements barely change → cache 12 h).
 // GET /api/sbdb?des=2018%20GE  →  slim { des, name, epoch, a, e, i, om, w, ma, per, q, ad }
+// GET /api/sbdb?des=67P&phys=1  →  the same plus phys: { diameter (km), rotation (h), density (g/cm³),
+//                                  albedo } — whichever JPL has measured (the Comets page's pop-up)
 import { corsHeaders } from "../lib/cors.js";
 
 const json = (obj, status, cache, cors) => new Response(JSON.stringify(obj), {
@@ -18,7 +20,8 @@ export async function onRequestGet({ request, env }) {
   const des = (url.searchParams.get("des") || "").trim();
   if (!des) return J({ error: "missing des" }, 400);
 
-  const upstream = `https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=true&sstr=${encodeURIComponent(des)}`;
+  const phys = url.searchParams.get("phys") === "1";
+  const upstream = `https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=true${phys ? "&phys-par=1" : ""}&sstr=${encodeURIComponent(des)}`;
   try {
     const r = await fetch(upstream, { headers: { Accept: "application/json" }, cf: { cacheTtl: 43200, cacheEverything: true } });
     if (!r.ok) return J({ error: `upstream ${r.status}` }, 502);
@@ -35,8 +38,15 @@ export async function onRequestGet({ request, env }) {
       epoch: parseFloat(orb.epoch),
       a: els.a, e: els.e, i: els.i, om: els.om, w: els.w, ma: els.ma,
       per: els.per, q: els.q, ad: els.ad,
+      ...(phys ? { phys: physOf(d.phys_par) } : {}),
     }, 200, "public, max-age=21600");
   } catch (e) {
     return J({ error: String((e && e.message) || e) }, 502);
   }
+}
+
+// Only the measured physical facts a reader can use; JPL lists many more.
+function physOf(list) {
+  const get = (n) => { const p = (list || []).find((x) => x.name === n); const v = p && parseFloat(p.value); return Number.isFinite(v) ? v : null; };
+  return { diameter: get("diameter"), rotation: get("rot_per"), density: get("density"), albedo: get("albedo") };
 }
