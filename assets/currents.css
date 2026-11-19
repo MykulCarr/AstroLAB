@@ -83,3 +83,27 @@
 .pill.is-updated { background: transparent; color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); }
 .cur-checked { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
 .cur-checked a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Expanded program (assets/currents-detail.js): spans the whole grid row */
+.cur-card.is-open { grid-column: 1 / -1; }
+.cur-more { margin-left: auto; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent-2); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.cur-more:hover { border-color: var(--accent-2); }
+.cur-more + .cur-link { margin-left: 4px; }
+.cur-detail { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.cur-detail h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+.cur-detail section + section { margin-top: 18px; }
+.cur-beats { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--border); }
+.cur-beat { position: relative; margin: 0 0 14px; }
+.cur-beat::before { content: ""; position: absolute; left: -20px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); }
+.cur-beat-date { display: block; font-size: 11.5px; font-weight: 700; color: var(--accent-2); }
+.cur-beat p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.cur-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cur-num { background: var(--panel-2); border-radius: 10px; padding: 10px; }
+.cur-num span { display: block; font-size: 11px; color: var(--muted); }
+.cur-num b { display: block; font-size: 15px; margin-top: 2px; }
+.cur-num em { display: block; font-style: normal; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.cur-links { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.cur-links a { color: var(--cool); }
+@media (max-width: 700px) {
+  .cur-detail { grid-template-columns: 1fr; }
+}

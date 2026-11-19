@@ -18,7 +18,7 @@ const { execSync } = require("child_process");
 
 const di = process.argv.indexOf("--days");
 const MAX_DAYS = di > -1 ? parseInt(process.argv[di + 1], 10) || 30 : 30;
-const FILES = process.env.CURATED_FILES ? process.env.CURATED_FILES.split(",") : ["assets/currents.js", "assets/impacts.js", "data/missions.json", "data/uap.json"];   // env override is for control-testing
+const FILES = process.env.CURATED_FILES ? process.env.CURATED_FILES.split(",") : ["assets/currents.js", "assets/impacts.js", "data/missions.json", "data/uap.json", "data/currents-detail.json"];   // env override is for control-testing
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const FUTURE = /(awaiting launch|scheduled (to|for)|set to launch|expected (to|in|by)|will (launch|fly|begin|start|arrive)|planned (for|to)|targeting|slated)/i;
 const DATE = new RegExp(String.raw`(?:(early|mid|late)[ -])?(${MONTHS.join("|")})(?: \d{1,2})?,? (20\d\d)`, "i");

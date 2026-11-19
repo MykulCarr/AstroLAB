@@ -1,0 +1,108 @@
+{
+  "_note": "Optional detail for Currents cards, keyed by the program's exact `name` in assets/currents.js. Fetched the first time a card is opened. Each: { story: [{date, heading, body}], stats: [{label, value, note?}], links: [{label, url}] }. Every fact needs a source in links; keep it current (check-curated.js watches this file).",
+  "Nancy Grace Roman Space Telescope": {
+    "story": [
+      { "date": "August 30, 2026", "heading": "Launch on Falcon Heavy", "body": "Roman lifted off from Kennedy Space Center's pad 39A at 7:26 a.m. EDT, ahead of its planned schedule, and headed for the Sun–Earth L2 point about 1.5 million km away." },
+      { "date": "Sep – Dec 2026", "heading": "Checkout", "body": "About three months of commissioning after arrival: cooling the instruments, aligning the optics and calibrating the 300-megapixel Wide Field Instrument and the Coronagraph." },
+      { "date": "December 7, 2026", "heading": "First images", "body": "NASA is due to release Roman's first images during a live stream from the American Geophysical Union meeting in San Francisco." },
+      { "date": "2027 onward", "heading": "Five years of surveys", "body": "The primary mission is five years, with a possible five-year extension: wide surveys to measure how dark energy has shaped the expanding Universe, a microlensing census of exoplanets toward the Milky Way's centre, and a test of technology for imaging planets around other stars." }
+    ],
+    "stats": [
+      { "label": "Mirror", "value": "2.4 m", "note": "same size as Hubble's" },
+      { "label": "Camera", "value": "300 megapixels", "note": "Wide Field Instrument" },
+      { "label": "Orbit", "value": "Sun–Earth L2" },
+      { "label": "Primary mission", "value": "5 years", "note": "extension possible" },
+      { "label": "Cost", "value": "~$4.3 billion" }
+    ],
+    "links": [
+      { "label": "NASA: Roman's launch", "url": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/" },
+      { "label": "NASA: first images on December 7", "url": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/" },
+      { "label": "Planetary Society: Roman has launched", "url": "https://www.planetary.org/articles/the-nancy-grace-roman-space-telescope-launch" }
+    ]
+  },
+  "James Webb Space Telescope (JWST)": {
+    "story": [
+      { "date": "December 25, 2021", "heading": "Launch and unfolding", "body": "Webb launched on an Ariane 5 from French Guiana and spent weeks unfolding its sunshield and 18-segment gold-coated mirror on the way to the Sun–Earth L2 point." },
+      { "date": "July 12, 2022", "heading": "First images", "body": "The first full-colour images — including the deepest infrared view of the Universe yet taken — opened science operations." },
+      { "date": "July 1, 2026", "heading": "Fifth year of science", "body": "Cycle 5 began after a record round of proposals: more than 2,900 were submitted and 254 approved, about 8,000 hours of prime observing time. Many pair Webb with Hubble or the ALMA radio array." }
+    ],
+    "stats": [
+      { "label": "Mirror", "value": "6.5 m", "note": "18 hexagonal segments" },
+      { "label": "Orbit", "value": "Sun–Earth L2" },
+      { "label": "Partners", "value": "NASA, ESA, CSA" },
+      { "label": "Cycle 5 demand", "value": "2,900+ proposals", "note": "about 8% accepted" }
+    ],
+    "links": [
+      { "label": "STScI: Cycle 5 programme announced", "url": "https://www.stsci.edu/contents/news/jwst/2026/stsci-announces-the-jwst-cycle-5-general-observer-program" },
+      { "label": "STScI: Cycle 5 proposal selection", "url": "https://www.stsci.edu/contents/newsletters/2026-volume-43-issue-01/jwst-cycle-5-proposal-selection" }
+    ]
+  },
+  "Vera C. Rubin Observatory — LSST": {
+    "story": [
+      { "date": "June 23, 2025", "heading": "First Look", "body": "Rubin released its first images, a preview of what its 3,200-megapixel camera — the largest ever built for astronomy — can do on the Simonyi Survey Telescope." },
+      { "date": "February 24, 2026", "heading": "Alerts switched on", "body": "Rubin sent out 800,000 public alerts in a single night — supernovae, variable stars, active galaxies and moving asteroids — as its real-time alert system went live." },
+      { "date": "June 30, 2026", "heading": "The ten-year survey begins", "body": "After commissioning cleared reviews of image quality, speed, uptime and calibration, the Legacy Survey of Space and Time officially began: the whole southern sky every few nights for a decade, with up to seven million alerts a night once its reference images are built." },
+      { "date": "around 2028", "heading": "First data release", "body": "The first annual data release is expected roughly two years after the survey's start." }
+    ],
+    "stats": [
+      { "label": "Camera", "value": "3,200 megapixels", "note": "largest astronomy camera" },
+      { "label": "Survey", "value": "10 years", "note": "began June 30, 2026" },
+      { "label": "Alerts", "value": "up to 7 million / night" },
+      { "label": "Site", "value": "Cerro Pachón, Chile" }
+    ],
+    "links": [
+      { "label": "University of Washington: the ten-year survey begins", "url": "https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/" },
+      { "label": "SLAC: Rubin launches its real-time alerts", "url": "https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring" }
+    ]
+  },
+  "Euclid": {
+    "story": [
+      { "date": "July 1, 2023", "heading": "Launch", "body": "Euclid launched on a SpaceX Falcon 9 and settled at the Sun–Earth L2 point to map the shapes and distances of billions of galaxies." },
+      { "date": "November 12, 2026", "heading": "DR1-Foundation", "body": "ESA released the first part of Euclid's first major data release: about 13 months of observations covering some 1,900 square degrees, catalogues of more than 900 million galaxies and about 15,000 candidate gravitational lenses." },
+      { "date": "mid-2027", "heading": "Full DR1", "body": "The higher-level products needed for dark-energy and dark-matter results — weak lensing and galaxy clustering — are due with the complete first data release." }
+    ],
+    "stats": [
+      { "label": "Orbit", "value": "Sun–Earth L2" },
+      { "label": "DR1-Foundation sky", "value": "~1,900 deg²" },
+      { "label": "Galaxies catalogued", "value": "900 million+" },
+      { "label": "Lens candidates", "value": "~15,000" }
+    ],
+    "links": [
+      { "label": "ESA: Euclid lays the foundation for its 3D map", "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe" },
+      { "label": "ESA Cosmos: DR1 timeline", "url": "https://www.cosmos.esa.int/web/euclid/dr1-timeline" }
+    ]
+  },
+  "Hubble Space Telescope (HST)": {
+    "story": [
+      { "date": "April 24, 1990", "heading": "Launch — and a flawed mirror", "body": "Space Shuttle Discovery deployed Hubble, whose first images came back blurred by a mirror ground to the wrong shape. Astronauts installed corrective optics in 1993, the first of five servicing missions that ended in 2009." },
+      { "date": "June 2024", "heading": "One-gyroscope mode", "body": "To stretch its life, NASA began pointing Hubble with a single gyroscope, keeping one in reserve — a little less efficient, and unable to track solar-system objects closer than Mars." },
+      { "date": "October 2026", "heading": "Reboost, service or deorbit?", "body": "Hubble's orbit is decaying, with about a 50% chance of reentry by the end of 2033. NASA asked industry for ideas on raising it to at least 600 km, servicing it, or grappling it for a controlled reentry. Congress funded it at $98.3 million for fiscal 2026." }
+    ],
+    "stats": [
+      { "label": "Mirror", "value": "2.4 m" },
+      { "label": "Orbit", "value": "Low Earth orbit", "note": "decaying; no propulsion" },
+      { "label": "Servicing missions", "value": "5", "note": "1993 – 2009" },
+      { "label": "FY2026 funding", "value": "$98.3 million", "note": "request was $85 million" }
+    ],
+    "links": [
+      { "label": "The Register: NASA ponders servicing or deorbit (Oct 2026)", "url": "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622" },
+      { "label": "Planetary Society: FY2026 budget as enacted", "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget" }
+    ]
+  },
+  "Chandra X-ray Observatory": {
+    "story": [
+      { "date": "July 23, 1999", "heading": "Launch on Columbia", "body": "Space Shuttle Columbia carried Chandra to orbit; its first image, of the supernova remnant Cassiopeia A, revealed the neutron star at the centre." },
+      { "date": "2006", "heading": "The Bullet Cluster", "body": "Chandra's X-ray view of two colliding galaxy clusters showed their hot gas pulled apart from most of their mass — one of the clearest pieces of evidence that dark matter is real." },
+      { "date": "2024 – 2026", "heading": "Fighting for its budget", "body": "Proposed cuts in 2025 and a 2026 request to cancel it outright were both reversed by Congress, which funded Chandra at $63 million for fiscal 2026. The 2027 request leaves it out again, and that budget is still being decided." }
+    ],
+    "stats": [
+      { "label": "Launched", "value": "July 23, 1999", "note": "STS-93, Columbia" },
+      { "label": "Orbit", "value": "High Earth orbit", "note": "elliptical, ~64 hours" },
+      { "label": "FY2026 funding", "value": "$63 million", "note": "after a request to cancel" }
+    ],
+    "links": [
+      { "label": "Planetary Society: FY2026 budget as enacted", "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget" },
+      { "label": "Chandra X-ray Center", "url": "https://chandra.harvard.edu/" }
+    ]
+  }
+}

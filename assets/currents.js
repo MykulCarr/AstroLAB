@@ -27,11 +27,11 @@
     // ---- Cosmology & Dark Universe ----
     { name: "Dark Energy Spectroscopic Instrument (DESI)", host: "Lawrence Berkeley National Lab / DOE", loc: "Kitt Peak National Observatory, Arizona", cat: "cosmology", status: "active", tags: ["spectroscopy", "BAO"], url: "https://www.desi.lbl.gov/",
       desc: "Building the largest 3-D map of the Universe by measuring redshifts of tens of millions of galaxies and quasars to trace dark energy through baryon acoustic oscillations." },
-    { name: "Euclid", host: "European Space Agency (with NASA)", loc: "Sun–Earth L2", cat: "cosmology", status: "active", tags: ["space telescope", "weak lensing"], url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid",
+    { name: "Euclid", host: "European Space Agency (with NASA)", loc: "Sun–Earth L2", cat: "cosmology", status: "active", tags: ["space telescope", "weak lensing"], url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid", checked: { date: "2026-11-18", source: "ESA", url: "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe", changed: true },
       desc: "Mapping the dark Universe over a third of the sky via weak gravitational lensing and galaxy clustering out to redshift ~2 to test dark energy and gravity." },
     { name: "Dark Energy Survey (DES)", host: "Fermilab + international collaboration", loc: "Cerro Tololo (CTIO), Chile", cat: "cosmology", status: "active", tags: ["DECam", "final analysis"], url: "https://www.darkenergysurvey.org/",
       desc: "Final cosmology analyses from a six-year wide-field imaging survey with the Dark Energy Camera, constraining dark energy from supernovae, lensing and clustering." },
-    { name: "Vera C. Rubin Observatory — LSST", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "active", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/",
+    { name: "Vera C. Rubin Observatory — LSST", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "active", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/", checked: { date: "2026-11-18", source: "University of Washington", url: "https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/", changed: true },
       desc: "The Legacy Survey of Space and Time began in June 2026 and will image the entire southern sky every few nights for a decade, cataloguing billions of objects for dark energy, the Milky Way and transients. Its first weeks of observing alone turned up more than 11,000 previously unknown asteroids." },
     { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2", cat: "cosmology", status: "commish", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/", checked: { date: "2026-11-18", source: "NASA", url: "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/", changed: true },
       desc: "A wide-field infrared survey telescope targeting dark energy, microlensing exoplanets and a vast census of galaxies. It launched on a Falcon Heavy on 30 August 2026, months ahead of its original schedule, and is finishing its roughly three-month checkout. NASA is scheduled to release its first images on December 7, 2026, with science observations to follow." },
@@ -103,9 +103,9 @@
       desc: "The most comprehensive search for technosignatures, scanning nearby stars and the Galactic plane in radio and optical for signs of technology." },
 
     // ---- Galaxies & Optical/IR ----
-    { name: "James Webb Space Telescope (JWST)", host: "STScI — NASA, ESA & CSA", loc: "Sun–Earth L2", cat: "galaxies", status: "active", tags: ["infrared", "deep fields"], url: "https://webb.nasa.gov/",
+    { name: "James Webb Space Telescope (JWST)", host: "STScI — NASA, ESA & CSA", loc: "Sun–Earth L2", cat: "galaxies", status: "active", tags: ["infrared", "deep fields"], url: "https://webb.nasa.gov/", checked: { date: "2026-11-18", source: "STScI", url: "https://www.stsci.edu/contents/news/jwst/2026/stsci-announces-the-jwst-cycle-5-general-observer-program", changed: true },
       desc: "The flagship 6.5 m infrared observatory probing the first galaxies, star birth and exoplanet atmospheres — the defining telescope of the decade." },
-    { name: "Hubble Space Telescope (HST)", host: "STScI — NASA & ESA", loc: "Low Earth orbit", cat: "galaxies", status: "active", tags: ["UV/optical"], url: "https://hubblesite.org/",
+    { name: "Hubble Space Telescope (HST)", host: "STScI — NASA & ESA", loc: "Low Earth orbit", cat: "galaxies", status: "active", tags: ["UV/optical"], url: "https://hubblesite.org/", checked: { date: "2026-11-18", source: "The Register / NASA RFI", url: "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622", changed: true },
       desc: "After three decades, Hubble continues UV–optical imaging and spectroscopy, complementing Webb across the electromagnetic spectrum." },
     { name: "ALMA", host: "ESO / NRAO / NAOJ", loc: "Chajnantor plateau, Chile", cat: "galaxies", status: "active", tags: ["mm/submm", "disks"], url: "https://www.almaobservatory.org/",
       desc: "A 66-antenna array imaging cold gas and dust — protoplanetary disks, star formation and high-redshift galaxies — at millimetre wavelengths." },
@@ -141,7 +141,7 @@
     // ---- High-Energy & Neutrinos ----
     { name: "IceCube Neutrino Observatory", host: "University of Wisconsin–Madison / NSF", loc: "Amundsen–Scott South Pole Station", cat: "highenergy", status: "active", tags: ["neutrinos", "polar ice"], url: "https://icecube.wisc.edu/",
       desc: "A cubic kilometre of instrumented Antarctic ice detecting high-energy cosmic neutrinos and tracing them back to blazars and other accelerators." },
-    { name: "Chandra X-ray Observatory", host: "Smithsonian Astrophysical Observatory / NASA", loc: "High Earth orbit", cat: "highenergy", status: "active", tags: ["X-ray imaging"], url: "https://chandra.harvard.edu/",
+    { name: "Chandra X-ray Observatory", host: "Smithsonian Astrophysical Observatory / NASA", loc: "High Earth orbit", cat: "highenergy", status: "active", tags: ["X-ray imaging"], url: "https://chandra.harvard.edu/", checked: { date: "2026-11-18", source: "The Planetary Society", url: "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget", changed: true },
       desc: "NASA's flagship X-ray telescope, resolving hot gas in clusters, supernova remnants and the violent surroundings of black holes." },
     { name: "XMM-Newton", host: "European Space Agency", loc: "Highly elliptical Earth orbit", cat: "highenergy", status: "active", tags: ["X-ray spectroscopy"], url: "https://www.cosmos.esa.int/web/xmm-newton",
       desc: "A high-throughput X-ray observatory studying the hot, energetic Universe from neutron stars to active galactic nuclei." },
@@ -163,6 +163,9 @@
   let activeCat = "all";
   let query = "";
   let sortBy = "theme";
+  // Expanded views (assets/currents-detail.js): which programs have one, and which are open.
+  let DETAIL = {};
+  const open = new Set();
 
   const statsHost = $("#curStats");
   const chipsHost = $("#curFilter");
@@ -215,8 +218,9 @@
 
   function card(s) {
     const tags = s.tags.map((t) => `<span class="cur-tag">${esc(t)}</span>`).join("");
+    const d = DETAIL[s.name], isOpen = d && open.has(s.name);
     return `
-      <article class="card cur-card" data-cat="${s.cat}">
+      <article class="card cur-card${isOpen ? " is-open" : ""}" data-cat="${s.cat}" data-name="${esc(s.name)}">
         <div class="cur-card-head">
           <h3>${esc(s.name)}</h3>
           <span class="pill status-${s.status}">${esc(STATUS_LABEL[s.status])}</span>
@@ -227,8 +231,10 @@
         <p class="cur-desc">${esc(s.desc)}</p>
         <div class="cur-foot">
           <div class="cur-tags">${tags}</div>
+          ${d ? `<button type="button" class="cur-more" aria-expanded="${isOpen}">${isOpen ? "Less ▴" : "More ▾"}</button>` : ""}
           <a class="cur-link" href="${esc(s.url)}" target="_blank" rel="noopener">Official site ↗</a>
         </div>
+        ${isOpen ? CurrentsDetail.html(d) : ""}
         ${Provenance.line(s.checked, "cur-checked")}
       </article>`;
   }
@@ -243,8 +249,18 @@
 
   searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); renderGrid(); });
   sortEl.addEventListener("change", () => { sortBy = sortEl.value; renderGrid(); });
+  // Open/close redraws only that card; an opened card spans the full grid row (CSS).
+  gridHost.addEventListener("click", (e) => {
+    const btn = e.target.closest(".cur-more");
+    if (!btn) return;
+    const el = btn.closest(".cur-card"), name = el.dataset.name;
+    if (open.has(name)) open.delete(name); else open.add(name);
+    el.outerHTML = card(STUDIES.find((x) => x.name === name));
+    gridHost.querySelector(`.cur-card[data-name="${CSS.escape(name)}"] .cur-more`)?.focus();
+  });
 
   renderStats();
   renderChips();
   renderGrid();
+  CurrentsDetail.load().then((d) => { DETAIL = d; renderGrid(); });
 })();

@@ -81,7 +81,7 @@ Page-specific files:
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
-| Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list |
+| Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
 | The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
 | Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
@@ -140,6 +140,7 @@ AstroLAB/
 │
 ├─ data/                      # static datasets (served as-is)
 │   ├─ missions.json          # mission catalogue (118 entries) — fetched by Missions
+│   ├─ currents-detail.json   # expanded views for big Currents programs, keyed by name
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms
