@@ -44,18 +44,24 @@
       <p>AstroLAB is a personal astronomy dashboard and sky guide — a single place that pulls together what's happening overhead right now, an interactive star chart, and a reference library, built by one amateur astronomer and shared publicly.</p>
 
       <h2>What's inside</h2>
-      <p><b>🏠 The Record</b> — a live "happening now" feed: upcoming rocket launches, space headlines, astronomical events, and this month's calendar.</p>
-      <p><b>🌌 The Sky</b> — an interactive star chart (search and jump to planets, stars, Messier and deep-sky objects) with tonight's moon phase, viewing conditions, and quick observing links.</p>
+      <p><b>🏠 The Record</b> — a live "happening now" feed: upcoming rocket launches, space headlines, astronomical events, this month's calendar, and a "What's new" strip (also an <a href="/rss">RSS feed</a>).</p>
+      <p><b>🌌 The Sky</b> — an interactive star chart for your place and time. Tap any star or object to see what it is, where it is right now and when it rises and sets; search, or use <i>Jump to</i> for planets, bright stars, all 88 constellations (with their brightest stars), galaxies, nebulae and clusters — each jump frames the object closely with its neighbours in view. Beside it: the Moon's real phase, how dark it is, the cloud forecast for that hour, and <i>Tonight</i> — which planets are up, the best deep-sky objects, and the next few nights' events. The full-screen view (⛶) adds a big chart, a mouse-over readout, night-vision red, a time-lapse and layer controls.</p>
       <p><b>☀️ Space Weather</b> — current solar activity: storm scales, a live rotatable solar disk, a recent-activity time-lapse, flare watch, an aurora outlook, and a map of near-Earth asteroids passing close by.</p>
-      <p><b>☄️ Impacts</b> — the history of things that have struck Earth: major meteorites, impact craters, airbursts, asteroids spotted before they hit, and a live feed of recent fireballs.</p>
-      <p><b>🚀 Missions</b> — a catalogue of milestone space missions, crewed and uncrewed, each expandable into its full story — with an animated recap for finished missions, a live launch tracker for upcoming ones, and where the active deep-space probes are right now.</p>
+      <p><b>🌠 Fireballs</b> — every fireball NASA/JPL has logged since 1988 on a world map, with yearly charts, a sortable log, upcoming meteor-shower peaks and nightly counts of everyday meteors.</p>
+      <p><b>☄️ Impacts</b> — the history of things that have struck Earth: major meteorites, impact craters, airbursts, all thirteen asteroids spotted in space before they hit, and a live feed of recent fireballs.</p>
+      <p><b>👁️ Skywatch</b> — "what did I see?": the usual explanations for odd lights in the sky, and what official investigators have actually concluded about UAP.</p>
+      <p><b>🚀 Missions</b> — a catalogue of milestone space missions, crewed and uncrewed, each expandable into its full story — with an animated recap for finished missions, a live launch tracker for upcoming ones, and where the active deep-space probes are right now. Each card says when it was last checked and against which source, and recently updated ones carry an "Updated" tag.</p>
       <p><b>🛰️ Launches</b> — upcoming and recent rocket launches with site, operator, and purpose.</p>
-      <p><b>🌊 Currents</b> — a directory of the world's ongoing astronomical research programs and instruments.</p>
+      <p><b>🌊 Currents</b> — a directory of the world's ongoing astronomical research programs and instruments; the biggest observatories open into their story so far, key numbers and sources.</p>
       <p><b>📚 Library</b> — readable reference pages: This Month's Sky (with a live "Tonight's Top Targets" list), the full 110-object Messier Catalog, Observing Guides tuned to this gear, and a Glossary.</p>
+      <p><b>🔎 Sources &amp; Freshness</b> — where every section gets its data, how current each one is right now, and the facts we have not been able to confirm yet. <a href="/sources">See it →</a></p>
+
+      <h2>How it keeps current</h2>
+      <p>Live feeds are copied on a schedule (every six hours) so pages are fast and your visit is not handed to each provider. Hand-written sections are re-checked against official sources: every Monday a check flags anything not reviewed in 30 days, the week's space news is matched against the missions and programs here, and facts that can't be confirmed are labelled as such on the page and listed publicly on <a href="/sources">Sources &amp; Freshness</a> until they are.</p>
 
       <h2>How it was built</h2>
       <p>AstroLAB began as a single page lifted out of a larger "HAPPENING NOW" dashboard and was rebuilt from the ground up into its own site. It's deliberately simple under the hood — plain HTML, CSS, and vanilla JavaScript with no framework, a shared shell that injects the nav and footer on every page, and one cohesive design system.</p>
-      <p>It runs on <b>Cloudflare Pages</b> (static hosting) with a handful of small <b>Cloudflare Functions</b> that proxy and cache the feeds a browser can't fetch directly. Most live data comes straight from public APIs in the browser. There's no build step, no framework, and no database — just files.</p>
+      <p>It runs on <b>Cloudflare Pages</b> (static hosting) with a handful of small <b>Cloudflare Functions</b> that fetch and cache the live feeds, so most data reaches your browser from the site's own stored copies rather than from each provider. There's no build step, no framework and no user database — just files, a little cloud storage for those cached copies, and the site's own archives of fireballs and meteors.</p>
       <p>It was built in phases as an evolving personal project, and it keeps growing.</p>
     </section>
 

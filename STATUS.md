@@ -4,19 +4,20 @@ Read by the Projects Dashboard's sync. Only the `key: value` lines are parsed;
 prose around them is ignored. Rewrite this at the end of a session — a STATUS
 older than the last commit counts against the project in the ranking.
 
-updated: 2026-10-21
+updated: 2026-11-19
 health: ok
-next: Work the open questions in data/open-questions.json (first real chance: BepiColombo's Mercury arrival after 21 Nov 2026); try risky changes on the beta first
+next: Recheck the dated open questions (Roman first images 7 Dec, BepiColombo after 10 Dec, Vulcan cause); then start the rest-of-site rework (review all sections, worst first)
 blocked:
-capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star map, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts and weekly digest
+capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star chart with tap-to-identify and a tonight planner, public sources & freshness page, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts, weekly digest with a news-vs-pages check, 6-hourly site health checks
 
 Notes on the three judgement lines, so the next session doesn't have to re-derive them:
 
-- **health `ok`** — nothing is broken. The six-hourly `Seed caches` workflow has
-  run clean since 2026-09-08, the currency check guards against silent staleness,
-  and the Cloudflare cost watch closed at ~1.4% of the Functions free tier.
-- **`next`** is the last unfinished item from the Space Weather batch; the four
-  sibling tiles/hints all shipped.
+- **health `ok`** — nothing is broken. Seed caches now retries LL2 gateway
+  timeouts (the cause of its November failures), the curation check passes, and
+  the 6-hourly Site health job watches uptime, the beta gate, deploy copies and
+  free-tier use (about 7% of the Functions allowance on 2026-11-19).
+- **`next`** — the Sky rework is done and live; TODO.md holds the rest (comets
+  page, richer object cards, more Currents detail views, the site-wide rework).
 - **`blocked` is empty on purpose.** The two real-hardware tests (mount bridge,
   phone-capture upload) wait on physical access to the scope, not on a decision
   or a third party — they don't stall anything else, so they aren't a block.

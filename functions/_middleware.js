@@ -19,6 +19,7 @@ import { notFound, privateGate } from "./lib/private-gate.js";
 
 const HIDDEN = new Set([
   "/CLAUDE.md",
+  "/README.md",
   "/package.json",
   "/package-lock.json",
   "/eslint.config.mjs",

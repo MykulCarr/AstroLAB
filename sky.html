@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>The Sky — AstroLAB</title>
-  <meta name="description" content="Interactive sky chart: search and jump to planets, stars, and deep-sky objects, scrub time, and see tonight's moon phase and viewing conditions for your location." />
+  <meta name="description" content="Interactive sky chart for your place and time: tap any star to identify it, jump to planets, constellations and deep-sky objects, see what is up tonight, the Moon, darkness and clouds, and a full-screen observing mode." />
   <meta name="theme-color" content="#0a0f1a" />
   <link rel="icon" type="image/svg+xml" href="/brand/astrolab-favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/astrolab-favicon-32.png" />
@@ -25,14 +25,14 @@
   <meta property="og:site_name" content="AstroLAB" />
   <meta property="og:url" content="https://astrolaboratory.net/sky" />
   <meta property="og:title" content="The Sky — AstroLAB" />
-  <meta property="og:description" content="Interactive sky chart: search and jump to planets, stars, and deep-sky objects, scrub time, and see tonight's moon phase and viewing conditions for your location." />
+  <meta property="og:description" content="Interactive sky chart for your place and time: tap any star to identify it, jump to planets, constellations and deep-sky objects, see what is up tonight, the Moon, darkness and clouds, and a full-screen observing mode." />
   <meta property="og:image" content="https://astrolaboratory.net/brand/astrolab-og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="AstroLAB — tonight's sky, live." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Sky — AstroLAB" />
-  <meta name="twitter:description" content="Interactive sky chart: search and jump to planets, stars, and deep-sky objects, scrub time, and see tonight's moon phase and viewing conditions for your location." />
+  <meta name="twitter:description" content="Interactive sky chart for your place and time: tap any star to identify it, jump to planets, constellations and deep-sky objects, see what is up tonight, the Moon, darkness and clouds, and a full-screen observing mode." />
   <meta name="twitter:image" content="https://astrolaboratory.net/brand/astrolab-og.png" />
   <!-- share:end -->
 </head>
@@ -130,8 +130,10 @@
 
     <section class="page-note">
       <h2>About this chart</h2>
-      <p>The map is drawn with d3-celestial and computed in your browser for the location and time set in the controls above. Give it a place by name, postal code or coordinates, or use GPS; the choice is kept in local storage so the page opens where you left it. Coordinates, rounded to about a kilometre, are sent to Open-Meteo to look up the place name, time zone and hourly cloud cover — that lookup is the only place your location travels.</p>
-      <p>Drag the hour slider to turn the sky and see what rises before dawn or sets soon after dusk. Times are in the chosen place’s own time zone. The Moon, darkness and cloud readouts all follow the moment the chart shows: the Moon’s phase is worked out from where the Sun and Moon actually are, darkness from how far the Sun is below the horizon, and clouds from the hourly forecast for that hour. Search and Jump to cover 87 hand-picked targets — the Solar System, bright stars, galaxies, nebulae and clusters, most with common aliases ("red planet" finds Mars) — plus all 88 constellations and every named star the chart draws. Tap anything on the chart to see what it is, where it is now and when it rises and sets.</p>
+      <p>The map is drawn with d3-celestial and computed in your browser for the place and time set beside it. Give it a place by name, postal code or coordinates, or use 📍 GPS; the choice is kept in your browser so the page opens where you left it. Times are in that place's own time zone. Your coordinates, rounded to about a kilometre, are sent to Open-Meteo for the place name, time zone and cloud forecast — the only place your location travels.</p>
+      <p><b>Find things.</b> Tap or click any star or object on the chart to see what it is, where it is right now and when it next rises and sets. Search covers named stars, all 88 constellations and the catalogue below; <i>Jump to</i> picks by type, and each constellation lists its brightest stars. Every jump centres the object and zooms as close as it can while its neighbours stay in view to find it by — a whole constellation fills the view. Dimmed entries are below the horizon at the time shown.</p>
+      <p><b>Plan a night.</b> Drag the hour slider to turn the sky. The readouts follow the time shown: the Moon's phase from where the Sun and Moon really are, how dark it is from the Sun's depth below the horizon, and the cloud forecast for that hour. <i>Tonight</i> lists the planets that are up in darkness, the deep-sky objects that climb highest, and the next few nights' events from the sky calendar — tap one to jump the chart to that moment.</p>
+      <p><b>Full screen (⛶).</b> A larger chart with a readout of whatever the mouse points at, plus observing tools: 🔴 night vision (deep red, to keep your dark-adapted eyes), a time-lapse that steps the sky forward, and layers for constellation lines and names, deep-sky objects, the Milky Way, the coordinate grid, the ecliptic and how faint the stars go.</p>
     </section>
   </main>
 

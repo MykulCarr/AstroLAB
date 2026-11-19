@@ -492,3 +492,15 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Preview env has its own `ADMIN_TOKEN` (stored at `~/.astrolab-beta-admin-token` on OEMMEO, not in the repo); no `SEED_TOKEN`, so seeded sections show fallbacks on beta.
 - site-analytics now loads only on the apex hostname.
 - Pick up next: open questions (BepiColombo after 21 Nov); real-hardware tests when at the scope.
+
+
+## 2026-11-19
+
+**Curation, news catch-up, notifications, and the Sky rework.**
+- Fixed Seed caches (retry LL2 5xx) and worked every open question: Juno ACTIVE, New Glenn cause + NG-3, Impacts 10th/12th impactors, Voyager, Odyssey, Hubble/Chandra budgets, Mars fleet + Mars Sample Return cancelled, deep-space cruisers, AARO figures checked against the PDF. Added Vulcan, ESCAPADE, MMX.
+- Staying current: weekly digest "In the news" (tools/news-vs-pages.mjs); provenance `checked` tags on Missions/Currents/Impacts; /sources became Sources & Freshness with /api/freshness and the public open-questions list (moved to data/).
+- Owner notifications: tools/health.mjs every 6 h (uptime, beta gate, hidden paths, failing workflows, cert/domain, deploy copies, free-tier) — one email per problem plus an all-clear; uses a read-only CF_API_TOKEN secret.
+- Beta fixed: the Access app had no policy (why PIN codes never arrived) — GitHub login added; and the beta DNS record pointed at production until repointed to beta.astrolab-bud.pages.dev.
+- Sky page rebuilt: correct time zones, real Moon phase, darkness + hourly clouds, tap-to-identify any star, Jump to (88 constellations with their stars), Tonight list, fly-to framing from the stereographic geometry, 3-column desktop and landscape layout, full view with a big map, hover strip, night vision, time-lapse, layers and a zoom scale. Help, About and README updated to match.
+- Decisions: keep d3-celestial; keep Cloudflare Access (GitHub login) rather than app-level auth; layout was tuned from Mike's screenshots because local headless rendering is blocked by the permission check.
+- Pick up next: the dated open questions; then the rest-of-site review.
