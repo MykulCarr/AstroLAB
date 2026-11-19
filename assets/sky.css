@@ -89,7 +89,7 @@
    ============================================================ */
 /* Sized from the window height as well as width, so on a typical laptop
    (~800px tall) the whole dome fits on screen without scrolling. */
-.skyMapShell { position: relative; width: min(100%, 680px, max(320px, calc(100vh - 380px))); margin: 4px auto 0; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+.skyMapShell { position: relative; width: min(100%, 650px, max(340px, calc((100vh - 170px) * .9))); margin: 4px auto 0; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
 .skyChart { width: 100%; height: 100%; display: block; }
 .skyChart canvas { display: block; margin: 0 auto; }
 /* d3-celestial overrides: hide its built-in location/date toolbar + drop the forced 720px
@@ -176,7 +176,7 @@
   /* Map and side column sit together as one centred group; the map column is
      sized like the map so the pair, not the map alone, is what gets centred. */
   .sky-stage { display: grid; grid-template-columns: auto 320px; justify-content: center; gap: 22px; align-items: stretch; }
-  .sky-stage > .sky-mapcol { width: min(680px, max(320px, calc(100vh - 380px)), calc(100vw - 460px)); margin: 0; }
+  .sky-stage > .sky-mapcol { width: min(650px, max(340px, calc((100vh - 170px) * .9)), calc(100vw - 460px)); margin: 0; }
   .sky-stage > .sky-mapcol .skyMapShell { width: 100%; }
   .sky-stage > .sky-side { contain: size; overflow-y: auto; padding-right: 6px; }
   .sky-stage > .sky-side .sky-targets { border-top: 0; margin-top: 0; padding: 0; }
@@ -337,3 +337,8 @@
 .sky-side .sky-targets { border-top: 0; padding: 0 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--border); }
 /* Breathing room: the dome no longer runs to the frame's edge. */
 .skyMapShell { padding: 14px; box-sizing: border-box; }
+
+/* The zoom bar must fit however narrow the map column gets: the slider gives up width first. */
+.zoomControlSlider { min-width: 0; }
+.zoomControlValue { flex: 0 0 auto; }
+.zoomControlBar .astro-expand-btn { flex: 0 0 auto; }
