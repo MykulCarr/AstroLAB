@@ -12109,5 +12109,280 @@
         }
       ]
     }
+  },
+  {
+    "id": "vulcan",
+    "name": "Vulcan",
+    "emoji": "🚀",
+    "group": "commercial",
+    "operator": "United Launch Alliance",
+    "crewed": false,
+    "when": "2024 – present",
+    "status": {
+      "label": "GROUNDED",
+      "cls": "profile"
+    },
+    "tagline": "ULA's heavy-lift successor to Atlas V and Delta IV",
+    "significance": "Vulcan is United Launch Alliance's replacement for its Atlas V and Delta IV rockets, built to carry the U.S. military's most important satellites as well as commercial and NASA payloads. Its first stage is powered by two methane-fuelled BE-4 engines from Blue Origin, the same engine family as New Glenn, topped by a Centaur V upper stage, with up to six strap-on solid boosters for heavier loads. After five flights it is grounded: its November 2026 launch was the first total mission failure in ULA's history.",
+    "story": [
+      {
+        "date": "January 8, 2024",
+        "heading": "A clean debut",
+        "body": "Vulcan's first flight put Astrobotic's Peregrine Moon lander on course flawlessly. The lander itself later suffered a propellant leak and never reached the Moon, but the rocket did its job."
+      },
+      {
+        "date": "October 2024",
+        "heading": "Losing a nozzle — and making orbit anyway",
+        "body": "On its second certification flight, the nozzle of one solid rocket booster fell away about 37 seconds after liftoff. The core stage made up for the lost thrust and the mission reached its planned orbit, but the anomaly pushed back Vulcan's certification for national security launches to March 2025."
+      },
+      {
+        "date": "August 2025",
+        "heading": "First national security mission",
+        "body": "USSF-106 was Vulcan's first launch for the U.S. Space Force and the first with four boosters — and it went entirely as planned."
+      },
+      {
+        "date": "February 12, 2026",
+        "heading": "A second booster anomaly",
+        "body": "On USSF-87 another solid booster had a nozzle problem. Again the core stage compensated and the payload reached orbit, but the repeat made the Space Force wary of trusting Vulcan with its most valuable satellites, and some launches were moved to SpaceX."
+      },
+      {
+        "date": "November 15, 2026",
+        "heading": "First total failure",
+        "body": "Flying with six boosters for the first time, Vulcan carried 40 Amazon Leo internet satellites. About ten minutes in, the first stage underperformed and separated too low and too slow, and the Centaur upper stage could not make up the difference; all 40 satellites were lost. ULA's preliminary finding is that the BE-4 engines received too little fuel from the vehicle — the engines themselves and the boosters appear to have worked. The FAA is overseeing a mishap investigation; the cause is not yet confirmed."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First new ULA rocket design since the company was formed in 2006.",
+        "First American heavy-lift rocket to fly on methane-fuelled BE-4 engines."
+      ]
+    },
+    "challenges": {
+      "heading": "Challenges",
+      "items": [
+        "Booster nozzle anomalies on two of its first four flights, both survived because the core stage compensated.",
+        "The November 2026 failure, ULA's first outright mission loss, grounds the rocket that much of the Space Force's launch plan and Amazon's Leo constellation depend on."
+      ]
+    },
+    "legacy": {
+      "heading": "Why it matters",
+      "items": [
+        "Vulcan is one of the two rockets the U.S. military relies on for its heaviest satellites; while it is grounded, SpaceX is the only option.",
+        "Amazon bought 38 Vulcan launches for its Leo constellation, so Vulcan's recovery shapes how fast that network can be built."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Flights",
+        "value": "5",
+        "note": "3 with major issues, 1 lost payload"
+      },
+      {
+        "label": "First launch",
+        "value": "January 8, 2024",
+        "note": "Peregrine lander"
+      },
+      {
+        "label": "First-stage engines",
+        "value": "2 × BE-4",
+        "note": "liquid oxygen / methane"
+      },
+      {
+        "label": "Upper stage",
+        "value": "Centaur V",
+        "note": "2 × RL10"
+      },
+      {
+        "label": "Solid boosters",
+        "value": "0, 2, 4 or 6",
+        "note": "Northrop Grumman GEM 63XL"
+      }
+    ],
+    "launches": [
+      "Vulcan"
+    ],
+    "links": [
+      {
+        "label": "Spaceflight Now: Vulcan's first total failure (Nov 2026)",
+        "url": "https://spaceflightnow.com/2026/11/15/ula-suffers-first-total-mission-failure-with-loss-of-vulcan-rocket-carrying-40-amazon-leo-satellites/"
+      },
+      {
+        "label": "SpacePolicyOnline: insufficient fuel flow may have doomed Vulcan",
+        "url": "https://spacepolicyonline.com/news/insufficient-fuel-flow-may-have-doomed-vulcan/"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "SpacePolicyOnline",
+      "url": "https://spacepolicyonline.com/news/insufficient-fuel-flow-may-have-doomed-vulcan/",
+      "changed": true
+    }
+  },
+  {
+    "id": "escapade",
+    "name": "ESCAPADE",
+    "emoji": "🛰️",
+    "group": "nasa",
+    "operator": "NASA / UC Berkeley",
+    "crewed": false,
+    "when": "2025 – en route",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Twin small orbiters to watch the solar wind strip Mars's air",
+    "significance": "ESCAPADE (Escape and Plasma Acceleration and Dynamics Explorers) is a pair of identical small spacecraft that will orbit Mars together to study how the solar wind interacts with the planet and carries its thin atmosphere away — the process that helped turn a once-wetter Mars into the dry world we see. With two spacecraft, one can watch the incoming solar wind while the other measures how Mars responds, at the same moment. It is a low-cost mission in NASA's SIMPLEx program, led by UC Berkeley's Space Sciences Laboratory with spacecraft built by Rocket Lab.",
+    "story": [
+      {
+        "date": "November 13, 2025",
+        "heading": "Launch on New Glenn",
+        "body": "The twins launched from Cape Canaveral on the second flight of Blue Origin's New Glenn — the flight that also landed New Glenn's booster for the first time."
+      },
+      {
+        "date": "Nov 2025 – Nov 2026",
+        "heading": "A year of waiting near L2",
+        "body": "Instead of waiting two years for Earth and Mars to line up, ESCAPADE parked in a kidney-bean-shaped loiter orbit around the Sun–Earth L2 point, about 1.6 million km away. Mission designers say the approach lets a Mars mission launch almost any time."
+      },
+      {
+        "date": "November 7 & 9, 2026",
+        "heading": "Powered Earth flybys",
+        "body": "Each spacecraft swung back past Earth — the first at about 1,600 km, the second at about 1,050 km — and fired its engine for roughly nine minutes at closest approach, using Earth's gravity and its own thrust together to head for Mars. It was NASA's first use of a powered Earth flyby to send a spacecraft to Mars."
+      },
+      {
+        "date": "planned September 2027",
+        "heading": "Arrival at Mars",
+        "body": "Orbit insertion burns are planned for September 7 and 9, 2027. The pair will first fly in formation, then move into different orbits for coordinated two-point measurements, with science operations expected to begin in June 2028."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "NASA's first powered Earth flyby to propel a spacecraft toward Mars.",
+        "Will be the first science mission to choreograph two orbiters around Mars.",
+        "Its loiter orbit near L2 freed it from the usual two-year Mars launch window."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Spacecraft",
+        "value": "2",
+        "note": "identical small orbiters"
+      },
+      {
+        "label": "Launch",
+        "value": "November 13, 2025",
+        "note": "New Glenn NG-2"
+      },
+      {
+        "label": "Mars arrival",
+        "value": "September 2027",
+        "note": "planned"
+      },
+      {
+        "label": "Program",
+        "value": "NASA SIMPLEx",
+        "note": "Heliophysics Division"
+      },
+      {
+        "label": "Principal investigator",
+        "value": "Rob Lillis",
+        "note": "UC Berkeley Space Sciences Laboratory"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: ESCAPADE completes powered Earth flybys (Nov 2026)",
+        "url": "https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/",
+      "changed": true
+    }
+  },
+  {
+    "id": "mmx",
+    "name": "MMX (Martian Moons eXploration)",
+    "emoji": "🌑",
+    "group": "intl",
+    "operator": "JAXA",
+    "crewed": false,
+    "when": "Oct 2026 – en route",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Japan's mission to land on Phobos and bring a piece of it home",
+    "significance": "MMX is Japan's mission to Mars's two small moons, Phobos and Deimos. It will study both from orbit, land on Phobos, collect surface material and return it to Earth — the first samples ever brought back from the Mars system. Where Phobos came from is an open question: a captured asteroid, or debris thrown up by a giant impact on Mars. Samples in a laboratory could settle it.",
+    "story": [
+      {
+        "date": "October 20, 2026",
+        "heading": "Launch on H3",
+        "body": "MMX lifted off from Tanegashima on a Mitsubishi Heavy Industries H3 rocket (the afternoon of October 19 in the U.S.). It carries 13 science instruments from Japan and international partners."
+      },
+      {
+        "date": "planned August 2027",
+        "heading": "Arrival at Mars",
+        "body": "Rather than landing on Mars, MMX will settle into a quasi-satellite orbit around Phobos — circling the little moon as both travel around Mars."
+      },
+      {
+        "date": "no earlier than December 2028",
+        "heading": "Landing on Phobos",
+        "body": "Idefix — a 25 kg four-wheeled rover built by Germany's DLR and France's CNES — can spend up to 100 hours scouting landing sites. On landing, a NASA-provided sampler on one of the legs grabs surface material in seconds, while JAXA's own corer drills deeper."
+      },
+      {
+        "date": "planned 2031",
+        "heading": "Samples home",
+        "body": "The return capsule is due to land in Australia, as Hayabusa and Hayabusa2 did before it."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Will be the first sample return from the Mars system.",
+        "Idefix will be the first rover to drive on a moon of Mars."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "October 20, 2026 (JST)",
+        "note": "H3, Tanegashima"
+      },
+      {
+        "label": "Mars arrival",
+        "value": "August 2027",
+        "note": "planned"
+      },
+      {
+        "label": "Phobos landing",
+        "value": "No earlier than Dec 2028"
+      },
+      {
+        "label": "Sample return",
+        "value": "2031",
+        "note": "landing in Australia"
+      },
+      {
+        "label": "Instruments",
+        "value": "13",
+        "note": "incl. NASA's MEGANE and P-Sampler"
+      }
+    ],
+    "links": [
+      {
+        "label": "SpacePolicyOnline: MMX en route to Mars (Oct 2026)",
+        "url": "https://spacepolicyonline.com/news/jaxas-mmx-enroute-to-mars-to-return-samples-of-phobos/"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-18",
+      "source": "SpacePolicyOnline",
+      "url": "https://spacepolicyonline.com/news/jaxas-mmx-enroute-to-mars-to-return-samples-of-phobos/",
+      "changed": true
+    }
   }
 ]

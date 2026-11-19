@@ -139,7 +139,7 @@ AstroLAB/
 ├─ brand/                     # logo kit: favicons, app icons, wordmark, logos
 │
 ├─ data/                      # static datasets (served as-is)
-│   ├─ missions.json          # mission catalogue (115 entries) — fetched by Missions
+│   ├─ missions.json          # mission catalogue (118 entries) — fetched by Missions
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms

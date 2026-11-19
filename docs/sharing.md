@@ -23,7 +23,7 @@ calendar sit right below, and the nav shows the breadth in one glance.
 
 Two exceptions worth making deliberately:
 
-- **Missions** (`/missions`) is the deepest content on the site — 115 mission
+- **Missions** (`/missions`) is the deepest content on the site — 118 mission
   histories. Better for anyone who arrives from a spaceflight discussion.
 - **Space Weather** (`/spaceweather`) is the most visually striking page and the
   one most likely to make someone stay. Good for a "look at this" share.
