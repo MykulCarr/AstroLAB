@@ -393,3 +393,66 @@
 @media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) {
   .sky-stage > .sky-controls { grid-column: 1 / -1; }
 }
+
+/* ============================================================
+   Polish: one visual system for the whole Sky panel.
+   Every block shares a card; every heading, field, button and slider
+   shares one size and one look. Kept last so it wins over earlier rules.
+   ============================================================ */
+.astrolab-sky-card { --sky-r: 12px; --sky-h: 42px; --sky-gap: 14px; }
+.sky-block { background: rgba(255,255,255,.025); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; gap: 12px; align-content: start; }
+.sky-h, .sky-tn-h { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; color: var(--accent-2); }
+.sky-tn-h small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); }
+.sky-controls { padding: 14px 16px 6px; gap: var(--sky-gap); }
+.sky-title h2 { font-size: 24px; }
+
+/* Fields and buttons: one height, one radius. */
+.astrolab-sky-card .input, .astrolab-sky-card .sky-sel select { height: var(--sky-h); min-height: var(--sky-h); border-radius: var(--sky-r); }
+.astrolab-sky-card .btn { height: var(--sky-h); border-radius: var(--sky-r); padding: 0 14px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.sky-inputs { display: grid; gap: 8px; }
+.sky-location-group, .sky-datetime-group { display: flex; gap: 8px; }
+.sky-location-group input, .sky-datetime-group input { flex: 1; min-width: 0; }
+
+/* Sliders: the hour slider takes the same violet-blue as zoom. */
+.sky-timeslider { gap: 10px; }
+.sky-timeslider-label { color: var(--accent-2); font-size: 10.5px; min-width: 0; }
+.sky-slider { background: linear-gradient(to right, #3b82f6, #8b5cf6); height: 6px; }
+.sky-slider::-webkit-slider-thumb { background: #fff; border: 3px solid #8b5cf6; box-shadow: 0 0 0 4px rgba(139,92,246,.25); }
+.sky-slider::-moz-range-thumb { background: #fff; border: 3px solid #8b5cf6; box-shadow: 0 0 0 4px rgba(139,92,246,.25); }
+
+/* Readouts: tidy rows instead of mismatched pills. */
+.sky-status { display: grid; gap: 6px; }
+.sky-status-pill { white-space: normal; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: rgba(255,255,255,.03); }
+.sky-notice { margin: 0; font-size: 12.5px; }
+
+/* Jump to + Tonight use the same block; their inner pieces match the fields. */
+.sky-side .sky-targets, .sky-targets { border: 1px solid var(--border); margin: 0; padding: 14px; }
+.sky-tonight { padding: 14px; }
+.sky-jd { border-radius: var(--sky-r); }
+.sky-tn-item { border-radius: 10px; }
+.sky-tonight h4 { margin: 6px 0 4px; }
+
+/* Map frame + zoom bar in the same language. */
+.skyMapShell { border-radius: 14px; }
+.zoomControlBar { background: rgba(255,255,255,.025); border: 1px solid var(--border); border-radius: 14px; box-shadow: none; margin-top: 10px; }
+.zoomHomeBtn { border-radius: 10px; }
+
+/* Phones/tablets: blocks stack with even spacing; side column gets a gutter. */
+@media (max-width: 999px) {
+  .sky-side { display: grid; gap: var(--sky-gap); padding: var(--sky-gap) 16px 0; }
+}
+
+/* Desktop ≥ 1200px: [ controls / Jump to | map | Tonight ].
+   .sky-side dissolves (display: contents) so Jump to can sit under the
+   controls on the left while Tonight takes the right column. The map spans
+   both rows and sets the height; Jump to and Tonight scroll inside it. */
+@media (min-width: 1200px) {
+  .astrolab-sky-card .sky-stage { grid-template-columns: 290px auto 300px; grid-template-rows: auto minmax(230px, 1fr); column-gap: 34px; row-gap: var(--sky-gap); align-items: stretch; padding: 16px 20px 0; }
+  .astrolab-sky-card .sky-stage > .sky-controls { grid-column: 1; grid-row: 1; padding: 0; }
+  .astrolab-sky-card .sky-stage > .sky-mapcol { grid-column: 2; grid-row: 1 / span 2; }
+  .astrolab-sky-card .sky-stage > .sky-side { display: contents; }
+  .astrolab-sky-card .sky-side > .sky-targets { grid-column: 1; grid-row: 2; contain: size; overflow-y: auto; }
+  .astrolab-sky-card .sky-side > .sky-tonight { grid-column: 3; grid-row: 1 / span 2; contain: size; overflow-y: auto; }
+  .astrolab-sky-card .sky-jump-detail { max-height: none; }
+  .astrolab-sky-card .zoomControlBar { margin-top: 0; }
+}
