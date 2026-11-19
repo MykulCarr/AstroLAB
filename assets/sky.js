@@ -594,14 +594,38 @@
     // better than zooming into the sky you're leaving. duration only *delays*
     // the next step — it can't shorten the underlying transition — so 0 lets
     // the steps chain as soon as each finishes. The whole flight takes ~5s.
+    // Framing: how far to zoom so the target is as close as possible while its
+    // neighbours stay in view to find it by. The chart is stereographic: at
+    // zoom z the view's edge is 2·atan(1/z) from the centre (zoom 1 = horizon
+    // to horizon), so to show `half` degrees either side, z = 1 / tan(half/2).
+    //   • a constellation fills the view with a small margin — its centre and
+    //     radius are measured from its stick figure (sky-catalog.js);
+    //   • anything else — star, planet, Moon, galaxy, cluster — gets a field
+    //     about 30° across: the object centred, a few bright neighbours round it.
+    const POINT_HALF_FIELD = 15;
+    const zoomForHalf = (half) => Math.max(1, Math.min(9, 1 / Math.tan((half / 2) * Math.PI / 180)));
+    let catalogCons = [];
+    if (window.SkyCatalog) SkyCatalog.load().then((d) => { catalogCons = d.cons; });
+    function framing(target) {
+      let t = target;
+      if (t.cat === "Constellations" && !t.size) {
+        const name = t.label.toLowerCase();
+        t = catalogCons.find((c) => c.label.toLowerCase() === name) || t;
+      }
+      // A constellation: its measured radius plus a quarter, and never tighter
+      // than a single object gets, so even tiny Crux keeps its surroundings.
+      if (t.radius) return { center: [t.lon, t.lat], zoom: zoomForHalf(Math.min(80, Math.max(POINT_HALF_FIELD, t.radius * 1.25 + 2))) };
+      return { center: t.lon != null && t.lat != null ? [t.lon, t.lat] : null, zoom: zoomForHalf(POINT_HALF_FIELD) };
+    }
+
     function jumpToObject(target) {
       if (!target || !window.Celestial) return;
       try {
-        const safeCenter = target.lon !== null && target.lon !== undefined && target.lat !== null && target.lat !== undefined
-          ? [target.lon, target.lat, 0] : null;
+        const frame = framing(target);
+        const safeCenter = frame.center ? [frame.center[0], frame.center[1], 0] : null;
         const currentZoom = Celestial.zoomBy();
         const baseZoom = Number.isFinite(currentZoom) && currentZoom > 0 ? currentZoom : 1;
-        const zoomFactor = Number.isFinite(target.zoomFactor) && target.zoomFactor > 0 ? target.zoomFactor : 1.5;
+        const zoomFactor = frame.zoom;
         const flyTo = (center) => Celestial.animate([
           { param: "zoom", value: 1 / baseZoom, duration: 0 },
           { param: "center", value: center, duration: 0 },

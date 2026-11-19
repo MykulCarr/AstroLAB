@@ -9,9 +9,9 @@
        calendar (/api/ical, In-The-Sky.org), keeping what you can go out and
        see (conjunctions, occultations, showers, eclipses, phases) and
        dropping orbital bookkeeping (perihelion, apogee, solar conjunction).
-   Tapping an item sets the chart to the best moment and flies there at a
-   "context" zoom — wide enough to see the surrounding constellations, so you
-   can find it in your own sky — then opens its info card.
+   Tapping an item sets the chart to the best moment and flies there — framed
+   by sky.js as close as it can be while its neighbours stay in view to find
+   it by — then opens its info card.
 
    "Tonight" = from the end of nautical twilight (Sun 12° down) to the start of
    the next one, found by stepping the Sun's altitude in 10-minute steps.
@@ -21,7 +21,7 @@
 (() => {
   "use strict";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const STEP = 10 * 60e3, DARK = -12, CONTEXT_ZOOM = 1.4;
+  const STEP = 10 * 60e3, DARK = -12;
   let o = null, cal = null, items = [];
 
   // Where each major shower's meteors appear to come from (J2000, approximate).
@@ -150,7 +150,7 @@
     // Moon at noon) keeps the current time rather than showing a sunlit sky.
     const sunP = posOf({ planetId: "sol" }, it.when);
     if (sunP && alt(sunP, it.when) < DARK) o.setChartDate(it.when);
-    o.fly({ ...it.t, zoomFactor: CONTEXT_ZOOM });
+    o.fly(it.t);   // framing (how close to zoom) is decided in sky.js
     if (it.t.planetId || it.t.lon != null) o.show(it.t);
   }
 

@@ -27,7 +27,7 @@
 
   async function build() {
     const get = (f) => fetch(BASE + f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [starsGeo, names, consGeo] = await Promise.all([get("stars.6.json"), get("starnames.json"), get("constellations.json")]);
+    const [starsGeo, names, consGeo, linesGeo] = await Promise.all([get("stars.6.json"), get("starnames.json"), get("constellations.json"), get("constellations.lines.json")]);
     if (!starsGeo || !consGeo) return { stars: [], cons: [] };
 
     const consById = new Map();
@@ -44,6 +44,28 @@
       if (!consById.has(f.id)) consById.set(f.id, c);
       return c;
     });
+
+    // True centre and size of each figure, from its stick-figure lines: the
+    // mean direction of every line point (averaged as 3-D unit vectors, so a
+    // figure straddling RA 0°/360° comes out right) and the farthest point's
+    // distance from it. The "display" size in constellations.json is a zoom
+    // hint, not an angular extent (tiny Crux scores 50, Orion 75).
+    const D = Math.PI / 180;
+    const linesById = {};
+    for (const f of (linesGeo && linesGeo.features) || []) (linesById[f.id] = linesById[f.id] || []).push(f);
+    const used = {};
+    for (const c of cons) {
+      const k = used[c.id] = (used[c.id] || 0) + 1;
+      const f = (linesById[c.id] || [])[k - 1];
+      const pts = f ? f.geometry.coordinates.flat() : [];
+      if (!pts.length) continue;
+      let x = 0, y = 0, z = 0;
+      for (const [ra, de] of pts) { x += Math.cos(de * D) * Math.cos(ra * D); y += Math.cos(de * D) * Math.sin(ra * D); z += Math.sin(de * D); }
+      const lon = Math.atan2(y, x) / D, lat = Math.atan2(z, Math.hypot(x, y)) / D;
+      const sep = ([ra, de]) => Math.acos(Math.max(-1, Math.min(1,
+        Math.sin(de * D) * Math.sin(lat * D) + Math.cos(de * D) * Math.cos(lat * D) * Math.cos((ra - lon) * D)))) / D;
+      c.lon = lon; c.lat = lat; c.radius = Math.max(...pts.map(sep));
+    }
 
     const stars = starsGeo.features.map((f) => {
       const n = (names && names[f.id]) || {};
