@@ -49,9 +49,9 @@
     {
       "name": "Comets",
       "href": "/comets",
-      "source": "Minor Planet Center",
+      "source": "Minor Planet Center + NASA JPL",
       "url": "https://www.minorplanetcenter.net/iau/MPCORB/CometEls.txt",
-      "how": "Orbits fetched by our server and kept up to 12 hours (the MPC updates daily); each comet's position and predicted brightness are worked out on the page at the moment you visit.",
+      "how": "Orbits fetched by our server and kept up to 12 hours (the MPC updates daily); each comet's position and predicted brightness are worked out on the page at the moment you visit. Sizes, a few notable comets' orbits and the Close to Earth list come from NASA JPL the same way.",
       "every": "orbits 12 hours",
       "live": "visit"
     },

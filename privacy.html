@@ -56,7 +56,7 @@
       <p>The star chart is the one place this used to be worse: its library and catalogs came from a public CDN, so that CDN saw every visit to the sky chart. They are now served from this site instead.</p>
 
       <h2>Feed Proxies</h2>
-      <p>Some feeds are fetched server-side instead, through small Cloudflare Functions on this site, either because the provider doesn't allow direct browser requests or to cache the result. These cover launches, near-Earth objects and their orbits, comet orbits (from the Minor Planet Center), fireball events, and the astronomical calendar. When a request goes through a proxy, the upstream provider sees our server rather than you — but the request still passes through Cloudflare's logs as described above.</p>
+      <p>Some feeds are fetched server-side instead, through small Cloudflare Functions on this site, either because the provider doesn't allow direct browser requests or to cache the result. These cover launches, near-Earth objects and their orbits, comet orbits (from the Minor Planet Center) and comet close approaches (from NASA JPL), fireball events, and the astronomical calendar. When a request goes through a proxy, the upstream provider sees our server rather than you — but the request still passes through Cloudflare's logs as described above.</p>
 
       <h2>Analytics</h2>
       <p>This site uses <b>Cloudflare Web Analytics</b>, which is cookieless and does not fingerprint or track individuals across sites. It reports aggregate figures such as page views and referrers so we know which pages are used and whether anything is broken. There are no advertising cookies, no behavioural profiling, and nothing is sold or shared with advertisers.</p>

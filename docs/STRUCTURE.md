@@ -87,7 +87,7 @@ Page-specific files:
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
-| Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache) |
+| Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
@@ -154,6 +154,7 @@ AstroLAB/
 │   ├─ sources.json           # /sources table: each section, its source, cadence, reviewed date
 │   ├─ open-questions.json    # facts we could not confirm — public on /sources, read by check-curated + digest
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
+│   ├─ comets-notable.json    # notable comets: des, tags, one-line "why" (Comets page)
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms
 │   └─ (observatory seed data moved to observatory/data.json — gated)

@@ -83,13 +83,23 @@
   function openBig(list, now, info) {
     const sheet = AstroModal.open({
       icon: "🗺️", title: "Where the comets are", wide: true,
-      sub: "Top-down view of the solar system out to Saturn · tap a comet",
+      sub: "Top-down view of the solar system out to Saturn · tap a comet, or pick one from the list",
       body: `<div class="cm-big"><div class="cm-big-map">${svg(list, now, true)}</div>
-        <div class="cm-big-info" id="cmBigInfo"><p>Tap a comet on the map for its speed, size, journey and what it's made of.</p></div></div>`,
+        <div class="cm-big-side">
+          <details class="cm-inview"><summary>All ${list.length} comets in this view</summary>
+            <div class="cm-inview-list">${list.map(({ c }, n) => {
+              const r = CometOrbit.helio(c, new Date(now)).r;
+              return `<button type="button" class="cm-inview-row" data-ci="${n}"><i class="cm-swatch c${n % 4}"></i><span>${esc(c.name)}</span><small>${r.toFixed(1)} AU</small></button>`;
+            }).join("")}</div>
+          </details>
+          <div class="cm-big-info" id="cmBigInfo"><p>Tap a comet on the map for its speed, size, journey and what it's made of.</p></div>
+        </div></div>`,
     });
     const pick = (n) => {
-      sheet.querySelectorAll(".cm-comet.on").forEach((g) => g.classList.remove("on"));
-      sheet.querySelector(`[data-ci="${n}"]`)?.classList.add("on");
+      // Highlight it in both places: its path on the map and its row in the list.
+      sheet.querySelectorAll(".on[data-ci]").forEach((g) => g.classList.remove("on"));
+      sheet.querySelectorAll(`[data-ci="${n}"]`).forEach((g) => g.classList.add("on"));
+      sheet.querySelector(`.cm-inview-row[data-ci="${n}"]`)?.scrollIntoView({ block: "nearest" });
       info(list[n].c, sheet.querySelector("#cmBigInfo"));
     };
     sheet.addEventListener("click", (e) => { const g = e.target.closest("[data-ci]"); if (g) pick(+g.dataset.ci); });

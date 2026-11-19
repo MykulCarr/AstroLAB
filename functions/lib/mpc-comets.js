@@ -17,7 +17,7 @@ export function parseCometEls(text, now = Date.now(), years = 4) {
     const tp = Date.UTC(y, m - 1, 1) + (d - 1) * 864e5;
     if (Math.abs(tp - now) > span) continue;
     const row = {
-      name: line.slice(102, 158).trim(),
+      name: line.slice(102, 158).trim().replace(/`/g, "ʻ"),   // the MPC writes ʻOumuamua with a backtick
       tp, q: num(31, 39), e: num(42, 49), w: num(52, 59), node: num(62, 69), i: num(72, 79),
       H: num(92, 95), k: num(97, 100),
     };

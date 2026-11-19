@@ -92,6 +92,13 @@
     <li>🪨 <b>Dust and rock</b> — silicate grains, often more of it than ice</li>
     <li>🧪 <b>Organic compounds</b> — carbon-rich molecules; Rosetta found the amino acid glycine at 67P</li></ul>
     <p>Near the Sun the ices turn straight to gas, puffing out the glowing <b>coma</b> and two tails: a curved, yellowish <b>dust tail</b> and a straight, bluish <b>ion tail</b> pointing away from the Sun. This is the typical comet; this one's own make-up hasn't been measured.</p></div>`;
+  const makeupFor = (c) => (notes.get(c)?.kind?.includes("not a comet")
+    ? `<div class="cm-makeup"><b>What it's made of</b><p>Unknown, and still argued over. No gas or dust was ever seen, yet it sped up slightly as it left, as escaping gas would push it. Ideas include a fragment of hydrogen or nitrogen ice, or a thin, light shard; none is settled.</p></div>`
+    : MAKEUP);
+  // "Why it matters" lines for notable comets (comets-notable.js), keyed by element object.
+  const notes = new Map();
+  const whyHtml = (c) => (notes.get(c) ? `<p class="cm-why">${notes.get(c).kind ? `<b>${esc(notes.get(c).kind)}.</b> ` : ""}${esc(notes.get(c).why)}</p>` : "");
+
   async function sizeLine(des) {
     try {
       const r = await fetch(`/api/sbdb?des=${encodeURIComponent(des)}&phys=1`);
@@ -108,7 +115,7 @@
       icon: "💫", title: c.name,
       sub: `${d.lvl} · mag ~${d.o.mag.toFixed(1)} now (predicted)`,
       facts: d.facts,
-      body: `<p class="cm-size" id="cmSize">Looking up its size…</p>${MAKEUP}<p class="cm-note">Brightness is a forecast from the Minor Planet Center's fitted formula; comets often run a magnitude or two away from it, and can flare or fade without warning.</p>`,
+      body: `${whyHtml(c)}<p class="cm-size" id="cmSize">Looking up its size…</p>${makeupFor(c)}<p class="cm-note">Brightness is a forecast from the Minor Planet Center's fitted formula; comets often run a magnitude or two away from it, and can flare or fade without warning.</p>`,
       actions: d.actions,
     });
     sizeLine(d.des).then((t) => { const el = sheet.querySelector("#cmSize"); if (el) el.innerHTML = t; });
@@ -120,7 +127,7 @@
       const n = list.findIndex((x) => x.c === c), d = details(c, now, nowTonight(n));
       el.innerHTML = `<h3>💫 ${esc(c.name)}</h3><p class="am-sub">${esc(d.lvl)} · mag ~${d.o.mag.toFixed(1)} now (predicted)</p>
         <div class="am-facts">${factRows(d.facts)}</div>
-        <p class="cm-size">Looking up its size…</p>${MAKEUP}
+        ${whyHtml(c)}<p class="cm-size">Looking up its size…</p>${makeupFor(c)}
         <div class="am-actions">${d.actions.map((a) => `<a class="am-btn${a.primary ? " primary" : ""}" href="${esc(a.href)}"${a.external ? ' target="_blank" rel="noopener"' : ""}>${esc(a.label)}${a.external ? " ↗" : ""}</a>`).join("")}</div>`;
       sizeLine(d.des).then((t) => { const s = el.querySelector(".cm-size"); if (s && el.contains(s)) s.innerHTML = t; });
     };
@@ -130,10 +137,16 @@
   /* ---------- orbit map (comet-map.js): small here, tap to enlarge ---------- */
   function renderMap(list, now) {
     $("#cmMap").innerHTML = `${CometMap.svg(list, now, false)}<button type="button" class="cm-enlarge" id="cmEnlarge">⛶ Enlarge — whole journeys, tap a comet</button>`;
-    const open = () => CometMap.openBig(list, now, mapInfo(list, now));
+    const open = () => {
+      const inView = extraForMap.filter((x) => !list.some((y) => y.c === x.c) && CometOrbit.helio(x.c, new Date(now)).r <= 10);
+      const all = [...list, ...inView];
+      CometMap.openBig(all, now, mapInfo(all, now));
+    };
     $("#cmEnlarge").onclick = open;
     $("#cmMap").querySelector("svg").addEventListener("click", open);
   }
+
+  let extraForMap = [];
 
   /* ---------- coming to the Sun in the next 12 months ---------- */
   function renderComing(comets, now) {
@@ -188,7 +201,13 @@
     renderMap(list, now);
     renderComing(d.comets, now);
     wireRows(list, now);
-    $("#cmAsOf").textContent = `Orbits from the Minor Planet Center, ${d.count} comets near perihelion · fetched ${fmtDate(d.fetched)}`;
+    $("#cmAsOf").textContent = `Orbits from the Minor Planet Center (${d.count} comets) and NASA JPL · fetched ${fmtDate(d.fetched)}`;
+    // Notable comets and Earth close passes (comets-notable.js).
+    if (window.CometsNotable) CometsNotable.init({
+      comets: d.comets, now,
+      open: (c) => openComet(c, now, null),
+      changed: (rows) => { rows.forEach((x) => notes.set(x.c, { why: x.why, kind: x.kind })); extraForMap = rows.map((x) => ({ c: x.c, o: CometOrbit.observe(x.c, new Date(now)) })); },
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

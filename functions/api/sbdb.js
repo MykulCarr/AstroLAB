@@ -3,7 +3,7 @@
 // adds them and edge-caches the result (orbital elements barely change → cache 12 h).
 // GET /api/sbdb?des=2018%20GE  →  slim { des, name, epoch, a, e, i, om, w, ma, per, q, ad }
 // GET /api/sbdb?des=67P&phys=1  →  the same plus phys: { diameter (km), rotation (h), density (g/cm³),
-//                                  albedo } — whichever JPL has measured (the Comets page's pop-up)
+//                                  albedo, m1, k1 } — whichever JPL has measured (the Comets page's pop-up)
 import { corsHeaders } from "../lib/cors.js";
 
 const json = (obj, status, cache, cors) => new Response(JSON.stringify(obj), {
@@ -37,7 +37,7 @@ export async function onRequestGet({ request, env }) {
       clsCode: (obj.orbit_class && obj.orbit_class.code) || "",
       epoch: parseFloat(orb.epoch),
       a: els.a, e: els.e, i: els.i, om: els.om, w: els.w, ma: els.ma,
-      per: els.per, q: els.q, ad: els.ad,
+      per: els.per, q: els.q, ad: els.ad, tp: els.tp,
       ...(phys ? { phys: physOf(d.phys_par) } : {}),
     }, 200, "public, max-age=21600");
   } catch (e) {
@@ -48,5 +48,6 @@ export async function onRequestGet({ request, env }) {
 // Only the measured physical facts a reader can use; JPL lists many more.
 function physOf(list) {
   const get = (n) => { const p = (list || []).find((x) => x.name === n); const v = p && parseFloat(p.value); return Number.isFinite(v) ? v : null; };
-  return { diameter: get("diameter"), rotation: get("rot_per"), density: get("density"), albedo: get("albedo") };
+  // M1/K1: a comet's brightness formula (m = M1 + 5·log Δ + K1·log r), for comets the MPC file lacks.
+  return { diameter: get("diameter"), rotation: get("rot_per"), density: get("density"), albedo: get("albedo"), m1: get("M1"), k1: get("K1") };
 }
