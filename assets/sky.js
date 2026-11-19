@@ -721,11 +721,17 @@
       // measure that column and hand its height to CSS (--full-h, --full-map).
       // A ResizeObserver keeps them in step if the column changes height.
       let fullRO = null;
+      // The map spans from the top of the first card (Where & when) to the
+      // bottom of the last (Observing tools); the search box sits above it,
+      // level with the title. --full-h is the whole column, for Tonight.
       const fitFull = () => {
-        const ctl = mapCol.querySelector(".sky-controls"), search = mapCol.querySelector(".skySearchRow");
-        if (!ctl) return;
-        mapCol.style.setProperty("--full-h", `${ctl.offsetHeight}px`);
-        mapCol.style.setProperty("--full-map", `${ctl.offsetHeight - (search ? search.offsetHeight + 10 : 0)}px`);
+        const ctl = mapCol.querySelector(".sky-controls");
+        const cards = ctl ? [...ctl.querySelectorAll(":scope > .sky-block")].filter((el) => el.offsetHeight) : [];
+        if (!cards.length) return;
+        const col = ctl.getBoundingClientRect(), first = cards[0].getBoundingClientRect(), last = cards[cards.length - 1].getBoundingClientRect();
+        mapCol.style.setProperty("--full-h", `${Math.round(col.height)}px`);
+        mapCol.style.setProperty("--full-top", `${Math.round(first.top - col.top)}px`);
+        mapCol.style.setProperty("--full-map", `${Math.round(last.bottom - first.top)}px`);
       };
       const onOpen = () => {
         fitFull(); nudge();
@@ -733,7 +739,7 @@
       };
       const onClose = () => {
         if (fullRO) { fullRO.disconnect(); fullRO = null; }
-        mapCol.style.removeProperty("--full-h"); mapCol.style.removeProperty("--full-map");
+        mapCol.style.removeProperty("--full-h"); mapCol.style.removeProperty("--full-top"); mapCol.style.removeProperty("--full-map");
         nudge();
         if (window.SkyTools) SkyTools.stop();
       };

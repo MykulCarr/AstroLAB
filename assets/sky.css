@@ -677,3 +677,24 @@
   .astrolab-sky-card .zoomTicks span { left: 4px; top: calc(100% - var(--at)); transform: translateY(-50%); font-size: 8px; }
   .astrolab-sky-card .zoomTicks span::before { left: -5px; top: 50%; width: 3px; height: 1px; }
 }
+
+/* ============================================================
+   Fix: the upright zoom bar must take the map's height, never set it.
+   contain: size stops its contents (a vertical range input has its own
+   natural length) from growing the grid row; stretch then makes it exactly
+   as tall as the map beside it. The slider is pinned to the track's full
+   length, and the scale is inset 7px (the thumb's radius) at both ends.
+   ============================================================ */
+@media (min-width: 1200px) {
+  .astrolab-sky-card .zoomControlBar, .sky-full .zoomControlBar { contain: size; align-self: stretch; height: auto; }
+  .astrolab-sky-card .zoomTrack, .sky-full .zoomTrack { position: relative; flex: 1 1 0; min-height: 0; }
+  .astrolab-sky-card .zoomTrack .zoomControlSlider, .sky-full .zoomTrack .zoomControlSlider { position: absolute; top: 0; bottom: 0; left: 6px; height: auto; width: 14px; margin: 0; }
+  .astrolab-sky-card .zoomTicks, .sky-full .zoomTicks { top: 7px; bottom: 7px; }
+  .astrolab-sky-card .zoomControlBar .astro-expand-btn { height: 32px; font-size: 18px; line-height: 1; }
+
+  /* Full view: map row from the top of the first card to the bottom of the
+     last (sky.js measures them); the search box fills the row above. */
+  .sky-full .sky-mapcol { grid-template-rows: var(--full-top, auto) var(--full-map, auto); row-gap: 0; align-items: stretch; align-content: start; }
+  .sky-full .sky-mapcol > .skySearchRow { align-self: start; margin: 0; }
+  .sky-full .skyMapShell { width: min(var(--full-map, calc(100vh - 140px)), calc(100vw - 690px)); height: auto; align-self: start; }
+}
