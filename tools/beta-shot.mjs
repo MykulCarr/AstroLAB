@@ -14,6 +14,9 @@
      (Git Bash on Windows rewrites "/comets" into a file path: run with MSYS_NO_PATHCONV=1)
      node tools/beta-shot.mjs /comets --out <dir>  → somewhere else
      node tools/beta-shot.mjs /comets --local      → http://127.0.0.1:8788 (wrangler pages dev), no token
+     node tools/beta-shot.mjs /comets --live       → the public site (after a deploy), no token
+     node tools/beta-shot.mjs --widths / /sky …    → just each page's content width (fast; --at 1920 for another screen)
+     node tools/beta-shot.mjs /comets --click "#cmEnlarge" [--click …]  → press things first, in order
    Prints each PNG path, and every console error / uncaught exception on the page.
    Shots go to the temp folder, NOT the repo: `wrangler pages deploy .` uploads the
    working directory whatever .gitignore says, so a shot saved here would go public. */
@@ -27,8 +30,9 @@ const paths = args.filter((a) => a.startsWith("/"));
 const path = paths[0] || "/";
 const widthsOnly = args.includes("--widths");   // no shots: each page's content width at 1440 px
 const local = args.includes("--local");
+const live = args.includes("--live");   // the public site: no token needed, none sent
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : join(tmpdir(), "astrolab-beta-shots");
-const BASE = local ? "http://127.0.0.1:8788" : "https://beta.astrolaboratory.net";
+const BASE = local ? "http://127.0.0.1:8788" : live ? "https://astrolaboratory.net" : "https://beta.astrolaboratory.net";
 const SIZES = [["phone", 390, 844, true], ["desktop", 1440, 900, false]];
 
 const CHROMES = [
@@ -40,7 +44,7 @@ const chrome = CHROMES.find((p) => existsSync(p));
 if (!chrome) { console.error("No Chrome or Edge found."); process.exit(1); }
 
 let token = null;
-if (!local) {
+if (!local && !live) {
   const f = join(homedir(), ".astrolab-beta-access.json");
   if (!existsSync(f)) { console.error(`Missing ${f} — see the header of this file.`); process.exit(1); }
   token = JSON.parse(readFileSync(f, "utf8"));
