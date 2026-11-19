@@ -13,15 +13,18 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtDateTime = (d) => d.toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  // Upcoming: a ticking T−[Nd ]HH:MM:SS. Past: a coarse "3d 4h ago".
   function relative(target) {
     const ms = target - Date.now();
-    const past = ms < 0; const a = Math.abs(ms);
+    const a = Math.abs(ms);
     const d = Math.floor(a / 86400000);
     const h = Math.floor((a % 86400000) / 3600000);
     const m = Math.floor((a % 3600000) / 60000);
-    const out = d > 0 ? `${d}d ${h}h` : h > 0 ? `${h}h ${m}m` : `${m}m`;
-    return past ? `${out} ago` : `T-${out}`;
+    if (ms < 0) return `${d > 0 ? `${d}d ${h}h` : h > 0 ? `${h}h ${m}m` : `${m}m`} ago`;
+    const p = (x) => String(x).padStart(2, "0");
+    return `T−${d ? d + "d " : ""}${p(h)}:${p(m)}:${p(Math.floor((a % 60000) / 1000))}`;
   }
+  window.LaunchClock = relative;   // shared with launch-hero.js
   const ago = (t) => {
     const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
     if (s < 90) return "just now";
@@ -68,14 +71,14 @@
       l.orbit ? `<span class="pill accent">${esc(l.orbit)}</span>` : "",
       l.providerType ? `<span class="pill tbd">${esc(l.providerType)}</span>` : ""
     ].join("");
-    return `<div class="card">
+    return `<div class="card" id="launch-${esc(l.id)}">
       <div class="launch-row">
         ${l.img ? `<img class="launch-thumb" src="${esc(l.img)}" alt="" loading="lazy" />` : ""}
         <div style="min-width:0">
           <h3>${esc(l.name)}</h3>
           <div class="sub">${out(l.provider, l.providerUrl)}${l.country ? " · " + esc(l.country) : ""}</div>
           <div style="margin-top:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap">
-            ${net ? `<span class="countdown">${relative(net)}</span>` : ""}
+            ${net ? `<span class="countdown${net - Date.now() > 0 && net - Date.now() < 864e5 ? " soon" : ""}" data-net="${net.getTime()}">${relative(net)}</span>` : ""}
             ${l.status ? `<span class="pill ${cls}">${esc(l.status)}</span>` : ""}
           </div>
           ${net ? `<div class="sub" style="margin-top:5px">${fmtDateTime(net)}</div>` : ""}
@@ -195,14 +198,18 @@
   }
 
   /* ---------- data load ---------- */
-  async function ensureData(tab) {
-    if (state.data[tab]) return state.data[tab];
-    const r = await fetch(`/api/launches?scope=${tab}`, { headers: { Accept: "application/json" } });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
-    d.results = d.results || [];
-    state.data[tab] = d;
-    return d;
+  // One request per tab, however many callers (the list and the Next-up hero) ask at once.
+  const pending = {};
+  function ensureData(tab) {
+    pending[tab] ||= (async () => {
+      const r = await fetch(`/api/launches?scope=${tab}`, { headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const d = await r.json();
+      d.results = d.results || [];
+      state.data[tab] = d;
+      return d;
+    })().catch((e) => { delete pending[tab]; throw e; });   // a failure may be retried
+    return pending[tab];
   }
 
   async function load(tab) {
@@ -263,5 +270,38 @@
 
   if (moreBtn) moreBtn.addEventListener("click", () => renderMore(false));
 
-  load("upcoming");
+  // One clock for every card: re-read each countdown once a second.
+  setInterval(() => {
+    mount.querySelectorAll(".countdown[data-net]").forEach((el) => {
+      const t = Number(el.dataset.net);
+      el.textContent = relative(t);
+      el.classList.toggle("soon", t > Date.now() && t - Date.now() < 864e5);
+    });
+  }, 1000);
+
+  /* Scroll to one launch's card (used by the Next-up hero and week strip). The card
+     may be filtered out, on the Recent tab, or past "Show more", so make it exist first. */
+  async function reveal(id) {
+    await firstLoad;   // let the list's own first render finish, or it would redraw over us
+    if (state.tab !== "upcoming") {
+      tabsEl?.querySelectorAll(".seg-btn").forEach((b) => {
+        const on = b.dataset.tab === "upcoming";
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      await load("upcoming");
+    }
+    if (!state.view.some((l) => l.id === id)) { resetFilters(); buildFilterBar(state.data.upcoming.results); applyFilters(); }
+    const i = state.view.findIndex((l) => l.id === id);
+    if (i < 0) return;
+    while (state.shown <= i) renderMore(false);
+    const el = document.getElementById(`launch-${id}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("hash-flash");
+    setTimeout(() => el.classList.remove("hash-flash"), 2400);
+  }
+
+  const firstLoad = load("upcoming");
+  window.LaunchesPage = { reveal, upcoming: () => ensureData("upcoming") };
 })();
