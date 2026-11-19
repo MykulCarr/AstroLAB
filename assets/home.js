@@ -187,7 +187,53 @@
     return t.length > max ? t.slice(0, max - 1) + "…" : t;
   };
 
-  function renderCalendar(now, all) {
+  /* ---------- calendar picker: which kinds of event the month grid shows ----------
+     In-The-Sky lists ~45 events a month, most of them the Moon passing something,
+     so the grid gets crowded. A "Show" menu lets each visitor trim it; the choice
+     is kept in this browser only. Order matters: "Moon and M44" is a Moon event. */
+  const CAL_CATS = [
+    ["moon", "🌙 Moon", /\bmoon\b|lunar/i],
+    ["eclipse", "🌑 Eclipses", /eclipse/i],
+    ["meteor", "🌠 Meteor showers", /meteor/i],
+    ["comet", "☄️ Comets & asteroids", /comet|asteroid|\b\d+P\/|\bC\/\d/i],
+    ["planet", "🪐 Planets", /mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto|planet/i],
+    ["dso", "🌌 Deep sky", /well placed|\bM\d+\b|\bNGC\b|cluster|nebula|galaxy/i],
+    ["other", "✦ Other", /./],
+  ];
+  // Eclipses and meteors are checked before the Moon, so a lunar eclipse stays an eclipse.
+  const catOf = (title) => (CAL_CATS.slice(1, 3).find(([, , re]) => re.test(title))
+    || CAL_CATS.find(([, , re]) => re.test(title)))[0];
+  const CAL_KEY = "astrolab_cal_show";
+  const loadShow = () => { try { const v = JSON.parse(localStorage.getItem(CAL_KEY) || "null"); return Array.isArray(v) ? new Set(v) : null; } catch { return null; } };
+  let calShow = loadShow() || new Set(CAL_CATS.map(([k]) => k));
+  let calPool = [];
+
+  function wirePicker() {
+    const host = $("#calPick");
+    if (!host) return;
+    host.innerHTML = `<details class="cal-pick"><summary>Show ▾</summary><div class="cal-pick-menu" role="group" aria-label="Event types to show">
+      ${CAL_CATS.map(([k, label]) => `<label><input type="checkbox" value="${k}"${calShow.has(k) ? " checked" : ""}> ${label}</label>`).join("")}
+      <div class="cal-pick-row"><button type="button" data-all="1">All</button><button type="button" data-all="0">None</button></div></div></details>`;
+    const menu = host.querySelector(".cal-pick");
+    const apply = () => {
+      calShow = new Set([...host.querySelectorAll("input:checked")].map((i) => i.value));
+      try { localStorage.setItem(CAL_KEY, JSON.stringify([...calShow])); } catch { /* private mode */ }
+      renderCalendar(new Date(), calPool);
+    };
+    host.addEventListener("change", apply);
+    host.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-all]");
+      if (!b) return;
+      host.querySelectorAll("input").forEach((i) => { i.checked = b.dataset.all === "1"; });
+      apply();
+    });
+    // Close when tapping anywhere else, like a normal menu.
+    document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+
+  function renderCalendar(now, pool) {
+    calPool = pool;
+    const all = pool.filter((e) => calShow.has(catOf(e.title)));
     const year = now.getFullYear(), month = now.getMonth();
     const first = new Date(year, month, 1);
     const startDow = first.getDay();
@@ -230,5 +276,6 @@
   }
 
   loadNews();
+  wirePicker();
   loadEventsAndCalendar();
 })();

@@ -37,3 +37,23 @@
   .now-v { font-size: 16px; }
   .now-s { font-size: 12px; }
 }
+
+/* Calendar "Show" picker (home.js wirePicker): a native <details> as a small menu. */
+#calPick { position: relative; }
+.cal-pick summary {
+  list-style: none; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accent-2);
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--panel); min-height: 32px;
+  display: inline-flex; align-items: center;
+}
+.cal-pick summary::-webkit-details-marker { display: none; }
+.cal-pick[open] summary { background: var(--panel-2); }
+.cal-pick-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 220px;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 12px;
+  border: 1px solid var(--border-2); background: var(--bg-2); box-shadow: var(--shadow);
+}
+.cal-pick-menu label { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.cal-pick-menu label:hover { background: var(--panel-2); }
+.cal-pick-menu input { width: 18px; height: 18px; accent-color: var(--accent); }
+.cal-pick-row { display: flex; gap: 6px; padding: 6px 4px 0; border-top: 1px solid var(--border); margin-top: 4px; }
+.cal-pick-row button { flex: 1; min-height: 36px; font: inherit; font-size: 13px; font-weight: 700; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
