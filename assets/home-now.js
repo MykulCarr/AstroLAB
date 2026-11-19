@@ -10,53 +10,19 @@
         just points to the Sky page. That keeps the home page from sending a location
         anywhere the visitor didn't already choose to.
    No new destinations: every host here is already listed in privacy.html.
-   Depends on SkyAstro (sky-astro.js) for altitude / moonPhase / darkness. */
+   Depends on SkyAstro (sky-astro.js) and SunMoon (sun-moon.js). */
 (() => {
   "use strict";
 
   const mount = document.getElementById("nowGrid");
-  if (!mount || !window.SkyAstro) return;
+  if (!mount || !window.SkyAstro || !window.SunMoon) return;
   const A = window.SkyAstro;
-  const D2R = Math.PI / 180;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- Sun and Moon positions (low precision, about 0.3° for the Moon) ----------
-     The Sky page gets these from d3-celestial, but that is ~1 MB we don't want on the
-     front door. The Astronomical Almanac's short series is plenty for a phase
-     percentage, rise/set to a few minutes, and the start of darkness. */
-  const norm = (x) => ((x % 360) + 360) % 360;
-  const sin = (d) => Math.sin(d * D2R), cos = (d) => Math.cos(d * D2R);
-  function eclToRaDec(lam, bet, eps) {
-    const ra = Math.atan2(sin(lam) * cos(eps) - Math.tan(bet * D2R) * sin(eps), cos(lam)) / D2R;
-    const dec = Math.asin(sin(bet) * cos(eps) + cos(bet) * sin(eps) * sin(lam)) / D2R;
-    return [norm(ra), dec];
-  }
-  function sunMoon(date) {
-    const n = date.getTime() / 864e5 + 2440587.5 - 2451545.0;   // days since J2000
-    const eps = 23.439 - 4e-7 * n;
-    const g = norm(357.528 + 0.9856003 * n);                     // Sun mean anomaly
-    const sunLam = norm(280.460 + 0.9856474 * n + 1.915 * sin(g) + 0.020 * sin(2 * g));
-    const L = 218.316 + 13.176396 * n, M = 134.963 + 13.064993 * n;
-    const F = 93.272 + 13.229350 * n, Dm = 297.850 + 12.190749 * n;
-    const moonLam = norm(L + 6.289 * sin(M) - 1.274 * sin(2 * Dm - M) + 0.658 * sin(2 * Dm)
-      - 0.186 * sin(g) - 0.059 * sin(2 * Dm - 2 * M) - 0.057 * sin(2 * Dm - M - g) + 0.053 * sin(2 * Dm + M));
-    const moonBet = 5.128 * sin(F) + 0.281 * sin(M + F) - 0.278 * sin(F - M);
-    return { sun: eclToRaDec(sunLam, 0, eps), moon: eclToRaDec(moonLam, moonBet, eps) };
-  }
-
-  /* First moment in the next `hours` when altitude crosses `limit` going `up` (or down). */
-  function nextCrossing(body, loc, from, limit, up, hours = 30) {
-    const step = 5 * 6e4;
-    const alt = (t) => { const p = sunMoon(new Date(t))[body]; return A.altitude(p[0], p[1], loc.lat, loc.lon, new Date(t)); };
-    let prev = alt(from.getTime());
-    for (let t = from.getTime() + step; t <= from.getTime() + hours * 36e5; t += step) {
-      const a = alt(t);
-      if (up ? (prev < limit && a >= limit) : (prev >= limit && a < limit)) return new Date(t);
-      prev = a;
-    }
-    return null;
-  }
+  // Sun and Moon positions, altitude crossings: shared with This Month (sun-moon.js).
+  const sunMoon = (d) => window.SunMoon.at(d);
+  const nextCrossing = (body, loc, from, limit, up, hours) => window.SunMoon.nextCrossing(body, loc, from, limit, up, hours);
 
   /* ---------- tile plumbing ---------- */
   const TILES = [

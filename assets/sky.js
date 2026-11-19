@@ -757,6 +757,9 @@
         if (skySearch) skySearch.value = nm;
         setTimeout(() => jumpToObject({ lon: ra, lat: dec, zoomFactor: 3 }, nm), 1200);
       }
+      // sky.html?t=<ISO time> → set the chart to that moment (This Month's night planner).
+      const at = Date.parse(sp.get("t") || "");
+      if (Number.isFinite(at)) setTimeout(() => setChartDate(new Date(at)), 1300);
       // sky.html?find=<name> → fly to that object by name, as if picked from search
       // (used by the Library search). Waits for the constellations and stars to be added.
       const want = (sp.get("find") || "").toLowerCase().trim();

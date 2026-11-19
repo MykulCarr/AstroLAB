@@ -51,7 +51,7 @@ AstroLAB
 │   ├─ Fireballs ..... CNEOS archive since 1988: map, per-year chart, log, shower peaks
 │   ├─ Impacts ....... meteorites, craters, airbursts + live fireballs
 │   └─ Library ....... reference hub
-│       ├─ This Month .. month's celestial calendar
+│       ├─ This Month .. 30-night dark-sky planner + month's celestial calendar
 │       ├─ Messier ..... Messier-object catalog
 │       ├─ Glossary .... astronomy terms
 │       └─ Guides ...... how-to articles
@@ -78,7 +78,7 @@ Page-specific files:
 
 | Page | HTML | Script(s) | CSS | Key data / API |
 | ---- | ---- | --------- | --- | -------------- |
-| The Record | [index.html](index.html) | [home.js](assets/home.js), [home-now.js](assets/home-now.js), [sky-astro.js](assets/sky-astro.js) | [home.css](assets/home.css) | Spaceflight News API, `/api/ical`, `data/astronomy-events.json`; tiles: `/api/launches`, `/api/fireball`, `/api/neo`, NOAA Kp, Open-Meteo (saved place only) |
+| The Record | [index.html](index.html) | [home.js](assets/home.js), [home-now.js](assets/home-now.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | [home.css](assets/home.css) | Spaceflight News API, `/api/ical`, `data/astronomy-events.json`; tiles: `/api/launches`, `/api/fireball`, `/api/neo`, NOAA Kp, Open-Meteo (saved place only) |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
@@ -91,7 +91,7 @@ Page-specific files:
 | The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js), [sky-astro.js](assets/sky-astro.js), [sky-info.js](assets/sky-info.js), [sky-tonight.js](assets/sky-tonight.js), [sky-jump.js](assets/sky-jump.js), [sky-catalog.js](assets/sky-catalog.js), [sky-tools.js](assets/sky-tools.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
 | Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
 | Library | [library.html](library.html) | [library.js](assets/library.js) | [library.css](assets/library.css) | the data files it indexes (see ENGINEERING-SUMMARY) |
-| · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js) | library.css | `data/astronomy-events.json`, `/api/digest` |
+| · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js), [thismonth-nights.js](assets/thismonth-nights.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | library.css | `/api/ical`, `/api/digest` |
 | · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js) | library.css | `data/messier.json` |
 | · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js) | library.css | `data/glossary.json` |
 | · Guides | [guides.html](guides.html) | *(static)* | library.css | — |
@@ -309,7 +309,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
 - **Library sub-pages** share `library.css`.
 - **Deep links into a page** (what the Library search links to): `/messier#m42`,
   `/missions#<id>`, `/guides#<details id>`, `/glossary?q=<term>`, `/sky?find=<name>`
-  (also `?ra=&dec=&name=`). A `#id` naming a `<details>` (or a block holding one) is
+  (also `?ra=&dec=&name=`, and `?t=<ISO time>` to set the chart's moment). A `#id` naming a `<details>` (or a block holding one) is
   opened, scrolled to and flashed by `AstroShell.openHash()` in `astro-shell.js`;
   pages that render their list late call it again once the list exists (Missions does).
 - **Pages in a subdirectory must use absolute asset paths** (`/assets/…`, not

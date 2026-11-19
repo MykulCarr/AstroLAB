@@ -1,6 +1,6 @@
 /* ============================================================
    AstroLAB — This Month's Sky
-   Moon phases (computed) + live In-The-Sky feed (via /api/ical):
+   Moon phases (sun-moon.js) + live In-The-Sky feed (via /api/ical):
    Tonight's Top Targets ("well placed"), planet highlights, events.
    ============================================================ */
 (() => {
@@ -18,52 +18,19 @@
   const dmon = (d) => d.toLocaleDateString(undefined, { month: "short" });
   const PLANETS = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
 
-  /* ---------- moon ---------- */
-  function moonFrac(date) {
-    const known = new Date(2000, 0, 6), month = 29.530588861;
-    const days = (date - known) / 86400000;
-    const p = (days % month) / month;
-    return p < 0 ? p + 1 : p;
-  }
-  function moonDetails(f) {
-    const illum = 0.5 * (1 - Math.cos(2 * Math.PI * f)), waxing = f < 0.5, trend = waxing ? "Waxing" : "Waning";
-    let name = "Crescent", emoji = waxing ? "🌒" : "🌘";
-    if (f < 0.03 || f > 0.97) { name = "New"; emoji = "🌑"; }
-    else if (f >= 0.22 && f <= 0.28) { name = "Quarter"; emoji = "🌓"; }
-    else if (f >= 0.47 && f <= 0.53) { name = "Full"; emoji = "🌕"; }
-    else if (f >= 0.72 && f <= 0.78) { name = "Quarter"; emoji = "🌗"; }
-    else if (f > 0.28 && f < 0.47) { name = "Gibbous"; emoji = "🌔"; }
-    else if (f > 0.53 && f < 0.72) { name = "Gibbous"; emoji = "🌖"; }
-    const label = (name === "New" || name === "Full") ? name + " Moon" : `${trend} ${name}`;
-    return { illum, label, emoji };
-  }
-  function crossed(a, b, t) { return b >= a ? (t > a && t <= b) : (t > a || t <= b); }
-  function upcomingPhases() {
-    const targets = [
-      { name: "New Moon", emoji: "🌑", f: 0 }, { name: "First Quarter", emoji: "🌓", f: 0.25 },
-      { name: "Full Moon", emoji: "🌕", f: 0.5 }, { name: "Last Quarter", emoji: "🌗", f: 0.75 }
-    ];
-    const res = {};
-    let prev = moonFrac(today);
-    for (let i = 1; i <= 40; i++) {
-      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-      const f = moonFrac(d);
-      for (const t of targets) if (!res[t.name] && crossed(prev, f, t.f)) res[t.name] = { ...t, date: d };
-      prev = f;
-    }
-    return targets.map((t) => res[t.name]).filter(Boolean).sort((a, b) => a.date - b.date);
-  }
+  /* ---------- moon (real positions: sun-moon.js) ---------- */
   function renderMoon() {
-    const d = moonDetails(moonFrac(today));
-    const up = upcomingPhases().slice(0, 4);
+    const p = SunMoon.at(today), ph = SkyAstro.moonPhase(p.sun, p.moon);
+    const up = SunMoon.phases(today, 40).slice(0, 4);
+    const when = (d) => d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     $("#tmMoon").innerHTML = `
-      <div class="tm-moon-emoji">${d.emoji}</div>
+      <div class="tm-moon-emoji">${ph.emoji}</div>
       <div class="tm-moon-main">
-        <div class="phase">${esc(d.label)}</div>
-        <div class="illum">${Math.round(d.illum * 100)}% illuminated · tonight</div>
+        <div class="phase">${esc(ph.name)}</div>
+        <div class="illum">${Math.round(ph.illum * 100)}% illuminated · now</div>
       </div>
       <div class="tm-moon-up">
-        ${up.map((p) => `<div class="tm-moon-chip"><span class="k">${p.emoji} ${esc(p.name)}</span><span class="v">${fmtFull(p.date)}</span></div>`).join("")}
+        ${up.map((q) => `<div class="tm-moon-chip"><span class="k">${q.emoji} ${esc(q.name)}</span><span class="v">${esc(when(q.date))}</span></div>`).join("")}
       </div>`;
   }
 
@@ -114,7 +81,8 @@
     return out;
   }
   async function getFeed() {
-    const years = [today.getFullYear(), today.getFullYear() + 1];
+    // One year of the feed is ~170 KB; next year's only matters when the 30-day window reaches it.
+    const years = horizon.getFullYear() > today.getFullYear() ? [today.getFullYear(), horizon.getFullYear()] : [today.getFullYear()];
     const all = [];
     for (const y of years) {
       try {
@@ -196,7 +164,9 @@
     $("#tmAsOf").textContent = fmtFull(today);
     renderMoon();
     renderDigest();  // independent of the feed below; never blocks it
-    const feed = await getFeed();
+    const feedP = getFeed();
+    window.ThisMonth = { feed: feedP };   // the night planner marks events from the same feed
+    const feed = await feedP;
     if (!feed.length) { feedError(["#tmTop", "#tmPlanets", "#tmEvents"]); return; }
     renderTargets(feed);
     renderPlanets(feed);
