@@ -1,0 +1,37 @@
+# Site health every 6 hours: site and API up, beta behind Access, private paths
+# still 404, no workflow failing twice running, certificate and domain not near
+# expiry. One email when a problem starts, one when it clears. See tools/health.mjs.
+name: Site health
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: "Control test: invent one problem with this name (the next normal run sends the all-clear)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read        # the "failed twice running" check reads workflow runs
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Check site health
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          HEALTH_SIMULATE: ${{ inputs.simulate }}
+        run: node tools/health.mjs

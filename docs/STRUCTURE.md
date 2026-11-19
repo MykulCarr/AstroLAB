@@ -106,7 +106,7 @@ AstroLAB/
 ├─ observatory/index.html     # 🔒 owner-only — gated by a Function
 ├─ observatory/data.json      # 🔒 seed data, gated with the page
 ├─ _routes.json               # keeps the root middleware off static assets
-├─ .github/workflows/         # scheduled reseeds, curation check, weekly digest (404'd, see §6)
+├─ .github/workflows/         # scheduled reseeds, curation check, weekly digest, site health (404'd, see §6)
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ sw.js                      # service worker: install eligibility + offline fallback only
@@ -337,6 +337,9 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   emails on failure),
   `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub
   issues; thresholds in `tools/alerts.config.json`),
+  `node tools/health.mjs [--dry-run]` (site up, beta gated, private paths 404,
+  workflows not failing twice, cert/domain expiry — the 6-hourly "Site health"
+  workflow; email via the shared `tools/mail.mjs`),
   `node tools/news-vs-pages.mjs [--days 7]` (this week’s headlines that name a
   Missions/Currents entry — the digest’s “In the news” section; run it at the
   start of a curation pass).
