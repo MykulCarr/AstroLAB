@@ -211,3 +211,6 @@
   .skyMapShell { max-width: 100%; }
   .astroResourcesGrid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* One-line notice above the readouts: no location set, or the Sun is up (sky.js updateSkyPills). */
+.sky-notice { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; background: rgba(251,146,60,.12); color: var(--warm); border: 1px solid rgba(251,146,60,.3); }

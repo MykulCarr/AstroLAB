@@ -52,91 +52,98 @@
   }
 
   // ============================================================
-  // Sky date + pills
+  // The chart's moment + the readouts under it
   // ============================================================
+  // The time box shows a clock in the LOCATION's zone (see sky-astro.js), so it
+  // is always read back through that zone — never with new Date(box.value),
+  // which would use the device's zone and show the wrong sky.
+  const chartDate = () => SkyAstro.fromZonedInput($("#time")?.value, userTz) || new Date();
+  const hasLocation = () => Number.isFinite(userLat) && Number.isFinite(userLon);
+  // ~1 km is plenty for a weather or place lookup, and tells the provider less.
+  const coarse = (x) => Math.round(Number(x) * 100) / 100;
+
   function applySkyDateFromInput() {
     if (!window.Celestial) return;
-    const v = $("#time")?.value;
-    if (!v) return;
-    const d = new Date(v);
-    if (isNaN(d.getTime())) return;
-    Celestial.date(d);
+    Celestial.date(chartDate());
     Celestial.redraw();
   }
 
-  function getMoonPhaseFraction(date) {
-    const knownNewMoon = new Date(2000, 0, 6);
-    const lunarMonth = 29.530588861;
-    const days = (date - knownNewMoon) / (1000 * 60 * 60 * 24);
-    const phase = (days % lunarMonth) / lunarMonth;
-    return phase < 0 ? phase + 1 : phase;
-  }
+  // [RA°, Dec°] of the Sun or Moon from d3-celestial's own ephemeris.
+  const bodyPos = (id, date) => {
+    try { const p = window.Celestial && Celestial.getPlanet(id, date)?.ephemeris?.pos; return p ? [p[0], p[1]] : null; } catch { return null; }
+  };
 
-  function getMoonPhaseDetails(phaseFraction) {
-    const illum = 0.5 * (1 - Math.cos(2 * Math.PI * phaseFraction));
-    const waxing = phaseFraction < 0.5;
-    const trend = waxing ? "Waxing" : "Waning";
-    let phaseName = "Crescent";
-    let emoji = waxing ? "🌒" : "🌘";
-    if (phaseFraction < 0.03 || phaseFraction > 0.97) { phaseName = "New"; emoji = "🌑"; }
-    else if (phaseFraction >= 0.22 && phaseFraction <= 0.28) { phaseName = "Quarter"; emoji = "🌓"; }
-    else if (phaseFraction >= 0.47 && phaseFraction <= 0.53) { phaseName = "Full"; emoji = "🌕"; }
-    else if (phaseFraction >= 0.72 && phaseFraction <= 0.78) { phaseName = "Quarter"; emoji = "🌗"; }
-    else if (phaseFraction > 0.28 && phaseFraction < 0.47) { phaseName = "Gibbous"; emoji = "🌔"; }
-    else if (phaseFraction > 0.53 && phaseFraction < 0.72) { phaseName = "Gibbous"; emoji = "🌖"; }
-    const descriptor = (phaseName === "New" || phaseName === "Full") ? phaseName : `${trend} ${phaseName}`;
-    return { illumination: illum, descriptor, emoji };
-  }
-
-  const classifyVisibility = (score) =>
-    score >= 85 ? "Excellent" : score >= 70 ? "Good" : score >= 50 ? "Fair" : "Poor";
-
-  async function fetchSkyVisibilityInputs(lat, lon) {
-    const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
-    const nowMs = Date.now();
-    if (skyVisibilityCache.data && skyVisibilityCache.key === key && (nowMs - skyVisibilityCache.fetchedAt) < SKY_VISIBILITY_TTL_MS) {
-      return skyVisibilityCache.data;
-    }
+  // Hourly cloud cover for the coming days (plus yesterday), so the readout can
+  // match whatever hour the chart is set to — not just "now".
+  async function fetchClouds(lat, lon) {
+    const key = `${coarse(lat)},${coarse(lon)}`;
+    if (skyVisibilityCache.data && skyVisibilityCache.key === key && Date.now() - skyVisibilityCache.fetchedAt < SKY_VISIBILITY_TTL_MS) return skyVisibilityCache.data;
     if (skyVisibilityCache.inflight && skyVisibilityCache.key === key) return skyVisibilityCache.inflight;
     skyVisibilityCache.key = key;
     skyVisibilityCache.inflight = (async () => {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=cloud_cover,relative_humidity_2m&timezone=auto`;
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) throw new Error("Sky visibility weather fetch failed");
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coarse(lat)}&longitude=${coarse(lon)}&hourly=cloud_cover&timezone=GMT&past_days=1&forecast_days=16`, { cache: "no-store" });
+      if (!res.ok) throw new Error("cloud forecast failed");
       const j = await res.json();
-      const cloudCover = Number(j?.current?.cloud_cover);
-      const humidity = Number(j?.current?.relative_humidity_2m);
-      const payload = {
-        cloudCover: Number.isFinite(cloudCover) ? clamp(cloudCover, 0, 100) : null,
-        humidity: Number.isFinite(humidity) ? clamp(humidity, 0, 100) : null
-      };
-      skyVisibilityCache.data = payload;
+      const hours = (j?.hourly?.time || []).map((t, i) => [Date.parse(`${t}:00Z`), Number(j.hourly.cloud_cover[i])]);
+      skyVisibilityCache.data = hours;
       skyVisibilityCache.fetchedAt = Date.now();
-      return payload;
+      return hours;
     })();
-    try { return await skyVisibilityCache.inflight; }
-    finally { skyVisibilityCache.inflight = null; }
+    try { return await skyVisibilityCache.inflight; } finally { skyVisibilityCache.inflight = null; }
   }
 
-  async function computeVisibilityText() {
-    if (!Number.isFinite(userLat) || !Number.isFinite(userLon)) return "👁️ Visibility: --";
+  async function cloudsAt(date) {
+    if (!hasLocation()) return null;
     try {
-      const wx = await fetchSkyVisibilityInputs(userLat, userLon);
-      const cloud = Number.isFinite(wx.cloudCover) ? wx.cloudCover : 50;
-      const humidity = Number.isFinite(wx.humidity) ? wx.humidity : 60;
-      const rawScore = 100 - (cloud * 0.72) - (Math.max(0, humidity - 45) * 0.55);
-      const score = Math.max(5, Math.min(99, Math.round(rawScore)));
-      return `👁️ Visibility: ${score}% (${classifyVisibility(score)})`;
-    } catch { return "👁️ Visibility: --"; }
+      const hours = await fetchClouds(userLat, userLon);
+      const hit = hours.find(([t]) => Math.abs(t - date.getTime()) <= 30 * 60e3);
+      return hit && Number.isFinite(hit[1]) ? clamp(hit[1], 0, 100) : undefined;   // undefined = outside the forecast
+    } catch { return null; }
   }
+
+  const fmtChartTime = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: userTz, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
 
   async function updateSkyPills() {
-    const dateStr = $("#time")?.value;
-    if (!dateStr) return;
-    const date = new Date(dateStr);
-    const moon = getMoonPhaseDetails(getMoonPhaseFraction(date));
-    $("#moonPill").textContent = `${moon.emoji} ${moon.descriptor} · ${(moon.illumination * 100).toFixed(0)}% lit`;
-    $("#seeingPill").textContent = await computeVisibilityText();
+    if (!$("#time")?.value) return;
+    const date = chartDate();
+    $("#loadTime").textContent = fmtChartTime(date);
+    const lat = hasLocation() ? userLat : 40, lon = hasLocation() ? userLon : -98;
+    const sun = bodyPos("sol", date), moon = bodyPos("lun", date);
+
+    // Moon: real phase from the Sun–Moon angle, and whether it's in the sky.
+    if (sun && moon) {
+      const ph = SkyAstro.moonPhase(sun, moon);
+      const up = SkyAstro.altitude(moon[0], moon[1], lat, lon, date) > 0;
+      $("#moonPill").textContent = `${ph.emoji} ${ph.name} · ${Math.round(ph.illum * 100)}% lit · ${up ? "up" : "below horizon"}`;
+    } else $("#moonPill").textContent = "🌙 Moon: —";
+
+    // Darkness from the Sun's altitude — and say so plainly when stars can't be seen.
+    const dark = sun ? SkyAstro.darkness(SkyAstro.altitude(sun[0], sun[1], lat, lon, date)) : null;
+    $("#darkPill").textContent = dark ? `${dark.emoji} ${dark.label}` : "🌗 Darkness: —";
+    const note = $("#skyNotice");
+    if (note) {
+      const msgs = [];
+      if (!hasLocation()) msgs.push("Showing the sky from the middle of the USA. Set your location above for your own sky.");
+      if (dark?.key === "day") msgs.push("The Sun is up at this time, so these stars can't actually be seen. Slide the hour into the night to plan a look.");
+      note.textContent = msgs.join(" ");
+      note.hidden = !msgs.length;
+    }
+
+    const c = await cloudsAt(date);
+    $("#cloudPill").textContent = c === null ? "☁️ Clouds: —"
+      : c === undefined ? "☁️ Clouds: no forecast that far"
+      : `☁️ Clouds ${Math.round(c)}% at ${new Intl.DateTimeFormat("en-GB", { timeZone: userTz, hour: "2-digit", minute: "2-digit" }).format(date)}`;
+  }
+
+  // Changing place can change the zone. Keep the same moment and rewrite the
+  // box in the new zone's clock, so the sky doesn't jump.
+  function setTz(tz) {
+    if (!tz || tz === userTz) return;
+    const keep = chartDate();
+    userTz = tz;
+    $("#time").value = SkyAstro.toZonedInput(keep, userTz);
+    $("#hourSlider").value = Number($("#time").value.slice(11, 13));
+    $("#tzDisplay").textContent = formatTimezoneDisplay(userTz);
   }
 
   // ============================================================
@@ -182,18 +189,16 @@
   function initTimeControls() {
     const t = $("#time");
     const slider = $("#hourSlider");
-    const pad = (n) => String(n).padStart(2, "0");
+    // Both the box and the slider speak the location's clock (userTz).
     const setTimeValue = (d) => {
-      t.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      slider.value = d.getHours();
+      t.value = SkyAstro.toZonedInput(d, userTz);
+      slider.value = Number(t.value.slice(11, 13));
     };
     setTimeValue(new Date());
     $("#tzDisplay").textContent = formatTimezoneDisplay(userTz);
 
     slider.addEventListener("input", () => {
-      const d = new Date(t.value);
-      d.setHours(parseInt(slider.value), 0, 0);
-      setTimeValue(d);
+      t.value = `${t.value.slice(0, 11)}${String(slider.value).padStart(2, "0")}:00`;
       applySkyDateFromInput();
       updateSkyPills();
     });
@@ -203,7 +208,7 @@
       updateSkyPills();
     });
     t.addEventListener("change", () => {
-      slider.value = new Date(t.value).getHours();
+      slider.value = Number(t.value.slice(11, 13));
       applySkyDateFromInput();
       updateSkyPills();
     });
@@ -225,7 +230,7 @@
 
     const findTimezoneForCoords = async (lat, lon) => {
       try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=auto`, { cache: "no-store" });
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coarse(lat)}&longitude=${coarse(lon)}&current=temperature_2m&timezone=auto`, { cache: "no-store" });
         if (res.ok) { const j = await res.json(); if (j?.timezone) return j.timezone; }
       } catch {}
       return userTz || "UTC";
@@ -233,7 +238,7 @@
 
     const reverseLabelForCoords = async (lat, lon) => {
       try {
-        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&language=en&format=json`, { cache: "no-store" });
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${coarse(lat)}&longitude=${coarse(lon)}&language=en&format=json`, { cache: "no-store" });
         if (!res.ok) return "";
         const j = await res.json();
         const row = Array.isArray(j?.results) ? j.results[0] : null;
@@ -282,16 +287,14 @@
         const coords = parseCoordsInput(raw);
         if (coords) {
           const label = (await reverseLabelForCoords(coords.lat, coords.lon)) || `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
-          userTz = (await findTimezoneForCoords(coords.lat, coords.lon)) || userTz;
-          $("#tzDisplay").textContent = formatTimezoneDisplay(userTz);
+          setTz(await findTimezoneForCoords(coords.lat, coords.lon));
           applyLocationToUi(coords.lat, coords.lon, label);
           persistManualLocation(coords.lat, coords.lon, label, userTz);
           return;
         }
         const resolved = await geocodePlaceText(raw);
         if (!resolved) throw new Error("No match");
-        userTz = resolved.timezone || (await findTimezoneForCoords(resolved.lat, resolved.lon)) || userTz;
-        $("#tzDisplay").textContent = formatTimezoneDisplay(userTz);
+        setTz(resolved.timezone || (await findTimezoneForCoords(resolved.lat, resolved.lon)));
         applyLocationToUi(resolved.lat, resolved.lon, resolved.label);
         persistManualLocation(resolved.lat, resolved.lon, resolved.label, userTz);
       } catch {
@@ -304,7 +307,7 @@
     // Restore previously saved location
     const saved = loadSavedLoc();
     if (saved && Number.isFinite(Number(saved.lat)) && Number.isFinite(Number(saved.lon))) {
-      if (saved.timezone) { userTz = saved.timezone; $("#tzDisplay").textContent = formatTimezoneDisplay(userTz); }
+      if (saved.timezone) setTz(saved.timezone);
       applyLocationToUi(saved.lat, saved.lon, saved.label);
     }
 
@@ -320,8 +323,7 @@
         async (pos) => {
           const { latitude, longitude } = pos.coords;
           const label = (await reverseLabelForCoords(latitude, longitude)) || `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
-          userTz = (await findTimezoneForCoords(latitude, longitude)) || userTz;
-          $("#tzDisplay").textContent = formatTimezoneDisplay(userTz);
+          setTz(await findTimezoneForCoords(latitude, longitude));
           applyLocationToUi(latitude, longitude, label);
           persistManualLocation(latitude, longitude, label, userTz);
         },
@@ -379,8 +381,12 @@
 
     applySkyDateFromInput();
     updateSkyPills();
-    const loadTimeEl = $("#loadTime");
-    if (loadTimeEl) loadTimeEl.textContent = new Date().toLocaleTimeString();
+    // d3-celestial loads its planet data after display(), so the first readout
+    // can land before the Sun and Moon exist. Retry briefly until they do.
+    (function waitForEphemeris(tries) {
+      if (bodyPos("sol", chartDate())) { updateSkyPills(); return; }
+      if (tries > 0) setTimeout(() => waitForEphemeris(tries - 1), 300);
+    })(20);
 
     // ── Target catalogue: single source of truth for BOTH the side panels and the search.
     // lon = J2000 right ascension (degrees), lat = declination (degrees). Planets use a live
@@ -605,9 +611,7 @@
           { param: "zoom", value: Math.min(zoomFactor, 10), duration: 0 },
         ], false);
         if (target.planetId) {
-          const timeInput = $("#time")?.value;
-          const now = timeInput ? new Date(timeInput) : new Date();
-          const planet = Celestial.getPlanet(target.planetId, now);
+          const planet = Celestial.getPlanet(target.planetId, chartDate());
           if (planet?.ephemeris?.pos) {
             const center = planet.ephemeris.pos;
             flyTo(center.length === 2 ? [center[0], center[1], 0] : center);
