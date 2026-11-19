@@ -217,6 +217,7 @@
 
     renderFilterTabs();
     renderMissions();
+    window.AstroShell?.openHash();   // /missions#<id>, now the cards exist
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

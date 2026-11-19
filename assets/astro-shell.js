@@ -160,6 +160,25 @@
   }
   setupBridgeBadge();
 
+  /* Deep links (e.g. from the Library search): /guides#collimation, /missions#voyager-1.
+     Opens the <details> the hash names (or the first one inside it), scrolls to it and
+     flashes it. Pages that render their list late call AstroShell.openHash() after. */
+  function openHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (!el || el.id.startsWith("astro-")) return false;
+    const d = el.matches("details") ? el : el.querySelector("details");
+    if (d) d.open = true;
+    el.scrollIntoView({ block: "start" });
+    el.classList.add("hash-flash");
+    setTimeout(() => el.classList.remove("hash-flash"), 2400);
+    return true;
+  }
+  window.AstroShell = { openHash };
+  addEventListener("hashchange", openHash);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openHash);
+  else openHash();
+
   /* PWA: link the manifest and register the service worker so Chrome offers
      "Install app". Done here so every page gets it from one place. */
   const mf = document.createElement("link");

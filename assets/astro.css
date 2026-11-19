@@ -358,3 +358,8 @@ body.astro-expand-lock { overflow: hidden; }
   .astro-expand-btn { width: 34px; height: 34px; font-size: 16px; }
   .astro-expand-close { width: 40px; height: 40px; font-size: 17px; }
 }
+
+/* Deep-link landing (astro-shell.js openHash): a brief glow on the item a link opened. */
+.hash-flash { animation: hash-flash 2.4s ease-out; scroll-margin-top: 90px; }
+@keyframes hash-flash { 0%, 30% { box-shadow: 0 0 0 2px var(--accent-2), 0 0 24px rgba(167,139,250,.45); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .hash-flash { animation: none; outline: 2px solid var(--accent-2); } }

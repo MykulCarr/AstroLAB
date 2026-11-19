@@ -39,6 +39,9 @@
       $("#glList").innerHTML = `<div class="tm-state">Couldn't load the glossary (${esc(e.message)}).</div>`;
       return;
     }
+    // Deep link: /glossary?q=seeing pre-fills the search (used by the Library search).
+    q = new URLSearchParams(location.search).get("q") || "";
+    $("#glSearch").value = q;
     renderCats();
     render();
     $("#glSearch").addEventListener("input", (e) => { q = e.target.value; render(); });

@@ -134,6 +134,10 @@
     $("#msSearch").addEventListener("input", (e) => { filters.q = e.target.value; applyFilters(); renderGrid(); });
     $("#msSort").addEventListener("change", (e) => { sortMode = e.target.value; applyFilters(); renderGrid(); });
     $("#msCon").addEventListener("change", (e) => { filters.con = e.target.value; applyFilters(); renderGrid(); });
+    // Deep link: /messier#m42 opens that object's card (used by the Library search).
+    const fromHash = () => { const m = location.hash.match(/^#m(\d+)$/i); if (m) openDetail(Number(m[1])); };
+    fromHash();
+    addEventListener("hashchange", fromHash);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

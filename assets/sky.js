@@ -757,6 +757,21 @@
         if (skySearch) skySearch.value = nm;
         setTimeout(() => jumpToObject({ lon: ra, lat: dec, zoomFactor: 3 }, nm), 1200);
       }
+      // sky.html?find=<name> → fly to that object by name, as if picked from search
+      // (used by the Library search). Waits for the constellations and stars to be added.
+      const want = (sp.get("find") || "").toLowerCase().trim();
+      if (want) {
+        const go = () => {
+          const match = skySearchCatalog.find((o) => o.label.toLowerCase().replace(/^[^\w\s]+ /, "") === want)
+            || skySearchCatalog.find((o) => o.label.toLowerCase().includes(want));
+          if (!match) return;
+          if (skySearch) skySearch.value = match.label.replace(/^[^\w\s]+ /, "");
+          jumpToObject(match.target, match.label);
+          if (window.SkyInfo) SkyInfo.show(match.target);
+        };
+        const ready = window.SkyCatalog ? SkyCatalog.load().catch(() => null) : Promise.resolve();
+        ready.then(() => setTimeout(go, 1200));
+      }
     } catch (e) { /* ignore */ }
   }
 
