@@ -38,9 +38,10 @@
     const soon = n.soon && !active ? ` <span class="soon">soon</span>` : "";
     return `<a href="${n.href}" class="${active ? "active" : ""}" data-key="${n.key}"><span class="ico" aria-hidden="true">${n.ico}</span>${n.label}${soon}</a>`;
   };
-  // Two slim rows. Row 1: the personal observatory/sky tools; row 2: the live space feeds.
-  const ROW1 = ["index", "observatory", "sky", "telescope", "library"].filter(visible);
-  const ROW2 = ["spaceweather", "impacts", "fireballs", "skywatch", "missions", "launches", "currents"];
+  // Two slim rows, like with like. Row 1: the night sky, seen from the ground;
+  // row 2: the Sun and spaceflight.
+  const ROW1 = ["index", "sky", "observatory", "telescope", "skywatch", "fireballs", "impacts", "library"].filter(visible);
+  const ROW2 = ["spaceweather", "launches", "missions", "currents"];
   const navLinks =
     `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
     `<div class="astro-nav-row">${ROW2.map(linkHtml).join("")}</div>`;

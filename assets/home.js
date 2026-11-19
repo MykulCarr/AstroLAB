@@ -1,0 +1,234 @@
+/* AstroLAB — home page: Space Headlines, Astronomical Events and the month
+   calendar. Moved out of index.html's inline <script>; the live "Right now"
+   tiles at the top are in home-now.js. */
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const SNAPI = "https://api.spaceflightnewsapi.net/v4/articles/";
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => (
+    { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  const fmtDate = (d) => d.toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" });
+  const fmtDateTime = (d) => d.toLocaleString(undefined, { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+
+  /* ---------- News (Spaceflight News API) ---------- */
+  async function loadNews() {
+    const mount = $("#news");
+    try {
+      const r = await fetch(`${SNAPI}?limit=9&ordering=-published_at`, { headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data = await r.json();
+      const items = data.results || [];
+      if (!items.length) { mount.innerHTML = `<div class="empty">No headlines found.</div>`; return; }
+      mount.innerHTML = items.map(a => {
+        const when = a.published_at ? fmtDateTime(new Date(a.published_at)) : "";
+        return `<div class="card link" data-url="${esc(a.url)}">
+          <h3>${esc(a.title || "Article")}</h3>
+          <div class="sub">${esc(a.news_site || "")}${when ? " · " + when : ""}</div>
+          ${a.summary ? `<div class="desc">${esc(a.summary.slice(0, 150))}${a.summary.length > 150 ? "…" : ""}</div>` : ""}
+        </div>`;
+      }).join("");
+      wireLinks(mount);
+      $("#newsMeta").textContent = `${items.length} latest · Spaceflight News`;
+    } catch (e) {
+      mount.innerHTML = `<div class="empty">Couldn't load headlines (${esc(e.message)}).</div>`;
+      $("#newsMeta").textContent = "offline";
+    }
+  }
+
+  /* ---------- Events + Calendar (local data) ---------- */
+  function expandEvents(data, year) {
+    const out = [];
+    (data.recurringEvents || []).forEach(e => {
+      out.push({ ...e, date: `${year}-${String(e.month).padStart(2,"0")}-${String(e.day).padStart(2,"0")}`, _recurring: true });
+    });
+    (data.events || []).forEach(e => out.push({ ...e }));
+    return out;
+  }
+
+  /* ---------- Live In-The-Sky calendar feed (iCal via Cloudflare proxy) ---------- */
+  const ICAL_CACHE_KEY = "astro_ical_v1", ICAL_TTL = 6 * 3600 * 1000;
+
+  function inferEventType(title) {
+    const t = String(title).toLowerCase();
+    if (/eclipse/.test(t)) return "eclipse";
+    if (/meteor/.test(t)) return "meteor";
+    if (/(conjunction|opposition|elongation|occultation|perigee|apogee|venus|mars|jupiter|saturn|mercury|uranus|neptune|lunar|moon|planet)/.test(t)) return "planet";
+    return "external";
+  }
+
+  const parseIcalDateToIso = (raw) => {
+    const m = String(raw || "").match(/(\d{4})(\d{2})(\d{2})/);
+    return m ? `${m[1]}-${m[2]}-${m[3]}` : "";
+  };
+
+  function parseIcalText(icalText, fallbackUrl) {
+    const out = [];
+    if (typeof icalText !== "string") return out;
+    const unfolded = icalText.replace(/\r?\n[ \t]/g, "");
+    unfolded.split("BEGIN:VEVENT").slice(1).forEach(block => {
+      const body = block.split("END:VEVENT")[0] || "";
+      let summary = "", dtStart = "", url = "", uid = "";
+      body.split(/\r?\n/).forEach(line => {
+        const idx = line.indexOf(":");
+        if (idx <= 0) return;
+        const key = line.slice(0, idx).toUpperCase().split(";")[0];
+        const value = line.slice(idx + 1).trim();
+        if (key === "SUMMARY") summary = value;
+        else if (key === "DTSTART") dtStart = value;
+        else if (key === "URL") url = value;
+        else if (key === "UID") uid = value;
+      });
+      const date = parseIcalDateToIso(dtStart);
+      if (!summary || !date) return;
+      const title = summary.replace(/\\n/g, " ").replace(/\\,/g, ",").replace(/\\;/g, ";").trim();
+      out.push({ id: uid || `its-${date}-${title.slice(0, 20)}`, title, date, type: inferEventType(title), url: url || fallbackUrl, source: "In-The-Sky" });
+    });
+    return out;
+  }
+
+  /* One year of the In-The-Sky feed is ~170 KB. This used to fetch the current
+     year AND the next one unconditionally — 334 KB on every first visit — when
+     the page only ever shows the next handful of events plus one month of
+     calendar. Fetch next year only when this year is running out of them,
+     which is true for a few weeks in December rather than all year.
+
+     `cache: "no-store"` was also forcing a fresh download every time, throwing
+     away the 6-hour cache the proxy already sets. */
+  async function fetchIcalYear(year) {
+    try {
+      const r = await fetch(`/api/ical?year=${year}`);
+      if (!r.ok) return [];
+      return parseIcalText(await r.text(), "https://in-the-sky.org/newscal.php");
+    } catch (e) { return []; }
+  }
+
+  async function fetchInTheSkyEvents() {
+    const year = new Date().getFullYear();
+    const events = await fetchIcalYear(year);
+
+    // The cards show 6 upcoming events; reach into next year only if this
+    // year can no longer supply them.
+    const today = new Date().toISOString().slice(0, 10);
+    const remaining = events.filter(e => e.date >= today).length;
+    if (remaining < 8) events.push(...await fetchIcalYear(year + 1));
+
+    return events;
+  }
+
+  async function getInTheSkyEvents() {
+    try {
+      const c = JSON.parse(localStorage.getItem(ICAL_CACHE_KEY) || "null");
+      if (c && Array.isArray(c.data) && Date.now() - c.t < ICAL_TTL) return c.data;
+    } catch {}
+    const ext = await fetchInTheSkyEvents();
+    if (ext.length) { try { localStorage.setItem(ICAL_CACHE_KEY, JSON.stringify({ t: Date.now(), data: ext })); } catch {} }
+    return ext;
+  }
+
+  function dedupeEvents(events) {
+    const seen = new Set(), out = [];
+    events.forEach(e => {
+      const norm = String(e.title || "").toLowerCase().replace(/[^\w\s]/g, "").trim().slice(0, 40);
+      const key = `${e.date}-${norm}`;
+      if (!seen.has(key)) { seen.add(key); out.push(e); }
+    });
+    return out;
+  }
+
+  async function loadEventsAndCalendar() {
+    let data;
+    try {
+      const r = await fetch("data/astronomy-events.json");
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      data = await r.json();
+    } catch (e) {
+      $("#events").innerHTML = `<div class="empty">Couldn't load events (${esc(e.message)}).</div>`;
+      $("#calendar").innerHTML = `<div class="empty">Calendar unavailable.</div>`;
+      return;
+    }
+
+    const now = new Date();
+    const all = expandEvents(data, now.getFullYear());
+
+    // --- Events cards: next 6 upcoming (rolling, recurring events wrap to next year) ---
+    const withDates = all.map(e => {
+      let d = new Date(e.date + "T00:00:00");
+      if (e._recurring && d < now) d = new Date(`${now.getFullYear() + 1}-${String(e.month).padStart(2,"0")}-${String(e.day).padStart(2,"0")}T00:00:00`);
+      return { ...e, _d: d };
+    }).filter(e => e._d >= new Date(now.getFullYear(), now.getMonth(), now.getDate()))
+      .sort((a, b) => a._d - b._d)
+      .slice(0, 6);
+
+    $("#events").innerHTML = withDates.map(e => `
+      <div class="card evt ${esc(e.type)}${e.url ? " link" : ""}" ${e.url ? `data-url="${esc(e.url)}"` : ""}>
+        <h3>${esc(e.title)}</h3>
+        <div style="margin:4px 0 2px"><span class="pill accent">${esc(e.dateDisplay || fmtDate(e._d))}</span></div>
+        <div class="desc">${esc(e.description || "")}</div>
+        ${e.visibility ? `<div class="sub" style="margin-top:8px">👁️ ${esc(e.visibility)}</div>` : ""}
+      </div>`).join("") || `<div class="empty">No upcoming events.</div>`;
+    wireLinks($("#events"));
+    $("#eventsMeta").textContent = data.lastUpdated ? `updated ${data.lastUpdated}` : "";
+
+    // Calendar: render local events immediately, then merge the live In-The-Sky feed.
+    const safeRender = (pool) => {
+      try { renderCalendar(now, pool); }
+      catch (err) { $("#calendar").innerHTML = `<div class="empty">Calendar error: ${esc(err.message)}</div>`; }
+    };
+    safeRender(all);
+    getInTheSkyEvents().then(ext => {
+      if (ext && ext.length) safeRender(dedupeEvents([...all, ...ext]));
+    });
+  }
+
+  const shortLabel = (title, max = 18) => {
+    const t = String(title || "").trim();
+    return t.length > max ? t.slice(0, max - 1) + "…" : t;
+  };
+
+  function renderCalendar(now, all) {
+    const year = now.getFullYear(), month = now.getMonth();
+    const first = new Date(year, month, 1);
+    const startDow = first.getDay();
+    const daysIn = new Date(year, month + 1, 0).getDate();
+    const today = now.getDate();
+
+    // map day -> events (this month/year only)
+    const byDay = {};
+    all.forEach(e => {
+      const d = new Date(e.date + "T00:00:00");
+      if (d.getFullYear() === year && d.getMonth() === month) {
+        (byDay[d.getDate()] ||= []).push(e);
+      }
+    });
+
+    const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+    let cells = "";
+    for (let i = 0; i < startDow; i++) cells += `<div class="cal-cell"></div>`;
+    let monthCount = 0;
+    for (let day = 1; day <= daysIn; day++) {
+      const evs = byDay[day] || [];
+      monthCount += evs.length;
+      let labels = evs.slice(0, 3).map(e =>
+        `<a class="cal-evt ${esc(e.type)}"${e.url ? ` href="${esc(e.url)}" target="_blank" rel="noopener"` : ""} title="${esc(e.title)}">${esc(shortLabel(e.title))}</a>`
+      ).join("");
+      if (evs.length > 3) labels += `<span class="cal-evt more">+${evs.length - 3} more</span>`;
+      cells += `<div class="cal-cell in${day === today ? " today" : ""}">
+        <div class="num">${day}</div>${labels ? `<div class="cal-evts">${labels}</div>` : ""}</div>`;
+    }
+    $("#calendar").innerHTML = `<div class="cal-grid">${dow}${cells}</div>`;
+    const monthLabel = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    $("#calMeta").textContent = monthCount ? `${monthLabel} · ${monthCount} event${monthCount > 1 ? "s" : ""}` : monthLabel;
+  }
+
+  /* ---------- helpers ---------- */
+  function wireLinks(root) {
+    root.querySelectorAll(".card.link[data-url]").forEach(el => {
+      el.addEventListener("click", () => window.open(el.dataset.url, "_blank", "noopener,noreferrer"));
+    });
+  }
+
+  loadNews();
+  loadEventsAndCalendar();
+})();

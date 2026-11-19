@@ -22,39 +22,44 @@ gallery of my own captures, and reference tools for planning what to look at.
 ## 1. Logical structure
 
 The top bar ([assets/astro-shell.js](assets/astro-shell.js)) renders two slim
-nav rows. The brand is pinned left; the two rows group the site by intent:
+nav rows. The brand is pinned left; the two rows group like with like:
 
 ```text
-Row 1 — MY tools (observe & plan)      Row 2 — LIVE feeds (the wider cosmos)
-  The Record   (/)                       Space Weather (/spaceweather)
-  Observatory  (/observatory/) 🔒        Impacts       (/impacts)
-  The Sky      (/sky)                    Missions      (/missions)
-  Telescope    (/telescope/)   🔒        Launches      (/launches)
-  Library      (/library)                Currents      (/currents)
+Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
+  The Record   (/)                          Space Weather (/spaceweather)
+  The Sky      (/sky)                       Launches      (/launches)
+  Observatory  (/observatory/) 🔒           Missions      (/missions)
+  Telescope    (/telescope/)   🔒           Currents      (/currents)
+  Skywatch     (/skywatch)
+  Fireballs    (/fireballs)
+  Impacts      (/impacts)
+  Library      (/library)
 ```
 
 ```text
 AstroLAB
 │
-├─ The Record ........ landing page: live headlines + this-year event calendar
+├─ The Record ........ landing page: "Right now" tiles (next launch, aurora, Moon,
+│                      tonight's darkness + clouds, latest fireball, closest asteroid),
+│                      What's New, headlines, events, this-month calendar
 │
-├─ Observe & plan (Row 1)
-│   ├─ Observatory ... gallery of my own captures (R2-backed, admin upload)
+├─ The night sky (Row 1)
 │   ├─ The Sky ....... interactive all-sky star map (d3-celestial)
+│   ├─ Observatory ... gallery of my own captures (R2-backed, admin upload)
 │   ├─ Telescope ..... mount control console (talks to a local bridge)
+│   ├─ Skywatch ...... "what did I see?" lookalikes + official UAP record
+│   ├─ Fireballs ..... CNEOS archive since 1988: map, per-year chart, log, shower peaks
+│   ├─ Impacts ....... meteorites, craters, airbursts + live fireballs
 │   └─ Library ....... reference hub
 │       ├─ This Month .. month's celestial calendar
 │       ├─ Messier ..... Messier-object catalog
 │       ├─ Glossary .... astronomy terms
 │       └─ Guides ...... how-to articles
 │
-└─ Live feeds (Row 2)
+└─ The Sun & spaceflight (Row 2)
     ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
-    ├─ Skywatch ....... "what did I see?" lookalikes + official UAP record
-    ├─ Impacts ........ meteorites, craters, airbursts + live fireballs
-    ├─ Fireballs ...... CNEOS archive since 1988: map, per-year chart, log, shower peaks
-    ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + recaps, launch trackers, probe positions
     ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
+    ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + recaps, launch trackers, probe positions
     └─ Currents ....... ocean/Earth science studies feed
 
 Footer links:  Help & About · Data Sources · Privacy · Terms
@@ -73,7 +78,7 @@ Page-specific files:
 
 | Page | HTML | Script(s) | CSS | Key data / API |
 | ---- | ---- | --------- | --- | -------------- |
-| The Record | [index.html](index.html) | *(inline)* | — | Spaceflight News API, `/api/ical`, `data/astronomy-events.json` |
+| The Record | [index.html](index.html) | [home.js](assets/home.js), [home-now.js](assets/home-now.js), [sky-astro.js](assets/sky-astro.js) | [home.css](assets/home.css) | Spaceflight News API, `/api/ical`, `data/astronomy-events.json`; tiles: `/api/launches`, `/api/fireball`, `/api/neo`, NOAA Kp, Open-Meteo (saved place only) |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |

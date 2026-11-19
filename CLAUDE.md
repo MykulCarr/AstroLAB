@@ -63,7 +63,7 @@ What still legitimately leaves the browser, and why:
 | Cloudflare | edge logs (IP/UA/URL), NEL error reports, the `/cdn-cgi/` bot-detection script, the Web Analytics beacon | hosting + cookieless analytics |
 | `analytics.happening-now.net` | IP (hashed with a daily-destroyed salt), section names, time-on-page ranges, outbound hostnames, country + city (Cloudflare’s guess; cities under 5 visits grouped) | our own anonymous usage counters, every public page |
 | `api.spaceflightnewsapi.net` | IP + referrer | headlines, on **every home page view** |
-| `api.open-meteo.com`, `geocoding-api.open-meteo.com` | **lat/lon rounded to ~1 km** (2 dp, `coarse()` in `assets/sky.js`), or a typed place name | sky-chart place lookup, time zone and hourly clouds — the only third party that gets a location |
+| `api.open-meteo.com`, `geocoding-api.open-meteo.com` | **lat/lon rounded to ~1 km** (2 dp, `coarse()` in `assets/sky.js`), or a typed place name | sky-chart place lookup, time zone and hourly clouds; the home "Tonight" tile's clouds, only once a place is saved on /sky — the only third party that gets a location |
 | `services.swpc.noaa.gov` | IP + referrer | space-weather readings and the auroral-oval images |
 | `api.helioviewer.org` | IP + referrer | 16 solar frames per filter on Space Weather |
 | `www.sgo.fi` | IP + referrer | the Sodankylä all-sky frame |
@@ -84,7 +84,7 @@ first.
   Spaces is The Space Devs' image host, not an ad network, and a proxy would put
   every thumbnail on the Functions free tier. Disclosure was judged proportionate.
   Revisit only if the volume or the host changes.
-- *Removing `'unsafe-inline'`* from `script-src`. Two pages carry ~10 KB of
+- *Removing `'unsafe-inline'`* from `script-src`. One page (the eyepiece tool) carries ~10 KB of
   inline `<script>` and there are 36 inline `style=` attributes; hashes would
   break on every edit. See docs/ENGINEERING-SUMMARY.md.
 
