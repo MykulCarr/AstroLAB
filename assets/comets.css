@@ -55,3 +55,12 @@
   .cm-now .cm-find-sm { order: 1; }
   .cm-now .cm-peak { order: 2; margin-left: 0; }
 }
+
+/* Wide screens: lists left, orbit map right and kept in view while the lists scroll. */
+@media (min-width: 900px) {
+  .cm-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 460px); gap: 28px; align-items: start; }
+  .cm-lists > .tm-section:first-child, .cm-side { margin-top: 30px; }
+  .cm-side { position: sticky; top: 76px; }
+  .cm-side .cm-map { max-width: none; }
+  .cm-row .cm-when { width: 92px; }
+}

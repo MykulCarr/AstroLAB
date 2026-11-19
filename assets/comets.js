@@ -118,7 +118,7 @@
       const [lvl, cls] = seen ? reach(peak) : ["In the Sun's glare", "big"];
       return `<div class="cm-row" role="button" tabindex="0" data-coming="${i}" aria-label="More about ${esc(c.name)}">
         <span class="cm-when">${esc(fmtDate(c.tp))}</span>
-        <span class="cm-name"><b>${esc(c.name)}</b><small>${c.q.toFixed(2)} AU from the Sun at closest${seen ? "" : ` · ~${glare.toFixed(1)} but only beside the Sun, seen by space telescopes`}</small></span>
+        <span class="cm-name"><b>${esc(c.name)}</b><small>${c.q.toFixed(2)} AU from the Sun at closest${seen ? "" : " · only bright right beside the Sun"}</small></span>
         <span class="cm-peak"><span class="cm-reach ${cls}">${lvl}</span>${seen ? `<small>peak ~${peak.toFixed(1)}</small>` : ""}</span>
       </div>`;
     }).join("") : `<div class="tm-state">No comet brighter than magnitude ${SHOW_MAG} is due at the Sun in the next year.</div>`;
