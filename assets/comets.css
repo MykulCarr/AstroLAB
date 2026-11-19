@@ -129,3 +129,27 @@
 .cm-swatch.all { background: conic-gradient(#f472b6 0 25%, #34d399 0 50%, #fbbf24 0 75%, #a78bfa 0); }
 .cm-showall span { font-weight: 700; }
 .cm-inview summary #cmInviewLabel { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------- Historical comets (comets-history.js) ---------- */
+.cm-hist-filters { flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.cm-hist-filters small { opacity: .7; margin-left: 2px; }
+.cm-hist-sort { margin-left: auto; }
+.cm-hist-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.cm-hist-card {
+  display: flex; flex-direction: column; gap: 3px; min-height: 130px; padding: 12px 14px; text-align: left; cursor: pointer;
+  border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.cm-hist-card:hover, .cm-hist-card:focus-visible { border-color: var(--border-2); background: var(--panel-2); transform: translateY(-2px); }
+.cm-hist-top { display: flex; justify-content: space-between; align-items: center; }
+.cm-hist-year { font-size: 11.5px; font-weight: 800; color: var(--accent-2); letter-spacing: .3px; }
+.cm-hist-card b { font-size: 15px; line-height: 1.25; }
+.cm-hist-des { color: var(--faint); font-size: 11.5px; }
+.cm-hist-line { color: var(--muted); font-size: 12.5px; line-height: 1.4; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cm-checked { margin: 12px 0 0; font-size: 12.5px; color: var(--good); }
+.cm-checked a { color: var(--good); }
+.cm-sources { margin-top: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); }
+.cm-sources summary { cursor: pointer; padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--text); }
+.cm-sources ul { margin: 0; padding: 0 14px 10px 30px; font-size: 12.5px; }
+.cm-sources li { margin: 4px 0; }
+@media (max-width: 560px) { .cm-hist-sort { margin-left: 0; } }

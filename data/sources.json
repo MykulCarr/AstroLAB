@@ -56,6 +56,16 @@
       "live": "visit"
     },
     {
+      "name": "Historical comets",
+      "href": "/comets#history",
+      "source": "NASA, JPL, ESA, MPC/IAU and papers (per entry)",
+      "url": "https://science.nasa.gov/solar-system/comets/",
+      "how": "Each entry researched from official sources, then independently fact-checked; corrections logged and unconfirmed claims left out and listed on the entry.",
+      "every": "on each curation pass",
+      "live": "curated",
+      "reviewed": "2026-11-19"
+    },
+    {
       "name": "What's new",
       "href": "/new",
       "source": "Built from the feeds above",

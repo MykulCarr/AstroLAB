@@ -205,6 +205,8 @@
     renderComing(d.comets, now);
     wireRows(list, now);
     $("#cmAsOf").textContent = `Orbits from the Minor Planet Center (${d.count} comets) and NASA JPL · fetched ${fmtDate(d.fetched)}`;
+    // Historical comets (comets-history.js): researched, fact-checked, with "Where is it now".
+    if (window.CometsHistory) CometsHistory.init({ comets: d.comets, open: (c) => openComet(c, now, null) });
     // Notable comets and Earth close passes (comets-notable.js).
     if (window.CometsNotable) CometsNotable.init({
       comets: d.comets, now,
