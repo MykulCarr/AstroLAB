@@ -20,7 +20,7 @@
   "use strict";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const HIT_PX = 22;                          // how close a tap must land, in CSS pixels
-  let opts = null, info = null, card = null, current = null, stars = null;
+  let opts = null, info = null, card = null, current = null, stars = null, tip = null;
 
   const nameOf = (t) => t.label.replace(/^[^\p{L}\p{N}]+\s*/u, "").trim();
   const messierNo = (t) => { const m = t.label.match(/^M(\d+)\b/); return m ? +m[1] : null; };
@@ -133,21 +133,87 @@
     const type = m?.type || o.type || t.type || t.cat;
     const facts = [t.desig, m?.con || o.con || t.con, mag != null ? `magnitude ${Number(mag).toFixed(1)}` : "", o.distance, m?.ngc].filter(Boolean);
     const note = m?.note || o.note || "";
-    const link = m ? { href: "/messier", label: "In the Messier catalogue" } : o.link ? { href: o.link, label: "More on AstroLAB" } : null;
+    const link = m ? { href: `/messier#m${n}`, label: "In the Messier catalogue" } : o.link ? { href: o.link, label: "More on AstroLAB" } : null;
+    // What you'll see, and when it's best (sky-guide.js); outside reading links.
+    const pos = radec(t, opts.chartDate());
+    const rows = window.SkyGuide ? SkyGuide.see(t, type, mag) : [];
+    const best = window.SkyGuide && !t.planetId && pos ? SkyGuide.season(pos[0], pos[1], opts.place()[0]) : null;
+    const wiki = m ? `https://en.wikipedia.org/wiki/Messier_${n}` : `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(nameOf(t) + " " + (/constellation/i.test(type || "") ? "constellation" : "astronomy"))}`;
+    const canHop = window.SkyHop && stars && pos && !t.planetId && !/constellation/i.test(type || "");
     card.innerHTML = `
       <button type="button" class="sky-info-close" aria-label="Close">✕</button>
       <h3>${esc(t.label)}</h3>
       <p class="sky-info-type">${esc(type)}${facts.length ? ` · ${facts.map(esc).join(" · ")}` : ""}</p>
       ${where(t)}
       ${note ? `<p class="sky-info-note">${esc(note)}</p>` : ""}
+      ${rows.length ? `<dl class="sky-info-see">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+      ${best ? `<p class="sky-info-best">📅 ${esc(best)}</p>` : ""}
       <div class="sky-info-actions">
         <button type="button" class="btn sky-info-fly">Fly here</button>
-        ${link ? `<a href="${esc(link.href)}">${esc(link.label)} →</a>` : ""}
-      </div>`;
+        ${canHop ? `<button type="button" class="btn sky-info-hop">🧭 How to find it</button>` : ""}
+      </div>
+      <p class="sky-info-links">${link ? `<a href="${esc(link.href)}">${esc(link.label)} →</a> · ` : ""}<a href="${esc(wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a>${m ? ` · <a href="http://www.messier.seds.org/m/m${String(n).padStart(3, "0")}.html" target="_blank" rel="noopener">SEDS ↗</a>` : ""}</p>`;
     card.hidden = false;
-    card.querySelector(".sky-info-close").onclick = () => { card.hidden = true; current = null; };
-    card.querySelector(".sky-info-fly").onclick = () => opts.fly(t);
+    card.querySelector(".sky-info-close").onclick = () => { card.hidden = true; current = null; hideRing(); };
+    card.querySelector(".sky-info-fly").onclick = () => { opts.fly(t); ringSoon(pos); };
+    const hopBtn = card.querySelector(".sky-info-hop");
+    if (hopBtn) hopBtn.onclick = () => startHop(t, pos);
   }
+
+  /* ---------- star-hop walk-through (sky-hop.js) ---------- */
+  function startHop(t, pos) {
+    const path = SkyHop.route(pos, stars);
+    if (path === null) return hopPanel(t, [`${t.label} is one of the brightest stars in the sky — no hop needed. Fly to it and look for the brightest point there.`], [], 0);
+    if (!path.length) return hopPanel(t, ["No bright, well-known star lies within 35° of this one. Use Fly here and the constellation around it."], [], 0);
+    const date = opts.chartDate(), place = opts.place();
+    const named = (s) => (s.isTarget ? t.label : `${s.label}${s.mag != null ? ` (mag ${s.mag.toFixed(1)})` : ""}`);
+    const texts = path.map((s, i) => (i === 0
+      ? `Start at <b>${esc(named(s))}</b>${s.con ? `, in ${esc(s.con)}` : ""} — one of the brightest stars around here.`
+      : `${esc(SkyHop.step(path[i - 1], s, date, place))} to <b>${esc(named(s))}</b>.${s.isTarget ? " You're there." : ""}`));
+    // Up/left only mean something above the horizon; below it, steps use compass points.
+    const [la, lo] = place;
+    if (SkyAstro.altitude(pos[0], pos[1], la, lo, date) <= 0) texts[0] += " <i>It is below the horizon at the time shown, so these directions use compass points on the sky — set a time when it's up for up/down/left/right.</i>";
+    hopPanel(t, texts, path, 0);
+  }
+
+  function hopPanel(t, texts, path, i) {
+    const last = i >= texts.length - 1;
+    card.innerHTML = `
+      <button type="button" class="sky-info-close" aria-label="Close">✕</button>
+      <h3>🧭 How to find ${esc(t.label)}</h3>
+      ${path.length ? `<p class="sky-hop-count">Step ${i + 1} of ${texts.length}</p>` : ""}
+      <p class="sky-hop-text">${texts[i]}</p>
+      ${path.length && !last ? `<p class="sky-hop-tip">Directions are as you face that part of the sky at the time shown.</p>` : ""}
+      <div class="sky-info-actions">
+        <button type="button" class="btn sky-hop-back"${i === 0 ? " disabled" : ""}>‹ Back</button>
+        ${last ? `<button type="button" class="btn sky-hop-done">Back to ${esc(nameOf(t))}</button>` : `<button type="button" class="btn sky-hop-next">Next ›</button>`}
+      </div>`;
+    card.querySelector(".sky-info-close").onclick = () => { card.hidden = true; current = null; hideRing(); };
+    card.querySelector(".sky-hop-back").onclick = () => hopPanel(t, texts, path, i - 1);
+    const next = card.querySelector(".sky-hop-next"), done = card.querySelector(".sky-hop-done");
+    if (next) next.onclick = () => hopPanel(t, texts, path, i + 1);
+    if (done) done.onclick = () => show(t);
+    // Fly to this step's star and ring it.
+    const s = path[i];
+    if (s) { opts.fly(s.isTarget ? t : { ...s, zoomFactor: 2 }); ringSoon([s.lon, s.lat]); }
+  }
+
+  /* ---------- the ring: marks the object being pointed at or hopped to ---------- */
+  let ring = null, ringTimer = null;
+  function placeRing(pos) {
+    const canvas = document.querySelector("#celestial-map canvas");
+    const xy = pos && canvas && toScreen(pos);
+    if (!xy || !ring) return hideRing();
+    const box = canvas.getBoundingClientRect(), shellBox = ring.parentElement.getBoundingClientRect();
+    const m = typeof Celestial.metrics === "function" ? Celestial.metrics() : null;
+    const scale = m && m.width ? box.width / m.width : 1;          // CSS pixels per chart unit
+    ring.style.left = `${box.left - shellBox.left + xy[0] * scale}px`;
+    ring.style.top = `${box.top - shellBox.top + xy[1] * scale}px`;
+    ring.hidden = false;
+  }
+  function hideRing() { if (ring) ring.hidden = true; }
+  // After a fly the chart redraws; place the ring once it has settled.
+  function ringSoon(pos) { clearTimeout(ringTimer); hideRing(); ringTimer = setTimeout(() => placeRing(pos), 450); }
 
   // Keep an open card honest when the time or place changes.
   const refresh = () => { if (current && card && !card.hidden) show(current); };
@@ -177,6 +243,19 @@
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-label", "About this object");
     shell.appendChild(card);
+    ring = document.createElement("div");
+    ring.className = "sky-ring";
+    ring.hidden = true;
+    ring.setAttribute("aria-hidden", "true");
+    shell.appendChild(ring);
+    tip = document.createElement("div");
+    tip.className = "sky-tip";
+    tip.hidden = true;
+    tip.setAttribute("aria-hidden", "true");
+    shell.appendChild(tip);
+    // Dragging or zooming moves the sky under the ring; drop it rather than leave it wrong.
+    map.addEventListener("wheel", hideRing, { passive: true });
+    map.addEventListener("pointerdown", hideRing);
     // A drag to look around must not count as a tap on whatever it ends over.
     let down = null;
     map.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
@@ -188,22 +267,42 @@
 
     // Mouse-over readout (#skyHover, shown in the full view): what's under the
     // pointer, one frame at a time so a fast sweep doesn't queue up work.
+    // Plus, in every view, a tooltip at the pointer and a ring on the object (mouse only:
+    // a phone has no hover, and keeps tap-to-identify).
     const strip = document.getElementById("skyHover");
     const HINT = "Point at a star or object to identify it · click for full details";
-    if (strip) {
-      strip.textContent = HINT;
-      let queued = null;
-      map.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse" || !strip.offsetParent || e.buttons) return;
-        if (queued) { queued = [e.clientX, e.clientY]; return; }
-        queued = [e.clientX, e.clientY];
-        requestAnimationFrame(() => {
-          const [x, y] = queued; queued = null;
-          strip.textContent = describe(nearestTo(x, y)) || HINT;
-        });
+    if (strip) strip.textContent = HINT;
+    let queued = null;
+    const clear = () => { tip.hidden = true; if (card.hidden) hideRing(); if (strip) strip.textContent = HINT; };
+    map.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || e.buttons) return;
+      if (queued) { queued = [e.clientX, e.clientY]; return; }
+      queued = [e.clientX, e.clientY];
+      requestAnimationFrame(() => {
+        const [x, y] = queued; queued = null;
+        const t = nearestTo(x, y);
+        if (!t) return clear();
+        if (strip && strip.offsetParent) strip.textContent = describe(t);
+        const shellBox = shell.getBoundingClientRect();
+        tip.innerHTML = tipHtml(t);
+        tip.hidden = false;
+        // Keep it inside the chart: flip to the left/top near the right/bottom edges.
+        const left = x - shellBox.left + 16, top = y - shellBox.top + 16;
+        tip.style.left = `${left + tip.offsetWidth > shellBox.width ? left - tip.offsetWidth - 28 : left}px`;
+        tip.style.top = `${top + tip.offsetHeight > shellBox.height ? top - tip.offsetHeight - 28 : top}px`;
+        if (card.hidden) placeRing(radec(t, opts.chartDate()));
       });
-      map.addEventListener("pointerleave", () => { strip.textContent = HINT; });
-    }
+    });
+    map.addEventListener("pointerleave", clear);
+  }
+
+  // Tooltip: name on top, type · constellation · brightness, then where it is now.
+  function tipHtml(t) {
+    const line = describe(t).replace(/ · click for details$/, "");
+    const [title, rest = ""] = line.split(" — ");
+    const bits = rest.split(" · ");
+    const now = bits.length > 1 ? bits.pop() : "";
+    return `<b>${esc(title)}</b>${bits.length ? `<span>${esc(bits.join(" · "))}</span>` : ""}${now ? `<span class="sky-tip-now">${esc(now)}</span>` : ""}`;
   }
 
   // One line for the hover strip: name — type · constellation · brightness · where now.
@@ -222,5 +321,9 @@
     return `${t.label} — ${bits.filter(Boolean).join(" · ")} · click for details`;
   }
 
-  window.SkyInfo = { init, show, refresh, markUp, where: (t) => (opts ? where(t) : "") };
+  // Extra tap targets added after start-up (every Messier object, from sky.js). Appended,
+  // so the indices Jump-to buttons use (data-tid) still point at the same targets.
+  function addTargets(list) { if (opts && list.length) opts.targets = opts.targets.concat(list); }
+
+  window.SkyInfo = { init, show, refresh, markUp, addTargets, where: (t) => (opts ? where(t) : "") };
 })();

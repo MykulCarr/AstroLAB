@@ -538,6 +538,20 @@
       stars.filter((x) => x.named && x.mag <= 6).forEach(add);
     });
 
+    // Every Messier object, now that data/messier.json carries positions: searchable
+    // and tappable. The ~30 already in SKY_TARGETS keep their entries; the rest are
+    // appended to search and to SkyInfo's tap targets only, so the Jump-to lists
+    // (which index SKY_TARGETS) are unchanged.
+    fetch("data/messier.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const have = new Set(SKY_TARGETS.map((t) => (t.label.match(/^M(\d+)\b/) || [])[1]).filter(Boolean).map(Number));
+      const extra = (d?.objects || []).filter((o) => !have.has(o.n) && Number.isFinite(o.ra)).map((o) => ({
+        cat: "Messier", label: `M${o.n}${o.name ? " · " + o.name : ""}`, lon: o.ra, lat: o.dec, zoomFactor: 2.5,
+        type: o.type, con: o.con, mag: o.mag, aliases: [`messier ${o.n}`, (o.ngc || "").toLowerCase()].filter(Boolean),
+      }));
+      extra.forEach((t) => skySearchCatalog.push({ id: slugify(t.label), label: t.label, aliases: t.aliases, target: t }));
+      if (window.SkyInfo) SkyInfo.addTargets(extra);
+    }).catch(() => { /* search simply stays as it was */ });
+
     const skySearch = $("#skySearch");
     let suggestionsList = null;
 
