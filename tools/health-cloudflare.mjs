@@ -27,8 +27,10 @@ const cf = async (path, init = {}) => {
 
 let accountId;
 async function account() {
-  if (!accountId) accountId = (await cf("/accounts")).result?.[0]?.id;
-  if (!accountId) throw new Error("token sees no account");
+  // The token is scoped to Pages + Analytics read only, which cannot list accounts,
+  // so the id comes from the workflow (it is an identifier, not a secret).
+  if (!accountId) accountId = process.env.CF_ACCOUNT_ID;
+  if (!accountId) throw new Error("CF_ACCOUNT_ID not set");
   return accountId;
 }
 
