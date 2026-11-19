@@ -6,7 +6,7 @@ older than the last commit counts against the project in the ranking.
 
 updated: 2026-10-21
 health: ok
-next: Work the open questions in tools/open-questions.json (first real chance: BepiColombo's Mercury arrival after 21 Nov 2026); try risky changes on the beta first
+next: Work the open questions in data/open-questions.json (first real chance: BepiColombo's Mercury arrival after 21 Nov 2026); try risky changes on the beta first
 blocked:
 capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star map, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts and weekly digest
 

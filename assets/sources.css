@@ -1,0 +1,29 @@
+/* /sources — freshness table and open questions (assets/sources.js) */
+.src-intro { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.src-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.src-table th, .src-table td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+.src-table thead th { font-size: 11px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+.src-table a { color: var(--cool); }
+.src-every { color: var(--muted); white-space: nowrap; }
+.src-updated { white-space: nowrap; }
+.src-updated small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.src-state { font-weight: 700; font-size: 12.5px; }
+.src-state.is-fresh, .src-state.is-live { color: var(--good); }
+.src-state.is-late { color: var(--warm); }
+.src-state.is-stale { color: #f87171; }
+.src-state.is-curated { color: var(--accent-2); }
+.src-questions { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.src-questions li { margin-bottom: 10px; }
+.src-questions small { display: block; color: var(--muted); font-size: 12px; }
+.src-how { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+
+/* Phones: each row becomes a small card, labels from data-label. */
+@media (max-width: 700px) {
+  .src-table thead { display: none; }
+  .src-table, .src-table tbody, .src-table tr, .src-table th, .src-table td { display: block; width: 100%; }
+  .src-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .src-table th, .src-table td { border: 0; padding: 3px 0; }
+  .src-table th { font-size: 15px; }
+  .src-table td::before { content: attr(data-label); display: block; font-size: 10.5px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+  .src-updated { white-space: normal; }
+}

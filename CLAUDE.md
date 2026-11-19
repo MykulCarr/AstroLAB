@@ -120,7 +120,7 @@ does not gate what the page fetches. The full list is in the header comment of
   is invisible in the repo *and* served in production. `TODO.md` and
   `AstroLAB.code-workspace` both shipped this way and were returning 200 until
   2026-08-27. When auditing what is public, work from `ls`, not `git ls-files`.
-- **Open questions** live in `tools/open-questions.json`: facts we searched for
+- **Open questions** live in `data/open-questions.json`: facts we searched for
   and could not confirm (Juno's status, New Glenn's cause, …). The weekly
   "Curation check" lists every `open` one and the weekly digest email repeats
   them; the check fails only if one sits unresolved for 60 days. On a curation pass, re-search each one: fix the page and delete the entry, or set
@@ -135,6 +135,8 @@ does not gate what the page fetches. The full list is in the header comment of
   Every entry you verify — Missions, Currents or Impacts — gets
   `checked: {date, source, url, changed}` (rendered by `assets/provenance.js`; schema in
   `data/README.md`) — the reader sees it, so name the source you actually used.
+  Finish the pass by setting `reviewed` for the sections you checked in
+  `data/sources.json` — /sources shows it publicly.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.
 - **`YOUR-TURN.md` (git-ignored)** is the checklist of steps only Mike can do —
   hardware tests, sign-ins, posting, watching for replies. Add a line whenever

@@ -138,9 +138,9 @@ function missionChanges() {
   } catch (e) { return [`(could not compare: ${e.message.split("\n")[0]})`]; }
 }
 
-// Facts we searched for and could not confirm (tools/open-questions.json); the digest repeats them weekly.
+// Facts we searched for and could not confirm (data/open-questions.json); the digest repeats them weekly.
 function openQuestions() {
-  try { return JSON.parse(readFileSync(new URL("./open-questions.json", import.meta.url), "utf8")).questions.filter((q) => q.status !== "paused"); }
+  try { return JSON.parse(readFileSync(new URL("../data/open-questions.json", import.meta.url), "utf8")).questions.filter((q) => q.status !== "paused"); }
   catch { return []; }
 }
 

@@ -1,5 +1,5 @@
 {
-  "_note": "Curated, sourced figures for /skywatch. Every number needs a link. Where sources disagree, say so in `disputed` rather than picking one. Re-check against the primary PDF when possible (see tools/open-questions.json).",
+  "_note": "Curated, sourced figures for /skywatch. Every number needs a link. Where sources disagree, say so in `disputed` rather than picking one. Re-check against the primary PDF when possible (see data/open-questions.json).",
   "updated": "2026-11-18",
   "aaro": {
     "title": "AARO annual report, fiscal year 2025",

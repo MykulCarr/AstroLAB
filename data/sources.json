@@ -1,0 +1,123 @@
+{
+  "_note": "The live freshness table on /sources. `live` = a snapshot name from /api/freshness (time comes from storage), \"visit\" = fetched fresh in your browser on each visit, \"curated\" = hand-checked, shown with `reviewed` (update it on every curation pass — check-curated.js watches this file).",
+  "sections": [
+    {
+      "name": "Launches",
+      "href": "/launches",
+      "source": "Launch Library 2 (The Space Devs)",
+      "url": "https://thespacedevs.com/llapi",
+      "how": "Our copy is rebuilt by a scheduled job every 6 hours (GitHub sometimes starts it late); the page reads that copy.",
+      "every": "6 hours",
+      "live": "launches"
+    },
+    {
+      "name": "Fireballs",
+      "href": "/fireballs",
+      "source": "NASA/JPL CNEOS fireball data",
+      "url": "https://cneos.jpl.nasa.gov/fireballs/",
+      "how": "Archived every 6 hours. Rows are only ever added, never deleted. NASA itself posts events days to weeks after they happen.",
+      "every": "6 hours",
+      "live": "fireballs"
+    },
+    {
+      "name": "Meteor nights",
+      "href": "/fireballs",
+      "source": "Global Meteor Network",
+      "url": "https://globalmeteornetwork.org/",
+      "how": "Daily summaries archived every 6 hours; the last three nights are re-read as stations report in.",
+      "every": "6 hours",
+      "live": "meteors"
+    },
+    {
+      "name": "Sky calendar",
+      "href": "/thismonth",
+      "source": "In-The-Sky.org, NASA eclipse predictions, IMO",
+      "url": "https://in-the-sky.org/",
+      "how": "This year's events, re-seeded every 6 hours.",
+      "every": "6 hours",
+      "live": "ical"
+    },
+    {
+      "name": "Where the probes are",
+      "href": "/missions",
+      "source": "NASA/JPL Horizons",
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "how": "Distances rebuilt in the background once the last reading is 6 hours old.",
+      "every": "6 hours",
+      "live": "probes"
+    },
+    {
+      "name": "What's new",
+      "href": "/new",
+      "source": "Built from the feeds above",
+      "how": "Assembled by the same 6-hourly job.",
+      "every": "6 hours",
+      "live": "feed"
+    },
+    {
+      "name": "Headlines",
+      "href": "/",
+      "source": "Spaceflight News API",
+      "url": "https://spaceflightnewsapi.net/",
+      "how": "Fetched by your browser each time you open the home page.",
+      "every": "every visit",
+      "live": "visit"
+    },
+    {
+      "name": "Space weather",
+      "href": "/spaceweather",
+      "source": "NOAA SWPC, Helioviewer, Sodankylä Geophysical Observatory",
+      "url": "https://www.swpc.noaa.gov/",
+      "how": "Fetched by your browser each time you open the page.",
+      "every": "every visit",
+      "live": "visit"
+    },
+    {
+      "name": "Observing conditions",
+      "href": "/sky",
+      "source": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "how": "Fetched by your browser for your location on the sky chart.",
+      "every": "every visit",
+      "live": "visit"
+    },
+    {
+      "name": "Missions",
+      "href": "/missions",
+      "source": "NASA, ESA, JAXA and the operators",
+      "how": "Written and checked by hand. Each mission card shows when it was last checked and against what.",
+      "every": "reviewed weekly",
+      "live": "curated",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "name": "Currents",
+      "href": "/currents",
+      "source": "Observatory and agency sites",
+      "how": "Checked by hand; the big programs show their sources when opened.",
+      "every": "reviewed monthly",
+      "live": "curated",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "name": "Impacts",
+      "href": "/impacts",
+      "source": "ESA NEO Coordination Centre, Meteoritical Society, published studies",
+      "url": "https://neo.ssa.esa.int/",
+      "how": "Checked by hand.",
+      "every": "reviewed monthly",
+      "live": "curated",
+      "reviewed": "2026-11-18"
+    },
+    {
+      "name": "Skywatch",
+      "href": "/skywatch",
+      "source": "AARO annual report; NASA UAP study",
+      "url": "https://www.aaro.mil/",
+      "how": "Figures checked against the report itself.",
+      "every": "per report",
+      "live": "curated",
+      "reviewed": "2026-11-18"
+    }
+  ]
+}

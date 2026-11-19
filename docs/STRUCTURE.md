@@ -92,7 +92,8 @@ Page-specific files:
 | · Guides | [guides.html](guides.html) | *(static)* | library.css | — |
 | Capture 🔒 | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
 | Admin 🔒 | [admin.html](admin.html) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/delete APIs |
-| Help / Sources / Privacy / Terms | `help/sources/privacy/terms.html` | *(static)* | library.css | — |
+| Sources & Freshness | [sources.html](sources.html) | [sources.js](assets/sources.js) | [sources.css](assets/sources.css) | `data/sources.json`, `/api/freshness`, `data/open-questions.json` |
+| Help / Privacy / Terms | `help/privacy/terms.html` | *(static)* | library.css | — |
 | 404 | [404.html](404.html) | *(static)* | — | — |
 | Eyepiece Tool | [eyepiece-tool.html](eyepiece-tool.html) | *(self-contained)* | — | — |
 
@@ -141,6 +142,8 @@ AstroLAB/
 ├─ data/                      # static datasets (served as-is)
 │   ├─ missions.json          # mission catalogue (118 entries) — fetched by Missions
 │   ├─ currents-detail.json   # expanded views for big Currents programs, keyed by name
+│   ├─ sources.json           # /sources table: each section, its source, cadence, reviewed date
+│   ├─ open-questions.json    # facts we could not confirm — public on /sources, read by check-curated + digest
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms
@@ -263,6 +266,7 @@ All three are 404'd on the live site — see below.
 | `/api/probes` | GET | — | Deep-space probe positions from JPL Horizons, R2 snapshot (`cache/probes.json`) rebuilt every 6 h |
 | `/api/fireball-archive` | GET | — | Full CNEOS history from R2 (`history/fireballs.json`) |
 | `/api/feed` | GET | — | What's-new items from R2 (`history/feed.json`) |
+| `/api/freshness` | GET | — | Upload time of each public R2 snapshot (head only, no bodies) for the /sources table |
 | `/api/feed-seed` | POST | seed/admin token | Merge feed items (by id), apply the hide-list |
 | `/rss` | GET | — | Same feed as RSS 2.0, `sig >= 2` only, newest 50 (`functions/rss.js`) |
 | `/api/alert-log` | GET, POST | `x-seed-token` | Sent-alert memory for email alerts (R2 `history/alerts-sent.json`) |
@@ -333,7 +337,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `node tools/check-currency.js` (stale feeds and expired dataset entries),
   `node tools/check-curated.js` (hand-curated files untouched for 30 days, or
   sentences still looking ahead to a past date, plus every `open` entry in
-  `tools/open-questions.json` (listed, and repeated in the weekly digest; fails only
+  `data/open-questions.json` (listed, and repeated in the weekly digest; fails only
   after 60 days unresolved) — runs weekly as the "Curation check" workflow and
   emails on failure),
   `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub

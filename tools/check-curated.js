@@ -18,7 +18,7 @@ const { execSync } = require("child_process");
 
 const di = process.argv.indexOf("--days");
 const MAX_DAYS = di > -1 ? parseInt(process.argv[di + 1], 10) || 30 : 30;
-const FILES = process.env.CURATED_FILES ? process.env.CURATED_FILES.split(",") : ["assets/currents.js", "assets/impacts.js", "data/missions.json", "data/uap.json", "data/currents-detail.json"];   // env override is for control-testing
+const FILES = process.env.CURATED_FILES ? process.env.CURATED_FILES.split(",") : ["assets/currents.js", "assets/impacts.js", "data/missions.json", "data/uap.json", "data/currents-detail.json", "data/sources.json"];   // env override is for control-testing
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const FUTURE = /(awaiting launch|scheduled (to|for)|set to launch|expected (to|in|by)|will (launch|fly|begin|start|arrive)|planned (for|to)|targeting|slated)/i;
 const DATE = new RegExp(String.raw`(?:(early|mid|late)[ -])?(${MONTHS.join("|")})(?: \d{1,2})?,? (20\d\d)`, "i");
@@ -50,9 +50,9 @@ for (const f of FILES) {
    listed every run (and in the weekly digest email) until it is resolved or set
    to "paused", but it does NOT fail the run — red should mean "a file went
    stale". The exception is an item open for STALE_Q days: that fails once, to
-   force a decision between resolving it and pausing it. See tools/open-questions.json. */
+   force a decision between resolving it and pausing it. See data/open-questions.json. */
 const STALE_Q = 60;
-const QFILE = process.env.OPEN_QUESTIONS || "tools/open-questions.json";
+const QFILE = process.env.OPEN_QUESTIONS || "data/open-questions.json";
 if (fs.existsSync(QFILE)) {
   const qs = JSON.parse(fs.readFileSync(QFILE, "utf8")).questions || [];
   const days = (d) => Math.floor((now - Date.parse(d)) / 864e5);
