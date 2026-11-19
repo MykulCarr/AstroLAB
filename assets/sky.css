@@ -577,3 +577,50 @@
    A filter on the sheet tints the canvas and every control alike. */
 .sky-night .sky-full .astro-expand-sheet { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(.6); }
 .sky-night .sky-full { background: #000; }
+
+/* ============================================================
+   Full view (⛶), final layout. The stage leaves the page panel when it
+   opens, so page-scoped rules (.astrolab-sky-card …) don't follow it —
+   the field fixes are repeated here for .sky-full.
+   ============================================================ */
+.sky-full { --sky-h: 36px; --sky-r: 12px; --sky-gap: 10px; }
+.sky-full .sky-inputs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.sky-full .sky-location-group, .sky-full .sky-datetime-group { display: flex; gap: 8px; min-width: 0; width: 100%; }
+.sky-full .sky-location-group input, .sky-full .sky-datetime-group input { min-width: 0; flex: 1 1 0; }
+.sky-full .input, .sky-full .btn, .sky-full .sky-sel select { height: var(--sky-h); min-height: var(--sky-h); border-radius: var(--sky-r); font-size: 12.5px; font-family: inherit; }
+.sky-full .btn { padding: 0 12px; flex: 0 0 auto; }
+.sky-full .sky-datetime-group input { font-size: 12px; padding: 0 6px; }
+.sky-full .sky-btn-geo .sky-btn-txt { display: none; }
+.sky-full .sky-btn-geo { width: var(--sky-h); padding: 0; }
+.sky-full .sky-side > .sky-targets, .sky-full .sky-side > .sky-tonight { padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; margin: 0; background: rgba(255,255,255,.025); }
+
+/* Compact tools: one button row, layer chips in two columns. */
+.sky-tl-row { grid-template-columns: repeat(4, var(--sky-h, 36px)) minmax(0, 1fr); }
+.sky-tl-row .btn { width: var(--sky-h, 36px); height: var(--sky-h, 36px); }
+.sky-layers { grid-template-columns: 1fr 1fr; gap: 5px; }
+.sky-check { gap: 6px; min-height: 30px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,.03); font-size: 12px; }
+.sky-check:has(input:checked) { border-color: rgba(139,92,246,.55); background: rgba(139,92,246,.14); }
+.sky-check input { width: 14px; height: 14px; margin: 0; }
+.sky-mag { font-size: 12px; }
+
+@media (min-width: 1200px) {
+  /* One centred group: [ controls | big map + upright zoom | Jump to + Tonight ]. */
+  .sky-full .sky-stage { grid-template-columns: 260px auto 280px; grid-template-rows: minmax(0, 1fr); justify-content: center; column-gap: 28px; padding: 2px 20px 16px; height: 100%; align-items: stretch; }
+  .sky-full .sky-stage > .sky-controls { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: var(--sky-gap); overflow: hidden; padding: 0; }
+  .sky-full .sky-controls .sky-block { padding: 10px 12px; gap: 8px; }
+  .sky-full .sky-title h2 { font-size: 20px; }
+  .sky-full .sky-mapcol { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: auto 52px; grid-template-rows: auto auto; column-gap: 10px; row-gap: 10px; align-content: start; height: auto; }
+  .sky-full .sky-mapcol > .skySearchRow { grid-column: 1 / -1; margin: 0; }
+  /* As big as the screen allows: the height left under the close bar and
+     search, or the width left between the side columns, whichever is less. */
+  .sky-full .skyMapShell { width: min(calc(100vh - 140px), calc(100vw - 690px)); height: auto; aspect-ratio: 1 / 1; flex: none; margin: 0; padding: 10px; }
+  .sky-full .zoomControlBar { width: auto; flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 10px; padding: 10px 6px; margin: 0; border-radius: 14px; }
+  .sky-full .zoomControlLabel { display: none; }
+  .sky-full .zoomHomeBtn { white-space: normal; padding: 6px 3px; font-size: 10px; line-height: 1.2; width: 100%; order: 0; }
+  .sky-full .zoomControlSlider { writing-mode: vertical-lr; direction: rtl; flex: 1 1 auto; width: 6px; height: auto; min-height: 120px; order: 1; }
+  .sky-full .zoomControlValue { order: 2; margin: 0; min-width: 0; text-align: center; }
+  .sky-full .sky-side { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; gap: 12px; height: 100%; overflow: hidden; padding: 0; }
+  .sky-full .sky-side > .sky-targets { flex: none; }
+  .sky-full .sky-side > .sky-tonight { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .sky-full .sky-jump-detail { max-height: 200px; }
+}
