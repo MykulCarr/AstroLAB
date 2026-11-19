@@ -255,3 +255,13 @@
 /* Target buttons for objects below the horizon at the chart's moment. */
 .sky-tbtn.is-down { opacity: .5; }
 .sky-tbtn.is-down:hover { opacity: .85; }
+
+/* Search now lives at the top of the map column, so it travels into the full
+   view with the map (it used to sit above the stage and was left behind). */
+.sky-mapcol > .skySearchRow { padding: 0; margin: 0 0 10px; width: 100%; }
+.sky-full .sky-mapcol > .skySearchRow { flex: 0 0 auto; }
+@media (max-width: 640px) { .sky-mapcol > .skySearchRow { padding: 0 12px; } }
+
+/* Precision pointer over the chart; the grab hand only while dragging. */
+#celestial-map canvas { cursor: url("/assets/cursor-pin.svg") 16 16, crosshair; }
+#celestial-map canvas:active { cursor: grabbing; }
