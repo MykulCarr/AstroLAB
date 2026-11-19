@@ -60,3 +60,7 @@
 
 /* The comet tile spans the whole row under the six (home-now.js "wide"). */
 .now-tile.wide { grid-column: 1 / -1; min-height: 0; }
+
+/* Calendar days with events open a pop-up listing them (home.js openDay). */
+.cal-cell.has-evts { cursor: pointer; transition: border-color .15s, background .15s; }
+.cal-cell.has-evts:hover, .cal-cell.has-evts:focus-visible { border-color: var(--accent-2); background: rgba(139,92,246,.10); }

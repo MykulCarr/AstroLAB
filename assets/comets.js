@@ -28,23 +28,58 @@
     const sunRa = SunMoon.at(new Date(now)).sun[0];
     const tonight = window.MessierTonight ? MessierTonight.compute(list.map((x, n) => ({ n, ra: x.o.ra, dec: x.o.dec }))) : null;
     $("#cmNowMeta").textContent = list.length ? `${list.length} brighter than magnitude ${SHOW_MAG} · predicted` : "";
-    // Slim rows, like "Coming to the Sun": tap a row (a <details>) for its distances.
+    // Slim rows, like "Coming to the Sun": tap a row for its pop-up card.
+    nowTonight = (n) => tonight && tonight[n];
     $("#cmNow").innerHTML = list.length ? list.map(({ c, o }, n) => {
       const [lvl, cls] = reach(o.mag);
       const t = tonight && tonight[n];
-      const night = !tonight ? `<a href="/sky">set your place</a> for tonight`
+      const night = !tonight ? "set your place for tonight"
         : t && t.max >= 10 ? `${Math.round(t.max)}° at ${esc(MessierTonight.clock(t.at))}`
         : "not up after dark";
-      const peri = c.tp > now ? `closest to the Sun ${fmtDate(c.tp)}` : `passed the Sun ${fmtDate(c.tp)}`;
-      return `<details class="cm-now">
-        <summary>
+      return `<div class="cm-now" role="button" tabindex="0" data-now="${n}" aria-label="More about ${esc(c.name)}">
           <span class="cm-name"><b>${esc(c.name)}</b><small>${esc(skySide(o, sunRa))} · ${night}</small></span>
           <span class="cm-peak"><span class="cm-reach ${cls}">${lvl}</span><small>mag ~${o.mag.toFixed(1)}</small></span>
-          <a class="cm-find-sm" href="/sky?ra=${o.ra.toFixed(3)}&amp;dec=${o.dec.toFixed(3)}&amp;name=${encodeURIComponent(c.name)}" title="Find ${esc(c.name)} in the sky" aria-label="Find ${esc(c.name)} in the sky">🌌</a>
-        </summary>
-        <p class="cm-more">${o.r.toFixed(2)} AU from the Sun · ${o.delta.toFixed(2)} AU from Earth · ${esc(peri)}</p>
-      </details>`;
+          <a class="cm-find-sm" href="${findHref(c, o)}" title="Find ${esc(c.name)} in the sky" aria-label="Find ${esc(c.name)} in the sky">🌌</a>
+        </div>`;
     }).join("") : `<div class="tm-state">No comet is predicted brighter than magnitude ${SHOW_MAG} right now — a quiet spell. See what's coming below.</div>`;
+  }
+
+  const findHref = (c, o) => `/sky?ra=${o.ra.toFixed(3)}&dec=${o.dec.toFixed(3)}&name=${encodeURIComponent(c.name)}`;
+  let nowTonight = () => null;
+
+  /* ---------- the pop-up card for one comet (astro-modal.js) ---------- */
+  function openComet(c, now, tonightRow) {
+    const o = CometOrbit.observe(c, new Date(now));
+    const pk = CometOrbit.peak(c);
+    const lvl = o.mag > 16 ? "Too faint to see right now" : reach(o.mag)[0];
+    const sunRa = SunMoon.at(new Date(now)).sun[0];
+    // Orbit: an ellipse returns (period = a^1.5 years); e ≥ 1 passes once and leaves.
+    const orbit = c.e < 1
+      ? (() => { const a = c.q / (1 - c.e), p = Math.pow(a, 1.5); return p < 200 ? `returns every ${p.toFixed(1)} years` : `long-period — roughly ${Math.round(p / 100) * 100} years round`; })()
+      : "passes once — its orbit is open, it won't return";
+    const tonight = !window.MessierTonight || !MessierTonight.loc ? "Set your place on The Sky to see this"
+      : tonightRow && tonightRow.max >= 10 ? `highest ${Math.round(tonightRow.max)}° at ${MessierTonight.clock(tonightRow.at)}`
+      : tonightRow ? "not above the horizon after dark" : "";
+    const id = encodeURIComponent(c.name.replace(/\s*\(.*\)$/, ""));
+    AstroModal.open({
+      icon: "💫", title: c.name,
+      sub: `${lvl} · mag ~${o.mag.toFixed(1)} now (predicted)`,
+      facts: [
+        ["In the sky", skySide(o, sunRa)],
+        ["Tonight", tonight],
+        ["From the Sun", `${o.r.toFixed(2)} AU`],
+        ["From Earth", `${o.delta.toFixed(2)} AU (${Math.round(o.delta * 389.17)} times the Moon's distance)`],
+        ["Closest to Sun", `${fmtDate(c.tp)} · ${c.q.toFixed(2)} AU`],
+        ["Brightest", (pk.peak <= 30 ? `~${pk.peak.toFixed(1)} around ${fmtDate(pk.at)}` : "")
+          + (pk.glare < pk.peak ? `${pk.peak <= 30 ? " · " : ""}~${pk.glare.toFixed(1)} right beside the Sun, where only space telescopes see it` : "")],
+        ["Orbit", orbit],
+      ],
+      body: `<p>Brightness here is a forecast from the Minor Planet Center's fitted formula; comets often run a magnitude or two away from it, and can flare or fade without warning.</p>`,
+      actions: [
+        { label: "🌌 Find in the sky", href: findHref(c, o), primary: true },
+        { label: "JPL orbit details", href: `https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${id}`, external: true },
+      ],
+    });
   }
 
   /* ---------- orbit map: top-down view of the ecliptic, square-root distance scale ---------- */
@@ -77,15 +112,35 @@
   /* ---------- coming to the Sun in the next 12 months ---------- */
   function renderComing(comets, now) {
     const soon = comets.filter((c) => c.tp > now && c.tp < now + 365 * DAY).map((c) => ({ c, ...CometOrbit.peak(c) })).filter((x) => Math.min(x.peak, x.glare) <= SHOW_MAG).sort((a, b) => a.c.tp - b.c.tp).slice(0, 14);
-    $("#cmComing").innerHTML = soon.length ? soon.map(({ c, peak, glare }) => {
+    comingList = soon.map((x) => x.c);
+    $("#cmComing").innerHTML = soon.length ? soon.map(({ c, peak, glare }, i) => {
       const seen = peak <= SHOW_MAG;
       const [lvl, cls] = seen ? reach(peak) : ["In the Sun's glare", "big"];
-      return `<div class="cm-row">
+      return `<div class="cm-row" role="button" tabindex="0" data-coming="${i}" aria-label="More about ${esc(c.name)}">
         <span class="cm-when">${esc(fmtDate(c.tp))}</span>
         <span class="cm-name"><b>${esc(c.name)}</b><small>${c.q.toFixed(2)} AU from the Sun at closest${seen ? "" : ` · ~${glare.toFixed(1)} but only beside the Sun, seen by space telescopes`}</small></span>
         <span class="cm-peak"><span class="cm-reach ${cls}">${lvl}</span>${seen ? `<small>peak ~${peak.toFixed(1)}</small>` : ""}</span>
       </div>`;
     }).join("") : `<div class="tm-state">No comet brighter than magnitude ${SHOW_MAG} is due at the Sun in the next year.</div>`;
+  }
+
+  let comingList = [];
+
+  // One delegated handler for both lists: a row opens its pop-up; the 🌌 link just navigates.
+  function wireRows(list, now) {
+    const open = (el) => {
+      if (el.dataset.now != null) { const x = list[+el.dataset.now]; openComet(x.c, now, nowTonight(+el.dataset.now)); }
+      else if (el.dataset.coming != null) openComet(comingList[+el.dataset.coming], now, null);
+    };
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const el = e.target.closest("[data-now],[data-coming]");
+      if (el) open(el);
+    });
+    document.addEventListener("keydown", (e) => {
+      const el = (e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-now],[data-coming]");
+      if (el) { e.preventDefault(); open(el); }
+    });
   }
 
   async function boot() {
@@ -106,6 +161,7 @@
     renderNow(list, now);
     renderMap(list, now);
     renderComing(d.comets, now);
+    wireRows(list, now);
     $("#cmAsOf").textContent = `Orbits from the Minor Planet Center, ${d.count} comets near perihelion · fetched ${fmtDate(d.fetched)}`;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

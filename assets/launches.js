@@ -71,7 +71,7 @@
       l.orbit ? `<span class="pill accent">${esc(l.orbit)}</span>` : "",
       l.providerType ? `<span class="pill tbd">${esc(l.providerType)}</span>` : ""
     ].join("");
-    return `<div class="card" id="launch-${esc(l.id)}">
+    return `<div class="card link" id="launch-${esc(l.id)}" role="button" tabindex="0" data-open="${esc(l.id)}" aria-label="More about ${esc(l.name)}">
       <div class="launch-row">
         ${l.img ? `<img class="launch-thumb" src="${esc(l.img)}" alt="" loading="lazy" />` : ""}
         <div style="min-width:0">
@@ -303,5 +303,64 @@
   }
 
   const firstLoad = load("upcoming");
-  window.LaunchesPage = { reveal, upcoming: () => ensureData("upcoming") };
+  /* ---------- the pop-up card for one launch (astro-modal.js) ---------- */
+  // What a Launch Library status actually means, for someone who doesn't follow launches.
+  const STATUS = {
+    GO: "Go for launch: the date and time are confirmed.",
+    TBC: "To be confirmed: the date is likely, but not yet official.",
+    TBD: "To be determined: no firm date yet, so expect it to move.",
+    HOLD: "On hold: the countdown is paused.",
+    "IN FLIGHT": "In flight right now.",
+    SUCCESS: "Launched successfully.",
+    FAILURE: "The launch failed.",
+    "PARTIAL FAILURE": "Reached space, but not the planned orbit.",
+  };
+  let tick = null;
+  function openLaunch(id) {
+    const l = [...(state.data.upcoming?.results || []), ...(state.data.recent?.results || [])].find((x) => String(x.id) === String(id));
+    if (!l || !window.AstroModal) return;
+    const [rocket, mission] = String(l.name).split(" | ");
+    const net = l.net ? new Date(l.net) : null;
+    const regulator = REGULATORS[l.cc];
+    const links = (arr) => arr.map((a) => (a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)} ↗</a>` : esc(a.name))).join(", ");
+    AstroModal.open({
+      icon: "🚀", title: mission || rocket,
+      sub: [mission ? rocket : "", l.provider].filter(Boolean).join(" · "),
+      facts: [
+        ["When", net ? fmtDateTime(net) : "Not set"],
+        ["Status", `${l.status || "—"}${STATUS[l.status] ? " — " + STATUS[l.status] : l.statusName ? " — " + l.statusName : ""}`],
+        ["Launch site", [l.site, l.place].filter(Boolean).join(" — ")],
+        ["Country", l.country],
+        ["Orbit", l.orbit],
+        ["Mission type", l.missionType],
+        ["Authority", regulator ? regulator.name : ""],
+      ],
+      body: `${l.img ? `<img src="${esc(l.img)}" alt="">` : ""}
+        ${net ? `<p class="am-count" id="amCount">${esc(relative(net))}</p>` : ""}
+        ${l.purpose ? `<p>${esc(l.purpose)}${l.purpose.length >= 320 ? "…" : ""}</p>` : ""}
+        ${l.customers.length ? `<p><b>Payload for</b> ${links(l.customers)}</p>` : ""}
+        ${l.program ? `<p><b>Program</b> ${links([l.program])}</p>` : ""}`,
+      actions: [
+        ...(l.watch ? [{ label: "▶ Watch", href: l.watch, external: true, primary: true }] : []),
+        ...(l.press ? [{ label: "Mission info", href: l.press, external: true }] : []),
+        ...(l.mapUrl ? [{ label: "Map of the pad", href: l.mapUrl, external: true }] : []),
+        ...(l.providerUrl ? [{ label: l.provider || "Company", href: l.providerUrl, external: true }] : []),
+        { label: "Show in the list", onClick: () => { AstroModal.close(); reveal(l.id); } },
+      ],
+      onClose: () => { clearInterval(tick); tick = null; },
+    });
+    clearInterval(tick);
+    if (net) tick = setInterval(() => { const el = document.getElementById("amCount"); if (el) el.textContent = relative(net); }, 1000);
+  }
+
+  // A card opens its pop-up; links inside it still just go where they point.
+  const openFrom = (e) => {
+    if (e.target.closest("a")) return;
+    const card = e.target.closest("[data-open]");
+    if (card) { e.preventDefault(); openLaunch(card.dataset.open); }
+  };
+  mount.addEventListener("click", openFrom);
+  mount.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openFrom(e); });
+
+  window.LaunchesPage = { reveal, open: openLaunch, STATUS, upcoming: () => ensureData("upcoming") };
 })();

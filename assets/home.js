@@ -21,15 +21,15 @@
       const data = await r.json();
       const items = data.results || [];
       if (!items.length) { mount.innerHTML = `<div class="empty">No headlines found.</div>`; return; }
-      mount.innerHTML = items.map(a => {
+      newsItems = items;
+      mount.innerHTML = items.map((a, i) => {
         const when = a.published_at ? fmtDateTime(new Date(a.published_at)) : "";
-        return `<div class="card link" data-url="${esc(a.url)}">
+        return `<div class="card link" role="button" tabindex="0" data-news="${i}">
           <h3>${esc(a.title || "Article")}</h3>
           <div class="sub">${esc(a.news_site || "")}${when ? " · " + when : ""}</div>
           ${a.summary ? `<div class="desc">${esc(a.summary.slice(0, 150))}${a.summary.length > 150 ? "…" : ""}</div>` : ""}
         </div>`;
       }).join("");
-      wireLinks(mount);
       $("#newsMeta").textContent = `${items.length} latest · Spaceflight News`;
     } catch (e) {
       mount.innerHTML = `<div class="empty">Couldn't load headlines (${esc(e.message)}).</div>`;
@@ -161,14 +161,14 @@
       .sort((a, b) => a._d - b._d)
       .slice(0, 6);
 
-    $("#events").innerHTML = withDates.map(e => `
-      <div class="card evt ${esc(e.type)}${e.url ? " link" : ""}" ${e.url ? `data-url="${esc(e.url)}"` : ""}>
+    eventItems = withDates;
+    $("#events").innerHTML = withDates.map((e, i) => `
+      <div class="card evt link ${esc(e.type)}" role="button" tabindex="0" data-evt="${i}">
         <h3>${esc(e.title)}</h3>
         <div style="margin:4px 0 2px"><span class="pill accent">${esc(e.dateDisplay || fmtDate(e._d))}</span></div>
         <div class="desc">${esc(e.description || "")}</div>
         ${e.visibility ? `<div class="sub" style="margin-top:8px">👁️ ${esc(e.visibility)}</div>` : ""}
       </div>`).join("") || `<div class="empty">No upcoming events.</div>`;
-    wireLinks($("#events"));
     $("#eventsMeta").textContent = data.lastUpdated ? `updated ${data.lastUpdated}` : "";
 
     // Calendar: render local events immediately, then merge the live In-The-Sky feed.
@@ -233,6 +233,7 @@
 
   function renderCalendar(now, pool) {
     calPool = pool;
+    calDays = {};
     const all = pool.filter((e) => calShow.has(catOf(e.title)));
     const year = now.getFullYear(), month = now.getMonth();
     const first = new Date(year, month, 1);
@@ -256,11 +257,11 @@
     for (let day = 1; day <= daysIn; day++) {
       const evs = byDay[day] || [];
       monthCount += evs.length;
-      let labels = evs.slice(0, 3).map(e =>
-        `<a class="cal-evt ${esc(e.type)}"${e.url ? ` href="${esc(e.url)}" target="_blank" rel="noopener"` : ""} title="${esc(e.title)}">${esc(shortLabel(e.title))}</a>`
-      ).join("");
+      // Labels are a preview; the whole day opens its pop-up with every event on it.
+      let labels = evs.slice(0, 3).map(e => `<span class="cal-evt ${esc(e.type)}">${esc(shortLabel(e.title))}</span>`).join("");
       if (evs.length > 3) labels += `<span class="cal-evt more">+${evs.length - 3} more</span>`;
-      cells += `<div class="cal-cell in${day === today ? " today" : ""}">
+      if (evs.length) calDays[day] = { date: new Date(year, month, day), evs };
+      cells += `<div class="cal-cell in${day === today ? " today" : ""}${evs.length ? " has-evts" : ""}"${evs.length ? ` role="button" tabindex="0" data-day="${day}" aria-label="${esc(`${day}: ${evs.length} event${evs.length > 1 ? "s" : ""}`)}"` : ""}>
         <div class="num">${day}</div>${labels ? `<div class="cal-evts">${labels}</div>` : ""}</div>`;
     }
     $("#calendar").innerHTML = `<div class="cal-grid">${dow}${cells}</div>`;
@@ -268,12 +269,51 @@
     $("#calMeta").textContent = monthCount ? `${monthLabel} · ${monthCount} event${monthCount > 1 ? "s" : ""}` : monthLabel;
   }
 
-  /* ---------- helpers ---------- */
-  function wireLinks(root) {
-    root.querySelectorAll(".card.link[data-url]").forEach(el => {
-      el.addEventListener("click", () => window.open(el.dataset.url, "_blank", "noopener,noreferrer"));
+  /* ---------- pop-up cards (astro-modal.js) ---------- */
+  let newsItems = [], eventItems = [], calDays = {};
+  // The Sky chart at 10 pm local on a given day.
+  const skyThatNight = (d) => `/sky?t=${encodeURIComponent(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 22).toISOString())}`;
+
+  function openNews(a) {
+    AstroModal.open({
+      icon: "📰", title: a.title || "Article",
+      sub: [a.news_site, a.published_at && fmtDateTime(new Date(a.published_at))].filter(Boolean).join(" · "),
+      body: a.summary ? `<p>${esc(a.summary)}</p>` : "",
+      actions: [{ label: `Read on ${a.news_site || "the source"}`, href: a.url, external: true, primary: true }],
     });
   }
+  function openEvent(e) {
+    AstroModal.open({
+      icon: "✨", title: e.title, sub: e.dateDisplay || fmtDate(e._d),
+      facts: [["Where to see it", e.visibility || ""]],
+      body: e.description ? `<p>${esc(e.description)}</p>` : "",
+      actions: [
+        { label: "🌌 That night on the Sky chart", href: skyThatNight(e._d), primary: true },
+        ...(e.url ? [{ label: "Source", href: e.url, external: true }] : []),
+      ],
+    });
+  }
+  function openDay(day) {
+    const { date, evs } = calDays[day];
+    AstroModal.open({
+      icon: "📅", title: date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }),
+      sub: `${evs.length} event${evs.length > 1 ? "s" : ""}`,
+      body: `<ul class="am-list">${evs.map((e) => `<li>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)} ↗</a>` : esc(e.title)}</li>`).join("")}</ul>`,
+      actions: [{ label: "🌌 That night on the Sky chart", href: skyThatNight(date), primary: true }],
+    });
+  }
+  // One handler for every card: click or Enter/Space on a focused one.
+  const openFrom = (el) => {
+    if (el.dataset.news != null) openNews(newsItems[+el.dataset.news]);
+    else if (el.dataset.evt != null) openEvent(eventItems[+el.dataset.evt]);
+    else if (el.dataset.day != null) openDay(+el.dataset.day);
+  };
+  const CARD = "[data-news],[data-evt],[data-day]";
+  document.addEventListener("click", (e) => { const el = e.target.closest(CARD); if (el) openFrom(el); });
+  document.addEventListener("keydown", (e) => {
+    const el = (e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(CARD);
+    if (el) { e.preventDefault(); openFrom(el); }
+  });
 
   loadNews();
   wirePicker();

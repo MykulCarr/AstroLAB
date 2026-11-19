@@ -1,20 +1,6 @@
 /* AstroLAB — Comets page (comets.js). */
 .cm-asof { margin: 6px 0 0; font-size: 12.5px; color: var(--faint); }
 
-.cm-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.cm-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); }
-.cm-top { display: flex; align-items: flex-start; gap: 10px; }
-.cm-top h3 { margin: 0; font-size: 16px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; flex: 1; }
-.cm-mag { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.cm-line { font-size: 13px; color: var(--muted); }
-.cm-night { margin: 4px 0 0; font-size: 13.5px; color: var(--text); }
-.cm-night a { color: var(--accent-2); }
-.cm-find {
-  display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: auto; border-radius: 12px;
-  font-weight: 750; font-size: 14px; color: #fff; text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--cool));
-}
-.cm-find:hover { filter: brightness(1.1); }
-
 .cm-reach { flex: none; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
 .cm-reach.eye { color: #fff; border-color: var(--brand); background: rgba(255,96,48,.25); }
 .cm-reach.bino { color: #a7f3d0; border-color: rgba(52,211,153,.5); background: rgba(52,211,153,.12); }
@@ -51,20 +37,20 @@
   .cm-peak { flex-direction: row; align-items: center; margin-left: auto; }
 }
 
-/* Brightest right now as slim rows (a <details> each; tap for distances). */
-.cm-now { border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); }
-.cm-now summary { display: flex; align-items: center; gap: 14px; padding: 10px 14px; cursor: pointer; list-style: none; min-height: 48px; }
-.cm-now summary::-webkit-details-marker { display: none; }
-.cm-now[open] { border-color: var(--border-2); }
-.cm-now .cm-name small a { color: var(--accent-2); }
+/* Brightest right now as slim rows; tapping a row (or a Coming row) opens its pop-up card. */
+.cm-now {
+  display: flex; align-items: center; gap: 14px; padding: 10px 14px; min-height: 48px; cursor: pointer;
+  border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel);
+}
+.cm-now:hover, .cm-now:focus-visible, .cm-row[role="button"]:hover, .cm-row[role="button"]:focus-visible { border-color: var(--border-2); background: var(--panel-2); }
+.cm-row[role="button"] { cursor: pointer; }
 .cm-find-sm {
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; text-decoration: none; font-size: 18px;
   background: linear-gradient(135deg, var(--accent), var(--cool));
 }
-.cm-more { margin: 0; padding: 0 14px 12px; font-size: 12.5px; color: var(--muted); }
 /* Phone: name + Find on the first line, brightness under it (overrides the .cm-row order). */
 @media (max-width: 560px) {
-  .cm-now summary { flex-wrap: wrap; gap: 6px 12px; }
+  .cm-now { flex-wrap: wrap; gap: 6px 12px; }
   .cm-now .cm-name { order: 0; flex: 1 1 calc(100% - 54px); }
   .cm-now .cm-find-sm { order: 1; }
   .cm-now .cm-peak { order: 2; margin-left: 0; }

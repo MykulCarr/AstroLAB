@@ -376,3 +376,54 @@ body.astro-expand-lock { overflow: hidden; }
 .hash-flash { animation: hash-flash 2.4s ease-out; scroll-margin-top: 90px; }
 @keyframes hash-flash { 0%, 30% { box-shadow: 0 0 0 2px var(--accent-2), 0 0 24px rgba(167,139,250,.45); } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .hash-flash { animation: none; outline: 2px solid var(--accent-2); } }
+
+/* ============================================================
+   Pop-up card (astro-modal.js) — the one detail view every page uses.
+   Centred over a dimmed page; a bottom sheet on phones.
+   ============================================================ */
+.am { padding: 0; border: 0; background: transparent; color: var(--text); max-width: none; max-height: none; }
+.am::backdrop { background: rgba(4,7,14,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html.am-open { overflow: hidden; }
+.am-sheet {
+  position: relative; width: min(560px, calc(100vw - 32px)); max-height: 86vh; overflow-y: auto; padding: 24px;
+  background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 18px; box-shadow: var(--shadow);
+  animation: am-in .18s ease-out;
+}
+@keyframes am-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.am-close {
+  position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border-radius: 50%; font-size: 17px; cursor: pointer;
+  color: var(--text); background: rgba(10,15,26,.7); border: 1px solid var(--border-2);
+}
+.am-close:hover { background: rgba(139,92,246,.4); }
+.am-head { display: flex; gap: 14px; align-items: center; margin: 0 40px 16px 0; }
+.am-icon { font-size: 34px; line-height: 1; flex: none; }
+.am-head h2 { margin: 0; font-size: 21px; font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; }
+.am-sub { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+.am-facts { display: grid; }
+.am-fact { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.am-fact .k { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; padding-top: 2px; }
+.am-body { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.am-body p { margin: 0 0 10px; }
+.am-body b, .am-body strong { color: var(--text); }
+.am-body img { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; margin: 0 0 12px; }
+.am-body a { color: var(--accent-2); }
+.am-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.am-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 12px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; background: var(--panel-2); border: 1px solid var(--border-2);
+}
+.am-btn:hover { border-color: var(--accent-2); }
+.am-btn.primary { color: #fff; border-color: transparent; background: linear-gradient(90deg, var(--accent), var(--cool)); }
+@media (max-width: 560px) {
+  .am { margin: auto 0 0; width: 100%; }
+  .am-sheet { width: 100%; max-height: 85vh; box-sizing: border-box; padding: 20px 16px calc(18px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; border-bottom: 0; animation: am-up .22s ease-out; }
+  .am-fact { grid-template-columns: 104px 1fr; }
+  .am-btn { flex: 1 1 auto; }
+}
+@keyframes am-up { from { transform: translateY(40px); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .am-sheet { animation: none; } }
+.am-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.am-list li { padding: 9px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+.am-list a { color: var(--text); text-decoration: none; }
+.am-list a:hover { color: var(--accent-2); }
+.am-count { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); margin: 0 0 10px; }

@@ -19,17 +19,19 @@
 
   /* One night = local noon to the next noon, so a whole night sits in one cell. */
   function night(noon) {
-    let dark = 0, clear = 0, firstClear = null;
+    let dark = 0, clear = 0, firstClear = null, darkFrom = null, darkTo = null;
     for (let t = noon; t < noon + 864e5; t += STEP) {
       const d = new Date(t);
       if (SunMoon.alt("sun", loc, d) >= -18) continue;
       dark += 10;
+      if (darkFrom === null) darkFrom = t;
+      darkTo = t + STEP;
       // A Moon under ~5% lit hardly brightens the sky, so it counts as down.
       const p = SunMoon.at(d);
       const moonUp = SunMoon.alt("moon", loc, d) > 0.13 && SkyAstro.moonPhase(p.sun, p.moon).illum > 0.05;
       if (!moonUp) { clear += 10; if (firstClear === null) firstClear = t; }
     }
-    return { dark, clear, firstClear };
+    return { dark, clear, firstClear, darkFrom, darkTo };
   }
 
   // The Moon's look at local midnight, which is what a night's sky is mostly like.
@@ -52,6 +54,7 @@
     const most = Math.max(0, ...rows.map((r) => (r.n ? r.n.clear : 0)));
     const isBest = (r) => r.n && r.n.clear >= 120 && r.n.clear >= most * 0.75;
     const bestCount = rows.filter(isBest).length;
+    nightRows = rows; nightBest = isBest;
 
     const head = loc
       ? `<span class="meta">${esc(loc.label || "your place")} · ${bestCount} best night${bestCount === 1 ? "" : "s"} glow</span>`
@@ -68,7 +71,7 @@
           `Moon ${Math.round(r.moon.illum * 100)}%`,
           ...r.evs.map((e) => e.title),
         ].filter(Boolean).join("\n");
-        return `<a class="tn-night${isBest(r) ? " best" : ""}${i === 0 ? " tonight" : ""}" href="/sky?t=${encodeURIComponent(new Date(at).toISOString())}" title="${esc(tip)}">
+        return `<a class="tn-night${isBest(r) ? " best" : ""}${i === 0 ? " tonight" : ""}" href="/sky?t=${encodeURIComponent(new Date(at).toISOString())}" title="${esc(tip)}" data-night="${i}">
           <span class="tn-date"><b>${r.d.getDate()}</b>${i === 0 ? "Tonight" : esc(r.d.toLocaleDateString(undefined, { weekday: "short" }))}</span>
           ${r.n ? `<span class="tn-bar"><i style="width:${pct}%"></i></span><span class="tn-hrs">${hours(r.n.clear)}</span>` : ""}
           <span class="tn-moon">${r.moon.emoji}<small>${Math.round(r.moon.illum * 100)}%</small></span>
@@ -76,6 +79,33 @@
         </a>`;
       }).join("")}</div>`;
   }
+
+  /* ---------- a night's pop-up card (astro-modal.js) ---------- */
+  let nightRows = [], nightBest = () => false;
+  function openNight(i) {
+    const r = nightRows[i];
+    if (!r || !window.AstroModal) return;
+    const at = r.n && r.n.firstClear ? r.n.firstClear : r.noon + 10 * 36e5;
+    const moonPct = Math.round(r.moon.illum * 100);
+    AstroModal.open({
+      icon: nightBest(r) ? "🌟" : "🌌",
+      title: `${i === 0 ? "Tonight · " : ""}${r.d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}`,
+      sub: nightBest(r) ? "One of the best nights this month" : loc ? (loc.label || "your place") : "Moon only — set your place on The Sky",
+      facts: [
+        ["Fully dark", r.n && r.n.darkFrom ? `${clock(r.n.darkFrom)} – ${clock(r.n.darkTo)} (${hours(r.n.dark)})` : r.n ? "never — twilight all night" : ""],
+        ["Truly dark", r.n ? (r.n.clear ? `${hours(r.n.clear)}, Moon down — from ${clock(r.n.firstClear)}` : "none — the Moon is up all through the dark hours") : ""],
+        ["Moon", `${r.moon.emoji} ${moonPct}% lit${moonPct < 5 ? " — no moonlight to speak of" : ""}`],
+      ],
+      body: r.evs.length ? `<ul class="am-list">${r.evs.map((e) => `<li>${icon(e.title)} ${esc(e.title)}</li>`).join("")}</ul>` : "",
+      actions: [{ label: "🌌 Open the Sky chart that night", href: `/sky?t=${encodeURIComponent(new Date(at).toISOString())}`, primary: true }],
+    });
+  }
+  mount.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-night]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   // let new-tab clicks through
+    e.preventDefault();
+    openNight(+a.dataset.night);
+  });
 
   // Draw at once (Moon + dark hours need nothing fetched), then again with event icons.
   // Waits for DOMContentLoaded so thismonth.js's boot (registered first) has set ThisMonth.feed.

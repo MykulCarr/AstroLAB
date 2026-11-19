@@ -11,14 +11,7 @@
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const clock = window.LaunchClock;
 
-  // What a Launch Library status actually means, for someone who doesn't follow launches.
-  const STATUS = {
-    GO: "Go for launch: the date and time are confirmed.",
-    TBC: "To be confirmed: the date is likely, but not yet official.",
-    TBD: "To be determined: no firm date yet, so expect it to move.",
-    HOLD: "On hold: the countdown is paused.",
-    "IN FLIGHT": "In flight right now.",
-  };
+  const STATUS = window.LaunchesPage.STATUS;   // plain-words status, shared with the pop-up
   const tone = (st) => (st === "GO" || st === "IN FLIGHT" ? "go" : st === "HOLD" ? "bad" : "tbd");
   const split = (name) => { const [rocket, mission] = String(name).split(" | "); return { rocket, mission: mission || rocket }; };
   const timeOf = (t) => new Date(t).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
@@ -39,7 +32,7 @@
           <div class="lh-status"><span class="pill ${tone(l.status)}">${esc(l.status || "—")}</span> ${esc(STATUS[l.status] || l.statusName || "")}</div>
           <div class="lh-actions">
             ${l.watch ? `<a class="lh-btn primary" href="${esc(l.watch)}" target="_blank" rel="noopener">▶ Watch</a>` : ""}
-            <button type="button" class="lh-btn" data-reveal="${esc(l.id)}">Details ↓</button>
+            <button type="button" class="lh-btn" data-reveal="${esc(l.id)}">Details</button>
           </div>
         </div>
       </div>`;
@@ -78,7 +71,7 @@
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-reveal]");
-    if (b && (hero.contains(b) || week.contains(b))) window.LaunchesPage.reveal(b.dataset.reveal);
+    if (b && (hero.contains(b) || week.contains(b))) window.LaunchesPage.open(b.dataset.reveal);
   });
 
   window.LaunchesPage.upcoming().then((d) => {

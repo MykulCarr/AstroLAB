@@ -87,18 +87,7 @@
     $("#msGrid").querySelectorAll(".ms-card").forEach((c) => c.addEventListener("click", () => openDetail(Number(c.dataset.n))));
   }
 
-  /* ---------- detail modal ---------- */
-  function buildModal() {
-    const m = document.createElement("div");
-    m.className = "ms-modal"; m.id = "msModal";
-    m.innerHTML = `<div class="ms-modal-sheet"><button class="ms-modal-close" aria-label="Close">×</button><div id="msModalBody"></div></div>`;
-    document.body.appendChild(m);
-    m.addEventListener("click", (e) => { if (e.target === m) closeModal(); });
-    m.querySelector(".ms-modal-close").addEventListener("click", closeModal);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.classList.contains("open")) closeModal(); });
-  }
-  function closeModal() { $("#msModal").classList.remove("open"); document.body.style.overflow = ""; }
-
+  /* ---------- detail: the shared pop-up card (astro-modal.js) ---------- */
   // "Tonight" in the detail sheet: up now, or how high it climbs and when.
   function tonightLine(o) {
     if (!tonight) return `<p class="ms-tonight-line">🌙 <a href="/sky">Set your place on The Sky</a> to see when it's up tonight.</p>`;
@@ -114,36 +103,32 @@
   function openDetail(n) {
     const o = objects.find((x) => x.n === n);
     if (!o) return;
-    const rows = [
-      ["Designation", `M${o.n}${o.ngc && o.ngc !== "—" ? " · " + o.ngc : ""}`],
-      ["Type", o.type],
-      ["Constellation", o.con],
-      ["Magnitude", String(o.mag)],
-      ["Best season", o.season]
-    ];
-    $("#msModalBody").innerHTML = `
-      <div class="ms-modal-head">
-        <span class="ms-icon ${o.cat} big" aria-hidden="true">${ICON[o.cat]}</span>
-        <div>
-          <h2>M${o.n}${o.name ? ` · ${esc(o.name)}` : ""}</h2>
-          <div class="ms-modal-sub">${esc(o.type)} in ${esc(o.con)}</div>
-        </div>
-      </div>
-      <div class="ms-facts">${rows.map(([k, v]) => `<div class="ms-fact"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
-      ${o.note ? `<p class="ms-note">${esc(o.note)}</p>` : ""}
-      ${tonightLine(o)}
-      ${Number.isFinite(o.ra) ? `<a class="ms-sky-btn" href="/sky?ra=${o.ra}&amp;dec=${o.dec}&amp;name=${encodeURIComponent(`M${o.n}${o.name ? " " + o.name : ""}`)}">🌌 Show on the Sky chart</a>` : ""}
-      <div class="ms-links">
-        <a class="ms-link" href="https://en.wikipedia.org/wiki/Messier_${o.n}" target="_blank" rel="noopener">Wikipedia ↗</a>
-        <a class="ms-link" href="http://www.messier.seds.org/m/m${pad3(o.n)}.html" target="_blank" rel="noopener">SEDS database ↗</a>
-      </div>`;
-    $("#msModal").classList.add("open");
-    document.body.style.overflow = "hidden";
+    // What you'll see by eye / binoculars / telescope — the same rules as the Sky chart's card.
+    const see = window.SkyGuide ? SkyGuide.see({ label: `M${o.n}` }, o.type, o.mag) : [];
+    AstroModal.open({
+      icon: ICON[o.cat],
+      title: `M${o.n}${o.name ? ` · ${o.name}` : ""}`,
+      sub: `${o.type} in ${o.con}`,
+      facts: [
+        ["Designation", `M${o.n}${o.ngc && o.ngc !== "—" ? " · " + o.ngc : ""}`],
+        ["Magnitude", String(o.mag)],
+        ["Best season", o.season],
+        ...see,
+      ],
+      body: `${o.note ? `<p>${esc(o.note)}</p>` : ""}${tonightLine(o)}`,
+      actions: [
+        ...(Number.isFinite(o.ra) ? [{ label: "🌌 Show on the Sky chart", primary: true,
+          href: `/sky?ra=${o.ra}&dec=${o.dec}&name=${encodeURIComponent(`M${o.n}${o.name ? " " + o.name : ""}`)}` }] : []),
+        { label: "Wikipedia", href: `https://en.wikipedia.org/wiki/Messier_${o.n}`, external: true },
+        { label: "SEDS database", href: `http://www.messier.seds.org/m/m${pad3(o.n)}.html`, external: true },
+      ],
+      // Leaving the pop-up clears #m42, so the back button and a reload behave.
+      onClose: () => { if (/^#m\d+$/i.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); },
+    });
   }
 
   /* ---------- boot ---------- */
   async function boot() {
-    buildModal();
     try {
       const r = await fetch("data/messier.json", { cache: "no-store" });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);

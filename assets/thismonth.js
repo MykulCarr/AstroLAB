@@ -119,8 +119,9 @@
       .slice(0, 10);
     if (!targets.length) { $("#tmTop").innerHTML = `<div class="tm-state">No "well placed" targets in the next 30 days from the feed.</div>`; return; }
     $("#tmTopMeta").textContent = `${targets.length} well-placed now · In-The-Sky.org`;
-    $("#tmTop").innerHTML = targets.map((t) => `
-      <a class="tm-target" href="${esc(t.url)}" target="_blank" rel="noopener">
+    popItems.t = targets;
+    $("#tmTop").innerHTML = targets.map((t, i) => `
+      <a class="tm-target" href="${esc(t.url)}" data-pop="t:${i}">
         <span class="rank"></span>
         <span class="body">
           <span class="name">${esc(t.name)}</span>
@@ -137,8 +138,9 @@
         && e.date >= todayMid && e.date <= horizon)
       .sort((a, b) => a.date - b.date).slice(0, 12);
     $("#tmPlanetMeta").textContent = items.length ? `next 30 days` : "";
+    popItems.p = items;
     $("#tmPlanets").innerHTML = items.length
-      ? items.map((e) => itemHTML(e)).join("")
+      ? items.map((e, i) => itemHTML(e, `p:${i}`)).join("")
       : `<div class="tm-state">No notable planet events in the next 30 days.</div>`;
   }
 
@@ -148,16 +150,47 @@
       .filter((e) => re.test(e.title) && e.date.getMonth() === today.getMonth() && e.date.getFullYear() === today.getFullYear() && e.date >= todayMid)
       .sort((a, b) => a.date - b.date).slice(0, 16);
     $("#tmEventsMeta").textContent = today.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    popItems.e = items;
     $("#tmEvents").innerHTML = items.length
-      ? items.map((e) => itemHTML(e)).join("")
+      ? items.map((e, i) => itemHTML(e, `e:${i}`)).join("")
       : `<div class="tm-state">Nothing notable left this month — check Tonight's Top Targets above.</div>`;
   }
 
-  const itemHTML = (e) => `
-    <a class="tm-item" href="${esc(e.url)}" target="_blank" rel="noopener">
+  const itemHTML = (e, key) => `
+    <a class="tm-item" href="${esc(e.url)}" data-pop="${key}">
       <span class="date"><span class="d">${dnum(e.date)}</span><span class="m">${esc(dmon(e.date))}</span></span>
       <span class="t">${esc(e.title)}<span class="src">In-The-Sky.org</span></span>
     </a>`;
+
+  /* ---------- pop-up cards (astro-modal.js) ----------
+     Each target and event is still a real link to In-The-Sky.org (so it works without
+     scripts, and middle-click opens a tab), but a plain click opens its pop-up instead. */
+  const popItems = { t: [], p: [], e: [] };
+  const TYPE = { dso: "Deep sky", planet: "Planets & Moon", meteor: "Meteor shower", eclipse: "Eclipse", external: "Sky event" };
+  const skyThatNight = (d) => `/sky?t=${encodeURIComponent(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 22).toISOString())}`;
+  function openPop(key) {
+    const [kind, i] = key.split(":"), x = popItems[kind][+i];
+    if (!x) return;
+    const target = kind === "t";
+    AstroModal.open({
+      icon: target ? "🔭" : x.type === "meteor" ? "🌠" : x.type === "eclipse" ? "🌑" : "🪐",
+      title: target ? x.name : x.title,
+      sub: `${target ? "Well placed" : TYPE[x.type] || "Sky event"} · ${fmtFull(x.date)}`,
+      body: target ? `<p>In-The-Sky.org lists this as well placed for observing — high in a dark sky in the evening around this date.</p>` : "",
+      actions: [
+        // "The Hyades cluster" → "Hyades": the Sky chart's search knows the bare name.
+        target ? { label: "🌌 Find on the Sky chart", href: `/sky?find=${encodeURIComponent(x.name.replace(/^the\s+/i, "").replace(/\s+(cluster|galaxy|nebula|star cluster)$/i, ""))}`, primary: true }
+               : { label: "🌌 That night on the Sky chart", href: skyThatNight(x.date), primary: true },
+        { label: "In-The-Sky.org", href: x.url, external: true },
+      ],
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-pop]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   // let new-tab clicks through
+    e.preventDefault();
+    openPop(a.dataset.pop);
+  });
 
   /* ---------- boot ---------- */
   async function boot() {

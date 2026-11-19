@@ -106,22 +106,6 @@ a.lib-card:hover { transform: translateY(-3px); border-color: var(--border-2); b
 .ms-card-meta { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* modal */
-.ms-modal { position: fixed; inset: 0; z-index: 100; background: rgba(4,7,14,.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; }
-.ms-modal.open { display: flex; }
-.ms-modal-sheet { position: relative; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 18px; width: min(520px, 100%); max-height: 88vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow); }
-.ms-modal-close { position: absolute; top: 12px; right: 14px; background: rgba(10,15,26,.7); border: 1px solid var(--border-2); color: var(--text); width: 34px; height: 34px; border-radius: 50%; font-size: 19px; cursor: pointer; }
-.ms-modal-close:hover { background: rgba(139,92,246,.4); }
-.ms-modal-head { display: flex; gap: 15px; align-items: center; margin-bottom: 18px; }
-.ms-modal-head h2 { margin: 0; font-size: 21px; font-weight: 750; }
-.ms-modal-sub { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
-.ms-facts { display: grid; gap: 0; }
-.ms-fact { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 14px; }
-.ms-fact .k { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
-.ms-fact .v { color: var(--text); }
-.ms-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.ms-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.ms-link { font-size: 13px; font-weight: 600; color: var(--accent-2); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; text-decoration: none; }
-.ms-link:hover { border-color: var(--border-2); color: var(--text); }
 
 /* ============================================================
    Glossary
@@ -240,9 +224,3 @@ a.lib-card:hover { transform: translateY(-3px); border-color: var(--border-2); b
 .ms-chip-link { text-decoration: none; color: var(--accent-2); }
 .ms-tonight-line { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); }
 .ms-tonight-line a { color: var(--accent-2); }
-.ms-sky-btn {
-  display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 14px; border-radius: 12px;
-  font-weight: 750; font-size: 15px; color: #fff; text-decoration: none;
-  background: linear-gradient(90deg, var(--accent), var(--cool));
-}
-.ms-sky-btn:hover { filter: brightness(1.1); }

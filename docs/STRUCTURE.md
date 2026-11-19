@@ -312,6 +312,16 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
 - **One script per page:** page logic lives in `assets/<page>.js` as an IIFE;
   shared helpers are the exception, not the rule.
 - **Library sub-pages** share `library.css`.
+- **Pop-up cards** are one component site-wide: `assets/astro-modal.js` →
+  `AstroModal.open({ icon, title, sub, facts, body, actions, onClose })`, a native
+  `<dialog>` styled by `.am-*` in `astro.css` (centred card; bottom sheet under 560px).
+  Any card that has more to say opens one — never a page-local modal. Cards stay real
+  links where they have a destination, and a plain click opens the pop-up instead, so
+  middle-click and no-JS still work. In use on: home (headlines, events, calendar days),
+  Launches (cards, Next-up Details, week chips), This Month (targets, events, nights),
+  Messier, Comets. Pages still to get it do so in their rework.
+- **`astro.css` is versioned** (`?v=` on every page) like `sky.css`: bump it on every
+  edit, or returning visitors run new pages against a stale stylesheet for up to 4 h.
 - **About sections** are one format site-wide: `<section class="page-note"><h2>About …</h2><p>…</p>…</section>`
   at the bottom of the page, styled in `astro.css` as a full-width card with a header
   bar and its paragraphs in columns. Open a paragraph with `<b>Lead.</b>` to give it a
