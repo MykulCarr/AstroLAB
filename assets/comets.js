@@ -28,21 +28,22 @@
     const sunRa = SunMoon.at(new Date(now)).sun[0];
     const tonight = window.MessierTonight ? MessierTonight.compute(list.map((x, n) => ({ n, ra: x.o.ra, dec: x.o.dec }))) : null;
     $("#cmNowMeta").textContent = list.length ? `${list.length} brighter than magnitude ${SHOW_MAG} · predicted` : "";
+    // Slim rows, like "Coming to the Sun": tap a row (a <details>) for its distances.
     $("#cmNow").innerHTML = list.length ? list.map(({ c, o }, n) => {
       const [lvl, cls] = reach(o.mag);
       const t = tonight && tonight[n];
-      const night = !tonight ? `<a href="/sky">Set your place</a> to see when it's up tonight.`
-        : t && t.max >= 10 ? `Tonight: highest <b>${Math.round(t.max)}°</b> at <b>${esc(MessierTonight.clock(t.at))}</b>.`
-        : "Not above the horizon after dark tonight.";
+      const night = !tonight ? `<a href="/sky">set your place</a> for tonight`
+        : t && t.max >= 10 ? `${Math.round(t.max)}° at ${esc(MessierTonight.clock(t.at))}`
+        : "not up after dark";
       const peri = c.tp > now ? `closest to the Sun ${fmtDate(c.tp)}` : `passed the Sun ${fmtDate(c.tp)}`;
-      return `<article class="cm-card">
-        <div class="cm-top"><h3>${esc(c.name)}</h3><span class="cm-reach ${cls}">${lvl}</span></div>
-        <div class="cm-mag">mag ~${o.mag.toFixed(1)}</div>
-        <div class="cm-line">${esc(skySide(o, sunRa))}</div>
-        <div class="cm-line">${o.r.toFixed(2)} AU from the Sun · ${o.delta.toFixed(2)} AU from Earth · ${esc(peri)}</div>
-        <p class="cm-night">${night}</p>
-        <a class="cm-find" href="/sky?ra=${o.ra.toFixed(3)}&amp;dec=${o.dec.toFixed(3)}&amp;name=${encodeURIComponent(c.name)}">🌌 Find in the sky</a>
-      </article>`;
+      return `<details class="cm-now">
+        <summary>
+          <span class="cm-name"><b>${esc(c.name)}</b><small>${esc(skySide(o, sunRa))} · ${night}</small></span>
+          <span class="cm-peak"><span class="cm-reach ${cls}">${lvl}</span><small>mag ~${o.mag.toFixed(1)}</small></span>
+          <a class="cm-find-sm" href="/sky?ra=${o.ra.toFixed(3)}&amp;dec=${o.dec.toFixed(3)}&amp;name=${encodeURIComponent(c.name)}" title="Find ${esc(c.name)} in the sky" aria-label="Find ${esc(c.name)} in the sky">🌌</a>
+        </summary>
+        <p class="cm-more">${o.r.toFixed(2)} AU from the Sun · ${o.delta.toFixed(2)} AU from Earth · ${esc(peri)}</p>
+      </details>`;
     }).join("") : `<div class="tm-state">No comet is predicted brighter than magnitude ${SHOW_MAG} right now — a quiet spell. See what's coming below.</div>`;
   }
 
