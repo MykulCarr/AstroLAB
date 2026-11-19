@@ -84,29 +84,32 @@
     };
   }
 
-  /* Size, if JPL has measured it (most comets: no), and what comets are made of.
-     The make-up is the typical comet's, said as such — only a few comets visited by
-     spacecraft have had their own measured. */
-  const MAKEUP = `<div class="cm-makeup"><b>What it's made of</b>
-    <ul><li>🧊 <b>Ices</b> — mostly water, with frozen carbon dioxide and carbon monoxide</li>
-    <li>🪨 <b>Dust and rock</b> — silicate grains, often more of it than ice</li>
-    <li>🧪 <b>Organic compounds</b> — carbon-rich molecules; Rosetta found the amino acid glycine at 67P</li></ul>
-    <p>Near the Sun the ices turn straight to gas, puffing out the glowing <b>coma</b> and two tails: a curved, yellowish <b>dust tail</b> and a straight, bluish <b>ion tail</b> pointing away from the Sun. This is the typical comet; this one's own make-up hasn't been measured.</p></div>`;
-  const makeupFor = (c) => (notes.get(c)?.kind?.includes("not a comet")
-    ? `<div class="cm-makeup"><b>What it's made of</b><p>Unknown, and still argued over. No gas or dust was ever seen, yet it sped up slightly as it left, as escaping gas would push it. Ideas include a fragment of hydrogen or nitrogen ice, or a thin, light shard; none is settled.</p></div>`
-    : MAKEUP);
-  // "Why it matters" lines for notable comets (comets-notable.js), keyed by element object.
+  // "Why it matters", and what study found, for notable comets (comets-notable.js).
   const notes = new Map();
   const whyHtml = (c) => (notes.get(c) ? `<p class="cm-why">${notes.get(c).kind ? `<b>${esc(notes.get(c).kind)}.</b> ` : ""}${esc(notes.get(c).why)}</p>` : "");
 
-  async function sizeLine(des) {
+  /* "What's been found": only for comets someone has actually studied — what a mission
+     or major telescope found (comets-notable.json `studied`), plus JPL's measured size,
+     spin and density. A comet with neither gets one honest line, not filler; what
+     comets are typically made of lives once, in the page's About section. */
+  const UNSTUDIED = `<p class="cm-unstudied">Not studied up close — its size and make-up haven't been measured.</p>`;
+  async function measured(des) {
     try {
       const r = await fetch(`/api/sbdb?des=${encodeURIComponent(des)}&phys=1`);
       const p = r.ok ? (await r.json()).phys : null;
-      if (p && p.diameter) return `Nucleus about <b>${p.diameter} km</b> across${p.rotation ? `, spinning once every ${p.rotation.toFixed(1)} hours` : ""}${p.density ? `, density ${p.density} g/cm³ (lighter than water ice)` : ""} — measured, per JPL.`;
-    } catch { /* fall through */ }
-    return "Its nucleus hasn't been measured — most comet nuclei are 1 to 10 km across, hidden inside the glowing coma.";
+      if (p && p.diameter) return `Nucleus about <b>${p.diameter} km</b> across${p.rotation ? `, spinning once every ${p.rotation.toFixed(1)} hours` : ""}${p.density ? `, density ${p.density} g/cm³ (lighter than water ice)` : ""} (JPL).`;
+    } catch { /* no measurement to show */ }
+    return "";
   }
+  async function foundHtml(c, des) {
+    const n = notes.get(c) || {};
+    const study = n.studied || (n.kind && n.kind.includes("not a comet")
+      ? "Still argued over. No gas or dust was ever seen, yet it sped up slightly as it left, as escaping gas would push it. Ideas include a fragment of hydrogen or nitrogen ice, or a thin, light shard; none is settled." : "");
+    const size = await measured(des);
+    if (!study && !size) return UNSTUDIED;
+    return `<div class="cm-found"><b>What's been found</b>${study ? `<p>${esc(study)}</p>` : ""}${size ? `<p>${size}</p>` : ""}</div>`;
+  }
+  const fillFound = (box, c, des) => foundHtml(c, des).then((h) => { if (box && box.isConnected) box.outerHTML = h; });
   const factRows = (facts) => facts.filter((f) => f[1]).map(([k, v]) => `<div class="am-fact"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("");
 
   function openComet(c, now, tonightRow) {
@@ -115,10 +118,10 @@
       icon: "💫", title: c.name,
       sub: `${d.lvl} · mag ~${d.o.mag.toFixed(1)} now (predicted)`,
       facts: d.facts,
-      body: `${whyHtml(c)}<p class="cm-size" id="cmSize">Looking up its size…</p>${makeupFor(c)}<p class="cm-note">Brightness is a forecast from the Minor Planet Center's fitted formula; comets often run a magnitude or two away from it, and can flare or fade without warning.</p>`,
+      body: `${whyHtml(c)}<p class="cm-found-wait" id="cmFound">…</p><p class="cm-note">Brightness is a forecast from the Minor Planet Center's fitted formula; comets often run a magnitude or two away from it, and can flare or fade without warning.</p>`,
       actions: d.actions,
     });
-    sizeLine(d.des).then((t) => { const el = sheet.querySelector("#cmSize"); if (el) el.innerHTML = t; });
+    fillFound(sheet.querySelector("#cmFound"), c, d.des);
   }
 
   // The big map's side panel: the same card, in place.
@@ -127,9 +130,9 @@
       const n = list.findIndex((x) => x.c === c), d = details(c, now, nowTonight(n));
       el.innerHTML = `<h3>💫 ${esc(c.name)}</h3><p class="am-sub">${esc(d.lvl)} · mag ~${d.o.mag.toFixed(1)} now (predicted)</p>
         <div class="am-facts">${factRows(d.facts)}</div>
-        ${whyHtml(c)}<p class="cm-size">Looking up its size…</p>${makeupFor(c)}
+        ${whyHtml(c)}<p class="cm-found-wait">…</p>
         <div class="am-actions">${d.actions.map((a) => `<a class="am-btn${a.primary ? " primary" : ""}" href="${esc(a.href)}"${a.external ? ' target="_blank" rel="noopener"' : ""}>${esc(a.label)}${a.external ? " ↗" : ""}</a>`).join("")}</div>`;
-      sizeLine(d.des).then((t) => { const s = el.querySelector(".cm-size"); if (s && el.contains(s)) s.innerHTML = t; });
+      fillFound(el.querySelector(".cm-found-wait"), c, d.des);
     };
   }
 
@@ -206,7 +209,7 @@
     if (window.CometsNotable) CometsNotable.init({
       comets: d.comets, now,
       open: (c) => openComet(c, now, null),
-      changed: (rows) => { rows.forEach((x) => notes.set(x.c, { why: x.why, kind: x.kind })); extraForMap = rows.map((x) => ({ c: x.c, o: CometOrbit.observe(x.c, new Date(now)) })); },
+      changed: (rows) => { rows.forEach((x) => notes.set(x.c, { why: x.why, kind: x.kind, studied: x.studied })); extraForMap = rows.map((x) => ({ c: x.c, o: CometOrbit.observe(x.c, new Date(now)) })); },
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

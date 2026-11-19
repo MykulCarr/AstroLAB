@@ -1,19 +1,117 @@
 {
-  "_note": "Comets worth knowing whether or not they are bright now — famous returners, meteor-shower parents, spacecraft targets, Earth close-passers and interstellar visitors. `des` is matched against the MPC list (name starts with `des/`); comets the MPC file lacks are fetched from JPL (/api/sbdb?phys=1). Positions, next return and distances are computed live; only `why` is written here. Facts are standard and cross-checked against JPL's numbers (e.g. 109P 26 km, 46P 1.2 km); the historical-comets pass re-verifies each with a named source.",
+  "_note": "Comets worth knowing whether or not they are bright now — famous returners, meteor-shower parents, spacecraft targets, Earth close-passers and interstellar visitors. `des` is matched against the MPC list (name starts with `des/`); comets the MPC file lacks are fetched from JPL (/api/sbdb?phys=1). Positions, next return and distances are computed live; only `why` is written here. Facts are standard and cross-checked against JPL's numbers (e.g. 109P 26 km, 46P 1.2 km); the historical-comets pass re-verifies each with a named source. `studied` = what spacecraft or major telescopes actually found (shown as \"What's been found\"); comets without it and without a JPL-measured size say plainly that they haven't been studied up close.",
   "comets": [
-    { "des": "1P", "tags": ["return", "shower", "visited"], "why": "The most famous comet, back every ~76 years. ESA's Giotto flew past it in 1986, and its dust makes the Eta Aquariid and Orionid meteors." },
-    { "des": "109P", "tags": ["shower", "earth"], "why": "Parent of the August Perseids. Its 26 km nucleus makes it the largest object that repeatedly passes near Earth's orbit." },
-    { "des": "55P", "tags": ["shower", "return"], "why": "Parent of the November Leonids, which can storm in the years just after it passes; back every ~33 years." },
-    { "des": "2P", "tags": ["return", "shower"], "why": "The shortest period of any bright comet, 3.3 years. Its debris makes the autumn Taurids." },
-    { "des": "21P", "tags": ["shower", "visited"], "why": "Parent of the October Draconids, and the first comet a spacecraft flew through: NASA's ICE, in 1985." },
-    { "des": "67P", "tags": ["visited"], "why": "ESA's Rosetta orbited it for two years (2014–16), and its lander Philae made the first touchdown on a comet." },
-    { "des": "9P", "tags": ["visited"], "why": "NASA's Deep Impact fired an impactor into it in 2005 to blast out material from inside." },
-    { "des": "81P", "tags": ["visited"], "why": "NASA's Stardust flew through its coma in 2004 and brought its dust back to Earth in 2006." },
-    { "des": "12P", "tags": ["return"], "why": "The 'devil comet': outbursts in 2023 gave it horn-like shapes, and it reached naked-eye brightness at perihelion in April 2024. Back every ~71 years." },
-    { "des": "46P", "tags": ["earth"], "why": "Passed just 11.6 million km from Earth in December 2018, one of the closest comet passes in decades." },
-    { "des": "73P", "tags": ["earth", "shower"], "why": "Falling apart: in 2006 dozens of its fragments streamed past Earth, and its debris gave the tau Herculid meteors in 2022." },
-    { "des": "1I", "tags": ["interstellar"], "kind": "Interstellar object, not a comet", "why": "The first known visitor from another star, found in 2017. It showed no coma and was long and tumbling, so it isn't classed as a comet, yet it sped up slightly as it left, the way escaping gas would push it." },
-    { "des": "2I", "tags": ["interstellar"], "why": "The first comet known to come from another star system, found in 2019. It passes through once and leaves for good." },
-    { "des": "3I", "tags": ["interstellar"], "why": "The third object found arriving from another star, discovered in July 2025. It swept past the Sun in October 2025 and is on its way out." }
+    {
+      "des": "1P",
+      "tags": [
+        "return",
+        "shower",
+        "visited"
+      ],
+      "why": "The most famous comet, back every ~76 years. ESA's Giotto flew past it in 1986, and its dust makes the Eta Aquariid and Orionid meteors.",
+      "studied": "ESA's Giotto (1986) saw a potato-shaped nucleus about 15 km long and darker than coal, with jets of gas and dust bursting from its sunlit side."
+    },
+    {
+      "des": "109P",
+      "tags": [
+        "shower",
+        "earth"
+      ],
+      "why": "Parent of the August Perseids. Its 26 km nucleus makes it the largest object that repeatedly passes near Earth's orbit."
+    },
+    {
+      "des": "55P",
+      "tags": [
+        "shower",
+        "return"
+      ],
+      "why": "Parent of the November Leonids, which can storm in the years just after it passes; back every ~33 years."
+    },
+    {
+      "des": "2P",
+      "tags": [
+        "return",
+        "shower"
+      ],
+      "why": "The shortest period of any bright comet, 3.3 years. Its debris makes the autumn Taurids."
+    },
+    {
+      "des": "21P",
+      "tags": [
+        "shower",
+        "visited"
+      ],
+      "why": "Parent of the October Draconids, and the first comet a spacecraft flew through: NASA's ICE, in 1985.",
+      "studied": "NASA's ICE flew through its tail in 1985, making the first direct measurements of a comet's gas and charged particles."
+    },
+    {
+      "des": "67P",
+      "tags": [
+        "visited"
+      ],
+      "why": "ESA's Rosetta orbited it for two years (2014–16), and its lander Philae made the first touchdown on a comet.",
+      "studied": "Rosetta found a two-lobed nucleus about 4 km across, and in the gas around it the amino acid glycine, phosphorus and molecular oxygen. Its water differs in make-up from Earth's oceans."
+    },
+    {
+      "des": "9P",
+      "tags": [
+        "visited"
+      ],
+      "why": "NASA's Deep Impact fired an impactor into it in 2005 to blast out material from inside.",
+      "studied": "Deep Impact's 2005 strike threw up a cloud of fine, powdery dust, and found water ice and carbon-rich compounds just under the surface."
+    },
+    {
+      "des": "81P",
+      "tags": [
+        "visited"
+      ],
+      "why": "NASA's Stardust flew through its coma in 2004 and brought its dust back to Earth in 2006.",
+      "studied": "Stardust's returned dust held minerals that formed at high temperature near the young Sun, and the amino acid glycine."
+    },
+    {
+      "des": "12P",
+      "tags": [
+        "return"
+      ],
+      "why": "The 'devil comet': outbursts in 2023 gave it horn-like shapes, and it reached naked-eye brightness at perihelion in April 2024. Back every ~71 years."
+    },
+    {
+      "des": "46P",
+      "tags": [
+        "earth"
+      ],
+      "why": "Passed just 11.6 million km from Earth in December 2018, one of the closest comet passes in decades."
+    },
+    {
+      "des": "73P",
+      "tags": [
+        "earth",
+        "shower"
+      ],
+      "why": "Falling apart: in 2006 dozens of its fragments streamed past Earth, and its debris gave the tau Herculid meteors in 2022."
+    },
+    {
+      "des": "1I",
+      "tags": [
+        "interstellar"
+      ],
+      "kind": "Interstellar object, not a comet",
+      "why": "The first known visitor from another star, found in 2017. It showed no coma and was long and tumbling, so it isn't classed as a comet, yet it sped up slightly as it left, the way escaping gas would push it."
+    },
+    {
+      "des": "2I",
+      "tags": [
+        "interstellar"
+      ],
+      "why": "The first comet known to come from another star system, found in 2019. It passes through once and leaves for good.",
+      "studied": "Hubble and ALMA found it unusually rich in carbon monoxide, a sign it formed somewhere much colder than most comets around our Sun."
+    },
+    {
+      "des": "3I",
+      "tags": [
+        "interstellar"
+      ],
+      "why": "The third object found arriving from another star, discovered in July 2025. It swept past the Sun in October 2025 and is on its way out."
+    }
   ]
 }

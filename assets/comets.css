@@ -86,10 +86,10 @@
 .cm-big-map svg { display: block; width: 100%; height: auto; border-radius: 12px; background: radial-gradient(circle at center, rgba(255,196,64,.08), transparent 60%); }
 .cm-big-info h3 { margin: 0; font-size: 18px; color: var(--text); }
 .cm-big-info .am-sub { margin: 2px 0 10px; }
-.cm-size { margin: 12px 0 0; color: var(--text); }
-.cm-makeup { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); }
-.cm-makeup ul { margin: 6px 0 8px; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.cm-makeup p { margin: 0; font-size: 13px; }
+.cm-found { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); }
+.cm-found > b { color: var(--text); }
+.cm-found p { margin: 6px 0 0; font-size: 13.5px; }
+.cm-unstudied, .cm-found-wait { margin: 12px 0 0; font-size: 13px; color: var(--faint); }
 .cm-note { margin: 10px 0 0; font-size: 12.5px; color: var(--faint); }
 @media (max-width: 820px) { .cm-big { grid-template-columns: 1fr; } }
 /* The big map is drawn at 720 units and shown at 360–640 px, so its text is set larger. */
