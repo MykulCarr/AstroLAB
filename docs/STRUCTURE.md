@@ -83,7 +83,7 @@ Page-specific files:
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js) | *(shell only)* | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
-| The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js), [sky-astro.js](assets/sky-astro.js), [sky-info.js](assets/sky-info.js), [sky-tonight.js](assets/sky-tonight.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
+| The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js), [sky-astro.js](assets/sky-astro.js), [sky-info.js](assets/sky-info.js), [sky-tonight.js](assets/sky-tonight.js), [sky-jump.js](assets/sky-jump.js), [sky-catalog.js](assets/sky-catalog.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
 | Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js) | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
 | Library | [library.html](library.html) | *(shell only)* | [library.css](assets/library.css) | — |
 | · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js) | library.css | `data/astronomy-events.json`, `/api/digest` |

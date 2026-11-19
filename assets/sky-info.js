@@ -20,7 +20,7 @@
   "use strict";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const HIT_PX = 22;                          // how close a tap must land, in CSS pixels
-  let opts = null, info = null, card = null, current = null;
+  let opts = null, info = null, card = null, current = null, stars = null;
 
   const nameOf = (t) => t.label.replace(/^[^\p{L}\p{N}]+\s*/u, "").trim();
   const messierNo = (t) => { const m = t.label.match(/^M(\d+)\b/); return m ? +m[1] : null; };
@@ -70,6 +70,16 @@
       const d = Math.hypot(xy[0] - x, xy[1] - y);
       if (d < bestD) { best = t; bestD = d; }
     }
+    if (best || !stars) return best;
+    // Nothing from the list nearby: the nearest drawn star, nudging toward
+    // brighter ones so a tap between a bright and a faint star picks the bright one.
+    let bestS = HIT_PX * scale;
+    for (const st of stars) {
+      const xy = toScreen([st.lon, st.lat]);
+      if (!xy) continue;
+      const d = Math.hypot(xy[0] - x, xy[1] - y) - (6 - st.mag) * 1.5 * scale;
+      if (d < bestS) { best = st; bestS = d; }
+    }
     return best;
   }
 
@@ -118,8 +128,10 @@
     const db = await loadInfo();
     if (current !== t) return;                 // a newer tap won the race
     const n = messierNo(t), m = n && db.messier.get(n), o = db.objects[nameOf(t)] || {};
-    const type = m?.type || o.type || t.cat;
-    const facts = [m?.con || o.con, (m?.mag ?? o.mag) != null ? `magnitude ${m?.mag ?? o.mag}` : "", o.distance, m?.ngc].filter(Boolean);
+    // Catalogue stars and constellations (sky-catalog.js) carry their own facts.
+    const mag = m?.mag ?? o.mag ?? t.mag;
+    const type = m?.type || o.type || t.type || t.cat;
+    const facts = [t.desig, m?.con || o.con || t.con, mag != null ? `magnitude ${Number(mag).toFixed(1)}` : "", o.distance, m?.ngc].filter(Boolean);
     const note = m?.note || o.note || "";
     const link = m ? { href: "/messier", label: "In the Messier catalogue" } : o.link ? { href: o.link, label: "More on AstroLAB" } : null;
     card.innerHTML = `
@@ -154,6 +166,7 @@
 
   function init(o) {
     opts = o;
+    if (window.SkyCatalog) SkyCatalog.load().then((d) => { stars = d.stars; });
     const map = document.getElementById("celestial-map");
     const shell = map && map.closest(".skyMapShell");
     if (!shell) return;

@@ -494,58 +494,13 @@
     const slugify = (s) => s.toLowerCase().replace(/[^\w]+/g, "-").replace(/(^-|-$)/g, "");
     const skySearchCatalog = SKY_TARGETS.map((t) => ({ id: slugify(t.label), label: t.label, aliases: t.aliases || [], target: t }));
 
-    // The go-to panel under the map. All 87 targets at once is a wall of buttons
-    // at any width, so each category is a collapsible <details> — closed on a
-    // first visit, and which ones you left open is remembered per browser, like
-    // the observing location. Native <details> means keyboard and screen-reader
-    // behaviour comes for free.
-    const SKY_OPEN_KEY = "astrolab_sky_open";
-    (function renderTargetPanels() {
-      const panel = $("#skyTargets");
-      if (!panel) return;
-      const groups = {};
-      SKY_TARGETS.forEach((t, i) => { (groups[t.cat] = groups[t.cat] || []).push(i); });
-      const cats = ["Solar System", "Bright Stars", "Constellations", "Galaxies", "Nebulae", "Star Clusters"]
-        .filter((c) => (groups[c] || []).length);
-      if (!cats.length) return;
-
-      // A stored list can name a category that no longer exists; filtering
-      // against cats keeps a stale or hand-edited value from mattering.
-      let open = [];
-      try { open = JSON.parse(localStorage.getItem(SKY_OPEN_KEY) || "[]"); } catch { /* private mode */ }
-      if (!Array.isArray(open)) open = [];
-      open = open.filter((c) => cats.includes(c));
-
-      panel.innerHTML = cats.map((c) =>
-        `<details class="sky-tsec" data-cat="${c}"${open.includes(c) ? " open" : ""}>` +
-        `<summary class="sky-tsec-head"><span class="sky-tsec-title">${c}</span>` +
-        `<span class="sky-tsec-n">${groups[c].length}</span>` +
-        `<span class="sky-tsec-chev" aria-hidden="true">▾</span></summary>` +
-        `<div class="sky-tgrid">` +
-        groups[c].map((i) => `<button type="button" class="sky-tbtn" data-tid="${i}">${SKY_TARGETS[i].label}</button>`).join("") +
-        `</div></details>`
-      ).join("");
-
-      // `toggle` doesn't bubble, so it's bound per <details> rather than once
-      // on the panel the way the button clicks are.
-      panel.querySelectorAll(".sky-tsec").forEach((sec) => {
-        sec.addEventListener("toggle", () => {
-          const nowOpen = [...panel.querySelectorAll(".sky-tsec[open]")].map((d) => d.dataset.cat);
-          try { localStorage.setItem(SKY_OPEN_KEY, JSON.stringify(nowOpen)); } catch { /* private mode */ }
-        });
-      });
-
-      panel.addEventListener("click", (e) => {
-        const btn = e.target.closest(".sky-tbtn");
-        if (!btn) return;
-        const t = SKY_TARGETS[parseInt(btn.dataset.tid, 10)];
-        if (!t) return;
-        btn.classList.add("active");
-        setTimeout(() => btn.classList.remove("active"), 1200);
-        jumpToObject(t, t.label);
-        if (window.SkyInfo) SkyInfo.show(t);
-      });
-    })();
+    // The "Jump to" picker (assets/sky-jump.js): category chips, folded by
+    // default; constellations come from the chart data with their stars under them.
+    if (window.SkyJump) SkyJump.init({
+      mount: $("#skyTargets"), targets: SKY_TARGETS,
+      fly: (t) => jumpToObject(t, t.label),
+      show: (t) => window.SkyInfo && SkyInfo.show(t),
+    });
 
     // Tap-to-identify + the info card (assets/sky-info.js).
     if (window.SkyInfo) {
@@ -568,6 +523,15 @@
       });
       renderTonight();
     }
+
+    // Search also covers all 88 constellations and every named star, once the
+    // chart data has been read (assets/sky-catalog.js).
+    if (window.SkyCatalog) SkyCatalog.load().then(({ stars, cons }) => {
+      const have = new Set(skySearchCatalog.map((x) => x.label.toLowerCase()));
+      const add = (t) => { if (!have.has(t.label.toLowerCase())) { have.add(t.label.toLowerCase()); skySearchCatalog.push({ id: slugify(t.label), label: t.label, aliases: t.desig ? [t.desig.toLowerCase()] : [], target: t }); } };
+      cons.forEach(add);
+      stars.filter((x) => x.named && x.mag <= 6).forEach(add);
+    });
 
     const skySearch = $("#skySearch");
     let suggestionsList = null;
