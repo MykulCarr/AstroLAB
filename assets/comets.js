@@ -25,7 +25,7 @@
 
   /* ---------- brightest now ---------- */
   function renderNow(list, now) {
-    const sunRa = SunMoon.at(now).sun[0];
+    const sunRa = SunMoon.at(new Date(now)).sun[0];
     const tonight = window.MessierTonight ? MessierTonight.compute(list.map((x, n) => ({ n, ra: x.o.ra, dec: x.o.dec }))) : null;
     $("#cmNowMeta").textContent = list.length ? `${list.length} brighter than magnitude ${SHOW_MAG} · predicted` : "";
     $("#cmNow").innerHTML = list.length ? list.map(({ c, o }, n) => {
@@ -53,7 +53,7 @@
     const pt = (x, y) => { const r = Math.hypot(x, y), k = r ? sc(r) / r : 0; return [C + x * k, C - y * k]; };
     const planets = [["Mercury", 0.387], ["Venus", 0.723], ["Earth", 1], ["Mars", 1.524], ["Jupiter", 5.203]];
     const rings = planets.map(([nm, a]) => `<circle cx="${C}" cy="${C}" r="${sc(a).toFixed(1)}" class="cm-ring"/><text x="${C + 3}" y="${(C - sc(a) - 3).toFixed(1)}" class="cm-ringlbl">${nm}</text>`).join("");
-    const E = CometOrbit.earth(now), [ex, ey] = pt(E.x, E.y);
+    const E = CometOrbit.earth(new Date(now)), [ex, ey] = pt(E.x, E.y);
     const paths = list.map(({ c }, n) => {
       const pts = [];
       for (let t = now - 240 * DAY; t <= now + 240 * DAY; t += 4 * DAY) {
