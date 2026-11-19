@@ -624,3 +624,56 @@
   .sky-full .sky-side > .sky-tonight { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .sky-full .sky-jump-detail { max-height: 200px; }
 }
+
+/* ============================================================
+   Fit pass (Mike's brief, 2026-11-19).
+   ============================================================ */
+
+/* Zoom gradations: a labelled scale along the slider. --at is the value's
+   position on the 0.5–10 range; the scale is inset by the thumb's radius
+   (7px) because the thumb's centre never reaches the track's very ends. */
+.zoomTrack { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding-bottom: 13px; }
+.zoomTrack .zoomControlSlider { flex: none; width: 100%; }
+.zoomTicks { position: absolute; left: 7px; right: 7px; bottom: 0; height: 11px; pointer-events: none; }
+.zoomTicks span { position: absolute; left: var(--at); transform: translateX(-50%); font-size: 9px; line-height: 1; color: var(--muted); }
+.zoomTicks span::before { content: ""; position: absolute; left: 50%; top: -5px; width: 1px; height: 4px; background: rgba(255,255,255,.35); }
+@media (max-width: 560px) { .zoomTrack { order: 4; flex: 1 1 100%; } }
+
+@media (min-width: 1200px) {
+  /* Page, left column: heights only (fonts untouched) so Jump to fits unscrolled. */
+  .astrolab-sky-card { --sky-h: 34px; }
+  .astrolab-sky-card .sky-controls { gap: 10px; }
+  .astrolab-sky-card .sky-controls .sky-block,
+  .astrolab-sky-card .sky-side > .sky-targets { padding: 10px 12px; gap: 8px; }
+  .astrolab-sky-card .sky-inputs, .astrolab-sky-card .sky-jump-row { gap: 6px; }
+  .astrolab-sky-card .sky-status { gap: 3px; }
+  .astrolab-sky-card .sky-status-pill { padding-top: 3px; padding-bottom: 3px; }
+  .astrolab-sky-card .sky-timeslider { gap: 8px; }
+  .sky-title-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Upright zoom bars (page and full view): Home, then ⛶, then the slider
+     filling the rest of the map's height, then the level. */
+  .astrolab-sky-card .zoomHomeBtn, .sky-full .zoomHomeBtn { order: 0; }
+  .astrolab-sky-card .zoomControlBar .astro-expand-btn { order: 1; width: 100%; height: 28px; border-radius: 8px; font-size: 13px; }
+  .astrolab-sky-card .zoomTrack, .sky-full .zoomTrack { order: 2; flex: 1 1 auto; flex-direction: row; width: 100%; min-height: 0; padding: 0 0 0 6px; }
+  .astrolab-sky-card .zoomControlValue, .sky-full .zoomControlValue { order: 3; }
+  .astrolab-sky-card .zoomTrack .zoomControlSlider, .sky-full .zoomTrack .zoomControlSlider { height: 100%; min-height: 0; width: 6px; }
+  .astrolab-sky-card .zoomTicks, .sky-full .zoomTicks { left: auto; right: 0; top: 7px; bottom: 7px; width: 26px; height: auto; }
+  .astrolab-sky-card .zoomTicks span, .sky-full .zoomTicks span { left: 6px; top: calc(100% - var(--at)); transform: translateY(-50%); }
+  .astrolab-sky-card .zoomTicks span::before, .sky-full .zoomTicks span::before { left: -6px; top: 50%; width: 4px; height: 1px; }
+
+  /* Full view: sized from the measured left column (sky.js sets --full-h and
+     --full-map), so the map, its zoom bar and Tonight end level with it. */
+  .sky-full .sky-stage { align-items: start; }
+  .sky-full .sky-stage > .sky-controls { align-self: start; overflow: visible; }
+  .sky-full .sky-stage > .sky-mapcol { width: auto; }
+  .sky-full .skyMapShell { width: min(var(--full-map, calc(100vh - 140px)), calc(100vw - 690px)); }
+  .sky-full .sky-side { height: var(--full-h, 100%); }
+}
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) {
+  .astrolab-sky-card .zoomTrack { order: 1; flex: 1 1 auto; flex-direction: row; width: 100%; min-height: 0; padding: 0 0 0 4px; }
+  .astrolab-sky-card .zoomTrack .zoomControlSlider { height: 100%; width: 6px; }
+  .astrolab-sky-card .zoomTicks { left: auto; right: 0; top: 7px; bottom: 7px; width: 22px; height: auto; }
+  .astrolab-sky-card .zoomTicks span { left: 4px; top: calc(100% - var(--at)); transform: translateY(-50%); font-size: 8px; }
+  .astrolab-sky-card .zoomTicks span::before { left: -5px; top: 50%; width: 3px; height: 1px; }
+}

@@ -717,7 +717,27 @@
         if (window.Celestial && typeof Celestial.redraw === "function") Celestial.redraw();
       };
       // Closing the full view pauses any running time-lapse.
-      window.astroExpandWire(expandBtn, mapCol, { onOpen: nudge, onClose: () => { nudge(); if (window.SkyTools) SkyTools.stop(); }, className: "sky-full" });
+      // In the full view the map and Tonight end level with the left column:
+      // measure that column and hand its height to CSS (--full-h, --full-map).
+      // A ResizeObserver keeps them in step if the column changes height.
+      let fullRO = null;
+      const fitFull = () => {
+        const ctl = mapCol.querySelector(".sky-controls"), search = mapCol.querySelector(".skySearchRow");
+        if (!ctl) return;
+        mapCol.style.setProperty("--full-h", `${ctl.offsetHeight}px`);
+        mapCol.style.setProperty("--full-map", `${ctl.offsetHeight - (search ? search.offsetHeight + 10 : 0)}px`);
+      };
+      const onOpen = () => {
+        fitFull(); nudge();
+        if (window.ResizeObserver) { fullRO = new ResizeObserver(() => { fitFull(); nudge(); }); fullRO.observe(mapCol.querySelector(".sky-controls")); }
+      };
+      const onClose = () => {
+        if (fullRO) { fullRO.disconnect(); fullRO = null; }
+        mapCol.style.removeProperty("--full-h"); mapCol.style.removeProperty("--full-map");
+        nudge();
+        if (window.SkyTools) SkyTools.stop();
+      };
+      window.astroExpandWire(expandBtn, mapCol, { onOpen, onClose, className: "sky-full" });
     }
 
     // Deep link from other pages (e.g. the NEO map's "Find in sky"):
