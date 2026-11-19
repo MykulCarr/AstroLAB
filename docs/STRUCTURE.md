@@ -65,7 +65,7 @@ AstroLAB
     └─ Currents ....... ocean/Earth science studies feed
 
 Footer links:  Help & About · Data Sources · Privacy · Terms
-Utility pages: 404 · Admin · Capture · Eyepiece Tool
+Utility pages: 404 · Admin · Capture  (Eyepiece Tool moved under /telescope/, owner-only)
 ```
 
 ---
@@ -103,7 +103,7 @@ Page-specific files:
 | Sources & Freshness | [sources.html](sources.html) | [sources.js](assets/sources.js) | [sources.css](assets/sources.css) | `data/sources.json`, `/api/freshness`, `data/open-questions.json` |
 | Help / Privacy / Terms | `help/privacy/terms.html` | *(static)* | library.css | — |
 | 404 | [404.html](404.html) | *(static)* | — | — |
-| Eyepiece Tool | [eyepiece-tool.html](eyepiece-tool.html) | *(self-contained)* | — | — |
+| Eyepiece Tool 🔒 | [telescope/eyepiece-tool.html](telescope/eyepiece-tool.html) | *(self-contained)* | — | — (owner-only since 2026-11-19: behind the /telescope/ gate, embedded in the Telescope console) |
 
 ---
 

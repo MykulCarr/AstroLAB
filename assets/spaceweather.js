@@ -229,8 +229,10 @@
 
     const [xray, plasma, mag, kp, regions, f107, protons, electrons] = await Promise.allSettled([
       getJSON(`${SWPC}/json/goes/primary/xray-flares-latest.json`),
-      getJSON(`${SWPC}/products/solar-wind/plasma-1-day.json`),
-      getJSON(`${SWPC}/products/solar-wind/mag-1-day.json`),
+      // NOAA retired products/solar-wind/{plasma,mag}-1-day.json (404 since Nov 2026); the
+      // page only ever used the latest reading, which these ~60-byte summaries give.
+      getJSON(`${SWPC}/products/summary/solar-wind-speed.json`),
+      getJSON(`${SWPC}/products/summary/solar-wind-mag-field.json`),
       getJSON(`${SWPC}/products/noaa-planetary-k-index.json`),
       getJSON(`${SWPC}/json/solar_regions.json`),
       getJSON(`${SWPC}/products/10cm-flux-30-day.json`),
@@ -243,24 +245,21 @@
       const f = xray.value[0];
       cells.push(stat(flareTone(f.current_class), "☀️ X-ray flux", esc(f.current_class || "—"), "", `Latest flare peaked ${esc(f.max_class || "—")}`));
     }
-    // Solar wind speed + density
-    if (plasma.status === "fulfilled" && Array.isArray(plasma.value)) {
-      const rows = plasma.value;
-      const last = rows[rows.length - 1];
-      if (last) {
-        const speed = Math.round(parseFloat(last[2]));
-        const dens = parseFloat(last[1]).toFixed(1);
+    // Solar wind speed (NOAA's summary has no density, so none is shown)
+    if (plasma.status === "fulfilled" && Array.isArray(plasma.value) && plasma.value[0]) {
+      const last = plasma.value[0];
+      const speed = Math.round(parseFloat(last.proton_speed));
+      if (Number.isFinite(speed)) {
         const tone = speed >= 600 ? "warn" : speed >= 500 ? "" : "calm";
-        cells.push(stat(tone, "💨 Solar wind", esc(speed), "km/s", `Density ${esc(dens)} p/cm³`));
+        cells.push(stat(tone, "💨 Solar wind", esc(speed), "km/s", `measured ${esc(relTime(utc(last.time_tag)))}`));
       }
     }
     // IMF Bz
-    if (mag.status === "fulfilled" && Array.isArray(mag.value)) {
-      const rows = mag.value;
-      const last = rows[rows.length - 1];
+    if (mag.status === "fulfilled" && Array.isArray(mag.value) && mag.value[0]) {
+      const last = mag.value[0];
       if (last) {
-        const bz = parseFloat(last[3]);
-        const bt = parseFloat(last[6]);
+        const bz = parseFloat(last.bz_gsm);
+        const bt = parseFloat(last.bt);
         const tone = bz <= -10 ? "warn" : bz <= -5 ? "" : "calm";
         cells.push(stat(tone, "🧲 IMF Bz", `${bz > 0 ? "+" : ""}${esc(bz.toFixed(1))}`, "nT", `Total field ${esc(bt.toFixed(1))} nT · ${bz < 0 ? "southward (geoeffective)" : "northward"}`));
       }

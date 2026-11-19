@@ -45,9 +45,8 @@
     { key: "currents", ico: "🌊", title: "Observatories & surveys", page: "/currents", pageName: "Currents",
       load: async () => Object.keys((await get("/data/currents-detail.json")) || {}).filter((k) => !k.startsWith("_")).map((name) => ({
         name, sub: "Detail view on Currents", text: "", href: "/currents" })) },
-    { key: "tools", ico: "🧰", title: "Tools", page: "/eyepiece-tool", pageName: "Eyepiece Tool",
+    { key: "tools", ico: "🧰", title: "Tools", page: "/sky", pageName: "The Sky",
       load: async () => [
-        { name: "Eyepiece, Barlow & Filter Tool", sub: "Every combination on the 8SE", text: "magnification field exit pupil", href: "/eyepiece-tool" },
         { name: "Sky chart", sub: "Interactive map of tonight's sky", text: "star map planisphere", href: "/sky" },
       ] },
   ];

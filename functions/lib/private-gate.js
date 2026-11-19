@@ -9,7 +9,8 @@
    streamed each file to anyone who asked. The page was a curtain in front of an
    open door. The full list is now:
 
-     /observatory/, /telescope/   the pages          (their own _middleware)
+     /observatory/, /telescope/   the pages          (their own _middleware;
+                                  includes /telescope/eyepiece-tool)
      /capture, /admin             the upload pages   (root _middleware)
      /api/captures                the manifest       (checked in the route)
      /media/*                     the files          (its own _middleware)

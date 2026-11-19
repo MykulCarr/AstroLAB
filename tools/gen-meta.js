@@ -41,7 +41,6 @@ const PAGES = [
   ["messier.html", "/messier", "0.7", "monthly"],
   ["glossary.html", "/glossary", "0.6", "monthly"],
   ["guides.html", "/guides", "0.6", "monthly"],
-  ["eyepiece-tool.html", "/eyepiece-tool", "0.5", "monthly"],
   ["help.html", "/help", "0.5", "monthly"],
   ["sources.html", "/sources", "0.4", "monthly"],
   ["privacy.html", "/privacy", "0.3", "yearly"],

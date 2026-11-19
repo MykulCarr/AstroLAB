@@ -330,7 +330,7 @@ Four things to know before editing it:
   ~2° off — enough to move quarter-phase times by 3 h — while "99.8% at full Moon" still
   looked right. Illumination near full or new Moon is a poor test; use the phase *times*.
 - `script-src` and `style-src` carry `'unsafe-inline'`. One page
-  (`eyepiece-tool.html`) has a ~10 KB inline `<script>` block (the home page's moved
+  (`telescope/eyepiece-tool.html`, owner-only) has a ~10 KB inline `<script>` block (the home page's moved
   to `assets/home.js` in 2026-11) and
   there are 36 inline `style=` attributes. Removing `'unsafe-inline'` means
   externalising those first; hashes would break on every edit.
