@@ -14,10 +14,12 @@
    Usage:  node tools/health.mjs [--dry-run]       (dry run prints, sends nothing)
            HEALTH_SIMULATE=test node tools/health.mjs   (control test, see below)
    Needs:  SMTP_USER/SMTP_PASS/ALERT_TO + SEED_TOKEN to send; GH_TOKEN for the
-           workflow check. */
+           workflow check; CF_API_TOKEN (read-only) for the deploy-copy and
+           free-tier checks in health-cloudflare.mjs — skipped without it. */
 import { connect } from "node:tls";
 import { execFileSync } from "node:child_process";
 import { EMAIL, sendMail } from "./mail.mjs";
+import { deployCopiesGated, freeTierUsage } from "./health-cloudflare.mjs";
 
 const SITE = "https://astrolaboratory.net";
 const DRY = process.argv.includes("--dry-run");
@@ -135,7 +137,7 @@ function deliver(subject, body) {
   sendMail(subject, body);
 }
 
-const problems = (await Promise.all([siteUp(), betaGated(), privateHidden(), Promise.resolve().then(workflowsFailing), expiry()])).flat();
+const problems = (await Promise.all([siteUp(), betaGated(), privateHidden(), Promise.resolve().then(workflowsFailing), expiry(), deployCopiesGated(), freeTierUsage()])).flat();
 // Control test: HEALTH_SIMULATE=<id> invents one problem, so the email path can be proven end to end
 // (one alert now, one all-clear on the next normal run).
 if (process.env.HEALTH_SIMULATE) problems.push({ id: `simulated:${process.env.HEALTH_SIMULATE}`, msg: `simulated problem "${process.env.HEALTH_SIMULATE}" (control test — not real)` });

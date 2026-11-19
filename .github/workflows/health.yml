@@ -1,6 +1,6 @@
 # Site health every 6 hours: site and API up, beta behind Access, private paths
 # still 404, no workflow failing twice running, certificate and domain not near
-# expiry. One email when a problem starts, one when it clears. See tools/health.mjs.
+# expiry, old deploy copies still gated, free-tier usage under 80%. One email when a problem starts, one when it clears. See tools/health.mjs.
 name: Site health
 
 on:
@@ -33,5 +33,6 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
           SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           HEALTH_SIMULATE: ${{ inputs.simulate }}
         run: node tools/health.mjs
