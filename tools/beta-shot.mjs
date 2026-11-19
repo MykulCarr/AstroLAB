@@ -116,10 +116,11 @@ try {
     await Promise.race([loaded, sleep(20000)]);
     await sleep(3500);   // live data, fonts, the sky chart
     // --click "<css selector>": press something first (a pop-up, a tab) and shoot the result.
-    if (args.includes("--click")) {
-      const sel = args[args.indexOf("--click") + 1];
-      await send("Runtime.evaluate", { expression: `document.querySelector(${JSON.stringify(sel)})?.click()` });
-      await sleep(2500);
+    // Several --click flags run in order (open a pop-up, then press something inside it).
+    for (let i = 0; i < args.length; i++) {
+      if (args[i] !== "--click") continue;
+      await send("Runtime.evaluate", { expression: `document.querySelector(${JSON.stringify(args[i + 1])})?.click()` });
+      await sleep(2000);
     }
     // Chrome's own measure of the whole page (scrollHeight misses pages whose body scrolls).
     const { result: lm } = await send("Page.getLayoutMetrics");

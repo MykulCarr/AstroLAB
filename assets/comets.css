@@ -124,3 +124,7 @@
 .cm-why { color: var(--text); }
 .cm-earth-list { max-height: 420px; overflow-y: auto; padding-right: 4px; }
 .cm-row.is-future .cm-when { color: #bae6fd; }
+/* Solo: one comet picked → the others step out of the way. */
+.cm-big-map svg.solo .cm-comet:not(.on) { display: none; }
+.cm-swatch.all { background: conic-gradient(#f472b6 0 25%, #34d399 0 50%, #fbbf24 0 75%, #a78bfa 0); }
+.cm-showall span { font-weight: 700; }

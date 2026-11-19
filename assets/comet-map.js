@@ -87,24 +87,28 @@
       body: `<div class="cm-big"><div class="cm-big-map">${svg(list, now, true)}</div>
         <div class="cm-big-side">
           <details class="cm-inview"><summary>All ${list.length} comets in this view</summary>
-            <div class="cm-inview-list">${list.map(({ c }, n) => {
+            <div class="cm-inview-list"><button type="button" class="cm-inview-row cm-showall on" data-ci="all"><i class="cm-swatch all"></i><span>Show all comets</span><small>${list.length}</small></button>${list.map(({ c }, n) => {
               const r = CometOrbit.helio(c, new Date(now)).r;
               return `<button type="button" class="cm-inview-row" data-ci="${n}"><i class="cm-swatch c${n % 4}"></i><span>${esc(c.name)}</span><small>${r.toFixed(1)} AU</small></button>`;
             }).join("")}</div>
           </details>
-          <div class="cm-big-info" id="cmBigInfo"><p>Tap a comet on the map for its speed, size, journey and what it's made of.</p></div>
+          <div class="cm-big-info" id="cmBigInfo"><p>All comets in view are showing. Pick one — on the map or from the list above — to see only its path, with its speed, size, journey and what it's made of.</p></div>
         </div></div>`,
     });
+    // Picking a comet (from the list or the map) shows only that comet on its path;
+    // "Show all comets" brings the rest back. The list row and the map agree on what's on.
+    const svgEl = sheet.querySelector(".cm-big-map svg"), infoEl = sheet.querySelector("#cmBigInfo");
+    const intro = infoEl.innerHTML;
     const pick = (n) => {
-      // Highlight it in both places: its path on the map and its row in the list.
       sheet.querySelectorAll(".on[data-ci]").forEach((g) => g.classList.remove("on"));
       sheet.querySelectorAll(`[data-ci="${n}"]`).forEach((g) => g.classList.add("on"));
+      svgEl.classList.toggle("solo", n !== "all");
+      if (n === "all") { infoEl.innerHTML = intro; return; }
       sheet.querySelector(`.cm-inview-row[data-ci="${n}"]`)?.scrollIntoView({ block: "nearest" });
-      info(list[n].c, sheet.querySelector("#cmBigInfo"));
+      info(list[+n].c, infoEl);
     };
-    sheet.addEventListener("click", (e) => { const g = e.target.closest("[data-ci]"); if (g) pick(+g.dataset.ci); });
-    sheet.addEventListener("keydown", (e) => { const g = (e.key === "Enter" || e.key === " ") && e.target.closest("[data-ci]"); if (g) { e.preventDefault(); pick(+g.dataset.ci); } });
-    if (list.length) pick(0);
+    sheet.addEventListener("click", (e) => { const g = e.target.closest("[data-ci]"); if (g) pick(g.dataset.ci); });
+    sheet.addEventListener("keydown", (e) => { const g = (e.key === "Enter" || e.key === " ") && e.target.closest("[data-ci]"); if (g) { e.preventDefault(); pick(g.dataset.ci); } });
   }
 
   window.CometMap = { svg, openBig };

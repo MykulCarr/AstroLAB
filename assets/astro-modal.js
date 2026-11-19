@@ -28,11 +28,10 @@
       const f = onClose; onClose = null;
       if (f) f();
     });
-    // A click whose point is outside the card landed on the backdrop.
-    dlg.addEventListener("click", (e) => {
-      const r = dlg.querySelector(".am-sheet")?.getBoundingClientRect();
-      if (r && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
-    });
+    // The card fills the <dialog>, so a click that lands on the dialog element itself is
+    // the backdrop. (Comparing the click's x/y with the card closed the pop-up whenever a
+    // button inside it was pressed from the keyboard — those clicks report x = y = 0.)
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     document.body.appendChild(dlg);
     return dlg;
   }
