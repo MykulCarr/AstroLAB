@@ -32,9 +32,10 @@
     ["tonight", "/sky", "🔭", "Tonight"],
     ["fireball", "/impacts", "🌠", "Latest fireball"],
     ["neo", "/spaceweather", "☄️", "Closest asteroid"],
+    ["comet", "/comets", "💫", "Comet", "wide"],   // full width under the six: it has more to say
   ];
-  mount.innerHTML = TILES.map(([id, href, ico, k]) => `
-    <a class="now-tile" id="now-${id}" href="${href}">
+  mount.innerHTML = TILES.map(([id, href, ico, k, cls]) => `
+    <a class="now-tile${cls ? " " + cls : ""}" id="now-${id}" href="${href}">
       <span class="now-k"><span aria-hidden="true">${ico}</span> ${k}</span>
       <span class="now-v"><span class="now-skel"></span></span>
       <span class="now-s">&nbsp;</span>
@@ -176,7 +177,47 @@
     } catch { fail("neo"); }
   }
 
+  /* ---------- 💫 comet: the brightest one visible now, else the next one due ----------
+     Same data and maths as /comets (/api/comets → comet-orbit.js). "Visible" = predicted
+     magnitude 12 or brighter (small-telescope reach) and at least 25° from the Sun. */
+  const reach = (m) => (m <= 6 ? "naked eye" : m <= 9 ? "binoculars" : "small telescope");
+  async function comet() {
+    if (!window.CometOrbit) return fail("comet");
+    try {
+      const d = await getJSON("/api/comets");
+      const now = new Date();
+      const seen = d.comets.map((c) => ({ c, o: CometOrbit.observe(c, now) }))
+        .filter((x) => x.o.mag <= 12 && x.o.elong >= 25).sort((a, b) => a.o.mag - b.o.mag)[0];
+      if (seen) {
+        const { c, o } = seen;
+        const sunRa = sunMoon(now).sun[0];
+        const side = ((o.ra - sunRa + 360) % 360) < 180 ? "evening" : "morning";
+        // Highest it gets tonight, if a place is saved: sample the next 14 h while the Sun is below −12°.
+        let up = "";
+        if (loc) {
+          let best = -90, at = null;
+          for (let t = now.getTime(); t < now.getTime() + 14 * 36e5; t += 15 * 6e4) {
+            const dt = new Date(t);
+            if (window.SunMoon.alt("sun", loc, dt) > -12) continue;
+            const a = A.altitude(o.ra, o.dec, loc.lat, loc.lon, dt);
+            if (a > best) { best = a; at = dt; }
+          }
+          up = at && best > 10 ? ` · ${Math.round(best)}° up at ${clock(at)}` : " · not up after dark tonight";
+        }
+        return set("comet", `${esc(c.name)} · mag ~${o.mag.toFixed(1)}`,
+          `${reach(o.mag)} · ${side} sky${up} · predicted brightness`, o.mag <= 9 ? "good" : "");
+      }
+      // None visible: the next comet whose predicted peak (away from the Sun's glare) reaches 12.
+      const next = d.comets.filter((c) => c.tp > now.getTime()).sort((a, b) => a.tp - b.tp)
+        .map((c) => ({ c, p: CometOrbit.peak(c) })).find((x) => x.p.peak <= 12);
+      if (!next) return set("comet", "None visible right now", "and none due to brighten in the coming year");
+      const when = new Date(next.p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      set("comet", `Next: ${esc(next.c.name)}`, `predicted to peak ~${next.p.peak.toFixed(1)} (${reach(next.p.peak)}) around ${esc(when)}`);
+    } catch { fail("comet"); }
+  }
+
   moon();
+  comet();
   tonight();
   launch();
   aurora();

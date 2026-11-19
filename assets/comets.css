@@ -1,0 +1,52 @@
+/* AstroLAB — Comets page (comets.js). */
+.cm-asof { margin: 6px 0 0; font-size: 12.5px; color: var(--faint); }
+
+.cm-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.cm-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); }
+.cm-top { display: flex; align-items: flex-start; gap: 10px; }
+.cm-top h3 { margin: 0; font-size: 16px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; flex: 1; }
+.cm-mag { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cm-line { font-size: 13px; color: var(--muted); }
+.cm-night { margin: 4px 0 0; font-size: 13.5px; color: var(--text); }
+.cm-night a { color: var(--accent-2); }
+.cm-find {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: auto; border-radius: 12px;
+  font-weight: 750; font-size: 14px; color: #fff; text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--cool));
+}
+.cm-find:hover { filter: brightness(1.1); }
+
+.cm-reach { flex: none; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+.cm-reach.eye { color: #fff; border-color: var(--brand); background: rgba(255,96,48,.25); }
+.cm-reach.bino { color: #a7f3d0; border-color: rgba(52,211,153,.5); background: rgba(52,211,153,.12); }
+.cm-reach.scope { color: #bae6fd; border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.10); }
+
+/* Orbit map */
+.cm-map { max-width: 560px; margin: 0 auto; padding: 10px; border-radius: var(--radius); border: 1px solid var(--border); background: radial-gradient(circle at center, rgba(255,196,64,.08), var(--panel) 60%); }
+.cm-map svg { display: block; width: 100%; height: auto; }
+.cm-ring { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1; }
+.cm-ringlbl { fill: var(--faint); font-size: 9px; }
+.cm-sun { fill: #ffd166; filter: drop-shadow(0 0 6px rgba(255,209,102,.8)); }
+.cm-earth { fill: var(--cool); }
+.cm-path { fill: none; stroke-width: 1.6; stroke-dasharray: 4 3; opacity: .8; }
+.cm-dot { stroke: #0a0f1a; stroke-width: 1.5; }
+.cm-lbl { fill: var(--text); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: #0a0f1a; stroke-width: 3px; }
+.cm-path.c0 { stroke: #f472b6; } .cm-dot.c0 { fill: #f472b6; }
+.cm-path.c1 { stroke: #34d399; } .cm-dot.c1 { fill: #34d399; }
+.cm-path.c2 { stroke: #fbbf24; } .cm-dot.c2 { fill: #fbbf24; }
+.cm-path.c3 { stroke: #a78bfa; } .cm-dot.c3 { fill: #a78bfa; }
+
+/* Coming to the Sun */
+.cm-list { display: flex; flex-direction: column; gap: 6px; }
+.cm-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); }
+.cm-when { flex: none; width: 104px; font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.cm-name { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.cm-name b { font-weight: 650; overflow-wrap: anywhere; }
+.cm-name small, .cm-peak small { color: var(--muted); font-size: 12px; }
+.cm-peak { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+
+@media (max-width: 560px) {
+  .cm-row { flex-wrap: wrap; gap: 6px 12px; }
+  .cm-when { width: auto; }
+  .cm-name { flex-basis: 100%; order: 3; }
+  .cm-peak { flex-direction: row; align-items: center; margin-left: auto; }
+}

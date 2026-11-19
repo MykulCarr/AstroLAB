@@ -57,3 +57,6 @@
 .cal-pick-menu input { width: 18px; height: 18px; accent-color: var(--accent); }
 .cal-pick-row { display: flex; gap: 6px; padding: 6px 4px 0; border-top: 1px solid var(--border); margin-top: 4px; }
 .cal-pick-row button { flex: 1; min-height: 36px; font: inherit; font-size: 13px; font-weight: 700; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+
+/* The comet tile spans the whole row under the six (home-now.js "wide"). */
+.now-tile.wide { grid-column: 1 / -1; min-height: 0; }

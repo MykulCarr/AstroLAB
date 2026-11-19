@@ -32,6 +32,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
   Telescope    (/telescope/)   🔒           Currents      (/currents)
   Skywatch     (/skywatch)
   Fireballs    (/fireballs)
+  Comets       (/comets)
   Impacts      (/impacts)
   Library      (/library)
 ```
@@ -49,6 +50,7 @@ AstroLAB
 │   ├─ Telescope ..... mount control console (talks to a local bridge)
 │   ├─ Skywatch ...... "what did I see?" lookalikes + official UAP record
 │   ├─ Fireballs ..... CNEOS archive since 1988: map, per-year chart, log, shower peaks
+│   ├─ Comets ........ visible comets, orbit map, coming perihelions (MPC orbits)
 │   ├─ Impacts ....... meteorites, craters, airbursts + live fireballs
 │   └─ Library ....... reference hub
 │       ├─ This Month .. 30-night dark-sky planner + month's celestial calendar
@@ -85,6 +87,7 @@ Page-specific files:
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
+| Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache) |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
@@ -161,6 +164,7 @@ AstroLAB/
 │   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
 │   │   ├─ neo.js sbdb.js   # NASA/JPL proxies (Space Weather NEO map)
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
+│   │   ├─ comets.js        # Minor Planet Center comet orbits, 12 h edge cache (Comets, home tile)
 │   │   ├─ fireball-seed.js # POST: merge fireballs into R2 archive (token-gated)
 │   │   ├─ fireball-archive.js # GET: serve the R2 archive
 │   │   ├─ feed-seed.js     # POST: merge what's-new items into R2 (token-gated)
@@ -181,6 +185,7 @@ AstroLAB/
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
+│   ├─ lib/mpc-comets.js      # parse the MPC CometEls.txt fixed-column format (comets.js)
 │   ├─ lib/digest.js          # digest R2 key + validity check (digest.js + digest-seed.js)
 │   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
 │   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored

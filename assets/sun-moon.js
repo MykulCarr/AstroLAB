@@ -38,7 +38,10 @@
       + 0.057 * sin(2 * Dm - g - M) + 0.053 * sin(2 * Dm + M) + 0.046 * sin(2 * Dm - g)
       - 0.041 * sin(g - M) - 0.035 * sin(Dm) - 0.031 * sin(g + M) + 0.015 * sin(2 * Dm - 2 * F));
     const moonBet = 5.128 * sin(F) + 0.281 * sin(M + F) - 0.278 * sin(F - M);
-    return { sun: eclToRaDec(sunLam, 0, eps), moon: eclToRaDec(moonLam, moonBet, eps), elong: norm(moonLam - sunLam) };
+    // The Sun's ecliptic longitude and distance (AU) too: the Comets page needs where
+    // Earth is, which is just the opposite direction.
+    const R = 1.00014 - 0.01671 * cos(g) - 0.00014 * cos(2 * g);
+    return { sun: eclToRaDec(sunLam, 0, eps), moon: eclToRaDec(moonLam, moonBet, eps), elong: norm(moonLam - sunLam), sunEcl: [sunLam, R] };
   }
 
   const alt = (body, loc, date) => { const p = at(date)[body]; return window.SkyAstro.altitude(p[0], p[1], loc.lat, loc.lon, date); };

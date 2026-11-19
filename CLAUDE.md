@@ -46,7 +46,7 @@ Keep it that way — three rules follow from the audit.
   handed a CDN a record of every visit to `/sky` — and executable code on the
   page, so also a supply-chain risk. It is now in `assets/vendor/`. Fonts,
   icons, embeds and image CDNs are all the same trap: vendor them or proxy them.
-- **Prefer the Function as a shield.** `/api/{launches,neo,sbdb,fireball,ical,probes}`
+- **Prefer the Function as a shield.** `/api/{launches,neo,sbdb,fireball,ical,probes,comets}`
   forward **none** of the visitor's headers or IP upstream, so JPL and
   In-The-Sky see the Worker rather than the reader. That is a real privacy
   feature — don't "fix" it by passing headers through.

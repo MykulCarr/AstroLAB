@@ -8,6 +8,7 @@
     { key: "spaceweather", href: "/spaceweather", label: "Space Weather", ico: "☀️" },
     { key: "impacts",      href: "/impacts",      label: "Impacts",       ico: "☄️" },
     { key: "fireballs",    href: "/fireballs",    label: "Fireballs",     ico: "🌠" },
+    { key: "comets",       href: "/comets",       label: "Comets",        ico: "💫" },
     { key: "skywatch",     href: "/skywatch",     label: "Skywatch",      ico: "👁️" },
     { key: "missions",     href: "/missions",     label: "Missions",      ico: "🗺️" },
     { key: "launches",     href: "/launches",     label: "Launches",      ico: "🚀" },
@@ -40,7 +41,7 @@
   };
   // Two slim rows, like with like. Row 1: the night sky, seen from the ground;
   // row 2: the Sun and spaceflight.
-  const ROW1 = ["index", "sky", "observatory", "telescope", "skywatch", "fireballs", "impacts", "library"].filter(visible);
+  const ROW1 = ["index", "sky", "observatory", "telescope", "skywatch", "fireballs", "comets", "impacts", "library"].filter(visible);
   const ROW2 = ["spaceweather", "launches", "missions", "currents"];
   const navLinks =
     `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
