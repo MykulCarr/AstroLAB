@@ -307,6 +307,10 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
 - **One script per page:** page logic lives in `assets/<page>.js` as an IIFE;
   shared helpers are the exception, not the rule.
 - **Library sub-pages** share `library.css`.
+- **About sections** are one format site-wide: `<section class="page-note"><h2>About …</h2><p>…</p>…</section>`
+  at the bottom of the page, styled in `astro.css` as a full-width card with a header
+  bar and its paragraphs in columns. Open a paragraph with `<b>Lead.</b>` to give it a
+  small heading. Never restyle it per page; every page that gains an About uses this.
 - **Deep links into a page** (what the Library search links to): `/messier#m42`,
   `/missions#<id>`, `/guides#<details id>`, `/glossary?q=<term>`, `/sky?find=<name>`
   (also `?ra=&dec=&name=`, and `?t=<ISO time>` to set the chart's moment). A `#id` naming a `<details>` (or a block holding one) is

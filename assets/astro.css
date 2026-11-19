@@ -316,10 +316,23 @@ body::before {
 /* Standing prose beneath a JS-rendered page. Lives in the served HTML so the
    page still says something real before its data arrives — and to a crawler,
    which was seeing barely 30 words on pages like /glossary and /messier. */
-.page-note { max-width: 62ch; margin: 30px 0 8px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; line-height: 1.6; }
-.page-note h2 { font-size: 15px; font-weight: 700; color: var(--text); margin: 0 0 8px; }
-.page-note p { margin: 0 0 10px; }
-.page-note p:last-child { margin-bottom: 0; }
+   The site's one About format (first used on /sky): a full-width card with a
+   header bar and its paragraphs side by side — as many columns as fit at ~260px,
+   so two paragraphs make two columns and four make four, one column on a phone.
+   A paragraph that opens with <b>Lead.</b> gets the lead as its own small heading. */
+.page-note {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 26px;
+  margin: 30px 0 18px; padding: 0 20px 18px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--panel); color: var(--muted); font-size: 13px; line-height: 1.6; overflow: hidden;
+}
+.page-note h2 {
+  grid-column: 1 / -1; margin: 0 -20px 16px; padding: 12px 18px 11px; border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,.03); font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.25;
+}
+.page-note h2::before { content: "ℹ️ "; }
+.page-note p { margin: 0 0 12px; }
+.page-note p > b:first-child { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+@media (max-width: 640px) { .page-note { padding: 0 16px 14px; } .page-note h2 { margin: 0 -16px 14px; padding: 11px 16px 10px; } }
 
 .legal { margin: 18px 0; }
 .legal h2 { font-size: 18px; margin: 24px 0 6px; font-weight: 700; }
