@@ -129,6 +129,8 @@
       note.hidden = !msgs.length;
     }
 
+    if (window.SkyInfo) { SkyInfo.markUp($("#skyTargets")); SkyInfo.refresh(); }
+
     const c = await cloudsAt(date);
     $("#cloudPill").textContent = c === null ? "☁️ Clouds: —"
       : c === undefined ? "☁️ Clouds: no forecast that far"
@@ -539,8 +541,21 @@
         btn.classList.add("active");
         setTimeout(() => btn.classList.remove("active"), 1200);
         jumpToObject(t, t.label);
+        if (window.SkyInfo) SkyInfo.show(t);
       });
     })();
+
+    // Tap-to-identify + the info card (assets/sky-info.js).
+    if (window.SkyInfo) {
+      SkyInfo.init({
+        targets: SKY_TARGETS,
+        chartDate,
+        place: () => (hasLocation() ? [userLat, userLon] : [40, -98]),
+        tz: () => userTz,
+        fly: (t) => jumpToObject(t, t.label),
+      });
+      SkyInfo.markUp($("#skyTargets"));
+    }
 
     const skySearch = $("#skySearch");
     let suggestionsList = null;
@@ -575,6 +590,7 @@
           skySearch.value = selected.label.replace(/^[^\w\s]+ /, "");
           hideSuggestions();
           jumpToObject(selected.target, selected.label);
+          if (window.SkyInfo) SkyInfo.show(selected.target);
         });
       });
     }
@@ -629,7 +645,7 @@
           e.preventDefault();
           const query = skySearch.value.toLowerCase().trim();
           const match = skySearchCatalog.find(obj => obj.id === query || obj.label.toLowerCase().includes(query));
-          if (match) { jumpToObject(match.target, match.label); hideSuggestions(); }
+          if (match) { jumpToObject(match.target, match.label); hideSuggestions(); if (window.SkyInfo) SkyInfo.show(match.target); }
         }
       });
       skySearch.addEventListener("blur", () => setTimeout(hideSuggestions, 150));
@@ -712,13 +728,14 @@
     // real window resize event, so fire a synthetic one once the map has
     // actually landed in its new (much bigger, or much smaller) container.
     const expandBtn = $("#skyMapExpand");
-    const mapCol = document.querySelector(".sky-mapcol");
+    // The full view takes the whole stage — map and target picker together — edge to edge.
+    const mapCol = document.querySelector(".sky-stage");
     if (expandBtn && mapCol && window.astroExpandWire) {
       const nudge = () => {
         window.dispatchEvent(new Event("resize"));
         if (window.Celestial && typeof Celestial.redraw === "function") Celestial.redraw();
       };
-      window.astroExpandWire(expandBtn, mapCol, { onOpen: nudge, onClose: nudge });
+      window.astroExpandWire(expandBtn, mapCol, { onOpen: nudge, onClose: nudge, className: "sky-full" });
     }
 
     // Deep link from other pages (e.g. the NEO map's "Find in sky"):

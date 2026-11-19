@@ -55,6 +55,14 @@
     return Math.asin(Math.sin(la) * Math.sin(de) + Math.cos(la) * Math.cos(de) * Math.cos(ha)) / D2R;
   }
 
+  // Compass bearing (0 = north, 90 = east) of a point in the sky.
+  function azimuth(raDeg, decDeg, lat, lon, date) {
+    const ha = (gmstDeg(date) + lon - raDeg) * D2R, la = lat * D2R, de = decDeg * D2R;
+    const az = Math.atan2(-Math.cos(de) * Math.sin(ha), Math.sin(de) * Math.cos(la) - Math.cos(de) * Math.cos(ha) * Math.sin(la)) / D2R;
+    return (az + 360) % 360;
+  }
+  const compass = (az) => ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][Math.round(az / 45) % 8];
+
   const separation = (a, b) => {
     const c = Math.sin(a[1] * D2R) * Math.sin(b[1] * D2R) + Math.cos(a[1] * D2R) * Math.cos(b[1] * D2R) * Math.cos((a[0] - b[0]) * D2R);
     return Math.acos(Math.max(-1, Math.min(1, c))) / D2R;
@@ -84,5 +92,5 @@
     return { key: "dark", label: "Fully dark", emoji: "🌑" };
   }
 
-  window.SkyAstro = { tzOffsetMin, toZonedInput, fromZonedInput, altitude, separation, moonPhase, darkness };
+  window.SkyAstro = { tzOffsetMin, toZonedInput, fromZonedInput, altitude, azimuth, compass, separation, moonPhase, darkness };
 })();

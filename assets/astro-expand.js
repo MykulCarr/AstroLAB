@@ -12,7 +12,9 @@
   // doesn't need either hook since CSS sizing alone makes it bigger).
   function wireExpand(trigger, panel, opts) {
     if (!trigger || !panel) return;
-    const { onOpen, onClose } = opts || {};
+    // opts.className is added to the overlay, for a panel that wants its own
+    // sheet styling (e.g. the sky chart’s edge-to-edge full-screen view).
+    const { onOpen, onClose, className } = opts || {};
     const anchor = document.createComment("astro-expand-anchor");
     let overlay = null;
 
@@ -38,7 +40,7 @@
       if (overlay || panel.closest(".astro-expand-overlay")) return;
       panel.parentNode.insertBefore(anchor, panel);
       overlay = document.createElement("div");
-      overlay.className = "astro-expand-overlay";
+      overlay.className = `astro-expand-overlay${className ? ` ${className}` : ""}`;
       overlay.innerHTML = `<div class="astro-expand-sheet"><div class="astro-expand-head"><button type="button" class="astro-expand-close" aria-label="Close expanded view">✕</button></div><div class="astro-expand-body"></div></div>`;
       overlay.querySelector(".astro-expand-body").appendChild(panel);
       overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });

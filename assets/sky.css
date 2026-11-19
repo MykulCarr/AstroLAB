@@ -87,26 +87,32 @@
 /* ============================================================
    Map + horizon
    ============================================================ */
-.skyMapShell { position: relative; width: 100%; max-width: 720px; margin: 4px auto 0; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+/* Sized from the window height as well as width, so on a typical laptop
+   (~800px tall) the whole dome fits on screen without scrolling. */
+.skyMapShell { position: relative; width: min(100%, 720px, max(340px, calc(100vh - 170px))); margin: 4px auto 0; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
 .skyChart { width: 100%; height: 100%; display: block; }
 .skyChart canvas { display: block; margin: 0 auto; }
 /* d3-celestial overrides: hide its built-in location/date toolbar + drop the forced 720px
    min-width (we drive location/date with our own controls and size the map ourselves). */
 #celestial-form, #celestial-date { display: none !important; }
 #celestial-map { min-width: 0 !important; overflow: hidden; }
-/* Expanded view: the 720px caps above keep the map to a sane size in the page
-   — irrelevant once it's alone in the overlay, so let it fill the available
-   space instead. Setting
-   height:100% + width:auto lets the aspect-ratio derive width from height,
-   and max-width clamps it back down on a tall/narrow (mobile) overlay where
-   height would otherwise overshoot the available width. */
-.astro-expand-body .sky-mapcol, .astro-expand-body .skyMapShell { max-width: none; }
-.astro-expand-body .sky-mapcol { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 0; }
-.astro-expand-body .skyMapShell { flex: 0 1 auto; width: auto; height: 100%; max-width: 100%; margin: 0; }
-@media (max-width: 640px) {
-  .astro-expand-body .sky-mapcol { width: 100%; }
-  .astro-expand-body .skyMapShell { width: 100%; height: auto; }
-  .astro-expand-body .zoomControlBar { flex-wrap: wrap; }
+/* Full view (⛶): the whole stage — map plus target picker — edge to edge.
+   astro-expand.js adds .sky-full to its overlay. The map takes the height
+   (aspect-ratio derives its width); the picker scrolls beside it. On a phone
+   they stack and the overlay body scrolls. */
+.sky-full { padding: 0; }
+.sky-full .astro-expand-sheet { max-width: none; border-radius: 0; border: 0; }
+.sky-full .sky-stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; padding: 0 14px 14px; min-height: 0; }
+.sky-full .sky-mapcol { display: flex; flex-direction: column; align-items: center; min-height: 0; max-width: none; height: 100%; }
+.sky-full .skyMapShell { flex: 1 1 auto; width: auto; height: 100%; max-width: 100%; min-height: 0; margin: 0; }
+.sky-full .zoomControlBar { width: 100%; }
+.sky-full .sky-targets { border-top: 0; margin: 0; padding: 0; height: 100%; max-height: none; overflow-y: auto; }
+@media (max-width: 860px) {
+  .sky-full .sky-stage { grid-template-columns: 1fr; padding: 0; }
+  .sky-full .skyMapShell { width: 100%; height: auto; flex: 0 0 auto; }
+  .sky-full .sky-mapcol { height: auto; }
+  .sky-full .sky-targets { height: auto; overflow: visible; padding: 0 12px 16px; }
+  .sky-full .zoomControlBar { flex-wrap: wrap; }
 }
 /* subtle vignette so the round horizon edge reads as a dome */
 .sky-horizon-overlay {
@@ -162,6 +168,14 @@
   .sky-stage { padding: 0; }
 }
 .sky-mapcol { width: 100%; max-width: 720px; margin: 0 auto; }
+/* Wide screens: the target picker sits beside the map instead of under it,
+   scrolling within the map’s height, so choosing a target never scrolls the
+   map out of view. */
+@media (min-width: 1000px) {
+  .sky-stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+  .sky-stage > .sky-targets { border-top: 0; margin-top: 4px; padding: 0; max-height: max(380px, calc(100vh - 130px)); overflow-y: auto; }
+  .sky-stage > .sky-targets .sky-tgrid { grid-template-columns: 1fr 1fr; }
+}
 .sky-mapcol .skyMapShell { margin: 0 auto; }
 
 /* Go-to panel: one collapsible <details> per category, closed by default.
@@ -214,3 +228,30 @@
 
 /* One-line notice above the readouts: no location set, or the Sun is up (sky.js updateSkyPills). */
 .sky-notice { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; background: rgba(251,146,60,.12); color: var(--warm); border: 1px solid rgba(251,146,60,.3); }
+
+/* Phones: the title, status line and readouts wrap onto several lines, so
+   centre them rather than leaving a ragged left edge. */
+@media (max-width: 640px) {
+  .sky-title { width: 100%; text-align: center; }
+  .sky-status { justify-content: center; }
+  .sky-notice { text-align: center; }
+}
+
+/* "What is that?" card (assets/sky-info.js): floats over the bottom of the
+   chart so opening it never shifts the layout; scrolls if it runs long. */
+.sky-info { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6; max-height: 55%; overflow-y: auto; padding: 12px 14px; border-radius: 12px; background: rgba(10,15,26,.94); border: 1px solid var(--border-2); box-shadow: 0 8px 28px rgba(0,0,0,.55); font-size: 13px; line-height: 1.5; }
+.sky-info h3 { margin: 0 28px 2px 0; font-size: 16px; }
+.sky-info-type { margin: 0; color: var(--muted); font-size: 12px; }
+.sky-info-where { margin: 8px 0 0; }
+.sky-info-where span { color: var(--muted); font-size: 12px; }
+.sky-info-where .is-up { color: var(--good); }
+.sky-info-where .is-down { color: var(--warm); }
+.sky-info-note { margin: 8px 0 0; }
+.sky-info-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+.sky-info-actions a { color: var(--cool); font-size: 12.5px; }
+.sky-info-fly { min-height: 36px; }
+.sky-info-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+@media (min-width: 700px) { .sky-info { right: auto; width: 340px; } }
+/* Target buttons for objects below the horizon at the chart's moment. */
+.sky-tbtn.is-down { opacity: .5; }
+.sky-tbtn.is-down:hover { opacity: .85; }
