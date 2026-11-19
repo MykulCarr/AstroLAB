@@ -698,3 +698,39 @@
   .sky-full .sky-mapcol > .skySearchRow { align-self: start; margin: 0; }
   .sky-full .skyMapShell { width: min(var(--full-map, calc(100vh - 140px)), calc(100vw - 690px)); height: auto; align-self: start; }
 }
+
+/* ============================================================
+   Full view: big map. One grid for the whole overlay, with the map
+   column's pieces placed individually (.sky-mapcol is display: contents):
+
+     [ controls | search ............ |   | Jump to   ]
+     [ controls | MAP                 | Z | Tonight   ]
+     [ controls | hover strip ........|   |           ]
+
+   The map is as large as the screen allows (--map): its height less the
+   close bar, search and hover strip, or its width less the side columns.
+   Tonight runs to the map's bottom; the zoom bar is half the map's height.
+   ============================================================ */
+.sky-hover { display: none; }
+@media (min-width: 1200px) {
+  .sky-full .sky-stage {
+    --map: min(calc(100vh - 210px), calc(100vw - 740px));
+    grid-template-columns: 260px var(--map) 52px 280px;
+    grid-template-rows: auto var(--map) auto;
+    column-gap: 22px; row-gap: 12px;
+    justify-content: center; align-content: start; align-items: start;
+    padding: 0 20px 20px; height: auto;
+  }
+  .sky-full .sky-stage > .sky-controls { grid-column: 1; grid-row: 1 / span 3; align-self: start; overflow: visible; }
+  .sky-full .sky-stage > .sky-mapcol { display: contents; }
+  .sky-full .sky-mapcol > .skySearchRow { grid-column: 2 / span 2; grid-row: 1; margin: 0; align-self: end; }
+  .sky-full .skyMapShell { grid-column: 2; grid-row: 2; width: var(--map); height: var(--map); max-width: none; aspect-ratio: auto; margin: 0; padding: 10px; }
+  .sky-full .zoomControlBar { grid-column: 3; grid-row: 2; align-self: center; height: calc(var(--map) / 2); width: 52px; contain: size; }
+  .sky-full .sky-hover {
+    display: block; grid-column: 2 / span 2; grid-row: 3; margin: 0;
+    min-height: 40px; padding: 10px 16px; border-radius: 14px;
+    border: 1px solid var(--border); background: linear-gradient(90deg, rgba(139,92,246,.14), rgba(56,189,248,.06));
+    font-size: 13px; line-height: 1.45; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sky-full .sky-stage > .sky-side { grid-column: 4; grid-row: 1 / span 2; align-self: stretch; height: auto; display: flex; flex-direction: column; gap: 12px; overflow: hidden; contain: size; }
+}

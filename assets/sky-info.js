@@ -167,6 +167,7 @@
   function init(o) {
     opts = o;
     if (window.SkyCatalog) SkyCatalog.load().then((d) => { stars = d.stars; });
+    loadInfo();
     const map = document.getElementById("celestial-map");
     const shell = map && map.closest(".skyMapShell");
     if (!shell) return;
@@ -184,6 +185,41 @@
       const t = nearestTo(e.clientX, e.clientY);
       if (t) show(t);
     });
+
+    // Mouse-over readout (#skyHover, shown in the full view): what's under the
+    // pointer, one frame at a time so a fast sweep doesn't queue up work.
+    const strip = document.getElementById("skyHover");
+    const HINT = "Point at a star or object to identify it · click for full details";
+    if (strip) {
+      strip.textContent = HINT;
+      let queued = null;
+      map.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || !strip.offsetParent || e.buttons) return;
+        if (queued) { queued = [e.clientX, e.clientY]; return; }
+        queued = [e.clientX, e.clientY];
+        requestAnimationFrame(() => {
+          const [x, y] = queued; queued = null;
+          strip.textContent = describe(nearestTo(x, y)) || HINT;
+        });
+      });
+      map.addEventListener("pointerleave", () => { strip.textContent = HINT; });
+    }
+  }
+
+  // One line for the hover strip: name — type · constellation · brightness · where now.
+  function describe(t) {
+    if (!t) return "";
+    const db = info || { objects: {}, messier: new Map() };
+    const n = messierNo(t), m = n && db.messier.get(n), ob = db.objects[nameOf(t)] || {};
+    const mag = m?.mag ?? ob.mag ?? t.mag;
+    const bits = [m?.type || ob.type || t.type || t.cat, m?.con || ob.con || t.con, mag != null ? `magnitude ${Number(mag).toFixed(1)}` : ""];
+    const pos = radec(t, opts.chartDate());
+    if (pos) {
+      const [la, lo] = opts.place(), d = opts.chartDate();
+      const alt = SkyAstro.altitude(pos[0], pos[1], la, lo, d);
+      bits.push(alt > 0 ? `${Math.round(alt)}° up, ${SkyAstro.compass(SkyAstro.azimuth(pos[0], pos[1], la, lo, d))}` : "below the horizon");
+    }
+    return `${t.label} — ${bits.filter(Boolean).join(" · ")} · click for details`;
   }
 
   window.SkyInfo = { init, show, refresh, markUp, where: (t) => (opts ? where(t) : "") };

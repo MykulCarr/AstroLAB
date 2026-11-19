@@ -717,32 +717,9 @@
         if (window.Celestial && typeof Celestial.redraw === "function") Celestial.redraw();
       };
       // Closing the full view pauses any running time-lapse.
-      // In the full view the map and Tonight end level with the left column:
-      // measure that column and hand its height to CSS (--full-h, --full-map).
-      // A ResizeObserver keeps them in step if the column changes height.
-      let fullRO = null;
-      // The map spans from the top of the first card (Where & when) to the
-      // bottom of the last (Observing tools); the search box sits above it,
-      // level with the title. --full-h is the whole column, for Tonight.
-      const fitFull = () => {
-        const ctl = mapCol.querySelector(".sky-controls");
-        const cards = ctl ? [...ctl.querySelectorAll(":scope > .sky-block")].filter((el) => el.offsetHeight) : [];
-        if (!cards.length) return;
-        const col = ctl.getBoundingClientRect(), first = cards[0].getBoundingClientRect(), last = cards[cards.length - 1].getBoundingClientRect();
-        mapCol.style.setProperty("--full-h", `${Math.round(col.height)}px`);
-        mapCol.style.setProperty("--full-top", `${Math.round(first.top - col.top)}px`);
-        mapCol.style.setProperty("--full-map", `${Math.round(last.bottom - first.top)}px`);
-      };
-      const onOpen = () => {
-        fitFull(); nudge();
-        if (window.ResizeObserver) { fullRO = new ResizeObserver(() => { fitFull(); nudge(); }); fullRO.observe(mapCol.querySelector(".sky-controls")); }
-      };
-      const onClose = () => {
-        if (fullRO) { fullRO.disconnect(); fullRO = null; }
-        mapCol.style.removeProperty("--full-h"); mapCol.style.removeProperty("--full-top"); mapCol.style.removeProperty("--full-map");
-        nudge();
-        if (window.SkyTools) SkyTools.stop();
-      };
+      // The full view is laid out entirely in CSS (sky.css, "Full view: big map").
+      const onOpen = () => nudge();
+      const onClose = () => { nudge(); if (window.SkyTools) SkyTools.stop(); };
       window.astroExpandWire(expandBtn, mapCol, { onOpen, onClose, className: "sky-full" });
     }
 
