@@ -480,3 +480,46 @@
   .sky-block { padding: 10px; gap: 8px; }
   .sky-title h2 { font-size: 18px; }
 }
+
+/* ============================================================
+   Compact pass: everything must fit inside the map's height on desktop.
+   ============================================================ */
+.astrolab-sky-card { --sky-h: 38px; }
+/* Nothing inside a block may push past its edge (the hour slider did). */
+.sky-block > *, .sky-timeslider-track { min-width: 0; }
+.sky-timeslider { align-items: flex-start; }
+.sky-timeslider-label { padding-top: 1px; }
+
+/* Readouts: slim rows. */
+.sky-status { gap: 4px; }
+.sky-status-pill { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+
+/* Dropdown captions are for screen readers only — the dropdowns say what they are. */
+.sky-sel > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sky-sel::after { bottom: 15px; }
+.sky-sel select { font-size: 13px; padding-top: 0; padding-bottom: 0; }
+.sky-jump-row { gap: 6px; }
+.sky-jd { margin-top: 8px; padding: 8px 10px; }
+
+/* Tonight: slim rows with a hairline between them instead of a box each. */
+.sky-tonight ul { gap: 0; }
+.sky-tonight li { border-bottom: 1px solid rgba(255,255,255,.06); }
+.sky-tonight li:last-child { border-bottom: 0; }
+.sky-tn-item { min-height: 0; padding: 5px 6px; gap: 0; border: 0; border-radius: 6px; background: transparent; font-size: 12.5px; line-height: 1.35; }
+.sky-tn-item:hover { background: rgba(139,92,246,.14); }
+.sky-tn-item small, .sky-tn-plain small { font-size: 11px; }
+.sky-tn-plain { padding: 5px 6px; font-size: 12.5px; }
+.sky-tonight h4 { margin: 8px 0 2px; }
+
+/* Blocks in the side positions keep their card padding (an older rule zeroed it). */
+.astrolab-sky-card .sky-side > .sky-targets,
+.astrolab-sky-card .sky-side > .sky-tonight { padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; margin: 0; background: rgba(255,255,255,.025); }
+
+@media (min-width: 1200px) {
+  /* Jump to takes whatever height is left under the controls and scrolls inside
+     it — it no longer forces the section taller than the map. */
+  .astrolab-sky-card .sky-stage { grid-template-rows: auto minmax(0, 1fr); }
+  .astrolab-sky-card .sky-stage > .sky-controls { gap: 12px; }
+  .sky-block { padding: 12px; gap: 10px; }
+  .sky-title h2 { font-size: 22px; }
+}
