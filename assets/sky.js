@@ -130,6 +130,7 @@
     }
 
     if (window.SkyInfo) { SkyInfo.markUp($("#skyTargets")); SkyInfo.refresh(); }
+    if (window.SkyJump) SkyJump.refresh();
     renderTonight();
 
     const c = await cloudsAt(date);
@@ -500,6 +501,7 @@
       mount: $("#skyTargets"), targets: SKY_TARGETS,
       fly: (t) => jumpToObject(t, t.label),
       show: (t) => window.SkyInfo && SkyInfo.show(t),
+      where: (t) => (window.SkyInfo ? SkyInfo.where(t) : ""),
     });
 
     // Tap-to-identify + the info card (assets/sky-info.js).

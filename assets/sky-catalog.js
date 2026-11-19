@@ -36,8 +36,10 @@
       const p = f.properties || {}, d = p.display || f.geometry.coordinates;
       seen[f.id] = (seen[f.id] || 0) + 1;
       // Serpens comes in two separate halves, listed twice.
-      const label = f.id === "Ser" ? `Serpens ${seen[f.id] === 1 ? "Caput (head)" : "Cauda (tail)"}` : (p.en || p.name || f.id);
-      const c = { id: f.id, label, gen: p.gen || p.name || f.id, lon: d[0], lat: d[1], size: d[2] || 30, cat: "Constellations", type: "Constellation", stars: [] };
+      // Latin name as the label (what charts and guides use), English meaning alongside.
+      const label = f.id === "Ser" ? `Serpens ${seen[f.id] === 1 ? "Caput" : "Cauda"}` : (p.name || p.en || f.id);
+      const en = f.id === "Ser" ? `the Serpent (${seen[f.id] === 1 ? "head" : "tail"})` : (p.en && p.en !== p.name ? `the ${p.en}` : "");
+      const c = { id: f.id, label, en, gen: p.gen || p.name || f.id, lon: d[0], lat: d[1], size: d[2] || 30, cat: "Constellations", type: "Constellation", stars: [] };
       c.zoomFactor = fitZoom(c.size);
       if (!consById.has(f.id)) consById.set(f.id, c);
       return c;

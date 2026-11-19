@@ -186,5 +186,5 @@
     });
   }
 
-  window.SkyInfo = { init, show, refresh, markUp };
+  window.SkyInfo = { init, show, refresh, markUp, where: (t) => (opts ? where(t) : "") };
 })();

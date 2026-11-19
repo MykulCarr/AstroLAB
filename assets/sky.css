@@ -89,7 +89,7 @@
    ============================================================ */
 /* Sized from the window height as well as width, so on a typical laptop
    (~800px tall) the whole dome fits on screen without scrolling. */
-.skyMapShell { position: relative; width: min(100%, 720px, max(340px, calc(100vh - 170px))); margin: 4px auto 0; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+.skyMapShell { position: relative; width: min(100%, 680px, max(320px, calc(100vh - 380px))); margin: 4px auto 0; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
 .skyChart { width: 100%; height: 100%; display: block; }
 .skyChart canvas { display: block; margin: 0 auto; }
 /* d3-celestial overrides: hide its built-in location/date toolbar + drop the forced 720px
@@ -175,10 +175,10 @@
 @media (min-width: 1000px) {
   /* Map and side column sit together as one centred group; the map column is
      sized like the map so the pair, not the map alone, is what gets centred. */
-  .sky-stage { display: grid; grid-template-columns: auto 300px; justify-content: center; gap: 16px; align-items: start; }
-  .sky-stage > .sky-mapcol { width: min(720px, max(340px, calc(100vh - 170px)), calc(100vw - 420px)); margin: 0; }
+  .sky-stage { display: grid; grid-template-columns: auto 320px; justify-content: center; gap: 22px; align-items: stretch; }
+  .sky-stage > .sky-mapcol { width: min(680px, max(320px, calc(100vh - 380px)), calc(100vw - 460px)); margin: 0; }
   .sky-stage > .sky-mapcol .skyMapShell { width: 100%; }
-  .sky-stage > .sky-side { margin-top: 4px; max-height: max(380px, calc(100vh - 130px)); overflow-y: auto; }
+  .sky-stage > .sky-side { contain: size; overflow-y: auto; padding-right: 6px; }
   .sky-stage > .sky-side .sky-targets { border-top: 0; margin-top: 0; padding: 0; }
   .sky-stage > .sky-side .sky-tgrid { grid-template-columns: 1fr 1fr; }
 }
@@ -306,20 +306,34 @@
   .sky-full .astro-expand-body { overflow: hidden; }
 }
 
-/* "Jump to" (assets/sky-jump.js): chips, then the open category's list. */
-.sky-targets { border-top: 1px solid var(--border); }
-.sky-side .sky-targets { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
-.sky-jump-cats { display: flex; flex-wrap: wrap; gap: 6px; }
-.sky-chip { font: inherit; font-size: 12px; font-weight: 600; padding: 6px 11px; min-height: 34px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; }
-.sky-chip:hover { border-color: var(--border-2); }
-.sky-chip.is-on { background: rgba(139,92,246,.28); border-color: var(--accent-2); color: #fff; }
-.sky-jump-list { margin-top: 10px; max-height: 300px; overflow-y: auto; }
-.sky-jump-list .sky-tgrid { padding: 0; }
-.sky-cons { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.sky-con-row { display: flex; gap: 4px; }
-.sky-con-go { flex: 1; text-align: left; font: inherit; font-size: 12.5px; padding: 7px 10px; min-height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; }
-.sky-con-go:hover, .sky-con-more:hover { border-color: var(--border-2); background: rgba(139,92,246,.14); }
-.sky-con-more { font: inherit; font-size: 11px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap; }
-.sky-con-stars { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px 0 6px 12px; }
-.sky-star { display: flex; justify-content: space-between; gap: 6px; }
-.sky-star small { color: var(--muted); font-size: 10.5px; }
+
+/* "Jump to" (assets/sky-jump.js): Type + Object dropdowns, then a detail panel.
+   The arrow is drawn by .sky-sel::after (plain CSS, no image to allow in CSP). */
+.sky-jump-row { display: grid; gap: 8px; }
+.sky-sel { position: relative; display: grid; gap: 4px; }
+.sky-sel > span { font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+.sky-sel::after { content: ""; position: absolute; right: 15px; bottom: 17px; width: 8px; height: 8px; border-right: 2px solid #c4b5fd; border-bottom: 2px solid #c4b5fd; transform: rotate(45deg); pointer-events: none; }
+.sky-sel select {
+  -webkit-appearance: none; appearance: none; width: 100%; min-height: 42px; padding: 9px 38px 9px 12px;
+  font: inherit; font-size: 13.5px; color: var(--text); cursor: pointer;
+  background: linear-gradient(180deg, rgba(139,92,246,.18), rgba(56,189,248,.06)), var(--panel-2);
+  border: 1px solid var(--border-2); border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.sky-sel select:hover { border-color: var(--accent-2); }
+.sky-sel select:focus { outline: none; border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(139,92,246,.3); }
+.sky-sel select:disabled { opacity: .5; cursor: default; }
+.sky-sel option { background: #0f1422; color: var(--text); }
+.sky-jd { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.03); }
+.sky-jd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.sky-jd-head b { font-size: 15px; }
+.sky-jd-head span { color: var(--muted); font-size: 12.5px; }
+.sky-jd .sky-info-where { margin: 6px 0 0; font-size: 12.5px; }
+.sky-jd-sub { margin: 10px 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--accent-2); }
+.sky-jd-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.sky-jd-chip { display: inline-flex; align-items: baseline; gap: 5px; font: inherit; font-size: 12px; padding: 6px 10px; min-height: 32px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; }
+.sky-jd-chip:hover { border-color: var(--accent-2); background: rgba(139,92,246,.18); }
+.sky-jd-chip small { font-size: 10px; color: var(--muted); }
+.sky-side .sky-targets { border-top: 0; padding: 0 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--border); }
+/* Breathing room: the dome no longer runs to the frame's edge. */
+.skyMapShell { padding: 14px; box-sizing: border-box; }
