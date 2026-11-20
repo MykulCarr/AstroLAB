@@ -107,3 +107,12 @@
 @media (max-width: 700px) {
   .cur-detail { grid-template-columns: 1fr; }
 }
+
+/* Cards open a pop-up now (currents.js openStudy): even heights, tappable look. */
+.cur-card { cursor: pointer; transition: transform .15s, border-color .15s, background .15s; }
+.cur-card:hover, .cur-card:focus-visible { transform: translateY(-2px); border-color: var(--border-2); background: var(--panel-2); }
+.cur-card .cur-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cur-card .cur-foot { margin-top: auto; padding-top: 12px; }
+.cur-has-story { font-size: 11.5px; font-weight: 700; color: var(--warm); white-space: nowrap; }
+.am-body .cur-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 4px; }
+.am-body .cur-detail { margin-top: 14px; }

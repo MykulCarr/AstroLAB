@@ -163,9 +163,8 @@
   let activeCat = "all";
   let query = "";
   let sortBy = "theme";
-  // Expanded views (assets/currents-detail.js): which programs have one, and which are open.
+  // Stories and numbers for the big programs (assets/currents-detail.js), shown in the pop-up.
   let DETAIL = {};
-  const open = new Set();
 
   const statsHost = $("#curStats");
   const chipsHost = $("#curFilter");
@@ -216,11 +215,12 @@
     return list.slice().sort(by[sortBy] || by.theme);
   }
 
+  // Each card opens its pop-up (astro-modal.js); its "Official site" link still just goes there.
   function card(s) {
     const tags = s.tags.map((t) => `<span class="cur-tag">${esc(t)}</span>`).join("");
-    const d = DETAIL[s.name], isOpen = d && open.has(s.name);
+    const d = DETAIL[s.name];
     return `
-      <article class="card cur-card${isOpen ? " is-open" : ""}" data-cat="${s.cat}" data-name="${esc(s.name)}">
+      <article class="card cur-card" data-cat="${s.cat}" data-name="${esc(s.name)}" role="button" tabindex="0" aria-label="More about ${esc(s.name)}">
         <div class="cur-card-head">
           <h3>${esc(s.name)}</h3>
           <span class="pill status-${s.status}">${esc(STATUS_LABEL[s.status])}</span>
@@ -231,12 +231,24 @@
         <p class="cur-desc">${esc(s.desc)}</p>
         <div class="cur-foot">
           <div class="cur-tags">${tags}</div>
-          ${d ? `<button type="button" class="cur-more" aria-expanded="${isOpen}">${isOpen ? "Less ▴" : "More ▾"}</button>` : ""}
+          ${d ? `<span class="cur-has-story">📖 Story &amp; numbers</span>` : ""}
           <a class="cur-link" href="${esc(s.url)}" target="_blank" rel="noopener">Official site ↗</a>
         </div>
-        ${isOpen ? CurrentsDetail.html(d) : ""}
-        ${Provenance.line(s.checked, "cur-checked")}
       </article>`;
+  }
+
+  function openStudy(s) {
+    const d = DETAIL[s.name];
+    AstroModal.open({
+      icon: "🔭", title: s.name, wide: Boolean(d),
+      sub: `${STATUS_LABEL[s.status]} · ${CAT_LABEL[s.cat]}`,
+      facts: [["Run by", s.host], ["Where", s.loc], ["Theme", CAT_LABEL[s.cat]], ["Status", STATUS_LABEL[s.status]]],
+      body: `<p>${esc(s.desc)}</p>
+        <div class="cur-tags">${s.tags.map((t) => `<span class="cur-tag">${esc(t)}</span>`).join("")}</div>
+        ${d ? CurrentsDetail.html(d) : ""}
+        ${Provenance.line(s.checked, "cur-checked")}`,
+      actions: [{ label: "Official site", href: s.url, external: true, primary: true }],
+    });
   }
 
   function renderGrid() {
@@ -249,15 +261,13 @@
 
   searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); renderGrid(); });
   sortEl.addEventListener("change", () => { sortBy = sortEl.value; renderGrid(); });
-  // Open/close redraws only that card; an opened card spans the full grid row (CSS).
-  gridHost.addEventListener("click", (e) => {
-    const btn = e.target.closest(".cur-more");
-    if (!btn) return;
-    const el = btn.closest(".cur-card"), name = el.dataset.name;
-    if (open.has(name)) open.delete(name); else open.add(name);
-    el.outerHTML = card(STUDIES.find((x) => x.name === name));
-    gridHost.querySelector(`.cur-card[data-name="${CSS.escape(name)}"] .cur-more`)?.focus();
-  });
+  const openFrom = (e) => {
+    if (e.target.closest("a")) return;   // the Official site link
+    const el = e.target.closest(".cur-card");
+    if (el) openStudy(STUDIES.find((x) => x.name === el.dataset.name));
+  };
+  gridHost.addEventListener("click", openFrom);
+  gridHost.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cur-card")) { e.preventDefault(); openFrom(e); } });
 
   renderStats();
   renderChips();
