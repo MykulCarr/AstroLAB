@@ -35,6 +35,7 @@ const PAGES = [
   ["missions.html", "/missions", "0.8", "weekly"],
   ["launches.html", "/launches", "0.9", "daily"],
   ["currents.html", "/currents", "0.6", "weekly"],
+  ["deepsky.html", "/deepsky", "0.7", "monthly"],
   ["sky.html", "/sky", "0.8", "weekly"],
   ["library.html", "/library", "0.7", "monthly"],
   ["thismonth.html", "/thismonth", "0.8", "weekly"],

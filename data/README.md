@@ -110,3 +110,29 @@ Recommended sources for event data:
 - Add events for the next 3-6 months
 - Keep descriptions concise (max 200 characters)
 - Verify visibility information for user's region
+
+## glossary.json
+
+`{ terms: [{ t, c, d, official? }] }` — term, category (Optics, Imaging, Mounts,
+Observing, Sky, Space weather), plain-language definition, and optionally
+`official: { label, url }`: one authoritative page on the term (NOAA, NASA,
+Celestron, BBC Sky at Night…), shown in the hover hint and the term's pop-up.
+Links were researched and each confirmed to load with a matching title on
+2026-11-20. How a term is written in running text, or that it must never
+auto-link, lives in `ALIASES` in `assets/glossary-link.js`.
+
+## deepsky.json
+
+`{ topics: [...] }`, one per card on /deepsky (`/deepsky#<id>` opens one):
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `name`, `emoji`, `headline` | card |
+| `whatItIs` | plain-language explanation; blank lines separate paragraphs |
+| `history[]` | `{ date, heading, body }`, oldest first — free-text dates |
+| `now[]` | `{ program, what, currentsName }` — `currentsName` must equal a `name` in `assets/currents.js` (it links `/currents#<name>`), or `null` |
+| `examples[]` | `{ name, what, ra, dec, see }` — J2000 degrees (null when there is no point position); `see` starts with *naked eye*, *binoculars*, *small telescope*, *large telescope* or *not visible…*, which picks the badge |
+| `numbers[]` | `{ label, value }` |
+| `sources[]` | `{ title, url }` |
+| `unconfirmed[]` | claims searched for and not confirmed — shown as "Not yet confirmed", never stated as fact |
+| `checked` | provenance, as for missions |

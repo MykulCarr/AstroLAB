@@ -272,5 +272,11 @@
   renderStats();
   renderChips();
   renderGrid();
-  CurrentsDetail.load().then((d) => { DETAIL = d; renderGrid(); });
+  // /currents#<program name> (Deep Sky, the Library) opens that program, once its story has loaded.
+  const fromHash = () => {
+    const s = STUDIES.find((x) => x.name === decodeURIComponent(location.hash.slice(1)));
+    if (s) openStudy(s);
+  };
+  addEventListener("hashchange", fromHash);
+  CurrentsDetail.load().then((d) => { DETAIL = d; renderGrid(); fromHash(); });
 })();

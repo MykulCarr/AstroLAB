@@ -42,9 +42,13 @@
     { key: "lookalikes", ico: "👁️", title: "What did I see?", page: "/skywatch", pageName: "Skywatch",
       load: async () => ((await get("/data/uap.json"))?.lookalikes || []).map((l) => ({
         name: l.name, sub: `lasts ${l.time}`, text: l.look, href: "/skywatch" })) },
+    { key: "deepsky", ico: "🌀", title: "Deep sky topics", page: "/deepsky", pageName: "Deep Sky",
+      load: async () => ((await get("/data/deepsky.json"))?.topics || []).flatMap((t) => [
+        { name: t.name, sub: "Deep Sky topic", text: `${t.headline} ${t.whatItIs}`, href: `/deepsky#${enc(t.id)}` },
+        ...t.examples.map((e) => ({ name: e.name, sub: `Example · ${t.name}`, text: e.what, href: `/deepsky#${enc(t.id)}` }))]) },
     { key: "currents", ico: "🌊", title: "Observatories & surveys", page: "/currents", pageName: "Currents",
       load: async () => Object.keys((await get("/data/currents-detail.json")) || {}).filter((k) => !k.startsWith("_")).map((name) => ({
-        name, sub: "Detail view on Currents", text: "", href: "/currents" })) },
+        name, sub: "Detail view on Currents", text: "", href: `/currents#${enc(name)}` })) },
     { key: "tools", ico: "🧰", title: "Tools", page: "/sky", pageName: "The Sky",
       load: async () => [
         { name: "Sky chart", sub: "Interactive map of tonight's sky", text: "star map planisphere", href: "/sky" },

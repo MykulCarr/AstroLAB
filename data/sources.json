@@ -162,6 +162,16 @@
       "reviewed": "2026-11-20"
     },
     {
+      "name": "Deep Sky",
+      "href": "/deepsky",
+      "source": "NASA, ESA, ESO, the observatories and papers (per topic)",
+      "url": "https://science.nasa.gov/universe/",
+      "how": "Each topic researched from official sources, then independently fact-checked; unconfirmed claims are listed on the topic, not stated.",
+      "every": "on each curation pass",
+      "live": "curated",
+      "reviewed": "2026-11-20"
+    },
+    {
       "name": "Impacts",
       "href": "/impacts",
       "source": "ESA NEO Coordination Centre, Meteoritical Society, published studies",

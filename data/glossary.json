@@ -3,252 +3,452 @@
     {
       "t": "Aperture",
       "c": "Optics",
-      "d": "The diameter of a telescope's main lens or mirror — the single biggest factor in how much light it gathers and how much detail it can resolve. A Celestron NexStar 8SE, the scope used throughout these guides, has an 8-inch (203 mm) aperture."
+      "d": "The diameter of a telescope's main lens or mirror — the single biggest factor in how much light it gathers and how much detail it can resolve. A Celestron NexStar 8SE, the scope used throughout these guides, has an 8-inch (203 mm) aperture.",
+      "official": {
+        "label": "Celestron: Benefits of a Bigger Aperture",
+        "url": "https://www.celestron.com/blogs/knowledgebase/benefits-of-a-bigger-aperture"
+      }
     },
     {
       "t": "Focal length",
       "c": "Optics",
-      "d": "The distance light travels inside the optics before coming to focus. The 8SE is 2032 mm. Longer focal length = more magnification with a given eyepiece, and a narrower field of view."
+      "d": "The distance light travels inside the optics before coming to focus. The 8SE is 2032 mm. Longer focal length = more magnification with a given eyepiece, and a narrower field of view.",
+      "official": {
+        "label": "Sky-Watcher: Understanding telescope specifications",
+        "url": "https://www.skywatcher.com/post/product/understanding-telescope-specifications/"
+      }
     },
     {
       "t": "Focal ratio (f/number)",
       "c": "Optics",
-      "d": "Focal length divided by aperture (the 8SE is f/10). 'Fast' (low f/number) scopes give brighter, wider views good for deep-sky; 'slow' (high f/number) scopes give high magnification good for planets."
+      "d": "Focal length divided by aperture (the 8SE is f/10). 'Fast' (low f/number) scopes give brighter, wider views good for deep-sky; 'slow' (high f/number) scopes give high magnification good for planets.",
+      "official": {
+        "label": "Celestron: F-numbers and f-stops explained",
+        "url": "https://www.celestron.com/blogs/knowledgebase/f-numbers-and-f-stops-explained-mastering-focal-ratios-for-better-astronomy-and-astrophotography"
+      }
     },
     {
       "t": "Magnification",
       "c": "Optics",
-      "d": "Telescope focal length ÷ eyepiece focal length. A 25 mm eyepiece on the 8SE gives 2032 ÷ 25 ≈ 81×. Useful magnification tops out around 2× aperture in mm (~400× on the 8SE) and is limited by the atmosphere."
+      "d": "Telescope focal length ÷ eyepiece focal length. A 25 mm eyepiece on the 8SE gives 2032 ÷ 25 ≈ 81×. Useful magnification tops out around 2× aperture in mm (~400× on the 8SE) and is limited by the atmosphere.",
+      "official": {
+        "label": "Celestron: What is magnification/power?",
+        "url": "https://www.celestron.com/blogs/knowledgebase/what-is-magnification-power-as-it-pertains-to-telescopes"
+      }
     },
     {
       "t": "Barlow lens",
       "c": "Optics",
-      "d": "A lens that multiplies focal length (e.g. 2× or 2.5×), increasing magnification and image scale. Essential for planetary imaging with the NexImage 20 to reach a high effective f-ratio (~f/20–f/25)."
+      "d": "A lens that multiplies focal length (e.g. 2× or 2.5×), increasing magnification and image scale. Essential for planetary imaging with the NexImage 20 to reach a high effective f-ratio (~f/20–f/25).",
+      "official": {
+        "label": "Celestron: All About Barlow Lenses",
+        "url": "https://www.celestron.com/blogs/knowledgebase/all-about-barlow-lenses"
+      }
     },
     {
       "t": "Eyepiece",
       "c": "Optics",
-      "d": "The removable lens you look through. Its focal length (in mm) sets the magnification; shorter = more power, narrower view."
+      "d": "The removable lens you look through. Its focal length (in mm) sets the magnification; shorter = more power, narrower view.",
+      "official": {
+        "label": "BBC Sky at Night: Eyepieces, the basics",
+        "url": "https://www.skyatnightmagazine.com/advice/skills/eyepieces-the-basics"
+      }
     },
     {
       "t": "Exit pupil",
       "c": "Optics",
-      "d": "The width of the light beam leaving the eyepiece (aperture ÷ magnification, in mm). Keep it under ~7 mm so light isn't wasted; very small exit pupils dim the image and reveal floaters."
+      "d": "The width of the light beam leaving the eyepiece (aperture ÷ magnification, in mm). Keep it under ~7 mm so light isn't wasted; very small exit pupils dim the image and reveal floaters.",
+      "official": {
+        "label": "Sky-Watcher: Exit Pupil",
+        "url": "https://www.skywatcher.com/post/resource/exit-pupil/"
+      }
     },
     {
       "t": "True field of view",
       "c": "Optics",
-      "d": "How much sky you actually see, in degrees. Roughly the eyepiece's apparent field ÷ magnification. Low power = wide field (good for star clusters and the Moon)."
+      "d": "How much sky you actually see, in degrees. Roughly the eyepiece's apparent field ÷ magnification. Low power = wide field (good for star clusters and the Moon).",
+      "official": {
+        "label": "BBC Sky at Night: What is an eyepiece's field of view?",
+        "url": "https://www.skyatnightmagazine.com/advice/what-is-telescope-eyepiece-field-of-view"
+      }
     },
     {
       "t": "Magnitude",
       "c": "Sky",
-      "d": "A logarithmic brightness scale where smaller (and negative) numbers are brighter. Each step of 1 is ~2.5× in brightness. The faintest naked-eye stars are about mag 6 under dark skies."
+      "d": "A logarithmic brightness scale where smaller (and negative) numbers are brighter. Each step of 1 is ~2.5× in brightness. The faintest naked-eye stars are about mag 6 under dark skies.",
+      "official": {
+        "label": "BBC Sky at Night: Guide to stellar magnitude",
+        "url": "https://www.skyatnightmagazine.com/space-science/stellar-magnitudes-how-measure-star-brightness"
+      }
     },
     {
       "t": "Limiting magnitude",
       "c": "Sky",
-      "d": "The faintest object you can detect with a given setup and sky. Depends on aperture, magnification, your eyes, and especially light pollution."
+      "d": "The faintest object you can detect with a given setup and sky. Depends on aperture, magnification, your eyes, and especially light pollution.",
+      "official": {
+        "label": "NASA Night Sky Network: Check your sky quality with Orion",
+        "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/check-your-sky-quality-with-orion/"
+      }
     },
     {
       "t": "Surface brightness",
       "c": "Sky",
-      "d": "How bright an extended object (galaxy, nebula) appears spread over its area. A galaxy can have a 'bright' total magnitude yet be hard to see because that light is smeared across a large patch."
+      "d": "How bright an extended object (galaxy, nebula) appears spread over its area. A galaxy can have a 'bright' total magnitude yet be hard to see because that light is smeared across a large patch.",
+      "official": {
+        "label": "Astronomy magazine: Surface brightness",
+        "url": "https://www.astronomy.com/observing/surface-brightness/"
+      }
     },
     {
       "t": "Seeing",
       "c": "Observing",
-      "d": "The steadiness of the atmosphere. Bad seeing makes stars boil and planets shimmer. It's the limiting factor for planetary detail and high magnification, and is rated on scales like Pickering (1–10) or Antoniadi (I–V)."
+      "d": "The steadiness of the atmosphere. Bad seeing makes stars boil and planets shimmer. It's the limiting factor for planetary detail and high magnification, and is rated on scales like Pickering (1–10) or Antoniadi (I–V).",
+      "official": {
+        "label": "Clear Sky Chart: Seeing forecast categories",
+        "url": "https://www.cleardarksky.com/csk/faq/seeing_catagories.html"
+      }
     },
     {
       "t": "Transparency",
       "c": "Observing",
-      "d": "How clear and haze-free the air is. Good transparency matters most for faint deep-sky objects. Note: nights with great transparency often have poor seeing, and vice-versa."
+      "d": "How clear and haze-free the air is. Good transparency matters most for faint deep-sky objects. Note: nights with great transparency often have poor seeing, and vice-versa.",
+      "official": {
+        "label": "Astronomy magazine: What are transparency and seeing?",
+        "url": "https://www.astronomy.com/observing/what-are-transparency-and-seeing/"
+      }
     },
     {
       "t": "Bortle scale",
       "c": "Observing",
-      "d": "A 1–9 rating of night-sky darkness, from Bortle 1 (pristine wilderness) to Bortle 9 (inner city). Most suburban backyards are Bortle 5–7."
+      "d": "A 1–9 rating of night-sky darkness, from Bortle 1 (pristine wilderness) to Bortle 9 (inner city). Most suburban backyards are Bortle 5–7.",
+      "official": {
+        "label": "BBC Sky at Night: The Bortle scale",
+        "url": "https://www.skyatnightmagazine.com/advice/bortle-scale"
+      }
     },
     {
       "t": "Light pollution",
       "c": "Observing",
-      "d": "Artificial skyglow that washes out faint objects. It hits galaxies and nebulae hardest; the Moon and planets cut through it fine."
+      "d": "Artificial skyglow that washes out faint objects. It hits galaxies and nebulae hardest; the Moon and planets cut through it fine.",
+      "official": {
+        "label": "US National Park Service: Light pollution",
+        "url": "https://www.nps.gov/subjects/nightskies/lightpollution.htm"
+      }
     },
     {
       "t": "Dark adaptation",
       "c": "Observing",
-      "d": "Your eyes' shift to night sensitivity, taking 20–30 minutes and easily ruined by white light. Use a dim red light to preserve it."
+      "d": "Your eyes' shift to night sensitivity, taking 20–30 minutes and easily ruined by white light. Use a dim red light to preserve it.",
+      "official": {
+        "label": "NPS: Dark adaptation of the human eye and red flashlights",
+        "url": "https://www.nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm"
+      }
     },
     {
       "t": "Averted vision",
       "c": "Observing",
-      "d": "Looking slightly to the side of a faint object so its light falls on the more sensitive part of your retina — a trick that reveals detail you can't see staring straight at it."
+      "d": "Looking slightly to the side of a faint object so its light falls on the more sensitive part of your retina — a trick that reveals detail you can't see staring straight at it.",
+      "official": {
+        "label": "NASA Night Sky Network: Ready to Observe? (PDF)",
+        "url": "https://nightsky.jpl.nasa.gov/documents/837/TTKReadyObserve1.pdf"
+      }
     },
     {
       "t": "Collimation",
       "c": "Optics",
-      "d": "The precise alignment of a telescope's optics. A miscollimated scope shows blurry, comet-like stars. SCTs like the 8SE are collimated with the three small screws on the secondary mirror."
+      "d": "The precise alignment of a telescope's optics. A miscollimated scope shows blurry, comet-like stars. SCTs like the 8SE are collimated with the three small screws on the secondary mirror.",
+      "official": {
+        "label": "Celestron: What is collimation?",
+        "url": "https://www.celestron.com/blogs/knowledgebase/what-is-collimation"
+      }
     },
     {
       "t": "Airy disk",
       "c": "Optics",
-      "d": "The tiny central blob a perfect optical system makes from a point of light, surrounded by faint diffraction rings. Seeing it cleanly on a star is the goal when collimating."
+      "d": "The tiny central blob a perfect optical system makes from a point of light, surrounded by faint diffraction rings. Seeing it cleanly on a star is the goal when collimating.",
+      "official": {
+        "label": "Univ. of Sheffield (V. Dhillon): Telescope basic principles",
+        "url": "https://vikdhillon.staff.shef.ac.uk/teaching/phy217/telescopes/phy217_tel_principles.html"
+      }
     },
     {
       "t": "Alt-azimuth mount",
       "c": "Mounts",
-      "d": "A mount that moves up/down (altitude) and left/right (azimuth). Simple and intuitive — the 8SE's single-fork mount is alt-az. Downside: it introduces field rotation for long exposures."
+      "d": "A mount that moves up/down (altitude) and left/right (azimuth). Simple and intuitive — the 8SE's single-fork mount is alt-az. Downside: it introduces field rotation for long exposures.",
+      "official": {
+        "label": "Celestron: Should I use an Alt-Az or Equatorial mount?",
+        "url": "https://www.celestron.com/blogs/knowledgebase/should-i-use-an-alt-az-or-equatorial-mount"
+      }
     },
     {
       "t": "Equatorial mount",
       "c": "Mounts",
-      "d": "A mount aligned to Earth's axis so a single motor tracks the sky without field rotation — preferred for long-exposure deep-sky imaging. An 8SE can sit on a wedge to mimic this."
+      "d": "A mount aligned to Earth's axis so a single motor tracks the sky without field rotation — preferred for long-exposure deep-sky imaging. An 8SE can sit on a wedge to mimic this.",
+      "official": {
+        "label": "Celestron: Should I use an Alt-Az or Equatorial mount?",
+        "url": "https://www.celestron.com/blogs/knowledgebase/should-i-use-an-alt-az-or-equatorial-mount"
+      }
     },
     {
       "t": "GoTo",
       "c": "Mounts",
-      "d": "A computerized mount that slews to objects you select after an alignment. The NexStar hand controller (or the SkyPortal app over WiFi) drives the 8SE's GoTo."
+      "d": "A computerized mount that slews to objects you select after an alignment. The NexStar hand controller (or the SkyPortal app over WiFi) drives the 8SE's GoTo.",
+      "official": {
+        "label": "BBC Sky at Night: Go-To telescope mounts for beginners",
+        "url": "https://www.skyatnightmagazine.com/advice/go-to-telescope-mounts"
+      }
     },
     {
       "t": "SkyAlign",
       "c": "Mounts",
-      "d": "Celestron's alignment routine: center any three bright objects and the mount figures out where it's pointing — no need to name the stars."
+      "d": "Celestron's alignment routine: center any three bright objects and the mount figures out where it's pointing — no need to name the stars.",
+      "official": {
+        "label": "Celestron: SkyAlign Technology",
+        "url": "https://www.celestron.com/pages/skyalign-technology"
+      }
     },
     {
       "t": "Tracking",
       "c": "Mounts",
-      "d": "The mount's slow, continuous motion that counters Earth's rotation to keep an object centered in the eyepiece or camera."
+      "d": "The mount's slow, continuous motion that counters Earth's rotation to keep an object centered in the eyepiece or camera.",
+      "official": {
+        "label": "Celestron: Alt-Az vs Equatorial (tracking)",
+        "url": "https://www.celestron.com/blogs/knowledgebase/should-i-use-an-alt-az-or-equatorial-mount"
+      }
     },
     {
       "t": "Field rotation",
       "c": "Imaging",
-      "d": "On an alt-az mount, the view slowly rotates as it tracks, smearing long exposures at the frame edges. It limits un-wedged 8SE exposures to tens of seconds."
+      "d": "On an alt-az mount, the view slowly rotates as it tracks, smearing long exposures at the frame edges. It limits un-wedged 8SE exposures to tens of seconds.",
+      "official": {
+        "label": "Celestron: What is field rotation?",
+        "url": "https://www.celestron.com/blogs/knowledgebase/what-is-field-rotation-how-does-it-affect-my-scope-s-viewing-and-imaging"
+      }
     },
     {
       "t": "Lucky imaging",
       "c": "Imaging",
-      "d": "Shooting thousands of short video frames of a planet, then keeping only the sharpest few percent captured during instants of steady seeing. The core technique behind NexImage planetary shots."
+      "d": "Shooting thousands of short video frames of a planet, then keeping only the sharpest few percent captured during instants of steady seeing. The core technique behind NexImage planetary shots.",
+      "official": {
+        "label": "Astropix (Jerry Lodriguss): Multiple Frames - Lucky Imaging",
+        "url": "https://astropix.com/books/GDPI/CHAPTER2/205.HTM"
+      }
     },
     {
       "t": "Stacking",
       "c": "Imaging",
-      "d": "Combining many frames into one to boost signal and beat down noise — done in AutoStakkert!3 for planets, or Sequator/DeepSkyStacker for deep-sky."
+      "d": "Combining many frames into one to boost signal and beat down noise — done in AutoStakkert!3 for planets, or Sequator/DeepSkyStacker for deep-sky.",
+      "official": {
+        "label": "Astropix (Jerry Lodriguss): Multiple Frames - Lucky Imaging",
+        "url": "https://astropix.com/books/GDPI/CHAPTER2/205.HTM"
+      }
     },
     {
       "t": "Wavelet sharpening",
       "c": "Imaging",
-      "d": "A processing step (in RegiStax 6) that pulls fine detail out of a stacked planetary image by enhancing different scales of structure. Easy to overdo — go gently."
+      "d": "A processing step (in RegiStax 6) that pulls fine detail out of a stacked planetary image by enhancing different scales of structure. Easy to overdo — go gently.",
+      "official": {
+        "label": "BBC Sky at Night: Wavelets in RegiStax guide",
+        "url": "https://www.skyatnightmagazine.com/astrophotography/astrophoto-tips/wavelets-registax-guide"
+      }
     },
     {
       "t": "ROI (Region of Interest)",
       "c": "Imaging",
-      "d": "Cropping the camera sensor to just the planet, which shrinks file size and lets you capture at a much higher frame rate — more frames means a better stack."
+      "d": "Cropping the camera sensor to just the planet, which shrinks file size and lets you capture at a much higher frame rate — more frames means a better stack.",
+      "official": {
+        "label": "SharpCap docs: Camera Controls",
+        "url": "https://docs.sharpcap.co.uk/3.2/13_CameraControls.htm"
+      }
     },
     {
       "t": "Gain",
       "c": "Imaging",
-      "d": "The camera's signal amplification (its 'ISO'). Higher gain brightens a faint, fast-shutter image but adds noise — balance it against exposure for the cleanest result."
+      "d": "The camera's signal amplification (its 'ISO'). Higher gain brightens a faint, fast-shutter image but adds noise — balance it against exposure for the cleanest result.",
+      "official": {
+        "label": "SharpCap docs: Camera Controls",
+        "url": "https://docs.sharpcap.co.uk/3.2/13_CameraControls.htm"
+      }
     },
     {
       "t": "Afocal vs eyepiece projection",
       "c": "Imaging",
-      "d": "Two ways of shooting through an eyepiece, often muddled together. Afocal keeps the camera's own lens and points it into the eyepiece — exactly what a phone on a NexYZ bracket does, and quick and effective for the Moon and bright planets. Eyepiece projection removes the camera lens instead and lets the eyepiece throw the image straight onto the sensor, giving more magnification but a dimmer picture."
+      "d": "Two ways of shooting through an eyepiece, often muddled together. Afocal keeps the camera's own lens and points it into the eyepiece — exactly what a phone on a NexYZ bracket does, and quick and effective for the Moon and bright planets. Eyepiece projection removes the camera lens instead and lets the eyepiece throw the image straight onto the sensor, giving more magnification but a dimmer picture.",
+      "official": {
+        "label": "Tele Vue: Imaging Methods",
+        "url": "https://televue.com/engine/TV3b_page.asp?id=85"
+      }
     },
     {
       "t": "Prime focus",
       "c": "Imaging",
-      "d": "Putting a camera sensor directly at the telescope's focus with no eyepiece, using the scope as a giant telephoto lens. The NexImage 20 works this way (often with a Barlow)."
+      "d": "Putting a camera sensor directly at the telescope's focus with no eyepiece, using the scope as a giant telephoto lens. The NexImage 20 works this way (often with a Barlow).",
+      "official": {
+        "label": "Tele Vue: Imaging Methods",
+        "url": "https://televue.com/engine/TV3b_page.asp?id=85"
+      }
     },
     {
       "t": "Conjunction",
       "c": "Sky",
-      "d": "When two bodies appear close together in the sky, sharing the same right ascension. Planet–planet and Moon–planet conjunctions make great wide-field sights."
+      "d": "When two bodies appear close together in the sky, sharing the same right ascension. Planet–planet and Moon–planet conjunctions make great wide-field sights.",
+      "official": {
+        "label": "NASA Goddard SVS glossary: Conjunction",
+        "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014142/script_23617_16.html"
+      }
     },
     {
       "t": "Opposition",
       "c": "Sky",
-      "d": "When a planet sits opposite the Sun, rising at sunset and visible all night — also its closest, biggest, and brightest. The best time to observe Mars, Jupiter, or Saturn."
+      "d": "When a planet sits opposite the Sun, rising at sunset and visible all night — also its closest, biggest, and brightest. The best time to observe Mars, Jupiter, or Saturn.",
+      "official": {
+        "label": "Royal Museums Greenwich: What is a planet opposition?",
+        "url": "https://www.rmg.co.uk/stories/space-astronomy/what-planet-opposition"
+      }
     },
     {
       "t": "Greatest elongation",
       "c": "Sky",
-      "d": "The point when Mercury or Venus appears farthest from the Sun in the sky, making it easiest to spot in twilight."
+      "d": "The point when Mercury or Venus appears farthest from the Sun in the sky, making it easiest to spot in twilight.",
+      "official": {
+        "label": "NAAP (Univ. of Nebraska-Lincoln): Elongation",
+        "url": "https://cse.unl.edu/~astro/naap/ssm/elongation.html"
+      }
     },
     {
       "t": "Occultation",
       "c": "Sky",
-      "d": "When one body passes in front of another — the Moon occulting a star or planet, for instance. The reappearance from behind the Moon's dark limb is sudden and dramatic."
+      "d": "When one body passes in front of another — the Moon occulting a star or planet, for instance. The reappearance from behind the Moon's dark limb is sudden and dramatic.",
+      "official": {
+        "label": "IOTA: What is an occultation?",
+        "url": "https://occultations.org/occultations/what-is-an-occultation/"
+      }
     },
     {
       "t": "Terminator",
       "c": "Sky",
-      "d": "The line dividing day and night on the Moon or a planet. Along the lunar terminator, low sunlight throws long shadows that make craters and mountains pop — the best place to observe and image."
+      "d": "The line dividing day and night on the Moon or a planet. Along the lunar terminator, low sunlight throws long shadows that make craters and mountains pop — the best place to observe and image.",
+      "official": {
+        "label": "NASA Science (APOD): The Terminator of the Moon",
+        "url": "https://science.nasa.gov/image-article/apod-2022-february-15-terminator-moon/"
+      }
     },
     {
       "t": "Apparent diameter",
       "c": "Sky",
-      "d": "How big an object looks in the sky, measured in arcminutes (') or arcseconds (\"). The Moon is about 30'; Jupiter peaks near 50\"."
+      "d": "How big an object looks in the sky, measured in arcminutes (') or arcseconds (\"). The Moon is about 30'; Jupiter peaks near 50\".",
+      "official": {
+        "label": "Las Cumbres Observatory Spacebook: Using angles to describe positions and apparent sizes",
+        "url": "https://lco.global/spacebook/sky/using-angles-describe-positions-and-apparent-sizes-objects/"
+      }
     },
     {
       "t": "Messier / NGC / IC",
       "c": "Sky",
-      "d": "The big deep-sky catalogs. Messier (M) lists 110 showpieces; the NGC adds ~7,840 objects and the IC ~5,386 more. Many objects carry several designations (M31 = NGC 224)."
+      "d": "The big deep-sky catalogs. Messier (M) lists 110 showpieces; the NGC adds ~7,840 objects and the IC ~5,386 more. Many objects carry several designations (M31 = NGC 224).",
+      "official": {
+        "label": "BBC Sky at Night: Deep-sky catalogues guide",
+        "url": "https://www.skyatnightmagazine.com/advice/deep-sky-catalogues-astronomical-referencing"
+      }
     },
     {
       "t": "Kp index",
       "c": "Space weather",
-      "d": "A 0–9 measure of how disturbed Earth's magnetic field is, averaged over three hours from magnetometers around the world. Kp 5 or more counts as a geomagnetic storm; the higher it goes, the closer to the equator aurora can be seen."
+      "d": "A 0–9 measure of how disturbed Earth's magnetic field is, averaged over three hours from magnetometers around the world. Kp 5 or more counts as a geomagnetic storm; the higher it goes, the closer to the equator aurora can be seen.",
+      "official": {
+        "label": "NOAA SWPC: Planetary K-index",
+        "url": "https://www.spaceweather.gov/products/planetary-k-index"
+      }
     },
     {
       "t": "Bz",
       "c": "Space weather",
-      "d": "The north–south direction of the magnetic field carried in the solar wind. When it points south (negative Bz) it links up with Earth's field and lets energy pour in — the condition that drives aurora and storms."
+      "d": "The north–south direction of the magnetic field carried in the solar wind. When it points south (negative Bz) it links up with Earth's field and lets energy pour in — the condition that drives aurora and storms.",
+      "official": {
+        "label": "NOAA SWPC: Space Weather Glossary",
+        "url": "https://www.spaceweather.gov/content/space-weather-glossary"
+      }
     },
     {
       "t": "Solar wind",
       "c": "Space weather",
-      "d": "The stream of charged particles flowing out from the Sun in every direction, usually at 300–800 km/s. Faster, denser wind hitting Earth means a more active magnetic field and better odds of aurora."
+      "d": "The stream of charged particles flowing out from the Sun in every direction, usually at 300–800 km/s. Faster, denser wind hitting Earth means a more active magnetic field and better odds of aurora.",
+      "official": {
+        "label": "NOAA SWPC: Solar Wind",
+        "url": "https://www.spaceweather.gov/phenomena/solar-wind"
+      }
     },
     {
       "t": "Coronal mass ejection (CME)",
       "c": "Space weather",
-      "d": "A huge cloud of magnetised gas thrown off the Sun. One aimed at Earth takes about one to four days to arrive and can set off a geomagnetic storm, with aurora far from the poles."
+      "d": "A huge cloud of magnetised gas thrown off the Sun. One aimed at Earth takes about one to four days to arrive and can set off a geomagnetic storm, with aurora far from the poles.",
+      "official": {
+        "label": "NOAA SWPC: Coronal Mass Ejections",
+        "url": "https://www.spaceweather.gov/phenomena/coronal-mass-ejections"
+      }
     },
     {
       "t": "Solar flare",
       "c": "Space weather",
-      "d": "A sudden flash of radiation from a tangle of magnetic field on the Sun. Classed by X-ray strength as A, B, C, M or X, each ten times stronger than the last; M and X flares can fade shortwave radio on Earth's daylit side within minutes."
+      "d": "A sudden flash of radiation from a tangle of magnetic field on the Sun. Classed by X-ray strength as A, B, C, M or X, each ten times stronger than the last; M and X flares can fade shortwave radio on Earth's daylit side within minutes.",
+      "official": {
+        "label": "NOAA SWPC: Solar Flares (Radio Blackouts)",
+        "url": "https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts"
+      }
     },
     {
       "t": "Coronal hole",
       "c": "Space weather",
-      "d": "A region where the Sun's magnetic field opens out into space, so fast solar wind streams away. It shows up dark in ultraviolet images, and when one faces Earth, unsettled conditions and minor aurora often follow a few days later."
+      "d": "A region where the Sun's magnetic field opens out into space, so fast solar wind streams away. It shows up dark in ultraviolet images, and when one faces Earth, unsettled conditions and minor aurora often follow a few days later.",
+      "official": {
+        "label": "NOAA SWPC: Coronal Holes",
+        "url": "https://www.spaceweather.gov/phenomena/coronal-holes"
+      }
     },
     {
       "t": "Sunspot",
       "c": "Space weather",
-      "d": "A darker, cooler patch on the Sun's surface where strong magnetic field holds back the heat from below. Sunspot groups are where flares and eruptions come from, and their number rises and falls over the roughly 11-year solar cycle."
+      "d": "A darker, cooler patch on the Sun's surface where strong magnetic field holds back the heat from below. Sunspot groups are where flares and eruptions come from, and their number rises and falls over the roughly 11-year solar cycle.",
+      "official": {
+        "label": "NOAA SWPC: Sunspots/Solar Cycle",
+        "url": "https://www.spaceweather.gov/phenomena/sunspotssolar-cycle"
+      }
     },
     {
       "t": "Solar cycle",
       "c": "Space weather",
-      "d": "The Sun's roughly 11-year rise and fall in activity, counted by its sunspots. Near solar maximum, flares, eruptions and aurora are far more common than near minimum."
+      "d": "The Sun's roughly 11-year rise and fall in activity, counted by its sunspots. Near solar maximum, flares, eruptions and aurora are far more common than near minimum.",
+      "official": {
+        "label": "NOAA SWPC: Sunspots/Solar Cycle",
+        "url": "https://www.spaceweather.gov/phenomena/sunspotssolar-cycle"
+      }
     },
     {
       "t": "Geomagnetic storm",
       "c": "Space weather",
-      "d": "A major disturbance of Earth's magnetic field, usually set off by a coronal mass ejection or fast solar wind. NOAA grades them G1 (minor) to G5 (extreme); strong ones push aurora toward the equator and can upset GPS, satellites and power grids."
+      "d": "A major disturbance of Earth's magnetic field, usually set off by a coronal mass ejection or fast solar wind. NOAA grades them G1 (minor) to G5 (extreme); strong ones push aurora toward the equator and can upset GPS, satellites and power grids.",
+      "official": {
+        "label": "NOAA SWPC: Geomagnetic Storms",
+        "url": "https://www.spaceweather.gov/phenomena/geomagnetic-storms"
+      }
     },
     {
       "t": "Aurora",
       "c": "Space weather",
-      "d": "Light given off high in the atmosphere when charged particles guided by Earth's magnetic field hit oxygen and nitrogen — mostly green, with red higher up. Usually seen near the poles; during storms much further toward the equator."
+      "d": "Light given off high in the atmosphere when charged particles guided by Earth's magnetic field hit oxygen and nitrogen — mostly green, with red higher up. Usually seen near the poles; during storms much further toward the equator.",
+      "official": {
+        "label": "NOAA SWPC: Aurora",
+        "url": "https://www.spaceweather.gov/phenomena/aurora"
+      }
     },
     {
       "t": "Lunar distance (LD)",
       "c": "Space weather",
-      "d": "The average distance from Earth to the Moon, about 384,400 km, used as a yardstick for asteroid close approaches. An asteroid passing at 2 LD comes twice as far away as the Moon."
+      "d": "The average distance from Earth to the Moon, about 384,400 km, used as a yardstick for asteroid close approaches. An asteroid passing at 2 LD comes twice as far away as the Moon.",
+      "official": {
+        "label": "NASA JPL CNEOS: NEO Earth Close Approaches",
+        "url": "https://cneos.jpl.nasa.gov/ca/"
+      }
     }
   ]
 }

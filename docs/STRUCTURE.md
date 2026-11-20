@@ -30,7 +30,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
   The Sky      (/sky)                       Launches      (/launches)
   Observatory  (/observatory/) 🔒           Missions      (/missions)
   Telescope    (/telescope/)   🔒           Currents      (/currents)
-  Fireballs    (/fireballs)
+  Fireballs    (/fireballs)                 Deep Sky      (/deepsky)
   Comets       (/comets)
   Impacts      (/impacts)
   Skywatch     (/skywatch)
@@ -62,7 +62,8 @@ AstroLAB
     ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
     ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
     ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + recaps, launch trackers, probe positions
-    └─ Currents ....... ocean/Earth science studies feed
+    ├─ Currents ....... research programs & observatories; big ones open into their story (/currents#<name> opens one)
+    └─ Deep Sky ....... 12 researched topics (black holes … dark energy), linked to Currents and the Sky chart
 
 Footer links:  Help & About · Data Sources · Privacy · Terms
 Utility pages: 404 · Admin · Capture  (Eyepiece Tool moved under /telescope/, owner-only)
@@ -89,6 +90,7 @@ Page-specific files:
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
 | Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
+| Deep Sky | [deepsky.html](deepsky.html) | [deepsky.js](assets/deepsky.js), [provenance.js](assets/provenance.js) | [deepsky.css](assets/deepsky.css) | `data/deepsky.json` |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
 | The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js), [sky-astro.js](assets/sky-astro.js), [sky-info.js](assets/sky-info.js), [sky-guide.js](assets/sky-guide.js), [sky-hop.js](assets/sky-hop.js), [sky-tonight.js](assets/sky-tonight.js), [sky-jump.js](assets/sky-jump.js), [sky-catalog.js](assets/sky-catalog.js), [sky-tools.js](assets/sky-tools.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
@@ -150,6 +152,7 @@ AstroLAB/
 ├─ data/                      # static datasets (served as-is)
 │   ├─ missions.json          # mission catalogue (118 entries) — fetched by Missions
 │   ├─ currents-detail.json   # expanded views for big Currents programs, keyed by name
+│   ├─ deepsky.json           # /deepsky topics: story, programs (→ Currents), examples (→ Sky chart), sources
 │   ├─ sky-objects.json       # Sky-page info cards for non-Messier targets
 │   ├─ sources.json           # /sources table: each section, its source, cadence, reviewed date
 │   ├─ open-questions.json    # facts we could not confirm — public on /sources, read by check-curated + digest
