@@ -49,6 +49,10 @@
       load: async () => [
         { name: "Sky chart", sub: "Interactive map of tonight's sky", text: "star map planisphere", href: "/sky" },
       ] },
+    // Where each section's data comes from: searchable by provider ("NOAA", "JPL").
+    { key: "sources", ico: "🔎", title: "Where the data comes from", page: "/sources", pageName: "Sources & Freshness",
+      load: async () => ((await get("/data/sources.json"))?.sections || []).map((s) => ({
+        name: s.name, sub: s.source, text: s.how, href: "/sources" })) },
   ];
 
   const index = {};   // key → entries

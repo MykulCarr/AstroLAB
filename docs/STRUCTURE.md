@@ -325,8 +325,13 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   Messier, Comets. Pages still to get it do so in their rework.
 - **Glossary terms link themselves site-wide.** `astro-shell.js` adds `glossary-link.js`
   (and `astro-modal.js` if a page lacks it) to every page; it underlines the first mention
-  of each term in `.page-note` sections and in every pop-up (`astro-modal:open` event) and
-  opens the term's pop-up on tap. New terms go in `data/glossary.json`; how a term is
+  of each term in every section of `<main>` (each `main > *` child keeps its own set),
+  in content a page draws later (a `MutationObserver` on `main`, debounced) and in every
+  pop-up (`astro-modal:open` event). Italic + dotted underline; a mouse hover shows a hint
+  (`.gl-tip`) with in-site, official and Glossary links; a tap opens the term's pop-up.
+  It skips anything interactive or framing (`SKIP` in the file) — but **not**
+  `tabindex="-1"`, which every page's `<main>` carries as the skip-link target; matching
+  `[tabindex]` there silently linked nothing anywhere. New terms go in `data/glossary.json`; how a term is
   written in running text, or that it must never auto-link (everyday words like "seeing"),
   goes in `ALIASES` in `glossary-link.js`.
 - **`astro.css` is versioned** (`?v=` on every page) like `sky.css`: bump it on every

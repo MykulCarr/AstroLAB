@@ -22,6 +22,8 @@
 
   function updated(s, snaps) {
     if (s.live === "visit") return `<span class="src-state is-live">● live</span><small>each visit</small>`;
+    if (s.live === "device") return `<span class="src-state is-live">◐ on your device</span><small>as you look</small>`;
+    if (s.live === "fixed") return `<span class="src-state is-curated">✓ reference</span><small>${esc(s.every)}</small>`;
     if (s.live === "curated") return `<span class="src-state is-curated">✓ checked</span><small>${s.reviewed ? esc(day(s.reviewed)) : "—"}</small>`;
     const t = snaps && snaps[s.live];
     if (!t) return `<span class="src-state">—</span><small>not available</small>`;

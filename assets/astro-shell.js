@@ -196,7 +196,7 @@
   const addScript = (src) => { const s = document.createElement("script"); s.src = src; s.async = false; document.head.appendChild(s); };
   const addGlossary = () => {
     if (!document.querySelector('script[src*="astro-modal.js"]')) addScript("/assets/astro-modal.js?v=2026-11-20b");
-    if (!document.querySelector('script[src*="glossary-link.js"]')) addScript("/assets/glossary-link.js?v=2026-11-20c");
+    if (!document.querySelector('script[src*="glossary-link.js"]')) addScript("/assets/glossary-link.js?v=2026-11-20e");
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addGlossary); else addGlossary();
 

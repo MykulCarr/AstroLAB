@@ -101,6 +101,49 @@
       "live": "visit"
     },
     {
+      "name": "Sun, Moon & best nights",
+      "href": "/thismonth",
+      "source": "Meeus, Astronomical Algorithms (worked out on your device)",
+      "how": "Sunrise, sunset, twilight, Moon phase and the darkest nights are calculated in your browser from your place and the date, so nothing is fetched. Checked against the 2026 eclipses.",
+      "every": "every visit",
+      "live": "device"
+    },
+    {
+      "name": "Up tonight",
+      "href": "/messier",
+      "source": "NASA HEASARC Messier catalogue (positions)",
+      "url": "https://heasarc.gsfc.nasa.gov/W3Browse/all/messier.html",
+      "how": "Positions copied once into the site; what is up, and when it is highest, is worked out in your browser for your place.",
+      "every": "every visit",
+      "live": "device"
+    },
+    {
+      "name": "Messier catalogue",
+      "href": "/messier",
+      "source": "SEDS Messier Database, Wikipedia (CC BY-SA)",
+      "url": "http://www.messier.seds.org/",
+      "how": "Descriptions written by hand from these references. The objects don't change, so this is a one-time copy.",
+      "every": "fixed",
+      "live": "fixed"
+    },
+    {
+      "name": "Sky chart",
+      "href": "/sky",
+      "source": "D3-Celestial and its star, constellation and deep-sky catalogs (MIT)",
+      "url": "https://github.com/ofrohn/d3-celestial",
+      "how": "Served from this site, not a CDN. Star positions change too slowly to need updating.",
+      "every": "fixed",
+      "live": "fixed"
+    },
+    {
+      "name": "Glossary & guides",
+      "href": "/glossary",
+      "source": "Written for this site",
+      "how": "Plain-language definitions and observing guides, written by hand. Terms are linked wherever they appear on the site.",
+      "every": "written by hand",
+      "live": "fixed"
+    },
+    {
       "name": "Missions",
       "href": "/missions",
       "source": "NASA, ESA, JAXA and the operators",
