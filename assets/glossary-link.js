@@ -71,7 +71,7 @@
     if (!x || !window.AstroModal) return;
     const rel = related(x);
     const sheet = AstroModal.open({
-      icon: "📓", title: x.t, sub: `${x.c} · glossary`,
+      icon: "📓", title: x.t, sub: `${x.c} · glossary`, stack: true,
       body: `<p class="gl-pop-def">${esc(x.d)}</p>
         ${rel.length ? `<p class="gl-pop-k">Related</p><div class="gl-pop-rel">${rel.map((y) => `<button type="button" class="ms-chip" data-gl-term="${esc(y.t)}">${esc(y.t)}</button>`).join("")}</div>` : ""}`,
       actions: [...(MORE[x.c] || []).map(([label, href]) => ({ label, href })),
@@ -156,7 +156,7 @@
     if (!tip.isConnected) document.body.appendChild(tip);
     const more = (MORE[x.c] || [])[0];
     tip.innerHTML = `<b>${esc(x.t)}</b><span class="gl-tip-c">${esc(x.c)}</span><p>${esc(x.d)}</p>
-      <div class="gl-tip-links">${more ? `<a href="${esc(more[1])}">${esc(more[0])} →</a>` : ""}${x.official ? `<a href="${esc(x.official.url)}" target="_blank" rel="noopener">${esc(x.official.label)} ↗</a>` : ""}<a href="/glossary?q=${encodeURIComponent(x.t)}">Glossary →</a></div>`;
+      <div class="gl-tip-links">${more ? `<a href="${esc(more[1])}">${esc(more[0])} →</a>` : ""}${x.official ? `<a href="${esc(x.official.url)}" target="_blank" rel="noopener">${esc(x.official.label)} ↗</a>` : ""}<button type="button" class="gl-tip-open" data-gl-term="${esc(x.t)}">Full definition →</button></div>`;
     tip.hidden = false;
     const r = b.getBoundingClientRect();
     tip.style.left = `${Math.max(8, Math.min(scrollX + r.left, scrollX + innerWidth - tip.offsetWidth - 8))}px`;
@@ -178,7 +178,9 @@
 
   // One handler for every underlined term on the page, wherever it was added.
   document.addEventListener("click", (e) => {
-    const b = e.target.closest(".gl-link");
+    // The hint's "Full definition" opens here, over the page, so ✕ returns to where you
+    // were — it used to be a link to /glossary, which left you there instead.
+    const b = e.target.closest(".gl-link, .gl-tip-open");
     if (b) { if (tip) tip.hidden = true; open(b.dataset.glTerm); }
   });
   // Pop-ups announce themselves (astro-modal.js); link terms in each as it opens.

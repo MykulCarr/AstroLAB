@@ -10,23 +10,37 @@
        actions: [{ label, href, primary, external, onClick }],
        onClose,                          // called once when it closes
        wide,                             // true: up to 1100 px, for maps and charts
+       stack,                            // true: lay it over an open pop-up, and closing
+                                         // it brings that one back (glossary terms)
      }) → the card element, for interactive content
-     AstroModal.close()
+     AstroModal.close()                  // closes everything, stacked ones included
      AstroModal.esc(text)                // the escaper callers use for `body` */
 (() => {
   "use strict";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let dlg = null, onClose = null;
+  // The pop-up a stacked one covers: its card (kept live, handlers and all), onClose and
+  // scroll. One level only, so a single ✕ always gets back to what you were reading.
+  let under = null, dropAll = false;
 
   function ensure() {
     if (dlg) return dlg;
     dlg = document.createElement("dialog");
     dlg.className = "am";
     dlg.addEventListener("close", () => {
-      document.documentElement.classList.remove("am-open");
       const f = onClose; onClose = null;
       if (f) f();
+      const prev = under; under = null;
+      if (prev && !dropAll) {
+        dlg.replaceChildren(prev.sheet);
+        onClose = prev.onClose;
+        dlg.showModal();
+        prev.sheet.scrollTop = prev.top;
+        return;
+      }
+      if (prev?.onClose) prev.onClose();
+      document.documentElement.classList.remove("am-open");
     });
     // The card fills the <dialog>, so a click that lands on the dialog element itself is
     // the backdrop. (Comparing the click's x/y with the card closed the pop-up whenever a
@@ -38,7 +52,11 @@
 
   function open(o) {
     const d = ensure();
-    if (d.open) d.close();
+    if (d.open && o.stack) {
+      // Cover the open pop-up — unless it is itself a stacked one, which is just replaced.
+      if (under) onClose?.();
+      else { const sheet = d.querySelector(".am-sheet"); under = { sheet, onClose, top: sheet?.scrollTop || 0 }; }
+    } else if (d.open) close();
     onClose = o.onClose || null;
     const facts = (o.facts || []).filter((f) => f && f[1] != null && f[1] !== "");
     const actions = o.actions || [];
@@ -54,7 +72,7 @@
     d.querySelector(".am-close").onclick = () => d.close();
     d.querySelectorAll("button[data-i]").forEach((b) => { b.onclick = () => actions[+b.dataset.i].onClick?.(); });
     document.documentElement.classList.add("am-open");
-    d.showModal();
+    if (!d.open) d.showModal();
     const sheet = d.querySelector(".am-sheet");
     sheet.scrollTop = 0;
     // Let other scripts add to what just opened (glossary-link.js underlines terms).
@@ -62,6 +80,9 @@
     return sheet;   // for pages whose pop-up content is interactive (the Comets big map)
   }
 
-  const close = () => { if (dlg && dlg.open) dlg.close(); };
+  function close() {
+    if (!dlg || !dlg.open) return;
+    dropAll = true; dlg.close(); dropAll = false;
+  }
   window.AstroModal = { open, close, esc };
 })();

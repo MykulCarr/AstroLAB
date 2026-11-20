@@ -331,7 +331,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   of each term in every section of `<main>` (each `main > *` child keeps its own set),
   in content a page draws later (a `MutationObserver` on `main`, debounced) and in every
   pop-up (`astro-modal:open` event). Italic + dotted underline; a mouse hover shows a hint
-  (`.gl-tip`) with in-site, official and Glossary links; a tap opens the term's pop-up.
+  (`.gl-tip`) with in-site and official links and *Full definition* (opens the pop-up in place); a tap opens the term's pop-up, stacked over any open pop-up (`AstroModal.open({stack})`).
   It skips anything interactive or framing (`SKIP` in the file) — but **not**
   `tabindex="-1"`, which every page's `<main>` carries as the skip-link target; matching
   `[tabindex]` there silently linked nothing anywhere. New terms go in `data/glossary.json`; how a term is
