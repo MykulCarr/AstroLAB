@@ -429,3 +429,13 @@ html.am-open { overflow: hidden; }
 .am-count { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); margin: 0 0 10px; }
 .am-sheet.am-wide { width: min(1100px, calc(100vw - 32px)); max-height: 92vh; }
 @media (max-width: 560px) { .am-sheet.am-wide { width: 100%; max-height: 92vh; } }
+
+/* Glossary terms linked in running text (glossary-link.js): reads as text, taps as a link. */
+.gl-link {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
+  text-decoration: underline dotted rgba(167,139,250,.7); text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+}
+.gl-link:hover, .gl-link:focus-visible { color: var(--accent-2); text-decoration-style: solid; }
+.gl-pop-def { color: var(--text); font-size: 15px; line-height: 1.6; }
+.gl-pop-k { margin: 14px 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--faint); }
+.gl-pop-rel { display: flex; flex-wrap: wrap; gap: 6px; }

@@ -126,6 +126,11 @@ try {
       await send("Runtime.evaluate", { expression: `document.querySelector(${JSON.stringify(args[i + 1])})?.click()` });
       await sleep(2000);
     }
+    // --eval "<js expression>": print what it returns (after any clicks) — for checks a picture can't show.
+    if (args.includes("--eval")) {
+      const { result: ev } = await send("Runtime.evaluate", { expression: args[args.indexOf("--eval") + 1], returnByValue: true, awaitPromise: true });
+      console.log(`${label} eval → ${JSON.stringify(ev.result?.value ?? ev.result?.description ?? ev)}`);
+    }
     // Chrome's own measure of the whole page (scrollHeight misses pages whose body scrolls).
     const { result: lm } = await send("Page.getLayoutMetrics");
     const full = Math.min(8000, Math.max(h, Math.ceil(lm.cssContentSize?.height || lm.contentSize?.height || h)));

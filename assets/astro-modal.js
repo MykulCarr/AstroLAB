@@ -58,6 +58,8 @@
     d.showModal();
     const sheet = d.querySelector(".am-sheet");
     sheet.scrollTop = 0;
+    // Let other scripts add to what just opened (glossary-link.js underlines terms).
+    document.dispatchEvent(new CustomEvent("astro-modal:open", { detail: sheet }));
     return sheet;   // for pages whose pop-up content is interactive (the Comets big map)
   }
 

@@ -188,6 +188,18 @@
   document.head.appendChild(mf);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 
+  /* The glossary, site-wide (glossary-link.js): glossary terms in About sections and
+     pop-ups get a dotted underline that opens their definition. It needs the shared
+     pop-up, so that comes too on pages that don't already load it. Same-origin files. */
+  // Checked once the whole page is parsed: this shell runs before a page's own script
+  // tags exist, so checking now would miss a page that loads them itself (Glossary).
+  const addScript = (src) => { const s = document.createElement("script"); s.src = src; s.async = false; document.head.appendChild(s); };
+  const addGlossary = () => {
+    if (!document.querySelector('script[src*="astro-modal.js"]')) addScript("/assets/astro-modal.js?v=2026-11-20");
+    if (!document.querySelector('script[src*="glossary-link.js"]')) addScript("/assets/glossary-link.js?v=2026-11-20b");
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addGlossary); else addGlossary();
+
   /* Anonymous usage counters (site-analytics, our own collector — see
      privacy.html). Skipped on owner-only pages so their names never show up
      in the counts, and on any host but the live one so beta and preview visits

@@ -96,8 +96,8 @@ Page-specific files:
 | Library | [library.html](library.html) | [library.js](assets/library.js) | [library.css](assets/library.css) | the data files it indexes (see ENGINEERING-SUMMARY) |
 | · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js), [thismonth-nights.js](assets/thismonth-nights.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | library.css | `/api/ical`, `/api/digest` |
 | · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js), [messier-tonight.js](assets/messier-tonight.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | library.css | `data/messier.json` (incl. J2000 `ra`/`dec`) |
-| · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js) | library.css | `data/glossary.json` |
-| · Guides | [guides.html](guides.html) | *(static)* | library.css | — |
+| · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js), [glossary-link.js](assets/glossary-link.js) | library.css | `data/glossary.json` |
+| · Guides | [guides.html](guides.html) | [guides.js](assets/guides.js) | library.css | — |
 | Capture 🔒 | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
 | Admin 🔒 | [admin.html](admin.html) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/delete APIs |
 | Sources & Freshness | [sources.html](sources.html) | [sources.js](assets/sources.js) | [sources.css](assets/sources.css) | `data/sources.json`, `/api/freshness`, `data/open-questions.json` |
@@ -323,6 +323,12 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   middle-click and no-JS still work. In use on: home (headlines, events, calendar days),
   Launches (cards, Next-up Details, week chips), This Month (targets, events, nights),
   Messier, Comets. Pages still to get it do so in their rework.
+- **Glossary terms link themselves site-wide.** `astro-shell.js` adds `glossary-link.js`
+  (and `astro-modal.js` if a page lacks it) to every page; it underlines the first mention
+  of each term in `.page-note` sections and in every pop-up (`astro-modal:open` event) and
+  opens the term's pop-up on tap. New terms go in `data/glossary.json`; how a term is
+  written in running text, or that it must never auto-link (everyday words like "seeing"),
+  goes in `ALIASES` in `glossary-link.js`.
 - **`astro.css` is versioned** (`?v=` on every page) like `sky.css`: bump it on every
   edit, or returning visitors run new pages against a stale stylesheet for up to 4 h.
 - **About sections** are one format site-wide: `<section class="page-note"><h2>About …</h2><p>…</p>…</section>`
