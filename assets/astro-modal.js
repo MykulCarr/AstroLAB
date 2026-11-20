@@ -43,9 +43,8 @@
     const facts = (o.facts || []).filter((f) => f && f[1] != null && f[1] !== "");
     const actions = o.actions || [];
     d.innerHTML = `<div class="am-sheet${o.wide ? " am-wide" : ""}">
-      <button type="button" class="am-close" aria-label="Close">✕</button>
       <div class="am-head">${o.icon ? `<span class="am-icon" aria-hidden="true">${esc(o.icon)}</span>` : ""}
-        <div><h2>${esc(o.title)}</h2>${o.sub ? `<div class="am-sub">${esc(o.sub)}</div>` : ""}</div></div>
+        <div><h2>${esc(o.title)}</h2>${o.sub ? `<div class="am-sub">${esc(o.sub)}</div>` : ""}</div><button type="button" class="am-close" aria-label="Close">✕</button></div>
       ${facts.length ? `<div class="am-facts">${facts.map(([k, v]) => `<div class="am-fact"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>` : ""}
       ${o.body ? `<div class="am-body">${o.body}</div>` : ""}
       ${actions.length ? `<div class="am-actions">${actions.map((a, i) => a.href

@@ -30,10 +30,10 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
   The Sky      (/sky)                       Launches      (/launches)
   Observatory  (/observatory/) 🔒           Missions      (/missions)
   Telescope    (/telescope/)   🔒           Currents      (/currents)
-  Skywatch     (/skywatch)
   Fireballs    (/fireballs)
   Comets       (/comets)
   Impacts      (/impacts)
+  Skywatch     (/skywatch)
   Library      (/library)
 ```
 

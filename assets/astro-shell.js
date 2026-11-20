@@ -41,7 +41,7 @@
   };
   // Two slim rows, like with like. Row 1: the night sky, seen from the ground;
   // row 2: the Sun and spaceflight.
-  const ROW1 = ["index", "sky", "observatory", "telescope", "skywatch", "fireballs", "comets", "impacts", "library"].filter(visible);
+  const ROW1 = ["index", "sky", "observatory", "telescope", "fireballs", "comets", "impacts", "skywatch", "library"].filter(visible);
   const ROW2 = ["spaceweather", "launches", "missions", "currents"];
   const navLinks =
     `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
@@ -195,7 +195,7 @@
   // tags exist, so checking now would miss a page that loads them itself (Glossary).
   const addScript = (src) => { const s = document.createElement("script"); s.src = src; s.async = false; document.head.appendChild(s); };
   const addGlossary = () => {
-    if (!document.querySelector('script[src*="astro-modal.js"]')) addScript("/assets/astro-modal.js?v=2026-11-20");
+    if (!document.querySelector('script[src*="astro-modal.js"]')) addScript("/assets/astro-modal.js?v=2026-11-20b");
     if (!document.querySelector('script[src*="glossary-link.js"]')) addScript("/assets/glossary-link.js?v=2026-11-20c");
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addGlossary); else addGlossary();
