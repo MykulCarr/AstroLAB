@@ -81,7 +81,7 @@ Page-specific files:
 | Page | HTML | Script(s) | CSS | Key data / API |
 | ---- | ---- | --------- | --- | -------------- |
 | The Record | [index.html](index.html) | [home.js](assets/home.js), [home-now.js](assets/home-now.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | [home.css](assets/home.css) | Spaceflight News API, `/api/ical`, `data/astronomy-events.json`; tiles: `/api/launches`, `/api/fireball`, `/api/neo`, NOAA Kp, Open-Meteo (saved place only) |
-| Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
+| Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js), [spaceweather-explain.js](assets/spaceweather-explain.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |

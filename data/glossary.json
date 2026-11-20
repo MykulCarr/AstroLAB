@@ -194,6 +194,61 @@
       "t": "Messier / NGC / IC",
       "c": "Sky",
       "d": "The big deep-sky catalogs. Messier (M) lists 110 showpieces; the NGC adds ~7,840 objects and the IC ~5,386 more. Many objects carry several designations (M31 = NGC 224)."
+    },
+    {
+      "t": "Kp index",
+      "c": "Space weather",
+      "d": "A 0–9 measure of how disturbed Earth's magnetic field is, averaged over three hours from magnetometers around the world. Kp 5 or more counts as a geomagnetic storm; the higher it goes, the closer to the equator aurora can be seen."
+    },
+    {
+      "t": "Bz",
+      "c": "Space weather",
+      "d": "The north–south direction of the magnetic field carried in the solar wind. When it points south (negative Bz) it links up with Earth's field and lets energy pour in — the condition that drives aurora and storms."
+    },
+    {
+      "t": "Solar wind",
+      "c": "Space weather",
+      "d": "The stream of charged particles flowing out from the Sun in every direction, usually at 300–800 km/s. Faster, denser wind hitting Earth means a more active magnetic field and better odds of aurora."
+    },
+    {
+      "t": "Coronal mass ejection (CME)",
+      "c": "Space weather",
+      "d": "A huge cloud of magnetised gas thrown off the Sun. One aimed at Earth takes about one to four days to arrive and can set off a geomagnetic storm, with aurora far from the poles."
+    },
+    {
+      "t": "Solar flare",
+      "c": "Space weather",
+      "d": "A sudden flash of radiation from a tangle of magnetic field on the Sun. Classed by X-ray strength as A, B, C, M or X, each ten times stronger than the last; M and X flares can fade shortwave radio on Earth's daylit side within minutes."
+    },
+    {
+      "t": "Coronal hole",
+      "c": "Space weather",
+      "d": "A region where the Sun's magnetic field opens out into space, so fast solar wind streams away. It shows up dark in ultraviolet images, and when one faces Earth, unsettled conditions and minor aurora often follow a few days later."
+    },
+    {
+      "t": "Sunspot",
+      "c": "Space weather",
+      "d": "A darker, cooler patch on the Sun's surface where strong magnetic field holds back the heat from below. Sunspot groups are where flares and eruptions come from, and their number rises and falls over the roughly 11-year solar cycle."
+    },
+    {
+      "t": "Solar cycle",
+      "c": "Space weather",
+      "d": "The Sun's roughly 11-year rise and fall in activity, counted by its sunspots. Near solar maximum, flares, eruptions and aurora are far more common than near minimum."
+    },
+    {
+      "t": "Geomagnetic storm",
+      "c": "Space weather",
+      "d": "A major disturbance of Earth's magnetic field, usually set off by a coronal mass ejection or fast solar wind. NOAA grades them G1 (minor) to G5 (extreme); strong ones push aurora toward the equator and can upset GPS, satellites and power grids."
+    },
+    {
+      "t": "Aurora",
+      "c": "Space weather",
+      "d": "Light given off high in the atmosphere when charged particles guided by Earth's magnetic field hit oxygen and nitrogen — mostly green, with red higher up. Usually seen near the poles; during storms much further toward the equator."
+    },
+    {
+      "t": "Lunar distance (LD)",
+      "c": "Space weather",
+      "d": "The average distance from Earth to the Moon, about 384,400 km, used as a yardstick for asteroid close approaches. An asteroid passing at 2 LD comes twice as far away as the Moon."
     }
   ]
 }

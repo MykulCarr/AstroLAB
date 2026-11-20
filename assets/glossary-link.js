@@ -22,6 +22,12 @@
     "Alt-azimuth mount": ["alt-azimuth", "alt-az"],
     "True field of view": ["true field of view", "true field"],
     "Bortle scale": ["Bortle"],
+    "Kp index": ["Kp index", "Kp"],
+    "Coronal mass ejection (CME)": ["coronal mass ejection", "CME"],
+    "Solar flare": ["solar flare", "flares", "flare"],
+    "Sunspot": ["sunspots", "sunspot"],
+    "Geomagnetic storm": ["geomagnetic storms", "geomagnetic storm"],
+    "Lunar distance (LD)": ["lunar distances", "lunar distance"],
     "Afocal vs eyepiece projection": ["afocal", "eyepiece projection"],
     "ROI (Region of Interest)": null, "Messier / NGC / IC": null,
     Seeing: null, Gain: null, Tracking: null, Stacking: null,
@@ -33,6 +39,7 @@
     Mounts: [["GoTo alignment guide", "/guides#alignment"]],
     Observing: [["Reading the sky guide", "/guides#sky-conditions"], ["This Month's best nights", "/thismonth"]],
     Sky: [["The Sky chart", "/sky"], ["This Month", "/thismonth"]],
+    "Space weather": [["Space Weather, live", "/spaceweather"]],
   };
 
   let terms = null, pending = null, matcher = null;

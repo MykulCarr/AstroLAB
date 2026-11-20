@@ -104,6 +104,7 @@
     try {
       const data = await getJSON(`${SWPC}/products/noaa-scales.json`);
       const now = data["0"] || {};
+      window.SwExplain?.scales(now);   // the "What it means tonight" banner
       const days = ["1", "2", "3"].map((d) => data[d]).filter(Boolean);
       const dayLabels = days.map((d) => d.DateStamp ? utc(d.DateStamp).toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" }) : "—");
       host.innerHTML = ["R", "S", "G"].map((k) => scaleCard(k, now, days, dayLabels)).join("");
@@ -269,6 +270,7 @@
     if (kp.status === "fulfilled" && Array.isArray(kp.value) && kp.value.length > 1) {
       const last = kp.value[kp.value.length - 1];
       kpVal = parseFloat(last.Kp);
+      window.SwExplain?.kp(kpVal);
       const tone = kpVal >= 5 ? "warn" : kpVal >= 4 ? "" : "calm";
       cells.push(stat(tone, "🌐 Kp index", esc(kpVal.toFixed(2)), "", kpVal >= 5 ? "Geomagnetic storm" : "Geomagnetic activity"));
     }
@@ -410,7 +412,11 @@
         if (+r.m_xray_events) ev.push(`${r.m_xray_events}×M`);
         if (+r.c_xray_events) ev.push(`${r.c_xray_events}×C`);
         const meta = [r.mag_class ? esc(r.mag_class) : "", (+r.number_spots ? `${r.number_spots} spots` : "")].filter(Boolean).join(" · ");
-        return `<div class="sw-frchip tier-${FR_TIERS[t].cls}${flaring(r) ? " flaring" : ""}">
+        // The card opens a pop-up explaining the region (spaceweather-explain.js).
+        const rec = { region: r.region, location: r.location, mag_class: r.mag_class, number_spots: r.number_spots,
+          c_flare_probability: r.c_flare_probability, m_flare_probability: r.m_flare_probability, x_flare_probability: r.x_flare_probability,
+          c_xray_events: r.c_xray_events, m_xray_events: r.m_xray_events, x_xray_events: r.x_xray_events };
+        return `<div class="sw-frchip tier-${FR_TIERS[t].cls}${flaring(r) ? " flaring" : ""}" role="button" tabindex="0" data-ar="${esc(JSON.stringify(rec))}" aria-label="About active region ${esc(r.region)}">
           <div class="sw-frchip-head"><span class="sw-frdot" style="background:${FR_TIERS[t].col}"></span><b>AR ${esc(r.region)}</b><span class="sw-frloc">${esc(r.location || "")}</span>${flaring(r) ? `<span class="sw-frflag">flaring</span>` : ""}</div>
           <div class="sw-frprob">Flare odds — C ${esc(r.c_flare_probability || 0)}% · M ${esc(r.m_flare_probability || 0)}% · X ${esc(r.x_flare_probability || 0)}%</div>
           ${(meta || ev.length) ? `<div class="sw-frmeta">${meta}${ev.length ? `${meta ? " · " : ""}24 h: ${ev.join(", ")}` : ""}</div>` : ""}
@@ -1133,10 +1139,13 @@
               <span>⌀ ${sizeStr(estDiameter(o.h))}</span>
             </div>
             ${(origin || loc) ? `<div class="sw-neo-meta">${origin}${loc}</div>` : ""}
-            <div class="sw-neo-links">${skyLink}${jpl}</div>
+            <div class="sw-neo-links">${skyLink}${jpl}<button type="button" class="sw-neo-more" data-neo="${esc(JSON.stringify({ des: o.des, when: neoDate(o.cd), dist: o.dist, v: o.v, size: sizeStr(estDiameter(o.h)), cls: o.cls || "", sky: o.ra != null ? `/sky?ra=${(o.ra * 15).toFixed(3)}&dec=${o.dec.toFixed(3)}&name=${encodeURIComponent(o.des)}` : "" }))}">ⓘ More</button></div>
           </div>`;
       }).join("")}</div>`;
 
+      // ⓘ More opens the asteroid's pop-up — without also tracing its path (the card's own click).
+      host.querySelectorAll(".sw-neo-more").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); window.SwExplain?.asteroid(JSON.parse(b.dataset.neo)); }));
+      window.SwExplain?.neo(enriched);
       // Wire the cards to the map: click/Enter traces the path, hover previews it.
       host.querySelectorAll(".sw-neo[data-i]").forEach((card) => {
         const i = +card.dataset.i;

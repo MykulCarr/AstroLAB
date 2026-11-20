@@ -324,6 +324,18 @@ Four things to know before editing it:
   About section was missing its card.
 - **CSS has no linter here.** `npm run lint` checks JS only; a bad comment or brace in a
   stylesheet fails silently, rule by rule. After a CSS edit, screenshot the page.
+- **Space Weather in plain words (`spaceweather-explain.js`, 2026-11-20).** spaceweather.js hands
+  over the NOAA scales, Kp and the asteroid list; this renders **What it means tonight**
+  (aurora odds, storm, radio/GPS/satellites, closest asteroid) and the pop-ups. Aurora
+  odds use **magnetic** latitude (dipole pole ≈ 80.8°N, 72.7°W) against the aurora panel's
+  Kp→reach table: at/above reach = likely, within 5° = low on the horizon. Every
+  `details.has-why` (scales, readings, cycle tiles, alerts, flare explainer) opens in the
+  shared pop-up — one delegated handler; without scripts they still unfold. Region cards
+  carry their NOAA record in `data-ar`; NOAA writes the magnetic class as words or letters
+  ("BG" = Beta-Gamma), both decoded. Asteroid cards keep "tap to trace the path" and gain
+  **ⓘ More** (stopPropagation, so it doesn't trace). The asteroid safety line quotes NASA's
+  actual claim (no known asteroid > 140 m with a significant chance of impact in 100 years).
+  Solar-wind density is gone since NOAA's 1-day feeds were retired (summary feeds only).
 - **`sun-moon.js` accuracy:** the Moon uses the 14 largest Meeus (ch. 47) longitude terms.
   Check any edit against Meeus Example 47.a (1992-04-12 0h TD, λ = 133.163°) and a known
   eclipse (elongation ≈ 0°/180°): a first version had four term signs flipped and was

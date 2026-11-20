@@ -391,3 +391,21 @@
 .sw-frwhy .sw-why p:last-child { margin-bottom: 0; }
 .sw-frwhy .sw-why b { color: var(--text); }
 .sw-frwhy .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95em; color: var(--cool); }
+
+/* "What it means tonight" (spaceweather-explain.js) */
+.sw-tonight { margin: 4px 0 26px; padding: 16px 18px; border-radius: var(--radius); border: 1px solid var(--border-2); background: linear-gradient(135deg, rgba(139,92,246,.12), rgba(56,189,248,.05) 60%, var(--panel)); }
+.sw-tonight:empty { display: none; }
+.sw-tonight h2 { margin: 0 0 10px; font-size: 17px; }
+.sw-tonight ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sw-tonight li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); font-size: 14px; }
+.sw-tonight li > span:first-child { font-size: 18px; flex: none; }
+.sw-tonight li > span:nth-child(2) { flex: 1; min-width: 0; color: var(--muted); }
+.sw-tonight li b { color: var(--text); }
+.sw-tonight li a { color: var(--accent-2); }
+.sw-tonight li.good { border-color: rgba(52,211,153,.4); }
+.sw-tonight li.warm { border-color: rgba(251,146,60,.45); }
+.sw-tn-go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; text-decoration: none; font-size: 20px; background: var(--panel-2); }
+/* Region cards and readings open pop-ups now: look tappable. */
+.sw-frchip[data-ar] { cursor: pointer; }
+.sw-frchip[data-ar]:hover, .sw-frchip[data-ar]:focus-visible { border-color: var(--accent-2); }
+.sw-neo-more { font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent-2); background: none; border: 0; cursor: pointer; padding: 0; }
