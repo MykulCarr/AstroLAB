@@ -22,6 +22,7 @@ object.
 | `name` | ✓ | display name |
 | `emoji` | ✓ | glyph in the summary row |
 | `group` | ✓ | `"nasa"` \| `"intl"` \| `"commercial"` |
+| `dest` | ✓ | where it went, for the Destination filter: `earth` (Earth orbit & launch), `moon`, `sun`, `mercury`, `venus`, `mars`, `jupiter`, `saturn`, `outer`, `small` (asteroids & comets), `scope` (space telescopes) |
 | `operator` | ✓ | agency/company in the byline, e.g. `"NASA / JPL"` |
 | `crewed` | ✓ | `true` = crewed, `false` = robotic |
 | `when` | ✓ | human-readable date/span. **Include a month where ordering matters** — the sort reads a year plus an optional month out of this string, so `"Jul 1969"` sorts after `"Mar 1969"` |

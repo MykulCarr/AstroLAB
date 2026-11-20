@@ -336,6 +336,16 @@ Four things to know before editing it:
   **ⓘ More** (stopPropagation, so it doesn't trace). The asteroid safety line quotes NASA's
   actual claim (no known asteroid > 140 m with a significant chance of impact in 100 years).
   Solar-wind density is gone since NOAA's 1-day feeds were retired (summary feeds only).
+- **Missions browse (2026-11-20).** A filter bar (search, agency, destination, decade,
+  status, crewed/robotic, sort) over a card grid; a card opens the mission's story in a
+  wide pop-up and the panel modules (recap, launch tracker, probe position, journey map)
+  are hydrated on the pop-up's card element — they only ever query inside what they're
+  given. `/missions#<id>` opens a mission (Library search). `dest` was added to all 118
+  entries as a text insert after each `"group"` line (never re-serialise missions.json).
+  The About card's counts are filled from the data so they can't go stale.
+- **Currents detail views** now cover 12 programs; the 6 added 2026-11-20 (DESI, Simons
+  Observatory, EHT, Advanced LIGO, ALMA, SKA) were researched and adversarially
+  fact-checked by workflow (28 corrections) and carry `checked` tags.
 - **`sun-moon.js` accuracy:** the Moon uses the 14 largest Meeus (ch. 47) longitude terms.
   Check any edit against Meeus Example 47.a (1992-04-12 0h TD, λ = 133.163°) and a known
   eclipse (elongation ≈ 0°/180°): a first version had four term signs flipped and was

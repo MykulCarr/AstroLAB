@@ -25,7 +25,7 @@
 
   const STUDIES = [
     // ---- Cosmology & Dark Universe ----
-    { name: "Dark Energy Spectroscopic Instrument (DESI)", host: "Lawrence Berkeley National Lab / DOE", loc: "Kitt Peak National Observatory, Arizona", cat: "cosmology", status: "active", tags: ["spectroscopy", "BAO"], url: "https://www.desi.lbl.gov/",
+    { name: "Dark Energy Spectroscopic Instrument (DESI)", host: "Lawrence Berkeley National Lab / DOE", loc: "Kitt Peak National Observatory, Arizona", cat: "cosmology", status: "active", tags: ["spectroscopy", "BAO"], url: "https://www.desi.lbl.gov/", checked: { date: "2026-11-20", source: "DESI collaboration", url: "https://www.desi.lbl.gov/", changed: true },
       desc: "Building the largest 3-D map of the Universe by measuring redshifts of tens of millions of galaxies and quasars to trace dark energy through baryon acoustic oscillations." },
     { name: "Euclid", host: "European Space Agency (with NASA)", loc: "Sun–Earth L2", cat: "cosmology", status: "active", tags: ["space telescope", "weak lensing"], url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid", checked: { date: "2026-11-18", source: "ESA", url: "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe", changed: true },
       desc: "Mapping the dark Universe over a third of the sky via weak gravitational lensing and galaxy clustering out to redshift ~2 to test dark energy and gravity." },
@@ -37,7 +37,7 @@
       desc: "A wide-field infrared survey telescope targeting dark energy, microlensing exoplanets and a vast census of galaxies. It launched on a Falcon Heavy on 30 August 2026, months ahead of its original schedule, and is finishing its roughly three-month checkout. NASA is scheduled to release its first images on December 7, 2026, with science observations to follow." },
 
     // ---- Cosmic Microwave Background ----
-    { name: "Simons Observatory", host: "Simons Foundation / Princeton, UC San Diego et al.", loc: "Cerro Toco, Atacama, Chile", cat: "cmb", status: "commish", tags: ["CMB", "polarization"], url: "https://simonsobservatory.org/",
+    { name: "Simons Observatory", host: "Simons Foundation / Princeton, UC San Diego et al.", loc: "Cerro Toco, Atacama, Chile", cat: "cmb", status: "commish", tags: ["CMB", "polarization"], url: "https://simonsobservatory.org/", checked: { date: "2026-11-20", source: "Simons Observatory", url: "https://simonsobservatory.org/", changed: true },
       desc: "New microwave telescopes measuring the cosmic microwave background to probe cosmic inflation, neutrino mass and the contents of the early Universe." },
     { name: "South Pole Telescope (SPT)", host: "University of Chicago", loc: "Amundsen–Scott South Pole Station", cat: "cmb", status: "active", tags: ["CMB", "galaxy clusters"], url: "https://pole.uchicago.edu/",
       desc: "A 10 m telescope surveying the CMB and finding galaxy clusters via the Sunyaev–Zel'dovich effect from the exceptionally dry polar plateau." },
@@ -45,7 +45,7 @@
       desc: "Small-aperture telescopes hunting the primordial gravitational-wave signature — B-mode polarization — that cosmic inflation would imprint on the CMB." },
 
     // ---- Gravitational Waves ----
-    { name: "Advanced LIGO", host: "Caltech & MIT — LIGO Laboratory (NSF)", loc: "Hanford, WA & Livingston, LA", cat: "gw", status: "commish", tags: ["interferometer", "post-O4 upgrades"], url: "https://www.ligo.caltech.edu/",
+    { name: "Advanced LIGO", host: "Caltech & MIT — LIGO Laboratory (NSF)", loc: "Hanford, WA & Livingston, LA", cat: "gw", status: "commish", tags: ["interferometer", "post-O4 upgrades"], url: "https://www.ligo.caltech.edu/", checked: { date: "2026-11-20", source: "LIGO Caltech", url: "https://www.ligo.caltech.edu/news/ligo20160211", changed: true },
       desc: "Twin 4 km laser interferometers that detect gravitational waves from merging black holes and neutron stars. The O4 run ended in November 2025 after about 300 candidate signals; the detectors are now in an upgrade and commissioning phase ahead of the next observing run." },
     { name: "Virgo", host: "European Gravitational Observatory (EGO)", loc: "Cascina, Italy", cat: "gw", status: "active", tags: ["interferometer"], url: "https://www.virgo-gw.eu/",
       desc: "A 3 km interferometer that, with LIGO and KAGRA, forms a global network triangulating gravitational-wave sources on the sky." },
@@ -57,7 +57,7 @@
       desc: "A future trio of spacecraft forming a million-kilometre laser interferometer to detect millihertz gravitational waves from massive black-hole mergers." },
 
     // ---- Black Holes ----
-    { name: "Event Horizon Telescope (EHT)", host: "Global VLBI consortium (led from Harvard/SAO)", loc: "Earth-spanning radio array", cat: "bh", status: "active", tags: ["VLBI", "imaging"], url: "https://eventhorizontelescope.org/",
+    { name: "Event Horizon Telescope (EHT)", host: "Global VLBI consortium (led from Harvard/SAO)", loc: "Earth-spanning radio array", cat: "bh", status: "active", tags: ["VLBI", "imaging"], url: "https://eventhorizontelescope.org/", checked: { date: "2026-11-20", source: "ESO", url: "https://www.eso.org/public/news/eso1907/", changed: true },
       desc: "Links radio dishes worldwide into an Earth-sized telescope that imaged the shadows of the black holes in M87 and the Milky Way's own Sgr A*." },
     { name: "GRAVITY / VLT Interferometer", host: "ESO & Max Planck Inst. for Extraterrestrial Physics", loc: "Cerro Paranal, Chile", cat: "bh", status: "active", tags: ["interferometry", "infrared"], url: "https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/gravity/",
       desc: "Combines the four 8 m VLT telescopes to track stars whipping around the Galactic-centre black hole and test gravity in the strong-field regime." },
@@ -93,7 +93,7 @@
       desc: "A 64-dish radio array — an SKA precursor — imaging the radio sky, pulsars and the Galactic centre with exceptional sensitivity." },
     { name: "FAST", host: "National Astronomical Observatories, CAS", loc: "Guizhou, China", cat: "radio", status: "active", tags: ["single dish", "pulsars"], url: "https://fast.bao.ac.cn/",
       desc: "The 500 m Aperture Spherical Telescope — the world's largest filled-aperture dish — surveying pulsars, hydrogen and fast radio bursts." },
-    { name: "Square Kilometre Array (SKA)", host: "SKA Observatory (intergovernmental)", loc: "South Africa & Western Australia", cat: "radio", status: "building", tags: ["next-gen", "array"], url: "https://www.skao.int/",
+    { name: "Square Kilometre Array (SKA)", host: "SKA Observatory (intergovernmental)", loc: "South Africa & Western Australia", cat: "radio", status: "building", tags: ["next-gen", "array"], url: "https://www.skao.int/", checked: { date: "2026-11-20", source: "SKAO", url: "https://www.skao.int/en/explore/construction-journey", changed: true },
       desc: "A continent-scale radio array under construction — SKA-Mid in the Karoo and SKA-Low in Australia — to map hydrogen across cosmic time." },
     { name: "Karl G. Jansky Very Large Array (VLA)", host: "U.S. National Radio Astronomy Observatory", loc: "Plains of San Agustin, New Mexico", cat: "radio", status: "active", tags: ["interferometer"], url: "https://public.nrao.edu/telescopes/vla/",
       desc: "A 27-antenna radio interferometer studying everything from protostars to distant radio galaxies, and the testbed for the planned ngVLA." },
@@ -107,7 +107,7 @@
       desc: "The flagship 6.5 m infrared observatory probing the first galaxies, star birth and exoplanet atmospheres — the defining telescope of the decade." },
     { name: "Hubble Space Telescope (HST)", host: "STScI — NASA & ESA", loc: "Low Earth orbit", cat: "galaxies", status: "active", tags: ["UV/optical"], url: "https://hubblesite.org/", checked: { date: "2026-11-18", source: "The Register / NASA RFI", url: "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622", changed: true },
       desc: "After three decades, Hubble continues UV–optical imaging and spectroscopy, complementing Webb across the electromagnetic spectrum." },
-    { name: "ALMA", host: "ESO / NRAO / NAOJ", loc: "Chajnantor plateau, Chile", cat: "galaxies", status: "active", tags: ["mm/submm", "disks"], url: "https://www.almaobservatory.org/",
+    { name: "ALMA", host: "ESO / NRAO / NAOJ", loc: "Chajnantor plateau, Chile", cat: "galaxies", status: "active", tags: ["mm/submm", "disks"], url: "https://www.almaobservatory.org/", checked: { date: "2026-11-20", source: "ESO", url: "https://www.eso.org/public/teles-instr/alma/", changed: true },
       desc: "A 66-antenna array imaging cold gas and dust — protoplanetary disks, star formation and high-redshift galaxies — at millimetre wavelengths." },
     { name: "Sloan Digital Sky Survey V (SDSS-V)", host: "International consortium", loc: "Apache Point (NM) & Las Campanas (Chile)", cat: "galaxies", status: "active", tags: ["spectroscopy", "multi-object"], url: "https://www.sdss.org/",
       desc: "An all-sky, multi-epoch spectroscopic survey — Milky Way Mapper, Black Hole Mapper and Local Volume Mapper — charting stars, black holes and the interstellar medium." },

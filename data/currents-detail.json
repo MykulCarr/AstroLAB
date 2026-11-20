@@ -2,107 +2,820 @@
   "_note": "Optional detail for Currents cards, keyed by the program's exact `name` in assets/currents.js. Fetched the first time a card is opened. Each: { story: [{date, heading, body}], stats: [{label, value, note?}], links: [{label, url}] }. Every fact needs a source in links; keep it current (check-curated.js watches this file).",
   "Nancy Grace Roman Space Telescope": {
     "story": [
-      { "date": "August 30, 2026", "heading": "Launch on Falcon Heavy", "body": "Roman lifted off from Kennedy Space Center's pad 39A at 7:26 a.m. EDT, ahead of its planned schedule, and headed for the Sun–Earth L2 point about 1.5 million km away." },
-      { "date": "Sep – Dec 2026", "heading": "Checkout", "body": "About three months of commissioning after arrival: cooling the instruments, aligning the optics and calibrating the 300-megapixel Wide Field Instrument and the Coronagraph." },
-      { "date": "December 7, 2026", "heading": "First images", "body": "NASA is due to release Roman's first images during a live stream from the American Geophysical Union meeting in San Francisco." },
-      { "date": "2027 onward", "heading": "Five years of surveys", "body": "The primary mission is five years, with a possible five-year extension: wide surveys to measure how dark energy has shaped the expanding Universe, a microlensing census of exoplanets toward the Milky Way's centre, and a test of technology for imaging planets around other stars." }
+      {
+        "date": "August 30, 2026",
+        "heading": "Launch on Falcon Heavy",
+        "body": "Roman lifted off from Kennedy Space Center's pad 39A at 7:26 a.m. EDT, ahead of its planned schedule, and headed for the Sun–Earth L2 point about 1.5 million km away."
+      },
+      {
+        "date": "Sep – Dec 2026",
+        "heading": "Checkout",
+        "body": "About three months of commissioning after arrival: cooling the instruments, aligning the optics and calibrating the 300-megapixel Wide Field Instrument and the Coronagraph."
+      },
+      {
+        "date": "December 7, 2026",
+        "heading": "First images",
+        "body": "NASA is due to release Roman's first images during a live stream from the American Geophysical Union meeting in San Francisco."
+      },
+      {
+        "date": "2027 onward",
+        "heading": "Five years of surveys",
+        "body": "The primary mission is five years, with a possible five-year extension: wide surveys to measure how dark energy has shaped the expanding Universe, a microlensing census of exoplanets toward the Milky Way's centre, and a test of technology for imaging planets around other stars."
+      }
     ],
     "stats": [
-      { "label": "Mirror", "value": "2.4 m", "note": "same size as Hubble's" },
-      { "label": "Camera", "value": "300 megapixels", "note": "Wide Field Instrument" },
-      { "label": "Orbit", "value": "Sun–Earth L2" },
-      { "label": "Primary mission", "value": "5 years", "note": "extension possible" },
-      { "label": "Cost", "value": "~$4.3 billion" }
+      {
+        "label": "Mirror",
+        "value": "2.4 m",
+        "note": "same size as Hubble's"
+      },
+      {
+        "label": "Camera",
+        "value": "300 megapixels",
+        "note": "Wide Field Instrument"
+      },
+      {
+        "label": "Orbit",
+        "value": "Sun–Earth L2"
+      },
+      {
+        "label": "Primary mission",
+        "value": "5 years",
+        "note": "extension possible"
+      },
+      {
+        "label": "Cost",
+        "value": "~$4.3 billion"
+      }
     ],
     "links": [
-      { "label": "NASA: Roman's launch", "url": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/" },
-      { "label": "NASA: first images on December 7", "url": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/" },
-      { "label": "Planetary Society: Roman has launched", "url": "https://www.planetary.org/articles/the-nancy-grace-roman-space-telescope-launch" }
+      {
+        "label": "NASA: Roman's launch",
+        "url": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/"
+      },
+      {
+        "label": "NASA: first images on December 7",
+        "url": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/"
+      },
+      {
+        "label": "Planetary Society: Roman has launched",
+        "url": "https://www.planetary.org/articles/the-nancy-grace-roman-space-telescope-launch"
+      }
     ]
   },
   "James Webb Space Telescope (JWST)": {
     "story": [
-      { "date": "December 25, 2021", "heading": "Launch and unfolding", "body": "Webb launched on an Ariane 5 from French Guiana and spent weeks unfolding its sunshield and 18-segment gold-coated mirror on the way to the Sun–Earth L2 point." },
-      { "date": "July 12, 2022", "heading": "First images", "body": "The first full-colour images — including the deepest infrared view of the Universe yet taken — opened science operations." },
-      { "date": "July 1, 2026", "heading": "Fifth year of science", "body": "Cycle 5 began after a record round of proposals: more than 2,900 were submitted and 254 approved, about 8,000 hours of prime observing time. Many pair Webb with Hubble or the ALMA radio array." }
+      {
+        "date": "December 25, 2021",
+        "heading": "Launch and unfolding",
+        "body": "Webb launched on an Ariane 5 from French Guiana and spent weeks unfolding its sunshield and 18-segment gold-coated mirror on the way to the Sun–Earth L2 point."
+      },
+      {
+        "date": "July 12, 2022",
+        "heading": "First images",
+        "body": "The first full-colour images — including the deepest infrared view of the Universe yet taken — opened science operations."
+      },
+      {
+        "date": "July 1, 2026",
+        "heading": "Fifth year of science",
+        "body": "Cycle 5 began after a record round of proposals: more than 2,900 were submitted and 254 approved, about 8,000 hours of prime observing time. Many pair Webb with Hubble or the ALMA radio array."
+      }
     ],
     "stats": [
-      { "label": "Mirror", "value": "6.5 m", "note": "18 hexagonal segments" },
-      { "label": "Orbit", "value": "Sun–Earth L2" },
-      { "label": "Partners", "value": "NASA, ESA, CSA" },
-      { "label": "Cycle 5 demand", "value": "2,900+ proposals", "note": "about 8% accepted" }
+      {
+        "label": "Mirror",
+        "value": "6.5 m",
+        "note": "18 hexagonal segments"
+      },
+      {
+        "label": "Orbit",
+        "value": "Sun–Earth L2"
+      },
+      {
+        "label": "Partners",
+        "value": "NASA, ESA, CSA"
+      },
+      {
+        "label": "Cycle 5 demand",
+        "value": "2,900+ proposals",
+        "note": "about 8% accepted"
+      }
     ],
     "links": [
-      { "label": "STScI: Cycle 5 programme announced", "url": "https://www.stsci.edu/contents/news/jwst/2026/stsci-announces-the-jwst-cycle-5-general-observer-program" },
-      { "label": "STScI: Cycle 5 proposal selection", "url": "https://www.stsci.edu/contents/newsletters/2026-volume-43-issue-01/jwst-cycle-5-proposal-selection" }
+      {
+        "label": "STScI: Cycle 5 programme announced",
+        "url": "https://www.stsci.edu/contents/news/jwst/2026/stsci-announces-the-jwst-cycle-5-general-observer-program"
+      },
+      {
+        "label": "STScI: Cycle 5 proposal selection",
+        "url": "https://www.stsci.edu/contents/newsletters/2026-volume-43-issue-01/jwst-cycle-5-proposal-selection"
+      }
     ]
   },
   "Vera C. Rubin Observatory — LSST": {
     "story": [
-      { "date": "June 23, 2025", "heading": "First Look", "body": "Rubin released its first images, a preview of what its 3,200-megapixel camera — the largest ever built for astronomy — can do on the Simonyi Survey Telescope." },
-      { "date": "February 24, 2026", "heading": "Alerts switched on", "body": "Rubin sent out 800,000 public alerts in a single night — supernovae, variable stars, active galaxies and moving asteroids — as its real-time alert system went live." },
-      { "date": "June 30, 2026", "heading": "The ten-year survey begins", "body": "After commissioning cleared reviews of image quality, speed, uptime and calibration, the Legacy Survey of Space and Time officially began: the whole southern sky every few nights for a decade, with up to seven million alerts a night once its reference images are built." },
-      { "date": "around 2028", "heading": "First data release", "body": "The first annual data release is expected roughly two years after the survey's start." }
+      {
+        "date": "June 23, 2025",
+        "heading": "First Look",
+        "body": "Rubin released its first images, a preview of what its 3,200-megapixel camera — the largest ever built for astronomy — can do on the Simonyi Survey Telescope."
+      },
+      {
+        "date": "February 24, 2026",
+        "heading": "Alerts switched on",
+        "body": "Rubin sent out 800,000 public alerts in a single night — supernovae, variable stars, active galaxies and moving asteroids — as its real-time alert system went live."
+      },
+      {
+        "date": "June 30, 2026",
+        "heading": "The ten-year survey begins",
+        "body": "After commissioning cleared reviews of image quality, speed, uptime and calibration, the Legacy Survey of Space and Time officially began: the whole southern sky every few nights for a decade, with up to seven million alerts a night once its reference images are built."
+      },
+      {
+        "date": "around 2028",
+        "heading": "First data release",
+        "body": "The first annual data release is expected roughly two years after the survey's start."
+      }
     ],
     "stats": [
-      { "label": "Camera", "value": "3,200 megapixels", "note": "largest astronomy camera" },
-      { "label": "Survey", "value": "10 years", "note": "began June 30, 2026" },
-      { "label": "Alerts", "value": "up to 7 million / night" },
-      { "label": "Site", "value": "Cerro Pachón, Chile" }
+      {
+        "label": "Camera",
+        "value": "3,200 megapixels",
+        "note": "largest astronomy camera"
+      },
+      {
+        "label": "Survey",
+        "value": "10 years",
+        "note": "began June 30, 2026"
+      },
+      {
+        "label": "Alerts",
+        "value": "up to 7 million / night"
+      },
+      {
+        "label": "Site",
+        "value": "Cerro Pachón, Chile"
+      }
     ],
     "links": [
-      { "label": "University of Washington: the ten-year survey begins", "url": "https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/" },
-      { "label": "SLAC: Rubin launches its real-time alerts", "url": "https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring" }
+      {
+        "label": "University of Washington: the ten-year survey begins",
+        "url": "https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/"
+      },
+      {
+        "label": "SLAC: Rubin launches its real-time alerts",
+        "url": "https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring"
+      }
     ]
   },
   "Euclid": {
     "story": [
-      { "date": "July 1, 2023", "heading": "Launch", "body": "Euclid launched on a SpaceX Falcon 9 and settled at the Sun–Earth L2 point to map the shapes and distances of billions of galaxies." },
-      { "date": "November 12, 2026", "heading": "DR1-Foundation", "body": "ESA released the first part of Euclid's first major data release: about 13 months of observations covering some 1,900 square degrees, catalogues of more than 900 million galaxies and about 15,000 candidate gravitational lenses." },
-      { "date": "mid-2027", "heading": "Full DR1", "body": "The higher-level products needed for dark-energy and dark-matter results — weak lensing and galaxy clustering — are due with the complete first data release." }
+      {
+        "date": "July 1, 2023",
+        "heading": "Launch",
+        "body": "Euclid launched on a SpaceX Falcon 9 and settled at the Sun–Earth L2 point to map the shapes and distances of billions of galaxies."
+      },
+      {
+        "date": "November 12, 2026",
+        "heading": "DR1-Foundation",
+        "body": "ESA released the first part of Euclid's first major data release: about 13 months of observations covering some 1,900 square degrees, catalogues of more than 900 million galaxies and about 15,000 candidate gravitational lenses."
+      },
+      {
+        "date": "mid-2027",
+        "heading": "Full DR1",
+        "body": "The higher-level products needed for dark-energy and dark-matter results — weak lensing and galaxy clustering — are due with the complete first data release."
+      }
     ],
     "stats": [
-      { "label": "Orbit", "value": "Sun–Earth L2" },
-      { "label": "DR1-Foundation sky", "value": "~1,900 deg²" },
-      { "label": "Galaxies catalogued", "value": "900 million+" },
-      { "label": "Lens candidates", "value": "~15,000" }
+      {
+        "label": "Orbit",
+        "value": "Sun–Earth L2"
+      },
+      {
+        "label": "DR1-Foundation sky",
+        "value": "~1,900 deg²"
+      },
+      {
+        "label": "Galaxies catalogued",
+        "value": "900 million+"
+      },
+      {
+        "label": "Lens candidates",
+        "value": "~15,000"
+      }
     ],
     "links": [
-      { "label": "ESA: Euclid lays the foundation for its 3D map", "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe" },
-      { "label": "ESA Cosmos: DR1 timeline", "url": "https://www.cosmos.esa.int/web/euclid/dr1-timeline" }
+      {
+        "label": "ESA: Euclid lays the foundation for its 3D map",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe"
+      },
+      {
+        "label": "ESA Cosmos: DR1 timeline",
+        "url": "https://www.cosmos.esa.int/web/euclid/dr1-timeline"
+      }
     ]
   },
   "Hubble Space Telescope (HST)": {
     "story": [
-      { "date": "April 24, 1990", "heading": "Launch — and a flawed mirror", "body": "Space Shuttle Discovery deployed Hubble, whose first images came back blurred by a mirror ground to the wrong shape. Astronauts installed corrective optics in 1993, the first of five servicing missions that ended in 2009." },
-      { "date": "June 2024", "heading": "One-gyroscope mode", "body": "To stretch its life, NASA began pointing Hubble with a single gyroscope, keeping one in reserve — a little less efficient, and unable to track solar-system objects closer than Mars." },
-      { "date": "October 2026", "heading": "Reboost, service or deorbit?", "body": "Hubble's orbit is decaying, with about a 50% chance of reentry by the end of 2033. NASA asked industry for ideas on raising it to at least 600 km, servicing it, or grappling it for a controlled reentry. Congress funded it at $98.3 million for fiscal 2026." }
+      {
+        "date": "April 24, 1990",
+        "heading": "Launch — and a flawed mirror",
+        "body": "Space Shuttle Discovery deployed Hubble, whose first images came back blurred by a mirror ground to the wrong shape. Astronauts installed corrective optics in 1993, the first of five servicing missions that ended in 2009."
+      },
+      {
+        "date": "June 2024",
+        "heading": "One-gyroscope mode",
+        "body": "To stretch its life, NASA began pointing Hubble with a single gyroscope, keeping one in reserve — a little less efficient, and unable to track solar-system objects closer than Mars."
+      },
+      {
+        "date": "October 2026",
+        "heading": "Reboost, service or deorbit?",
+        "body": "Hubble's orbit is decaying, with about a 50% chance of reentry by the end of 2033. NASA asked industry for ideas on raising it to at least 600 km, servicing it, or grappling it for a controlled reentry. Congress funded it at $98.3 million for fiscal 2026."
+      }
     ],
     "stats": [
-      { "label": "Mirror", "value": "2.4 m" },
-      { "label": "Orbit", "value": "Low Earth orbit", "note": "decaying; no propulsion" },
-      { "label": "Servicing missions", "value": "5", "note": "1993 – 2009" },
-      { "label": "FY2026 funding", "value": "$98.3 million", "note": "request was $85 million" }
+      {
+        "label": "Mirror",
+        "value": "2.4 m"
+      },
+      {
+        "label": "Orbit",
+        "value": "Low Earth orbit",
+        "note": "decaying; no propulsion"
+      },
+      {
+        "label": "Servicing missions",
+        "value": "5",
+        "note": "1993 – 2009"
+      },
+      {
+        "label": "FY2026 funding",
+        "value": "$98.3 million",
+        "note": "request was $85 million"
+      }
     ],
     "links": [
-      { "label": "The Register: NASA ponders servicing or deorbit (Oct 2026)", "url": "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622" },
-      { "label": "Planetary Society: FY2026 budget as enacted", "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget" }
+      {
+        "label": "The Register: NASA ponders servicing or deorbit (Oct 2026)",
+        "url": "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622"
+      },
+      {
+        "label": "Planetary Society: FY2026 budget as enacted",
+        "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget"
+      }
     ]
   },
   "Chandra X-ray Observatory": {
     "story": [
-      { "date": "July 23, 1999", "heading": "Launch on Columbia", "body": "Space Shuttle Columbia carried Chandra to orbit; its first image, of the supernova remnant Cassiopeia A, revealed the neutron star at the centre." },
-      { "date": "2006", "heading": "The Bullet Cluster", "body": "Chandra's X-ray view of two colliding galaxy clusters showed their hot gas pulled apart from most of their mass — one of the clearest pieces of evidence that dark matter is real." },
-      { "date": "2024 – 2026", "heading": "Fighting for its budget", "body": "Proposed cuts in 2025 and a 2026 request to cancel it outright were both reversed by Congress, which funded Chandra at $63 million for fiscal 2026. The 2027 request leaves it out again, and that budget is still being decided." }
+      {
+        "date": "July 23, 1999",
+        "heading": "Launch on Columbia",
+        "body": "Space Shuttle Columbia carried Chandra to orbit; its first image, of the supernova remnant Cassiopeia A, revealed the neutron star at the centre."
+      },
+      {
+        "date": "2006",
+        "heading": "The Bullet Cluster",
+        "body": "Chandra's X-ray view of two colliding galaxy clusters showed their hot gas pulled apart from most of their mass — one of the clearest pieces of evidence that dark matter is real."
+      },
+      {
+        "date": "2024 – 2026",
+        "heading": "Fighting for its budget",
+        "body": "Proposed cuts in 2025 and a 2026 request to cancel it outright were both reversed by Congress, which funded Chandra at $63 million for fiscal 2026. The 2027 request leaves it out again, and that budget is still being decided."
+      }
     ],
     "stats": [
-      { "label": "Launched", "value": "July 23, 1999", "note": "STS-93, Columbia" },
-      { "label": "Orbit", "value": "High Earth orbit", "note": "elliptical, ~64 hours" },
-      { "label": "FY2026 funding", "value": "$63 million", "note": "after a request to cancel" }
+      {
+        "label": "Launched",
+        "value": "July 23, 1999",
+        "note": "STS-93, Columbia"
+      },
+      {
+        "label": "Orbit",
+        "value": "High Earth orbit",
+        "note": "elliptical, ~64 hours"
+      },
+      {
+        "label": "FY2026 funding",
+        "value": "$63 million",
+        "note": "after a request to cancel"
+      }
     ],
     "links": [
-      { "label": "Planetary Society: FY2026 budget as enacted", "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget" },
-      { "label": "Chandra X-ray Center", "url": "https://chandra.harvard.edu/" }
+      {
+        "label": "Planetary Society: FY2026 budget as enacted",
+        "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget"
+      },
+      {
+        "label": "Chandra X-ray Center",
+        "url": "https://chandra.harvard.edu/"
+      }
+    ]
+  },
+  "Dark Energy Spectroscopic Instrument (DESI)": {
+    "story": [
+      {
+        "date": "May 2021",
+        "heading": "Main survey begins",
+        "body": "DESI started its five-year survey on the 4-metre Mayall Telescope at Kitt Peak, Arizona. Robots aim 5,000 optical fibres at 5,000 galaxies at once, and ten spectrographs split each one's light into a spectrum, which gives the galaxy's distance."
+      },
+      {
+        "date": "June 13, 2023",
+        "heading": "Early Data Release",
+        "body": "The first public release held spectra of 1.8 million objects from the test phase, called Survey Validation, which ran from December 2020 to June 2021."
+      },
+      {
+        "date": "March 19, 2025",
+        "heading": "DR1 goes public",
+        "body": "Data Release 1 opened 18.7 million spectra from the first 13 months of the main survey (May 2021 to June 2022) to anyone."
+      },
+      {
+        "date": "March 19, 2025",
+        "heading": "Hints that dark energy is changing",
+        "body": "Results from three years of data on nearly 15 million galaxies and quasars, combined with other measurements, favour a dark energy that weakens over time. The strength of that preference ranges from 2.8 to 4.2 sigma depending on the data combined. That is short of the 5-sigma level physicists need to claim a discovery, so the idea is still unconfirmed."
+      },
+      {
+        "date": "April 15, 2026",
+        "heading": "Planned map complete",
+        "body": "DESI announced it had finished the sky area in its original five-year plan. It recorded more than 47 million galaxies and quasars, well past the 34 million planned, plus more than 20 million stars in our own galaxy."
+      },
+      {
+        "date": "2027–2028",
+        "heading": "What's next",
+        "body": "The first dark energy results from the full five-year dataset are expected in 2027. Observing continues through 2028, growing the map by about 20%, from 14,000 to 17,000 square degrees. No date has been announced for the next public data release."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Telescope",
+        "value": "4 m Mayall",
+        "note": "Kitt Peak National Observatory, Arizona"
+      },
+      {
+        "label": "Fibres",
+        "value": "5,000",
+        "note": "robotically positioned, feeding 10 spectrographs"
+      },
+      {
+        "label": "Galaxies and quasars",
+        "value": "47 million+",
+        "note": "34 million planned"
+      },
+      {
+        "label": "Stars",
+        "value": "20 million+",
+        "note": "Milky Way stars"
+      },
+      {
+        "label": "Sky mapped",
+        "value": "14,000 sq deg",
+        "note": "growing to about 17,000 by 2028"
+      },
+      {
+        "label": "Public spectra (DR1)",
+        "value": "18.7 million"
+      }
+    ],
+    "links": [
+      {
+        "label": "DESI collaboration home page",
+        "url": "https://www.desi.lbl.gov/"
+      },
+      {
+        "label": "DESI public data releases (EDR, DR1)",
+        "url": "https://data.desi.lbl.gov/doc/releases/"
+      },
+      {
+        "label": "UC Santa Cruz: DESI completes planned 3D map of the universe (Berkeley Lab release, Apr 15, 2026)",
+        "url": "https://news.ucsc.edu/2026/04/desi-complete-3d-map/"
+      },
+      {
+        "label": "Berkeley Lab via EurekAlert: New DESI results strengthen hints that dark energy may evolve (Mar 19, 2025)",
+        "url": "https://www.eurekalert.org/news-releases/1077218"
+      },
+      {
+        "label": "DESI DR2 Results II: BAO measurements and cosmological constraints (arXiv:2503.14738)",
+        "url": "https://arxiv.org/pdf/2503.14738"
+      }
+    ]
+  },
+  "Simons Observatory": {
+    "story": [
+      {
+        "date": "Late April 2024",
+        "heading": "Small telescopes start observing",
+        "body": "Two of the observatory's Small Aperture Telescopes, each 0.4 m across, were calibrated and taking measurements high in Chile's Atacama Desert. They hunt the faint swirls called B-modes in the cosmic microwave background, the afterglow of the Big Bang."
+      },
+      {
+        "date": "February 22, 2025",
+        "heading": "Large telescope first light",
+        "body": "After its two roughly 6-metre mirrors were installed, the Large Aperture Telescope took its first image, of Mars. The milestone was announced on March 17, 2025."
+      },
+      {
+        "date": "October 22, 2026",
+        "heading": "Fully online",
+        "body": "After two years of calibration, all four telescopes are working, with 98,000 detectors in all. Maps from just a few months of data are already deeper and less noisy than those from the Planck satellite."
+      },
+      {
+        "date": "Coming year",
+        "heading": "More telescopes",
+        "body": "Three more Small Aperture Telescopes, funded by the UK and Japan, are due in the coming year. Recently installed NSF-funded instruments double the large telescope's mapping speed."
+      },
+      {
+        "date": "Next few years",
+        "heading": "Data and B-modes",
+        "body": "A first public data release is planned once a data-management tool is finished, with no date given. It will take a few years of data before B-modes might be detectable."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Telescopes",
+        "value": "4",
+        "note": "3 Small Aperture (0.4 m) + 1 Large Aperture (6 m mirrors)"
+      },
+      {
+        "label": "Detectors",
+        "value": "98,000",
+        "note": "more than 16× the Atacama Cosmology Telescope"
+      },
+      {
+        "label": "Coverage",
+        "value": "Half the sky",
+        "note": "rescanned every couple of days by the large telescope"
+      },
+      {
+        "label": "Site",
+        "value": "Cerro Toco, Chile",
+        "note": "Atacama Desert"
+      },
+      {
+        "label": "People",
+        "value": "Nearly 500",
+        "note": "directly involved"
+      }
+    ],
+    "links": [
+      {
+        "label": "Simons Observatory home page",
+        "url": "https://simonsobservatory.org/"
+      },
+      {
+        "label": "Simons Foundation: Now fully online, Simons Observatory begins probe of universe's birth (Oct 22, 2026)",
+        "url": "https://simonsfoundation.org/news/now-fully-online-simons-observatory-begins-probe-of-universes-birth"
+      },
+      {
+        "label": "Simons Foundation: Large Aperture Telescope achieves first light (Mar 17, 2025)",
+        "url": "https://www.simonsfoundation.org/2025/03/17/simons-observatory-large-aperture-telescope-achieves-first-light-milestone/"
+      },
+      {
+        "label": "Simons Foundation: Simons Observatory begins hunt for echoes of the Big Bang (Jun 3, 2024)",
+        "url": "https://www.simonsfoundation.org/2024/06/03/simons-observatory-begins-hunt-for-echoes-of-the-big-bang-in-universes-oldest-light/"
+      },
+      {
+        "label": "APS 2026 abstract: Commissioning and initial science observations of the LAT",
+        "url": "https://meetings-archive.aps.org/smt/2026/apr-r80/6/"
+      }
+    ]
+  },
+  "Event Horizon Telescope (EHT)": {
+    "story": [
+      {
+        "date": "April 10, 2019",
+        "heading": "First image of a black hole",
+        "body": "Eight radio telescopes, linked across the globe into one Earth-sized dish, revealed the shadow of M87*, the black hole at the centre of galaxy M87. The technique is called VLBI, and the telescopes recorded together at a 1.3 mm wavelength. The data were taken in 2017. M87* is 6.5 billion times the Sun's mass and 55 million light-years away."
+      },
+      {
+        "date": "March 24, 2021",
+        "heading": "Magnetic fields in polarised light",
+        "body": "Polarised light, whose waves vibrate in a preferred direction, traced the magnetic fields at the edge of M87*. Only models with strongly magnetised gas fit, which helps explain how the black hole feeds and launches its jet."
+      },
+      {
+        "date": "May 12, 2022",
+        "heading": "Our own black hole",
+        "body": "The EHT showed Sagittarius A*, the 4-million-solar-mass black hole 27,000 light-years away at the centre of the Milky Way. It is more than a thousand times smaller than M87* yet looks remarkably similar."
+      },
+      {
+        "date": "March 27, 2024",
+        "heading": "Sgr A* in polarised light",
+        "body": "Strong, orderly magnetic fields spiral from the edge of Sagittarius A*, much like M87*'s. That hints at a jet that has not yet been seen."
+      },
+      {
+        "date": "September 16, 2025",
+        "heading": "A pattern that flips",
+        "body": "Comparing 2017, 2018 and 2021 shows that M87*'s ring stayed the same size, but its polarisation pattern spiralled the opposite way by 2021. The 2021 array added Kitt Peak in Arizona and NOEMA in France, and detected faint emission at the base of the jet for the first time."
+      },
+      {
+        "date": "January 28, 2026",
+        "heading": "Tracing the jet home",
+        "body": "New analysis of the 2021 data, using baselines that include ALMA in Chile, found a compact source about 0.09 light-years from M87*, where the jet's base is likely to be. Future observations with ALMA and more telescopes, such as Mexico's Large Millimeter Telescope, should sharpen the view. Longer term, the EHT aims to make movies of black holes."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Wavelength",
+        "value": "1.3 mm"
+      },
+      {
+        "label": "Telescopes",
+        "value": "8 → 11",
+        "note": "2017 campaign vs the 11 facilities listed for 2021"
+      },
+      {
+        "label": "M87*",
+        "value": "6.5 billion Suns",
+        "note": "55 million light-years away"
+      },
+      {
+        "label": "Sgr A*",
+        "value": "4 million Suns",
+        "note": "27,000 light-years away"
+      },
+      {
+        "label": "Collaboration",
+        "value": "400+ researchers",
+        "note": "13 stakeholder institutes (2025)"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESO: Astronomers capture first image of a black hole (eso1907, Apr 10, 2019)",
+        "url": "https://www.eso.org/public/news/eso1907/"
+      },
+      {
+        "label": "ESO: Magnetic fields at the edge of M87's black hole (eso2105, Mar 24, 2021)",
+        "url": "https://www.eso.org/public/news/eso2105/"
+      },
+      {
+        "label": "ESO: First image of our Milky Way's black hole (eso2208, May 12, 2022)",
+        "url": "https://www.eso.org/public/news/eso2208-eht-mw/"
+      },
+      {
+        "label": "ESO: Strong magnetic fields spiralling from Sgr A* (eso2406, Mar 27, 2024)",
+        "url": "https://www.eso.org/public/news/eso2406/"
+      },
+      {
+        "label": "MPIfR: New EHT images reveal unexpected polarisation flips at M87* (Sep 16, 2025)",
+        "url": "https://www.mpifr-bonn.mpg.de/pressreleases/2025/6"
+      },
+      {
+        "label": "NRAO: New EHT results trace M87 jet back to its black hole (Jan 28, 2026)",
+        "url": "https://public.nrao.edu/news/new-even-horizon-telescope-results-trace-m87-jet-back-to-its-black-hole/"
+      }
+    ]
+  },
+  "Advanced LIGO": {
+    "story": [
+      {
+        "date": "September 14, 2015",
+        "heading": "First detection",
+        "body": "LIGO's two detectors, at Hanford, Washington and Livingston, Louisiana, caught GW150914, the first gravitational waves ever seen directly. They came from two black holes of about 29 and 36 solar masses merging some 1.3 billion years ago. The detection was announced on February 11, 2016."
+      },
+      {
+        "date": "2015 – 2023",
+        "heading": "Runs O1 to O3",
+        "body": "Over the first three observing runs, with Europe's Virgo detector joining the network, the collaboration recorded 90 signals between them."
+      },
+      {
+        "date": "May 24, 2023 – November 18, 2025",
+        "heading": "O4, the longest run yet",
+        "body": "LIGO, Virgo and Japan's KAGRA ran their fourth observing run, the longest of the Advanced LIGO era. They flagged about 250 candidate signals in real time, more than doubling the number of confident detections."
+      },
+      {
+        "date": "May 26, 2026",
+        "heading": "Catalogue reaches 390",
+        "body": "The GWTC-5.0 catalogue added 161 new detections from the middle part of O4 (April 2024 to January 2025), bringing the total confirmed since 2015 to 390. It includes GW250114, the clearest signal recorded so far."
+      },
+      {
+        "date": "mid-January 2027",
+        "heading": "Next: run IR1",
+        "body": "The detectors are now being upgraded and tuned. The next six-month observing run, IR1 (Intermediate Run 1), is targeted for a mid-January 2027 start, possibly with two of the three LIGO and Virgo detectors at first. That start date has already slipped from late summer 2026."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Arm length",
+        "value": "4 km",
+        "note": "each L-shaped detector, two sites about 3,000 km apart"
+      },
+      {
+        "label": "Confirmed detections",
+        "value": "390",
+        "note": "since 2015, as of the May 2026 GWTC-5.0 catalogue"
+      },
+      {
+        "label": "O4 real-time candidates",
+        "value": "~250",
+        "note": "May 2023 – Nov 2025"
+      },
+      {
+        "label": "O1–O3 signals",
+        "value": "90"
+      },
+      {
+        "label": "Clearest signal",
+        "value": "GW250114",
+        "note": "signal-to-noise ratio 76.9"
+      }
+    ],
+    "links": [
+      {
+        "label": "LIGO Caltech: Gravitational waves detected 100 years after Einstein's prediction",
+        "url": "https://www.ligo.caltech.edu/news/ligo20160211"
+      },
+      {
+        "label": "LIGO Caltech: What is LIGO?",
+        "url": "https://www.ligo.caltech.edu/page/what-is-ligo"
+      },
+      {
+        "label": "LIGO Caltech: LIGO–Virgo–KAGRA complete fourth observing run (Nov 18, 2025)",
+        "url": "https://www.ligo.caltech.edu/news/ligo20251118"
+      },
+      {
+        "label": "LIGO Scientific Collaboration: LVK wraps up its fourth observing run",
+        "url": "https://ligo.org/ligo-virgo-kagra-collaboration-successfully-wraps-up-its-fourth-observing-run/"
+      },
+      {
+        "label": "LIGO Caltech: GWTC-5.0 catalogue (May 26, 2026)",
+        "url": "https://www.ligo.caltech.edu/news/ligo20260526"
+      },
+      {
+        "label": "Max Planck Institute for Gravitational Physics (AEI): Astronomy with gravitational waves",
+        "url": "https://www.aei.mpg.de/gwastronomy"
+      }
+    ]
+  },
+  "ALMA": {
+    "story": [
+      {
+        "date": "October 3, 2011",
+        "heading": "Opens to astronomers",
+        "body": "ALMA, the Atacama Large Millimeter/submillimeter Array, opened for its first round of science, called Early Science, with about a third of its antennas in place on the 5,000 m Chajnantor plateau in northern Chile. More than 900 proposals competed for about a hundred slots. ALMA sees the cold dust and gas where stars and planets form."
+      },
+      {
+        "date": "March 13, 2013",
+        "heading": "Inauguration",
+        "body": "ALMA was inaugurated with its full set of 66 antennas, built by Europe (ESO), North America (NSF) and East Asia (Japan's NINS) in cooperation with Chile, at a total cost of about US$1.4 billion."
+      },
+      {
+        "date": "November 6, 2014",
+        "heading": "HL Tauri's rings",
+        "body": "Using baselines up to 15 km, ALMA imaged the dusty disc around the young star HL Tauri. Its rings and gaps, probably carved by forming planets, suggested that planets may form faster than thought."
+      },
+      {
+        "date": "August 24, 2026",
+        "heading": "Upgrade under way",
+        "body": "ESO signed a contract for a new signal processor for the Wideband Sensitivity Upgrade. The upgrade will let ALMA take in twice as wide a range of frequencies at once in its first stage, and four times when finished, so it can see fainter objects faster. The processor is due in mid-2028."
+      },
+      {
+        "date": "October 2026",
+        "heading": "Band 2 opens to science",
+        "body": "Band 2 (67–116 GHz), the first of the new wideband receivers, was set to be offered to astronomers on the 12 m antennas from the start of Cycle 13 in October 2026, with up to 43 receivers available. Cycle 13 drew a record 1,843 proposals."
+      },
+      {
+        "date": "early 2030s",
+        "heading": "Full upgrade",
+        "body": "The first science with the upgraded system is targeted for early next decade. Full upgrade capabilities are expected 'as early as possible in the 2030s'."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Antennas",
+        "value": "66",
+        "note": "54 twelve-metre, 12 seven-metre"
+      },
+      {
+        "label": "Altitude",
+        "value": "~5,000 m",
+        "note": "Chajnantor plateau, Chile"
+      },
+      {
+        "label": "Longest baseline",
+        "value": "16 km",
+        "note": "shortest 150 m"
+      },
+      {
+        "label": "Wavelengths",
+        "value": "0.32–3.6 mm"
+      },
+      {
+        "label": "Upgrade bandwidth",
+        "value": "2×, then 4×",
+        "note": "Wideband Sensitivity Upgrade"
+      },
+      {
+        "label": "Cycle 13 proposals",
+        "value": "1,843",
+        "note": "a record, asking for over 37,000 hours of 12 m time"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESO: ALMA",
+        "url": "https://www.eso.org/public/teles-instr/alma/"
+      },
+      {
+        "label": "ESO: ALMA opens its eyes (eso1137)",
+        "url": "https://www.eso.org/public/news/eso1137"
+      },
+      {
+        "label": "ESO: ALMA inauguration (eso1312)",
+        "url": "https://www.eso.org/public/news/eso1312/"
+      },
+      {
+        "label": "ESO: Revolutionary ALMA image reveals planetary genesis (eso1436)",
+        "url": "https://www.eso.org/public/news/eso1436/"
+      },
+      {
+        "label": "ESO: ALMA upgrade, ESO signs contract for advanced processor (ann26005)",
+        "url": "https://eso.org/public/announcements/ann26005/"
+      },
+      {
+        "label": "ALMA Observatory: WSU Program",
+        "url": "https://www.almaobservatory.org/en/scientists/alma-2030-wsu/wsu-program"
+      },
+      {
+        "label": "ESO ALMA: Band 2 will be offered in Cycle 13 for the 12m array",
+        "url": "https://eso.org/sci/facilities/alma/news/announcements/alma-ann261201d1.html"
+      },
+      {
+        "label": "ESO: Record number of proposals submitted for ALMA Cycle 13",
+        "url": "https://www.eso.org/sci/publications/announcements/sciann17780.html"
+      }
+    ]
+  },
+  "Square Kilometre Array (SKA)": {
+    "story": [
+      {
+        "date": "July 2021",
+        "heading": "Construction starts",
+        "body": "After approval by the SKA Observatory Council, construction began on two radio telescopes. SKA-Low, with 131,072 antennas, is in Western Australia, and SKA-Mid, with 197 dishes, is in South Africa's Northern Cape. Formal start ceremonies followed on December 5, 2022."
+      },
+      {
+        "date": "March 17, 2025",
+        "heading": "SKA-Low's first image",
+        "body": "Four connected SKA-Low stations, 1,024 antennas or less than 1% of the full telescope, made a first image of about 25 square degrees of sky showing some 85 bright galaxies."
+      },
+      {
+        "date": "August 2025",
+        "heading": "First stations verified",
+        "body": "The first four SKA-Low stations completed their verification testing. By the end of 2025, about 15,000 antennas had been assembled on site."
+      },
+      {
+        "date": "January 7, 2026",
+        "heading": "SKA-Mid's first fringes",
+        "body": "Two 15 m SKA-Mid dishes worked together as an interferometer (a pair of dishes combined to act like one larger telescope) for the first time, observing a radio galaxy about 2.6 billion light-years away. The next goal is a first image from four dishes."
+      },
+      {
+        "date": "2027",
+        "heading": "Science verification",
+        "body": "SKAO plans to open SKA-Low to astronomers' requests for the first time in 2027, through test observations called science verification. Some 16,000 more antennas are planned by 2026/2027 and over 78,000 by 2028/2029, with deep surveys from 2030."
+      }
+    ],
+    "stats": [
+      {
+        "label": "SKA-Low antennas",
+        "value": "131,072",
+        "note": "in 512 stations, spread over 74 km"
+      },
+      {
+        "label": "SKA-Mid dishes",
+        "value": "197",
+        "note": "including MeerKAT's 64"
+      },
+      {
+        "label": "First-stage arrays",
+        "value": "307 stations / 144 dishes",
+        "note": "the initial 'AA*' build"
+      },
+      {
+        "label": "SKA-Low first image",
+        "value": "1,024 antennas",
+        "note": "under 1% of the full telescope"
+      },
+      {
+        "label": "Galaxies in deep surveys",
+        "value": "up to 600,000",
+        "note": "in the first-image field, from 2030"
+      }
+    ],
+    "links": [
+      {
+        "label": "SKAO: Construction journey",
+        "url": "https://www.skao.int/en/explore/construction-journey"
+      },
+      {
+        "label": "SKAO: 'Beyond what we'd hoped' — SKA-Low's first glimpse of the Universe",
+        "url": "https://www.skao.int/en/news/621/ska-low-first-glimpse-universe"
+      },
+      {
+        "label": "SKAO: First construction milestone in Australia (Aug 22, 2025)",
+        "url": "https://www.skao.int/en/news/659/first-construction-milestone-australia"
+      },
+      {
+        "label": "SKAO: The 'cosmic clocks' preparing SKAO for early science",
+        "url": "https://www.skao.int/en/news/651/cosmic-clocks-preparing-skao-early-science"
+      },
+      {
+        "label": "SKAO: SKA-Mid 'comes alive' with first fringes milestone",
+        "url": "https://www.skao.int/en/news/693/ska-mid-milestone"
+      }
     ]
   }
 }
