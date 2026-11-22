@@ -100,15 +100,21 @@
           <a href="${mail}" class="astro-foot-feedback">💬 Feedback</a>
         </span>
       </div>`;
-    footer.querySelector(".astro-foot-feedback").addEventListener("click", (e) => {
+    // Start fetching on the first touch/hover/focus, so the files are usually here by the
+    // click; open only once both the script and its stylesheet have arrived.
+    const fbLink = footer.querySelector(".astro-foot-feedback");
+    let fbReady;
+    const loadFeedback = () => fbReady || (fbReady = Promise.all(["css", "js"].map((ext) => new Promise((ok, fail) => {
+      const url = `/assets/feedback.${ext}?v=2026-11-22b`;
+      const tag = ext === "css" ? Object.assign(document.createElement("link"), { rel: "stylesheet", href: url })
+        : Object.assign(document.createElement("script"), { src: url });
+      tag.onload = ok; tag.onerror = fail;
+      document.head.append(tag);
+    }))));
+    for (const ev of ["pointerdown", "pointerenter", "focus"]) fbLink.addEventListener(ev, loadFeedback, { once: true });
+    fbLink.addEventListener("click", (e) => {
       e.preventDefault();
-      if (window.AstroFeedback) return window.AstroFeedback.open(page);
-      const v = "2026-11-22";
-      document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `/assets/feedback.css?v=${v}` }));
-      const s = Object.assign(document.createElement("script"), { src: `/assets/feedback.js?v=${v}` });
-      s.onload = () => window.AstroFeedback.open(page);
-      s.onerror = () => { location.href = mail; };
-      document.head.append(s);
+      loadFeedback().then(() => window.AstroFeedback.open(page), () => { location.href = mail; });
     });
   }
 
