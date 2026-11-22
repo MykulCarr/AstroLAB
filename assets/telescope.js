@@ -49,6 +49,8 @@
   };
   const msg = (kind, text) => { const el = $("#telMsg"); el.className = "tel-msg " + kind; el.textContent = text; };
 
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
   /* ---------- formatting ---------- */
   const pad = (n) => String(n).padStart(2, "0");
   function fmtRA(deg) {
@@ -182,6 +184,55 @@
     catch { el.textContent = "Sync failed."; }
   }
 
+  /* ---------- star-hop: walk the mount from a bright star to the target ----------
+     The route and wording come from sky-hop.js (the Sky chart's "How to find it").
+     Each step gets its own GoTo, so you can check every stepping stone lands in the
+     eyepiece — a drifting alignment shows up long before the faint target does. */
+  let hopStars = null;
+  function hopTarget() {
+    const t = TARGETS[Number($("#telTarget").value)];
+    if (t && t[1] != null) return { name: t[0], ra: t[1] * 15, dec: t[2] };
+    const ra = parseFloat($("#telRAin").value), dec = parseFloat($("#telDecin").value);
+    return Number.isFinite(ra) && Number.isFinite(dec) ? { name: "your coordinates", ra: ra * 15, dec } : null;
+  }
+  // Directions need a place: the one typed in the Alignment Assistant, else the Sky chart's saved place.
+  function hopPlace() {
+    const lat = parseFloat($("#telLat").value), lon = parseFloat($("#telLon").value);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) return [lat, lon];
+    try {
+      const l = JSON.parse(localStorage.getItem("astrolab_loc") || "null");
+      if (l && Number.isFinite(l.lat)) return [l.lat, l.lon];
+    } catch {}
+    return null;
+  }
+  async function starHop() {
+    const t = hopTarget(), out = $("#telHop");
+    if (!t) { msg("err", "Pick a target or type coordinates first."); return; }
+    out.hidden = false;
+    out.innerHTML = `<p class="tel-hop-note">Working out a route…</p>`;
+    if (!hopStars) hopStars = (await SkyCatalog.load()).stars;
+    const path = SkyHop.route([t.ra, t.dec], hopStars), date = new Date(), place = hopPlace();
+    // Each row: [text, RA°, Dec°] — the GoTo for that step.
+    const rows = path === null ? [[`<b>${esc(t.name)}</b> is itself one of the brightest stars — no hop needed.`, t.ra, t.dec]]
+      : !path.length ? [[`No bright, well-known star lies within 35° of <b>${esc(t.name)}</b> — GoTo it directly.`, t.ra, t.dec]]
+      : path.map((s, i) => {
+        const name = s.isTarget ? t.name : `${s.label} (mag ${s.mag.toFixed(1)})`;
+        const text = i === 0 ? `Start at <b>${esc(name)}</b>${s.con ? `, in ${esc(s.con)}` : ""}.`
+          : `${esc(SkyHop.step(path[i - 1], s, date, place))} to <b>${esc(name)}</b>.`;
+        return [text, s.isTarget ? t.ra : s.lon, s.isTarget ? t.dec : s.lat];
+      });
+    const up = place && SkyAstro.altitude(t.ra, t.dec, place[0], place[1], date) > 0;
+    const note = !place ? "No location yet, so directions use compass points on the sky. Add it in the Alignment Assistant for up / down / left / right."
+      : !up ? "It's below your horizon right now, so directions use compass points on the sky."
+      : "Directions are as you face that part of the sky now, by eye or in the finder. If a GoTo lands off-centre, centre it and use ✓ Center &amp; Sync.";
+    out.innerHTML = `<ol>${rows.map(([text], i) => `<li><span>${text}</span><button class="tel-btn" type="button" data-i="${i}">GoTo</button></li>`).join("")}</ol>
+      <p class="tel-hop-note">${note}</p>`;
+    out.querySelectorAll("button[data-i]").forEach((b) => {
+      const [, ra, dec] = rows[b.dataset.i];
+      b.onclick = () => gotoEq((ra + 360) % 360, dec);   // catalogue RA runs −180…180°
+    });
+  }
+
   // Eyepiece/Barlow/filter tool — opens a self-contained helper in a modal.
   // The iframe src is set on first open so the tool only loads when needed.
   function wireEyepieceTool() {
@@ -210,6 +261,7 @@
       if (!t || t[1] == null) { msg("err", "Pick a target first."); return; }
       gotoEq(t[1] * 15, t[2]); // RA hours → degrees
     });
+    $("#telHopBtn").addEventListener("click", () => starHop().catch(() => msg("err", "Couldn't load the star catalogue.")));
     $("#telGoCoord").addEventListener("click", () => gotoEq(parseFloat($("#telRAin").value) * 15, parseFloat($("#telDecin").value)));
     $("#telTrack").addEventListener("change", (e) => post("/tracking", { on: e.target.checked }).catch(() => msg("err", "Tracking toggle failed.")));
     $("#telAlignStar").innerHTML = ALIGN_STARS.map(([n], i) => `<option value="${i}">${n}</option>`).join("");

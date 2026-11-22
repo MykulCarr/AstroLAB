@@ -7,7 +7,9 @@
 
      SkyHop.route(pos, stars) → [{ label, lon, lat, mag }, …, target] or null
                                 (pos = [RA°, Dec°]; null = target is itself a bright star)
-     SkyHop.step(a, b, date, place) → "4° up and to the right — about four finger-widths" */
+     SkyHop.step(a, b, date, place) → "4° up and to the right — about four finger-widths"
+                                (place = [lat, lon], or null → compass points on the sky)
+   Used by the Sky chart (sky-info.js) and the Telescope console (telescope.js). */
 (() => {
   "use strict";
   const ANCHOR_MAG = 2.2, HOP_MAG = 4.5, MAX_HOP = 8, NEAR = 35;
@@ -66,9 +68,10 @@
     return `about ${fists <= 1 ? "one fist" : `${String(fists).replace(".5", "½")} fists`}`;
   }
   function step(a, b, date, place) {
-    const [lat, lon] = place;
+    const [lat, lon] = place || [];
     const d = sep([a.lon, a.lat], [b.lon, b.lat]);
-    const alt1 = SkyAstro.altitude(a.lon, a.lat, lat, lon, date), alt2 = SkyAstro.altitude(b.lon, b.lat, lat, lon, date);
+    const alt1 = place ? SkyAstro.altitude(a.lon, a.lat, lat, lon, date) : -1;
+    const alt2 = place ? SkyAstro.altitude(b.lon, b.lat, lat, lon, date) : -1;
     let way;
     if (alt1 > 0 && alt2 > 0) {
       const az1 = SkyAstro.azimuth(a.lon, a.lat, lat, lon, date), az2 = SkyAstro.azimuth(b.lon, b.lat, lat, lon, date);

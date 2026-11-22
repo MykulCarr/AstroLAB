@@ -114,6 +114,8 @@
         <h2>GoTo</h2>
         <select id="telTarget" aria-label="Target"></select>
         <button class="tel-go" id="telGoBtn" type="button">GoTo selected target</button>
+        <button class="tel-btn tel-hop-btn" id="telHopBtn" type="button">🧭 Star-hop there</button>
+        <div class="tel-hop" id="telHop" hidden></div>
         <div class="tel-sub">Or by coordinates (J2000)</div>
         <div class="pair">
           <input id="telRAin" placeholder="RA hours (e.g. 16.69)" inputmode="decimal" />
@@ -156,7 +158,7 @@
           <li><b>Alignment Assistant</b> — (1) <em>Send time &amp; location</em> gives the bridge the site it needs for its sky math. (2) <em>Sync on a star</em>: pick a bright star, GoTo it, center it in the eyepiece with the D-pad, then <em>Sync</em> — this tells the bridge exactly where the scope is pointing (one-point alignment; the last sync wins, so re-sync on a star near your target for best accuracy).</li>
           <li><b>Position</b> — live readout of Right Ascension / Declination, Azimuth / Altitude, whether it's slewing, alignment state, and a Tracking toggle.</li>
           <li><b>Manual Slew</b> — a D-pad: press and hold an arrow to slew, release to stop. The center button and the big bar both STOP. The Rate slider (1–9) sets speed — low for centering, high for big moves.</li>
-          <li><b>GoTo</b> — pick a target from the list (or type RA in hours and Dec in degrees, J2000) and slew straight to it. Requires the mount to be aligned first.</li>
+          <li><b>GoTo</b> — pick a target from the list (or type RA in hours and Dec in degrees, J2000) and slew straight to it. Requires the mount to be aligned first. <em>🧭 Star-hop there</em> lists a route from a bright star you know to the target, with directions in finger-widths for your eye or finder and a GoTo on every step — if a stepping stone lands off-centre, centre it and Sync before going on.</li>
           <li><b>STOP / ABORT</b> — cancels any GoTo and halts both motors. Use it freely.</li>
         </ul>
 
@@ -201,6 +203,9 @@
 
   <footer id="astro-footer"></footer>
   <script src="/assets/astro-shell.js?v=2026-11-20c"></script>
-  <script src="/assets/telescope.js"></script>
+  <script src="/assets/sky-astro.js?v=2026-11-21"></script>
+  <script src="/assets/sky-catalog.js?v=2026-11-21"></script>
+  <script src="/assets/sky-hop.js?v=2026-11-21"></script>
+  <script src="/assets/telescope.js?v=2026-11-21"></script>
 </body>
 </html>
