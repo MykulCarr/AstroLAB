@@ -5,8 +5,11 @@
   "launchDaysAhead": 7,
   "launchDaysBack": 3,
   "busyMeteorFactor": 1.5,
+  "planetDaysAhead": 14,
+  "planetDaysBack": 2,
   "hidden": [],
   "manual": [
+    { "id": "site:planets", "t": "2026-11-22T03:00:00Z", "sig": 2, "title": "New page: Planets", "detail": "Where Mercury to Neptune are tonight from your place, the planet events coming up, and what the missions there are finding.", "href": "/planets" },
     { "id": "site:skywatch", "t": "2026-10-12T20:00:00Z", "sig": 2, "title": "New page: Skywatch — what did I see?", "detail": "The usual suspects behind odd lights in the sky, plus what AARO and NASA have actually concluded about UAP.", "href": "/skywatch" },
     { "id": "site:fireball-meteor-overlay", "t": "2026-10-12T14:00:00Z", "sig": 1, "title": "Fireball map: faint-meteor overlay and full-screen view", "detail": "Switch on the nightly camera-tracked meteors and expand the map or chart to full screen.", "href": "/fireballs" }
   ]

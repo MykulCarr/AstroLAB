@@ -1,0 +1,59 @@
+/* AstroLAB — Planets page (planets.js, planets-cards.js). Rows follow the Comets page. */
+.pl-asof { margin: 6px 0 0; font-size: 12.5px; color: var(--faint); }
+.pl-asof a { color: var(--accent-2); }
+.pl-list { display: flex; flex-direction: column; gap: 6px; }
+
+/* Tonight: name + brightness | when to look | Find */
+.pl-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; min-height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); }
+.pl-row.is-down { opacity: .6; }
+.pl-name { flex: none; width: 190px; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.pl-name b { font-weight: 700; }
+.pl-name:hover b { color: var(--accent-2); }
+.pl-name small, .pl-when small { color: var(--muted); font-size: 12px; }
+.pl-when { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13.5px; }
+.pl-find { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; text-decoration: none; font-size: 18px; background: linear-gradient(135deg, var(--accent), var(--cool)); }
+
+/* Coming up */
+.pl-ev { display: flex; gap: 14px; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); color: inherit; text-decoration: none; }
+.pl-ev:hover { border-color: var(--border-2); background: var(--panel-2); }
+.pl-ev-date { flex: none; width: 104px; font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.pl-ev-what { display: flex; flex-direction: column; min-width: 0; }
+.pl-ev-what b { font-weight: 650; }
+.pl-ev-what small { color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 560px) {
+  .pl-row { flex-wrap: wrap; gap: 6px 12px; }
+  .pl-name { width: auto; flex: 1 1 calc(100% - 60px); }
+  .pl-when { flex-basis: 100%; order: 3; }
+  .pl-ev { flex-direction: column; gap: 2px; }
+  .pl-ev-date { width: auto; }
+}
+
+/* Cards */
+.pl-cards { display: flex; flex-direction: column; gap: 8px; }
+.pl-card { border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); scroll-margin-top: 90px; }
+.pl-card summary { display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 52px; cursor: pointer; list-style: none; }
+.pl-card summary::-webkit-details-marker { display: none; }
+.pl-card summary::after { content: "▾"; margin-left: auto; color: var(--faint); transition: transform .15s; }
+.pl-card[open] summary::after { transform: rotate(180deg); }
+.pl-card-emoji { flex: none; width: 36px; font-size: 24px; text-align: center; }
+.pl-card-head { display: flex; flex-direction: column; min-width: 0; }
+.pl-card-head b { font-size: 17px; }
+.pl-card-head small { color: var(--muted); font-size: 13px; }
+.pl-card-body { padding: 0 16px 16px; border-top: 1px solid var(--border); }
+.pl-card-body h3 { font-size: 15px; margin: 18px 0 8px; }
+.pl-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 16px; margin: 14px 0 0; }
+.pl-facts dt { font-size: 11.5px; color: var(--faint); text-transform: uppercase; letter-spacing: .4px; }
+.pl-facts dd { margin: 2px 0 0; font-weight: 650; }
+.pl-note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
+.pl-see, .pl-mission-list, .pl-news-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.pl-mission-list li, .pl-news-list li { display: flex; flex-direction: column; }
+.pl-mission-list a, .pl-news-list a, .pl-past a { color: var(--accent-2); }
+.pl-mission-list small, .pl-news-list small { color: var(--muted); font-size: 12.5px; }
+.pl-status { font-size: 11px; font-weight: 700; color: var(--good); margin-left: 6px; }
+.pl-past { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+.pl-past b { color: var(--text); }
+.pl-quiet { color: var(--faint); font-size: 12.5px; margin: 8px 0 0; }
+.pl-checked { color: var(--faint); font-size: 12px; margin: 16px 0 0; }
+.pl-checked a { color: var(--muted); }
+.pl-find-btn { display: inline-block; margin-top: 14px; text-decoration: none; }

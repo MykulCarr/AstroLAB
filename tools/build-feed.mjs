@@ -76,6 +76,32 @@ function missions() {
   return out;
 }
 
+// Planet events worth going out for, from the site's sky calendar — the same set that
+// pings Home Assistant (bridge/sky-alerts.js) — from `planetDaysBack` to `planetDaysAhead`.
+const PL = "(Mercury|Venus|Mars|Jupiter|Saturn|Uranus|Neptune)";
+const MAJOR_PLANET = new RegExp(`^${PL} at (opposition|greatest elongation)|^${PL} at (greatest|peak) brightness|^Conjunction of ${PL} and ${PL}$|^Lunar occultation of ${PL}$`, "i");
+const PLANET_WHY = [[/opposition/i, "Up all night and at its brightest for the year"], [/elongation east/i, "Best evening view"],
+  [/elongation west/i, "Best morning view"], [/occultation/i, "The Moon passes in front — from part of the Earth only"],
+  [/brightness/i, "At its brightest"], [/conjunction/i, "Two planets close together"]];
+async function planets() {
+  const out = [], from = now - RULES.planetDaysBack * DAY, to = now + RULES.planetDaysAhead * DAY;
+  for (const y of new Set([new Date(from).getUTCFullYear(), new Date(to).getUTCFullYear()])) {
+    const r = await fetch(`${SITE}/api/ical?year=${y}`, { headers: { "User-Agent": "AstroLAB-feed/1.0" } });
+    if (!r.ok) throw new Error(`/api/ical ${y} -> ${r.status}`);
+    for (const b of (await r.text()).replace(/\r?\n[ \t]/g, "").split("BEGIN:VEVENT").slice(1)) {
+      const s = ((b.match(/\nSUMMARY:(.*)/) || [])[1] || "").trim(), uid = ((b.match(/\nUID:(.*)/) || [])[1] || s).trim();
+      const d = b.match(/\nDTSTART[^:]*:(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/);
+      if (!d || !MAJOR_PLANET.test(s)) continue;
+      const t = Date.UTC(+d[1], +d[2] - 1, +d[3], +(d[4] || 12), +(d[5] || 0));
+      if (t < from || t > to) continue;
+      const planet = s.match(new RegExp(PL, "i"))[1];
+      out.push(item(`planet:${uid}`, "planet", /opposition/i.test(s) ? 3 : 2, t, s,
+        (PLANET_WHY.find(([re]) => re.test(s)) || [null, ""])[1], `/planets#${planet.toLowerCase()}`));
+    }
+  }
+  return out;
+}
+
 async function meteors() {
   const days = (await getJson("/api/meteor-archive")).days.slice(2);   // the newest two days are still filling in
   const base = days.slice(1, 31), avg = base.reduce((a, d) => a + d.count, 0) / Math.max(1, base.length);
@@ -87,7 +113,7 @@ async function meteors() {
 const manual = RULES.manual.map((m) => item(m.id, "site", m.sig, Date.parse(m.t), m.title, m.detail, m.href));
 
 const items = [];
-for (const [name, fn] of [["fireballs", fireballs], ["launches", launches], ["missions", missions], ["meteors", meteors]]) {
+for (const [name, fn] of [["fireballs", fireballs], ["launches", launches], ["missions", missions], ["meteors", meteors], ["planets", planets]]) {
   try { const got = await fn(); console.log(`${name}: ${got.length}`); items.push(...got); }
   catch (e) { console.error(`${name} skipped: ${e.message}`); }   // one source down must not blank the feed
 }

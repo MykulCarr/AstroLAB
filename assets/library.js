@@ -21,6 +21,9 @@
     { key: "sky", ico: "🪐", title: "Sun, Moon, planets & showpieces", page: "/sky", pageName: "The Sky",
       load: async () => Object.entries((await get("/data/sky-objects.json"))?.objects || {}).map(([name, o]) => ({
         name, sub: o.type, text: o.note, href: `/sky?find=${enc(name)}` })) },
+    { key: "planets", ico: "🪐", title: "Planets", page: "/planets", pageName: "Planets",
+      load: async () => Object.entries((await get("/data/planet-facts.json"))?.planets || {}).map(([name, p]) => ({
+        name, sub: `${p.moons ? `${p.moons} moons` : "no moons"} · ${p.diameter_km.toLocaleString("en-US")} km across`, text: `planet ${p.note || ""}`, href: `/planets#${name.toLowerCase()}` })) },
     { key: "cons", ico: "⭐", title: "Constellations", page: "/sky", pageName: "The Sky",
       load: async () => ((await get("/assets/vendor/d3-celestial-0.7.35/data/constellations.json"))?.features || [])
         .map((f) => f.properties).sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({

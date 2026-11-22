@@ -118,6 +118,25 @@
       "live": "device"
     },
     {
+      "name": "Planets tonight",
+      "href": "/planets",
+      "source": "NASA JPL approximate planet positions (Standish), via D3-Celestial",
+      "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+      "how": "Orbits served from this site; where each planet is, when it is up and how bright, is worked out in your browser for your place.",
+      "every": "every visit",
+      "live": "device"
+    },
+    {
+      "name": "Planet facts",
+      "href": "/planets",
+      "source": "NASA Planetary Fact Sheet; NASA's moons page for each planet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "how": "Copied into the site and re-checked by hand; moon counts rise as surveys find small outer moons, so each card shows when it was checked.",
+      "every": "every 3 months",
+      "live": "curated",
+      "reviewed": "2026-11-21"
+    },
+    {
       "name": "Messier catalogue",
       "href": "/messier",
       "source": "SEDS Messier Database, Wikipedia (CC BY-SA)",

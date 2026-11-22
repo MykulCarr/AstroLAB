@@ -163,7 +163,7 @@ const PLANET = "(mercury|venus|mars|jupiter|saturn|uranus|neptune)";
 const MAJOR_SHOWER = /^(quadrantid|lyrid|η-aquariid|southern δ-aquariid|perseid|draconid|orionid|leonid|geminid|ursid) meteor shower/i;
 function worthAPing(summary) {
   if (MAJOR_SHOWER.test(summary)) return true;
-  if (/eclipse|peak brightness|greatest elongation/i.test(summary)) return true;
+  if (/eclipse|peak brightness|greatest brightness|greatest elongation/i.test(summary)) return true;
   if (new RegExp(`^${PLANET} at opposition|^lunar occultation of ${PLANET}$|^conjunction of ${PLANET} and ${PLANET}$`, "i").test(summary)) return true;
   return false;
 }
@@ -178,8 +178,11 @@ async function checkEvents(cfg, now) {
     if (!m) continue;
     const t = new Date(Date.UTC(m[1], m[2] - 1, m[3], m[4] || 12, m[5] || 0, m[6] || 0));
     if (t < now || t - now > 12 * HOUR) continue;
+    // Planet events open that planet's card on /planets; the rest go to the calendar's own page.
+    const planet = summary.match(new RegExp(PLANET, "i"));
     out.push({ key: `event-${uid}`, event: "sky-event", at: t.toISOString(), title: summary,
-      message: `${summary} at ${clock(t)}. Check it's visible from you.`, url: field("URL") });
+      message: `${summary} at ${clock(t)}. Check it's visible from you.`,
+      url: planet ? `https://astrolaboratory.net/planets#${planet[1].toLowerCase()}` : field("URL") });
   }
   return out;
 }

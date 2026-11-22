@@ -8,7 +8,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const HOUR = 36e5, DAY = 24 * HOUR;
   const limit = parseInt(box.dataset.limit, 10) || Infinity;
-  const ICON = { fireball: "🌠", launch: "🚀", mission: "🛰️", meteors: "✨", site: "🆕" };
+  const ICON = { fireball: "🌠", launch: "🚀", mission: "🛰️", meteors: "✨", planet: "🪐", site: "🆕" };
   const FILTERS = [["day", "Today", (i, n) => n - Date.parse(i.added) < DAY], ["week", "This week", (i, n) => n - Date.parse(i.added) < 7 * DAY],
     ["big", "Notable", (i) => i.sig >= 2], ["all", "Everything", () => true]];
   let items = [], pick = box.dataset.default || "week";

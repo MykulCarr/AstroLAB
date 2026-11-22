@@ -62,7 +62,7 @@ What still legitimately leaves the browser, and why:
 | --- | --- | --- |
 | Cloudflare | edge logs (IP/UA/URL), NEL error reports, the `/cdn-cgi/` bot-detection script, the Web Analytics beacon | hosting + cookieless analytics |
 | `analytics.happening-now.net` | IP (hashed with a daily-destroyed salt), section names, time-on-page ranges, outbound hostnames, country + city (Cloudflare’s guess; cities under 5 visits grouped) | our own anonymous usage counters, every public page |
-| `api.spaceflightnewsapi.net` | IP + referrer | headlines, on **every home page view** |
+| `api.spaceflightnewsapi.net` | IP + referrer | headlines, on **every home page view**, and on /planets when a planet card is opened |
 | `api.open-meteo.com`, `geocoding-api.open-meteo.com` | **lat/lon rounded to ~1 km** (2 dp, `coarse()` in `assets/sky.js`), or a typed place name | sky-chart place lookup, time zone and hourly clouds; the home "Tonight" tile's clouds, only once a place is saved on /sky — the only third party that gets a location |
 | `services.swpc.noaa.gov` | IP + referrer | space-weather readings and the auroral-oval images |
 | `api.helioviewer.org` | IP + referrer | 16 solar frames per filter on Space Weather |

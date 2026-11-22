@@ -1,0 +1,42 @@
+{
+  "_note": "Key facts for the Planets page. Size, distance, day, year and temperature are from NASA's Planetary Fact Sheet (Metric); moon counts are from each planet's NASA moons page, which runs ahead of the fact sheet (Jupiter 115 + Saturn 293 + Uranus 29 + Neptune 16 + Mars 2 + Earth 1 + Pluto 5 = NASA's 461 for October 2026). `day_h` is the solar day (sunrise to sunrise). `flybys` lists Missions ids whose `dest` is elsewhere but which visited this planet. `checked` as in data/README.md.",
+  "planets": {
+    "Mercury": {
+      "emoji": "☿️", "diameter_km": 4879, "sun_mkm": 57.9, "day_h": 4222.6, "year_d": 88.0, "temp_c": 167, "moons": 0, "rings": false,
+      "flybys": [],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
+    },
+    "Venus": {
+      "emoji": "♀️", "diameter_km": 12104, "sun_mkm": 108.2, "day_h": 2802.0, "year_d": 224.7, "temp_c": 464, "moons": 0, "rings": false,
+      "note": "Spins backwards, so the Sun rises in the west.",
+      "flybys": ["messenger", "bepicolombo", "galileo"],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
+    },
+    "Mars": {
+      "emoji": "♂️", "diameter_km": 6792, "sun_mkm": 228.0, "day_h": 24.7, "year_d": 687.0, "temp_c": -65, "moons": 2, "rings": false,
+      "flybys": [],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
+    },
+    "Jupiter": {
+      "emoji": "♃", "diameter_km": 142984, "sun_mkm": 778.5, "day_h": 9.9, "year_d": 4331, "temp_c": -110, "moons": 115, "rings": true,
+      "flybys": ["pioneer-11", "voyager-1", "voyager-2", "new-horizons"],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Jupiter Moons (NASA)", "url": "https://science.nasa.gov/jupiter/jupiter-moons/" }
+    },
+    "Saturn": {
+      "emoji": "♄", "diameter_km": 120536, "sun_mkm": 1432.0, "day_h": 10.7, "year_d": 10747, "temp_c": -140, "moons": 293, "rings": true,
+      "flybys": ["voyager-1", "voyager-2"],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Saturn Moons (NASA, as of Aug 2026)", "url": "https://science.nasa.gov/saturn/moons/" }
+    },
+    "Uranus": {
+      "emoji": "⛢", "diameter_km": 51118, "sun_mkm": 2867.0, "day_h": 17.2, "year_d": 30589, "temp_c": -195, "moons": 29, "rings": true,
+      "note": "Spins tipped on its side, and backwards.",
+      "flybys": ["voyager-2"],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Uranus Moons (NASA, as of Aug 2026)", "url": "https://science.nasa.gov/uranus/moons/" }
+    },
+    "Neptune": {
+      "emoji": "♆", "diameter_km": 49528, "sun_mkm": 4515.0, "day_h": 16.1, "year_d": 59800, "temp_c": -200, "moons": 16, "rings": true,
+      "flybys": ["voyager-2"],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Neptune Moons (NASA)", "url": "https://science.nasa.gov/neptune/moons/" }
+    }
+  }
+}
