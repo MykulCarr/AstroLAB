@@ -147,6 +147,7 @@ AstroLAB/
 │
 ├─ assets/                    # all page CSS + JS
 │   ├─ astro-shell.js         # ← shared: topbar, nav, footer, PWA, site-analytics (every page)
+│   ├─ feedback.js / .css     # footer Feedback pop-up + survey, loaded on click by astro-shell
 │   ├─ astro-expand.js        # ← shared: "pop out" overlay for maps/graphics
 │   ├─ astro.css              # ← shared: shell layout + brand theme vars
 │   ├─ <page>.{js,css}        # per-page modules
@@ -186,6 +187,7 @@ AstroLAB/
 │   │   ├─ meteor-seed.js   # POST: merge GMN daily summaries into R2 (token-gated)
 │   │   ├─ meteor-archive.js # GET: serve the meteor summaries
 │   │   ├─ alert-log.js     # GET/POST: sent-alert memory for email alerts (token-gated)
+│   │   ├─ feedback.js      # POST public: footer feedback + survey; GET/DELETE token-gated
 │   │   ├─ ical.js            # sky-events calendar reader (R2, upstream fallback)
 │   │   ├─ ical-seed.js       # token-gated calendar seeder (POST)
 │   │   ├─ digest.js          # tonight's-sky digest reader (R2 only, hides if stale)
@@ -298,6 +300,7 @@ All five are 404'd on the live site — see below.
 | `/api/feed-seed` | POST | seed/admin token | Merge feed items (by id), apply the hide-list |
 | `/rss` | GET | — | Same feed as RSS 2.0, `sig >= 2` only, newest 50 (`functions/rss.js`) |
 | `/api/alert-log` | GET, POST | `x-seed-token` | Sent-alert memory for email alerts (R2 `history/alerts-sent.json`) |
+| `/api/feedback` | POST / GET, DELETE | public / `x-seed-token` | Footer feedback + survey (R2 `feedback/new/<id>.json`), forwarded and deleted by `tools/health.mjs` |
 | `/api/meteor-archive` | GET | — | Nightly Global Meteor Network summaries from R2 (`history/meteors.json`) |
 | `/api/meteor-seed` | POST | `x-seed-token` | Merge-by-date meteor summaries, called by the seed workflow |
 | `/api/fireball-seed` | POST | `x-seed-token` | Merge-only archive update, called by the seed workflow |
@@ -403,7 +406,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   issues; thresholds in `tools/alerts.config.json`),
   `node tools/health.mjs [--dry-run]` (site up, beta gated, private paths 404,
   workflows not failing twice, cert/domain expiry — the 6-hourly "Site health"
-  workflow; email via the shared `tools/mail.mjs`),
+  workflow; email via the shared `tools/mail.mjs`; also forwards visitor feedback via `tools/feedback-mail.mjs`),
   `node tools/news-vs-pages.mjs [--days 7]` (this week’s headlines that name a
   Missions/Currents entry — the digest’s “In the news” section; run it at the
   start of a curation pass).

@@ -33,8 +33,11 @@ updating docs as you go.
 ## Privacy posture — what leaves a visitor's browser
 
 Audited 2026-08-27. The site keeps **nothing** about individual visitors: no
-accounts, no visitor cookies, no visitor database, no forms, no WebSocket.
-Every write route is behind `requireAdmin`. Since 2026-10-19 the one exception
+accounts, no visitor cookies, no visitor database, no WebSocket.
+Every write route is behind `requireAdmin` except **`POST /api/feedback`**
+(2026-11-22): the footer form stores only what the visitor types (email only if
+they tick "Contact me back"), never IP/UA/country, and the health job deletes
+each note once it has emailed it. Since 2026-10-19 the other exception
 by design is **site-analytics** (`analytics.happening-now.net`, our own
 collector): a `sendBeacon` of anonymous daily counters, no ID, no cookie, off
 for DNT/GPC and skipped on owner-only pages — see docs/ENGINEERING-SUMMARY.md.

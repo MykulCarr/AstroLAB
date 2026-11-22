@@ -63,8 +63,11 @@ not a security boundary, so nothing sensitive should go there.
 
 Every page's footer carries the © AstroLAB notice, a credit pointing to Data
 Sources for third-party space data and imagery, the Privacy and Terms pages, and
-**💬 Feedback**, which opens the visitor's own email app with the page filled in.
-The site itself never collects or stores messages.
+**💬 Feedback**, a small pop-up: pick a face, write a note, and optionally tick
+"Contact me back" to leave an email. After sending, a 1-minute, three-tap survey
+asks what brings them here, what they observe with and what they'd like more of.
+Nothing about the visitor is recorded beyond what they type; notes are emailed to
+the owner within about 6 hours and then deleted from the site.
 
 The main maps and live imagery — the near-Earth-object orbit map, the solar
 disk viewer, the aurora polar maps, and The Sky's star chart — can each be

@@ -1,4 +1,4 @@
-# Site health every 6 hours: site and API up, beta behind Access, private paths
+# Site health every 6 hours (and forwarding of new visitor feedback): site and API up, beta behind Access, private paths
 # still 404, no workflow failing twice running, certificate and domain not near
 # expiry, old deploy copies still gated, free-tier usage under 80%. One email when a problem starts, one when it clears. See tools/health.mjs.
 name: Site health

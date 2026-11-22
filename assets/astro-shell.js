@@ -77,9 +77,9 @@
 
   const footer = document.getElementById("astro-footer");
   if (footer) {
-    // Feedback is a mailto, not a form: the visitor's own mail app sends it, so the site
-    // stores nothing and adds no third party. The subject and body name the page they were
-    // on. The address is assembled here, like the .mailto spans below, to dodge scrapers.
+    // Feedback opens the pop-up form (assets/feedback.js, loaded only on click). The link is
+    // still a real mailto naming the page, so it works if that script can't load. The
+    // address is assembled here, like the .mailto spans below, to dodge scrapers.
     const addr = ["hn-station", "protonmail.com"].join("@");
     const page = document.title.split(" — ")[0].replace(/^AstroLAB$/, "Home");
     const mail = `mailto:${addr}?subject=${encodeURIComponent(`AstroLAB feedback: ${page}`)}`
@@ -100,6 +100,16 @@
           <a href="${mail}" class="astro-foot-feedback">💬 Feedback</a>
         </span>
       </div>`;
+    footer.querySelector(".astro-foot-feedback").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (window.AstroFeedback) return window.AstroFeedback.open(page);
+      const v = "2026-11-22";
+      document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `/assets/feedback.css?v=${v}` }));
+      const s = Object.assign(document.createElement("script"), { src: `/assets/feedback.js?v=${v}` });
+      s.onload = () => window.AstroFeedback.open(page);
+      s.onerror = () => { location.href = mail; };
+      document.head.append(s);
+    });
   }
 
   /* Contact addresses are split across data attributes so the plain address

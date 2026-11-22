@@ -1,6 +1,9 @@
 /* Site health — tells the owner when something threatens the site, once.
    ---------------------------------------------------------------------
-   Runs every 6 hours (.github/workflows/health.yml). Each check either passes
+   Runs every 6 hours (.github/workflows/health.yml). It also forwards any new
+   visitor feedback (tools/feedback-mail.mjs) — it already runs often and has
+   the mail secrets, so a second schedule would be one more thing to break.
+   Each check either passes
    or names a problem. A new problem sends one email; it is not repeated while
    it lasts; when it clears, one "all clear" follows.
 
@@ -20,6 +23,7 @@ import { connect } from "node:tls";
 import { execFileSync } from "node:child_process";
 import { EMAIL, sendMail } from "./mail.mjs";
 import { deployCopiesGated, freeTierUsage } from "./health-cloudflare.mjs";
+import { forwardFeedback } from "./feedback-mail.mjs";
 
 const SITE = "https://astrolaboratory.net";
 const DRY = process.argv.includes("--dry-run");
@@ -163,3 +167,5 @@ if (!log) {
     await remember(cleared.map((id) => `health:clear:${id}:${episode(log, id)}`));
   }
 }
+
+await forwardFeedback(SITE, logHeaders, DRY);
