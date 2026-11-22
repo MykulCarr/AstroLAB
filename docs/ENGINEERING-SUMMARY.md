@@ -34,7 +34,7 @@
   on demand (a `<dialog>`: centred card, bottom sheet ≤ 600 px) — a 4-face rating,
   free text, and a **Contact me back** checkbox that alone reveals the email/name
   fields; after sending, an optional 3-step survey (what brings you, what you
-  observe with, what you want more of). It posts to **`/api/feedback`**, the site's
+  observe with, what you want more of). Faces and survey options are native radios/checkboxes styled as pills (`:has(:checked)`) — scripted `aria-pressed` toggles lagged seconds per click in one Firefox. It posts to **`/api/feedback`**, the site's
   only public write route: no IP, UA, country or cookie is stored, only what the
   visitor typed plus the page name. Guards: same-origin `Origin` + JSON-only
   (forces a preflight it never approves), 8 KB cap, a hidden `website` honeypot,

@@ -18,7 +18,10 @@
   min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-2); border-radius: 999px;
   background: var(--panel); color: var(--text); font: inherit; cursor: pointer;
 }
-.fb-chip[aria-pressed="true"] { border-color: var(--accent-2); background: rgba(139, 92, 246, .25); }
+.fb-chip { display: inline-flex; align-items: center; justify-content: center; position: relative; }
+.fb-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }   /* the real control, kept for keyboards and screen readers */
+.fb-chip:has(input:checked) { border-color: var(--accent-2); background: rgba(139, 92, 246, .25); }
+.fb-chip:has(input:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .fb-dialog textarea, .fb-dialog input[type="email"], .fb-dialog input[type="text"] {
   width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-2); border-radius: var(--radius-sm);
   background: var(--panel); color: var(--text); font: inherit; font-size: 16px;   /* 16px stops iOS zooming in */

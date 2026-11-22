@@ -19,15 +19,15 @@
     for (const c of [].concat(kids)) n.append(c);
     return n;
   };
-  const chip = (label, group, multi = true) => {
-    const b = el("button", { type: "button", class: "fb-chip", "aria-pressed": "false", text: label });
-    b.addEventListener("click", () => {
-      if (!multi) group.querySelectorAll(".fb-chip").forEach((x) => x !== b && x.setAttribute("aria-pressed", "false"));
-      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
-    });
-    return b;
-  };
-  const picked = (group) => [...group.querySelectorAll('.fb-chip[aria-pressed="true"]')];
+  // A chip is a real radio (pick one) or checkbox (pick several) styled as a pill, so the
+  // browser itself handles the click: no script runs per tap, and screen readers get the
+  // right control. Scripted toggle buttons lagged by seconds in Mike's Firefox.
+  const chip = (text, name, multi = true, value = text, label = text) =>
+    el("label", { class: "fb-chip", title: label }, [
+      el("input", { type: multi ? "checkbox" : "radio", name, value, "aria-label": label }),
+      el("span", { text }),
+    ]);
+  const picked = (group) => [...group.querySelectorAll("input:checked")].map((i) => i.value);
 
   async function post(body) {
     const r = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -43,13 +43,7 @@
 
   function noteForm() {
     const faces = el("div", { class: "fb-faces", role: "group", "aria-label": "How's this page?" });
-    RATINGS.forEach(([v, face, label]) => {
-      const b = chip(face, faces, false);
-      b.dataset.v = v;
-      b.setAttribute("aria-label", label);
-      b.title = label;
-      faces.append(b);
-    });
+    RATINGS.forEach(([v, face, label]) => faces.append(chip(face, "fbFace", false, String(v), label)));
     const text = el("textarea", { rows: "4", maxlength: "2000", placeholder: "Tell us anything: what works, what's broken, what's missing…", "aria-label": "Your feedback" });
     const want = el("input", { type: "checkbox", id: "fbWant" });
     const email = el("input", { type: "email", placeholder: "you@example.com", "aria-label": "Your email", autocomplete: "email", maxlength: "200" });
@@ -67,7 +61,7 @@
     ]);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const rating = Number(picked(faces)[0]?.dataset.v) || null;
+      const rating = Number(picked(faces)[0]) || null;
       if (!rating && !text.value.trim()) { msg.textContent = "Pick a face or write a few words first."; return; }
       if (want.checked && (!email.value || !email.checkValidity())) { msg.textContent = "That email doesn't look right."; email.focus(); return; }
       send.disabled = true; msg.textContent = "Sending…";
@@ -93,14 +87,14 @@
   function survey(id, i, answers) {
     const step = STEPS[i];
     const group = el("div", { class: "fb-chips", role: "group", "aria-label": step.q });
-    step.opts.forEach((o) => group.append(chip(o, group)));
+    step.opts.forEach((o) => group.append(chip(o, `fb-${step.key}`)));
     const other = step.other ? el("input", { type: "text", maxlength: "500", placeholder: "Anything else?", "aria-label": "Anything else" }) : null;
     const dots = el("p", { class: "fb-dots", "aria-label": `Step ${i + 1} of ${STEPS.length}`, text: STEPS.map((_, j) => (j <= i ? "●" : "○")).join(" ") });
     const msg = el("p", { class: "fb-msg", role: "status" });
     const next = el("button", { type: "button", class: "fb-go", text: i < STEPS.length - 1 ? "Next →" : "Finish" });
     const skip = el("button", { type: "button", class: "fb-skip", text: "Skip" });
     const advance = async (keep) => {
-      if (keep) answers[step.key] = picked(group).map((b) => b.textContent);
+      if (keep) answers[step.key] = picked(group);
       if (keep && other) answers.other = other.value;
       if (i < STEPS.length - 1) return survey(id, i + 1, answers);
       next.disabled = skip.disabled = true; msg.textContent = "Sending…";

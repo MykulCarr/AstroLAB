@@ -105,7 +105,7 @@
     const fbLink = footer.querySelector(".astro-foot-feedback");
     let fbReady;
     const loadFeedback = () => fbReady || (fbReady = Promise.all(["css", "js"].map((ext) => new Promise((ok, fail) => {
-      const url = `/assets/feedback.${ext}?v=2026-11-22b`;
+      const url = `/assets/feedback.${ext}?v=2026-11-22d`;
       const tag = ext === "css" ? Object.assign(document.createElement("link"), { rel: "stylesheet", href: url })
         : Object.assign(document.createElement("script"), { src: url });
       tag.onload = ok; tag.onerror = fail;
