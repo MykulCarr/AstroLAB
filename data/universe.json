@@ -1,0 +1,150 @@
+{
+  "_note": "Stops for /universe (Our Place in Space), nearest first. `m` = distance from Earth in metres, for the zoom ruler only (log scale). `far` is the headline distance; light-travel times are worked from the sourced distances. Every fact is from the source in `checked`; where sources disagree the rounder, more cautious figure is used. Links point into the site pages that go deeper.",
+  "stops": [
+    {
+      "id": "moon", "emoji": "🌕", "name": "The Moon", "m": 3.844e8,
+      "far": "384,400 km — light takes 1.3 seconds",
+      "facts": [
+        "It sits an average of 384,400 km (238,855 miles) away.",
+        "With a radius of about 1,740 km, it is less than a third of Earth's width.",
+        "It is drifting away from us by about an inch (2.5 cm) a year."
+      ],
+      "links": [["Moon phases this month", "/thismonth"], ["Find it on the Sky chart", "/sky?find=Moon"], ["Artemis II", "/missions#artemis-2"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Moon facts", "url": "https://science.nasa.gov/moon/facts/" }
+    },
+    {
+      "id": "sun", "emoji": "☀️", "name": "The Sun", "m": 1.496e11,
+      "far": "150 million km — light takes about 8 minutes",
+      "facts": [
+        "It is about 1.4 million km across — roughly 100 times wider than Earth, and 1.3 million Earths would fit inside.",
+        "It holds 99.8% of all the mass in the solar system.",
+        "Its visible surface is about 5,500 °C; its core about 15 million °C.",
+        "It formed about 4.6 billion years ago."
+      ],
+      "links": [["Space Weather — the Sun today", "/spaceweather"], ["Parker Solar Probe", "/missions#parker"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Sun facts", "url": "https://science.nasa.gov/sun/facts/" }
+    },
+    {
+      "id": "inner", "emoji": "🔴", "name": "The rocky planets", "m": 2.28e11,
+      "far": "Mercury to Mars: 58 to 228 million km from the Sun — light takes 3 to 13 minutes",
+      "facts": [
+        "Mercury, Venus, Earth and Mars are small, dense worlds of rock and metal.",
+        "Only Earth and Mars have moons — Mars has two small ones, Phobos and Deimos.",
+        "Venus is the hottest planet, at about 464 °C, though Mercury is closer to the Sun."
+      ],
+      "links": [["Planets tonight", "/planets"], ["Mars missions", "/missions"]],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
+    },
+    {
+      "id": "asteroids", "emoji": "🪨", "name": "The asteroid belt", "m": 4.0e11,
+      "far": "Between Mars and Jupiter",
+      "facts": [
+        "It holds an estimated 1.1 to 1.9 million asteroids larger than 1 km, and millions of smaller ones.",
+        "All of them together weigh less than our Moon.",
+        "The largest asteroid, Vesta, is about 530 km across."
+      ],
+      "links": [["Impacts — rocks that reached Earth", "/impacts"], ["Dawn", "/missions#dawn"], ["Psyche", "/missions#psyche"], ["Lucy", "/missions#lucy"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Asteroid facts", "url": "https://science.nasa.gov/solar-system/asteroids/facts/" }
+    },
+    {
+      "id": "giants", "emoji": "🪐", "name": "The giant planets", "m": 4.5e12,
+      "far": "Jupiter to Neptune: 779 million to 4.5 billion km from the Sun — light takes 43 minutes to over 4 hours",
+      "facts": [
+        "Jupiter and Saturn are mostly hydrogen and helium; Uranus and Neptune are 'ice giants' of water, ammonia and methane.",
+        "Between them they have over 450 known moons — Saturn alone has 293.",
+        "All four have rings; only Saturn's are bright enough for a small telescope."
+      ],
+      "links": [["Planets tonight", "/planets"], ["Juno", "/missions#juno"], ["Cassini", "/missions#cassini"], ["Europa Clipper", "/missions#europa-clipper"]],
+      "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; NASA moons pages", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
+    },
+    {
+      "id": "kuiper", "emoji": "🧊", "name": "The Kuiper Belt & Pluto", "m": 7.5e12,
+      "far": "30 to 50 AU from the Sun (1 AU = Earth–Sun distance) — sunlight takes 5½ hours to reach Pluto",
+      "facts": [
+        "A ring of icy bodies beyond Neptune: more than 2,000 have been catalogued, and hundreds of thousands wider than 100 km are thought to exist.",
+        "Pluto is 2,377 km across with five moons; New Horizons flew past on 14 July 2015.",
+        "On 1 January 2019 New Horizons passed Arrokoth — the most distant object a spacecraft has ever explored.",
+        "Collisions here feed the short-period comets that loop back every 20 years or less."
+      ],
+      "links": [["New Horizons", "/missions#new-horizons"], ["Comets", "/comets"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Kuiper Belt and Pluto facts", "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/" }
+    },
+    {
+      "id": "voyager", "emoji": "🛰️", "name": "Interstellar space & the Voyagers", "m": 2.59e13,
+      "far": "Voyager 1 is now one light-day away — 25.9 billion km",
+      "facts": [
+        "The Sun's wind blows a bubble around the planets, the heliosphere. Voyager 1 left it on 25 August 2012, about 122 AU from the Sun — the first human-made object in interstellar space.",
+        "Voyager 2 followed on 5 November 2018.",
+        "On 18 November 2026 Voyager 1 became the first spacecraft one light-day from Earth: a radio signal now takes 24 hours each way. Voyager 2 is due to get there in November 2035."
+      ],
+      "links": [["Voyager 1", "/missions#voyager-1"], ["Voyager 2", "/missions#voyager-2"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Voyager interstellar mission and status", "url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
+    },
+    {
+      "id": "oort", "emoji": "☁️", "name": "The Oort Cloud", "m": 1.5e16,
+      "far": "Roughly 2,000 to 100,000 AU — well over a light-year out",
+      "facts": [
+        "A theorised shell of icy objects around the whole solar system, proposed by Jan Oort to explain where long-period comets come from.",
+        "Its inner edge is thought to lie 2,000 to 5,000 AU out, its outer edge 10,000 to 100,000 AU.",
+        "Even Voyager 1 won't reach it for about 300 years, and would take perhaps 30,000 years to cross it."
+      ],
+      "links": [["Comets — visitors from the Oort Cloud", "/comets"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Oort Cloud facts", "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
+    },
+    {
+      "id": "stars", "emoji": "⭐", "name": "The nearest stars", "m": 4.0e16,
+      "far": "Proxima Centauri: about 4.2 light-years",
+      "facts": [
+        "Proxima Centauri, a small red dwarf, is the closest star to the Sun, about 4.2 light-years away.",
+        "It orbits the brighter pair Alpha Centauri A and B — the three make up our nearest star system.",
+        "At Voyager 1's pace, one light-day in 49 years, the trip would take about 75,000 years."
+      ],
+      "links": [["Extreme exoplanets", "/deepsky#extreme-exoplanets"], ["Bright stars on the Sky chart", "/sky"]],
+      "checked": { "date": "2026-11-21", "source": "NASA Imagine the Universe — the nearest star", "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html" }
+    },
+    {
+      "id": "milkyway", "emoji": "🌌", "name": "The Milky Way", "m": 9.5e20,
+      "far": "A disc more than 100,000 light-years across",
+      "facts": [
+        "Our galaxy holds hundreds of billions of stars — estimates run from 100 to 400 billion.",
+        "The Sun sits on a spiral arm about halfway out, and takes about 240 million years to go round once.",
+        "At the centre, about 27,000 light-years away, is Sagittarius A*, a black hole of about 4 million Suns — first pictured by the Event Horizon Telescope in May 2022."
+      ],
+      "links": [["Black holes", "/deepsky#black-holes"], ["The Milky Way on the Sky chart", "/sky"], ["Gaia", "/missions#gaia"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Galaxies; MIT — Sagittarius A*", "url": "https://science.nasa.gov/universe/galaxies/" }
+    },
+    {
+      "id": "localgroup", "emoji": "🌀", "name": "Andromeda & the Local Group", "m": 2.4e22,
+      "far": "Andromeda: 2.5 million light-years — the light you see left it before our species existed",
+      "facts": [
+        "The Andromeda Galaxy (M31) is the nearest big galaxy to ours, and on a dark night you can see it by eye.",
+        "We used to say it would certainly collide with the Milky Way in about 4.5 billion years. A 2025 study of Hubble and Gaia data puts the odds of a collision in the next 10 billion years at about 50-50.",
+        "Together with dozens of smaller galaxies, the two make up the Local Group."
+      ],
+      "links": [["M31 in the Messier catalogue", "/messier#m31"], ["Find Andromeda on the Sky chart", "/sky?find=Andromeda%20Galaxy"]],
+      "checked": { "date": "2026-11-21", "source": "NASA Hubble — M31; ESA — Hubble and Gaia revisit fate of our galaxy", "url": "https://www.esa.int/Science_Exploration/Space_Science/Hubble_and_Gaia_revisit_fate_of_our_galaxy" }
+    },
+    {
+      "id": "laniakea", "emoji": "🕸️", "name": "Laniakea & the cosmic web", "m": 4.7e24,
+      "far": "About 500 million light-years across",
+      "facts": [
+        "Galaxies gather into clusters, and clusters into superclusters strung along filaments around huge empty voids — the cosmic web.",
+        "In 2014 astronomers mapped ours from the motions of 8,000 galaxies and named it Laniakea, 'immeasurable heaven' in Hawaiian: about 100,000 galaxies with the mass of a hundred quadrillion Suns.",
+        "Dark matter is the scaffolding the web is built on."
+      ],
+      "links": [["Dark matter", "/deepsky#dark-matter"], ["Mapping it: DESI and Euclid", "/currents"]],
+      "checked": { "date": "2026-11-21", "source": "University of Hawaiʻi — Laniakea", "url": "https://manoa.hawaii.edu/news/article.php?aId=6711" }
+    },
+    {
+      "id": "universe", "emoji": "🔭", "name": "The observable universe", "m": 4.4e26,
+      "far": "About 93 billion light-years across",
+      "facts": [
+        "The universe is about 13.8 billion years old; its oldest light, the cosmic microwave background, dates from shortly after the beginning.",
+        "Space has been expanding all that time, so the most distant things we see are now about 46 billion light-years away — making the observable part about 93 billion light-years across.",
+        "'Observable' is the limit of what light has had time to reach us from. The whole universe is larger, and may be infinite."
+      ],
+      "links": [["Dark energy", "/deepsky#dark-energy"], ["Webb", "/missions#jwst"], ["Currents — who's looking", "/currents"]],
+      "checked": { "date": "2026-11-21", "source": "NASA — Universe overview; Britannica — observable universe", "url": "https://science.nasa.gov/universe/overview/" }
+    }
+  ]
+}

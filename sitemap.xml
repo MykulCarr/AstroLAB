@@ -67,6 +67,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://astrolaboratory.net/universe</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://astrolaboratory.net/sky</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>

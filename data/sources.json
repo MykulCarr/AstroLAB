@@ -127,6 +127,16 @@
       "live": "device"
     },
     {
+      "name": "Our Place in Space",
+      "href": "/universe",
+      "source": "NASA, ESA, University of Hawaiʻi, Britannica (per stop)",
+      "url": "https://science.nasa.gov/universe/overview/",
+      "how": "Each stop's facts copied from the source it names and checked by hand; light-travel times worked from those distances.",
+      "every": "on each curation pass",
+      "live": "curated",
+      "reviewed": "2026-11-21"
+    },
+    {
       "name": "Planet facts",
       "href": "/planets",
       "source": "NASA Planetary Fact Sheet; NASA's moons page for each planet",

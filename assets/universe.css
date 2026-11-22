@@ -1,0 +1,44 @@
+/* AstroLAB — Our Place in Space (universe.js). */
+
+/* Sticky ruler: where you are, and a log-scale track with a notch per stop. */
+.uv-ruler {
+  position: sticky; top: var(--uv-top, 60px); z-index: 20; margin: 22px 0 8px; padding: 10px 14px 14px;
+  border-radius: var(--radius); border: 1px solid var(--border); background: rgba(10, 15, 26, .92); backdrop-filter: blur(8px);
+}
+.uv-now { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.uv-now span { color: var(--muted); margin-left: 6px; }
+.uv-track { position: relative; height: 30px; margin: 8px 14px 0; border-bottom: 2px solid var(--border-2); }
+.uv-notch {
+  position: absolute; bottom: -6px; transform: translateX(-50%); width: 28px; height: 28px; display: grid; place-items: center;
+  font-size: 13px; text-decoration: none; border-radius: 50%; opacity: .55; transition: opacity .2s, transform .2s;
+}
+.uv-notch:hover, .uv-notch.is-on { opacity: 1; transform: translateX(-50%) scale(1.25); }
+.uv-marker {
+  position: absolute; bottom: -4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); transition: left .4s ease;
+}
+
+/* The stops, strung on a line. */
+.uv-stops { list-style: none; margin: 0; padding: 0; position: relative; }
+.uv-stops::before { content: ""; position: absolute; left: 21px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(var(--accent), var(--cool)); opacity: .35; }
+.uv-stop { position: relative; display: flex; gap: 16px; align-items: flex-start; scroll-margin-top: calc(var(--uv-top, 60px) + 110px); }
+.uv-dot { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: var(--panel-2); border: 1px solid var(--border-2); position: relative; z-index: 1; }
+.uv-card { flex: 1; min-width: 0; padding: 14px 18px 16px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); }
+.uv-card h2 { font-size: 20px; margin: 0; }
+.uv-far { color: var(--accent-2); font-weight: 650; font-size: 14px; margin: 4px 0 10px; }
+.uv-facts { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.uv-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.uv-links .btn-more { text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.uv-checked { color: var(--faint); font-size: 12px; margin: 12px 0 0; }
+.uv-checked a { color: var(--muted); }
+.uv-gap { margin: 10px 0 10px 58px; color: var(--faint); font-size: 12.5px; font-weight: 650; letter-spacing: .3px; }
+
+@media (max-width: 560px) {
+  .uv-stops::before { left: 17px; }
+  .uv-stop { gap: 10px; }
+  .uv-dot { width: 36px; height: 36px; font-size: 18px; }
+  .uv-card { padding: 12px 14px 14px; }
+  .uv-gap { margin-left: 46px; }
+  .uv-notch { width: 22px; height: 22px; font-size: 11px; }
+  .uv-track { margin: 8px 8px 0; }
+}
