@@ -25,7 +25,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 
 ## Dependencies
 
-- dep: Domain astrolaboratory.net | why: the whole site; lapses unless auto-renew is on at the registrar (Site health warns at 45 days) | expires: 2027-08-18
+- dep: Domain astrolaboratory.net, registered at Cloudflare with auto-renew on (confirmed by Mike 2026-11-21) | why: if it lapses the whole site goes down and its site-analytics counts stop; Site health warns 45 days before expiry | expires: 2027-08-18
 - dep: HTTPS certificate for astrolaboratory.net | why: browsers refuse the site; Cloudflare renews it itself, Site health warns under 14 days | expires: 2027-01-14
 - dep: Cloudflare Pages project astrolab + R2 buckets (astrolab, astrolab-beta) | why: hosting, Functions, archives and captures; free tier
 - dep: Cloudflare Access on beta.astrolaboratory.net and *.astrolab-bud.pages.dev | why: the only thing keeping beta and old deploy copies private (Site health checks they answer 302)
