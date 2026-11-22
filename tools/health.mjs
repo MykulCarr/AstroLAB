@@ -62,7 +62,7 @@ async function betaGated() {
 // Owner-only pages and files that must never be served publicly (see functions/lib/private-gate.js).
 async function privateHidden() {
   const out = [];
-  for (const p of ["/observatory/", "/telescope/", "/api/captures", "/media/probe.jpg", "/YOUR-TURN.md", "/TODO.md", "/docs/NOTES.md", "/README.md"]) {
+  for (const p of ["/observatory/", "/telescope/", "/api/captures", "/media/probe.jpg", "/YOUR-TURN.md", "/TODO.md", "/docs/NOTES.md", "/README.md", "/MAINTENANCE.md"]) {
     try {
       const r = await head(SITE + p);
       if (r.status !== 404) out.push({ id: `exposed${p}`, msg: `${SITE}${p} answers ${r.status} — it should be 404` });

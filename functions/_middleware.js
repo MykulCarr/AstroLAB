@@ -45,6 +45,7 @@ const HIDDEN = new Set([
      old git-based sweep — but it is still a file this project writes about
      itself for the Projects Dashboard, not something a visitor should read. */
   "/STATUS.md",
+  "/MAINTENANCE.md",   // same: the dashboard's upkeep list, names secrets and accounts
 ]);
 
 /* Whole trees that arrive with the upload and have no business being served.

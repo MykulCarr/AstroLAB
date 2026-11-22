@@ -237,9 +237,10 @@ AstroLAB/
 ```
 
 Root config also includes `.gitattributes` (forces LF on `tools/hooks/*` so the
-hook runs under Git for Windows), `README.md` (what it is + how to run), `CLAUDE.md` (working rules) and `STATUS.md`
-(this project's own health/next line, collected by the Projects Dashboard sync).
-All four are 404'd on the live site — see below.
+hook runs under Git for Windows), `README.md` (what it is + how to run), `CLAUDE.md` (working rules), `STATUS.md`
+(this project's own health/next line, collected by the Projects Dashboard sync) and
+`MAINTENANCE.md` (recurring checks and dependencies, shown on the dashboard's Maintenance tab).
+All five are 404'd on the live site — see below.
 
 > **Not publicly served:** `wrangler pages deploy .` uploads the whole root and
 > Pages serves every static file (dotfiles included), and `_redirects` can't
@@ -248,7 +249,7 @@ All four are 404'd on the live site — see below.
 > Functions run before static serving, so the docs and local-only bridge/tools
 > code stay in the repo but are unreachable on the live site.
 >
-> That trick needs a *directory*. Root-level files (`README.md`, `CLAUDE.md`, `STATUS.md`,
+> That trick needs a *directory*. Root-level files (`README.md`, `CLAUDE.md`, `STATUS.md`, `MAINTENANCE.md`,
 > the git-ignored `TODO.md` and `YOUR-TURN.md`,
 > `package.json`, `eslint.config.mjs`, `wrangler.toml`, `.gitignore`,
 > `.gitattributes`) are handled by `functions/_middleware.js`, which 404s a
@@ -383,7 +384,8 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `node tools/check-links.js` (dead and lossy outbound links),
   `node tools/check-currency.js` (stale feeds and expired dataset entries),
   `node tools/check-curated.js` (hand-curated files untouched for 30 days, or
-  sentences still looking ahead to a past date, plus every `open` entry in
+  sentences still looking ahead to a past date — a bare year can clear a sentence,
+  as in "expected in early 2027", but never flags one — plus every `open` entry in
   `data/open-questions.json` (listed, and repeated in the weekly digest; fails only
   after 60 days unresolved) — runs weekly as the "Curation check" workflow and
   emails on failure),

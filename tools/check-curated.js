@@ -40,6 +40,9 @@ for (const f of FILES) {
       // Judge the sentence by its latest date: "arrived in June, launching in August" is only stale after August.
       const ds = [...s.matchAll(new RegExp(DATE.source, "gi"))].map((m) => ({ txt: m[0], end: new Date(Date.UTC(+m[3], MONTHS.indexOf(m[2].toLowerCase()) + 1, 0)).getTime() }));
       if (!ds.length) continue;
+      // A bare year can clear a sentence but never flag one ("set to launch in 2022" is
+      // history): "launched in August 2026 … expected in early 2027" still looks ahead.
+      for (const m of s.matchAll(/\b(20\d\d)\b/g)) ds.push({ txt: m[1], end: Date.UTC(+m[1], 11, 31) });
       const last = ds.reduce((a, b) => (b.end > a.end ? b : a));
       if (last.end < now) problems.push(`${f}:${i + 1} still looks ahead to ${last.txt} — "${s.trim().slice(0, 110)}…"`);
     }

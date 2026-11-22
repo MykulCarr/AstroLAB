@@ -1,0 +1,40 @@
+# Maintenance — what keeps AstroLAB working
+
+The Projects Dashboard reads only the `- check:` and `- dep:` lines below; the
+prose is for people. 404'd on the site by `functions/_middleware.js`.
+
+Most upkeep is automated. **Site health** (`tools/health.mjs`, every 6 h) emails
+Mike when the site or beta stops answering, the private pages or old deploy
+copies stop being hidden, a scheduled workflow fails twice in a row, Cloudflare
+free-tier use nears its limit, or the certificate or domain nears expiry. So
+most dependencies below are watched by it; the ones it can't see are marked.
+
+## Recurring checks
+
+- check: Site up, beta and private pages gated, deploy copies gated, free-tier usage | every: 1d | last: 2026-11-21 | auto: Site health workflow every 6 h, emails on a problem and on all-clear
+- check: Seed caches (launch and sky-calendar snapshots, fireball and meteor archives, What's New feed, instant alerts) refresh | every: 1d | last: 2026-11-21 | auto: Seed caches workflow every 6 h; Site health flags it failing twice running
+- check: Sky-tonight digest refreshes from the ai-engine | every: 1d | last: 2026-11-21 | auto: Sky-tonight digest workflow daily 22:00 UTC (over Tailscale)
+- check: Curation pass — run tools/news-vs-pages.mjs, update Missions/Currents/Impacts/Skywatch from official sources, set checked + reviewed | every: 1w | last: 2026-11-20 | auto: Curation check workflow (Mondays) fails when a curated file is 30+ days unedited or a sentence still looks ahead to a past date; the weekly digest email repeats it
+- check: Open questions — re-search each, resolve or pause | every: 2w | last: 2026-11-20 | auto: listed in the Monday Curation check and the Sunday digest; fails if one sits 60 days
+- check: Weekly digest email (fireballs, meteors, launches, mission changes) arrives | every: 1w | last: 2026-11-15 | auto: Weekly digest workflow, Sundays
+- check: Docs (docs/EXECUTIVE-SUMMARY, ENGINEERING-SUMMARY, STRUCTURE) still match the code | every: 1w | last: 2026-11-21
+- check: Old Cloudflare Pages deployments pruned to the newest 5 | every: 1w | last: 2026-11-21 | auto: npm run deploy chains tools/prune-deploys.mjs
+- check: Telescope bridge still talks to the mount (CPWI / SkyPortal firmware updates can change things) | every: 3m | last: 2026-11-21
+- check: Review vendored libraries (d3-celestial 0.7.35 in assets/vendor) for fixes worth taking | every: 1y | last: 2026-10-11
+
+## Dependencies
+
+- dep: Domain astrolaboratory.net | why: the whole site; lapses unless auto-renew is on at the registrar (Site health warns at 45 days) | expires: 2027-08-18
+- dep: HTTPS certificate for astrolaboratory.net | why: browsers refuse the site; Cloudflare renews it itself, Site health warns under 14 days | expires: 2027-01-14
+- dep: Cloudflare Pages project astrolab + R2 buckets (astrolab, astrolab-beta) | why: hosting, Functions, archives and captures; free tier
+- dep: Cloudflare Access on beta.astrolaboratory.net and *.astrolab-bud.pages.dev | why: the only thing keeping beta and old deploy copies private (Site health checks they answer 302)
+- dep: Cloudflare Access service token in ~/.astrolab-beta-access.json | why: tools/beta-shot.mjs screenshots of beta; not watched by Site health. Expiry assumes the 1-year default duration | expires: 2027-11-19
+- dep: GitHub secret CF_API_TOKEN (Cloudflare, Pages + Analytics read) | why: Site health's deploy-copy and free-tier checks; if it was created with an expiry, add it here
+- dep: GitHub secrets SMTP_USER / SMTP_PASS (Gmail app password) / ALERT_TO | why: every owner email (health, alerts, digest); an app password dies if the Google password changes or 2-step is turned off — alerts and the digest then fall back to GitHub issues, and Site health fails so GitHub's own failure email goes out
+- dep: GitHub secret SEED_TOKEN + Pages secret of the same value | why: the seeders' writes to /api/*-seed are refused without it
+- dep: Pages secret PRIVATE_KEY | why: unlocks /observatory/, /telescope/, /capture, /admin, /media
+- dep: GitHub secrets TAILSCALE_OAUTH_CLIENT_ID / TAILSCALE_OAUTH_SECRET | why: the Sky-tonight digest runner joins the tailnet to reach the ai-engine
+- dep: AI Engine and Tools (ai-engine) on the tailnet | why: writes the daily Sky-tonight digest; when down, the last digest stays up
+- dep: Free external feeds — JPL (SBDB, CNEOS fireballs, NEO, Horizons), The Space Devs, Spaceflight News API, NOAA SWPC, Helioviewer, Open-Meteo, In-The-Sky.org, Sodankylä all-sky | why: live sections go stale; seeded snapshots in R2 cover short outages
+- dep: GitHub Actions on the AstroLAB repo | why: every scheduled job above
+- dep: ~/astrolab-alerts.json and bridge/sky-alerts.js on OEMMEO | why: Home Assistant "worth going outside" pings (only once the webhook is set up)
