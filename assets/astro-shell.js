@@ -100,18 +100,22 @@
           <a href="${mail}" class="astro-foot-feedback">💬 Feedback</a>
         </span>
       </div>`;
-    // Start fetching on the first touch/hover/focus, so the files are usually here by the
-    // click; open only once both the script and its stylesheet have arrived.
+    // Fetch the pop-up (~11 KB) once the footer nears the screen, so it is already here by
+    // the click: fetching on click cost ~0.5 s on the first open (measured in Firefox).
+    // Open only once both the script and its stylesheet have arrived.
     const fbLink = footer.querySelector(".astro-foot-feedback");
     let fbReady;
     const loadFeedback = () => fbReady || (fbReady = Promise.all(["css", "js"].map((ext) => new Promise((ok, fail) => {
-      const url = `/assets/feedback.${ext}?v=2026-11-22d`;
+      const url = `/assets/feedback.${ext}?v=2026-11-22e`;
       const tag = ext === "css" ? Object.assign(document.createElement("link"), { rel: "stylesheet", href: url })
         : Object.assign(document.createElement("script"), { src: url });
       tag.onload = ok; tag.onerror = fail;
       document.head.append(tag);
     }))));
-    for (const ev of ["pointerdown", "pointerenter", "focus"]) fbLink.addEventListener(ev, loadFeedback, { once: true });
+    const near = new IntersectionObserver((seen) => {
+      if (seen.some((s) => s.isIntersecting)) { near.disconnect(); loadFeedback().catch(() => {}); }
+    }, { rootMargin: "300px" });
+    near.observe(fbLink);
     fbLink.addEventListener("click", (e) => {
       e.preventDefault();
       loadFeedback().then(() => window.AstroFeedback.open(page), () => { location.href = mail; });
