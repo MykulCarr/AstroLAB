@@ -59,6 +59,11 @@ The lock covers the captured photos and videos themselves, not just the pages
 that show them. This hides everything from visitors and search engines; it is
 not a security boundary, so nothing sensitive should go there.
 
+Every page's footer carries the © AstroLAB notice, a credit pointing to Data
+Sources for third-party space data and imagery, the Privacy and Terms pages, and
+**💬 Feedback**, which opens the visitor's own email app with the page filled in.
+The site itself never collects or stores messages.
+
 The main maps and live imagery — the near-Earth-object orbit map, the solar
 disk viewer, the aurora polar maps, and The Sky's star chart — can each be
 popped out to a much bigger view with a small expand button in the corner; on

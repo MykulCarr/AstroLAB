@@ -29,7 +29,11 @@
 - **No framework, no build.** Each page is a static `.html` that loads one
   page-specific IIFE from `assets/`. The shared top bar/footer/nav is injected at
   runtime by [`assets/astro-shell.js`](../assets/astro-shell.js); the brand theme
-  lives in [`assets/astro.css`](../assets/astro.css).
+  lives in [`assets/astro.css`](../assets/astro.css). The footer carries the ©
+  line and **💬 Feedback**, a `mailto:` whose subject names the page (from
+  `document.title`) and whose body holds its URL — the visitor's own mail app sends
+  it, so the site stores nothing (a stored form would be its first visitor data).
+  The address is assembled in JS, never written whole in the HTML.
 - **Server logic = Cloudflare Pages Functions** under `functions/` (file-based
   routing). They proxy third-party APIs (to hide keys and add caching/CORS),
   back the Observatory media flow, and serve the launch cache.

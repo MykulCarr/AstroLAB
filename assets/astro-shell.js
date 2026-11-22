@@ -57,7 +57,7 @@
       <a class="astro-skip" href="#main">Skip to main content</a>
       <div class="wrap">
         <a class="astro-brand" href="/" aria-label="AstroLAB — home">
-          <img src="/brand/astrolab-wordmark.svg" alt="AstroLAB" />
+          <img src="/brand/astrolab-wordmark.svg?v=2026-11-21" alt="AstroLAB" />
         </a>
         <button class="astro-burger" id="astroBurger" aria-label="Menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -75,18 +75,27 @@
 
   const footer = document.getElementById("astro-footer");
   if (footer) {
+    // Feedback is a mailto, not a form: the visitor's own mail app sends it, so the site
+    // stores nothing and adds no third party. The subject and body name the page they were
+    // on. The address is assembled here, like the .mailto spans below, to dodge scrapers.
+    const addr = ["hn-station", "protonmail.com"].join("@");
+    const page = document.title.split(" — ")[0].replace(/^AstroLAB$/, "Home");
+    const mail = `mailto:${addr}?subject=${encodeURIComponent(`AstroLAB feedback: ${page}`)}`
+      + `&body=${encodeURIComponent(`Page: ${location.origin}${location.pathname}\n\n`)}`;
     footer.className = "astro-footer";
     footer.innerHTML = `
       <div class="wrap">
         <div class="astro-foot-brand">
-          <img src="/brand/astrolab-wordmark.svg" alt="AstroLAB" />
-          <span>© ${new Date().getFullYear()} — a personal observatory &amp; sky guide</span>
+          <img src="/brand/astrolab-wordmark.svg?v=2026-11-21" alt="AstroLAB" />
+          <span>© ${new Date().getFullYear()} AstroLAB. All rights reserved.<br>
+            <small>Space data and imagery © their owners — see <a href="/sources">Data Sources</a>. Feedback: <span class="nowrap">${addr}</span></small></span>
         </div>
         <span class="links">
           <a href="/help">Help &amp; About</a>
           <a href="/sources">Data Sources</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
+          <a href="${mail}" class="astro-foot-feedback">💬 Feedback</a>
         </span>
       </div>`;
   }
