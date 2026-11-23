@@ -46,7 +46,7 @@
       "description": "One of the year's best meteor showers with up to 60 meteors per hour. Known for bright fireballs.",
       "visibility": "Global - Northern Hemisphere favored",
       "peakTime": "After midnight",
-      "url": "https://www.timeanddate.com/astronomy/meteor-shower/perseids.html"
+      "url": "https://www.timeanddate.com/astronomy/meteor-shower/perseid.html"
     },
     {
       "id": "orionids",
@@ -58,7 +58,7 @@
       "description": "Meteor shower from Halley's Comet debris with rates up to 20 meteors per hour.",
       "visibility": "Global",
       "peakTime": "After midnight",
-      "url": "https://www.timeanddate.com/astronomy/meteor-shower/orionids.html"
+      "url": "https://www.timeanddate.com/astronomy/meteor-shower/orionid.html"
     },
     {
       "id": "leonids",

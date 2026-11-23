@@ -1,7 +1,8 @@
 # Weekly nudge for the content no feed can keep fresh: the hand-curated lists
 # (Currents, Missions, Impacts). Fails — and so emails the repo owner — when a
-# curated file has had no commit for 30 days, or when a sentence still looks
-# ahead to a date that has passed. See tools/check-curated.js.
+# curated file has had no commit for 30 days, when a sentence still looks
+# ahead to a date that has passed (tools/check-curated.js), or when an outbound
+# link is dead (tools/check-links.js).
 name: Curation check
 
 on:
@@ -15,7 +16,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -24,3 +25,8 @@ jobs:
         with:
           node-version: "22"
       - run: node tools/check-curated.js
+      # Dead outbound links (ESA moved its mission pages in 2026 and five went 404 unnoticed).
+      # A second try a minute later, so one site's bad moment doesn't send an email.
+      - name: Check outbound links
+        if: always()
+        run: node tools/check-links.js || (sleep 60 && node tools/check-links.js)

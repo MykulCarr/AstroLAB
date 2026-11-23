@@ -16,6 +16,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - check: Seed caches (launch and sky-calendar snapshots, fireball and meteor archives, What's New feed, instant alerts) refresh | every: 1d | last: 2026-11-21 | auto: Seed caches workflow every 6 h; Site health flags it failing twice running
 - check: Sky-tonight digest refreshes from the ai-engine | every: 1d | last: 2026-11-21 | auto: Sky-tonight digest workflow daily 22:00 UTC (over Tailscale)
 - check: Curation pass — run tools/news-vs-pages.mjs, update Missions/Currents/Impacts/Skywatch from official sources, set checked + reviewed | every: 1w | last: 2026-11-20 | auto: Curation check workflow (Mondays) fails when a curated file is 30+ days unedited or a sentence still looks ahead to a past date; the weekly digest email repeats it
+- check: Outbound links resolve (agencies move pages: ESA's 2026 reshuffle broke five) | every: 1w | last: 2026-11-23 | auto: Curation check workflow (Mondays) runs tools/check-links.js, retries once, emails if anything is still dead
 - check: Open questions — re-search each, resolve or pause | every: 2w | last: 2026-11-20 | auto: listed in the Monday Curation check and the Sunday digest; fails if one sits 60 days
 - check: Weekly digest email (fireballs, meteors, launches, mission changes) arrives | every: 1w | last: 2026-11-15 | auto: Weekly digest workflow, Sundays
 - check: Docs (docs/EXECUTIVE-SUMMARY, ENGINEERING-SUMMARY, STRUCTURE) still match the code | every: 1w | last: 2026-11-21

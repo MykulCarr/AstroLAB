@@ -394,7 +394,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   beyond the link sweep, and each has caught a real bug:
   `node tools/check-csp.mjs` (a new third-party resource that CSP would block),
   `node tools/test-security.mjs` (CORS + admin-token logic),
-  `node tools/check-links.js` (dead and lossy outbound links),
+  `node tools/check-links.js` (dead and lossy outbound links — also runs weekly in the "Curation check" workflow, with one retry),
   `node tools/check-currency.js` (stale feeds and expired dataset entries),
   `node tools/check-curated.js` (hand-curated files untouched for 30 days, or
   sentences still looking ahead to a past date — a bare year can clear a sentence,

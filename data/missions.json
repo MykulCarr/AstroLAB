@@ -845,7 +845,7 @@
     "links": [
       {
         "label": "Gemini IV: Learning to Walk in Space",
-        "url": "https://www.nasa.gov/feature/gemini-iv-learning-to-walk-in-space",
+        "url": "https://www.nasa.gov/history/gemini-iv-learning-to-walk-in-space-2/",
         "note": "NASA mission feature"
       }
     ]
@@ -2915,7 +2915,7 @@
     "links": [
       {
         "label": "Pioneer 10 — NASA Solar System Exploration",
-        "url": "https://solarsystem.nasa.gov/missions/pioneer-10/in-depth/",
+        "url": "https://science.nasa.gov/mission/pioneer-10/",
         "note": "NASA mission overview and history"
       }
     ]
@@ -3380,7 +3380,7 @@
     "links": [
       {
         "label": "NASA: Pioneer 11",
-        "url": "https://solarsystem.nasa.gov/missions/pioneer-11/in-depth/",
+        "url": "https://science.nasa.gov/mission/pioneer-11/",
         "note": "Mission overview and in-depth facts"
       }
     ]
@@ -4503,7 +4503,7 @@
     "links": [
       {
         "label": "NASA: Galileo mission overview",
-        "url": "https://solarsystem.nasa.gov/missions/galileo/overview/",
+        "url": "https://science.nasa.gov/mission/galileo/",
         "note": "Solar System Exploration, NASA"
       }
     ]
@@ -4809,7 +4809,7 @@
     "links": [
       {
         "label": "Chandra X-ray Observatory — NASA Science",
-        "url": "https://www.nasa.gov/mission/chandra-x-ray-observatory/"
+        "url": "https://science.nasa.gov/mission/chandra/"
       },
       {
         "label": "Planetary Society: FY2026 budget as enacted",
@@ -5085,7 +5085,7 @@
     "links": [
       {
         "label": "NASA — 2001 Mars Odyssey",
-        "url": "https://mars.nasa.gov/odyssey/"
+        "url": "https://science.nasa.gov/mission/odyssey/"
       },
       {
         "label": "NASA: Odyssey celebrates 25 years",
@@ -6870,7 +6870,7 @@
     "links": [
       {
         "label": "NASA InSight Mission",
-        "url": "https://mars.nasa.gov/insight/",
+        "url": "https://science.nasa.gov/mission/insight/",
         "note": "Official NASA/JPL mission site"
       }
     ]
@@ -7609,7 +7609,7 @@
     "links": [
       {
         "label": "NASA: Europa Clipper",
-        "url": "https://europa.nasa.gov/",
+        "url": "https://science.nasa.gov/mission/europa-clipper/",
         "note": "Official mission site"
       }
     ],
@@ -8860,7 +8860,7 @@
     "links": [
       {
         "label": "ESA: Mir facts and history",
-        "url": "https://www.esa.int/About_Us/Corporate_news/Mir_FAQs_-_Facts_and_history",
+        "url": "https://www.esa.int/articles/news-media/news/mir-faqs-facts-and-history",
         "note": "Overview from the European Space Agency"
       }
     ]
@@ -8961,7 +8961,7 @@
     "checked": {
       "date": "2026-11-18",
       "source": "ESA",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_s_oddest_cloud_may_be_even_odder_than_we_thought",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/mars-express/mars-s-oddest-cloud-may-be-even-odder-than-we-thought",
       "changed": false
     }
   },
@@ -9720,7 +9720,7 @@
       },
       {
         "label": "ESA: latest updates on the arrival",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
       },
       {
         "label": "ESA: BepiColombo safely in Mercury orbit despite unexpected challenge",
@@ -10590,7 +10590,7 @@
     "links": [
       {
         "label": "ESA: First detection of negative ions on the Moon",
-        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/First_detection_of_negative_ions_on_the_Moon",
+        "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/first-detection-of-negative-ions-on-the-moon",
         "note": "ESA-backed NILS instrument results from Chang'e 6"
       }
     ],
@@ -10740,7 +10740,7 @@
       },
       {
         "label": "ESA: Earth flyby improves JUICE's course",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Successful_Earth_flyby_improves_Juice_s_course_to_Jupiter"
+        "url": "https://www.esa.int/articles/about-us/directorates/science/juice/successful-earth-flyby-improves-juice-s-course-to-jupiter"
       }
     ],
     "journey": {
@@ -10768,7 +10768,7 @@
     "checked": {
       "date": "2026-11-18",
       "source": "ESA",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Successful_Earth_flyby_improves_Juice_s_course_to_Jupiter",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/juice/successful-earth-flyby-improves-juice-s-course-to-jupiter",
       "changed": true
     }
   },
@@ -12612,7 +12612,7 @@
       },
       {
         "label": "ESA: Hera in 'rectangular orbit' around its target asteroids",
-        "url": "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids"
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-spacecraft-in-rectangular-orbit-around-target-asteroids"
       },
       {
         "label": "ESA: Watch live, Hera's first images of Dimorphos",
@@ -12639,7 +12639,7 @@
     "checked": {
       "date": "2026-11-23",
       "source": "ESA",
-      "url": "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-spacecraft-in-rectangular-orbit-around-target-asteroids",
       "changed": true
     }
   },
@@ -13102,7 +13102,7 @@
       },
       {
         "label": "ESA: Solar Orbiter perihelia and flybys",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter/Solar_Orbiter_perihelia_and_flybys"
+        "url": "https://www.esa.int/articles/about-us/directorates/science/solar-orbiter/solar-orbiter-perihelia-and-flybys"
       }
     ],
     "journey": {
@@ -13137,7 +13137,7 @@
     "checked": {
       "date": "2026-11-23",
       "source": "ESA",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter/Solar_Orbiter_perihelia_and_flybys",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/solar-orbiter/solar-orbiter-perihelia-and-flybys",
       "changed": true
     }
   },
@@ -13204,7 +13204,7 @@
     "links": [
       {
         "label": "ESA: Sun-watcher SOHO celebrates thirty years",
-        "url": "https://www.esa.int/About_Us/50_years_of_ESA/Sun-watcher_SOHO_celebrates_thirty_years"
+        "url": "https://www.esa.int/articles/about-us/who-we-are/history/sun-watcher-soho-celebrates-thirty-years"
       },
       {
         "label": "NASA/ESA: SOHO",
@@ -13215,7 +13215,7 @@
     "checked": {
       "date": "2026-11-23",
       "source": "ESA",
-      "url": "https://www.esa.int/About_Us/50_years_of_ESA/Sun-watcher_SOHO_celebrates_thirty_years",
+      "url": "https://www.esa.int/articles/about-us/who-we-are/history/sun-watcher-soho-celebrates-thirty-years",
       "changed": true
     }
   },
