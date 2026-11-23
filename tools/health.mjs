@@ -24,6 +24,7 @@ import { execFileSync } from "node:child_process";
 import { EMAIL, sendMail } from "./mail.mjs";
 import { deployCopiesGated, freeTierUsage } from "./health-cloudflare.mjs";
 import { forwardFeedback } from "./feedback-mail.mjs";
+import { passed } from "./milestones.mjs";
 
 const SITE = "https://astrolaboratory.net";
 const DRY = process.argv.includes("--dry-run");
@@ -115,6 +116,13 @@ async function expiry() {
   return out;
 }
 
+// A scheduled milestone whose date has gone by while the page still calls it ahead
+// (tools/milestones.mjs). Clears by itself once the updated entry is pushed (this job reads the repo).
+function milestonesPassed() {
+  return passed().map((m) => ({ id: `milestone:${m.id}:${m.start / DAY}`,
+    msg: `${m.name}: "${m.label}" was due ${m.when} — find out what happened (operator's site) and update data/missions.json` }));
+}
+
 /* ---- memory + delivery ---- */
 
 const logHeaders = { "x-seed-token": process.env.SEED_TOKEN || "", "content-type": "application/json", ...UA };
@@ -141,7 +149,7 @@ function deliver(subject, body) {
   sendMail(subject, body);
 }
 
-const problems = (await Promise.all([siteUp(), betaGated(), privateHidden(), Promise.resolve().then(workflowsFailing), expiry(), deployCopiesGated(), freeTierUsage()])).flat();
+const problems = (await Promise.all([siteUp(), betaGated(), privateHidden(), Promise.resolve().then(workflowsFailing), expiry(), deployCopiesGated(), freeTierUsage(), Promise.resolve().then(milestonesPassed)])).flat();
 // Control test: HEALTH_SIMULATE=<id> invents one problem, so the email path can be proven end to end
 // (one alert now, one all-clear on the next normal run).
 if (process.env.HEALTH_SIMULATE) problems.push({ id: `simulated:${process.env.HEALTH_SIMULATE}`, msg: `simulated problem "${process.env.HEALTH_SIMULATE}" (control test — not real)` });

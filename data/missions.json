@@ -9624,7 +9624,7 @@
     "dest": "mercury",
     "operator": "ESA / JAXA",
     "crewed": false,
-    "when": "2018 – en route",
+    "when": "2018 – present",
     "status": {
       "label": "ACTIVE",
       "cls": "active-mission"
@@ -9658,9 +9658,14 @@
         "body": "Still more than three million kilometres from Mercury, the ion-driven transfer module that had carried the stack for eight years separated as planned, starting a months-long arrival sequence. From here the main orbiter's own chemical thrusters do the steering."
       },
       {
-        "date": "planned November 21, 2026",
-        "heading": "Into Mercury orbit",
-        "body": "The two-orbiter stack is due to be captured into Mercury orbit on 21 November. ESA's Mercury Planetary Orbiter and Japan's Mio are then to separate on 9–10 December, each settling into its own polar orbit, with science operations expected to begin in April 2027."
+        "date": "November 21, 2026",
+        "heading": "Into Mercury orbit, despite a cut-short burn",
+        "body": "At 18:24 UTC, passing 635 km above Mercury, the main orbiter fired its four thrusters for a planned 37-minute braking burn. When contact returned, the spacecraft was in safe mode: a software issue in attitude guidance and thruster control had stopped the burn early, at about 77% of the planned slowdown. Hours later the flight dynamics team confirmed capture. BepiColombo is safe in a stable orbit, though a 75-hour one rather than the planned 58 hours, and the remaining burns were re-planned with none added. It is also the first spacecraft to enter orbit around another planet by ‘weak stability capture’, arriving slowly enough to be held loosely by Mercury's gravity before the burns made it permanent."
+      },
+      {
+        "date": "planned December 9, 2026",
+        "heading": "Two orbiters part ways",
+        "body": "ESA's Mercury Planetary Orbiter and Japan's Mio are due to separate on 9 December (10 December in Japan). Mio's sunshield stays on the European orbiter until it is ejected on 16 December; further burns then lower that orbiter to its science orbit by March 2027, with science operations due to begin in April 2027."
       }
     ],
     "firsts": {
@@ -9668,14 +9673,16 @@
       "items": [
         "Europe's first mission to Mercury, and only the third spacecraft ever to visit the planet",
         "First mission to deliver two independently operated science orbiters to Mercury at once",
-        "Named after Giuseppe Colombo, whose trajectory calculations enabled Mariner 10's multiple Mercury flybys in the 1970s"
+        "Named after Giuseppe Colombo, whose trajectory calculations enabled Mariner 10's multiple Mercury flybys in the 1970s",
+        "First spacecraft to enter orbit around another planet using weak stability capture, a low-speed arrival technique previously used only by some missions to the Moon"
       ]
     },
     "challenges": {
       "heading": "Challenges",
       "items": [
         "Matching Mercury's fast solar orbit demands enormous braking; BepiColombo solved this with nine gravity assist flybys spread across roughly seven years rather than a direct route.",
-        "An April 2024 electrical fault reduced thrust from the transfer module's ion engines, forcing a revised trajectory that delayed Mercury orbit insertion by about a year, to November 2026."
+        "An April 2024 electrical fault reduced thrust from the transfer module's ion engines, forcing a revised trajectory that delayed Mercury orbit insertion by about a year, to November 2026.",
+        "A software glitch cut the 21 November 2026 orbit-insertion burn short at about 77% and put the spacecraft into safe mode; the orbit was still secured, and the remaining burns were re-planned around the longer 75-hour orbit."
       ]
     },
     "stats": [
@@ -9695,9 +9702,14 @@
         "note": "ESA's Mercury Planetary Orbiter + JAXA's Mio"
       },
       {
-        "label": "Planned orbit insertion",
-        "value": "November 2026",
-        "note": "revised from December 2025"
+        "label": "Mercury orbit insertion",
+        "value": "21 November 2026",
+        "note": "a year late after the 2024 thruster fault"
+      },
+      {
+        "label": "Science begins",
+        "value": "April 2027",
+        "note": "planned"
       }
     ],
     "links": [
@@ -9709,6 +9721,10 @@
       {
         "label": "ESA: latest updates on the arrival",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+      },
+      {
+        "label": "ESA: BepiColombo safely in Mercury orbit despite unexpected challenge",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
       }
     ],
     "journey": {
@@ -9749,17 +9765,22 @@
           "date": "2025-01-08",
           "label": "Mercury flyby 6",
           "detail": "the last before arrival"
+        },
+        {
+          "date": "2026-11-21",
+          "label": "Mercury orbit insertion",
+          "detail": "burn cut short; orbit secured"
         }
       ],
       "next": {
-        "when": "21 November 2026",
-        "label": "Mercury orbit insertion"
+        "when": "9 December 2026",
+        "label": "Orbiters separate"
       }
     },
     "checked": {
-      "date": "2026-11-18",
+      "date": "2026-11-23",
       "source": "ESA",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge",
       "changed": true
     }
   },

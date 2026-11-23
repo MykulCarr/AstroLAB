@@ -41,9 +41,8 @@ function watchList() {
   return out;
 }
 
-async function headlines(days) {
-  const since = new Date(Date.now() - days * 864e5).toISOString();
-  let url = `${FEED}?limit=100&ordering=-published_at&published_at_gte=${since}`;
+async function aggregator(since) {
+  let url = `${FEED}?limit=100&ordering=-published_at&published_at_gte=${since.toISOString()}`;
   const all = [];
   for (let page = 0; url && page < 5; page++) {
     const r = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
@@ -53,6 +52,40 @@ async function headlines(days) {
     url = j.next;
   }
   return all;
+}
+
+/* The aggregator does not carry every agency story: BepiColombo's Mercury orbit
+   insertion (21 Nov 2026) never reached it. So the agencies' own feeds are read
+   too. ESA's holds its latest 15; NASA's pages back 10 at a time. JAXA's site
+   answers 403 to scripts, so it is not here. Only runs in GitHub Actions and
+   from a terminal, never in a visitor's browser, so privacy.html is unaffected. */
+const AGENCIES = [
+  { site: "ESA", url: "https://www.esa.int/rssfeed/TopNews", pages: 1 },
+  { site: "NASA", url: "https://www.nasa.gov/feed/", pages: 8 },
+];
+const tag = (item, t) => (item.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]?.replace(/^<!\[CDATA\[|\]\]>$/g, "").replace(/<[^>]+>/g, " ").trim() || "";
+
+async function agency({ site, url, pages }, since) {
+  const out = [];
+  for (let p = 1; p <= pages; p++) {
+    const r = await fetch(p > 1 ? `${url}?paged=${p}` : url, { headers: { "User-Agent": "AstroLAB-news-check/1.0" }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) break;
+    const items = [...(await r.text()).matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, i]) => ({
+      title: tag(i, "title"), summary: tag(i, "description"), url: tag(i, "link"), news_site: site,
+      published_at: new Date(tag(i, "pubDate")).toISOString(),
+    }));
+    out.push(...items.filter((a) => Date.parse(a.published_at) >= since));
+    if (!items.length || items.some((a) => Date.parse(a.published_at) < since)) break;   // reached the window's edge
+  }
+  return out;
+}
+
+async function headlines(days) {
+  const since = new Date(Date.now() - days * 864e5);
+  // An agency feed being down must not cost us the rest; the aggregator failing still throws, as before.
+  const [main, ...rest] = await Promise.all([aggregator(since), ...AGENCIES.map((a) => agency(a, since).catch(() => []))]);
+  const seen = new Set(main.map((a) => a.title.toLowerCase()));   // the aggregator often re-carries the same story
+  return [...main, ...rest.flat().filter((a) => !seen.has(a.title.toLowerCase()) && seen.add(a.title.toLowerCase()))];
 }
 
 /* → [{ label, page, articles: [{ title, url, date, site }] }], busiest first. */

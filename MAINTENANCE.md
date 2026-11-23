@@ -6,7 +6,8 @@ prose is for people. 404'd on the site by `functions/_middleware.js`.
 Most upkeep is automated. **Site health** (`tools/health.mjs`, every 6 h) emails
 Mike when the site or beta stops answering, the private pages or old deploy
 copies stop being hidden, a scheduled workflow fails twice in a row, Cloudflare
-free-tier use nears its limit, or the certificate or domain nears expiry. So
+free-tier use nears its limit, the certificate or domain nears expiry, or a
+mission milestone we listed as scheduled has gone by with the page unchanged. So
 most dependencies below are watched by it; the ones it can't see are marked.
 
 ## Recurring checks

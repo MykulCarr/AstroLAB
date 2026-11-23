@@ -133,7 +133,11 @@ does not gate what the page fetches. The full list is in the header comment of
   `node tools/news-vs-pages.mjs --days 14` (the weekly digest repeats it as "In
   the news"). It lists headlines naming a Missions/Currents entry; check each
   against the page and update it from an official source (NASA/ESA/JAXA, the
-  operator), not the headline alone. Edit `data/missions.json` one entry at a
+  operator), not the headline alone. `node tools/milestones.mjs` lists
+  scheduled milestones that have passed or are coming up, and the health job
+  emails the day after one passes — so give every scheduled beat a real date
+  (`journey.next.when`, or a story date marked "planned …"); an undated "soon"
+  can never be caught. Edit `data/missions.json` one entry at a
   time — re-serialising the whole file rewrites `0.0` as `0` across replays.
   Every entry you verify — Missions, Currents or Impacts — gets
   `checked: {date, source, url, changed}` (rendered by `assets/provenance.js`; schema in

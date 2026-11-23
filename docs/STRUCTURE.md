@@ -405,11 +405,13 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub
   issues; thresholds in `tools/alerts.config.json`),
   `node tools/health.mjs [--dry-run]` (site up, beta gated, private paths 404,
-  workflows not failing twice, cert/domain expiry — the 6-hourly "Site health"
+  workflows not failing twice, cert/domain expiry, a scheduled mission milestone gone by — the 6-hourly "Site health"
   workflow; email via the shared `tools/mail.mjs`; also forwards visitor feedback via `tools/feedback-mail.mjs`),
   `node tools/news-vs-pages.mjs [--days 7]` (this week’s headlines that name a
   Missions/Currents entry — the digest’s “In the news” section; run it at the
-  start of a curation pass).
+  start of a curation pass; reads the Spaceflight News API plus ESA's and NASA's own RSS),
+  `node tools/milestones.mjs` (scheduled mission milestones in `data/missions.json`
+  that have passed or are coming up — read by `health.mjs` and the weekly digest).
   Add `node tools/gen-meta.js --check` when pages changed — it exits non-zero
   if the share tags or sitemap are stale.
 - **Check mobile with `tools/shot.js`, not `chrome --screenshot`.** Plain

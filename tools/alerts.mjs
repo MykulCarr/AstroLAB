@@ -24,6 +24,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { EMAIL, ALERT_TO, sendMail } from "./mail.mjs";
 import { newsHits } from "./news-vs-pages.mjs";
+import { upcoming, passed } from "./milestones.mjs";
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
 const PUBLIC = "https://astrolaboratory.net";
@@ -184,6 +185,9 @@ async function weekly() {
     `\n**Coming in the next 7 days: ${up.length}**${watched.length ? "\n" + watched.map(line).join("\n") : "\n- (none match your watch list; see the full schedule)"}`,
     `\n## 🛰️ Missions we updated`,
     missions.length ? missions.map((m) => `- ${m}`).join("\n") : "No changes this week.",
+    `\n## ⏳ Milestones in the next 14 days — check the page after each`,
+    [...passed().map((m) => `- ⚠️ **${m.name}** — ${m.label} was due ${m.when}; the page still says it is ahead`),
+      ...upcoming(14).map((m) => `- **${m.name}** — ${m.label} (${m.when})`)].join("\n") || "Nothing scheduled.",
     `\n## 📰 In the news — do these pages need an edit?`,
     await newsSection(),
     `\n## ❓ Still unconfirmed`,
