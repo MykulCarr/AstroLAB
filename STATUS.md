@@ -4,11 +4,11 @@ Read by the Projects Dashboard's sync. Only the `key: value` lines are parsed;
 prose around them is ignored. Rewrite this at the end of a session — a STATUS
 older than the last commit counts against the project in the ranking.
 
-updated: 2026-11-22
+updated: 2026-11-23
 health: ok
-next: Feedback form + short guided survey (no personal info unless the visitor ticks "contact me back") — then the Observatory / media / Telescope session with Mike
+next: Update mission pages as the milestone emails arrive (Hera images 25 Nov, Roman first images 7 Dec, BepiColombo separation 9 Dec) — then the Observatory / media / Telescope session with Mike
 blocked:
-capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star chart with tap-to-identify and a tonight planner, public sources & freshness page, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts, weekly digest with a news-vs-pages check, 6-hourly site health checks, comet orbits and close approaches (MPC + JPL), a site-wide glossary with hover hints and official links, a Deep Sky explainer (12 fact-checked topics), beta screenshots past Cloudflare Access (tools/beta-shot.mjs), a Planets page (tonight from your place, 60 days of planet events), Our Place in Space scale tour
+capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star chart with tap-to-identify and a tonight planner, public sources & freshness page, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts, weekly digest with a news-vs-pages check, 6-hourly site health checks, comet orbits and close approaches (MPC + JPL), a site-wide glossary with hover hints and official links, a Deep Sky explainer (12 fact-checked topics), beta screenshots past Cloudflare Access (tools/beta-shot.mjs), a Planets page (tonight from your place, 60 days of planet events), Our Place in Space scale tour, a 162-mission catalogue with live positions for 23 spacecraft, scheduled-milestone alerts, a weekly dead-link sweep
 
 Notes on the three judgement lines, so the next session doesn't have to re-derive them:
 
@@ -16,7 +16,7 @@ Notes on the three judgement lines, so the next session doesn't have to re-deriv
   timeouts (the cause of its November failures), the curation check passes, and
   the 6-hourly Site health job watches uptime, the beta gate, deploy copies and
   free-tier use (about 7% of the Functions allowance on 2026-11-19).
-- **`next`** — the feedback form was picked up 2026-11-22; the rest-of-site rework is done and live (see docs/NOTES.md
+- **`next`** — the feedback form shipped 2026-11-22; on 2026-11-23 the milestone watch and 44 new missions went live; the rest-of-site rework is done and live (see docs/NOTES.md
   2026-11-20); only the owner pages (Observatory/media/Telescope) remain.
 - **`blocked` is empty on purpose.** The two real-hardware tests (mount bridge,
   phone-capture upload) wait on physical access to the scope, not on a decision
