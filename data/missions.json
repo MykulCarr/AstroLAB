@@ -14659,5 +14659,855 @@
         "note": "NASA mission page"
       }
     ]
+  },
+  {
+    "id": "swift",
+    "name": "Neil Gehrels Swift Observatory",
+    "emoji": "🔭",
+    "group": "nasa",
+    "dest": "scope",
+    "operator": "NASA / Goddard",
+    "crewed": false,
+    "when": "Nov 2004 – Nov 2026",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The gamma-ray-burst chaser, lost to a swelling atmosphere after 22 years",
+    "vehicle": "Delta II",
+    "significance": "Gamma-ray bursts are the most powerful explosions in the Universe, and most fade within seconds. Swift was built to catch them: when one went off it swung its X-ray and ultraviolet telescopes onto the spot within about a minute and alerted observatories around the world. Designed for two years, it worked for nearly 22, and became astronomy's rapid-response tool for everything from supernovae to black holes tearing apart stars to comets. It ended because the active Sun heated and puffed up Earth's upper atmosphere, dragging its orbit down.",
+    "story": [
+      {
+        "date": "November 20, 2004",
+        "heading": "Launch",
+        "body": "A Delta II launched Swift from Cape Canaveral with three telescopes: a wide-field gamma-ray detector to spot bursts, and X-ray and ultraviolet/optical telescopes to pin them down."
+      },
+      {
+        "date": "2005–2023",
+        "heading": "Two decades of fast reactions",
+        "body": "Swift helped show that short gamma-ray bursts come from merging neutron stars, caught a star being shredded by a black hole, and in 2022 recorded the brightest burst ever seen, nicknamed the BOAT. In 2018 it was renamed for its late principal investigator, Neil Gehrels."
+      },
+      {
+        "date": "2024–2025",
+        "heading": "A falling orbit",
+        "body": "Rising solar activity expanded Earth's atmosphere and Swift's orbit dropped steadily. The team flew it in a low-drag orientation to buy time, and NASA contracted the company Katalyst Space to dock a spacecraft with it and boost it higher."
+      },
+      {
+        "date": "August 19, 2026",
+        "heading": "Rescue called off",
+        "body": "Katalyst's Link spacecraft launched but lost its reaction wheels and could not control its attitude well enough to rendezvous. A software fix on 11 August did not solve it, and NASA and Katalyst abandoned the reboost."
+      },
+      {
+        "date": "November 4, 2026",
+        "heading": "Re-entry",
+        "body": "NASA ended Swift's operations on 23 October. The Space Force confirmed it re-entered at 7:39 a.m. EST on 4 November over North Sumatra, Indonesia. Most of it was expected to burn up."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First observatory to locate gamma-ray bursts and point X-ray and optical telescopes at them automatically within about a minute",
+        "Recorded GRB 221009A, the brightest gamma-ray burst ever detected"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Mission",
+        "value": "~22 years",
+        "note": "planned for 2"
+      },
+      {
+        "label": "Telescopes",
+        "value": "3"
+      },
+      {
+        "label": "Re-entry",
+        "value": "4 Nov 2026",
+        "note": "over North Sumatra"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Swift re-entered the atmosphere",
+        "url": "https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/"
+      },
+      {
+        "label": "SpaceNews: Katalyst and NASA abandon Swift reboost",
+        "url": "https://spacenews.com/katalyst-space-and-nasa-abandon-plans-for-swift-reboost/"
+      },
+      {
+        "label": "NASA Goddard: Swift",
+        "url": "https://swift.gsfc.nasa.gov/",
+        "note": "Mission home page"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/",
+      "changed": true
+    }
+  },
+  {
+    "id": "fermi",
+    "name": "Fermi Gamma-ray Space Telescope",
+    "emoji": "🔭",
+    "group": "nasa",
+    "dest": "scope",
+    "operator": "NASA / Goddard",
+    "crewed": false,
+    "when": "Jun 2008 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Watching the whole sky in gamma rays every three hours",
+    "vehicle": "Delta II",
+    "significance": "Gamma rays come from the most violent places in the Universe: jets from supermassive black holes, spinning neutron stars, exploding stars. Fermi's main telescope sees about a fifth of the sky at once and maps all of it every three hours. It discovered vast bubbles of energy above and below the Milky Way's centre, and in 2017 caught the gamma-ray flash from two neutron stars colliding, seconds after gravitational-wave detectors felt the same event.",
+    "story": [
+      {
+        "date": "June 11, 2008",
+        "heading": "Launch",
+        "body": "Launched from Cape Canaveral as GLAST, it was renamed for physicist Enrico Fermi once in orbit. It carries the Large Area Telescope and the Gamma-ray Burst Monitor."
+      },
+      {
+        "date": "2010",
+        "heading": "The Fermi bubbles",
+        "body": "Its maps revealed two gigantic lobes of gamma rays extending some 25,000 light-years above and below the galaxy's centre, likely the trace of an outburst from the central black hole."
+      },
+      {
+        "date": "August 17, 2017",
+        "heading": "A collision seen and felt",
+        "body": "Fermi detected a short gamma-ray burst 1.7 seconds after LIGO and Virgo recorded gravitational waves from merging neutron stars, confirming that such mergers drive short bursts and opening multi-messenger astronomy."
+      },
+      {
+        "date": "March 2026",
+        "heading": "Data back to normal",
+        "body": "After an interruption to processing of its main telescope's data, the Fermi team reported normal processing fully restored and the backlog cleared."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Discovered the Fermi bubbles above and below the Milky Way",
+        "First gamma-ray detection of a gravitational-wave source",
+        "Found antimatter beams produced by thunderstorms on Earth"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Whole-sky map",
+        "value": "every 3 hours"
+      },
+      {
+        "label": "Instruments",
+        "value": "2",
+        "note": "Large Area Telescope, Gamma-ray Burst Monitor"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA Goddard: Fermi",
+        "url": "https://fermi.gsfc.nasa.gov/",
+        "note": "Mission home page"
+      },
+      {
+        "label": "Fermi Science Support Center news, 2026",
+        "url": "https://fermi.gsfc.nasa.gov/ssc/news/2026"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA Fermi Science Support Center",
+      "url": "https://fermi.gsfc.nasa.gov/ssc/news/2026",
+      "changed": true
+    }
+  },
+  {
+    "id": "wmap",
+    "name": "WMAP",
+    "emoji": "🔭",
+    "group": "nasa",
+    "dest": "scope",
+    "operator": "NASA / Goddard",
+    "crewed": false,
+    "when": "Jun 2001 – 2010",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The map that pinned the Universe's age to 13.77 billion years",
+    "vehicle": "Delta II",
+    "significance": "The Wilkinson Microwave Anisotropy Probe mapped the Big Bang's afterglow across the whole sky with far more detail than COBE. From those faint ripples came a precise recipe for the cosmos: its age, that atoms make up under 5% of it, and that dark matter and dark energy make up the rest. It turned cosmology into a precision science.",
+    "story": [
+      {
+        "date": "June 30, 2001",
+        "heading": "Launch",
+        "body": "WMAP launched from Cape Canaveral and became the first mission to operate from the Sun–Earth L2 point, now home to JWST, Euclid and Roman."
+      },
+      {
+        "date": "February 2003",
+        "heading": "The first map",
+        "body": "Its first results fixed the Universe's age near 13.7 billion years. The probe was renamed for team member David Wilkinson, a pioneer of the field, who had died the year before."
+      },
+      {
+        "date": "August 2010",
+        "heading": "Nine years of data",
+        "body": "WMAP stopped observing after nine years and was moved into a parking orbit around the Sun. Its final analysis gave an age of 13.77 billion years."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First spacecraft to operate at the Sun–Earth L2 point",
+        "First full-sky, high-resolution map of the cosmic microwave background"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Age of the Universe",
+        "value": "13.77 billion years"
+      },
+      {
+        "label": "Ordinary matter",
+        "value": "4.6%",
+        "note": "of the Universe's contents"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: WMAP",
+        "url": "https://map.gsfc.nasa.gov/",
+        "note": "Mission home page"
+      }
+    ]
+  },
+  {
+    "id": "herschel",
+    "name": "Herschel Space Observatory",
+    "emoji": "🔭",
+    "group": "intl",
+    "dest": "scope",
+    "operator": "ESA",
+    "crewed": false,
+    "when": "May 2009 – Jun 2013",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The largest space telescope before JWST, seeing the cold, dusty Universe",
+    "vehicle": "Ariane 5",
+    "significance": "Herschel's 3.5-metre mirror was the largest ever flown until JWST. It looked at far-infrared light, the glow of cold gas and dust where stars and planets form. It showed that stars are born along vast filaments threading through clouds, and traced water from star-forming clouds to comets, including one whose water closely matches Earth's oceans.",
+    "story": [
+      {
+        "date": "May 14, 2009",
+        "heading": "Launch with Planck",
+        "body": "Herschel shared an Ariane 5 with Planck and flew to the Sun–Earth L2 point, its instruments cooled by liquid helium to near absolute zero."
+      },
+      {
+        "date": "2010–2011",
+        "heading": "Filaments and oceans",
+        "body": "Its images revealed networks of filaments in which stars condense like beads on a string. In 2011 it found that water in comet Hartley 2 has a ratio of heavy to ordinary hydrogen close to that of Earth's oceans, reviving the idea that comets helped bring our water."
+      },
+      {
+        "date": "April 29, 2013",
+        "heading": "Coolant runs out",
+        "body": "As planned, the helium ran out after nearly four years. Herschel was switched off on 17 June 2013 after being moved away from L2."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Largest single mirror flown in space before JWST",
+        "First comet found with ocean-like water chemistry"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Mirror",
+        "value": "3.5 m"
+      },
+      {
+        "label": "Observing hours",
+        "value": "~25,000"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Herschel",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/herschel/herschel",
+        "note": "Official ESA mission page"
+      }
+    ]
+  },
+  {
+    "id": "genesis",
+    "name": "Genesis",
+    "emoji": "☀️",
+    "group": "nasa",
+    "dest": "sun",
+    "operator": "NASA / JPL",
+    "crewed": false,
+    "when": "Aug 2001 – Sep 2004",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "Bottled the solar wind, then crashed in the desert and still delivered",
+    "vehicle": "Delta II",
+    "significance": "Genesis was the first mission to bring back material from beyond the Moon: atoms of the solar wind, a sample of what the Sun, and so the cloud that formed the solar system, is made of. Its parachute failed and the capsule slammed into the Utah desert, but scientists recovered enough of its shattered collectors to show that the Sun's oxygen differs from Earth's, a clue to how the planets formed.",
+    "story": [
+      {
+        "date": "August 8, 2001",
+        "heading": "Launch",
+        "body": "Genesis flew to the L1 point between Earth and the Sun and opened collector arrays of ultra-pure wafers to catch solar-wind particles."
+      },
+      {
+        "date": "2001–2004",
+        "heading": "Two years of sunshine",
+        "body": "For about 850 days its collectors gathered atoms streaming from the Sun, in total less than a milligram."
+      },
+      {
+        "date": "September 8, 2004",
+        "heading": "The crash",
+        "body": "A helicopter waited to snag the capsule in mid-air, but its parachutes never opened: a gravity sensor had been installed upside down. It hit the desert at about 300 km/h. Many collectors survived in fragments, and careful cleaning recovered the science."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First sample return from beyond the Moon",
+        "First samples of the solar wind brought to Earth"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Collecting time",
+        "value": "~850 days"
+      },
+      {
+        "label": "Impact speed",
+        "value": "~300 km/h"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Genesis",
+        "url": "https://science.nasa.gov/mission/genesis/",
+        "note": "NASA mission page"
+      }
+    ]
+  },
+  {
+    "id": "lunar-prospector",
+    "name": "Lunar Prospector",
+    "emoji": "🌑",
+    "group": "nasa",
+    "dest": "moon",
+    "operator": "NASA / Ames",
+    "crewed": false,
+    "when": "Jan 1998 – Jul 1999",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The low-cost orbiter that found hydrogen, and likely ice, at the Moon's poles",
+    "vehicle": "Athena II",
+    "significance": "Lunar Prospector was a small, simple and cheap Moon orbiter, and it changed lunar science. Its neutron spectrometer found extra hydrogen at both poles, most likely water ice in craters that never see sunlight, which is why the south pole became the target for Artemis and other missions. It also carried a piece of planetary science history to the Moon: the ashes of geologist Eugene Shoemaker.",
+    "story": [
+      {
+        "date": "January 7, 1998",
+        "heading": "Launch",
+        "body": "One of NASA's first Discovery missions, it launched on an Athena II rocket and settled into a low polar orbit."
+      },
+      {
+        "date": "March 1998",
+        "heading": "Signs of ice",
+        "body": "Its neutron spectrometer detected excess hydrogen in the polar regions, best explained by water ice in permanently shadowed craters."
+      },
+      {
+        "date": "July 31, 1999",
+        "heading": "A deliberate crash",
+        "body": "At the end of its mission it was steered into a shadowed crater near the south pole to see whether the impact would release water vapour. None was seen. On board were Eugene Shoemaker's ashes, making him the first person buried on the Moon; the crater now bears his name."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First strong evidence for water ice at the Moon's poles",
+        "First human remains placed on the Moon"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Cost",
+        "value": "~$63 million"
+      },
+      {
+        "label": "Mission",
+        "value": "19 months"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA NSSDCA: Lunar Prospector",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-001A",
+        "note": "NASA's spacecraft catalogue"
+      }
+    ]
+  },
+  {
+    "id": "lcross",
+    "name": "LCROSS",
+    "emoji": "🌑",
+    "group": "nasa",
+    "dest": "moon",
+    "operator": "NASA / Ames",
+    "crewed": false,
+    "when": "Jun – Oct 2009",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "Hit the Moon on purpose and found water in the debris",
+    "vehicle": "Atlas V (with LRO)",
+    "significance": "LCROSS confirmed what Lunar Prospector had hinted at: there is water ice in the Moon's shadowed polar craters. It slammed a spent rocket stage into Cabeus crater, then flew through the plume of debris and found water in it. It made the case for the polar ice that every Moon base plan now relies on.",
+    "story": [
+      {
+        "date": "June 18, 2009",
+        "heading": "Launch with LRO",
+        "body": "LCROSS rode to the Moon with the Lunar Reconnaissance Orbiter, still attached to the Centaur upper stage that launched them."
+      },
+      {
+        "date": "October 9, 2009",
+        "heading": "Two impacts",
+        "body": "The 2.3-tonne Centaur struck Cabeus crater near the south pole at about 2.5 km/s. The shepherding spacecraft followed four minutes behind, measuring the plume before hitting the crater itself."
+      },
+      {
+        "date": "November 2009",
+        "heading": "Water confirmed",
+        "body": "Its spectrometers found water in the plume, later estimated at about 5% of the material by mass, along with other frozen chemicals."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First direct detection of water ice in a permanently shadowed lunar crater"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Centaur impact speed",
+        "value": "~2.5 km/s"
+      },
+      {
+        "label": "Water in the plume",
+        "value": "~5%",
+        "note": "by mass"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA NSSDCA: LCROSS",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-031B",
+        "note": "NASA's spacecraft catalogue"
+      }
+    ]
+  },
+  {
+    "id": "venus-express",
+    "name": "Venus Express",
+    "emoji": "🟠",
+    "group": "intl",
+    "dest": "venus",
+    "operator": "ESA",
+    "crewed": false,
+    "when": "Nov 2005 – Dec 2014",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "Europe's first Venus orbiter, which found hints of live volcanoes",
+    "vehicle": "Soyuz-Fregat",
+    "significance": "Venus Express was built quickly and cheaply from spare designs for Mars Express and Rosetta, and spent eight years studying Venus's runaway greenhouse atmosphere. It found a swirling double vortex over the south pole, a thin ozone layer, and hot spots on the surface that suggest volcanoes erupted recently, perhaps still do.",
+    "story": [
+      {
+        "date": "November 9, 2005",
+        "heading": "Launch",
+        "body": "A Soyuz-Fregat launched Venus Express from Baikonur. It reached Venus orbit on 11 April 2006."
+      },
+      {
+        "date": "2006–2014",
+        "heading": "A planet's weather",
+        "body": "It watched the atmosphere race around the planet, measured water escaping to space, and in 2015 papers its data showed surface hot spots that brightened and faded within days, a sign of active lava flows."
+      },
+      {
+        "date": "2014",
+        "heading": "A daring finale",
+        "body": "With fuel nearly gone, it dipped deep into the atmosphere to test aerobraking. Contact was lost in November and the mission was declared over in December."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "ESA's first mission to Venus",
+        "First detection of an ozone layer on Venus",
+        "Strongest evidence at the time for recent volcanism on Venus"
+      ]
+    },
+    "stats": [
+      {
+        "label": "In orbit",
+        "value": "8+ years",
+        "note": "planned for 500 days"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Venus Express",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/venus-express/venus-express",
+        "note": "Official ESA mission page"
+      }
+    ]
+  },
+  {
+    "id": "spherex",
+    "name": "SPHEREx",
+    "emoji": "🔭",
+    "group": "nasa",
+    "dest": "scope",
+    "operator": "NASA / JPL / Caltech",
+    "crewed": false,
+    "when": "Mar 2025 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Mapping the entire sky in 102 colours",
+    "vehicle": "Falcon 9 (with PUNCH)",
+    "significance": "SPHEREx maps the whole sky not in three colours but 102, splitting infrared light finely enough to measure the distance to hundreds of millions of galaxies and the ices in our own galaxy's dust clouds. The galaxy map tests what happened in the first fraction of a second after the Big Bang; the ice survey asks where the water and carbon for planets like Earth come from.",
+    "story": [
+      {
+        "date": "March 11, 2025",
+        "heading": "Launch",
+        "body": "SPHEREx launched from Vandenberg on a Falcon 9, sharing the ride with the four small PUNCH satellites."
+      },
+      {
+        "date": "December 2025",
+        "heading": "The first all-sky map",
+        "body": "NASA released SPHEREx's first complete map of the sky, made from observations between May and December 2025, freely available to anyone."
+      },
+      {
+        "date": "2026",
+        "heading": "Interstellar ice",
+        "body": "Maps of vast regions of ice in the Milky Way's clouds followed in 2026. SPHEREx is to complete four all-sky maps in its two-year primary mission and combine them for sensitivity."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First all-sky map in 102 infrared colours"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Colours",
+        "value": "102"
+      },
+      {
+        "label": "All-sky maps planned",
+        "value": "4",
+        "note": "over two years"
+      }
+    ],
+    "links": [
+      {
+        "label": "Caltech: SPHEREx news",
+        "url": "https://spherex.caltech.edu/news/nasa-s-spherex-observatory-completes-first-cosmic-map-like-no-other",
+        "note": "The first all-sky map"
+      },
+      {
+        "label": "NASA JPL: SPHEREx's first all-sky map",
+        "url": "https://www.jpl.nasa.gov/images/pia26600-spherexs-first-all-sky-map/"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA / Caltech",
+      "url": "https://spherex.caltech.edu/news/nasa-s-spherex-observatory-completes-first-cosmic-map-like-no-other",
+      "changed": true
+    }
+  },
+  {
+    "id": "punch",
+    "name": "PUNCH",
+    "emoji": "☀️",
+    "group": "nasa",
+    "dest": "sun",
+    "operator": "NASA / SwRI",
+    "crewed": false,
+    "when": "Mar 2025 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Four small satellites watching the Sun's atmosphere become the solar wind",
+    "vehicle": "Falcon 9 (with SPHEREx)",
+    "significance": "PUNCH (Polarimeter to Unify the Corona and Heliosphere) is four suitcase-sized satellites working as one camera, imaging the faint outer corona and the solar wind as it streams out across the inner solar system, in 3D. That lets forecasters see solar storms in transit, not just as they leave the Sun.",
+    "story": [
+      {
+        "date": "March 11, 2025",
+        "heading": "Launch",
+        "body": "The four PUNCH satellites launched with SPHEREx from Vandenberg into polar orbits around Earth."
+      },
+      {
+        "date": "June 2025",
+        "heading": "First eruptions",
+        "body": "PUNCH released its first images of huge eruptions from the Sun spreading out into space."
+      },
+      {
+        "date": "August 2025",
+        "heading": "Science orbit",
+        "body": "All four spacecraft reached their final positions on 7 August and data began flowing publicly. In a first test, PUNCH images predicted the arrival of a May 2025 solar storm to within about half an hour."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Spacecraft",
+        "value": "4"
+      },
+      {
+        "label": "Forecast test",
+        "value": "±30 min",
+        "note": "for a May 2025 storm's arrival"
+      }
+    ],
+    "links": [
+      {
+        "label": "SwRI: PUNCH reaches science orbit",
+        "url": "https://www.swri.org/newsroom/press-releases/nasa-s-punch-mission-reaches-science-orbit-releases-data"
+      },
+      {
+        "label": "NASA: PUNCH sharpens solar storm forecasting",
+        "url": "https://science.nasa.gov/science-research/heliophysics/nasas-punch-sharpens-solar-storm-forecasting-in-first-test/"
+      }
+    ]
+  },
+  {
+    "id": "imap",
+    "name": "IMAP",
+    "emoji": "☀️",
+    "group": "nasa",
+    "dest": "sun",
+    "operator": "NASA / Johns Hopkins APL",
+    "crewed": false,
+    "when": "Sep 2025 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Mapping the edge of the Sun's bubble, from a million miles out",
+    "vehicle": "Falcon 9",
+    "significance": "The Sun blows a bubble, the heliosphere, that shields the planets from much of the radiation of interstellar space. The Interstellar Mapping and Acceleration Probe maps the bubble's distant edge by catching particles that bounce back from it, and measures how the Sun accelerates particles to dangerous energies. It also sends real-time solar-wind data to space-weather forecasters.",
+    "story": [
+      {
+        "date": "September 24, 2025",
+        "heading": "Launch",
+        "body": "IMAP launched from Kennedy Space Center on a Falcon 9, sharing the ride with two smaller space-weather missions."
+      },
+      {
+        "date": "January 2026",
+        "heading": "Arrival at L1",
+        "body": "It reached its orbit around the L1 point, about 1.5 million km sunward of Earth, and all ten of its instruments had already recorded first measurements."
+      },
+      {
+        "date": "February 1, 2026",
+        "heading": "Science begins",
+        "body": "IMAP started its two-year primary science mission."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Instruments",
+        "value": "10"
+      },
+      {
+        "label": "Primary mission",
+        "value": "2 years"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: IMAP reaches its destination",
+        "url": "https://science.nasa.gov/blogs/imap/2026/01/12/nasas-imap-mission-reaches-its-destination"
+      },
+      {
+        "label": "NASA: IMAP blog",
+        "url": "https://science.nasa.gov/blogs/imap",
+        "note": "Mission updates"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/blogs/imap/2026/01/12/nasas-imap-mission-reaches-its-destination",
+      "changed": true
+    }
+  },
+  {
+    "id": "viper",
+    "name": "VIPER",
+    "emoji": "🚙",
+    "group": "nasa",
+    "dest": "moon",
+    "operator": "NASA / Ames",
+    "crewed": false,
+    "when": "Planned · late 2027",
+    "status": {
+      "label": "PLANNED",
+      "cls": "profile"
+    },
+    "tagline": "NASA's ice-hunting Moon rover, cancelled and then revived",
+    "vehicle": "Blue Origin Blue Moon MK1",
+    "significance": "The Volatiles Investigating Polar Exploration Rover is built to drive into the Moon's south polar region and drill for ice, mapping where water is and how much there is: the resource that would supply future crews. It was finished and then cancelled in 2024 over cost and delays, and revived in 2025 with Blue Origin offering to land it.",
+    "story": [
+      {
+        "date": "July 2024",
+        "heading": "Cancelled",
+        "body": "With the rover built but costs and launch delays mounting, NASA cancelled VIPER after spending about $450 million on it."
+      },
+      {
+        "date": "September 2025",
+        "heading": "Revived",
+        "body": "NASA chose Blue Origin to deliver VIPER to the south pole on a Blue Moon MK1 lander, under a task order worth up to $190 million, confirmed in December 2025."
+      },
+      {
+        "date": "planned late 2027",
+        "heading": "Landing",
+        "body": "Delivery is targeted for late 2027 on the second MK1 lander. NASA will decide whether to exercise the delivery option after reviewing the first MK1 flight."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Drill depth",
+        "value": "1 m"
+      },
+      {
+        "label": "Delivery contract",
+        "value": "up to $190 million"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Blue Origin selected to deliver VIPER",
+        "url": "https://www.nasa.gov/news-release/nasa-selects-blue-origin-to-deliver-viper-rover-to-moons-south-pole/"
+      },
+      {
+        "label": "Space.com: VIPER lives",
+        "url": "https://www.space.com/astronomy/moon/viper-lives-jeff-bezos-blue-origin-will-land-ice-hunting-nasa-rover-on-the-moon-in-2027"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-blue-origin-to-deliver-viper-rover-to-moons-south-pole/",
+      "changed": true
+    }
+  },
+  {
+    "id": "gaganyaan-g1",
+    "name": "Gaganyaan G1",
+    "emoji": "🧑‍🚀",
+    "group": "intl",
+    "dest": "earth",
+    "operator": "ISRO",
+    "crewed": false,
+    "when": "Planned · Dec 2026",
+    "status": {
+      "label": "PLANNED",
+      "cls": "profile"
+    },
+    "tagline": "The uncrewed first flight of India's astronaut capsule",
+    "vehicle": "LVM3 (human-rated)",
+    "significance": "Gaganyaan is India's programme to launch its own astronauts, which would make it the fourth country after the Soviet Union, the United States and China to do so. G1 is the first full test: an uncrewed capsule with a humanoid robot, Vyommitra, aboard, flying to orbit and back to prove the launch, life support, re-entry and parachutes before people ride it.",
+    "story": [
+      {
+        "date": "2024–2026",
+        "heading": "Repeated slips",
+        "body": "G1 had been expected in December 2024, then December 2025, then early 2026, as testing of the human-rated rocket and capsule systems continued."
+      },
+      {
+        "date": "planned December 2026",
+        "heading": "First uncrewed flight",
+        "body": "ISRO's chairman said in mid-November 2026 that G1 was set for December. One report says it has slipped again to 2027, so the date is not yet firm. The capsule is to splash down in the Bay of Bengal."
+      },
+      {
+        "date": "2027 onward",
+        "heading": "Towards a crew",
+        "body": "Two more uncrewed flights, G2 and G3, are planned before the first crewed mission, H1."
+      }
+    ],
+    "links": [
+      {
+        "label": "Business Today: Gaganyaan's first test flight set for December",
+        "url": "https://www.businesstoday.in/latest/trends/photo/gaganyaans-first-test-flight-is-set-for-december-what-flies-what-it-tests-and-when-astronauts-follow-568238-2026-11-18"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "Business Today",
+      "url": "https://www.businesstoday.in/latest/trends/photo/gaganyaans-first-test-flight-is-set-for-december-what-flies-what-it-tests-and-when-astronauts-follow-568238-2026-11-18",
+      "changed": true
+    }
+  },
+  {
+    "id": "hakuto-r",
+    "name": "HAKUTO-R (ispace)",
+    "emoji": "🌑",
+    "group": "commercial",
+    "dest": "moon",
+    "operator": "ispace",
+    "crewed": false,
+    "when": "Dec 2022 – Jun 2025",
+    "status": {
+      "label": "LOST",
+      "cls": "lost"
+    },
+    "tagline": "Two Japanese private landers, two crashes, two different reasons",
+    "vehicle": "Falcon 9",
+    "significance": "Tokyo-based ispace tried twice to become the first private company to land on the Moon, and both landers crashed in the final minutes. The failures show how hard the last kilometre of a Moon landing is: each lander misjudged its height above the surface, once through software and once through hardware.",
+    "story": [
+      {
+        "date": "April 25, 2023",
+        "heading": "Mission 1 crashes",
+        "body": "Launched in December 2022 and carrying the UAE's small Rashid rover, the first lander mistook the steep rim of a crater for the surface, decided its altitude sensor was faulty, ran out of fuel while still about 5 km up, and fell."
+      },
+      {
+        "date": "June 6, 2025",
+        "heading": "Resilience crashes",
+        "body": "The second lander, Resilience, launched in January 2025 alongside Firefly's Blue Ghost. On descent its laser rangefinder returned measurements too late, the lander did not slow enough, and contact was lost about 190 m above the surface."
+      },
+      {
+        "date": "planned 2027",
+        "heading": "Mission 3",
+        "body": "ispace plans a larger lander, APEX 1.0, for its third attempt."
+      }
+    ],
+    "challenges": {
+      "heading": "Challenges",
+      "items": [
+        "Both landers misjudged their altitude: the first through software logic, the second through a laser rangefinder fault."
+      ]
+    },
+    "links": [
+      {
+        "label": "ispace: technical cause analysis for Mission 2",
+        "url": "https://www.ispace-inc.com/2025/06/24/ispace-releases-technical-cause-analysis-for-hakuto-r-mission-2/"
+      },
+      {
+        "label": "Spaceflight Now: Resilience crash lands on the Moon",
+        "url": "https://spaceflightnow.com/2025/06/06/ispaces-resilience-lander-crash-lands-on-the-moon/"
+      }
+    ]
   }
 ]

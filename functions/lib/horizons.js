@@ -32,6 +32,7 @@ export const PROBES = {
   "soho":           { target: "-21",  launched: "1995-12-02" },
   "euclid":         { target: "-680", launched: "2023-07-01" },
   "roman":          { target: "-211", launched: "2026-08-30" },
+  "imap":           { target: "-43",  launched: "2025-09-24" },
 };
 
 // Horizons answers concurrent requests from one client with 503s, so callers go one at a
