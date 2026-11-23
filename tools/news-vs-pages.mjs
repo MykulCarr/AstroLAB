@@ -16,7 +16,7 @@ const root = new URL("../", import.meta.url);
 
 // Names that are real entries but also everyday words/brands, so they flood
 // the list with unrelated stories. Matched only in their longer forms.
-const NOISY = new Set(["Hope", "Dragon", "Gateway", "Voyager", "Orion", "Luna", "Spirit", "Mercury", "Gemini", "Apollo", "Pioneer"]);
+const NOISY = new Set(["Hope", "Dragon", "Gateway", "Voyager", "Orion", "Luna", "Spirit", "Mercury", "Gemini", "Apollo", "Pioneer", "Opportunity"]);
 
 /* Every name a headline might use for each entry: "Curiosity (Mars Science
    Laboratory)" → Curiosity, Mars Science Laboratory; "Perseverance &
@@ -31,7 +31,8 @@ function watchList() {
       // Acronyms (DESI) and mixed-case names (InSight) match exactly, so the
       // ordinary word "insight" doesn't count as news about the lander.
       const exact = /^[A-Z0-9-]+$/.test(p) || /^.[^\s]*[A-Z]/.test(p);
-      const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      // Headlines write "Chang'e-7" where we write "Chang'e 7", and curl the apostrophe.
+      const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[\\s-]").replace(/['’ʻ]/g, "['’ʻ]");
       out.push({ label, page, re: new RegExp(`(^|[^\\w-])${esc}(?![\\w-])`, exact ? "" : "i") });
     }
   };

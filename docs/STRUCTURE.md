@@ -157,7 +157,7 @@ AstroLAB/
 ├─ brand/                     # logo kit: favicons, app icons, wordmark, logos
 │
 ├─ data/                      # static datasets (served as-is)
-│   ├─ missions.json          # mission catalogue (118 entries) — fetched by Missions
+│   ├─ missions.json          # mission catalogue (148 entries) — fetched by Missions
 │   ├─ currents-detail.json   # expanded views for big Currents programs, keyed by name
 │   ├─ deepsky.json           # /deepsky topics: story, programs (→ Currents), examples (→ Sky chart), sources
 │   ├─ sky-objects.json       # Sky-page info cards for non-Messier targets

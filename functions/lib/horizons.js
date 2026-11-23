@@ -26,6 +26,12 @@ export const PROBES = {
   "curiosity":      { target: "-76",  launched: "2011-11-26" },
   "perseverance":   { target: "499",  launched: "2020-07-30", via: "Mars", pathTarget: "-168" },
   "lro":            { target: "-85",  launched: "2009-06-18" },
+  "hera":           { target: "-91",  launched: "2024-10-07", samples: 200 },
+  "solar-orbiter":  { target: "-144", launched: "2020-02-10", samples: 500 },
+  "hope":           { target: "-62",  launched: "2020-07-19" },
+  "soho":           { target: "-21",  launched: "1995-12-02" },
+  "euclid":         { target: "-680", launched: "2023-07-01" },
+  "roman":          { target: "-211", launched: "2026-08-30" },
 };
 
 // Horizons answers concurrent requests from one client with 503s, so callers go one at a

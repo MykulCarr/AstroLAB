@@ -8945,7 +8945,7 @@
     "links": [
       {
         "label": "ESA: Mars Express",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/mars-express/mars-express",
         "note": "Official ESA mission page"
       }
     ],
@@ -9118,7 +9118,7 @@
     "links": [
       {
         "label": "Mission site",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/rosetta/rosetta",
         "note": "ESA Rosetta"
       }
     ]
@@ -9424,7 +9424,7 @@
     "links": [
       {
         "label": "ESA — Gaia mission",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/gaia/gaia",
         "note": "Official ESA mission overview"
       }
     ]
@@ -9715,7 +9715,7 @@
     "links": [
       {
         "label": "ESA — BepiColombo mission",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo",
         "note": "Official ESA mission page"
       },
       {
@@ -10736,7 +10736,7 @@
     "links": [
       {
         "label": "ESA — JUICE mission",
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/juice"
       },
       {
         "label": "ESA: Earth flyby improves JUICE's course",
@@ -12523,5 +12523,2141 @@
       "url": "https://spacepolicyonline.com/news/jaxas-mmx-enroute-to-mars-to-return-samples-of-phobos/",
       "changed": true
     }
+  },
+  {
+    "id": "hera",
+    "name": "Hera",
+    "emoji": "🛰️",
+    "group": "intl",
+    "dest": "small",
+    "operator": "ESA",
+    "crewed": false,
+    "when": "Oct 2024 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Europe's planetary-defence detective, inspecting the asteroid DART moved",
+    "vehicle": "SpaceX Falcon 9",
+    "significance": "In 2022 NASA's DART spacecraft crashed into the small asteroid Dimorphos and shortened its orbit around its larger partner, Didymos, by about 33 minutes: the first time people moved a natural object in space. Hera is the follow-up. By measuring Dimorphos's mass, shape, interior and the crater DART left, it turns a single successful experiment into a technique that could be repeated with confidence if an asteroid were ever found heading for Earth.",
+    "story": [
+      {
+        "date": "October 7, 2024",
+        "heading": "Launch from Florida",
+        "body": "A Falcon 9 launched Hera from Cape Canaveral on a two-year cruise. The car-sized spacecraft carries two shoebox-sized CubeSats, Milani and Juventas, to be released at the asteroids, and an autonomous 'self-driving' navigation system for flying close to them."
+      },
+      {
+        "date": "March 2025",
+        "heading": "Mars flyby",
+        "body": "A close pass of Mars bent Hera's course towards Didymos and gave the team a chance to test its instruments on a real planetary target, including images of the Martian moon Deimos. The propulsion system performed well enough that controllers planned a later, harder braking manoeuvre, bringing arrival forward by a month."
+      },
+      {
+        "date": "November 2026",
+        "heading": "Arrival at the asteroids",
+        "body": "Hera reached the Didymos system and began its 'early characterisation phase' from 25–30 km away. With gravity some 200,000 times weaker than Earth's at Dimorphos, a normal orbit is impractical: Hera moves at about 12 cm/s and fires its thrusters every few days to turn 90 degrees, tracing 'rectangular orbits' around the pair. If a burn fails, it simply drifts away rather than towards the asteroids."
+      },
+      {
+        "date": "planned November 25, 2026",
+        "heading": "First close-up images of Dimorphos",
+        "body": "ESA is due to unveil Hera's first close-up images of the asteroid DART struck, at a live event in the dinosaur hall of Berlin's Museum für Naturkunde."
+      },
+      {
+        "date": "planned December 2026",
+        "heading": "Moving in closer",
+        "body": "The 'detailed characterisation phase' switches to bow-tie-shaped arcs starting about 20 km from the asteroids. Early in 2027 the two CubeSats are due to be released to take risks the main spacecraft cannot, flying nearer still; Juventas carries a radar to look inside Dimorphos."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First spacecraft to study an asteroid that people have deliberately deflected",
+        "First survey of a binary asteroid system from close range",
+        "First deep-space radar sounding of an asteroid's interior, by the Juventas CubeSat"
+      ]
+    },
+    "challenges": {
+      "heading": "Challenges",
+      "items": [
+        "Flying around two small, low-gravity bodies demands a different style of navigation; Hera uses straight-line arcs and frequent small burns instead of a circular orbit.",
+        "Its mission manager has described getting here through an initial failure to secure funding, a pandemic, and a hurricane approaching the launch site."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Didymos",
+        "value": "730 m",
+        "note": "the main asteroid"
+      },
+      {
+        "label": "Dimorphos",
+        "value": "151 m",
+        "note": "the moonlet DART hit"
+      },
+      {
+        "label": "DART's effect",
+        "value": "−33 min",
+        "note": "on Dimorphos's orbit around Didymos"
+      },
+      {
+        "label": "Typical speed at the asteroids",
+        "value": "12 cm/s",
+        "note": "about a crawling insect's pace"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Hera mission",
+        "url": "https://www.esa.int/missions/about-us/directorates/operations/space-safety/hera",
+        "note": "Official ESA mission page"
+      },
+      {
+        "label": "ESA: Hera in 'rectangular orbit' around its target asteroids",
+        "url": "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids"
+      },
+      {
+        "label": "ESA: Watch live, Hera's first images of Dimorphos",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/watch-live-hera-s-first-images-of-post-impact-asteroid-dimorphos"
+      }
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2025-03-12",
+          "label": "Mars flyby",
+          "detail": "with a look at Deimos"
+        },
+        {
+          "date": "2026-11-11",
+          "label": "Arrival at Didymos"
+        }
+      ],
+      "next": {
+        "when": "25 November 2026",
+        "label": "First close-up images of Dimorphos"
+      }
+    },
+    "checked": {
+      "date": "2026-11-23",
+      "source": "ESA",
+      "url": "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids",
+      "changed": true
+    }
+  },
+  {
+    "id": "tianwen-2",
+    "name": "Tianwen-2",
+    "emoji": "🪨",
+    "group": "intl",
+    "dest": "small",
+    "operator": "CNSA",
+    "crewed": false,
+    "when": "May 2025 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "China's first asteroid sample return, from one of Earth's quasi-moons",
+    "vehicle": "Long March 3B",
+    "significance": "Tianwen-2 is China's first mission to bring back material from an asteroid. Its target, Kamoʻoalewa, is a quasi-satellite of Earth, a tiny body that circles the Sun in step with us so it seems to loop around our planet. Its reflected light looks like lunar rock, so it may be a fragment blasted off the Moon by an ancient impact. Only a sample in a laboratory can settle that. After dropping its sample capsule at Earth, the spacecraft is to fly on to a comet in the main asteroid belt.",
+    "story": [
+      {
+        "date": "May 29, 2025",
+        "heading": "Launch from Xichang",
+        "body": "A Long March 3B launched Tianwen-2 from the Xichang Satellite Launch Center in southwest China, starting a year-long cruise to Kamoʻoalewa."
+      },
+      {
+        "date": "July 2026",
+        "heading": "Arrival and a smaller-than-expected target",
+        "body": "Tianwen-2 reached the asteroid and held station about 20 km away to begin mapping it. Its first image showed Kamoʻoalewa to be only about 20 m across, roughly half the smallest size estimated from telescopes on the ground."
+      },
+      {
+        "date": "planned 2026–2027",
+        "heading": "Choosing how to grab a sample",
+        "body": "Because so little was known about the surface, the spacecraft carries three ways of collecting material: hovering above it, a brief touch-and-go, or anchoring itself to the surface. Which one it uses depends on how strong the surface turns out to be."
+      },
+      {
+        "date": "planned April 2027",
+        "heading": "Departure for Earth",
+        "body": "The spacecraft is due to leave Kamoʻoalewa in April 2027 and release its sample capsule at Earth late that year, then continue alone to comet 311P/PANSTARRS."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "China's first asteroid sample-return mission",
+        "First spacecraft to visit one of Earth's quasi-satellites",
+        "Designed to visit both a near-Earth asteroid and a main-belt comet on one mission"
+      ]
+    },
+    "challenges": {
+      "heading": "Challenges",
+      "items": [
+        "Kamoʻoalewa is tiny and spins fast, so there is almost no gravity to help a spacecraft stay close or keep a sampler in contact with the surface.",
+        "Nobody knew whether the surface was loose rubble or solid rock, so the mission had to carry three different sampling methods and pick one on arrival."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "29 May 2025",
+        "note": "Long March 3B, Xichang"
+      },
+      {
+        "label": "Kamoʻoalewa",
+        "value": "~20 m",
+        "note": "size from Tianwen-2's first image"
+      },
+      {
+        "label": "Second target",
+        "value": "311P/PANSTARRS",
+        "note": "a main-belt comet"
+      }
+    ],
+    "links": [
+      {
+        "label": "SpaceNews: Tianwen-2 arrives at asteroid Kamoʻoalewa",
+        "url": "https://spacenews.com/tianwen-2-arrives-at-asteroid-kamooalewa-first-image-revealed/"
+      },
+      {
+        "label": "Sky & Telescope: Tianwen-2 arrives at quasi-moon Kamoʻoalewa",
+        "url": "https://skyandtelescope.org/astronomy-news/tianwen-2-arrives-at-quasi-moon-kamo%CA%BBoalewa-returns-images/"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "SpaceNews",
+      "url": "https://spacenews.com/tianwen-2-arrives-at-asteroid-kamooalewa-first-image-revealed/",
+      "changed": true
+    }
+  },
+  {
+    "id": "roman",
+    "name": "Nancy Grace Roman Space Telescope",
+    "emoji": "🔭",
+    "group": "nasa",
+    "dest": "scope",
+    "operator": "NASA / Goddard",
+    "crewed": false,
+    "when": "Aug 2026 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "A Hubble-sized mirror with a hundred times the view, mapping the dark Universe",
+    "vehicle": "SpaceX Falcon Heavy",
+    "significance": "Roman has a mirror the same size as Hubble's but sees a patch of sky about a hundred times larger in each picture, so it can survey in months what would take Hubble centuries. Its job is to measure how dark energy has shaped the expanding Universe, take a census of exoplanets towards the centre of the Milky Way, and test technology for photographing planets around other stars. It is named after NASA's first chief of astronomy, often called the 'mother of Hubble'.",
+    "story": [
+      {
+        "date": "August 30, 2026",
+        "heading": "Launch on Falcon Heavy",
+        "body": "Roman lifted off from Kennedy Space Center's pad 39A at 7:26 a.m. EDT, ahead of its planned schedule and on budget, and headed for the Sun–Earth L2 point about 1.5 million km away. Both side boosters returned to the launch site."
+      },
+      {
+        "date": "Sep – Dec 2026",
+        "heading": "Checkout",
+        "body": "About three months of commissioning: cooling the instruments, aligning the optics and calibrating the 300-megapixel Wide Field Instrument and the Coronagraph."
+      },
+      {
+        "date": "planned December 7, 2026",
+        "heading": "First images",
+        "body": "NASA is due to release Roman's first images during a live stream from the American Geophysical Union meeting in San Francisco."
+      },
+      {
+        "date": "2027 onward",
+        "heading": "Five years of surveys",
+        "body": "The primary mission is five years, with a possible five-year extension: wide surveys of the expansion history of the Universe, a microlensing search for planets towards the Milky Way's centre, and coronagraph tests for imaging planets directly."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Mirror",
+        "value": "2.4 m",
+        "note": "same size as Hubble's"
+      },
+      {
+        "label": "Camera",
+        "value": "300 megapixels",
+        "note": "Wide Field Instrument"
+      },
+      {
+        "label": "Orbit",
+        "value": "Sun–Earth L2"
+      },
+      {
+        "label": "Primary mission",
+        "value": "5 years",
+        "note": "extension possible"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Roman launches",
+        "url": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/"
+      },
+      {
+        "label": "NASA: first images on December 7",
+        "url": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/"
+      },
+      {
+        "label": "NASA: Roman's launch",
+        "url": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/",
+      "changed": true
+    }
+  },
+  {
+    "id": "euclid",
+    "name": "Euclid",
+    "emoji": "🔭",
+    "group": "intl",
+    "dest": "scope",
+    "operator": "ESA",
+    "crewed": false,
+    "when": "Jul 2023 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Europe's dark-Universe detective, building a 3D map of a third of the sky",
+    "vehicle": "SpaceX Falcon 9",
+    "significance": "About 95% of the Universe is dark matter and dark energy, which nobody can see directly. Euclid tracks them by their effects: it measures the shapes of billions of galaxies, subtly distorted by the gravity of unseen matter in front of them, and their distances, to build a 3D map of how the Universe's structure grew over the last ten billion years. That history is the best test of what dark energy is.",
+    "story": [
+      {
+        "date": "July 1, 2023",
+        "heading": "Launch to L2",
+        "body": "Euclid launched on a Falcon 9 from Cape Canaveral, a ride arranged after Russia's invasion of Ukraine ended its planned Soyuz launch. It settled into orbit around the Sun–Earth L2 point, 1.5 million km from Earth."
+      },
+      {
+        "date": "2024",
+        "heading": "Ice on the optics",
+        "body": "Water that had soaked into the spacecraft before launch slowly froze onto its optics, dimming the light reaching the visible-light camera. Engineers warmed selected mirrors to boil it off, a fix they can repeat when it builds up again."
+      },
+      {
+        "date": "March 2025",
+        "heading": "Quick Data Release 1",
+        "body": "A first look at the survey covered 63 square degrees of sky and 26 million galaxies, a preview of the scale to come."
+      },
+      {
+        "date": "November 12, 2026",
+        "heading": "DR1-Foundation",
+        "body": "Euclid's first major data release: about 13 months of observations over 1900 square degrees, with more than 900 million galaxies, around 15,000 candidate strong gravitational lenses, over 60 million candidate quasars and spectra of more than 160 million sources, 1.7 million GB in all. The rest of the first data release follows in 2027."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Mirror",
+        "value": "1.2 m"
+      },
+      {
+        "label": "Survey area",
+        "value": "~14,000 deg²",
+        "note": "about a third of the sky"
+      },
+      {
+        "label": "DR1-Foundation",
+        "value": "900 million+",
+        "note": "galaxies, released Nov 2026"
+      },
+      {
+        "label": "Instruments",
+        "value": "2",
+        "note": "VIS visible-light imager, NISP near-infrared"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Euclid",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/euclid",
+        "note": "Official ESA mission page"
+      },
+      {
+        "label": "ESA: Euclid lays the foundation for its best-ever 3D map",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "ESA",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe",
+      "changed": true
+    }
+  },
+  {
+    "id": "change-7",
+    "name": "Chang'e 7",
+    "emoji": "🌑",
+    "group": "intl",
+    "dest": "moon",
+    "operator": "CNSA",
+    "crewed": false,
+    "when": "Planned · 2027 at the earliest",
+    "status": {
+      "label": "PLANNED",
+      "cls": "profile"
+    },
+    "tagline": "China's water-hunting expedition to the Moon's south pole",
+    "vehicle": "Long March 5",
+    "significance": "Chang'e 7 is China's most ambitious robotic Moon mission yet: an orbiter, a lander, a rover and a small hopping probe that can leap into permanently shadowed craters, where water ice may have survived for billions of years. Water there would be drinking water, air and rocket fuel for future crews, so the south pole is where China, the United States and others plan to build bases.",
+    "story": [
+      {
+        "date": "August 2026",
+        "heading": "Called off on the eve of launch",
+        "body": "The spacecraft and its Long March 5 were rolled to the pad at Wenchang on 19 August for a launch on the 24th. A day before, the China Manned Space Agency said in a one-line statement that the probe did not meet launch conditions and could not fly in this year's window. It gave no reason; news reports linked it to a tropical storm in the Gulf of Tonkin. Because the launch depends on a particular Earth–Moon alignment, the next chance is in 2027. No new date has been announced."
+      },
+      {
+        "date": "after launch",
+        "heading": "Landing at Shackleton",
+        "body": "The orbiter is to spend several months surveying from lunar orbit before releasing the lander towards the rim of Shackleton crater, near the south pole. The rover explores the surface, while the hopper jumps into shadowed ground to look for ice directly."
+      }
+    ],
+    "firsts": {
+      "heading": "Planned firsts",
+      "items": [
+        "First mission to send a hopping probe into the Moon's permanently shadowed craters",
+        "China's first landing at the lunar south pole"
+      ]
+    },
+    "links": [
+      {
+        "label": "Planetary Society: Chang'e-7",
+        "url": "https://www.planetary.org/space-missions/change-7"
+      },
+      {
+        "label": "Space.com: Bad weather delays Chang'e 7",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/bad-weather-delays-launch-of-chinas-historic-change-7-mission-to-moons-south-pole"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "Space.com",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/bad-weather-delays-launch-of-chinas-historic-change-7-mission-to-moons-south-pole",
+      "changed": true
+    }
+  },
+  {
+    "id": "iss",
+    "name": "International Space Station (ISS)",
+    "emoji": "🛰️",
+    "group": "intl",
+    "dest": "earth",
+    "operator": "NASA / Roscosmos / ESA / JAXA / CSA",
+    "crewed": true,
+    "when": "Nov 1998 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Humanity's home in orbit, lived in without a break since 2000",
+    "significance": "The ISS is the largest structure people have built in space and the longest-running international project of its kind: five space agencies, fifteen countries, and former Cold War rivals sharing one vessel. People have lived aboard continuously since November 2000. It is where we learned how long-duration spaceflight changes the human body, what Moon and Mars crews will need, and how commercial companies could take over the job of flying cargo and astronauts to orbit.",
+    "story": [
+      {
+        "date": "November 20, 1998",
+        "heading": "The first module",
+        "body": "A Russian Proton rocket launched Zarya, the station's first piece. Two weeks later the Space Shuttle Endeavour brought the US-built Unity node and joined the two in orbit."
+      },
+      {
+        "date": "November 2, 2000",
+        "heading": "Expedition 1 moves in",
+        "body": "Bill Shepherd, Yuri Gidzenko and Sergei Krikalev arrived aboard a Soyuz. Someone has been living on the station ever since."
+      },
+      {
+        "date": "1998–2011",
+        "heading": "Built in orbit",
+        "body": "Over more than forty assembly flights, Shuttles and Russian rockets added modules, the long truss and its solar wings. After the Columbia accident in 2003 the Shuttle was grounded and the crew cut to two, carried by Soyuz alone. Main assembly ended as the Shuttle retired in 2011."
+      },
+      {
+        "date": "2012–2020",
+        "heading": "Commercial supply and crew",
+        "body": "SpaceX's Dragon became the first commercial spacecraft to visit in 2012, and in 2020 Crew Dragon returned crew launches to American soil for the first time since the Shuttle."
+      },
+      {
+        "date": "November 2026",
+        "heading": "Expedition 75",
+        "body": "The crew completed spacewalks to upgrade the station's power system and continued research including cardiac and exercise studies, as the station passed 26 years of continuous habitation."
+      },
+      {
+        "date": "planned 2030",
+        "heading": "Retirement",
+        "body": "The partners plan to operate the station through 2030, then a SpaceX-built US Deorbit Vehicle is to steer it into a controlled re-entry over a remote part of the Pacific. NASA is backing commercial stations to take over before then."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Longest continuous human presence in space, since 2 November 2000",
+        "Largest structure ever assembled in orbit",
+        "First station regularly supplied and crewed by commercial spacecraft"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Length",
+        "value": "109 m",
+        "note": "end to end along the truss"
+      },
+      {
+        "label": "Mass",
+        "value": "~420,000 kg"
+      },
+      {
+        "label": "Altitude",
+        "value": "~400 km",
+        "note": "one orbit every ~90 minutes"
+      },
+      {
+        "label": "Continuous habitation",
+        "value": "since Nov 2000"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: International Space Station",
+        "url": "https://www.nasa.gov/international-space-station/",
+        "note": "Official NASA page"
+      },
+      {
+        "label": "NASA: Space Station blog",
+        "url": "https://www.nasa.gov/blogs/spacestation/",
+        "note": "Day-to-day crew news"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/blogs/spacestation/",
+      "changed": true
+    }
+  },
+  {
+    "id": "solar-orbiter",
+    "name": "Solar Orbiter",
+    "emoji": "☀️",
+    "group": "intl",
+    "dest": "sun",
+    "operator": "ESA / NASA",
+    "crewed": false,
+    "when": "Feb 2020 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "The first spacecraft to photograph the Sun's poles",
+    "vehicle": "Atlas V",
+    "significance": "Every spacecraft before it watched the Sun from close to the plane in which the planets orbit, so the poles, where the Sun's magnetic field is born and flips every eleven years, stayed out of view. Solar Orbiter uses repeated Venus flybys to tilt its orbit higher and higher, and in 2025 returned the first images of a solar pole. It also flies closer than Mercury, behind a heat shield that reaches 500 °C, so it can link what it sees on the Sun to the solar wind sweeping past it.",
+    "story": [
+      {
+        "date": "February 10, 2020",
+        "heading": "Launch from Cape Canaveral",
+        "body": "An Atlas V launched the ESA-led mission, built with NASA. It carries ten instruments, half looking at the Sun and half sampling the space around the spacecraft."
+      },
+      {
+        "date": "2020",
+        "heading": "'Campfires' on the Sun",
+        "body": "Its first images revealed countless miniature flares, nicknamed campfires, that may help explain why the Sun's outer atmosphere is hundreds of times hotter than its surface."
+      },
+      {
+        "date": "June 2025",
+        "heading": "First view of a pole",
+        "body": "A Venus flyby in February 2025 tilted the orbit to about 17 degrees, and in June ESA released the first images ever taken of the Sun's south pole."
+      },
+      {
+        "date": "planned December 24, 2026",
+        "heading": "Venus flyby to 24 degrees",
+        "body": "The next Venus flyby is due to raise the orbit's tilt to about 24 degrees, starting the mission's high-latitude phase. Later flybys in a proposed extension would take it to 33 degrees."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First images of the Sun's poles",
+        "Closest images of the Sun taken at the time of its first close passes"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Closest approach",
+        "value": "~42 million km",
+        "note": "inside Mercury's orbit"
+      },
+      {
+        "label": "Instruments",
+        "value": "10"
+      },
+      {
+        "label": "Orbit tilt",
+        "value": "17°",
+        "note": "rising to 24° after Dec 2026"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Solar Orbiter",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/solar-orbiter/solar-orbiter",
+        "note": "Official ESA mission page"
+      },
+      {
+        "label": "ESA: Solar Orbiter perihelia and flybys",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter/Solar_Orbiter_perihelia_and_flybys"
+      }
+    ],
+    "journey": {
+      "events": [
+        {
+          "date": "2020-12-27",
+          "label": "Venus flyby 1"
+        },
+        {
+          "date": "2021-08-09",
+          "label": "Venus flyby 2"
+        },
+        {
+          "date": "2021-11-27",
+          "label": "Earth flyby"
+        },
+        {
+          "date": "2022-09-04",
+          "label": "Venus flyby 3"
+        },
+        {
+          "date": "2025-02-18",
+          "label": "Venus flyby 4",
+          "detail": "orbit tilted to 17°"
+        }
+      ],
+      "next": {
+        "when": "24 December 2026",
+        "label": "Venus flyby, tilt to 24°"
+      }
+    },
+    "checked": {
+      "date": "2026-11-23",
+      "source": "ESA",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter/Solar_Orbiter_perihelia_and_flybys",
+      "changed": true
+    }
+  },
+  {
+    "id": "soho",
+    "name": "SOHO",
+    "emoji": "☀️",
+    "group": "intl",
+    "dest": "sun",
+    "operator": "ESA / NASA",
+    "crewed": false,
+    "when": "Dec 1995 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "Thirty years of staring at the Sun, and the greatest comet finder in history",
+    "vehicle": "Atlas IIAS",
+    "significance": "The Solar and Heliospheric Observatory was built for a two-year mission and is past thirty. From the L1 point between Earth and the Sun it watches the Sun without a break, and its coronagraph images of solar storms became a backbone of space-weather forecasting. By blocking out the Sun's disc it also catches comets diving in, more than 5,000 of them, most spotted by amateurs searching its public images.",
+    "story": [
+      {
+        "date": "December 2, 1995",
+        "heading": "Launch",
+        "body": "An Atlas rocket sent the joint ESA–NASA observatory to the L1 point, 1.5 million km sunward of Earth."
+      },
+      {
+        "date": "June – October 1998",
+        "heading": "Lost and found",
+        "body": "A sequence of commanding errors sent SOHO spinning out of control and out of contact. Engineers found it with the Arecibo radio telescope, re-established contact and thawed its frozen fuel, and it returned to science that autumn. When its last gyroscopes failed months later, new software let it fly without them."
+      },
+      {
+        "date": "March 2024",
+        "heading": "5,000th comet",
+        "body": "A citizen scientist found the 5,000th comet in SOHO images, through NASA's Sungrazer Project."
+      },
+      {
+        "date": "December 2, 2025",
+        "heading": "Thirty years",
+        "body": "SOHO marked thirty years in space with most of its instruments still working. With no full replacement in orbit, ESA and NASA have extended it at least into 2026."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Discovered more comets than any other observatory in history",
+        "First continuous, uninterrupted view of the Sun from L1"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Comets found",
+        "value": "5,000+"
+      },
+      {
+        "label": "Planned mission",
+        "value": "2 years",
+        "note": "now past 30"
+      },
+      {
+        "label": "Position",
+        "value": "Sun–Earth L1"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Sun-watcher SOHO celebrates thirty years",
+        "url": "https://www.esa.int/About_Us/50_years_of_ESA/Sun-watcher_SOHO_celebrates_thirty_years"
+      },
+      {
+        "label": "NASA/ESA: SOHO",
+        "url": "https://soho.nascom.nasa.gov/",
+        "note": "Mission home page and latest images"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "ESA",
+      "url": "https://www.esa.int/About_Us/50_years_of_ESA/Sun-watcher_SOHO_celebrates_thirty_years",
+      "changed": true
+    }
+  },
+  {
+    "id": "hope",
+    "name": "Hope (Emirates Mars Mission)",
+    "emoji": "🔴",
+    "group": "intl",
+    "dest": "mars",
+    "operator": "UAE Space Agency / MBRSC",
+    "crewed": false,
+    "when": "Jul 2020 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "The Arab world's first interplanetary mission, and Mars's first weather satellite",
+    "vehicle": "H-IIA",
+    "significance": "Hope is the first interplanetary mission by an Arab nation. Its high, wide orbit lets it see the whole planet at every time of day, so it was the first spacecraft to watch Mars's weather the way weather satellites watch Earth's: dust storms, the daily cycle of the atmosphere, and gas escaping to space. Along the way it found new kinds of Martian aurora and took the closest pictures of the moon Deimos in decades.",
+    "story": [
+      {
+        "date": "July 20, 2020",
+        "heading": "Launch from Japan",
+        "body": "Hope launched on a Japanese H-IIA rocket from Tanegashima."
+      },
+      {
+        "date": "February 9, 2021",
+        "heading": "Arrival at Mars",
+        "body": "Hope entered Mars orbit on its first attempt, the first of three missions to arrive that month, ahead of China's Tianwen-1 and NASA's Perseverance."
+      },
+      {
+        "date": "March 2023",
+        "heading": "Close to Deimos",
+        "body": "A series of flybys took Hope to about 100 km from Mars's small outer moon, returning detailed images of its far side."
+      },
+      {
+        "date": "February 17, 2026",
+        "heading": "Extended to 2028",
+        "body": "With the spacecraft and instruments in good health, the UAE Space Agency extended the mission until 2028, enough to watch another full Martian year of seasons."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First interplanetary mission by an Arab nation",
+        "First complete, all-times-of-day picture of the Martian atmosphere",
+        "Discovered new forms of Martian aurora"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Orbit",
+        "value": "20,000 × 43,000 km",
+        "note": "one lap every 55 hours"
+      },
+      {
+        "label": "Instruments",
+        "value": "3",
+        "note": "imager, infrared and ultraviolet spectrometers"
+      },
+      {
+        "label": "Mission extended to",
+        "value": "2028"
+      }
+    ],
+    "links": [
+      {
+        "label": "Emirates Mars Mission",
+        "url": "https://www.emiratesmarsmission.ae/",
+        "note": "Official mission site"
+      },
+      {
+        "label": "Khaleej Times: UAE extends Emirates Mars Mission until 2028",
+        "url": "https://www.khaleejtimes.com/space/uae-extends-emirates-mars-mission-until-2028"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "Khaleej Times",
+      "url": "https://www.khaleejtimes.com/space/uae-extends-emirates-mars-mission-until-2028",
+      "changed": true
+    }
+  },
+  {
+    "id": "dragonfly",
+    "name": "Dragonfly",
+    "emoji": "🚁",
+    "group": "nasa",
+    "dest": "saturn",
+    "operator": "NASA / Johns Hopkins APL",
+    "crewed": false,
+    "when": "Planned · Jul 2028",
+    "status": {
+      "label": "PLANNED",
+      "cls": "profile"
+    },
+    "tagline": "A nuclear-powered rotorcraft to fly across Saturn's moon Titan",
+    "vehicle": "SpaceX Falcon Heavy",
+    "significance": "Titan is the only moon with a thick atmosphere and the only other world known to have rivers, lakes and rain, though of liquid methane rather than water. Its chemistry may resemble early Earth's before life began. Dragonfly is a car-sized drone that will hop between sites many kilometres apart, sampling the organic sands and looking for the chemical steps that lead towards life.",
+    "story": [
+      {
+        "date": "2019",
+        "heading": "Selected",
+        "body": "NASA chose Dragonfly as its fourth New Frontiers mission. Budget pressures later moved the launch from 2026 to 2028."
+      },
+      {
+        "date": "2025–2026",
+        "heading": "Design done, building begins",
+        "body": "Dragonfly passed its Critical Design Review in April 2025 and moved into assembly and testing in January 2026."
+      },
+      {
+        "date": "planned July 2028",
+        "heading": "Launch",
+        "body": "Dragonfly is to launch on a Falcon Heavy from Kennedy Space Center."
+      },
+      {
+        "date": "planned 2034",
+        "heading": "Landing on Titan",
+        "body": "It is to land among the equatorial Shangri-La dunes and, over a mission of more than three years, fly towards Selk crater, where liquid water and organics may once have mixed after an impact."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Rotors",
+        "value": "8"
+      },
+      {
+        "label": "Power",
+        "value": "Nuclear (MMRTG)",
+        "note": "sunlight at Titan is too weak for solar panels"
+      },
+      {
+        "label": "Cost",
+        "value": "$3.35 billion",
+        "note": "total life cycle"
+      }
+    ],
+    "links": [
+      {
+        "label": "Johns Hopkins APL: Dragonfly",
+        "url": "https://dragonfly.jhuapl.edu/",
+        "note": "Mission home page"
+      },
+      {
+        "label": "Space.com: NASA greenlights 2028 launch for Dragonfly",
+        "url": "https://www.space.com/nasa-dragonfly-mission-launch-2028-saturn-moon-titan"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "NASA / APL",
+      "url": "https://dragonfly.jhuapl.edu/",
+      "changed": true
+    }
+  },
+  {
+    "id": "rosalind-franklin",
+    "name": "Rosalind Franklin (ExoMars rover)",
+    "emoji": "🚙",
+    "group": "intl",
+    "dest": "mars",
+    "operator": "ESA / NASA",
+    "crewed": false,
+    "when": "Planned · late 2028",
+    "status": {
+      "label": "PLANNED",
+      "cls": "profile"
+    },
+    "tagline": "Europe's first Mars rover, with a drill to reach two metres below the surface",
+    "vehicle": "SpaceX Falcon Heavy",
+    "significance": "Mars's surface is bathed in radiation that breaks down organic molecules, so any traces of ancient life are most likely to survive underground. Rosalind Franklin carries a drill that reaches two metres down, far deeper than any rover before it, and an onboard laboratory to look for those traces. Its landing site, Oxia Planum, is an ancient clay-rich plain once shaped by water.",
+    "story": [
+      {
+        "date": "2016–2022",
+        "heading": "Delays and a broken partnership",
+        "body": "Built as a joint European–Russian mission, the rover missed launch windows in 2018 and 2020. It was ready for 2022 when Russia invaded Ukraine; ESA ended the partnership, losing the Russian rocket and landing platform."
+      },
+      {
+        "date": "2024–2026",
+        "heading": "Rebuilt with NASA",
+        "body": "NASA joined to provide the launch, the braking engines and heaters for the new European-built landing platform. Structural test models of the lander arrived for environmental testing in 2026."
+      },
+      {
+        "date": "planned late 2028",
+        "heading": "Launch",
+        "body": "Launch is planned between October and December 2028 on a Falcon Heavy, with landing at Oxia Planum in 2030."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Drill depth",
+        "value": "2 m"
+      },
+      {
+        "label": "Landing site",
+        "value": "Oxia Planum"
+      },
+      {
+        "label": "Planned landing",
+        "value": "2030"
+      }
+    ],
+    "links": [
+      {
+        "label": "CNES: ExoMars / Rosalind Franklin",
+        "url": "https://cnes.fr/en/projects/exomars"
+      },
+      {
+        "label": "Planetary Society: Europe goes to Mars",
+        "url": "https://www.planetary.org/articles/europe-goes-to-mars"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "Europlanet (EPSC 2026)",
+      "url": "https://meetingorganizer.copernicus.org/EPSC2026/EPSC2026-411.html",
+      "changed": true
+    }
+  },
+  {
+    "id": "mariner-2",
+    "name": "Mariner 2",
+    "emoji": "🟠",
+    "group": "nasa",
+    "dest": "venus",
+    "operator": "NASA / JPL",
+    "crewed": false,
+    "when": "Aug – Dec 1962",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first spacecraft to visit another planet",
+    "vehicle": "Atlas-Agena B",
+    "significance": "Mariner 2 was the first spacecraft to fly past another planet and send back science. Before it, many imagined Venus under its clouds might be a warm, swampy world. Mariner 2 found a surface hot enough to melt lead, and on the way it confirmed that the Sun blows a constant solar wind through space. Planetary exploration starts here.",
+    "story": [
+      {
+        "date": "July 1962",
+        "heading": "A false start",
+        "body": "Its twin, Mariner 1, was destroyed minutes after launch when its rocket veered off course, a failure traced partly to an error in the guidance software."
+      },
+      {
+        "date": "August 27, 1962",
+        "heading": "Launch",
+        "body": "Mariner 2 launched from Cape Canaveral on an Atlas-Agena B, a hastily adapted spacecraft built in under a year."
+      },
+      {
+        "date": "December 14, 1962",
+        "heading": "Venus flyby",
+        "body": "It passed about 34,800 km from Venus, scanning the planet for 42 minutes with microwave and infrared radiometers. The readings showed a scorching surface and a dense atmosphere, ending the idea of a habitable twin of Earth."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First successful flyby of another planet",
+        "First direct measurements of the solar wind",
+        "First evidence that Venus's surface is hundreds of degrees hot"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Closest approach",
+        "value": "~34,800 km",
+        "note": "from Venus"
+      },
+      {
+        "label": "Mass",
+        "value": "203 kg"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Mariner 2",
+        "url": "https://science.nasa.gov/mission/mariner-2/",
+        "note": "NASA mission page"
+      }
+    ]
+  },
+  {
+    "id": "luna-16",
+    "name": "Luna 16",
+    "emoji": "🌑",
+    "group": "intl",
+    "dest": "moon",
+    "operator": "Soviet Union",
+    "crewed": false,
+    "when": "Sep 1970",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first robot to bring back a piece of another world",
+    "vehicle": "Proton-K",
+    "significance": "Luna 16 proved a robot could do what Apollo needed astronauts for: land on the Moon, collect rock and soil, and fly it home. It was the first automated sample return from any world, the template followed decades later by Hayabusa, OSIRIS-REx and China's Chang'e 5 and 6.",
+    "story": [
+      {
+        "date": "September 12, 1970",
+        "heading": "Launch",
+        "body": "A Proton rocket launched Luna 16 from Baikonur, after several earlier Soviet sample-return attempts had failed."
+      },
+      {
+        "date": "September 20, 1970",
+        "heading": "Landing and drilling",
+        "body": "It landed in Mare Fecunditatis, the Sea of Fertility, and drilled about 35 cm into the surface, sealing the core in a return capsule."
+      },
+      {
+        "date": "September 24, 1970",
+        "heading": "Home",
+        "body": "The ascent stage lifted off the next day and the capsule landed in Kazakhstan carrying 101 grams of lunar soil."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First robotic sample return from another world",
+        "First spacecraft to take off from the Moon and return to Earth without a crew"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Sample",
+        "value": "101 g"
+      },
+      {
+        "label": "Landing site",
+        "value": "Mare Fecunditatis"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA NSSDCA: Luna 16",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-072A",
+        "note": "NASA's spacecraft catalogue"
+      }
+    ]
+  },
+  {
+    "id": "soyuz-11",
+    "name": "Soyuz 11",
+    "emoji": "🕯️",
+    "group": "intl",
+    "dest": "earth",
+    "operator": "Soviet Union",
+    "crewed": true,
+    "when": "Jun 1971",
+    "status": {
+      "label": "LOST",
+      "cls": "lost"
+    },
+    "tagline": "The first space station crew, lost on the way home",
+    "vehicle": "Soyuz",
+    "significance": "Soyuz 11's crew were the first people to live aboard a space station, spending 23 days on Salyut 1. They died during the return when their capsule lost its air above the atmosphere. They remain the only people to have died in space itself, and their loss is why crews have worn pressure suits for launch and landing ever since.",
+    "story": [
+      {
+        "date": "June 7, 1971",
+        "heading": "Aboard Salyut 1",
+        "body": "After a first crew could not get inside the station in April, Soyuz 11 docked and its three cosmonauts became the first residents of a space station, carrying out science and Earth observation for over three weeks."
+      },
+      {
+        "date": "June 30, 1971",
+        "heading": "Loss on return",
+        "body": "When the descent capsule separated from the rest of the spacecraft, a pressure-equalisation valve was jolted open. The cabin's air escaped in seconds. The capsule landed normally; the recovery team found the crew dead."
+      },
+      {
+        "date": "after 1971",
+        "heading": "What changed",
+        "body": "Soyuz crews were cut to two so each could wear a pressure suit, and the Sokol suit that cosmonauts and astronauts still wear in Soyuz was introduced."
+      }
+    ],
+    "crew": [
+      {
+        "name": "Georgy Dobrovolsky",
+        "role": "Commander"
+      },
+      {
+        "name": "Vladislav Volkov",
+        "role": "Flight Engineer"
+      },
+      {
+        "name": "Viktor Patsayev",
+        "role": "Research Engineer"
+      }
+    ],
+    "stats": [
+      {
+        "label": "Days in space",
+        "value": "23"
+      },
+      {
+        "label": "Station",
+        "value": "Salyut 1"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA NSSDCA: Soyuz 11",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-053A",
+        "note": "NASA's spacecraft catalogue"
+      }
+    ]
+  },
+  {
+    "id": "venera-13",
+    "name": "Venera 13",
+    "emoji": "🟠",
+    "group": "intl",
+    "dest": "venus",
+    "operator": "Soviet Union",
+    "crewed": false,
+    "when": "Mar 1982",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first colour pictures from the surface of Venus",
+    "vehicle": "Proton-K",
+    "significance": "Venus's surface is about 460 °C under air some ninety times denser than Earth's, enough to crush and cook any machine within hours. Venera 13 lasted just over two hours there, long enough to send the first colour panoramas from the surface of another planet, drill and analyse a soil sample, and record the sounds of Venus. Its pictures are still among the very few ever taken there.",
+    "story": [
+      {
+        "date": "October 30, 1981",
+        "heading": "Launch",
+        "body": "Venera 13 launched from Baikonur, followed five days later by its twin, Venera 14."
+      },
+      {
+        "date": "March 1, 1982",
+        "heading": "127 minutes on Venus",
+        "body": "The lander touched down in the highlands of Phoebe Regio, photographed its surroundings in colour, drilled into the rock and analysed it, and recorded sound with a microphone, surviving 127 minutes against a planned 32."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First colour images from the surface of another planet",
+        "First sound recorded on another planet",
+        "First drilled soil sample analysed on Venus"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Survived",
+        "value": "127 min",
+        "note": "planned for 32"
+      },
+      {
+        "label": "Surface temperature",
+        "value": "~460 °C"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA NSSDCA: Venera 13 descent craft",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1981-106D",
+        "note": "NASA's spacecraft catalogue"
+      }
+    ]
+  },
+  {
+    "id": "cobe",
+    "name": "COBE",
+    "emoji": "🔭",
+    "group": "nasa",
+    "dest": "scope",
+    "operator": "NASA / Goddard",
+    "crewed": false,
+    "when": "Nov 1989 – 1993",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "Baby pictures of the Universe, and a Nobel Prize",
+    "vehicle": "Delta",
+    "significance": "The Cosmic Background Explorer measured the faint afterglow of the Big Bang that fills the sky. It showed that this radiation matches a perfect 2.725-kelvin heat glow, just as the Big Bang theory predicts, and found tiny ripples in it, one part in 100,000, that are the seeds of every galaxy. Its two lead scientists shared the 2006 Nobel Prize in Physics.",
+    "story": [
+      {
+        "date": "November 18, 1989",
+        "heading": "Launch",
+        "body": "Redesigned for a Delta rocket after the Challenger accident grounded the Shuttle, COBE launched from Vandenberg."
+      },
+      {
+        "date": "1990",
+        "heading": "A perfect spectrum",
+        "body": "Within minutes of data, the FIRAS instrument showed the background radiation is a near-perfect blackbody, an image that drew a standing ovation when first shown to astronomers."
+      },
+      {
+        "date": "1992",
+        "heading": "The ripples",
+        "body": "The DMR instrument mapped tiny temperature differences across the sky: the first view of the structure from which galaxies grew."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First detection of variations in the cosmic microwave background",
+        "Most precise confirmation of the Big Bang's heat glow"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Background temperature",
+        "value": "2.725 K"
+      },
+      {
+        "label": "Nobel Prize",
+        "value": "2006",
+        "note": "John Mather and George Smoot"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA LAMBDA: COBE",
+        "url": "https://lambda.gsfc.nasa.gov/product/cobe/",
+        "note": "NASA data archive and mission summary"
+      }
+    ]
+  },
+  {
+    "id": "ulysses",
+    "name": "Ulysses",
+    "emoji": "☀️",
+    "group": "intl",
+    "dest": "sun",
+    "operator": "ESA / NASA",
+    "crewed": false,
+    "when": "Oct 1990 – 2009",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first spacecraft to fly over the Sun's poles",
+    "vehicle": "Space Shuttle Discovery (STS-41)",
+    "significance": "No rocket could launch a spacecraft steeply enough out of the planets' plane to see the Sun's poles, so Ulysses borrowed Jupiter's gravity to do it. Flying over both poles three times across nearly two solar cycles, it showed that the solar wind blows fast from the poles and slower near the equator, and how that pattern scrambles when the Sun is most active.",
+    "story": [
+      {
+        "date": "October 6, 1990",
+        "heading": "Launch from the Shuttle",
+        "body": "Discovery's crew released Ulysses, which fired upper stages to become the fastest spacecraft launched at the time, heading for Jupiter."
+      },
+      {
+        "date": "February 1992",
+        "heading": "Jupiter slingshot",
+        "body": "Jupiter's gravity flung Ulysses out of the planets' plane into an orbit tilted 80 degrees, passing over the Sun's poles."
+      },
+      {
+        "date": "1994–2008",
+        "heading": "Three polar passes",
+        "body": "Its passes caught the Sun at quiet and stormy phases; it also flew through the tails of comets Hyakutake and McNaught by chance."
+      },
+      {
+        "date": "June 30, 2009",
+        "heading": "Switched off",
+        "body": "With its power source fading and fuel close to freezing, the mission ended after almost 19 years, four times its planned lifetime."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First spacecraft to fly over the Sun's poles",
+        "First map of the solar wind in three dimensions"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Orbit tilt",
+        "value": "80°"
+      },
+      {
+        "label": "Mission length",
+        "value": "18.7 years",
+        "note": "planned for 5"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Ulysses",
+        "url": "https://science.nasa.gov/mission/ulysses/",
+        "note": "NASA mission page"
+      }
+    ]
+  },
+  {
+    "id": "near-shoemaker",
+    "name": "NEAR Shoemaker",
+    "emoji": "🪨",
+    "group": "nasa",
+    "dest": "small",
+    "operator": "NASA / Johns Hopkins APL",
+    "crewed": false,
+    "when": "Feb 1996 – 2001",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first spacecraft to orbit, then land on, an asteroid",
+    "vehicle": "Delta II",
+    "significance": "NEAR spent a year in orbit around the asteroid Eros, mapping it in detail, then ended its mission with a landing it was never designed for. It was the first spacecraft to orbit an asteroid and the first to touch one, and the first launched in NASA's low-cost Discovery programme.",
+    "story": [
+      {
+        "date": "February 17, 1996",
+        "heading": "Launch",
+        "body": "NEAR launched from Cape Canaveral and in 1997 flew past the asteroid Mathilde on its way to Eros."
+      },
+      {
+        "date": "December 1998",
+        "heading": "A missed arrival",
+        "body": "An engine burn meant to put it into orbit around Eros aborted, and contact was lost for a day. Controllers recovered the spacecraft and flew it past Eros, setting up another try a year later."
+      },
+      {
+        "date": "February 14, 2000",
+        "heading": "Orbiting Eros",
+        "body": "NEAR entered orbit on Valentine's Day around the 34-km, peanut-shaped asteroid and was renamed in honour of planetary geologist Eugene Shoemaker."
+      },
+      {
+        "date": "February 12, 2001",
+        "heading": "Touchdown",
+        "body": "With fuel running low, controllers lowered it slowly to the surface. It survived landing and returned data for over two weeks more."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First spacecraft to orbit an asteroid",
+        "First spacecraft to land on an asteroid",
+        "First mission of NASA's Discovery programme"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Eros",
+        "value": "34 × 11 km"
+      },
+      {
+        "label": "Images",
+        "value": "~160,000"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: NEAR Shoemaker",
+        "url": "https://science.nasa.gov/mission/near-shoemaker/",
+        "note": "NASA mission page"
+      }
+    ]
+  },
+  {
+    "id": "deep-space-1",
+    "name": "Deep Space 1",
+    "emoji": "☄️",
+    "group": "nasa",
+    "dest": "small",
+    "operator": "NASA / JPL",
+    "crewed": false,
+    "when": "Oct 1998 – 2001",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The test flight that proved ion engines for deep space",
+    "vehicle": "Delta II",
+    "significance": "Deep Space 1 flew twelve untried technologies so later missions would not have to risk them. Its ion engine, which pushes with a whisper of electrically charged xenon but never stops, became the propulsion behind Dawn, BepiColombo and Psyche. It also navigated itself, and it rescued its own mission when a key sensor failed.",
+    "story": [
+      {
+        "date": "October 24, 1998",
+        "heading": "Launch",
+        "body": "Deep Space 1 launched from Cape Canaveral as the first of NASA's New Millennium technology missions."
+      },
+      {
+        "date": "July 1999",
+        "heading": "Asteroid Braille",
+        "body": "It flew past the small asteroid Braille, completing its primary technology mission."
+      },
+      {
+        "date": "1999–2000",
+        "heading": "Saved by software",
+        "body": "Its star tracker, which it used to keep pointed, failed. Engineers reprogrammed it from 300 million km away to steer by its science camera instead."
+      },
+      {
+        "date": "September 22, 2001",
+        "heading": "Comet Borrelly",
+        "body": "It flew through the coma of comet Borrelly and returned some of the best comet images taken at the time, then was retired in December."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First spacecraft to use an ion engine as its main propulsion",
+        "First autonomous navigation system in deep space"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Ion engine run time",
+        "value": "16,000+ hours"
+      },
+      {
+        "label": "New technologies tested",
+        "value": "12"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Deep Space 1",
+        "url": "https://science.nasa.gov/mission/deep-space-1/",
+        "note": "NASA mission page"
+      }
+    ]
+  },
+  {
+    "id": "spitzer",
+    "name": "Spitzer Space Telescope",
+    "emoji": "🔭",
+    "group": "nasa",
+    "dest": "scope",
+    "operator": "NASA / JPL",
+    "crewed": false,
+    "when": "Aug 2003 – Jan 2020",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The infrared Great Observatory that found TRAPPIST-1's seven worlds",
+    "vehicle": "Delta II",
+    "significance": "Spitzer was the last of NASA's four Great Observatories, seeing the infrared light that passes through dust and shows cool things: newborn stars, distant galaxies and planets around other stars. It was the first telescope to detect light directly from an exoplanet, and it revealed that the star TRAPPIST-1 has seven Earth-sized planets. Much of what James Webb now studies, Spitzer found first.",
+    "story": [
+      {
+        "date": "August 25, 2003",
+        "heading": "Launch",
+        "body": "Spitzer launched from Cape Canaveral into an orbit trailing behind Earth around the Sun, away from Earth's heat, so it could keep its instruments cold with less coolant."
+      },
+      {
+        "date": "2005",
+        "heading": "Light from another world",
+        "body": "Spitzer became the first telescope to directly detect light emitted by planets outside our solar system."
+      },
+      {
+        "date": "May 2009",
+        "heading": "Running warm",
+        "body": "Its liquid helium ran out as planned, but its shortest-wavelength cameras kept working for more than ten years of a 'warm mission'."
+      },
+      {
+        "date": "February 2017",
+        "heading": "TRAPPIST-1",
+        "body": "Spitzer confirmed seven Earth-sized planets around TRAPPIST-1, three in the zone where liquid water could exist."
+      },
+      {
+        "date": "January 30, 2020",
+        "heading": "Retired",
+        "body": "Drifting ever farther behind Earth made communication harder, and NASA ended the mission after more than 16 years."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First direct detection of light from an exoplanet",
+        "First weather map of an exoplanet"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Mirror",
+        "value": "85 cm"
+      },
+      {
+        "label": "Mission",
+        "value": "16+ years",
+        "note": "planned for 2.5"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Spitzer",
+        "url": "https://science.nasa.gov/mission/spitzer/",
+        "note": "NASA mission page"
+      }
+    ]
+  },
+  {
+    "id": "planck",
+    "name": "Planck",
+    "emoji": "🔭",
+    "group": "intl",
+    "dest": "scope",
+    "operator": "ESA",
+    "crewed": false,
+    "when": "May 2009 – Oct 2013",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The sharpest map of the Big Bang's afterglow",
+    "vehicle": "Ariane 5",
+    "significance": "Planck mapped the cosmic microwave background, the light left over from 380,000 years after the Big Bang, in finer detail than COBE or WMAP. From it came the most precise recipe for the Universe we have: 13.8 billion years old, with ordinary matter only about 5% of the whole. Its results also sharpened a puzzle still unsolved, the 'Hubble tension' between its expansion rate and the one measured from nearby galaxies.",
+    "story": [
+      {
+        "date": "May 14, 2009",
+        "heading": "Launch with Herschel",
+        "body": "Planck shared an Ariane 5 with the Herschel infrared observatory and flew to the Sun–Earth L2 point, where its detectors were cooled to a tenth of a degree above absolute zero."
+      },
+      {
+        "date": "2013",
+        "heading": "The map",
+        "body": "Planck's first cosmology results gave the Universe's age as 13.8 billion years and its make-up of ordinary matter, dark matter and dark energy to unprecedented precision."
+      },
+      {
+        "date": "October 23, 2013",
+        "heading": "Switched off",
+        "body": "After its coolant ran out, Planck was moved into a parking orbit and turned off. Its final data release came in 2018."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Age of the Universe",
+        "value": "13.8 billion years"
+      },
+      {
+        "label": "Detector temperature",
+        "value": "0.1 K"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Planck",
+        "url": "https://www.esa.int/missions/about-us/directorates/science/planck/planck",
+        "note": "Official ESA mission page"
+      }
+    ]
+  },
+  {
+    "id": "ikaros",
+    "name": "IKAROS",
+    "emoji": "⛵",
+    "group": "intl",
+    "dest": "venus",
+    "operator": "JAXA",
+    "crewed": false,
+    "when": "May 2010 – 2015",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first spacecraft to sail between planets on sunlight",
+    "vehicle": "H-IIA",
+    "significance": "Sunlight carries a tiny push. Over months it adds up, so a large, thin enough sail can travel without fuel. IKAROS was the first spacecraft to prove that in interplanetary space: it unfurled a sail thinner than a hair, steered by dimming panels on its edge, and sailed past Venus.",
+    "story": [
+      {
+        "date": "May 21, 2010",
+        "heading": "Launch",
+        "body": "IKAROS rode to space alongside the Akatsuki Venus orbiter on a single H-IIA rocket."
+      },
+      {
+        "date": "June 2010",
+        "heading": "Unfurling the sail",
+        "body": "Spinning to fling it outward, IKAROS spread a square sail 20 m across the diagonal and 7.5 micrometres thick, studded with thin-film solar cells. JAXA confirmed that sunlight was measurably speeding it up."
+      },
+      {
+        "date": "December 8, 2010",
+        "heading": "Past Venus",
+        "body": "It flew past Venus, steering by switching liquid-crystal panels on the sail's edge to change how they reflected light. Contact was last made in 2015."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First solar sail to be propelled through interplanetary space",
+        "First steering of a solar sail by changing its reflectivity"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Sail",
+        "value": "20 m",
+        "note": "across the diagonal"
+      },
+      {
+        "label": "Thickness",
+        "value": "7.5 µm"
+      }
+    ],
+    "links": [
+      {
+        "label": "JAXA: IKAROS",
+        "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/past/ikaros.html",
+        "note": "JAXA mission page"
+      }
+    ]
+  },
+  {
+    "id": "akatsuki",
+    "name": "Akatsuki",
+    "emoji": "🟠",
+    "group": "intl",
+    "dest": "venus",
+    "operator": "JAXA",
+    "crewed": false,
+    "when": "May 2010 – Sep 2025",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The Venus orbiter that missed, waited five years, and tried again",
+    "vehicle": "H-IIA",
+    "significance": "Akatsuki ('Dawn') was built to study Venus's weather, especially the 'super-rotation' that whips its atmosphere around the planet sixty times faster than the ground turns. Its main engine broke during its first arrival attempt, and it spent five years circling the Sun before controllers slipped it into orbit with tiny thrusters. It became Japan's first planetary orbiter and found a gravity wave 10,000 km long, standing over a mountain range.",
+    "story": [
+      {
+        "date": "December 7, 2010",
+        "heading": "A failed arrival",
+        "body": "During the burn to enter Venus orbit, a valve problem damaged the main engine, which shut down early. Akatsuki sailed past into orbit around the Sun."
+      },
+      {
+        "date": "December 7, 2015",
+        "heading": "Second chance",
+        "body": "Exactly five years later, with the main engine unusable, a 20-minute firing of its small attitude thrusters put it into an elongated orbit around Venus."
+      },
+      {
+        "date": "2016",
+        "heading": "A wave across a planet",
+        "body": "Its cameras caught a bow-shaped structure 10,000 km long, standing still above a highland while the clouds raced past: a gravity wave rising from the ground into the upper atmosphere."
+      },
+      {
+        "date": "September 18, 2025",
+        "heading": "Mission ends",
+        "body": "Contact was lost in April 2024. After failed attempts to recover it, JAXA formally ended operations, far past the design lifetime. No spacecraft is now orbiting Venus."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Japan's first spacecraft to orbit another planet",
+        "First discovery of a planet-scale stationary gravity wave on Venus"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Delay to orbit",
+        "value": "5 years"
+      },
+      {
+        "label": "Papers published",
+        "value": "178",
+        "note": "per JAXA, at the end of the mission"
+      }
+    ],
+    "links": [
+      {
+        "label": "JAXA: Akatsuki operation completed",
+        "url": "https://global.jaxa.jp/press/2025/09/20250918-2_e.html",
+        "note": "JAXA press release"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "JAXA",
+      "url": "https://global.jaxa.jp/press/2025/09/20250918-2_e.html",
+      "changed": true
+    }
+  },
+  {
+    "id": "change-3",
+    "name": "Chang'e 3",
+    "emoji": "🌑",
+    "group": "intl",
+    "dest": "moon",
+    "operator": "CNSA",
+    "crewed": false,
+    "when": "Dec 2013",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "China's first Moon landing and its first rover, Yutu",
+    "vehicle": "Long March 3B",
+    "significance": "Chang'e 3 was the first soft landing on the Moon since the Soviet Luna 24 in 1976, and made China the third country to land there. It carried the rover Yutu ('Jade Rabbit') and the first telescope operated from the Moon's surface. It was the foundation for Chang'e 4's far-side landing and the sample returns that followed.",
+    "story": [
+      {
+        "date": "December 14, 2013",
+        "heading": "Landing in Mare Imbrium",
+        "body": "The lander touched down in the Sea of Rains, using hazard-avoiding cameras in the final seconds, and released Yutu the same day."
+      },
+      {
+        "date": "January 2014",
+        "heading": "Yutu stalls",
+        "body": "After about six weeks the rover suffered a mechanical control fault and could no longer drive. It kept sending data from where it stopped until 2016, far longer than its three-month design life."
+      },
+      {
+        "date": "2014 onward",
+        "heading": "A long-lived lander",
+        "body": "The lander's ultraviolet telescope observed stars and Earth's plasma environment from the surface, and the lander kept working for years."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First soft landing on the Moon in 37 years",
+        "China's first landing and first rover on another world",
+        "First telescope operated from the lunar surface"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Rover",
+        "value": "Yutu",
+        "note": "'Jade Rabbit'"
+      },
+      {
+        "label": "Yutu's life",
+        "value": "31 months",
+        "note": "planned for 3"
+      }
+    ],
+    "links": [
+      {
+        "label": "Gunter's Space Page: Chang'e 3",
+        "url": "https://space.skyrocket.de/doc_sdat/change-3.htm",
+        "note": "Spacecraft reference"
+      }
+    ]
+  },
+  {
+    "id": "chandrayaan-2",
+    "name": "Chandrayaan-2",
+    "emoji": "🌑",
+    "group": "intl",
+    "dest": "moon",
+    "operator": "ISRO",
+    "crewed": false,
+    "when": "Jul 2019 – present",
+    "status": {
+      "label": "ACTIVE",
+      "cls": "active-mission"
+    },
+    "tagline": "India's lunar orbiter, still mapping the Moon after its lander was lost",
+    "vehicle": "GSLV Mk III",
+    "significance": "Chandrayaan-2 sent an orbiter, the Vikram lander and the Pragyan rover to the Moon. The lander crashed in the last minutes of its descent, but the orbiter has worked for years beyond its planned one, carrying the sharpest camera ever put in lunar orbit and a radar that probes for ice in shadowed craters. The lessons from Vikram's crash went straight into Chandrayaan-3, which landed in 2023.",
+    "story": [
+      {
+        "date": "July 22, 2019",
+        "heading": "Launch",
+        "body": "India's most powerful rocket launched Chandrayaan-2 from Sriharikota. It entered lunar orbit on 20 August."
+      },
+      {
+        "date": "September 6, 2019",
+        "heading": "Vikram is lost",
+        "body": "During its powered descent near the south pole, the lander deviated from its planned path and contact was lost about 2 km above the surface. NASA's Lunar Reconnaissance Orbiter later found its debris, with help from an amateur in India who spotted it in the images."
+      },
+      {
+        "date": "2019 – present",
+        "heading": "The orbiter carries on",
+        "body": "The orbiter's high-resolution camera, at about 25 cm per pixel, and its dual-frequency radar have mapped the polar regions, including candidate landing sites, and found signs of ice below the surface. ISRO's 2025 space report lists it as still active."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Highest-resolution camera ever flown in lunar orbit",
+        "First dual-frequency radar mapping of the Moon's poles from orbit"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Planned orbiter life",
+        "value": "1 year",
+        "note": "now past 7"
+      },
+      {
+        "label": "Camera resolution",
+        "value": "~25 cm"
+      }
+    ],
+    "links": [
+      {
+        "label": "ISRO: Chandrayaan-2",
+        "url": "https://www.isro.gov.in/Chandrayaan2.html",
+        "note": "Official ISRO page"
+      },
+      {
+        "label": "ISRO: Indian Space Situational Awareness Report 2025",
+        "url": "https://www.isro.gov.in/ISRO_EN/Indian_Space_Situational_Awareness_Report_2025.html"
+      }
+    ],
+    "checked": {
+      "date": "2026-11-23",
+      "source": "ISRO",
+      "url": "https://www.isro.gov.in/ISRO_EN/Indian_Space_Situational_Awareness_Report_2025.html",
+      "changed": true
+    }
+  },
+  {
+    "id": "polaris-dawn",
+    "name": "Polaris Dawn",
+    "emoji": "🧑‍🚀",
+    "group": "commercial",
+    "dest": "earth",
+    "operator": "SpaceX / Polaris Program",
+    "crewed": true,
+    "when": "Sep 10–15, 2024",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first commercial spacewalk, and the highest crewed orbit since Apollo",
+    "vehicle": "Falcon 9 / Crew Dragon Resilience",
+    "significance": "Polaris Dawn was a privately funded mission that went higher and did more than any before it. Its crew flew to 1,408 km, farther from Earth than anyone since the Apollo missions, and two of them carried out the first spacewalk by private astronauts, testing SpaceX's own spacesuits. Its commander, Jared Isaacman, later became NASA Administrator.",
+    "story": [
+      {
+        "date": "September 10, 2024",
+        "heading": "Launch",
+        "body": "A Falcon 9 launched Crew Dragon Resilience from Kennedy Space Center into a highly elliptical orbit that passed through the inner Van Allen radiation belt."
+      },
+      {
+        "date": "September 12, 2024",
+        "heading": "The first commercial spacewalk",
+        "body": "With the whole cabin opened to space, Isaacman and then Sarah Gillis climbed partway out of the hatch to test the mobility of SpaceX's new extravehicular suits."
+      },
+      {
+        "date": "September 15, 2024",
+        "heading": "Splashdown",
+        "body": "After tests including laser communication through Starlink satellites, the crew splashed down in the Gulf of Mexico."
+      }
+    ],
+    "crew": [
+      {
+        "name": "Jared Isaacman",
+        "role": "Commander"
+      },
+      {
+        "name": "Scott Poteet",
+        "role": "Pilot"
+      },
+      {
+        "name": "Sarah Gillis",
+        "role": "Mission Specialist"
+      },
+      {
+        "name": "Anna Menon",
+        "role": "Mission Specialist / Medical Officer"
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First spacewalk by private astronauts",
+        "Highest Earth orbit flown by a crew since Gemini 11 in 1966"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Highest point",
+        "value": "1,408 km"
+      },
+      {
+        "label": "Duration",
+        "value": "5 days"
+      }
+    ],
+    "links": [
+      {
+        "label": "Polaris Program: Polaris Dawn",
+        "url": "https://polarisprogram.com/dawn/",
+        "note": "Official mission page"
+      }
+    ]
+  },
+  {
+    "id": "blue-ghost-1",
+    "name": "Blue Ghost Mission 1",
+    "emoji": "🌑",
+    "group": "commercial",
+    "dest": "moon",
+    "operator": "Firefly Aerospace",
+    "crewed": false,
+    "when": "Jan – Mar 2025",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "The first fully successful commercial Moon landing",
+    "vehicle": "Falcon 9",
+    "significance": "Earlier private landers had crashed or tipped over. Firefly's Blue Ghost landed upright, on target, and ran its full two-week mission, carrying ten NASA instruments under the Commercial Lunar Payload Services programme. From the Moon it filmed a total eclipse of the Sun by Earth and a lunar sunset.",
+    "story": [
+      {
+        "date": "January 15, 2025",
+        "heading": "Launch",
+        "body": "Blue Ghost shared a Falcon 9 with Japan's ispace lander and took a slow, fuel-saving route to the Moon."
+      },
+      {
+        "date": "March 2, 2025",
+        "heading": "Landing in Mare Crisium",
+        "body": "It touched down upright near Mons Latreille in the Sea of Crises."
+      },
+      {
+        "date": "March 14–16, 2025",
+        "heading": "An eclipse and a sunset",
+        "body": "It recorded Earth passing in front of the Sun, a total solar eclipse seen from the Moon, and filmed the lunar sunset before the cold night ended its mission."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First fully successful landing on the Moon by a private company",
+        "First high-definition video of a solar eclipse seen from the Moon"
+      ]
+    },
+    "stats": [
+      {
+        "label": "NASA payloads",
+        "value": "10"
+      },
+      {
+        "label": "Surface operations",
+        "value": "~14 days"
+      }
+    ],
+    "links": [
+      {
+        "label": "Firefly: Blue Ghost Mission 1",
+        "url": "https://fireflyspace.com/missions/blue-ghost-mission-1/",
+        "note": "Official mission page"
+      }
+    ]
+  },
+  {
+    "id": "im-2",
+    "name": "IM-2 Athena",
+    "emoji": "🌑",
+    "group": "commercial",
+    "dest": "moon",
+    "operator": "Intuitive Machines",
+    "crewed": false,
+    "when": "Mar 2025",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "A landing near the south pole that ended on its side",
+    "vehicle": "Falcon 9",
+    "significance": "Athena was Intuitive Machines' second lander and aimed farther south than any landing before it, to test drilling for ice near the south pole. Like the company's first lander a year earlier, it came to rest on its side, which cut the mission short within about a day.",
+    "story": [
+      {
+        "date": "February 26, 2025",
+        "heading": "Launch",
+        "body": "Athena launched on a Falcon 9 carrying NASA's PRIME-1 ice drill and mass spectrometer, a small rover, and a hopping drone named Grace."
+      },
+      {
+        "date": "March 6, 2025",
+        "heading": "Landing on its side",
+        "body": "Problems with its altitude-measuring laser left Athena unsure of its height. It landed on the Mons Mouton plateau about 250 m from its target, in a crater, and tipped over, with its solar panels poorly aimed."
+      },
+      {
+        "date": "March 7, 2025",
+        "heading": "Mission ends",
+        "body": "With power running down, the team ended the mission. Some instruments returned data, but the hopper and rover were not deployed."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "Southernmost Moon landing at the time"
+      ]
+    },
+    "challenges": {
+      "heading": "Challenges",
+      "items": [
+        "A faulty altimeter reading in the final descent led to a landing on a slope inside a crater."
+      ]
+    },
+    "links": [
+      {
+        "label": "NASA: CLPS deliveries",
+        "url": "https://science.nasa.gov/lunar-science/clps-deliveries/",
+        "note": "NASA's commercial lander missions, IM-2 included"
+      }
+    ]
+  },
+  {
+    "id": "sts-107",
+    "name": "STS-107 (Columbia)",
+    "emoji": "💔",
+    "group": "nasa",
+    "dest": "earth",
+    "operator": "NASA",
+    "crewed": true,
+    "when": "Jan 16 – Feb 1, 2003",
+    "status": {
+      "label": "LOST",
+      "cls": "lost"
+    },
+    "tagline": "A science mission lost on re-entry, sixteen minutes from home",
+    "vehicle": "Space Shuttle Columbia",
+    "significance": "Columbia, the first Space Shuttle to fly, broke apart over Texas as it returned from a 16-day science mission, killing all seven crew. A piece of foam insulation had struck its wing at launch, and the damage let superheated gas in during re-entry. The investigation found the culture that had dismissed the foam strike as routine as much to blame as the foam, and the loss led to the decision to retire the Shuttle.",
+    "story": [
+      {
+        "date": "January 16, 2003",
+        "heading": "Launch and the foam strike",
+        "body": "About 82 seconds after liftoff, a briefcase-sized piece of foam broke off the external tank and struck the leading edge of Columbia's left wing. Engineers saw it on film the next day; managers concluded it posed no safety risk."
+      },
+      {
+        "date": "January 2003",
+        "heading": "Sixteen days of science",
+        "body": "Working in shifts around the clock, the crew completed about 80 experiments, from fire behaviour in microgravity to studies of dust storms. Ilan Ramon was Israel's first astronaut."
+      },
+      {
+        "date": "February 1, 2003",
+        "heading": "Loss on re-entry",
+        "body": "Hot gas entered the hole in the wing's heat shield and melted the structure from the inside. Columbia broke apart at about 9:00 a.m. Eastern time, some 16 minutes before landing."
+      },
+      {
+        "date": "2003–2005",
+        "heading": "Investigation and return to flight",
+        "body": "The Columbia Accident Investigation Board confirmed the cause in tests that fired foam at a wing panel and blew a 40-cm hole in it. Shuttles flew again in 2005 with inspection and repair techniques, and were retired in 2011."
+      }
+    ],
+    "crew": [
+      {
+        "name": "Rick Husband",
+        "role": "Commander"
+      },
+      {
+        "name": "William McCool",
+        "role": "Pilot"
+      },
+      {
+        "name": "Michael Anderson",
+        "role": "Payload Commander"
+      },
+      {
+        "name": "Kalpana Chawla",
+        "role": "Mission Specialist"
+      },
+      {
+        "name": "David Brown",
+        "role": "Mission Specialist"
+      },
+      {
+        "name": "Laurel Clark",
+        "role": "Mission Specialist"
+      },
+      {
+        "name": "Ilan Ramon",
+        "role": "Payload Specialist"
+      }
+    ],
+    "legacy": {
+      "heading": "Legacy",
+      "items": [
+        "Every later Shuttle flight was inspected for heat-shield damage in orbit, with a rescue plan ready.",
+        "The loss led directly to the 2004 decision to retire the Shuttle and build new spacecraft for the Moon."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Mission length",
+        "value": "16 days"
+      },
+      {
+        "label": "Columbia's flights",
+        "value": "28",
+        "note": "the first Shuttle to reach orbit, in 1981"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: STS-107",
+        "url": "https://www.nasa.gov/mission/sts-107/",
+        "note": "NASA mission page"
+      },
+      {
+        "label": "NASA: Remembering Columbia",
+        "url": "https://www.nasa.gov/remembering-columbia-sts-107/"
+      }
+    ]
+  },
+  {
+    "id": "mer",
+    "name": "Spirit & Opportunity (Mars Exploration Rovers)",
+    "emoji": "🚙",
+    "group": "nasa",
+    "dest": "mars",
+    "operator": "NASA / JPL",
+    "crewed": false,
+    "when": "Jan 2004 – Feb 2019",
+    "status": {
+      "label": "COMPLETE",
+      "cls": "complete"
+    },
+    "tagline": "Twin rovers built for 90 days; one drove a marathon over 14 years",
+    "vehicle": "Delta II",
+    "significance": "Spirit and Opportunity were robot geologists, sent to opposite sides of Mars to find out whether it had ever been wet. Both found that it had. Designed to last 90 Martian days and drive about a kilometre, Spirit worked for six years and Opportunity for over fourteen, driving more than a marathon. They changed Mars from a place we photographed into a place we explored.",
+    "story": [
+      {
+        "date": "January 2004",
+        "heading": "Bouncing landings",
+        "body": "Cocooned in airbags, Spirit bounced to a stop in Gusev crater on 4 January, and Opportunity on the 25th in Meridiani Planum, rolling by chance into a small crater with bedrock in view."
+      },
+      {
+        "date": "2004",
+        "heading": "Signs of water",
+        "body": "Opportunity found layered rock and tiny round grains of the mineral hematite, nicknamed blueberries, that formed in water. Spirit later found nearly pure silica, a sign of ancient hot springs."
+      },
+      {
+        "date": "2009–2011",
+        "heading": "Spirit's last stand",
+        "body": "Spirit, already driving backwards on a broken wheel, became stuck in soft soil in 2009. It could not turn its panels to the winter Sun, fell silent in March 2010, and NASA ended its mission in 2011."
+      },
+      {
+        "date": "2011–2018",
+        "heading": "Opportunity's marathon",
+        "body": "Opportunity reached the rim of the 22-km Endeavour crater in 2011 and passed marathon distance in 2015. A planet-wide dust storm blotted out the Sun in June 2018, and it never woke. NASA declared the mission over on 13 February 2019."
+      }
+    ],
+    "firsts": {
+      "heading": "Firsts",
+      "items": [
+        "First rovers to find mineral evidence of past liquid water on Mars",
+        "Opportunity set the record for distance driven on another world, 45.16 km"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Planned mission",
+        "value": "90 sols",
+        "note": "Martian days"
+      },
+      {
+        "label": "Opportunity's drive",
+        "value": "45.16 km"
+      },
+      {
+        "label": "Spirit's drive",
+        "value": "7.73 km"
+      }
+    ],
+    "links": [
+      {
+        "label": "NASA: Spirit",
+        "url": "https://science.nasa.gov/mission/mer-spirit/",
+        "note": "NASA mission page"
+      },
+      {
+        "label": "NASA: Opportunity",
+        "url": "https://science.nasa.gov/mission/mer-opportunity/",
+        "note": "NASA mission page"
+      }
+    ]
   }
 ]
