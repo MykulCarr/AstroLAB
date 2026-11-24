@@ -4,7 +4,7 @@
    error that appears on its own after publication. This is free, mechanical,
    and needs no model — so it can run again before every deploy.
 
-   Checks: dead links (4xx/5xx/DNS/timeout) and permanent redirects (a 301 to a
+   Checks: dead links (4xx/DNS; 5xx and timeouts are only inconclusive) and permanent redirects (a 301 to a
    new canonical URL is worth adopting before the old one stops resolving).
 
    Usage:
@@ -166,12 +166,17 @@ async function check(url) {
     // that were never broken, so they get their own bucket.
     // 400 on an API base is the endpoint saying "you called me without
     // parameters", not a broken link — these are fetched by code, never clicked.
-    const blocked = r.status === 403 || r.status === 429 || r.status === 400;
+    // A 5xx is the server having a bad moment, not the page being gone.
+    const blocked = r.status === 403 || r.status === 429 || r.status === 400 || r.status >= 500;
     const lossy = Boolean(redirected) && isLossy(url, r.finalUrl);
     return { url, status: r.status, finalUrl: r.finalUrl, redirected, lossy, blocked, ok: r.status >= 200 && r.status < 400 };
   } catch (err) {
     const why = err.name === "AbortError" ? `timeout after ${TIMEOUT}ms` : String(err.cause?.code || err.message);
-    return { url, status: 0, error: why, ok: false };
+    // Timeouts and refused connections are usually the site turning away
+    // datacenter IPs (GitHub's runners) — they load fine from home. Only a
+    // name that no longer resolves is proof the site is gone.
+    const gone = ["ENOTFOUND", "EAI_AGAIN"].includes(err.cause?.code);
+    return { url, status: 0, error: why, ok: false, blocked: !gone };
   }
 }
 
@@ -207,7 +212,7 @@ async function check(url) {
   if (lossy.length) {
     console.log(`── LOSSY REDIRECT (200, but the content is gone) ${"─".repeat(15)}`);
     for (const r of lossy.sort((a, b) => a.url.localeCompare(b.url))) {
-      console.log(`  ${r.status}  ${r.url}`);
+      console.log(`  ${r.status || "ERR"}  ${r.url}${r.error ? `  (${r.error})` : ""}`);
       console.log(`        -> ${r.finalUrl}   (nothing specific survives)`);
       for (const w of where(r.url)) console.log(`        ↳ ${w}`);
     }
@@ -225,9 +230,9 @@ async function check(url) {
   }
 
   if (blocked.length) {
-    console.log(`── INCONCLUSIVE (bot wall or API base — verify by hand) ${"─".repeat(8)}`);
+    console.log(`── INCONCLUSIVE (bot wall, timeout or 5xx — verify by hand) ${"─".repeat(5)}`);
     for (const r of blocked.sort((a, b) => a.url.localeCompare(b.url))) {
-      console.log(`  ${r.status}  ${r.url}`);
+      console.log(`  ${r.status || "ERR"}  ${r.url}${r.error ? `  (${r.error})` : ""}`);
       for (const w of where(r.url)) console.log(`        ↳ ${w}`);
     }
     console.log("");
@@ -236,7 +241,7 @@ async function check(url) {
   if (moved.length) {
     console.log(`── REDIRECTED (consider adopting the target) ${"─".repeat(19)}`);
     for (const r of moved.sort((a, b) => a.url.localeCompare(b.url))) {
-      console.log(`  ${r.status}  ${r.url}`);
+      console.log(`  ${r.status || "ERR"}  ${r.url}${r.error ? `  (${r.error})` : ""}`);
       console.log(`        -> ${r.finalUrl}`);
       for (const w of where(r.url)) console.log(`        ↳ ${w}`);
     }

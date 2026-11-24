@@ -449,13 +449,16 @@ Separate from the layers above and worth running before any deploy: scans every
 `data/*.json`, `assets/*.js`, and root `*.html` for outbound URLs and reports
 four buckets. Exit code is non-zero if anything is dead, so CI could gate on it.
 
-- **dead** — 4xx/5xx/DNS/timeout.
+- **dead** — 4xx, or a hostname that no longer resolves (DNS).
 - **lossy** — 200, but the redirect landed somewhere generic. *This is the
   bucket that matters*: NASA retired the NSSDCA master catalogue, so nine deep
   links returned 200 while dropping the visitor on an index page. A plain link
   checker calls those healthy.
-- **inconclusive** — 403/429 (bot walls, e.g. timeanddate.com) and 400 (API
-  bases called without parameters). Never auto-"fix" these.
+- **inconclusive** — 403/429 (bot walls, e.g. timeanddate.com), 400 (API
+  bases called without parameters), 5xx, and timeouts/refused connections.
+  The last two were "dead" until 2026-11-23, when the weekly run failed on four
+  sites (pku.edu.cn, hawaii.edu, gov.br, heavens-above) that turn away GitHub's
+  datacenter IPs but load fine from home. Never auto-"fix" these.
 - **redirected** — moved but intact; adopt the target when convenient.
 
 Known and deliberate: `helioviewer.org` redirects to an internal NASA hostname
