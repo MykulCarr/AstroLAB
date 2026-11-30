@@ -249,13 +249,19 @@ This keeps the page instant and immune to upstream throttling.
 See the route table in [STRUCTURE.md](STRUCTURE.md#4-server-side-surface-pages-functions).
 Summary of auth tiers:
 
-- **Open proxies:** `/api/neo`, `/api/sbdb`, `/api/fireball`, `/api/ical`,
-  `/api/digest`, `/api/launches`, `/api/probes`, `/api/captures`, `/media/*`. The JSON ones
-  share `functions/lib/cors.js` (see below).
+- **Open (public GET):** `/api/neo`, `/api/sbdb`, `/api/fireball`, `/api/comets`,
+  `/api/ical`, `/api/digest`, `/api/launches`, `/api/probes`, `/api/probe-paths`,
+  `/api/freshness`, `/api/feed`, `/api/fireball-archive`, `/api/meteor-archive`,
+  `/rss`. The JSON ones share `functions/lib/cors.js` (see below).
+- **Public write, by design:** `POST /api/feedback` (footer form; see the privacy rules).
+- **Owner-only (unlock cookie, `functions/lib/private-gate.js`):** `/api/captures`,
+  `/media/*`, `/observatory/`, `/telescope/`.
 - **Passphrase-gated (admin):** `/api/upload`, `/api/update`, `/api/delete`,
   `/api/storage`, and the multipart trio `/api/mpu-{create,part,complete}` —
   all via `requireAdmin()` in `functions/lib/admin-auth.js`.
-- **Token-gated:** `/api/launches-seed`.
+- **Token-gated (`x-seed-token`, `secretEquals()` from the same file):** the
+  seeders `/api/{launches,ical,digest,fireball,meteor,feed}-seed`, `/api/alert-log`,
+  and `GET`/`DELETE /api/feedback`.
 - **Path-hiding middleware:** `functions/{docs,bridge,tools}/_middleware.js`
   return 404 for those subtrees (see below).
 - **Owner-only pages:** `functions/{observatory,telescope}/_middleware.js` gate

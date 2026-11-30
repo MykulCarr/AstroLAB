@@ -19,7 +19,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - check: Outbound links resolve (agencies move pages: ESA's 2026 reshuffle broke five) | every: 1w | last: 2026-11-23 | auto: Curation check workflow (Mondays) runs tools/check-links.js, retries once, emails if anything is still dead
 - check: Open questions — re-search each, resolve or pause | every: 2w | last: 2026-11-20 | auto: listed in the Monday Curation check and the Sunday digest; fails if one sits 60 days
 - check: Weekly digest email (fireballs, meteors, launches, mission changes) arrives | every: 1w | last: 2026-11-15 | auto: Weekly digest workflow, Sundays
-- check: Docs (docs/EXECUTIVE-SUMMARY, ENGINEERING-SUMMARY, STRUCTURE) still match the code | every: 1w | last: 2026-11-21
+- check: Docs (docs/EXECUTIVE-SUMMARY, ENGINEERING-SUMMARY, STRUCTURE) still match the code | every: 1w | last: 2026-11-30
 - check: Old Cloudflare Pages deployments pruned to the newest 5 | every: 1w | last: 2026-11-30 | auto: npm run deploy chains tools/prune-deploys.mjs
 - check: Planet facts — re-check moon counts on NASA's per-planet moons pages, update data/planet-facts.json `checked` and /sources `reviewed` | every: 3m | last: 2026-11-21
 - check: Telescope bridge still talks to the mount (CPWI / SkyPortal firmware updates can change things) | every: 3m | last: 2026-11-21

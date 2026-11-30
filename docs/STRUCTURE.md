@@ -188,6 +188,9 @@ AstroLAB/
 │   │   ├─ meteor-archive.js # GET: serve the meteor summaries
 │   │   ├─ alert-log.js     # GET/POST: sent-alert memory for email alerts (token-gated)
 │   │   ├─ feedback.js      # POST public: footer feedback + survey; GET/DELETE token-gated
+│   │   ├─ probes.js        # GET: probe positions now (JPL Horizons → R2 snapshot)
+│   │   ├─ probe-paths.js   # GET: one probe's path since launch (?id=)
+│   │   ├─ freshness.js     # GET: upload time of each public R2 snapshot (/sources)
 │   │   ├─ ical.js            # sky-events calendar reader (R2, upstream fallback)
 │   │   ├─ ical-seed.js       # token-gated calendar seeder (POST)
 │   │   ├─ digest.js          # tonight's-sky digest reader (R2 only, hides if stale)
@@ -203,7 +206,9 @@ AstroLAB/
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
 │   ├─ lib/mpc-comets.js      # parse the MPC CometEls.txt fixed-column format (comets.js)
 │   ├─ lib/digest.js          # digest R2 key + validity check (digest.js + digest-seed.js)
-│   ├─ lib/admin-auth.js      # constant-time ADMIN_TOKEN check (8 routes)
+│   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 8 seed-token routes)
+│   ├─ lib/horizons.js        # probe list + Horizons request + R2 helpers (probes, probe-paths)
+│   ├─ lib/fireball-enrich.js # nearest-city columns for fireball rows (fireball.js + seed-fireballs)
 │   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored
 │   │                         #   ones — .gitignore does not stop the deploy), gates
 │   │                         #   /capture + /admin
@@ -228,6 +233,12 @@ AstroLAB/
     ├─ check-currency.js      # is anything shown as "current" actually stale?
     ├─ seed-launches.js       # rebuild the launch cache from a non-throttled IP
     ├─ seed-ical.js           # rebuild the sky calendar from an un-challenged IP
+    ├─ seed-fireballs.mjs     # JPL fireball history + nearest city → /api/fireball-seed
+    ├─ seed-meteors.mjs       # GMN daily summaries → /api/meteor-seed
+    ├─ build-feed.mjs         # What's New items → /api/feed-seed (rules in feed-rules.json)
+    ├─ health.mjs             # 6-hourly site health (+ health-cloudflare.mjs, feedback-mail.mjs)
+    ├─ alerts.mjs             # owner alerts + weekly digest (config alerts.config.json; mail via mail.mjs)
+    ├─ milestones.mjs news-vs-pages.mjs check-curated.js  # curation helpers (§5)
     ├─ build-digest.js        # tonight's-sky blurb: ai-engine, best-effort, always falls back
     ├─ gen-meta.js            # OG/Twitter/canonical tags + sitemap.xml
     ├─ gen-bright-stars.mjs   # writes data/bright-stars.json from the vendored star catalogue
