@@ -46,11 +46,12 @@
         </div>
         <div class="cap-rec" id="capRec" hidden><span class="blink"></span><span id="capTime">0:00</span></div>
         <div class="cap-zoom-wrap" id="capZoomWrap" hidden><input id="capZoom" type="range" aria-label="Zoom" /></div>
+        <div class="cap-cross" id="capCross" hidden aria-hidden="true"><span class="cap-cross-ring"></span></div>
         <div class="cap-msg" id="capCamMsg"></div>
         <div class="cap-bottom">
           <button id="capTorch" class="cap-icon" type="button" hidden title="Torch" aria-label="Torch">🔦</button>
           <button id="capShutter" class="cap-shutter" type="button" aria-label="Capture"></button>
-          <span class="cap-icon" style="visibility:hidden" aria-hidden="true"></span>
+          <button id="capCrossBtn" class="cap-icon" type="button" title="Centring crosshair" aria-label="Centring crosshair" aria-pressed="false">⌖</button>
         </div>
       </div>
 
@@ -100,6 +101,7 @@
           <li><b>Photo / Video</b> toggle (top-left) and a <b>camera flip</b> button.</li>
           <li><b>Zoom</b> slider and a <b>torch</b> button appear when your phone supports them.</li>
           <li>The big <b>shutter</b>: tap to take a photo, or tap to start/stop a video.</li>
+          <li>The <b>⌖ crosshair</b> (bottom-right) overlays a centre mark — for lining the eyepiece up under the camera, and for centring alignment stars on screen while the Telescope page drives the mount. It's only on screen; it never appears in a photo.</li>
         </ul>
 
         <h3>Review &amp; upload</h3>

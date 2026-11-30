@@ -75,7 +75,7 @@
             <span id="telAlignMsg" class="tel-inline-msg"></span>
           </div>
         </div>
-        <p class="tel-align-note">On a cold start you may still need to begin alignment on the hand controller or SkyPortal app; syncs here refine and extend the pointing model. More sync points across the sky = better GoTo.</p>
+        <p class="tel-align-note">The bridge keeps its own alignment — one done in SkyPortal or on the hand controller doesn't carry over, so always Sync here at least once. The last sync wins: re-sync on a star near where you're observing. Easiest centring: phone in the NexYZ with <a href="/capture" style="color:var(--accent-2)">Capture</a>'s ⌖ crosshair on — see <i>Aligning with your phone</i> in the manual below.</p>
       </div>
 
       <div class="tel-panel tel-readout">
@@ -169,6 +169,26 @@
           <li>GoTo or slew to a bright star, center it, <em>Sync</em>. (Re-sync near each new target area for best accuracy.)</li>
           <li>Now GoTo your targets and observe. Leave Tracking on to keep them centered.</li>
         </ol>
+
+        <h3>Aligning with your phone</h3>
+        <p>The 8SE is an <b>alt-azimuth</b> mount, so there's no polar alignment — "aligning" just means telling the bridge where the scope really points. Your phone, clamped in the NexYZ over the eyepiece and running <a href="/capture">Capture</a>, becomes a live screen of what the scope sees, so you centre stars on the phone instead of crouching at the eyepiece.</p>
+        <p><b>Once, in daylight</b> (and again if the finder gets knocked):</p>
+        <ol>
+          <li>25 mm eyepiece in. Aim at something at least 1 km away — a mast, a treetop. <b>Never anywhere near the Sun.</b> Centre it in the eyepiece.</li>
+          <li>Turn the StarPointer finder's two knobs until its red dot sits on the same thing. From now on, whatever is under the dot is in the eyepiece.</li>
+          <li>Clamp the phone in the NexYZ, open <a href="/capture">Capture</a>, tap <b>⌖</b>. Nudge the NexYZ until the bright eyepiece circle is centred on the crosshair, then lock it. Now "on the crosshair" means "centred in the eyepiece".</li>
+        </ol>
+        <p><b>Each night:</b></p>
+        <ol>
+          <li>Level the tripod, power on, tube roughly level and pointing north. Start the bridge on the PC, open this page, <b>Connect</b>, then <b>Send time &amp; location</b>.</li>
+          <li>Phone in the NexYZ with Capture open and ⌖ on, propped where you can see it from the PC.</li>
+          <li>Pick a bright star well above the horizon and <b>GoTo</b>. If it isn't on the phone screen, find it with the finder's red dot and slew there at rate 6–9.</li>
+          <li>Drop to rate 2–3 and nudge it onto the crosshair (the ring helps you get close). <b>✓ Center &amp; Sync here</b>.</li>
+          <li>GoTo your first target. If it lands off-centre, centre it on the crosshair and Sync again — the last sync wins, so syncing near where you're looking gives the best pointing.</li>
+        </ol>
+        <p>Centre at low power (25 mm) first; a 9 mm or Barlow field is tiny and a star off-centre at 25 mm won't be in it at all.</p>
+        <p><b>Phone only, no PC:</b> the Celestron SkyPortal app can align and GoTo on its own (it has its own SkyAlign/two-star routine). It can't share the mount with the bridge, and its alignment stays in the app — after switching back here, Sync once on a star.</p>
+        <p><b>Live view on the PC:</b> the phone screen <em>is</em> the live view today; this site doesn't stream it to the PC yet. If your Android phone supports it, Windows <b>Phone Link</b> screen mirroring shows the Capture screen on the PC with nothing extra to install. If you image with a NexImage-style USB camera, its own capture program (iCap) is a live view on the PC.</p>
 
         <h3>Troubleshooting</h3>
         <ul>

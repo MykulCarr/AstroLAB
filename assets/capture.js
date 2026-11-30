@@ -224,6 +224,12 @@
       if (mode === "photo") capturePhoto();
       else (recorder && recorder.state === "recording") ? stopRec() : startRec();
     });
+    // Crosshair: centre an alignment star on the phone screen instead of squinting at the eyepiece.
+    $("#capCrossBtn").addEventListener("click", (e) => {
+      const on = $("#capCross").hidden;
+      $("#capCross").hidden = !on;
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+    });
     $("#capRetake").addEventListener("click", retake);
     $("#capUpload").addEventListener("click", upload);
     window.addEventListener("pagehide", stopStream);
