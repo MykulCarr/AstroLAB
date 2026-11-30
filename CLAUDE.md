@@ -144,6 +144,13 @@ does not gate what the page fetches. The full list is in the header comment of
   `data/README.md`) — the reader sees it, so name the source you actually used.
   Finish the pass by setting `reviewed` for the sections you checked in
   `data/sources.json` — /sources shows it publicly.
+- **Every image shown gets a visible credit** beside it (a `title` tooltip
+  doesn't count — phones never show it) plus a line on `/sources`. NASA/NOAA
+  are public domain but still named; launch thumbnails are covered by the
+  Launch Library 2 credit on `/launches`. No ESA image is used today — if one is
+  added, it needs "ESA/<team>" plus a link to CC BY-SA 3.0 IGO, and
+  `/sources` must stop saying no ESA imagery is shown. Keep each vendored
+  library's licence file beside it (`assets/vendor/`).
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo.
 - **`YOUR-TURN.md` (git-ignored)** is the checklist of steps only Mike can do —
   hardware tests, sign-ins, posting, watching for replies. Add a line whenever

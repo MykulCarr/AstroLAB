@@ -311,7 +311,7 @@
     try { renderFlareWatch(regions.status === "fulfilled" ? regions.value : null); }
     catch (e) { const f = $("#swFlares"); if (f) f.innerHTML = `<div class="sw-err">Flare watch is unavailable right now.</div>`; }
     loadAurora(kpVal);
-    $("#swSunMeta").textContent = "live · SDO + NOAA SWPC";
+    $("#swSunMeta").textContent = "live · NASA/SDO via Helioviewer · NOAA SWPC";
   }
 
   /* ──────────── Active-region & flare watch (solar-disk map) ──────────── */
@@ -520,7 +520,7 @@
     const fig = (hemi, label) => `<figure class="sw-oval">
       <img src="https://services.swpc.noaa.gov/images/aurora-forecast-${hemi}-hemisphere.jpg?t=${t}" alt="${label} auroral oval" loading="lazy"
         title="${label} — NOAA OVATION 30-minute forecast. Colour = chance of seeing aurora overhead (green→red = low→high); the shaded edge is the day/night line.">
-      <figcaption>${label}</figcaption></figure>`;
+      <figcaption>${label} · NOAA SWPC</figcaption></figure>`;
     host.innerHTML = fig("northern", "Northern hemisphere") + fig("southern", "Southern hemisphere");
   }
 
@@ -540,7 +540,7 @@
         ? `<div class="sw-aur-thumb"><img src="${esc(c.img)}?t=${t}" alt="${esc(c.nm)} all-sky" loading="lazy" onerror="${onerr}"></div>`
         : `<div class="sw-aur-thumb"><div class="sw-aur-ph">Live cam ↗</div></div>`;
       return `<a class="sw-aur-cam" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.ds)}">${thumb}<span class="meta2"><span class="nm">${esc(c.nm)} <span class="lon">${esc(c.lon)}</span></span><span class="pl">${esc(c.pl)}</span></span></a>`;
-    }).join("") + `<div class="sw-aur-camnote">All-sky cameras show aurora only during local darkness · also <a href="https://aurorasaurus.org/" target="_blank" rel="noopener">Aurorasaurus</a> &amp; <a href="https://www.spaceweatherlive.com/en/auroral-activity/webcams.html" target="_blank" rel="noopener">more cams</a>.</div>`;
+    }).join("") + `<div class="sw-aur-camnote">Sodankylä frame © Sodankylä Geophysical Observatory · all-sky cameras show aurora only during local darkness · also <a href="https://aurorasaurus.org/" target="_blank" rel="noopener">Aurorasaurus</a> &amp; <a href="https://www.spaceweatherlive.com/en/auroral-activity/webcams.html" target="_blank" rel="noopener">more cams</a>.</div>`;
   }
 
   function loadAurora(kp) {
