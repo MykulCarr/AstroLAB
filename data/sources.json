@@ -179,7 +179,7 @@
       "how": "Written and checked by hand. Each mission card shows when it was last checked and against what.",
       "every": "reviewed weekly",
       "live": "curated",
-      "reviewed": "2026-11-18"
+      "reviewed": "2026-11-30"
     },
     {
       "name": "Currents",
@@ -208,7 +208,7 @@
       "how": "Checked by hand.",
       "every": "reviewed monthly",
       "live": "curated",
-      "reviewed": "2026-11-18"
+      "reviewed": "2026-11-30"
     },
     {
       "name": "Skywatch",
@@ -218,7 +218,7 @@
       "how": "Figures checked against the report itself.",
       "every": "per report",
       "live": "curated",
-      "reviewed": "2026-11-18"
+      "reviewed": "2026-11-30"
     }
   ]
 }

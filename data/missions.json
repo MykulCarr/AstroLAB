@@ -9369,6 +9369,11 @@
         "date": "2025",
         "heading": "Mission end",
         "body": "After more than a decade of observing, Gaia exhausted the cold gas propellant used for its precise micro-thrusters. Science observations ended in January 2025, and the spacecraft was deliberately decommissioned and moved to a permanent graveyard orbit around the Sun in March 2025, though further data releases from its banked observations are still to come."
+      },
+      {
+        "date": "planned 2 December 2026",
+        "heading": "Data Release 4",
+        "body": "ESA plans to publish Gaia DR4 on 2 December 2026: the first 5.5 years (66 months) of observations, and the first release to carry every kind of data product the mission was built to deliver."
       }
     ],
     "firsts": {
@@ -9427,7 +9432,13 @@
         "url": "https://www.esa.int/missions/about-us/directorates/science/gaia/gaia",
         "note": "Official ESA mission overview"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-30",
+      "source": "ESA Gaia — Data Release 4",
+      "url": "https://www.cosmos.esa.int/web/gaia/data-release-4",
+      "changed": true
+    }
   },
   {
     "id": "mangalyaan",
@@ -10158,6 +10169,11 @@
         "date": "November–December 2022",
         "heading": "First in-orbit handover",
         "body": "When the Shenzhou 15 crew arrived while Shenzhou 14's crew was still aboard, six astronauts shared the station for several days in China's first in-orbit crew handover. Tiangong has been continuously, permanently crewed ever since."
+      },
+      {
+        "date": "November 2026",
+        "heading": "First foreign visitor",
+        "body": "Pakistan's Muhammad Zeeshan Ali flew up on Shenzhou-24 as a payload specialist, the first astronaut from outside China to visit Tiangong, and ran joint China–Pakistan experiments in life sciences and materials science. After a stay of under a week he came home aboard Shenzhou-23, landing at Dongfeng in Inner Mongolia at 05:21 Beijing time on 30 November; one Shenzhou-23 crew member stayed behind to begin China's first year-long stay in orbit."
       }
     ],
     "firsts": {
@@ -10179,7 +10195,7 @@
       "heading": "Legacy",
       "items": [
         "Gives China an independent, continuously staffed foothold in low Earth orbit, kept running by regular Shenzhou crew rotations and Tianzhou cargo flights.",
-        "China has said it will consider hosting foreign astronauts and international experiments, positioning Tiangong as a possible successor outpost as the ageing ISS nears retirement."
+        "Hosted its first foreign astronaut, from Pakistan, in November 2026, positioning Tiangong as a possible international outpost as the ageing ISS nears retirement."
       ]
     },
     "stats": [
@@ -10207,7 +10223,13 @@
       "Shenzhou",
       "Tianzhou",
       "Mengzhou"
-    ]
+    ],
+    "checked": {
+      "date": "2026-11-30",
+      "source": "Xinhua, via Dawn",
+      "url": "https://www.dawn.com/news/2047916/chinas-shenzhou-23-spacecraft-carrying-pakistani-astronaut-begins-journey-back-to-earth",
+      "changed": true
+    }
   },
   {
     "id": "chandrayaan-3",
