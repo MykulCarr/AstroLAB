@@ -9,6 +9,7 @@
   "planetDaysBack": 2,
   "hidden": [],
   "manual": [
+    { "id": "site:supernovae", "t": "2026-11-30T12:00:00Z", "sig": 2, "title": "New page: Supernovae", "detail": "How stars explode, the great supernovae from SN 1006 to SN 1987A, and seventeen landmark studies — each linked to the paper.", "href": "/supernovae" },
     { "id": "site:universe", "t": "2026-11-22T05:00:00Z", "sig": 2, "title": "New page: Our Place in Space", "detail": "Zoom out from the Moon to the edge of the observable universe in thirteen steps — including Voyager 1, now one light-day from Earth.", "href": "/universe" },
     { "id": "site:planets", "t": "2026-11-22T03:00:00Z", "sig": 2, "title": "New page: Planets", "detail": "Where Mercury to Neptune are tonight from your place, the planet events coming up, and what the missions there are finding.", "href": "/planets" },
     { "id": "site:skywatch", "t": "2026-10-12T20:00:00Z", "sig": 2, "title": "New page: Skywatch — what did I see?", "detail": "The usual suspects behind odd lights in the sky, plus what AARO and NASA have actually concluded about UAP.", "href": "/skywatch" },

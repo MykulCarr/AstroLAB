@@ -219,6 +219,16 @@
       "every": "per report",
       "live": "curated",
       "reviewed": "2026-11-30"
+    },
+    {
+      "name": "Supernovae",
+      "href": "/supernovae",
+      "source": "Published papers (by DOI) and reference pages per event",
+      "url": "https://www.wis-tns.org/",
+      "how": "Every study's DOI and title checked against Crossref; event facts checked against the linked pages.",
+      "every": "on each curation pass",
+      "live": "curated",
+      "reviewed": "2026-11-30"
     }
   ]
 }

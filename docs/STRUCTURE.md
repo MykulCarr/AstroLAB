@@ -32,6 +32,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
   Observatory  (/observatory/) 🔒           Missions      (/missions)
   Telescope    (/telescope/)   🔒           Currents      (/currents)
   Fireballs    (/fireballs)                 Deep Sky      (/deepsky)
+                                            Supernovae    (/supernovae)
                                             Our Place     (/universe)
   Comets       (/comets)
   Impacts      (/impacts)
@@ -67,6 +68,7 @@ AstroLAB
     ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + recaps, launch trackers, probe positions
     ├─ Currents ....... research programs & observatories; big ones open into their story (/currents#<name> opens one)
     ├─ Deep Sky ....... 12 researched topics (black holes … dark energy), linked to Currents and the Sky chart
+    ├─ Supernovae ..... how stars explode, 15 historic events, 17 landmark studies (DOI-linked)
     └─ Our Place ...... zoom-out journey, Moon → observable universe, 13 checked stops
 
 Footer links:  Help & About · Data Sources · Privacy · Terms
@@ -95,6 +97,7 @@ Page-specific files:
 | Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
 | Deep Sky | [deepsky.html](deepsky.html) | [deepsky.js](assets/deepsky.js), [provenance.js](assets/provenance.js) | [deepsky.css](assets/deepsky.css) | `data/deepsky.json` |
+| Supernovae | [supernovae.html](supernovae.html) | [supernovae.js](assets/supernovae.js) | [supernovae.css](assets/supernovae.css) + impacts.css | `data/supernovae.json` (fetched) |
 | Our Place in Space | [universe.html](universe.html) | [universe.js](assets/universe.js), [provenance.js](assets/provenance.js) | [universe.css](assets/universe.css) | `data/universe.json` |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
@@ -160,6 +163,7 @@ AstroLAB/
 │   ├─ missions.json          # mission catalogue (162 entries) — fetched by Missions
 │   ├─ currents-detail.json   # expanded views for big Currents programs, keyed by name
 │   ├─ deepsky.json           # /deepsky topics: story, programs (→ Currents), examples (→ Sky chart), sources
+│   ├─ supernovae.json        # /supernovae: types, historic events, landmark studies (DOIs), watch links
 │   ├─ sky-objects.json       # Sky-page info cards for non-Messier targets
 │   ├─ planet-facts.json      # Planets page facts (NASA), flyby mission ids, `checked`
 │   ├─ universe.json          # Our Place in Space stops (facts, links, `checked`)
