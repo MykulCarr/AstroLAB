@@ -596,6 +596,9 @@ check first if they stop loading.
   old, and `thismonth.js` treats `null` the same as "nothing to show" — the
   block just stays hidden, exactly like an unreachable feed elsewhere on the
   site. See `docs/tools.md` for the secrets this workflow needs.
+  Because a green run proves nothing about the engine, the MAINTENANCE.md
+  check reads the published `source` instead (`tools/digest-fresh.mjs`: fails
+  unless it is `ai` and under 2 days old).
 
 ## Installable app (PWA)
 
