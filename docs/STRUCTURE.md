@@ -249,6 +249,7 @@ AstroLAB/
     ├─ prune-deploys.mjs      # delete old Pages deployment copies (dry run unless --yes)
     ├─ workflow-fresh.mjs     # exit 0 if a GitHub workflow succeeded within N days (MAINTENANCE.md `run:` checks)
     ├─ digest-fresh.mjs       # exit 0 if the live Sky-tonight digest came from the ai-engine within N days (`run:` check)
+    ├─ deploy-tools-fresh.mjs # exit 0 if the wrangler `npm run deploy` runs is the newest release (`run:` check)
     ├─ beta-shot.mjs          # phone + desktop screenshots of a beta page, and its script errors
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
     ├─ factcheck/             # mission-catalogue verification pipeline (see §6)

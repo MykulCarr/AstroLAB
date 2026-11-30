@@ -50,7 +50,11 @@
   + `captures.json` manifest, and the launch cache at `cache/launches-*.json`.
 - **Deploy = direct upload:** `wrangler pages deploy . --project-name astrolab
   --branch main`. No CI build step; `pages_build_output_dir = "."` means the repo
-  root *is* the site.
+  root *is* the site. The npm scripts call `npx --yes wrangler@latest`: wrangler
+  is not a dependency, and a bare `npx wrangler` reuses whatever npx cached
+  (found 4.169.0 running while 4.169.1 was out), so `npm outdated` can't see
+  it. `tools/deploy-tools-fresh.mjs` (MAINTENANCE.md `run:` check, monthly)
+  exits 1 if the wrangler the deploy runs isn't the newest release.
 - **Every deploy leaves a permanent copy** at `<hash>.astrolab-bud.pages.dev`,
   running that build's code against the *current* bindings. They all answer 302
   to the Access login, but that one rule is the only thing guarding them, so
