@@ -86,3 +86,6 @@ Cloudflare's bot challenge on the custom domain from a datacenter IP).
 from the Tailscale admin console (Settings → OAuth clients), scoped to create
 devices tagged `tag:ci`. The action joins the run to the tailnet as a
 temporary, auto-approved device for the duration of the job only.
+`tailscale/github-action@v3` reports success even when `tailscale up` is refused
+(e.g. "invalid key"), so a "Check the tailnet join worked" step after it raises
+a workflow warning instead; look there first when the engine seems unreachable.

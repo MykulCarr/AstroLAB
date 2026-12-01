@@ -47,6 +47,16 @@ jobs:
           oauth-secret: ${{ secrets.TAILSCALE_OAUTH_SECRET }}
           tags: tag:ci
 
+      # The action above exits "success" even when every `tailscale up` retry
+      # was refused (it was, from 2026-09-21 on, with "invalid key"), so say
+      # so here instead of letting it look like the engine is the problem.
+      # A warning, not a failure: the digest still publishes its fallback.
+      - name: Check the tailnet join worked
+        run: |
+          if ! tailscale status >/dev/null 2>&1; then
+            echo "::warning::Not on the tailnet: the Tailscale OAuth client was refused, so the ai-engine can't be reached. Remake TAILSCALE_OAUTH_CLIENT_ID / TAILSCALE_OAUTH_SECRET — see docs/tools.md."
+          fi
+
       - name: Build and publish tonight's digest
         env:
           SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
