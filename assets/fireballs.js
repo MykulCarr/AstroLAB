@@ -9,6 +9,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const DAY = 864e5, PAGE = 24;
 
+  const EF = window.EventFilters, NEAR_MI = 500;
+  let inWhen = () => true, inWhere = () => true;   // The log's filters (event-filters.js)
   let events = [];      // parsed rows, newest first
   let land = [];        // world polygons [[lon,lat],...]
   let shown = PAGE;
@@ -151,7 +153,11 @@
   /* ---- log ---- */
   function renderList() {
     const byEnergy = $("#fbSort").value === "energy";
-    const sorted = events.slice().sort(byEnergy ? (a, b) => (b.kt || 0) - (a.kt || 0) : (a, b) => b.t - a.t);
+    const pool = events.filter((e) => inWhen(e.t) && inWhere(e));
+    $("#fbShowing").textContent = pool.length
+      ? `Showing ${Math.min(shown, pool.length)} of ${pool.length.toLocaleString()} event${pool.length > 1 ? "s" : ""}.`
+      : "No events match. Try a wider date range or another region.";
+    const sorted = pool.slice().sort(byEnergy ? (a, b) => (b.kt || 0) - (a.kt || 0) : (a, b) => b.t - a.t);
     $("#fbList").innerHTML = sorted.slice(0, shown).map((e) => {
       const loc = e.lat == null ? "Location not reported" : `${Math.abs(e.lat).toFixed(1)}°${e.lat < 0 ? "S" : "N"}, ${Math.abs(e.lon).toFixed(1)}°${e.lon < 0 ? "W" : "E"}`;
       return `<div class="imp-fb ${(e.kt || 0) >= 5 ? "big" : ""}">
@@ -262,7 +268,13 @@
         fetch("/api/fireball-archive").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
         fetch("/assets/vendor/world/land-110m.json").then((r) => r.json()).catch(() => []),
       ]);
-      events = parse(arch); land = world;
+      events = parse(arch).map((e) => ({ ...e, region: EF.worldRegion({ lat: e.lat, lon: e.lon, country: e.country, distKm: e.dist }),
+        away: e.lat == null ? null : EF.away([e.lat, e.lon]) }));
+      land = world;
+      const relist = () => { shown = PAGE; renderList(); };
+      const years = [...new Set(events.map((e) => new Date(e.t).getUTCFullYear()))].sort((a, b) => b - a);
+      inWhen = EF.when({ select: $("#fbWhen"), range: $("#fbRange"), years, onChange: relist });
+      inWhere = EF.where({ select: $("#fbWhere"), regions: EF.WORLD_REGIONS, items: events, nearMi: NEAR_MI, onChange: relist });
       $("#fbUpdated").textContent = ` Archive updated ${fmtDate(Date.parse(arch.updatedAt))}.`;
       renderStats(); drawMap(); renderYears(); renderList();
     } catch {

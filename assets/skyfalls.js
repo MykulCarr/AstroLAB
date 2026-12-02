@@ -2,15 +2,15 @@
    Office write-ups of eyewitness fireballs (/api/skyfall-archive, seeded by
    tools/seed-skyfalls.mjs). Cards with a when/where filter, newest first. Hands
    the events to the map in fireballs.js through a "skyfalls" DOM event.
-   "Near my place" uses the place saved on /sky, worked out here — nothing is
-   sent anywhere. Same-origin only. */
+   The when/where filters are shared (event-filters.js); only the North
+   American regions are local. Same-origin only. */
 (() => {
   "use strict";
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const PAGE = 10, DAY = 864e5, NEAR_MI = 300;
-  let events = [], shown = PAGE;
+  const PAGE = 10, NEAR_MI = 300, EF = window.EventFilters;
+  let events = [], shown = PAGE, inWhen = () => true, inWhere = () => true;
 
   /* NASA's place names are free text ("TN-NC Border", "Atlantic Ocean, south of
      Nantucket, RI", "West Virgina"), so each is put in a region by the first
@@ -31,14 +31,7 @@
     for (const [id, , re] of REGIONS) { const i = place.search(re); if (i > -1 && i < at) { at = i; best = id; } }
     return best;
   }
-  const REGION_NAME = Object.fromEntries([...REGIONS.map(([id, n]) => [id, n]), ["sea", "Offshore"], ["other", "Elsewhere"]]);
-
-  const loc = (() => { try { return JSON.parse(localStorage.getItem("astrolab_loc") || "null"); } catch { return null; } })();
-  const miles = (a, b) => {   // great-circle distance
-    const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
-    return 3958.8 * 2 * Math.asin(Math.sqrt(h));
-  };
+  const REGION_LIST = [...REGIONS.map(([id, n]) => [id, n]), ["sea", "Offshore"], ["other", "Elsewhere"]];
 
   const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
   const mi = (km) => Math.round(km * 0.621371);
@@ -63,37 +56,9 @@
     </article>`;
   }
 
-  /* ---- filters ---- */
-  function fillControls() {
-    const years = [...new Set(events.map((e) => e.t.slice(0, 4)))].sort().reverse();
-    $("#sfWhen").innerHTML = [["all", "All time"], ["d30", "Last 30 days"], ["d90", "Last 90 days"], ...years.map((y) => [`y${y}`, y]), ["custom", "Custom dates…"]]
-      .map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
-    const count = {};
-    for (const e of events) count[e.region] = (count[e.region] || 0) + 1;
-    $("#sfWhere").innerHTML = `<option value="all">All regions</option>` +
-      (loc ? `<option value="near">Near my place (${NEAR_MI} mi)</option>` : `<option value="near" disabled>Near my place — set it on The Sky</option>`) +
-      Object.keys(REGION_NAME).filter((id) => count[id]).map((id) => `<option value="${id}">${esc(REGION_NAME[id])} (${count[id]})</option>`).join("");
-    const today = new Date().toISOString().slice(0, 10);
-    $("#sfFrom").max = $("#sfTo").max = today;
-    $("#sfFrom").value = `${today.slice(0, 4)}-01-01`; $("#sfTo").value = today;
-  }
-
-  // Dates are compared in UTC, the same as the cards show them.
-  function matches() {
-    const when = $("#sfWhen").value, where = $("#sfWhere").value;
-    let from = 0, to = Infinity;
-    if (when.startsWith("d")) from = Date.now() - parseInt(when.slice(1), 10) * DAY;
-    else if (when.startsWith("y")) { from = Date.parse(`${when.slice(1)}-01-01T00:00:00Z`); to = Date.parse(`${+when.slice(1) + 1}-01-01T00:00:00Z`); }
-    else if (when === "custom") {
-      from = Date.parse(`${$("#sfFrom").value}T00:00:00Z`) || 0;
-      to = (Date.parse(`${$("#sfTo").value}T00:00:00Z`) || Infinity) + DAY;   // "to" includes that whole day
-    }
-    return events.filter((e) => e.ms >= from && e.ms < to &&
-      (where === "all" || (where === "near" ? e.away != null && e.away <= NEAR_MI : e.region === where)));
-  }
+  const matches = () => events.filter((e) => inWhen(e.ms) && inWhere(e));
 
   function render() {
-    $("#sfRange").hidden = $("#sfWhen").value !== "custom";
     const list = matches();
     $("#sfShowing").textContent = list.length
       ? `Showing ${Math.min(shown, list.length)} of ${list.length} report${list.length > 1 ? "s" : ""}.`
@@ -107,15 +72,16 @@
   fetch("/api/skyfall-archive").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((a) => {
     events = a.events.map((e) => {
       const pt = e.end || e.start;
-      return { ...e, ms: Date.parse(e.t), region: regionOf(e.place), away: loc && pt ? miles([loc.lat, loc.lon], pt) : null };
+      return { ...e, ms: Date.parse(e.t), region: regionOf(e.place), away: EF.away(pt) };
     });
+    const years = [...new Set(events.map((e) => +e.t.slice(0, 4)))].sort((a, b) => b - a);
+    inWhen = EF.when({ select: $("#sfWhen"), range: $("#sfRange"), years, onChange: refilter });
+    inWhere = EF.where({ select: $("#sfWhere"), regions: REGION_LIST, items: events, nearMi: NEAR_MI, onChange: refilter });
     const yr = new Date().getUTCFullYear(), n = events.filter((e) => e.t.startsWith(yr)).length;
     $("#sfCount").textContent = ` ${events.length} since 2018, ${n} of them in ${yr}.`;
-    fillControls();
     render();
     document.dispatchEvent(new CustomEvent("skyfalls", { detail: a.events }));
   }).catch(() => { $("#sfList").innerHTML = `<div class="imp-err">NASA's eyewitness fireball reports are unavailable right now.</div>`; });
 
-  for (const id of ["#sfWhen", "#sfWhere", "#sfFrom", "#sfTo"]) $(id).addEventListener("change", refilter);
   $("#sfMore").addEventListener("click", (ev) => { if (ev.target.closest("button")) { shown += PAGE; render(); } });
 })();

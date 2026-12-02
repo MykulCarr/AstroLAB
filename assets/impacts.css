@@ -90,3 +90,17 @@
 .imp-updated { font-size: 10.5px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); white-space: nowrap; }
 .imp-checked { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
 .imp-checked a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Shared when/where filters (event-filters.js) — custom range box + "Showing N of M". Used by /impacts and /fireballs. */
+.ef-range { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+.ef-range[hidden] { display: none; }
+.ef-range label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.ef-range input { min-height: 40px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--panel); color: var(--text, #fff); color-scheme: dark; font: inherit; }
+.ef-showing { margin: 0 0 10px; }
+.ef-range input[type="number"] { width: 120px; }
+.imp-fb-head { flex-wrap: wrap; row-gap: 8px; }
+.imp-fb-controls { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) { .imp-fb-controls { margin-left: 0; width: 100%; } }
+.imp-fb .fb-src { font-weight: 600; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.imp-fb.seen { border-color: rgba(74,222,128,.35); }
+.imp-fb .fb-lead { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }

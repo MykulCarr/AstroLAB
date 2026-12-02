@@ -55,7 +55,7 @@ AstroLAB
 │   ├─ Skywatch ...... "what did I see?" lookalikes + official UAP record
 │   ├─ Fireballs ..... CNEOS archive since 1988 + NASA eyewitness reports: map, chart, log, shower peaks
 │   ├─ Comets ........ visible comets, orbit map, coming perihelions (MPC orbits)
-│   ├─ Impacts ....... meteorites, craters, airbursts + live fireballs
+│   ├─ Impacts ....... meteorites, craters, airbursts + recent fireballs (both NASA sources), date/region filters
 │   └─ Library ....... reference hub
 │       ├─ This Month .. 30-night dark-sky planner + month's celestial calendar
 │       ├─ Messier ..... Messier-object catalog
@@ -89,10 +89,10 @@ Page-specific files:
 | ---- | ---- | --------- | --- | -------------- |
 | The Record | [index.html](index.html) | [home.js](assets/home.js), [home-now.js](assets/home-now.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | [home.css](assets/home.css) | Spaceflight News API, `/api/ical`, `data/astronomy-events.json`; tiles: `/api/launches`, `/api/fireball`, `/api/neo`, NOAA Kp, Open-Meteo (saved place only) |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js), [spaceweather-explain.js](assets/spaceweather-explain.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
-| Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js), [skyfalls.js](assets/skyfalls.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `/api/skyfall-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
+| Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js), [skyfalls.js](assets/skyfalls.js), [event-filters.js](assets/event-filters.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `/api/skyfall-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
-| Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
+| Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [impacts-fireballs.js](assets/impacts-fireballs.js), [event-filters.js](assets/event-filters.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball-archive`, `/api/skyfall-archive` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
 | Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
@@ -182,7 +182,7 @@ AstroLAB/
 │   │   ├─ launches.js        # LL2 launch-cache reader (R2)
 │   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
 │   │   ├─ neo.js sbdb.js   # NASA/JPL proxies (Space Weather NEO map; sbdb ?phys=1 → comet sizes)
-│   │   ├─ fireball.js      # JPL CNEOS fireball proxy (Impacts)
+│   │   ├─ fireball.js      # JPL CNEOS fireball proxy (home "Latest fireball" tile)
 │   │   ├─ comets.js        # Minor Planet Center comet orbits, 12 h edge cache (Comets, home tile)
 │   │   ├─ fireball-seed.js # POST: merge fireballs into R2 archive (token-gated)
 │   │   ├─ fireball-archive.js # GET: serve the R2 archive
@@ -312,7 +312,7 @@ All five are 404'd on the live site — see below.
 | `/api/launches` | GET | — | Read upcoming/recent launches from R2 cache |
 | `/api/launches-seed` | POST | `x-seed-token` | Rebuild the launch cache (bypasses LL2 rate limit) |
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
-| `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy for the Impacts page |
+| `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy (home "Latest fireball" tile) |
 | `/api/probe-paths` | GET | — | One probe's path round the Sun since launch (`?id=`), JPL Horizons, R2 `cache/probe-path/<id>.json`, rebuilt daily |
 | `/api/probes` | GET | — | Deep-space probe positions from JPL Horizons, R2 snapshot (`cache/probes.json`) rebuilt every 6 h |
 | `/api/fireball-archive` | GET | — | Full CNEOS history from R2 (`history/fireballs.json`) |
