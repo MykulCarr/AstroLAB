@@ -94,6 +94,9 @@ async function fireballs() {
     };
   });
 }
+// NASA Meteoroid Environment Office write-ups of eyewitness fireballs (tools/seed-skyfalls.mjs).
+const skyfalls = async () => (await getJson("/api/skyfall-archive")).events.map((e) => ({ ...e, ms: Date.parse(e.t) }));
+const sfTitle = (e) => `🌠 Fireball seen over ${e.place || "North America"} — ${e.t.slice(0, 10)}`;
 const kt = (v) => (v == null ? "unknown energy" : `${v >= 1 ? v.toFixed(v < 10 ? 1 : 0) : v.toFixed(2)} kt`);
 const where = (e) => (e.lat == null ? "location not reported" : `${e.lat.toFixed(1)}, ${e.lon.toFixed(1)}${e.near ? ` — ${e.near}` : ""}`);
 const wanted = (name) => CFG.launchKeywords.some((k) => name.toLowerCase().includes(k.toLowerCase()));
@@ -109,6 +112,13 @@ async function instant() {
       `- Altitude: ${e.alt != null ? e.alt + " km" : "—"}, speed: ${e.vel != null ? e.vel + " km/s" : "—"}\n` +
       (e.lat != null ? `- Map: https://www.google.com/maps?q=${e.lat},${e.lon}\n` : "") +
       `\nSee it on the archive map: ${PUBLIC}/fireballs\n\n_JPL publishes with a delay of hours to days, so this is not live._`);
+  }
+  // NASA posts these days after the event, hence the longer look-back; the title dedupes.
+  const sfCut = Date.now() - CFG.skyfallLookbackDays * 864e5;
+  for (const e of (await skyfalls()).filter((e) => e.ms >= sfCut)) {
+    sent += await send(sfTitle(e), `NASA's Meteoroid Environment Office has written up a fireball that people saw.\n\n` +
+      `- When: ${e.t.slice(0, 16).replace("T", " ")} UTC\n- Where: ${e.place || "—"}${e.origin ? `\n- Origin: ${e.origin}` : ""}\n\n${e.summary}\n\n` +
+      `NASA's report: ${e.url}\nOn our page: ${PUBLIC}/fireballs`);
   }
   const soon = Date.now() + CFG.launchHoursAhead * 36e5;
   const up = (await getJson("/api/launches?scope=upcoming")).results || [];
@@ -158,6 +168,7 @@ async function newsSection() {
 async function weekly() {
   const now = Date.now(), wk = now - 7 * 864e5;
   const fb = (await fireballs()).filter((e) => e.t >= wk);
+  const sf = await skyfalls().then((a) => a.filter((e) => e.ms >= wk)).catch(() => []);
   const meteors = (await getJson("/api/meteor-archive")).days;
   const nights = meteors.slice(2, 9), prior = meteors.slice(9, 39);       // newest two days are still filling in
   const total = nights.reduce((a, d) => a + d.count, 0);
@@ -178,6 +189,7 @@ async function weekly() {
     `## ☄️ Fireballs this week`,
     fb.length ? fb.sort((a, b) => b.t - a.t).map((e) => `- ${e.date} UTC — **${kt(e.kt)}** — ${where(e)}`).join("\n")
       : "None logged yet. JPL posts with a delay of days, so a quiet week can fill in later.",
+    sf.length ? `\n**Seen by people (NASA reports):**\n` + sf.map((e) => `- ${e.t.slice(0, 10)} — ${e.place || "—"}${e.origin ? ` (${e.origin})` : ""} — ${e.url}`).join("\n") : "",
     `\n## 🌠 Meteor nights (last 7 complete nights)`,
     `${total.toLocaleString()} meteors triangulated — ${avgNow.toLocaleString()}/night${avgPrior ? `, against ${avgPrior.toLocaleString()}/night over the 30 nights before` : ""}. Best night: ${best.date} with ${best.count.toLocaleString()}. Busiest named showers: ${topSh || "none stood out"}.`,
     `\n## 🚀 Launches`,

@@ -100,6 +100,17 @@ jobs:
           SITE: https://astrolab-bud.pages.dev
         run: node tools/seed-fireballs.mjs
 
+      # NASA's write-ups of fireballs people saw (fireballs.ndc.nasa.gov/skyfalls)
+      # — the ones the local news covers, which CNEOS above mostly never logs.
+      # Reads only new event pages, plus the last three weeks. See
+      # tools/seed-skyfalls.mjs. `if` so a CNEOS blip doesn't skip it.
+      - name: Archive NASA eyewitness-fireball reports
+        if: ${{ !cancelled() }}
+        env:
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          SITE: https://astrolab-bud.pages.dev
+        run: node tools/seed-skyfalls.mjs
+
       # Daily summaries of the Global Meteor Network's ~4,000 meteors a night.
       # Re-posts the last three days because GMN fills a day in over several.
       - name: Archive meteor summaries

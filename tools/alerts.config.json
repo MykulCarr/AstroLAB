@@ -2,6 +2,7 @@
   "owner": "MykulCarr",
   "fireballMinKt": 1,
   "fireballLookbackDays": 7,
+  "skyfallLookbackDays": 21,
   "launchHoursAhead": 24,
   "launchKeywords": ["Starship", "Artemis", "SLS", "New Glenn", "Falcon Heavy", "Crew-", "Ax-", "Vulcan", "Gaganyaan", "Long March 10", "Neutron", "Roman"]
 }

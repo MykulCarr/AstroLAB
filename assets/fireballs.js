@@ -1,6 +1,7 @@
 /* Fireballs & Meteors — the CNEOS archive (/api/fireball-archive) as a world map,
    a per-year chart and a sortable log, plus the next meteor-shower peaks from
-   data/astronomy-events.json. Same-origin only; no third-party calls. */
+   data/astronomy-events.json. NASA's eyewitness fireballs arrive from
+   skyfalls.js as a "skyfalls" event and join the map. Same-origin only. */
 (() => {
   "use strict";
 
@@ -12,6 +13,7 @@
   let land = [];        // world polygons [[lon,lat],...]
   let shown = PAGE;
   let gmn = [];         // brightest everyday meteors [{t, lat, lon, kg, v, shower}], from the nightly summaries
+  let seen = [];        // eyewitness fireballs NASA wrote up [{t, lat, lon, place, origin}], from skyfalls.js
   let dots = [];        // screen positions of what the map currently draws, for hit-testing
 
   function parse(data) {
@@ -95,6 +97,17 @@
       dots.push({ x, y, e });
     }
 
+    // Green: fireballs people saw. NASA gives no energy, so they only belong under "Any energy".
+    if (parseFloat($("#fbMin").value) === 0) {
+      const days = $("#fbPeriod").value, cutoff = days === "all" ? 0 : Date.now() - parseInt(days, 10) * DAY;
+      g.fillStyle = "rgba(74,222,128,.85)"; g.strokeStyle = "rgba(220,255,230,.9)"; g.lineWidth = 0.8;
+      for (const s of seen.filter((s) => s.t >= cutoff)) {
+        const x = X(s.lon), y = Y(s.lat);
+        g.beginPath(); g.arc(x, y, 2.6 * k + 0.6, 0, 7); g.fill(); g.stroke();
+        dots.push({ x, y, s });
+      }
+    }
+
     if ($("#fbGmn").checked) {
       const days = $("#fbPeriod").value, cutoff = days === "all" ? 0 : Date.now() - parseInt(days, 10) * DAY;
       g.fillStyle = "rgba(56,189,248,.55)";
@@ -112,8 +125,10 @@
     let best = null, bd = 16 * 16;
     for (const d of dots) { const dd = (d.x - px) ** 2 + (d.y - py) ** 2; if (dd < bd) { bd = dd; best = d; } }
     if (!best) { t.hidden = true; return; }
-    const e = best.e, m = best.m;
-    t.innerHTML = m
+    const e = best.e, m = best.m, s = best.s;
+    t.innerHTML = s
+      ? `<b>${esc(fmtDate(s.t))}</b>${esc(s.place || "")}${s.origin ? ` · ${esc(s.origin)}` : ""}<br>Seen by people — NASA report below`
+      : m
       ? `<b>${esc(fmtDate(m.t))}</b>${esc(fmtKg(m.kg))} · ${m.v} km/s · ${esc(showerName(m.shower))}<br>Global Meteor Network`
       : `<b>${esc(fmtDate(e.t))}</b>${esc(fmtKt(e.kt))}${e.place ? `<br>${esc(near(e))}` : ""}`;
     t.hidden = false;
@@ -256,6 +271,12 @@
   $("#fbPeriod").addEventListener("change", drawMap);
   $("#fbMin").addEventListener("change", drawMap);
   $("#fbGmn").addEventListener("change", drawMap);
+  // Plotted where the meteor ended (or began, if NASA gives only that).
+  document.addEventListener("skyfalls", (ev) => {
+    seen = ev.detail.map((s) => ({ t: Date.parse(s.t), place: s.place, origin: s.origin, pt: s.end || s.start }))
+      .filter((s) => s.pt).map((s) => ({ ...s, lat: s.pt[0], lon: s.pt[1] }));
+    if (events.length) drawMap();
+  });
   $("#fbSort").addEventListener("change", () => { shown = PAGE; renderList(); });
   $("#fbMore").addEventListener("click", (ev) => { if (ev.target.closest("button")) { shown += PAGE; renderList(); } });
   $("#fbMap").addEventListener("pointermove", tip);

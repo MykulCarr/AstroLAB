@@ -2,6 +2,7 @@
   "_how": "Rules for the 'What's new' feed (tools/build-feed.mjs). Items post automatically. To remove one, add its id to `hidden` and commit; the next seed run purges it. `manual` items are hand-written notes (id, t = ISO time, title, detail, href starting with /, sig 1-3). Launch keywords come from alerts.config.json.",
   "fireballKt": { "high": 10, "notable": 1 },
   "fireballDays": 14,
+  "skyfallDays": 21,
   "launchDaysAhead": 7,
   "launchDaysBack": 3,
   "busyMeteorFactor": 1.5,

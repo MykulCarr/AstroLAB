@@ -12,6 +12,7 @@ import { corsHeaders } from "../lib/cors.js";
 const snapshots = () => ({
   launches: "cache/launches-upcoming.json",
   fireballs: "history/fireballs.json",
+  skyfalls: "history/skyfalls.json",
   meteors: "history/meteors.json",
   feed: "history/feed.json",
   probes: "cache/probes.json",

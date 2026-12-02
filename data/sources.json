@@ -20,6 +20,15 @@
       "live": "fireballs"
     },
     {
+      "name": "Fireballs people saw",
+      "href": "/fireballs",
+      "source": "NASA Meteoroid Environment Office (Skyfalls)",
+      "url": "https://fireballs.ndc.nasa.gov/skyfalls/",
+      "how": "Checked every 6 hours; new reports and anything from the last three weeks are re-read, since NASA fills a report in after first posting it. Reports are only ever added.",
+      "every": "6 hours",
+      "live": "skyfalls"
+    },
+    {
       "name": "Meteor nights",
       "href": "/fireballs",
       "source": "Global Meteor Network",

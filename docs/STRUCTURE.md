@@ -53,7 +53,7 @@ AstroLAB
 │   ├─ Observatory ... gallery of my own captures (R2-backed, admin upload)
 │   ├─ Telescope ..... mount control console (talks to a local bridge)
 │   ├─ Skywatch ...... "what did I see?" lookalikes + official UAP record
-│   ├─ Fireballs ..... CNEOS archive since 1988: map, per-year chart, log, shower peaks
+│   ├─ Fireballs ..... CNEOS archive since 1988 + NASA eyewitness reports: map, chart, log, shower peaks
 │   ├─ Comets ........ visible comets, orbit map, coming perihelions (MPC orbits)
 │   ├─ Impacts ....... meteorites, craters, airbursts + live fireballs
 │   └─ Library ....... reference hub
@@ -89,7 +89,7 @@ Page-specific files:
 | ---- | ---- | --------- | --- | -------------- |
 | The Record | [index.html](index.html) | [home.js](assets/home.js), [home-now.js](assets/home-now.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | [home.css](assets/home.css) | Spaceflight News API, `/api/ical`, `data/astronomy-events.json`; tiles: `/api/launches`, `/api/fireball`, `/api/neo`, NOAA Kp, Open-Meteo (saved place only) |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js), [spaceweather-explain.js](assets/spaceweather-explain.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
-| Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
+| Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js), [skyfalls.js](assets/skyfalls.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `/api/skyfall-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball` |
@@ -188,6 +188,8 @@ AstroLAB/
 │   │   ├─ fireball-archive.js # GET: serve the R2 archive
 │   │   ├─ feed-seed.js     # POST: merge what's-new items into R2 (token-gated)
 │   │   ├─ feed.js          # GET: serve the what's-new feed
+│   │   ├─ skyfall-seed.js  # POST: merge NASA eyewitness-fireball reports into R2 (token-gated)
+│   │   ├─ skyfall-archive.js # GET: serve them
 │   │   ├─ meteor-seed.js   # POST: merge GMN daily summaries into R2 (token-gated)
 │   │   ├─ meteor-archive.js # GET: serve the meteor summaries
 │   │   ├─ alert-log.js     # GET/POST: sent-alert memory for email alerts (token-gated)
@@ -238,6 +240,7 @@ AstroLAB/
     ├─ seed-launches.js       # rebuild the launch cache from a non-throttled IP
     ├─ seed-ical.js           # rebuild the sky calendar from an un-challenged IP
     ├─ seed-fireballs.mjs     # JPL fireball history + nearest city → /api/fireball-seed
+    ├─ seed-skyfalls.mjs      # NASA Skyfalls eyewitness reports → /api/skyfall-seed
     ├─ seed-meteors.mjs       # GMN daily summaries → /api/meteor-seed
     ├─ build-feed.mjs         # What's New items → /api/feed-seed (rules in feed-rules.json)
     ├─ health.mjs             # 6-hourly site health (+ health-cloudflare.mjs, feedback-mail.mjs)
@@ -319,6 +322,8 @@ All five are 404'd on the live site — see below.
 | `/rss` | GET | — | Same feed as RSS 2.0, `sig >= 2` only, newest 50 (`functions/rss.js`) |
 | `/api/alert-log` | GET, POST | `x-seed-token` | Sent-alert memory for email alerts (R2 `history/alerts-sent.json`) |
 | `/api/feedback` | POST / GET, DELETE | public / `x-seed-token` | Footer feedback + survey (R2 `feedback/new/<id>.json`), forwarded and deleted by `tools/health.mjs` |
+| `/api/skyfall-archive` | GET | — | NASA Meteoroid Environment Office eyewitness-fireball reports from R2 (`history/skyfalls.json`) |
+| `/api/skyfall-seed` | POST | `x-seed-token` | Merge-by-id Skyfalls reports, called by the seed workflow |
 | `/api/meteor-archive` | GET | — | Nightly Global Meteor Network summaries from R2 (`history/meteors.json`) |
 | `/api/meteor-seed` | POST | `x-seed-token` | Merge-by-date meteor summaries, called by the seed workflow |
 | `/api/fireball-seed` | POST | `x-seed-token` | Merge-only archive update, called by the seed workflow |

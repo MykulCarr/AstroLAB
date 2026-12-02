@@ -1,5 +1,5 @@
 /* Build the site's "What's new" feed and POST it to /api/feed-seed.
-   Sources: the fireball archive, launches, mission changes (git history of
+   Sources: the fireball archive, NASA's eyewitness-fireball reports, launches, mission changes (git history of
    data/missions.json), unusually busy meteor nights, and hand-written notes.
    Rules and the hide-list live in tools/feed-rules.json.
 
@@ -41,6 +41,14 @@ async function fireballs() {
     const place = r[F["near-place"]] ? `${Math.round(r[F["near-dist-km"]] * 0.621371).toLocaleString()} mi ${r[F["near-bearing"]]} of ${r[F["near-place"]]}` : "location not reported";
     return [item(`fireball:${r[F.date]}`, "fireball", sig, t, `Fireball, ${kt(e)}`, place, "/fireballs")];
   });
+}
+
+// NASA writes these up days after the event, so the window is wider than CNEOS's.
+async function skyfalls() {
+  const cutoff = now - RULES.skyfallDays * DAY;
+  return (await getJson("/api/skyfall-archive")).events.filter((e) => Date.parse(e.t) >= cutoff).map((e) =>
+    item(`skyfall:${e.id}`, "fireball", 2, Date.parse(e.t), `Fireball seen over ${e.place || "North America"}`,
+      [e.origin, e.summary.split(/(?<=\.)\s/)[0].slice(0, 160)].filter(Boolean).join(" · "), "/fireballs"));
 }
 
 async function launches() {
@@ -113,7 +121,7 @@ async function meteors() {
 const manual = RULES.manual.map((m) => item(m.id, "site", m.sig, Date.parse(m.t), m.title, m.detail, m.href));
 
 const items = [];
-for (const [name, fn] of [["fireballs", fireballs], ["launches", launches], ["missions", missions], ["meteors", meteors], ["planets", planets]]) {
+for (const [name, fn] of [["fireballs", fireballs], ["skyfalls", skyfalls], ["launches", launches], ["missions", missions], ["meteors", meteors], ["planets", planets]]) {
   try { const got = await fn(); console.log(`${name}: ${got.length}`); items.push(...got); }
   catch (e) { console.error(`${name} skipped: ${e.message}`); }   // one source down must not blank the feed
 }
