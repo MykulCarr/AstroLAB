@@ -13,6 +13,7 @@
   let land = [];        // world polygons [[lon,lat],...]
   let shown = PAGE;
   let gmn = [];         // brightest everyday meteors [{t, lat, lon, kg, v, shower}], from the nightly summaries
+  let seenLatest = null; // the newest eyewitness report, for the "Latest" tile
   let seen = [];        // eyewitness fireballs NASA wrote up [{t, lat, lon, place, origin}], from skyfalls.js
   let dots = [];        // screen positions of what the map currently draws, for hit-testing
 
@@ -51,7 +52,8 @@
       [events.length.toLocaleString(), "Events since 1988"],
       [events.filter((e) => new Date(e.t).getUTCFullYear() === yr).length, `In ${yr} so far`],
       [fmtKt(biggest.kt), `Biggest (${new Date(biggest.t).getUTCFullYear()})`],
-      [fmtDate(events[0].t), "Latest"],
+      // NASA's eyewitness reports often run ahead of CNEOS, which can go weeks without posting.
+      seenLatest && seenLatest.t > events[0].t ? [fmtDate(seenLatest.t), `Latest · seen over ${seenLatest.place || "North America"}`] : [fmtDate(events[0].t), "Latest"],
     ];
     $("#fbStats").innerHTML = tiles.map(([n, l]) => `<div class="imp-stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
   }
@@ -275,7 +277,9 @@
   document.addEventListener("skyfalls", (ev) => {
     seen = ev.detail.map((s) => ({ t: Date.parse(s.t), place: s.place, origin: s.origin, pt: s.end || s.start }))
       .filter((s) => s.pt).map((s) => ({ ...s, lat: s.pt[0], lon: s.pt[1] }));
-    if (events.length) drawMap();
+    const n = ev.detail[0];
+    seenLatest = n && { t: Date.parse(n.t), place: n.place };
+    if (events.length) { renderStats(); drawMap(); }
   });
   $("#fbSort").addEventListener("change", () => { shown = PAGE; renderList(); });
   $("#fbMore").addEventListener("click", (ev) => { if (ev.target.closest("button")) { shown += PAGE; renderList(); } });

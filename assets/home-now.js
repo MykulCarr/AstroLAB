@@ -3,7 +3,7 @@
      🚀 next launch (ticking countdown)   /api/launches   (our cached snapshot)
      🌌 aurora outlook from Kp            NOAA SWPC        (already used by Space Weather)
      🌙 Moon phase, plus rise/set         computed here    (no request)
-     🌠 latest bolide                     /api/fireball    (CNEOS via our proxy)
+     🌠 latest fireball                   /api/fireball + /api/skyfall-archive?latest=1 (newer wins)
      ☄️ closest asteroid this week        /api/neo         (CNEOS via our proxy)
      🔭 tonight's darkness + clouds       computed here + Open-Meteo — ONLY if the
         visitor already saved a place on /sky. No saved place, no request: the tile
@@ -136,12 +136,22 @@
     }
   }
 
-  /* ---------- 🌠 latest fireball (CNEOS) ---------- */
+  /* ---------- 🌠 latest fireball: CNEOS or NASA's eyewitness reports, whichever is newer ----------
+     CNEOS (government sensors) can go weeks without posting while NASA writes up
+     fireballs people saw, so the tile reading CNEOS alone sat on 4 Oct while
+     the Great Lakes fireball of 25 Nov was in the news. */
   async function fireball() {
     try {
-      const d = await getJSON("/api/fireball?limit=1&sort=-date");
+      const [cn, sf] = await Promise.allSettled([getJSON("/api/fireball?limit=1&sort=-date"), getJSON("/api/skyfall-archive?latest=1")]);
+      const d = cn.status === "fulfilled" ? cn.value : {};
       const F = Object.fromEntries((d.fields || []).map((f, i) => [f, i]));
       const r = (d.data || [])[0];
+      const seen = sf.status === "fulfilled" ? sf.value : null;
+      const ts = seen ? Date.parse(seen.t) : 0;
+      if (seen && (!r || ts > Date.parse(r[F.date].replace(" ", "T") + "Z"))) {
+        document.getElementById("now-fireball").href = "/fireballs#seen";
+        return set("fireball", esc(ago(ts)), `seen over ${esc(seen.place || "North America")}${seen.origin ? ` · ${esc(seen.origin)}` : ""}`);
+      }
       if (!r) throw new Error("none");
       const t = Date.parse(r[F.date].replace(" ", "T") + "Z");
       const place = r[F["near-place"]];

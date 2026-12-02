@@ -322,7 +322,7 @@ All five are 404'd on the live site — see below.
 | `/rss` | GET | — | Same feed as RSS 2.0, `sig >= 2` only, newest 50 (`functions/rss.js`) |
 | `/api/alert-log` | GET, POST | `x-seed-token` | Sent-alert memory for email alerts (R2 `history/alerts-sent.json`) |
 | `/api/feedback` | POST / GET, DELETE | public / `x-seed-token` | Footer feedback + survey (R2 `feedback/new/<id>.json`), forwarded and deleted by `tools/health.mjs` |
-| `/api/skyfall-archive` | GET | — | NASA Meteoroid Environment Office eyewitness-fireball reports from R2 (`history/skyfalls.json`) |
+| `/api/skyfall-archive` | GET | — | NASA Meteoroid Environment Office eyewitness-fireball reports from R2 (`history/skyfalls.json`); `?latest=1` → newest only (`history/skyfalls-latest.json`, home tile) |
 | `/api/skyfall-seed` | POST | `x-seed-token` | Merge-by-id Skyfalls reports, called by the seed workflow |
 | `/api/meteor-archive` | GET | — | Nightly Global Meteor Network summaries from R2 (`history/meteors.json`) |
 | `/api/meteor-seed` | POST | `x-seed-token` | Merge-by-date meteor summaries, called by the seed workflow |

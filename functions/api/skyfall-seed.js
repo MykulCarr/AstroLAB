@@ -8,6 +8,9 @@
 import { secretEquals } from "../lib/admin-auth.js";
 
 export const SKYFALL_KEY = "history/skyfalls.json";
+// Just the newest event, for the home page's "Latest fireball" tile — a few
+// hundred bytes instead of the whole ~250 KB archive on every home page view.
+export const SKYFALL_LATEST_KEY = "history/skyfalls-latest.json";
 
 const ok = (e) => e && /^\d{8}-\d{6}$/.test(e.id) && !Number.isNaN(Date.parse(e.t)) &&
   typeof e.summary === "string" && e.summary.length <= 2000 && /^https:\/\/fireballs\.ndc\.nasa\.gov\//.test(e.url);
@@ -39,6 +42,9 @@ export async function onRequestPost({ request, env }) {
     count: all.length,
     events: all,
   }), { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+  const { id, t, place, origin, url } = all[0];
+  await env.MEDIA.put(SKYFALL_LATEST_KEY, JSON.stringify({ id, t, place, origin, url }),
+    { httpMetadata: { contentType: "application/json; charset=utf-8" } });
 
   return Response.json({ ok: true, total: all.length, added: all.length - before });
 }
