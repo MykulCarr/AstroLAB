@@ -62,3 +62,57 @@ these communities overlap and people notice.
 Check Cloudflare Analytics after the previous one. A forum front page can send a
 few hundred people in an hour; you want to know the API proxies and the
 rate-limit rule behave under that before inviting more.
+
+## The educational angle, and a first Hacker News post (2026-12-03)
+
+Answer to a dashboard question (req-1796254624-project-manager-1). Nothing here
+is built yet; it is input for the next rework / Observatory sit-down.
+
+**Most of the teaching content already exists.** Deep Sky, Supernovae, Our Place
+in Space, Skywatch, mission recaps and Moon flight replays, the site-wide
+glossary with hover hints, the Sky chart's "How to find it", and the
+provenance/open-questions trail are all explainers. Going "educational" is
+mainly a change of *framing and way in*, not a pile of new features:
+
+- **Decide the audience first.** EXECUTIVE-SUMMARY says "one person (the
+  owner)". If learners become the audience, that line and the home page pitch
+  change, and every later choice follows from it. Mike's call.
+- **A front door for learners.** Home is a "Right now" dashboard — great for a
+  returning skywatcher, opaque to a newcomer. Add one "Start here / Learn"
+  entry (a strip on home or a nav item) offering two or three short paths,
+  e.g. *Tonight's sky in 10 minutes* (Sky → Planets → This Month) and *How big
+  is space?* (Our Place in Space → Deep Sky → Supernovae). Paths only link
+  pages that exist.
+- **Keep the plain-words standard and the honesty.** "What isn't confirmed",
+  checked-dates and sources are the strongest educational feature here — for
+  teachers it is the reason to trust the site. Don't trade them for polish.
+- **No accounts stays a selling point.** Schools can use it with no student
+  data at all; say so on the learner front door and in the post.
+- **Observatory sit-down:** largely separate (owner-only, hidden). If a few
+  photos ever become public "how this was taken" lessons, that is a new public
+  route — strip EXIF/GPS first (originals keep it; see CLAUDE.md).
+
+**What a first Show HN needs to show** (HN rewards things you can try at once,
+and punishes vagueness and errors):
+
+1. **One clear pitch.** Pick "a free, no-tracking astronomy explainer and
+   tonight-planner" *or* "a personal dashboard" — not both. Title plain:
+   `Show HN: AstroLAB – <what it is in under 10 words>`.
+2. **An interactive "whoa" in the first screen.** Land HN on the page that
+   shows it best, not necessarily home: /sky (tap any star), /universe (scale
+   tour), or /spaceweather (trace an asteroid's orbit). Check it on a phone.
+3. **An author's first comment** with why it exists and how it's built: no
+   framework, no build step, Cloudflare Pages + Functions, vendored libraries,
+   the Functions-as-privacy-shield design, our own anonymous analytics, the
+   public Sources & Freshness page. HN reads that comment as much as the site.
+   Be upfront that it was built with AI help — it will be asked.
+4. **Facts that survive nitpicking.** Run a curation pass (news-vs-pages,
+   open questions) the week before; HN will find a wrong number in minutes.
+5. **Load headroom.** A front page can mean 10–30k visitors in a day. Check
+   the Functions free-tier use (~7% on 2026-11-19), that /api routes are served
+   from cache, the rate-limit rule, and warn the site-analytics project ahead.
+6. **Mike free for the first few hours** to answer comments; post on a weekday
+   US morning. The feedback form on every page is where the quieter replies go.
+
+Order that makes sense: decide the audience → add the learner front door →
+one week of use from a local club or a forum (per the etiquette above) → HN.
