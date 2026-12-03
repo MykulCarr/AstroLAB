@@ -530,3 +530,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 ## 2026-12-03 — Sky-tonight digest back on the ai-engine (#la4at / #wimwm)
 - Mike remade the Tailscale OAuth client (Your-turn #ojgsw). The 2026-12-03 04:47 dispatch run joined the tailnet and the engine answered; `node tools/digest-fresh.mjs 2` now reports `source: ai` and exits 0. The 2026-12-02 scheduled run was still refused ("invalid key"), which is what the dashboard saw.
 - No code change needed. To-do #1zuev (same failure, "find out why") is answered by this too.
+
+## 2026-12-03 — secrets moved to ~/.secrets/astrolab/ (#qfsxb, unattended)
+- Moved the three local secret files on OEMMEO: `~/.astrolab-beta-access.json` → `beta-access.json`,
+  `~/.astrolab-beta-admin-token` → `beta-admin-token`, `~/astrolab-alerts.json` → `astrolab-alerts.json`.
+  No secret files were in the repo itself. Logs/state stay in the home folder.
+- `bridge/sky-alerts.js` and `tools/beta-shot.mjs` read the new path first, old path as a fallback for one
+  release (TODO to drop it). Tested: sky-alerts `--dry-run` configured, beta-shot got past Access.
+- Your-turn: copy the three into LastPass.

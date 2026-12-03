@@ -15,9 +15,9 @@
    LAN-only by design: this runs on your PC and talks to Home Assistant
    on your network. The public site never reaches Home Assistant.
 
-   Config lives in your home folder, not the repo, because the webhook
+   Config lives in the secrets folder, not the repo, because the webhook
    address works like a password and the repo folder is deployed:
-     ~/astrolab-alerts.json   { "webhook": "http://homeassistant.local:8123/api/webhook/<id>",
+     ~/.secrets/astrolab/astrolab-alerts.json   { "webhook": "http://homeassistant.local:8123/api/webhook/<id>",
                                 "lat": 0, "lon": 0, "auroraKp": 6, "issMinAlt": 40,
                                 "cloudMax": 20, "clearHours": 3 }
    It also keeps ~/astrolab-alerts-state.json (what was already sent, so
@@ -35,7 +35,10 @@ const path = require("path");
 const sat = require("./vendor/satellite-js-5.0.0/satellite.min.js");
 
 const HOME = os.homedir();
-const CONFIG_FILE = path.join(HOME, "astrolab-alerts.json");
+// Moved to ~/.secrets/astrolab/ on 2026-12-03; the old home-folder path is read
+// as a fallback for one release so a machine not yet moved keeps working.
+const CONFIG_FILE = [path.join(HOME, ".secrets", "astrolab", "astrolab-alerts.json"), path.join(HOME, "astrolab-alerts.json")]
+  .find((f) => fs.existsSync(f)) || path.join(HOME, ".secrets", "astrolab", "astrolab-alerts.json");
 const STATE_FILE = path.join(HOME, "astrolab-alerts-state.json");
 const LOG_FILE = path.join(HOME, "astrolab-alerts.log");
 const DRY = process.argv.includes("--dry-run");

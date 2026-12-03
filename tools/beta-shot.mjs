@@ -3,7 +3,8 @@
    ---------------------------------------------------------------------------
    beta.astrolaboratory.net sits behind Cloudflare Access. A service token (Zero Trust →
    Access → Service Auth) gets a machine past it; its id/secret live in
-   ~/.astrolab-beta-access.json ({"id": "...", "secret": "..."}), never in the repo.
+   ~/.secrets/astrolab/beta-access.json ({"id": "...", "secret": "..."}), never in the repo
+   (the old ~/.astrolab-beta-access.json is still read as a fallback, until the next release).
 
    Headless Chrome can't add headers from the command line, so this drives it over the
    DevTools protocol (Node's built-in WebSocket — no packages). The token is attached
@@ -45,7 +46,8 @@ if (!chrome) { console.error("No Chrome or Edge found."); process.exit(1); }
 
 let token = null;
 if (!local && !live) {
-  const f = join(homedir(), ".astrolab-beta-access.json");
+  const f = [join(homedir(), ".secrets", "astrolab", "beta-access.json"), join(homedir(), ".astrolab-beta-access.json")]
+    .find(existsSync) || join(homedir(), ".secrets", "astrolab", "beta-access.json");
   if (!existsSync(f)) { console.error(`Missing ${f} — see the header of this file.`); process.exit(1); }
   token = JSON.parse(readFileSync(f, "utf8"));
   if (!token.id || !token.secret) { console.error(`${f} needs "id" and "secret".`); process.exit(1); }

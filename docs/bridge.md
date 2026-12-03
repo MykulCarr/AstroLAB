@@ -135,7 +135,7 @@ Setup:
    its URL (`http://homeassistant.local:8123/api/webhook/<id>`). The alert
    arrives as `trigger.json` with `event` (`aurora` / `clear` / `iss` /
    `sky-event` / `test`), `title`, `message`, `at` and sometimes `url`.
-2. Fill in `~/astrolab-alerts.json` (your home folder; **never** the repo,
+2. Fill in `~/.secrets/astrolab/astrolab-alerts.json` (the secrets folder; **never** the repo,
    because the webhook URL works like a password): `webhook`, `lat`, `lon`, and
    optionally `auroraKp` (6), `issMinAlt` (40), `cloudMax` (20), `clearHours` (3).
 3. `node bridge/sky-alerts.js --test` sends one test ping; `--dry-run` shows

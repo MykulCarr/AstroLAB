@@ -340,7 +340,7 @@ Four things to know before editing it:
   the target is below the horizon they fall back to compass points, and the panel says so.
 - **Seeing beta (`tools/beta-shot.mjs`).** A Cloudflare Access *service token* (Zero Trust →
   Service Auth, plus a Service Auth policy on the beta app) gets a machine past the login;
-  its id/secret live in `~/.astrolab-beta-access.json`, never the repo or the chat. The
+  its id/secret live in `~/.secrets/astrolab/beta-access.json`, never the repo or the chat. The
   script drives headless Chrome over the DevTools protocol (Node's built-in WebSocket) and
   adds the token **only** to requests for the beta host — a global extra header would send
   the secret to every third party the page calls. Output: full-page PNGs at 390 px and
@@ -554,7 +554,7 @@ check first if they stop loading.
   comet peaks — the feed has ~500, mostly noise). Each new alert is POSTed as
   `{event,title,message,at,url}` to a Home Assistant webhook on the LAN. The
   public site never reaches Home Assistant, and must not. Config
-  (`~/astrolab-alerts.json`: webhook, lat/lon, thresholds), sent-keys state and
+  (`~/.secrets/astrolab/astrolab-alerts.json`: webhook, lat/lon, thresholds), sent-keys state and
   log all live in the home folder, because the webhook URL is effectively a
   password. Each check is try/caught alone so one dead source doesn't silence
   the rest; an alert that fails to send isn't marked sent, so it retries next

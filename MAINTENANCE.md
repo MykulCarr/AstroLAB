@@ -33,7 +33,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - dep: HTTPS certificate for astrolaboratory.net | why: browsers refuse the site; Cloudflare renews it itself, Site health warns under 14 days | expires: 2027-01-14
 - dep: Cloudflare Pages project astrolab + R2 buckets (astrolab, astrolab-beta) | why: hosting, Functions, archives and captures; free tier
 - dep: Cloudflare Access on beta.astrolaboratory.net and *.astrolab-bud.pages.dev | why: the only thing keeping beta and old deploy copies private (Site health checks they answer 302)
-- dep: Cloudflare Access service token in ~/.astrolab-beta-access.json | why: tools/beta-shot.mjs screenshots of beta; not watched by Site health. Expiry assumes the 1-year default duration | expires: 2027-11-19
+- dep: Cloudflare Access service token in ~/.secrets/astrolab/beta-access.json | why: tools/beta-shot.mjs screenshots of beta; not watched by Site health. Expiry assumes the 1-year default duration | expires: 2027-11-19
 - dep: GitHub secret CF_API_TOKEN (Cloudflare, Pages + Analytics read) | why: Site health's deploy-copy and free-tier checks; if it was created with an expiry, add it here
 - dep: GitHub secrets SMTP_USER / SMTP_PASS (Gmail app password) / ALERT_TO | why: every owner email (health, alerts, digest); an app password dies if the Google password changes or 2-step is turned off — alerts and the digest then fall back to GitHub issues, and Site health fails so GitHub's own failure email goes out
 - dep: GitHub secret SEED_TOKEN + Pages secret of the same value | why: the seeders' writes to /api/*-seed are refused without it
@@ -42,4 +42,4 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - dep: AI Engine and Tools (ai-engine) on the tailnet | why: writes the daily Sky-tonight digest; when down, the last digest stays up
 - dep: Free external feeds — JPL (SBDB, CNEOS fireballs, NEO, Horizons), The Space Devs, Spaceflight News API, NOAA SWPC, Helioviewer, Open-Meteo, In-The-Sky.org, Sodankylä all-sky | why: live sections go stale; seeded snapshots in R2 cover short outages
 - dep: GitHub Actions on the AstroLAB repo | why: every scheduled job above
-- dep: ~/astrolab-alerts.json and bridge/sky-alerts.js on OEMMEO | why: Home Assistant "worth going outside" pings (only once the webhook is set up)
+- dep: ~/.secrets/astrolab/astrolab-alerts.json and bridge/sky-alerts.js on OEMMEO | why: Home Assistant "worth going outside" pings (only once the webhook is set up)
