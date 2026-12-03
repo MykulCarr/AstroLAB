@@ -46,6 +46,12 @@ const HIDDEN = new Set([
      itself for the Projects Dashboard, not something a visitor should read. */
   "/STATUS.md",
   "/MAINTENANCE.md",   // same: the dashboard's upkeep list, names secrets and accounts
+  "/COMMANDS.md",      // the dashboard's command list: local paths and admin commands
+  /* Written by the dashboard's sync and kept out of git (.git/info/exclude), so
+     the git-based sweep missed them; both returned 200 until 2026-12-03.
+     REQUESTS.md carries cross-project messages (IPs, Home Assistant setup). */
+  "/REQUESTS.md",
+  "/SUGGESTED.md",
 ]);
 
 /* Whole trees that arrive with the upload and have no business being served.

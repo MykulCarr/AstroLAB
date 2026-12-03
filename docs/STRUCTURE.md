@@ -272,8 +272,9 @@ AstroLAB/
 Root config also includes `.gitattributes` (forces LF on `tools/hooks/*` so the
 hook runs under Git for Windows), `README.md` (what it is + how to run), `CLAUDE.md` (working rules), `STATUS.md`
 (this project's own health/next line, collected by the Projects Dashboard sync) and
-`MAINTENANCE.md` (recurring checks and dependencies, shown on the dashboard's Maintenance tab).
-All five are 404'd on the live site — see below.
+`MAINTENANCE.md` (recurring checks and dependencies, shown on the dashboard's Maintenance tab) and
+`COMMANDS.md` (the commands the dashboard's >_ button lists). The dashboard's sync also drops
+`REQUESTS.md` and `SUGGESTED.md` here (kept out of git). All of them are 404'd on the live site — see below.
 
 > **Not publicly served:** `wrangler pages deploy .` uploads the whole root and
 > Pages serves every static file (dotfiles included), and `_redirects` can't
@@ -282,7 +283,8 @@ All five are 404'd on the live site — see below.
 > Functions run before static serving, so the docs and local-only bridge/tools
 > code stay in the repo but are unreachable on the live site.
 >
-> That trick needs a *directory*. Root-level files (`README.md`, `CLAUDE.md`, `STATUS.md`, `MAINTENANCE.md`,
+> That trick needs a *directory*. Root-level files (`README.md`, `CLAUDE.md`, `STATUS.md`, `MAINTENANCE.md`, `COMMANDS.md`,
+> the sync-written `REQUESTS.md` and `SUGGESTED.md`,
 > the git-ignored `TODO.md` and `YOUR-TURN.md`,
 > `package.json`, `eslint.config.mjs`, `wrangler.toml`, `.gitignore`,
 > `.gitattributes`) are handled by `functions/_middleware.js`, which 404s a
