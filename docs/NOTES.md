@@ -526,3 +526,7 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 **Gotchas:** new entries are appended as text (scratch `append.js`) so existing ones aren't re-serialised. Under Git Bash, `beta-shot.mjs "/missions#id"` needs `MSYS_NO_PATHCONV=1` or it shoots the home page. A link checker's "blocked" (bot 403) is not "dead".
 **Open questions added:** Tianwen-2 sampling, Chang'e 7 new date, Gaganyaan G1 date, VIPER delivery option; BepiColombo narrowed to the 9 Dec separation.
 **Pick up next:** watch the milestone emails (Hera images 25 Nov, Europa Clipper flyby 3 Dec, Roman first images 7 Dec, Bepi separation 9 Dec, Solar Orbiter Venus flyby 24 Dec) and update each page from the operator. Then the Observatory / media / Telescope session with Mike.
+
+## 2026-12-03 — Sky-tonight digest back on the ai-engine (#la4at / #wimwm)
+- Mike remade the Tailscale OAuth client (Your-turn #ojgsw). The 2026-12-03 04:47 dispatch run joined the tailnet and the engine answered; `node tools/digest-fresh.mjs 2` now reports `source: ai` and exits 0. The 2026-12-02 scheduled run was still refused ("invalid key"), which is what the dashboard saw.
+- No code change needed. To-do #1zuev (same failure, "find out why") is answered by this too.
