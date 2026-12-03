@@ -538,3 +538,6 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - `bridge/sky-alerts.js` and `tools/beta-shot.mjs` read the new path first, old path as a fallback for one
   release (TODO to drop it). Tested: sky-alerts `--dry-run` configured, beta-shot got past Access.
 - Your-turn: copy the three into LastPass.
+
+## 2026-12-03 — secrets fallback dropped
+- `bridge/sky-alerts.js` and `tools/beta-shot.mjs` now read only `~/.secrets/astrolab/`; the old home-folder fallback paths and the CLAUDE.md note about them are gone (OEMMEO had already moved, old files absent).

@@ -35,10 +35,7 @@ const path = require("path");
 const sat = require("./vendor/satellite-js-5.0.0/satellite.min.js");
 
 const HOME = os.homedir();
-// Moved to ~/.secrets/astrolab/ on 2026-12-03; the old home-folder path is read
-// as a fallback for one release so a machine not yet moved keeps working.
-const CONFIG_FILE = [path.join(HOME, ".secrets", "astrolab", "astrolab-alerts.json"), path.join(HOME, "astrolab-alerts.json")]
-  .find((f) => fs.existsSync(f)) || path.join(HOME, ".secrets", "astrolab", "astrolab-alerts.json");
+const CONFIG_FILE = path.join(HOME, ".secrets", "astrolab", "astrolab-alerts.json");
 const STATE_FILE = path.join(HOME, "astrolab-alerts-state.json");
 const LOG_FILE = path.join(HOME, "astrolab-alerts.log");
 const DRY = process.argv.includes("--dry-run");

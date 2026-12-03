@@ -155,9 +155,8 @@ does not gate what the page fetches. The full list is in the header comment of
   secret files live in `~/.secrets/astrolab/` (moved there 2026-12-03):
   `beta-access.json` (Access service token, read by `tools/beta-shot.mjs`),
   `beta-admin-token` (beta's `ADMIN_TOKEN`, used by hand) and
-  `astrolab-alerts.json` (HA webhook, read by `bridge/sky-alerts.js`). Both
-  scripts still fall back to the old home-folder paths for one release; drop
-  the fallback after that. Logs/state (`~/astrolab-alerts.log`, `-state.json`) stay in home.
+  `astrolab-alerts.json` (HA webhook, read by `bridge/sky-alerts.js`).
+  Logs/state (`~/astrolab-alerts.log`, `-state.json`) stay in home.
 - **`YOUR-TURN.md` (git-ignored)** is the checklist of steps only Mike can do —
   hardware tests, sign-ins, posting, watching for replies. Add a line whenever
   you need him; tick one off only after checking it's really done, not on his
