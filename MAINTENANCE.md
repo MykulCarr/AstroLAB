@@ -12,7 +12,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 
 ## Recurring checks
 
-- check: Site up, beta and private pages gated, deploy copies gated, free-tier usage | every: 1d | auto: Site health workflow every 6 h, emails on a problem and on all-clear | run: node tools/workflow-fresh.mjs health.yml 1
+- check: Site up, beta and private pages gated, deploy copies gated, free-tier usage | every: 1d | auto: Site health workflow every 6 h (GitHub often runs it only once or twice a day, so 2 days of slack), emails on a problem and on all-clear | run: node tools/workflow-fresh.mjs health.yml 2
 - check: Live site answers | every: 1d | auto: the dashboard fetches it | probe: https://astrolaboratory.net/
 - check: Seed caches (launch and sky-calendar snapshots, fireball and meteor archives, What's New feed, instant alerts) refresh | every: 1d | auto: Seed caches workflow every 6 h; Site health flags it failing twice running | run: node tools/workflow-fresh.mjs seed-launches.yml 2
 - check: Sky-tonight digest refreshes from the ai-engine | every: 1d | auto: Sky-tonight digest workflow daily 22:00 UTC (over Tailscale); passes only when the live digest says source ai | run: node tools/digest-fresh.mjs 2
