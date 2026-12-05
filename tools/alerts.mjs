@@ -129,27 +129,28 @@ async function instant() {
       `**${l.name}** is scheduled within ${CFG.launchHoursAhead} hours.\n\n- Status: ${l.statusName}\n- When: ${l.net}\n- Provider: ${l.provider || "—"}\n- Pad: ${l.place || l.site || "—"}\n` +
       `\nAll launches: ${PUBLIC}/launches\n\n_Launch times slip; this alert is re-sent if the time changes._`);
   }
-  if (CFG.dailyNews) sent += await dailyNews();
+  if (CFG.weeklyNews && new Date().getUTCDay() === 6) sent += await weeklyNews();   // Saturdays (UTC)
   console.log(`${sent} alert(s) ${DRY ? "would be " : ""}sent`);
 }
 
-/* Yesterday's headlines (UTC) that touch a page, one email a day. This job runs
-   every 6 h; the dated title means only the first successful run sends it. A page
-   whose `checked` date is older than the news is marked, so the ones to update
-   stand out. If the feeds fail, nothing is remembered and the next run retries. */
-async function dailyNews() {
-  const y = day(Date.now() - 864e5);
+/* The past seven days' headlines (Saturday to Friday, UTC) that touch a page, one
+   email on Saturday. This job runs every 6 h; the dated title means only the first
+   successful Saturday run sends it. A page whose `checked` date is older than its
+   newest headline is marked, so the ones to update stand out. If the feeds fail,
+   nothing is remembered and the next run retries. */
+async function weeklyNews() {
+  const to = day(Date.now() - 864e5), from = day(Date.now() - 7 * 864e5);
   let hits;
-  try { hits = await newsHits(3); } catch (e) { console.log(`news feed unavailable: ${e.message}`); return 0; }
-  const rows = hits.map((h) => ({ ...h, articles: h.articles.filter((a) => a.date === y) })).filter((h) => h.articles.length)
-    .map((h) => ({ ...h, behind: !h.checked || h.checked < y }))
+  try { hits = await newsHits(8); } catch (e) { console.log(`news feed unavailable: ${e.message}`); return 0; }
+  const rows = hits.map((h) => ({ ...h, articles: h.articles.filter((a) => a.date >= from && a.date <= to) })).filter((h) => h.articles.length)
+    .map((h) => ({ ...h, behind: !h.checked || h.checked < h.articles.map((a) => a.date).sort().at(-1) }))
     .sort((a, b) => b.behind - a.behind || b.articles.length - a.articles.length);
   if (!rows.length) return 0;
-  const body = `Headlines from ${y} that touch something on AstroLAB. ⚠ marks a page last checked before this news.\n\n` +
+  const body = `Headlines from ${from} to ${to} that touch something on AstroLAB. ⚠ marks a page last checked before its news.\n\n` +
     rows.map((h) => `- ${h.behind ? "⚠ " : ""}**${h.label}** (${h.page}${h.checked ? `, checked ${h.checked}` : ""})\n` +
-      h.articles.slice(0, 4).map((a) => `  - ${a.site}: ${a.title} — ${a.url}`).join("\n")).join("\n") +
-    `\n\nTo update a page, start a Claude session in AstroLAB and say "do a curation pass on today's news".\nTurn this email off with "dailyNews": false in tools/alerts.config.json.`;
-  return send(`📰 AstroLAB news — ${y}`, body);
+      h.articles.slice(0, 4).map((a) => `  - ${a.date} ${a.site}: ${a.title} — ${a.url}`).join("\n")).join("\n") +
+    `\n\nTo update the ⚠ pages, start a Claude session in AstroLAB and say "do a curation pass on this week's news".\nTurn this email off with "weeklyNews": false in tools/alerts.config.json.`;
+  return send(`📰 AstroLAB news — week to ${to}`, body);
 }
 
 /* ---- weekly ---- */
