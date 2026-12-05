@@ -549,3 +549,8 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Digest check (#tg7yx/#1zuev) passes (source ai); COMMANDS.md (#ckfpy) already existed — ticked.
 - Pick up next: Roman first images (7 Dec) and BepiColombo separation (9 Dec) when the emails arrive; #8y8fb (rare-objects section) needs Mike's OK on the structure.
 - #8y8fb, Mike chose the "Deep Sky hub": Supernovae left the top nav; its Deep Sky card says "full page" and the pop-up leads with a link (`page` field in deepsky.json); on /supernovae the nav lights Deep Sky (`parent` in NAV) and a "← Deep Sky" link sits above the title. Next: build full pages for other rare objects one at a time (magnetars / FRBs / GRBs / black holes) — ask Mike which first.
+
+## 2026-12-05 (later) — News watch + Black holes page
+- Mike wants to keep up with discoveries (e.g. Gaia's black holes). `news-vs-pages.mjs` now also watches Deep Sky subjects (each topic's `news` words) and reads ESO, NOIRLab, NASA Science, ESA/Hubble, ESA/Webb and ALMA press feeds. New daily "📰 AstroLAB news — <yesterday>" email (instant job, `dailyNews` in alerts.config.json), ⚠ on pages checked before the news. First catch: Euclid's z = 8.13 quasar → Quasars topic + Euclid detail view.
+- Rare-object full pages, Mike's order = alphabetical: Black holes done (/blackholes, 15 black holes, 20 studies with Crossref-checked DOIs, facts checked against each link; fixes: Cyg X-1 7,300 ly, Gaia BH1 9.6 Suns, 3C 273 mag 12.9, two wrong ESA/Hubble links). `supernovae.js/css` became shared `deep-page.js/css` (`<main data-src>`).
+- Next: Fast radio bursts, then Gamma-ray bursts, then Magnetars — same recipe (docs/ENGINEERING-SUMMARY.md, Deep Sky full pages row).

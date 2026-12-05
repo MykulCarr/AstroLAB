@@ -238,6 +238,16 @@
       "every": "on each curation pass",
       "live": "curated",
       "reviewed": "2026-11-30"
+    },
+    {
+      "name": "Black holes",
+      "href": "/blackholes",
+      "source": "Published papers (by DOI) and reference pages per black hole",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "how": "Every study's DOI and title checked against Crossref; each black hole's facts checked against the linked page.",
+      "every": "on each curation pass",
+      "live": "curated",
+      "reviewed": "2026-12-05"
     }
   ]
 }

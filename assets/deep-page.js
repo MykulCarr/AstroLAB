@@ -1,4 +1,6 @@
-/* Supernovae — renders data/supernovae.json (curated, sourced). Same-origin only. */
+/* Deep Sky full pages (/supernovae, /blackholes, …) — one renderer for all of them.
+   Each page's <main data-src="/data/<topic>.json"> names its curated, sourced data
+   (types, famous events, landmark studies, links to follow). Same-origin only. */
 (() => {
   "use strict";
 
@@ -12,10 +14,11 @@
     `<button type="button" class="imp-chip ${v === cur ? "active" : ""}" data-${attr}="${esc(v)}">${esc(label)}</button>`).join("");
 
   function types() {
+    const [a, b] = d.typeLabels || ["How", "Leaves"];   // Supernovae: How/Leaves; Black holes: Forms/Mass
     $("#snTypes").innerHTML = d.types.map((t) => `
       <article class="sn-card">
         <h3>${t.ico} ${esc(t.name)}</h3>
-        <p><b>How:</b> ${esc(t.how)}</p><p><b>Leaves:</b> ${esc(t.leaves)}</p><p>${esc(t.why)}</p>
+        <p><b>${esc(a)}:</b> ${esc(t.how)}</p><p><b>${esc(b)}:</b> ${esc(t.leaves)}</p><p>${esc(t.why)}</p>
       </article>`).join("");
   }
 
@@ -48,7 +51,7 @@
     topic = b.dataset.t; studies();
   });
 
-  fetch("/data/supernovae.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch($("main").dataset.src).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {
       d = data;
       types(); events(); studies();

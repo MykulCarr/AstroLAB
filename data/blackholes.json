@@ -1,0 +1,392 @@
+{
+  "_note": "Curated, sourced content for /blackholes (rendered by assets/deep-page.js). Every study carries its DOI (checked against Crossref); every black hole links to a reference page. Don't state a number here that the linked source doesn't support.",
+  "updated": "2026-12-05",
+  "typeLabels": [
+    "Forms",
+    "Mass"
+  ],
+  "types": [
+    {
+      "ico": "⚫",
+      "name": "Stellar-mass",
+      "how": "The core of a very massive star collapses at the end of its life, usually in a supernova, or two neutron stars merge.",
+      "leaves": "From about 3 to a few tens of Suns. The heaviest known in the Milky Way, Gaia BH15, is about 37.",
+      "why": "The most common kind. We find them by the X-rays of gas they swallow, by the wobble of a companion star, or by the gravitational waves when two merge."
+    },
+    {
+      "ico": "🌑",
+      "name": "Intermediate-mass",
+      "how": "Not yet known. Perhaps repeated mergers in crowded star clusters, or the direct collapse of huge gas clouds.",
+      "leaves": "From about 100 to a few hundred thousand Suns.",
+      "why": "The missing link between the other two. GW190521 caught one forming (about 142 Suns), and fast-moving stars in Omega Centauri point to one of at least 8,200 Suns."
+    },
+    {
+      "ico": "🌌",
+      "name": "Supermassive",
+      "how": "They grew from smaller ‘seeds’ in the early universe by swallowing gas and merging. How they got so big so fast is still open.",
+      "leaves": "Millions to billions of Suns: about 4 million for our own Sagittarius A*, about 6.5 billion for M87*.",
+      "why": "One sits at the centre of nearly every big galaxy. When gas falls in, they shine as quasars, the brightest steady lights in the universe."
+    }
+  ],
+  "events": [
+    {
+      "name": "TON 618",
+      "when": "known since the 1950s",
+      "year": 1957,
+      "where": "Canes Venatici · distant quasar",
+      "scope": "other",
+      "type": "Supermassive · quasar",
+      "url": "https://science.nasa.gov/universe/black-holes/",
+      "desc": "Among the most massive black holes known: NASA gives about 66 billion Suns."
+    },
+    {
+      "name": "3C 273",
+      "when": "1963",
+      "year": 1963,
+      "where": "Virgo · about 2.4 billion light-years",
+      "scope": "other",
+      "type": "Supermassive · quasar",
+      "url": "https://en.wikipedia.org/wiki/3C_273",
+      "desc": "The first quasar identified. At about magnitude 12.9 it is the brightest quasar in our sky — within reach of a good backyard telescope, 2.4 billion light-years away."
+    },
+    {
+      "name": "Cygnus X-1",
+      "when": "identified 1971–72",
+      "year": 1972,
+      "where": "Cygnus · about 7,300 light-years",
+      "scope": "milky",
+      "type": "Stellar · feeding",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+      "desc": "A bright X-ray source orbiting the blue supergiant HD 226868 — the first object widely accepted as a black hole. A 2021 study weighed it at about 21 Suns. The system shines at about magnitude 9, within reach of binoculars."
+    },
+    {
+      "name": "V404 Cygni",
+      "when": "outbursts 1938, 1989, 2015",
+      "year": 1989,
+      "where": "Cygnus · about 7,800 light-years",
+      "scope": "milky",
+      "type": "Stellar · feeding",
+      "url": "https://en.wikipedia.org/wiki/V404_Cygni",
+      "desc": "A black hole of about 9 Suns pulling gas from a companion star. In June 2015 it flared up so brightly in X-rays that it was briefly one of the brightest sources in the sky."
+    },
+    {
+      "name": "Sagittarius A*",
+      "when": "stars tracked since the 1990s",
+      "year": 2002,
+      "where": "Centre of the Milky Way · about 27,000 light-years",
+      "scope": "milky",
+      "type": "Supermassive",
+      "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "desc": "Our galaxy's own giant, about 4 million Suns. Decades of tracking stars around it won the 2020 Nobel Prize in Physics, and in 2022 the Event Horizon Telescope released its picture."
+    },
+    {
+      "name": "GW150914",
+      "when": "14 September 2015",
+      "year": 2015,
+      "where": "The merger happened 1.3 billion years ago",
+      "scope": "other",
+      "type": "Merger",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+      "desc": "The first gravitational waves ever detected: two black holes of about 29 and 36 Suns merging, turning about 3 Suns' worth of mass into a ripple in space-time."
+    },
+    {
+      "name": "M87*",
+      "when": "pictured April 2019",
+      "year": 2019,
+      "where": "Galaxy M87 in Virgo · about 55 million light-years",
+      "scope": "other",
+      "type": "Supermassive",
+      "url": "https://www.eso.org/public/news/eso1907/",
+      "desc": "The first black hole ever pictured: a dark shadow inside a glowing ring, about 6.5 billion Suns, by the Event Horizon Telescope's Earth-sized network of radio dishes."
+    },
+    {
+      "name": "GW190521",
+      "when": "21 May 2019",
+      "year": 2019,
+      "where": "About 5 gigaparsecs away",
+      "scope": "other",
+      "type": "Merger · intermediate-mass",
+      "url": "https://www.ligo.caltech.edu/news/ligo20200902",
+      "desc": "Black holes of about 85 and 66 Suns merged into one of about 142 — the first black hole seen forming in the intermediate-mass range."
+    },
+    {
+      "name": "Gaia BH1",
+      "when": "2022",
+      "year": 2022,
+      "where": "Ophiuchus · about 1,560 light-years",
+      "scope": "milky",
+      "type": "Stellar · dormant",
+      "url": "https://en.wikipedia.org/wiki/Gaia_BH1",
+      "desc": "A ‘sleeping’ black hole of about 9.6 Suns, given away only by the wobble of the Sun-like star that orbits it. Until Gaia DR4 it was the closest known black hole."
+    },
+    {
+      "name": "UHZ1",
+      "when": "2023",
+      "year": 2023,
+      "where": "Seen about 470 million years after the Big Bang",
+      "scope": "other",
+      "type": "Supermassive · early",
+      "url": "https://chandra.harvard.edu/photo/2023/uhz1/",
+      "desc": "Spotted by Chandra's X-rays in a galaxy found by Webb, it was already about as heavy as its whole galaxy — evidence that some giant black holes started life as heavy ‘seeds’."
+    },
+    {
+      "name": "Gaia BH3",
+      "when": "April 2024",
+      "year": 2024,
+      "where": "Aquila · about 1,926 light-years",
+      "scope": "milky",
+      "type": "Stellar · dormant",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Sleeping_giant_surprises_Gaia_scientists",
+      "desc": "Found while checking data for Gaia's fourth release: about 33 Suns, the heaviest stellar black hole then known in the Milky Way. Gaia DR4 refines it to about 31."
+    },
+    {
+      "name": "Omega Centauri's middleweight",
+      "when": "2024",
+      "year": 2024,
+      "where": "Omega Centauri cluster · about 17,000 light-years",
+      "scope": "milky",
+      "type": "Intermediate-mass",
+      "url": "https://doi.org/10.1038/s41586-024-07511-z",
+      "desc": "Seven stars racing through the core of this giant star cluster faster than it could hold on its own: only a black hole of at least 8,200 Suns explains them. A strong case for the ‘missing link’ size, though earlier claims here were disputed."
+    },
+    {
+      "name": "Gaia BH15",
+      "when": "December 2026",
+      "year": 2026,
+      "where": "Sagittarius · about 9,000 light-years",
+      "scope": "milky",
+      "type": "Stellar · dormant",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "desc": "From Gaia DR4: about 37 Suns, now the heaviest known black hole of stellar origin in the Milky Way. A red giant circles it every 7.2 years."
+    },
+    {
+      "name": "Gaia BH21",
+      "when": "December 2026",
+      "year": 2026,
+      "where": "about 650 light-years",
+      "scope": "milky",
+      "type": "Stellar · dormant",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "desc": "The closest black hole known. Its companion is a white dwarf, the first time that pairing has been unambiguously confirmed."
+    },
+    {
+      "name": "J1504+6252 (Dún Aonghasa)",
+      "when": "November 2026",
+      "year": 2026,
+      "where": "Seen 630 million years after the Big Bang",
+      "scope": "other",
+      "type": "Supermassive · quasar",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
+      "desc": "Euclid's record: the first quasar known beyond redshift 8 (8.13), powered by a black hole of about 360 million Suns that Webb weighed."
+    }
+  ],
+  "studies": [
+    {
+      "year": 1939,
+      "who": "Oppenheimer & Snyder",
+      "title": "On Continued Gravitational Contraction",
+      "journal": "Physical Review",
+      "topic": "Theory",
+      "doi": "10.1103/PhysRev.56.455",
+      "why": "Showed that a heavy enough star, once its fuel runs out, collapses without limit and cuts itself off from the outside — the first modern picture of a black hole forming."
+    },
+    {
+      "year": 1963,
+      "who": "Kerr",
+      "title": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics",
+      "journal": "Physical Review Letters",
+      "topic": "Theory",
+      "doi": "10.1103/PhysRevLett.11.237",
+      "why": "The exact solution of Einstein's equations for a spinning black hole — the kind nature actually makes."
+    },
+    {
+      "year": 1963,
+      "who": "Schmidt",
+      "title": "3C 273: A Star-Like Object with Large Red-Shift",
+      "journal": "Nature",
+      "topic": "Supermassive",
+      "doi": "10.1038/1971040a0",
+      "why": "Recognised the first quasar, far beyond our galaxy. Explaining that much light from so small a place eventually pointed to giant black holes."
+    },
+    {
+      "year": 1965,
+      "who": "Penrose",
+      "title": "Gravitational Collapse and Space-Time Singularities",
+      "journal": "Physical Review Letters",
+      "topic": "Theory",
+      "doi": "10.1103/PhysRevLett.14.57",
+      "why": "Proved that black holes are a robust prediction of general relativity, not a quirk of perfect symmetry. Half of the 2020 Nobel Prize in Physics."
+    },
+    {
+      "year": 1969,
+      "who": "Lynden-Bell",
+      "title": "Galactic Nuclei as Collapsed Old Quasars",
+      "journal": "Nature",
+      "topic": "Supermassive",
+      "doi": "10.1038/223690a0",
+      "why": "Proposed that quasars are powered by gas falling onto huge collapsed objects, and that dead ones should sit quietly in the centres of nearby galaxies, ours included."
+    },
+    {
+      "year": 1972,
+      "who": "Webster & Murdin",
+      "title": "Cygnus X-1 — a Spectroscopic Binary with a Heavy Companion?",
+      "journal": "Nature",
+      "topic": "Discovery",
+      "doi": "10.1038/235037a0",
+      "why": "Found the bright star HD 226868 swinging around an unseen, heavy partner. With Bolton's paper the same year, the first strong case for a real black hole."
+    },
+    {
+      "year": 1972,
+      "who": "Bolton",
+      "title": "Identification of Cygnus X-1 with HDE 226868",
+      "journal": "Nature",
+      "topic": "Discovery",
+      "doi": "10.1038/235271b0",
+      "why": "Independently tied the X-ray source to the star's orbit and argued the hidden companion was too heavy to be a neutron star."
+    },
+    {
+      "year": 1974,
+      "who": "Hawking",
+      "title": "Black hole explosions?",
+      "journal": "Nature",
+      "topic": "Theory",
+      "doi": "10.1038/248030a0",
+      "why": "Quantum effects make black holes glow faintly and slowly evaporate — ‘Hawking radiation’, still unobserved but central to physics."
+    },
+    {
+      "year": 2002,
+      "who": "Schödel et al.",
+      "title": "A star in a 15.2-year orbit around the supermassive black hole at the centre of the Milky Way",
+      "journal": "Nature",
+      "topic": "Milky Way's centre",
+      "doi": "10.1038/nature01121",
+      "why": "Followed the star S2 through its closest pass to Sagittarius A*, squeezing millions of Suns into a space too small to be anything but a black hole."
+    },
+    {
+      "year": 2008,
+      "who": "Ghez et al.",
+      "title": "Measuring Distance and Properties of the Milky Way's Central Supermassive Black Hole with Stellar Orbits",
+      "journal": "The Astrophysical Journal",
+      "topic": "Milky Way's centre",
+      "doi": "10.1086/592738",
+      "why": "Used a decade of star orbits from Keck to weigh Sagittarius A* and measure our distance to it. With Genzel's team's work, the 2020 Nobel Prize in Physics."
+    },
+    {
+      "year": 2016,
+      "who": "LIGO & Virgo Collaborations",
+      "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+      "journal": "Physical Review Letters",
+      "topic": "Gravitational waves",
+      "doi": "10.1103/PhysRevLett.116.061102",
+      "why": "GW150914: the first gravitational waves detected, and the first proof that pairs of black holes exist and merge. The 2017 Nobel Prize in Physics."
+    },
+    {
+      "year": 2019,
+      "who": "Event Horizon Telescope Collaboration",
+      "title": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole",
+      "journal": "The Astrophysical Journal Letters",
+      "topic": "Imaging",
+      "doi": "10.3847/2041-8213/ab0ec7",
+      "why": "The first picture of a black hole: M87*'s shadow, matching what general relativity predicts."
+    },
+    {
+      "year": 2020,
+      "who": "LIGO & Virgo Collaborations",
+      "title": "GW190521: A Binary Black Hole Merger with a Total Mass of 150 Solar Masses",
+      "journal": "Physical Review Letters",
+      "topic": "Gravitational waves",
+      "doi": "10.1103/PhysRevLett.125.101102",
+      "why": "The heaviest merger seen at the time, leaving a black hole of about 142 Suns — the first clear birth of an intermediate-mass black hole."
+    },
+    {
+      "year": 2021,
+      "who": "Miller-Jones et al.",
+      "title": "Cygnus X-1 contains a 21–solar mass black hole — Implications for massive star winds",
+      "journal": "Science",
+      "topic": "Discovery",
+      "doi": "10.1126/science.abb3363",
+      "why": "A new distance raised Cygnus X-1's mass to about 21 Suns, showing heavy stars lose less mass to winds than thought."
+    },
+    {
+      "year": 2022,
+      "who": "Event Horizon Telescope Collaboration",
+      "title": "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way",
+      "journal": "The Astrophysical Journal Letters",
+      "topic": "Imaging",
+      "doi": "10.3847/2041-8213/ac6674",
+      "why": "The picture of our own galaxy's black hole."
+    },
+    {
+      "year": 2022,
+      "who": "El-Badry et al.",
+      "title": "A Sun-like star orbiting a black hole",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "topic": "Gaia",
+      "doi": "10.1093/mnras/stac3140",
+      "why": "Gaia BH1: the first dormant black hole found from a star's wobble in Gaia data, and the closest then known."
+    },
+    {
+      "year": 2023,
+      "who": "Bogdán et al.",
+      "title": "Evidence for heavy-seed origin of early supermassive black holes from a z ≈ 10 X-ray quasar",
+      "journal": "Nature Astronomy",
+      "topic": "Early universe",
+      "doi": "10.1038/s41550-023-02111-9",
+      "why": "UHZ1, seen by Chandra and Webb in the young universe, was too heavy too early to have grown from a small seed."
+    },
+    {
+      "year": 2024,
+      "who": "Gaia Collaboration (Panuzzo et al.)",
+      "title": "Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry",
+      "journal": "Astronomy & Astrophysics",
+      "topic": "Gaia",
+      "doi": "10.1051/0004-6361/202449763",
+      "why": "Gaia BH3, the heaviest stellar black hole then known in our galaxy, announced early because it was too striking to wait for the data release."
+    },
+    {
+      "year": 2024,
+      "who": "Häberle et al.",
+      "title": "Fast-moving stars around an intermediate-mass black hole in ω Centauri",
+      "journal": "Nature",
+      "topic": "Intermediate-mass",
+      "doi": "10.1038/s41586-024-07511-z",
+      "why": "Hubble images revealed seven stars too fast to stay bound to the cluster without a black hole of at least 8,200 Suns."
+    },
+    {
+      "year": 2026,
+      "who": "Wolf et al. (Euclid)",
+      "title": "Euclid: Discovery of a quasar at z = 8.13 hosting a 360-million solar-mass black hole",
+      "journal": "Astronomy & Astrophysics",
+      "topic": "Early universe",
+      "doi": "10.1051/0004-6361/202662243",
+      "why": "The most distant quasar known, seen 630 million years after the Big Bang."
+    }
+  ],
+  "watch": [
+    {
+      "t": "Gaia DR4: black holes",
+      "u": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "s": "ESA's page for the 23 new dormant black holes and 111 candidates from Gaia's December 2026 release."
+    },
+    {
+      "t": "GraceDB — public gravitational-wave alerts",
+      "u": "https://gracedb.ligo.org/",
+      "s": "Where LIGO, Virgo and KAGRA post candidate mergers within minutes, during observing runs."
+    },
+    {
+      "t": "Event Horizon Telescope",
+      "u": "https://eventhorizontelescope.org/",
+      "s": "News and images from the Earth-sized radio telescope that pictured M87* and Sagittarius A*."
+    },
+    {
+      "t": "NASA Science — Black holes",
+      "u": "https://science.nasa.gov/universe/black-holes/",
+      "s": "NASA's plain-language guide, with the latest mission results."
+    },
+    {
+      "t": "Nobel Prize in Physics 2020",
+      "u": "https://www.nobelprize.org/prizes/physics/2020/summary/",
+      "s": "Penrose for the theory; Genzel and Ghez for the black hole at our galaxy's centre."
+    }
+  ]
+}

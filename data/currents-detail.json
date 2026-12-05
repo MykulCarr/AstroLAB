@@ -179,6 +179,11 @@
         "body": "ESA released the first part of Euclid's first major data release: about 13 months of observations covering some 1,900 square degrees, catalogues of more than 900 million galaxies and about 15,000 candidate gravitational lenses."
       },
       {
+        "date": "November 24, 2026",
+        "heading": "Most distant quasar yet",
+        "body": "Euclid found J1504+6252 (nicknamed Dún Aonghasa), the first quasar known beyond redshift 8, seen 630 million years after the Big Bang. Webb measured its black hole at about 360 million Suns."
+      },
+      {
         "date": "mid-2027",
         "heading": "Full DR1",
         "body": "The higher-level products needed for dark-energy and dark-matter results — weak lensing and galaxy clustering — are due with the complete first data release."
@@ -206,6 +211,10 @@
       {
         "label": "ESA: Euclid lays the foundation for its 3D map",
         "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe"
+      },
+      {
+        "label": "ESA: Euclid breaks own quasar record",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years"
       },
       {
         "label": "ESA Cosmos: DR1 timeline",

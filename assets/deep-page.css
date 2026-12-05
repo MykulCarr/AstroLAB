@@ -1,4 +1,4 @@
-/* Supernovae — type/event cards + the studies timeline. Builds on astro.css + impacts.css. */
+/* Deep Sky full pages — type/event cards + the studies timeline. Builds on astro.css + impacts.css. */
 .sn-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .sn-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
 .sn-card h3 { margin: 0; font-size: 15px; color: #fff; }
