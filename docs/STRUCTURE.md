@@ -37,6 +37,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
                                               └ Supernovae (/supernovae), Black holes (/blackholes), Fast radio bursts (/fast-radio-bursts), Gamma-ray bursts (/gamma-ray-bursts), Magnetars (/magnetars) — no nav link; reached from Deep Sky
                                             Our Place     (/universe)
   Comets       (/comets)
+    └ 12 famous comets: /halley, /swift-tuttle, /ikeya-seki, /shoemaker-levy-9, /hyakutake, /hale-bopp, /mcnaught, /67p, /oumuamua, /neowise, /tsuchinshan-atlas, /3i-atlas — no nav link; reached from Comets › Historical comets
   Impacts      (/impacts)
   Skywatch     (/skywatch)
   Library      (/library)
@@ -97,6 +98,7 @@ Page-specific files:
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [impacts-fireballs.js](assets/impacts-fireballs.js), [event-filters.js](assets/event-filters.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball-archive`, `/api/skyfall-archive` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
 | Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
+| Comet pages (/halley … 12) | [halley.html](halley.html) etc. (one per `comets-history.json` entry with `page:`, `<main data-comet="<des>">`) | comets-history.js (`bodyHtml`, `key`), comets.js (exposes `window.CometsLive`, skips the hub), comet-orbit, comet-map, sun-moon, sky-astro, messier-tonight, provenance, [comet-page.js](assets/comet-page.js) (shared) | comets.css + planets.css + deep-page.css + library.css | `data/comets-history.json`, `/api/comets` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
 | Deep Sky | [deepsky.html](deepsky.html) | [deepsky.js](assets/deepsky.js), [provenance.js](assets/provenance.js) | [deepsky.css](assets/deepsky.css) | `data/deepsky.json` |
 | Supernovae | [supernovae.html](supernovae.html) | [deep-page.js](assets/deep-page.js) (shared) | [deep-page.css](assets/deep-page.css) + impacts.css | `data/supernovae.json` (fetched; `<main data-src>`) |
@@ -185,7 +187,7 @@ AstroLAB/
 │   ├─ open-questions.json    # facts we could not confirm — public on /sources, read by check-curated + digest
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
 │   ├─ comets-notable.json    # notable comets: des, tags, one-line "why" (Comets page)
-│   ├─ comets-history.json    # 56 historical comets: story, facts, sources, unconfirmed, checked
+│   ├─ comets-history.json    # 56 historical comets: story, facts, sources, unconfirmed, checked; `page` = has its own page
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms
 │   └─ (observatory seed data moved to observatory/data.json — gated)

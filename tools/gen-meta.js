@@ -30,6 +30,8 @@ const PAGES = [
   ["impacts.html", "/impacts", "0.8", "daily"],
   ["fireballs.html", "/fireballs", "0.8", "daily"],
   ["comets.html", "/comets", "0.8", "daily"],
+  ...["halley", "swift-tuttle", "ikeya-seki", "shoemaker-levy-9", "hyakutake", "hale-bopp", "mcnaught", "67p", "oumuamua", "neowise", "tsuchinshan-atlas", "3i-atlas"]
+    .map((p) => [`${p}.html`, `/${p}`, "0.6", "weekly"]),
   ["new.html", "/new", "0.7", "daily"],
   ["skywatch.html", "/skywatch", "0.7", "monthly"],
   ["missions.html", "/missions", "0.8", "weekly"],

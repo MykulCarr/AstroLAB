@@ -9,6 +9,9 @@
     { key: "impacts",      href: "/impacts",      label: "Impacts",       ico: "☄️" },
     { key: "fireballs",    href: "/fireballs",    label: "Fireballs",     ico: "🌠" },
     { key: "comets",       href: "/comets",       label: "Comets",        ico: "💫" },
+    // The famous comets' own pages: not in the nav rows, listed so Comets lights up on them.
+    ...["halley", "swift-tuttle", "ikeya-seki", "shoemaker-levy-9", "hyakutake", "hale-bopp", "mcnaught", "67p", "oumuamua", "neowise", "tsuchinshan-atlas", "3i-atlas"]
+      .map((key) => ({ key, href: `/${key}`, label: key, ico: "☄️", parent: "comets" })),
     { key: "skywatch",     href: "/skywatch",     label: "Skywatch",      ico: "👁️" },
     { key: "missions",     href: "/missions",     label: "Missions",      ico: "🗺️" },
     { key: "launches",     href: "/launches",     label: "Launches",      ico: "🚀" },

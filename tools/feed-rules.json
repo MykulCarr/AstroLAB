@@ -10,6 +10,7 @@
   "planetDaysBack": 2,
   "hidden": [],
   "manual": [
+    { "id": "site:comet-pages", "t": "2026-12-06T04:00:00Z", "sig": 2, "title": "New pages: twelve famous comets", "detail": "Halley, Swift-Tuttle, Ikeya-Seki, Shoemaker-Levy 9, Hyakutake, Hale-Bopp, McNaught, Rosetta's 67P, 'Oumuamua, NEOWISE, Tsuchinshan-ATLAS and 3I/ATLAS each get a full page: the story, the facts, what's been found, and where the comet is now.", "href": "/comets#history" },
     { "id": "site:program-pages", "t": "2026-12-06T02:00:00Z", "sig": 2, "title": "New pages: the big observatories", "detail": "Webb, Hubble, Rubin, Gaia, Euclid, Roman, Chandra, LIGO, ALMA, the Event Horizon Telescope, DESI, the Simons Observatory and the Square Kilometre Array each get a full page: their story so far, the numbers that define them, sources and the latest news.", "href": "/currents" },
     { "id": "site:planet-pages", "t": "2026-12-05T23:30:00Z", "sig": 2, "title": "New pages: one for each planet", "detail": "Mercury to Neptune each get a full page: that planet tonight from your place, its events for the next year, NASA facts and highlights, the missions there and the latest news.", "href": "/planets" },
     { "id": "site:magnetars", "t": "2026-12-05T22:00:00Z", "sig": 2, "title": "New page: Magnetars", "detail": "Neutron stars with the strongest magnetic fields known: soft gamma repeaters, the record 2004 giant flare, the magnetar that made a fast radio burst, and fifteen landmark studies.", "href": "/magnetars" },

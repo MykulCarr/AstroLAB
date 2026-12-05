@@ -153,3 +153,14 @@
 .cm-sources ul { margin: 0; padding: 0 14px 10px 30px; font-size: 12.5px; }
 .cm-sources li { margin: 4px 0; }
 @media (max-width: 560px) { .cm-hist-sort { margin-left: 0; } }
+
+/* Cards with their own page are links (comets-history.js) */
+a.cm-hist-card { text-decoration: none; }
+.cm-hist-page { margin-top: auto; padding-top: 6px; font-size: 12px; font-weight: 700; color: var(--warm); }
+
+/* A famous comet's own page (/halley, … — comet-page.js) */
+.ct-page #ctStory p { line-height: 1.6; max-width: 72ch; }
+.ct-now-cols { display: grid; gap: 16px; margin-top: 12px; }
+.ct-map { width: 100%; max-width: 380px; }
+.ct-map svg { cursor: default; }
+@media (min-width: 760px) { .ct-now-cols { grid-template-columns: 1fr 340px; align-items: start; } }

@@ -214,6 +214,9 @@
       changed: (rows) => { rows.forEach((x) => notes.set(x.c, { why: x.why, kind: x.kind, studied: x.studied })); extraForMap = rows.map((x) => ({ c: x.c, o: CometOrbit.observe(x.c, new Date(now)) })); },
     });
   }
+  // A comet's own page (/halley …, comet-page.js) borrows the live card and skips the hub.
+  window.CometsLive = { details, factRows };
+  if (document.querySelector("main[data-comet]")) return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
