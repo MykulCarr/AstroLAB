@@ -29,7 +29,7 @@
 - **No framework, no build.** Each page is a static `.html` that loads one
   page-specific IIFE from `assets/`. The shared top bar/footer/nav is injected at
   runtime by [`assets/astro-shell.js`](../assets/astro-shell.js); the brand theme
-  lives in [`assets/astro.css`](../assets/astro.css). The footer carries the ©
+  lives in [`assets/astro.css`](../assets/astro.css). A NAV entry with `parent` (Supernovae → `deepsky`) is left out of the nav rows and lights up its parent instead; Deep Sky topics with a `page` field link to such pages. The footer carries the ©
   line and **💬 Feedback**. Clicking it loads `assets/feedback.js` + `feedback.css`
   on demand (a `<dialog>`: centred card, bottom sheet ≤ 600 px) — a 4-face rating,
   free text, and a **Contact me back** checkbox that alone reveals the email/name

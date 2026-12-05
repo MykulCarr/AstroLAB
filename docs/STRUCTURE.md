@@ -32,7 +32,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
   Observatory  (/observatory/) 🔒           Missions      (/missions)
   Telescope    (/telescope/)   🔒           Currents      (/currents)
   Fireballs    (/fireballs)                 Deep Sky      (/deepsky)
-                                            Supernovae    (/supernovae)
+                                              └ Supernovae (/supernovae) — no nav link; reached from Deep Sky
                                             Our Place     (/universe)
   Comets       (/comets)
   Impacts      (/impacts)

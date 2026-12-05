@@ -548,3 +548,4 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Currents got a 4th status, `data` ("Releasing data"), because Gaia was showing "Observing" after retiring.
 - Digest check (#tg7yx/#1zuev) passes (source ai); COMMANDS.md (#ckfpy) already existed — ticked.
 - Pick up next: Roman first images (7 Dec) and BepiColombo separation (9 Dec) when the emails arrive; #8y8fb (rare-objects section) needs Mike's OK on the structure.
+- #8y8fb, Mike chose the "Deep Sky hub": Supernovae left the top nav; its Deep Sky card says "full page" and the pop-up leads with a link (`page` field in deepsky.json); on /supernovae the nav lights Deep Sky (`parent` in NAV) and a "← Deep Sky" link sits above the title. Next: build full pages for other rare objects one at a time (magnetars / FRBs / GRBs / black holes) — ask Mike which first.

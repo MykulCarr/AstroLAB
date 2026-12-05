@@ -26,7 +26,7 @@
       <span class="ds-emoji" aria-hidden="true">${esc(t.emoji)}</span>
       <span class="ds-name">${esc(t.name)}</span>
       <span class="ds-head">${esc(t.headline)}</span>
-      <span class="ds-foot">${t.history.length} milestones · ${t.now.length} programs${visible ? ` · <b>${visible} you can see</b>` : ""}</span>
+      <span class="ds-foot">${t.history.length} milestones · ${t.now.length} programs${visible ? ` · <b>${visible} you can see</b>` : ""}${t.page ? ` · <b>full page</b>` : ""}</span>
     </button>`;
   }
 
@@ -41,7 +41,9 @@
       <div class="ds-ex-foot"><small>${esc(e.see)}</small>${e.ra != null && e.dec != null
         ? `<a href="/sky?ra=${e.ra}&amp;dec=${e.dec}&amp;name=${encodeURIComponent(e.name)}">Show on the Sky chart →</a>` : ""}</div></li>`).join("");
     const nums = t.numbers.map((n) => `<div class="ds-num"><span>${esc(n.label)}</span><b>${esc(n.value)}</b></div>`).join("");
+    // A topic with its own page (`page` in deepsky.json) leads with a way there.
     return `<div class="ds-body">
+      ${t.page ? `<p><a class="btn-more ds-page" href="${esc(t.page)}">Open the full ${esc(t.name)} page →</a></p>` : ""}
       <section>${paras(t.whatItIs)}</section>
       ${nums ? `<h3>Key numbers</h3><div class="ds-nums">${nums}</div>` : ""}
       <h3>The story so far</h3><ol class="ds-time">${hist}</ol>

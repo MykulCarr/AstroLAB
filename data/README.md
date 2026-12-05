@@ -136,3 +136,4 @@ auto-link, lives in `ALIASES` in `assets/glossary-link.js`.
 | `sources[]` | `{ title, url }` |
 | `unconfirmed[]` | claims searched for and not confirmed — shown as "Not yet confirmed", never stated as fact |
 | `checked` | provenance, as for missions |
+| `page` | optional: the topic has its own full page (e.g. `/supernovae`); the card says "full page" and the pop-up leads with a link to it. Such a page leaves the top nav, sets `parent: "deepsky"` in `astro-shell.js` NAV so Deep Sky lights up, and carries a "← Deep Sky" link |

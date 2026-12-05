@@ -17,3 +17,5 @@
 @media (max-width: 480px) {
   .sn-studies li { flex-direction: column; gap: 4px; }
 }
+.sn-back { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; color: var(--muted); font-size: 13px; text-decoration: none; }  /* same look as the Library pages' .lib-back */
+.sn-back:hover { color: var(--text); }

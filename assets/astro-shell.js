@@ -14,7 +14,7 @@
     { key: "launches",     href: "/launches",     label: "Launches",      ico: "🚀" },
     { key: "currents",     href: "/currents",     label: "Currents",      ico: "🌊" },
     { key: "deepsky",      href: "/deepsky",      label: "Deep Sky",      ico: "🌀" },
-    { key: "supernovae",   href: "/supernovae",   label: "Supernovae",    ico: "💥" },
+    { key: "supernovae",   href: "/supernovae",   label: "Supernovae",    ico: "💥", parent: "deepsky" },
     { key: "universe",     href: "/universe",     label: "Our Place",     ico: "🌐" },
     { key: "observatory",  href: "/observatory/", label: "Observatory",   ico: "🔭" },
     { key: "sky",          href: "/sky",          label: "The Sky",       ico: "🌌" },
@@ -36,17 +36,19 @@
   const current = seg.toLowerCase().replace(/\.html$/, "");
 
   const byKey = Object.fromEntries(NAV.map(n => [n.key, n]));
+  // A page reached from another (parent) section lights up that section in the nav.
+  const here = byKey[current]?.parent || current;
   const linkHtml = (key) => {
     const n = byKey[key];
     if (!n) return "";
-    const active = (n.key === current) || (current === "" && n.key === "index");
+    const active = (n.key === here) || (here === "" && n.key === "index");
     const soon = n.soon && !active ? ` <span class="soon">soon</span>` : "";
     return `<a href="${n.href}" class="${active ? "active" : ""}" data-key="${n.key}"><span class="ico" aria-hidden="true">${n.ico}</span>${n.label}${soon}</a>`;
   };
   // Two slim rows, like with like. Row 1: the night sky, seen from the ground;
   // row 2: the Sun and spaceflight.
   const ROW1 = ["index", "sky", "planets", "observatory", "telescope", "fireballs", "comets", "impacts", "skywatch", "library"].filter(visible);
-  const ROW2 = ["spaceweather", "launches", "missions", "currents", "deepsky", "supernovae", "universe"];
+  const ROW2 = ["spaceweather", "launches", "missions", "currents", "deepsky", "universe"];
   const navLinks =
     `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
     `<div class="astro-nav-row">${ROW2.map(linkHtml).join("")}</div>`;
