@@ -268,6 +268,16 @@
       "every": "on each curation pass",
       "live": "curated",
       "reviewed": "2026-12-05"
+    },
+    {
+      "name": "Magnetars",
+      "href": "/magnetars",
+      "source": "Published papers (by DOI, checked against their arXiv abstracts) and reference pages per object",
+      "url": "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html",
+      "how": "Every study's DOI and title checked against Crossref; each claim checked against the paper's arXiv abstract or the linked page.",
+      "every": "on each curation pass",
+      "live": "curated",
+      "reviewed": "2026-12-05"
     }
   ]
 }

@@ -40,6 +40,7 @@ const PAGES = [
   ["blackholes.html", "/blackholes", "0.7", "monthly"],
   ["fast-radio-bursts.html", "/fast-radio-bursts", "0.7", "monthly"],
   ["gamma-ray-bursts.html", "/gamma-ray-bursts", "0.7", "monthly"],
+  ["magnetars.html", "/magnetars", "0.7", "monthly"],
   ["universe.html", "/universe", "0.7", "monthly"],
   ["sky.html", "/sky", "0.8", "weekly"],
   ["planets.html", "/planets", "0.8", "daily"],

@@ -32,7 +32,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
   Observatory  (/observatory/) 🔒           Missions      (/missions)
   Telescope    (/telescope/)   🔒           Currents      (/currents)
   Fireballs    (/fireballs)                 Deep Sky      (/deepsky)
-                                              └ Supernovae (/supernovae), Black holes (/blackholes), Fast radio bursts (/fast-radio-bursts), Gamma-ray bursts (/gamma-ray-bursts) — no nav link; reached from Deep Sky
+                                              └ Supernovae (/supernovae), Black holes (/blackholes), Fast radio bursts (/fast-radio-bursts), Gamma-ray bursts (/gamma-ray-bursts), Magnetars (/magnetars) — no nav link; reached from Deep Sky
                                             Our Place     (/universe)
   Comets       (/comets)
   Impacts      (/impacts)
@@ -101,6 +101,7 @@ Page-specific files:
 | Black holes | [blackholes.html](blackholes.html) | [deep-page.js](assets/deep-page.js) (shared) | [deep-page.css](assets/deep-page.css) + impacts.css | `data/blackholes.json` (fetched; `<main data-src>`) |
 | Fast radio bursts | [fast-radio-bursts.html](fast-radio-bursts.html) | [deep-page.js](assets/deep-page.js) (shared) | [deep-page.css](assets/deep-page.css) + impacts.css | `data/frbs.json` (fetched; `<main data-src>`) |
 | Gamma-ray bursts | [gamma-ray-bursts.html](gamma-ray-bursts.html) | [deep-page.js](assets/deep-page.js) (shared) | [deep-page.css](assets/deep-page.css) + impacts.css | `data/grbs.json` (fetched; `<main data-src>`) |
+| Magnetars | [magnetars.html](magnetars.html) | [deep-page.js](assets/deep-page.js) (shared) | [deep-page.css](assets/deep-page.css) + impacts.css | `data/magnetars.json` (fetched; `<main data-src>`) |
 | Our Place in Space | [universe.html](universe.html) | [universe.js](assets/universe.js), [provenance.js](assets/provenance.js) | [universe.css](assets/universe.css) | `data/universe.json` |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
@@ -170,6 +171,7 @@ AstroLAB/
 │   ├─ blackholes.json        # /blackholes: same shape (+ typeLabels), rendered by deep-page.js
 │   ├─ frbs.json              # /fast-radio-bursts: same shape
 │   ├─ grbs.json              # /gamma-ray-bursts: same shape
+│   ├─ magnetars.json         # /magnetars: same shape
 │   ├─ sky-objects.json       # Sky-page info cards for non-Messier targets
 │   ├─ planet-facts.json      # Planets page facts (NASA), flyby mission ids, `checked`
 │   ├─ universe.json          # Our Place in Space stops (facts, links, `checked`)

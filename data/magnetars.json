@@ -1,0 +1,272 @@
+{
+  "_note": "Curated, sourced content for /magnetars (rendered by assets/deep-page.js). Every study carries its DOI (checked against Crossref); claims are checked against each paper's arXiv abstract or the linked page. Don't state a number here that the linked source doesn't support.",
+  "updated": "2026-12-05",
+  "typeLabels": [
+    "Seen as",
+    "Example"
+  ],
+  "types": [
+    {
+      "ico": "💥",
+      "name": "Soft gamma repeaters",
+      "how": "Bursts of X-rays and low-energy gamma rays, each about a tenth of a second, during active spells — and, very rarely, a giant flare.",
+      "leaves": "SGR 1806−20, whose 2004 giant flare was the brightest event from beyond the Solar System ever recorded.",
+      "why": "Their bursts come from a magnetic field so strong it stresses the star until it gives way."
+    },
+    {
+      "ico": "🔆",
+      "name": "Anomalous X-ray pulsars",
+      "how": "A steady X-ray glow far too bright to be powered by the star's slow spin, with no companion star to feed it.",
+      "leaves": "1E 1048.1−5937, which in 2002 was caught giving off bursts like a soft gamma repeater.",
+      "why": "Those bursts showed the two families are one: both are magnetars."
+    },
+    {
+      "ico": "📻",
+      "name": "Radio-loud magnetars",
+      "how": "A few switch on bright radio pulses, sometimes only after an X-ray outburst — and one has made a fast radio burst.",
+      "leaves": "XTE J1810−197, the first magnetar seen as a radio pulsar; SGR 1935+2154, the fast radio burst of April 2020.",
+      "why": "The link between magnetars and the mysterious fast radio bursts from other galaxies."
+    }
+  ],
+  "events": [
+    {
+      "name": "SGR 0526−66 — the 5 March 1979 event",
+      "when": "5 March 1979",
+      "year": 1979,
+      "where": "Supernova remnant N49 · Large Magellanic Cloud",
+      "scope": "other",
+      "type": "Giant flare · the first",
+      "url": "https://en.wikipedia.org/wiki/SGR_0526%E2%88%9266",
+      "desc": "A blast of gamma rays swept past two Soviet probes, NASA's Helios 2, the Pioneer Venus Orbiter and satellites around Earth. Timing it between them pinned it down, and its fading tail pulsed regularly — the first soft gamma repeater."
+    },
+    {
+      "name": "SGR 1900+14",
+      "when": "27 August 1998",
+      "year": 1998,
+      "where": "Aquila · Milky Way",
+      "scope": "milky",
+      "type": "Giant flare",
+      "url": "https://arxiv.org/abs/astro-ph/9811443",
+      "desc": "An even stronger giant flare than 1979's, with a hard spike and a 300-second tail pulsing every 5.16 seconds — probably the star's crust giving way. It showed giant flares are rare but not unique."
+    },
+    {
+      "name": "1E 1048.1−5937",
+      "when": "2002",
+      "year": 2002,
+      "where": "Carina · Milky Way",
+      "scope": "milky",
+      "type": "Anomalous X-ray pulsar",
+      "url": "https://arxiv.org/abs/astro-ph/0209202",
+      "desc": "The first anomalous X-ray pulsar caught giving off bursts like a soft gamma repeater, uniting the two families as magnetars."
+    },
+    {
+      "name": "SGR 1806−20",
+      "when": "27 December 2004",
+      "year": 2004,
+      "where": "Sagittarius · Milky Way",
+      "scope": "milky",
+      "type": "Giant flare · the record",
+      "url": "https://arxiv.org/abs/astro-ph/0503030",
+      "desc": "Released about 2 × 10⁴⁶ erg — briefly brighter than the full Moon for 0.2 seconds, the brightest event from beyond the Solar System ever recorded. A 2025 study found its afterglow carried signs of freshly made heavy elements."
+    },
+    {
+      "name": "XTE J1810−197",
+      "when": "2006",
+      "year": 2006,
+      "where": "Sagittarius · Milky Way",
+      "scope": "milky",
+      "type": "Radio magnetar",
+      "url": "https://arxiv.org/abs/astro-ph/0605429",
+      "desc": "After an X-ray outburst in 2003 it began sending out bright, narrow radio pulses on every turn — the first proof that magnetars can be radio pulsars."
+    },
+    {
+      "name": "SGR 1935+2154",
+      "when": "28 April 2020",
+      "year": 2020,
+      "where": "Vulpecula · Milky Way",
+      "scope": "milky",
+      "type": "Fast radio burst",
+      "url": "https://arxiv.org/abs/2005.10828",
+      "desc": "A millisecond radio burst, caught with an X-ray burst, only 40 times weaker than the faintest fast radio burst from another galaxy — the first FRB traced to a known source."
+    },
+    {
+      "name": "GRB 200415A",
+      "when": "15 April 2020",
+      "year": 2020,
+      "where": "Sculptor galaxy NGC 253 · 3.5 megaparsecs",
+      "scope": "other",
+      "type": "Giant flare in another galaxy",
+      "url": "https://arxiv.org/abs/2101.05104",
+      "desc": "A flash that looked like a short gamma-ray burst, pinned to the centre of a nearby galaxy. Its sharp spike and fading tail matched a magnetar giant flare."
+    },
+    {
+      "name": "GRB 231115A",
+      "when": "15 November 2023",
+      "year": 2023,
+      "where": "Cigar Galaxy M82",
+      "scope": "other",
+      "type": "Giant flare in another galaxy",
+      "url": "https://arxiv.org/abs/2312.14645",
+      "desc": "INTEGRAL and Fermi caught it from M82. Only three giant flares had been seen from magnetars in our neighbourhood in about 50 years; this one, from another galaxy, adds to that tiny sample."
+    }
+  ],
+  "studies": [
+    {
+      "year": 1979,
+      "who": "Mazets et al.",
+      "title": "Observations of a flaring X-ray pulsar in Dorado",
+      "journal": "Nature",
+      "topic": "Discovery",
+      "doi": "10.1038/282587a0",
+      "why": "The Soviet team's account of the 5 March 1979 event and its pulsing tail, from the direction of the Large Magellanic Cloud."
+    },
+    {
+      "year": 1992,
+      "who": "Duncan & Thompson",
+      "title": "Formation of very strongly magnetized neutron stars: Implications for gamma-ray bursts",
+      "journal": "The Astrophysical Journal",
+      "topic": "Theory",
+      "doi": "10.1086/186413",
+      "why": "Proposed that some newborn neutron stars build up enormous magnetic fields, and coined the word ‘magnetar’."
+    },
+    {
+      "year": 1995,
+      "who": "Thompson & Duncan",
+      "title": "The soft gamma repeaters as very strongly magnetized neutron stars — I. Radiative mechanism for outbursts",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "topic": "Theory",
+      "doi": "10.1093/mnras/275.2.255",
+      "why": "Worked out how a magnetar's field could power the bursts of soft gamma repeaters."
+    },
+    {
+      "year": 1998,
+      "who": "Kouveliotou et al.",
+      "title": "An X-ray pulsar with a superstrong magnetic field in the soft γ-ray repeater SGR 1806−20",
+      "journal": "Nature",
+      "topic": "Confirmation",
+      "doi": "10.1038/30410",
+      "why": "Measured the star's spin slowing down — the sign of a superstrong magnetic field, as the magnetar idea predicted."
+    },
+    {
+      "year": 1999,
+      "who": "Hurley et al.",
+      "title": "A giant periodic flare from the soft γ-ray repeater SGR 1900+14",
+      "journal": "Nature",
+      "topic": "Giant flares",
+      "doi": "10.1038/16199",
+      "why": "A second giant flare, from a different magnetar, showed 1979 was not a one-off: such flares are rare but can happen at any time."
+    },
+    {
+      "year": 2002,
+      "who": "Gavriil, Kaspi & Woods",
+      "title": "Magnetar-like X-ray bursts from an anomalous X-ray pulsar",
+      "journal": "Nature",
+      "topic": "Confirmation",
+      "doi": "10.1038/nature01011",
+      "why": "Bursts from an anomalous X-ray pulsar tied that class to the soft gamma repeaters: both are magnetars."
+    },
+    {
+      "year": 2005,
+      "who": "Palmer et al.",
+      "title": "A giant γ-ray flare from the magnetar SGR 1806–20",
+      "journal": "Nature",
+      "topic": "Giant flares",
+      "doi": "10.1038/nature03525",
+      "why": "The record December 2004 flare: about 2 × 10⁴⁶ erg, a once-in-a-century event. Seen from another galaxy, it would have looked like a short gamma-ray burst."
+    },
+    {
+      "year": 2006,
+      "who": "Camilo et al.",
+      "title": "Transient pulsed radio emission from a magnetar",
+      "journal": "Nature",
+      "topic": "Radio",
+      "doi": "10.1038/nature04986",
+      "why": "XTE J1810−197's radio pulses established that magnetars can be radio pulsars."
+    },
+    {
+      "year": 2014,
+      "who": "Olausen & Kaspi",
+      "title": "The McGill Magnetar Catalog",
+      "journal": "The Astrophysical Journal Supplement Series",
+      "topic": "Surveys",
+      "doi": "10.1088/0067-0049/212/1/6",
+      "why": "The standard list of known magnetars — 26 at the time — and evidence that they are born from the most massive stars."
+    },
+    {
+      "year": 2017,
+      "who": "Kaspi & Beloborodov",
+      "title": "Magnetars",
+      "journal": "Annual Review of Astronomy and Astrophysics",
+      "topic": "Surveys",
+      "doi": "10.1146/annurev-astro-081915-023329",
+      "why": "The standard review of what magnetars are and how they behave."
+    },
+    {
+      "year": 2020,
+      "who": "CHIME/FRB Collaboration",
+      "title": "A bright millisecond-duration radio burst from a Galactic magnetar",
+      "journal": "Nature",
+      "topic": "Radio",
+      "doi": "10.1038/s41586-020-2863-y",
+      "why": "CHIME's view of the April 2020 fast radio burst from SGR 1935+2154."
+    },
+    {
+      "year": 2020,
+      "who": "Bochenek et al.",
+      "title": "A fast radio burst associated with a Galactic magnetar",
+      "journal": "Nature",
+      "topic": "Radio",
+      "doi": "10.1038/s41586-020-2872-x",
+      "why": "STARE2 measured it: bright enough that magnetars like it can make fast radio bursts seen from other galaxies."
+    },
+    {
+      "year": 2021,
+      "who": "Svinkin et al.",
+      "title": "A bright γ-ray flare interpreted as a giant magnetar flare in NGC 253",
+      "journal": "Nature",
+      "topic": "Giant flares",
+      "doi": "10.1038/s41586-020-03076-9",
+      "why": "GRB 200415A, pinned to the Sculptor galaxy, matched a magnetar giant flare."
+    },
+    {
+      "year": 2024,
+      "who": "Mereghetti et al.",
+      "title": "A magnetar giant flare in the nearby starburst galaxy M82",
+      "journal": "Nature",
+      "topic": "Giant flares",
+      "doi": "10.1038/s41586-024-07285-4",
+      "why": "GRB 231115A from M82: a giant flare from another galaxy, helping pin down how often they happen."
+    },
+    {
+      "year": 2025,
+      "who": "Patel et al.",
+      "title": "Direct evidence for r-process nucleosynthesis in delayed MeV emission from the SGR 1806–20 magnetar giant flare",
+      "journal": "The Astrophysical Journal Letters",
+      "topic": "Giant flares",
+      "doi": "10.3847/2041-8213/adc9b0",
+      "why": "A gamma-ray glow peaking about 10 minutes after the 2004 flare matches freshly forged heavy elements — magnetar flares make them too."
+    }
+  ],
+  "watch": [
+    {
+      "t": "McGill Online Magnetar Catalog",
+      "u": "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html",
+      "s": "The standard list of known magnetars and their properties."
+    },
+    {
+      "t": "GCN — General Coordinates Network",
+      "u": "https://gcn.nasa.gov/",
+      "s": "Where new magnetar outbursts and giant-flare candidates are announced within minutes."
+    },
+    {
+      "t": "Fermi — gamma-ray bursts",
+      "u": "https://fermi.gsfc.nasa.gov/ssc/observations/types/grbs/",
+      "s": "Fermi's burst monitor catches magnetar bursts and giant flares, including GRB 231115A."
+    },
+    {
+      "t": "CHIME/FRB",
+      "u": "https://www.chime-frb.ca/",
+      "s": "Watches for fast radio bursts, including repeats from magnetars like SGR 1935+2154."
+    }
+  ]
+}

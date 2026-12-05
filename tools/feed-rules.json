@@ -10,6 +10,7 @@
   "planetDaysBack": 2,
   "hidden": [],
   "manual": [
+    { "id": "site:magnetars", "t": "2026-12-05T22:00:00Z", "sig": 2, "title": "New page: Magnetars", "detail": "Neutron stars with the strongest magnetic fields known: soft gamma repeaters, the record 2004 giant flare, the magnetar that made a fast radio burst, and fifteen landmark studies.", "href": "/magnetars" },
     { "id": "site:gamma-ray-bursts", "t": "2026-12-05T20:00:00Z", "sig": 2, "title": "New page: Gamma-ray bursts", "detail": "The most powerful explosions known: long and short bursts, the naked-eye burst, the BOAT, and sixteen landmark studies.", "href": "/gamma-ray-bursts" },
     { "id": "site:fast-radio-bursts", "t": "2026-12-05T18:00:00Z", "sig": 2, "title": "New page: Fast radio bursts", "detail": "Millisecond radio flashes from across the universe: the repeaters, the one-offs, the magnetar in our own galaxy that made one, and fifteen landmark studies.", "href": "/fast-radio-bursts" },
     { "id": "site:blackholes", "t": "2026-12-05T12:00:00Z", "sig": 2, "title": "New page: Black holes", "detail": "The three sizes of black hole, fifteen famous ones from Cygnus X-1 to Gaia's new record-holders, and twenty landmark studies — each linked to the paper.", "href": "/blackholes" },

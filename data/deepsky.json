@@ -455,6 +455,7 @@
   },
   {
    "id": "magnetars",
+   "page": "/magnetars",
    "news": ["magnetar"],
    "name": "Magnetars",
    "emoji": "🧲",
