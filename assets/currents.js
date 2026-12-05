@@ -21,7 +21,7 @@
   const CAT_LABEL = Object.fromEntries(CATS);
 
   // status: "active" (observing now) | "commish" (commissioning) | "building"
-  const STATUS_LABEL = { active: "Observing", commish: "Commissioning", building: "Under construction" };
+  const STATUS_LABEL = { active: "Observing", commish: "Commissioning", building: "Under construction", data: "Releasing data" };  // data: retired, archive still being published
 
   const STUDIES = [
     // ---- Cosmology & Dark Universe ----
@@ -119,8 +119,8 @@
       desc: "An 8.2 m telescope whose Hyper Suprime-Cam and Prime Focus Spectrograph deliver wide, deep surveys of galaxies and dark matter." },
     { name: "Gemini Observatory", host: "NSF NOIRLab international partnership", loc: "Maunakea (HI) & Cerro Pachón (Chile)", cat: "galaxies", status: "active", tags: ["twin 8 m"], url: "https://www.gemini.edu/",
       desc: "Twin 8.1 m telescopes giving full-sky access for flexible, fast-turnaround observing of transients, exoplanets and galaxies." },
-    { name: "Gaia", host: "European Space Agency", loc: "Sun–Earth L2 (data releases ongoing)", cat: "galaxies", status: "active", tags: ["astrometry"], url: "https://www.cosmos.esa.int/web/gaia",
-      desc: "Charted the positions, motions and distances of nearly two billion stars; its successive data releases continue to reshape Milky Way science." },
+    { name: "Gaia", host: "European Space Agency", loc: "Retired to a solar orbit in 2025 (data releases ongoing)", cat: "galaxies", status: "data", tags: ["astrometry"], url: "https://www.cosmos.esa.int/web/gaia",
+      desc: "Charted the positions, motions and distances of nearly two billion stars. Data Release 4 (December 2026) added 23 black holes and ~9,600 exoplanet candidates; DR5 follows no earlier than end-2030." },
     { name: "Extremely Large Telescope (ELT)", host: "European Southern Observatory", loc: "Cerro Armazones, Chile", cat: "galaxies", status: "building", tags: ["39 m", "optical/IR"], url: "https://elt.eso.org/",
       desc: "ESO's 39 m giant under construction — the largest optical/infrared telescope ever built — aimed at imaging exoplanets and the first galaxies." },
     { name: "Giant Magellan Telescope (GMT)", host: "GMTO — Carnegie & U.S. universities", loc: "Las Campanas, Chile", cat: "galaxies", status: "building", tags: ["25 m", "segmented"], url: "https://giantmagellan.org/",
@@ -176,7 +176,7 @@
   function renderStats() {
     const total = STUDIES.length;
     const active = STUDIES.filter((s) => s.status === "active").length;
-    const future = STUDIES.filter((s) => s.status !== "active").length;
+    const future = STUDIES.filter((s) => s.status === "building" || s.status === "commish").length;
     statsHost.innerHTML = [
       [total, "Programs"],
       [active, "Observing now"],
@@ -204,7 +204,7 @@
     return hay.includes(query);
   }
 
-  const STATUS_RANK = { building: 0, commish: 1, active: 2 }; // upcoming first when sorting by status
+  const STATUS_RANK = { building: 0, commish: 1, active: 2, data: 3 }; // upcoming first when sorting by status
 
   function sortList(list) {
     const by = {

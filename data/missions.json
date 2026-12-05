@@ -7554,9 +7554,9 @@
         "body": "Rather than fly straight to Jupiter, the spacecraft uses gravity-assist flybys of Mars in 2025 and Earth in 2026 to build up speed, covering roughly 2.9 billion kilometres (1.8 billion miles) before reaching Jupiter in April 2030."
       },
       {
-        "date": "planned December 3, 2026",
+        "date": "December 3, 2026",
         "heading": "One last look at home",
-        "body": "After a Mars gravity assist in March 2025, Clipper swings past Earth in early December 2026 for the final boost toward Jupiter, arriving in April 2030. The pass doubles as the one chance to calibrate its magnetometer against a well-known magnetic field — Earth's."
+        "body": "At 3:14 p.m. EST on 3 December 2026, Clipper swung past Earth just 3,228 km (2,006 miles) up, taking the last, propellant-saving boost it needs to reach Jupiter in April 2030. NASA reported the spacecraft healthy and on track. Scientists used the pass to calibrate its instruments against a well-known target — Earth — and plan to share what they saw."
       },
       {
         "heading": "Dozens of close passes",
@@ -7619,17 +7619,22 @@
           "date": "2025-03-01",
           "label": "Mars flyby",
           "detail": "gravity assist"
+        },
+        {
+          "date": "2026-12-03",
+          "label": "Earth flyby",
+          "detail": "3,228 km up, final boost"
         }
       ],
       "next": {
-        "when": "3 December 2026",
-        "label": "Earth flyby, then Jupiter in April 2030"
+        "when": "April 2030",
+        "label": "Arrival at Jupiter"
       }
     },
     "checked": {
-      "date": "2026-11-18",
-      "source": "Wikipedia (NASA schedule)",
-      "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
+      "date": "2026-12-05",
+      "source": "NASA Europa Clipper blog",
+      "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/",
       "changed": true
     }
   },
@@ -9371,9 +9376,14 @@
         "body": "After more than a decade of observing, Gaia exhausted the cold gas propellant used for its precise micro-thrusters. Science observations ended in January 2025, and the spacecraft was deliberately decommissioned and moved to a permanent graveyard orbit around the Sun in March 2025, though further data releases from its banked observations are still to come."
       },
       {
-        "date": "planned 2 December 2026",
-        "heading": "Data Release 4",
-        "body": "ESA plans to publish Gaia DR4 on 2 December 2026: the first 5.5 years (66 months) of observations, and the first release to carry every kind of data product the mission was built to deliver."
+        "date": "2 December 2026",
+        "heading": "Data Release 4: a two-billion-star map",
+        "body": "ESA published Gaia DR4, covering 66 months of observations (July 2014 to January 2020): 1.5 trillion measurements of 2.8 billion stars and other objects, more than 400 TB, about 40 times the size of DR3. It adds 23 dormant black holes to the three already known, among them the most massive (about 37 Suns) and the closest (about 650 light-years, paired with a white dwarf); several thousand possible giant exoplanets, hundreds as good as confirmed; more than 400 million variable stars; millions of binary and multiple stars; the first direct 3D map of the Large Magellanic Cloud's disc; and the biggest catalogue of asteroid spectra yet."
+      },
+      {
+        "date": "not before end of 2030",
+        "heading": "Data Release 5",
+        "body": "The final release, DR5, will cover all 10.5 years of Gaia's science observations. ESA says it will come out no earlier than the end of 2030."
       }
     ],
     "firsts": {
@@ -9412,9 +9422,9 @@
         "note": "~1.5 million km from Earth"
       },
       {
-        "label": "Stars catalogued",
-        "value": "1.8+ billion",
-        "note": "as of Data Release 3, 2022"
+        "label": "Objects catalogued",
+        "value": "2.8 billion",
+        "note": "sources in Data Release 4, 2026 (about 2 billion of top quality)"
       },
       {
         "label": "Focal plane",
@@ -9424,6 +9434,11 @@
       {
         "label": "Science operations ended",
         "value": "January 2025"
+      },
+      {
+        "label": "Dormant black holes found",
+        "value": "26",
+        "note": "3 before DR4, 23 in it"
       }
     ],
     "links": [
@@ -9434,9 +9449,9 @@
       }
     ],
     "checked": {
-      "date": "2026-11-30",
-      "source": "ESA Gaia — Data Release 4",
-      "url": "https://www.cosmos.esa.int/web/gaia/data-release-4",
+      "date": "2026-12-05",
+      "source": "ESA: Gaia unveils two-billion-star map",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
       "changed": true
     }
   },

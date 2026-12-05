@@ -541,3 +541,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 
 ## 2026-12-03 — secrets fallback dropped
 - `bridge/sky-alerts.js` and `tools/beta-shot.mjs` now read only `~/.secrets/astrolab/`; the old home-folder fallback paths and the CLAUDE.md note about them are gone (OEMMEO had already moved, old files absent).
+
+## 2026-12-05 — Milestones caught up; Gaia DR4 across the site (#g5kvg, #kk4nc)
+- Europa Clipper: Earth flyby done 3 Dec (3,228 km, NASA blog); next = Jupiter April 2030. Gaia: DR4 out 2 Dec; story, stats, DR5 (not before end-2030). Hera already current. `milestones.mjs` shows none passed.
+- Gaia to-do: new Currents detail view (13 programs now); Deep Sky black holes (BH15 new Milky Way record ~37 Suns, BH21 closest at 650 ly), white dwarfs, and a Gaia blurb under extreme exoplanets (~9,600 candidates). Sources: ESA press release + cosmos.esa.int dr4-black-holes / dr4-exoplanets.
+- Currents got a 4th status, `data` ("Releasing data"), because Gaia was showing "Observing" after retiring.
+- Digest check (#tg7yx/#1zuev) passes (source ai); COMMANDS.md (#ckfpy) already existed — ticked.
+- Pick up next: Roman first images (7 Dec) and BepiColombo separation (9 Dec) when the emails arrive; #8y8fb (rare-objects section) needs Mike's OK on the structure.

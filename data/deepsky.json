@@ -36,7 +36,12 @@
     {
      "date": "Apr 2024",
      "heading": "Gaia BH3, a sleeping giant",
-     "body": "Gaia found a dormant black hole of about 33 solar masses, the most massive stellar black hole known in the Milky Way, about 1,926 light-years away. It was spotted by the wobble of the star orbiting it."
+     "body": "Gaia found a dormant black hole of about 33 solar masses, then the most massive stellar black hole known in the Milky Way, about 1,926 light-years away. It was spotted by the wobble of the star orbiting it."
+    },
+    {
+     "date": "2 Dec 2026",
+     "heading": "Gaia DR4: 23 more sleeping black holes",
+     "body": "Gaia's fourth data release added 23 dormant black holes, bringing its total to 26, plus 111 candidates. Gaia BH15, about 37 solar masses and 9,000 light-years away in Sagittarius, takes BH3's record as the heaviest stellar black hole known in the Milky Way (BH3 is now refined to about 31). Gaia BH21, 650 light-years away, is the closest known black hole, and its companion is a white dwarf: the first time that pairing has been unambiguously confirmed."
     },
     {
      "date": "Sep 2025",
@@ -72,7 +77,7 @@
     },
     {
      "program": "Gaia",
-     "what": "Its Data Release 4, planned for 2 December 2026, is expected to reveal more dormant black holes like Gaia BH3 through the wobble of companion stars.",
+     "what": "Data Release 4 (2 December 2026) found 23 new dormant black holes from the wobble of their companion stars, including the Milky Way's heaviest known stellar black hole (Gaia BH15, about 37 Suns) and the closest known one (Gaia BH21, 650 light-years).",
      "currentsName": "Gaia"
     },
     {
@@ -141,12 +146,12 @@
      "value": "21.2 ± 2.2 Suns (2021)"
     },
     {
-     "label": "Gaia BH3 mass",
-     "value": "32.70 ± 0.82 Suns"
+     "label": "Heaviest stellar black hole in the Milky Way",
+     "value": "Gaia BH15, about 37 Suns (Gaia DR4, 2026)"
     },
     {
-     "label": "Nearest known black hole (NASA)",
-     "value": "Gaia BH1, about 1,500 light-years"
+     "label": "Nearest known black hole",
+     "value": "Gaia BH21, about 650 light-years (Gaia DR4, 2026)"
     },
     {
      "label": "Most massive observed (NASA)",
@@ -207,6 +212,10 @@
      "url": "https://www.mpifr-bonn.mpg.de/pressreleases/2025/6"
     },
     {
+     "title": "ESA Gaia: DR4 black holes",
+     "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+    },
+    {
      "title": "ESA Gaia: Data Release 4",
      "url": "https://www.cosmos.esa.int/web/gaia/data-release-4"
     },
@@ -221,9 +230,9 @@
     "How bright HD 226868, the companion star of Cygnus X-1, appears (its magnitude). SIMBAD could not be queried for it, so 'binoculars' is an estimate."
    ],
    "checked": {
-    "date": "2026-11-20",
-    "source": "NASA Science: Black Holes",
-    "url": "https://science.nasa.gov/universe/black-holes/",
+    "date": "2026-12-05",
+    "source": "ESA Gaia: DR4 black holes",
+    "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
     "changed": true
    }
   },
@@ -671,7 +680,7 @@
    "now": [
     {
      "program": "Gaia",
-     "what": "Data Release 4, planned for 2 December 2026, will add 66 months of measurements for finding and weighing white dwarfs.",
+     "what": "Data Release 4 (2 December 2026) added 66 months of measurements for finding and weighing white dwarfs, and confirmed the first black hole with a white-dwarf companion, Gaia BH21.",
      "currentsName": "Gaia"
     },
     {
@@ -810,9 +819,9 @@
     "The 'P_WD > 0.75' threshold for the Gaia EDR3 count was not visible on the arXiv abstract page, so only 'high-confidence' is stated."
    ],
    "checked": {
-    "date": "2026-11-20",
-    "source": "NASA Science: Types of stars (white dwarfs)",
-    "url": "https://science.nasa.gov/universe/stars/types/",
+    "date": "2026-12-05",
+    "source": "ESA Gaia: DR4 black holes (Gaia BH21)",
+    "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
     "changed": true
    }
   },
@@ -2210,6 +2219,11 @@
      "program": "NASA Exoplanet Science Institute (NExScI)",
      "what": "Runs the NASA Exoplanet Archive, the official count of confirmed exoplanets, which passed 6,000 in 2025.",
      "currentsName": "NASA Exoplanet Science Institute (NExScI)"
+    },
+    {
+     "program": "Gaia",
+     "what": "Data Release 4 (2 December 2026) lists about 9,600 exoplanet candidates, mostly giants found from the wobble they give their star; about 550 are as good as confirmed. Among them is a 'Tatooine' giant circling a binary star (Gaia-14 b) and a new baby planet around the young star PDS 70.",
+     "currentsName": "Gaia"
     }
    ],
    "examples": [
@@ -2288,6 +2302,10 @@
    ],
    "sources": [
     {
+     "title": "ESA Gaia: DR4 exoplanets",
+     "url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"
+    },
+    {
      "title": "NASA/JPL: NASA's tally of planets outside our solar system reaches 6,000",
      "url": "https://www.jpl.nasa.gov/news/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/"
     },
@@ -2347,9 +2365,9 @@
     "How many rogue planets Roman will actually find. Forecasts range from a few hundred to a few thousand, and Roman's science survey start date is not yet published."
    ],
    "checked": {
-    "date": "2026-11-20",
-    "source": "NASA/JPL: NASA's tally of planets outside our solar system reaches 6,000",
-    "url": "https://www.jpl.nasa.gov/news/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/",
+    "date": "2026-12-05",
+    "source": "ESA Gaia: DR4 exoplanets",
+    "url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets",
     "changed": true
    }
   }

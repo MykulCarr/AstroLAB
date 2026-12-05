@@ -817,5 +817,86 @@
         "url": "https://www.skao.int/en/news/693/ska-mid-milestone"
       }
     ]
+  },
+  "Gaia": {
+    "story": [
+      {
+        "date": "December 19, 2013",
+        "heading": "Launch",
+        "body": "Gaia launched on a Soyuz from Kourou and settled near the Sun–Earth L2 point, where it spun slowly and scanned the whole sky over and over, measuring each star's position, distance, motion and colour."
+      },
+      {
+        "date": "2016–2023",
+        "heading": "Four releases that rewrote the Milky Way",
+        "body": "DR1 (2016), DR2 (2018), EDR3 (2020), DR3 (2022) and a focused product release (2023) grew to 1.8 billion stars. They revealed the warp and ripples in our galaxy's disc and the remains of an ancient merger, Gaia-Enceladus."
+      },
+      {
+        "date": "April 2024",
+        "heading": "A sleeping giant",
+        "body": "While checking DR4 data, the team found Gaia BH3, a dormant black hole of about 33 Suns (now refined to about 31) just 1,926 light-years away."
+      },
+      {
+        "date": "January – March 2025",
+        "heading": "Retired",
+        "body": "With its fine-control gas used up, Gaia stopped observing in January 2025 and was moved to a graveyard orbit around the Sun in March. Its banked data keeps the work going."
+      },
+      {
+        "date": "December 2, 2026",
+        "heading": "Data Release 4",
+        "body": "The first half of the mission (66 months, July 2014 – January 2020): 1.5 trillion observations of 2.8 billion stars and other objects, more than 400 TB, about 40 times DR3. It brought 23 new dormant black holes (26 in all), including the Milky Way's heaviest stellar one, Gaia BH15 at about 37 Suns, and the closest known, Gaia BH21 at 650 light-years; about 9,600 exoplanet candidates, ~550 as good as confirmed; more than 400 million variable stars; millions of binaries; the first direct 3D map of the Large Magellanic Cloud's disc; and the biggest catalogue of asteroid spectra yet."
+      },
+      {
+        "date": "not before end of 2030",
+        "heading": "Data Release 5",
+        "body": "The last release will cover all 10.5 years of observations."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Sources in DR4",
+        "value": "2.8 billion",
+        "note": "about 2 billion of top quality"
+      },
+      {
+        "label": "Observations in DR4",
+        "value": "1.5 trillion"
+      },
+      {
+        "label": "Dormant black holes",
+        "value": "26",
+        "note": "3 before DR4, 23 in it"
+      },
+      {
+        "label": "Exoplanet candidates",
+        "value": "~9,600",
+        "note": "~550 as good as confirmed"
+      },
+      {
+        "label": "Variable stars",
+        "value": "400 million+"
+      }
+    ],
+    "links": [
+      {
+        "label": "ESA: Gaia unveils two-billion-star map",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+      },
+      {
+        "label": "ESA Gaia: Data Release 4",
+        "url": "https://www.cosmos.esa.int/web/gaia/data-release-4"
+      },
+      {
+        "label": "ESA Gaia: DR4 black holes",
+        "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+      },
+      {
+        "label": "ESA Gaia: DR4 exoplanets",
+        "url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"
+      },
+      {
+        "label": "ESA: Sleeping giant surprises Gaia scientists",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Sleeping_giant_surprises_Gaia_scientists"
+      }
+    ]
   }
 }
