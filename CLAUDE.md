@@ -131,7 +131,7 @@ does not gate what the page fetches. The full list is in the header comment of
   state an unconfirmed fact as settled — label the page as unconfirmed instead.
 - **Staying current with the news:** start every curation pass with
   `node tools/news-vs-pages.mjs --days 14` (the weekly digest repeats it as "In
-  the news"). It lists headlines naming a Missions/Currents entry; check each
+  the news", and a daily "📰 AstroLAB news" email lists yesterday's). It lists headlines naming a Missions/Currents entry or a Deep Sky subject (each topic's `news` words), from the aggregator, NASA/ESA and the big observatories' press feeds; check each
   against the page and update it from an official source (NASA/ESA/JAXA, the
   operator), not the headline alone. `node tools/milestones.mjs` lists
   scheduled milestones that have passed or are coming up, and the health job

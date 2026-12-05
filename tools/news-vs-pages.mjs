@@ -23,7 +23,7 @@ const NOISY = new Set(["Hope", "Dragon", "Gateway", "Voyager", "Orion", "Luna", 
    Ingenuity" → both; Currents' "(DESI)" → DESI, matched case-sensitively. */
 function watchList() {
   const out = [];
-  const add = (label, page, full) => {
+  const add = (label, page, full, checked) => {
     const parts = full.split(/\s+[&/]\s+|\s*\(|\)\s*/).map((s) => s.trim()).filter(Boolean);
     for (const p of new Set([full.replace(/\s*\(.*?\)/g, "").trim(), ...parts])) {
       if (p.length < 4 && !/^[A-Z0-9-]{3}$/.test(p)) continue;
@@ -33,12 +33,22 @@ function watchList() {
       const exact = /^[A-Z0-9-]+$/.test(p) || /^.[^\s]*[A-Z]/.test(p);
       // Headlines write "Chang'e-7" where we write "Chang'e 7", and curl the apostrophe.
       const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[\\s-]").replace(/['’ʻ]/g, "['’ʻ]");
-      out.push({ label, page, re: new RegExp(`(^|[^\\w-])${esc}(?![\\w-])`, exact ? "" : "i") });
+      out.push({ label, page, checked, re: new RegExp(`(^|[^\\w-])${esc}(?![\\w-])`, exact ? "" : "i") });
     }
   };
-  for (const m of JSON.parse(readFileSync(new URL("data/missions.json", root), "utf8"))) add(m.name, "Missions", m.name);
+  for (const m of JSON.parse(readFileSync(new URL("data/missions.json", root), "utf8"))) add(m.name, "Missions", m.name, m.checked?.date);
   const cur = readFileSync(new URL("assets/currents.js", root), "utf8");
   for (const [, n] of cur.matchAll(/\{\s*name:\s*"([^"]+)"/g)) add(n, "Currents", n);
+  // Deep Sky topics are watched by subject, not name: a discovery ("23 new black
+  // holes") often names no mission we list. Words come from each topic's `news`
+  // list; a short ending is allowed so "black hole" also catches "black holes".
+  for (const t of JSON.parse(readFileSync(new URL("data/deepsky.json", root), "utf8")).topics) {
+    for (const w of t.news || []) {
+      const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[\\s-]");
+      out.push({ label: t.name, page: "Deep Sky", checked: t.checked?.date,
+        re: new RegExp(`(^|[^\\w-])${esc}\\w{0,3}(?![\\w-])`, /^[A-Z]+$/.test(w) ? "" : "i") });
+    }
+  }
   return out;
 }
 
@@ -58,11 +68,20 @@ async function aggregator(since) {
 /* The aggregator does not carry every agency story: BepiColombo's Mercury orbit
    insertion (21 Nov 2026) never reached it. So the agencies' own feeds are read
    too. ESA's holds its latest 15; NASA's pages back 10 at a time. JAXA's site
-   answers 403 to scripts, so it is not here. Only runs in GitHub Actions and
+   answers 403 to scripts, so it is not here. The observatories' press feeds
+   (ESO, NOIRLab, ESA/Hubble, ESA/Webb, ALMA, NASA Science) are where
+   discoveries break, e.g. Gaia's black holes, so they are read too (Chandra,
+   Keck, LIGO and the CfA have no feed a script can read). Only runs in GitHub Actions and
    from a terminal, never in a visitor's browser, so privacy.html is unaffected. */
 const AGENCIES = [
   { site: "ESA", url: "https://www.esa.int/rssfeed/TopNews", pages: 1 },
   { site: "NASA", url: "https://www.nasa.gov/feed/", pages: 8 },
+  { site: "NASA Science", url: "https://science.nasa.gov/feed/", pages: 1 },
+  { site: "ESO", url: "https://www.eso.org/public/news/feed/", pages: 1 },
+  { site: "NOIRLab", url: "https://noirlab.edu/public/news/feed/", pages: 1 },
+  { site: "ESA/Hubble", url: "https://esahubble.org/news/feed/", pages: 1 },
+  { site: "ESA/Webb", url: "https://esawebb.org/news/feed/", pages: 1 },
+  { site: "ALMA", url: "https://www.almaobservatory.org/en/feed/", pages: 1 },
 ];
 const tag = (item, t) => (item.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]?.replace(/^<!\[CDATA\[|\]\]>$/g, "").replace(/<[^>]+>/g, " ").trim() || "";
 
@@ -71,7 +90,7 @@ async function agency({ site, url, pages }, since) {
   for (let p = 1; p <= pages; p++) {
     const r = await fetch(p > 1 ? `${url}?paged=${p}` : url, { headers: { "User-Agent": "AstroLAB-news-check/1.0" }, signal: AbortSignal.timeout(20000) });
     if (!r.ok) break;
-    const items = [...(await r.text()).matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, i]) => ({
+    const items = [...(await r.text()).matchAll(/<item[\s>]([\s\S]*?)<\/item>/g)].map(([, i]) => ({
       title: tag(i, "title"), summary: tag(i, "description"), url: tag(i, "link"), news_site: site,
       published_at: new Date(tag(i, "pubDate")).toISOString(),
     }));
@@ -98,7 +117,7 @@ export async function newsHits(days = 7) {
     for (const w of watch) {
       if (seen.has(w.label) || !w.re.test(text)) continue;
       seen.add(w.label);
-      if (!by.has(w.label)) by.set(w.label, { label: w.label, page: w.page, articles: [] });
+      if (!by.has(w.label)) by.set(w.label, { label: w.label, page: w.page, checked: w.checked, articles: [] });
       by.get(w.label).articles.push({ title: a.title, url: a.url, date: a.published_at.slice(0, 10), site: a.news_site });
     }
   }
