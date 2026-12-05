@@ -560,3 +560,4 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 
 ## 2026-12-05 — news email weekly
 - Mike: keep curation manual, make the news email weekly on Saturdays. `dailyNews` → `weeklyNews` (Saturday UTC, past 7 days, title "week to <Friday>"). The Sunday digest still has its own "In the news" section.
+- Next: curation pass when the first Saturday email lands (⚠ Hera, Artemis III, Starship); Roman 7 Dec, BepiColombo 9 Dec milestones. Option offered: drop the Sunday digest's duplicate "In the news" section.

@@ -4,11 +4,11 @@ Read by the Projects Dashboard's sync. Only the `key: value` lines are parsed;
 prose around them is ignored. Rewrite this at the end of a session — a STATUS
 older than the last commit counts against the project in the ranking.
 
-updated: 2026-11-23
+updated: 2026-12-05
 health: ok
-next: Update mission pages as the milestone emails arrive (Hera images 25 Nov, Roman first images 7 Dec, BepiColombo separation 9 Dec) — then the Observatory / media / Telescope session with Mike
+next: Curation pass on the Saturday news email (⚠ pages: Hera, Artemis III, Starship); Roman first images 7 Dec and BepiColombo separation 9 Dec — then the Observatory / media / Telescope session with Mike
 blocked:
-capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star chart with tap-to-identify and a tonight planner, public sources & freshness page, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts, weekly digest with a news-vs-pages check, 6-hourly site health checks, comet orbits and close approaches (MPC + JPL), a site-wide glossary with hover hints and official links, a Deep Sky explainer (12 fact-checked topics), beta screenshots past Cloudflare Access (tools/beta-shot.mjs), a Planets page (tonight from your place, 60 days of planet events), Our Place in Space scale tour, a 162-mission catalogue with live positions for 23 spacecraft, scheduled-milestone alerts, a weekly dead-link sweep
+capabilities: live space weather, near-Earth object tracking, mission and launch schedules, fireball archive since 1988 and nightly meteor counts, interactive star chart with tap-to-identify and a tonight planner, public sources & freshness page, astrophotography gallery, LAN bridge to a physical telescope mount, owner email alerts, weekly digest with a news-vs-pages check, a Saturday news email (missions + Deep Sky subjects from agency and observatory feeds), 6-hourly site health checks, comet orbits and close approaches (MPC + JPL), a site-wide glossary with hover hints and official links, a Deep Sky explainer (12 fact-checked topics) with full pages for supernovae, black holes, fast radio bursts, gamma-ray bursts and magnetars, beta screenshots past Cloudflare Access (tools/beta-shot.mjs), a Planets page (tonight from your place, 60 days of planet events), Our Place in Space scale tour, a 162-mission catalogue with live positions for 23 spacecraft, scheduled-milestone alerts, a weekly dead-link sweep
 
 Notes on the three judgement lines, so the next session doesn't have to re-derive them:
 
