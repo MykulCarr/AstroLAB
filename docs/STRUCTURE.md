@@ -146,6 +146,7 @@ AstroLAB/
 │   ├─ STRUCTURE.md           # ← this file
 │   ├─ EXECUTIVE-SUMMARY.md   # plain-language overview (source of truth)
 │   ├─ ENGINEERING-SUMMARY.md # architecture & behaviour (source of truth)
+│   ├─ DIRECTION.md           # audience + presentation discussion (open, Mike decides)
 │   ├─ bridge.md              # how to run the local telescope bridge
 │   ├─ TEST-PLAN.md           # real-hardware test checklist (mount + phone capture)
 │   ├─ NOTES.md               # dated session notes (moved here — kept off the public site)
