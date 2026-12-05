@@ -1,11 +1,15 @@
 /* AstroLAB — Planets page: Tonight and Coming up. The planet cards are planets-cards.js.
    Positions are computed here (planet-orbits.js) for the place saved on /sky; nothing
-   about the visitor leaves the page. Coming up reads the site's own sky calendar. */
+   about the visitor leaves the page. Coming up reads the site's own sky calendar.
+   On a planet's own page (<main data-planet="Mars">, planet-page.js) both lists show
+   just that planet, and Coming up looks a year ahead instead of 60 days. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const DUSK = -6, MIN_ALT = 5, STEP = 10 * 6e4, DAY = 864e5;
+  const ONLY = document.querySelector("main").dataset.planet;
+  const AHEAD = ONLY ? 365 : 60;
 
   const loc = (() => { try { return JSON.parse(localStorage.getItem("astrolab_loc") || "null"); } catch { return null; } })();
   const tz = (loc && loc.timezone) || Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -69,7 +73,7 @@
       const find = `/sky?find=${encodeURIComponent(name)}${v ? `&t=${encodeURIComponent(v.best.at.toISOString())}` : ""}`;
       const near = nearStar(p, stars);
       return `<div class="pl-row${loc && w && !v ? " is-down" : ""}">
-        <a class="pl-name" href="#${slug(name)}"><b>${esc(name)}</b><small>mag ${p.mag.toFixed(1)}${phase} · ${p.size.toFixed(p.size < 10 ? 1 : 0)}″ across</small></a>
+        <a class="pl-name" href="/${slug(name)}"><b>${esc(name)}</b><small>mag ${p.mag.toFixed(1)}${phase} · ${p.size.toFixed(p.size < 10 ? 1 : 0)}″ across</small></a>
         <span class="pl-when">${esc(where)}${esc(nowTxt)}${near ? `<small>${esc(near)}</small>` : ""}</span>
         <a class="pl-find" href="${find}" title="Find ${esc(name)} on the Sky chart${v ? " at its best tonight" : ""}" aria-label="Find ${esc(name)} on the Sky chart">🔭</a>
       </div>`;
@@ -105,19 +109,19 @@
   }
 
   async function renderComing() {
-    const now = Date.now(), until = now + 60 * DAY;
+    const now = Date.now(), until = now + AHEAD * DAY;
     const years = [...new Set([new Date(now).getUTCFullYear(), new Date(until).getUTCFullYear()])];
     const all = [];
     for (const y of years) {
       try { const r = await fetch(`/api/ical?year=${y}`); if (r.ok) all.push(...parseIcal(await r.text())); } catch { /* shown below */ }
     }
-    const items = all.filter((e) => PLANET_RE.test(e.title) && !SKIP.test(e.title) && e.at >= now - DAY / 2 && e.at <= until)
+    const items = all.filter((e) => PLANET_RE.test(e.title) && (!ONLY || e.title.includes(ONLY)) && !SKIP.test(e.title) && e.at >= now - DAY / 2 && e.at <= until)
       .sort((a, b) => a.at - b.at);
     $("#plComing").innerHTML = !all.length ? `<div class="tm-state">The sky calendar didn't load — try again later.</div>`
-      : !items.length ? `<div class="tm-state">No notable planet events in the next 60 days.</div>`
+      : !items.length ? `<div class="tm-state">No notable ${ONLY || "planet"} events in the next ${ONLY ? "12 months" : "60 days"}.</div>`
       : items.map((e) => {
         const why = (WHY.find(([re]) => re.test(e.title)) || [null, ""])[1], planet = e.title.match(PLANET_RE)[1];
-        return `<a class="pl-ev" href="#${slug(planet)}"><span class="pl-ev-date">${esc(dayFmt(e.at))}</span>
+        return `<a class="pl-ev" href="/${slug(ONLY || planet)}"><span class="pl-ev-date">${esc(dayFmt(e.at))}</span>
           <span class="pl-ev-what"><b>${esc(e.title)}</b>${why ? `<small>${esc(why)}</small>` : ""}</span></a>`;
       }).join("");
   }
@@ -127,8 +131,8 @@
     try {
       const [names, stars] = await Promise.all([PlanetOrbits.load(),
         fetch("/data/bright-stars.json").then((r) => r.json()).then((d) => d.stars).catch(() => [])]);
-      renderTonight(names, stars);
-      PlanetCards.render(names);
+      renderTonight(ONLY ? [ONLY] : names, stars);
+      if (window.PlanetCards) PlanetCards.render(names);
     } catch {
       $("#plTonight").innerHTML = `<div class="tm-state">Couldn't load the planet orbits — try reloading.</div>`;
     }

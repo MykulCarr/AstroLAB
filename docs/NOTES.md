@@ -564,3 +564,4 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 
 ## 2026-12-05 (late, unattended) — #g5kvg milestone check
 - `node tools/milestones.mjs`: none passed. Hera's 25 Nov images are already on the page; Roman (7 Dec) and BepiColombo separation (9 Dec) are still ahead, so nothing to update yet — health.mjs emails the day after each. The Observatory / media / Telescope part waits on Mike's sit-down (Your-turn #z0yxy).
+- 2026-12-05 (unattended, #p8gz3): Planets broken out into /mercury … /neptune — shared planet-page.js, planets.js filters itself via <main data-planet>, NASA-facts highlights in planet-facts.json (moon counts left out: NASA facts pages lag the moons pages). /planets cards are links; #jupiter forwards. Plan for the rest in docs/PAGES-PLAN.md; steps 2–4 queued in TODO.md, step 5 (per-mission route) needs Mike. Not deployed.

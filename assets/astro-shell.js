@@ -23,6 +23,13 @@
     { key: "observatory",  href: "/observatory/", label: "Observatory",   ico: "🔭" },
     { key: "sky",          href: "/sky",          label: "The Sky",       ico: "🌌" },
     { key: "planets",      href: "/planets",      label: "Planets",       ico: "🪐" },
+    { key: "mercury", href: "/mercury", label: "Mercury", ico: "☿️", parent: "planets" },
+    { key: "venus", href: "/venus", label: "Venus", ico: "♀️", parent: "planets" },
+    { key: "mars", href: "/mars", label: "Mars", ico: "♂️", parent: "planets" },
+    { key: "jupiter", href: "/jupiter", label: "Jupiter", ico: "♃", parent: "planets" },
+    { key: "saturn", href: "/saturn", label: "Saturn", ico: "♄", parent: "planets" },
+    { key: "uranus", href: "/uranus", label: "Uranus", ico: "⛢", parent: "planets" },
+    { key: "neptune", href: "/neptune", label: "Neptune", ico: "♆", parent: "planets" },
     { key: "telescope",    href: "/telescope/",   label: "Telescope",     ico: "🛰️" },
     { key: "library",      href: "/library",      label: "Library",       ico: "📚" },
   ];

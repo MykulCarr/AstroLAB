@@ -104,7 +104,7 @@ async function planets() {
       if (t < from || t > to) continue;
       const planet = s.match(new RegExp(PL, "i"))[1];
       out.push(item(`planet:${uid}`, "planet", /opposition/i.test(s) ? 3 : 2, t, s,
-        (PLANET_WHY.find(([re]) => re.test(s)) || [null, ""])[1], `/planets#${planet.toLowerCase()}`));
+        (PLANET_WHY.find(([re]) => re.test(s)) || [null, ""])[1], `/${planet.toLowerCase()}`));
     }
   }
   return out;

@@ -4,38 +4,85 @@
     "Mercury": {
       "emoji": "☿️", "diameter_km": 4879, "sun_mkm": 57.9, "day_h": 4222.6, "year_d": 88.0, "temp_c": 167, "moons": 0, "rings": false,
       "flybys": [],
+      "highlights": [
+        { "t": "Scorching days, freezing nights", "s": "Daytime highs reach 430 °C; at night the surface drops to −180 °C." },
+        { "t": "The Caloris Basin", "s": "An impact basin 1,550 km across." },
+        { "t": "A day longer than its year", "s": "From one sunrise to the next takes 176 Earth days, while a year is just 88." },
+        { "t": "No seasons", "s": "Its axis is tilted only about 2°, so the Sun's height in the sky never changes through the year." }
+      ],
+      "highlightsChecked": { "date": "2026-12-05", "source": "NASA Mercury facts", "url": "https://science.nasa.gov/mercury/facts/" },
       "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
     },
     "Venus": {
       "emoji": "♀️", "diameter_km": 12104, "sun_mkm": 108.2, "day_h": 2802.0, "year_d": 224.7, "temp_c": 464, "moons": 0, "rings": false,
       "note": "Spins backwards, so the Sun rises in the west.",
       "flybys": ["messenger", "bepicolombo", "galileo"],
+      "highlights": [
+        { "t": "Hottest planet", "s": "The surface sits at about 467 °C — hotter than Mercury, though nearly twice as far from the Sun." },
+        { "t": "Crushing air", "s": "Pressure at the surface is about 93 times sea level on Earth." },
+        { "t": "Day longer than year", "s": "Venus turns once every 243 Earth days but goes round the Sun in 225." },
+        { "t": "A quasi-moon", "s": "The small asteroid Zoozve, 200–500 m across, travels alongside Venus. It was found by Brian Skiff in 2002." }
+      ],
+      "highlightsChecked": { "date": "2026-12-05", "source": "NASA Venus facts", "url": "https://science.nasa.gov/venus/facts/" },
       "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
     },
     "Mars": {
       "emoji": "♂️", "diameter_km": 6792, "sun_mkm": 228.0, "day_h": 24.7, "year_d": 687.0, "temp_c": -65, "moons": 2, "rings": false,
       "flybys": [],
+      "highlights": [
+        { "t": "Olympus Mons", "s": "The largest volcano in the solar system: more than 40 km tall from base to summit, with a base as big as Arizona." },
+        { "t": "Valles Marineris", "s": "The largest canyon in the solar system, about 3,870 km long." },
+        { "t": "A doomed moon", "s": "Phobos is slowly spiralling inward and will crash into Mars or break apart in about 50 million years." },
+        { "t": "A longer year", "s": "A Mars year is 687 Earth days — 669.6 Martian days, or sols." }
+      ],
+      "highlightsChecked": { "date": "2026-12-05", "source": "NASA Mars facts", "url": "https://science.nasa.gov/mars/facts/" },
       "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
     },
     "Jupiter": {
       "emoji": "♃", "diameter_km": 142984, "sun_mkm": 778.5, "day_h": 9.9, "year_d": 4331, "temp_c": -110, "moons": 115, "rings": true,
       "flybys": ["pioneer-11", "voyager-1", "voyager-2", "new-horizons"],
+      "highlights": [
+        { "t": "The Great Red Spot", "s": "A storm twice as wide as Earth, watched for more than 300 years." },
+        { "t": "Ganymede", "s": "The largest moon in the solar system — bigger than the planet Mercury." },
+        { "t": "Europa's hidden ocean", "s": "There is evidence of a vast ocean under Europa's icy crust." },
+        { "t": "A crowd of moons", "s": "115 moons are officially recognised by the International Astronomical Union." }
+      ],
+      "highlightsChecked": { "date": "2026-12-05", "source": "NASA Jupiter facts", "url": "https://science.nasa.gov/jupiter/facts/" },
       "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Jupiter Moons (NASA)", "url": "https://science.nasa.gov/jupiter/jupiter-moons/" }
     },
     "Saturn": {
       "emoji": "♄", "diameter_km": 120536, "sun_mkm": 1432.0, "day_h": 10.7, "year_d": 10747, "temp_c": -140, "moons": 293, "rings": true,
       "flybys": ["voyager-1", "voyager-2"],
+      "highlights": [
+        { "t": "The Cassini Division", "s": "The dark gap between rings A and B is 4,700 km wide." },
+        { "t": "A hexagon at the pole", "s": "A six-sided jet stream about 30,000 km across circles Saturn's north pole." },
+        { "t": "Most moons of any planet", "s": "Saturn has more confirmed moons than any other planet, and the count keeps rising." }
+      ],
+      "highlightsChecked": { "date": "2026-12-05", "source": "NASA Saturn facts", "url": "https://science.nasa.gov/saturn/facts/" },
       "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Saturn Moons (NASA, as of Aug 2026)", "url": "https://science.nasa.gov/saturn/moons/" }
     },
     "Uranus": {
       "emoji": "⛢", "diameter_km": 51118, "sun_mkm": 2867.0, "day_h": 17.2, "year_d": 30589, "temp_c": -195, "moons": 29, "rings": true,
       "note": "Spins tipped on its side, and backwards.",
       "flybys": ["voyager-2"],
+      "highlights": [
+        { "t": "Tipped on its side", "s": "Its axis is tilted about 98°, so it rolls round the Sun on its side." },
+        { "t": "First planet found by telescope", "s": "William Herschel discovered it in 1781." },
+        { "t": "Shakespeare's moons", "s": "Its moons are named for characters from Shakespeare and Alexander Pope." },
+        { "t": "Fierce winds", "s": "Winds reach up to 900 km/h." }
+      ],
+      "highlightsChecked": { "date": "2026-12-05", "source": "NASA Uranus facts", "url": "https://science.nasa.gov/uranus/facts/" },
       "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Uranus Moons (NASA, as of Aug 2026)", "url": "https://science.nasa.gov/uranus/moons/" }
     },
     "Neptune": {
       "emoji": "♆", "diameter_km": 49528, "sun_mkm": 4515.0, "day_h": 16.1, "year_d": 59800, "temp_c": -200, "moons": 16, "rings": true,
       "flybys": ["voyager-2"],
+      "highlights": [
+        { "t": "Fastest winds", "s": "Winds can exceed 2,000 km/h — about nine times stronger than Earth’s." },
+        { "t": "Triton", "s": "Its big moon was found by William Lassell in 1846, just 17 days after Johann Galle spotted the planet." },
+        { "t": "Too faint to see by eye", "s": "The only planet you can't see without binoculars or a telescope." }
+      ],
+      "highlightsChecked": { "date": "2026-12-05", "source": "NASA Neptune facts", "url": "https://science.nasa.gov/neptune/facts/" },
       "checked": { "date": "2026-11-21", "source": "NASA Planetary Fact Sheet; Neptune Moons (NASA)", "url": "https://science.nasa.gov/neptune/moons/" }
     }
   }

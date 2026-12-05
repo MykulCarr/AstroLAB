@@ -148,9 +148,9 @@
     {
       "name": "Planet facts",
       "href": "/planets",
-      "source": "NASA Planetary Fact Sheet; NASA's moons page for each planet",
+      "source": "NASA Planetary Fact Sheet; NASA's moons and facts pages for each planet",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
-      "how": "Copied into the site and re-checked by hand; moon counts rise as surveys find small outer moons, so each card shows when it was checked.",
+      "how": "Copied into the site and re-checked by hand; moon counts rise as surveys find small outer moons, so each planet page shows when it was checked. Each planet page's highlights come from NASA's facts page for that planet (checked 2026-12-05).",
       "every": "every 3 months",
       "live": "curated",
       "reviewed": "2026-11-21"
