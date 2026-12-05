@@ -32,6 +32,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
     └ Mercury … Neptune (/mercury, /venus, /mars, /jupiter, /saturn, /uranus, /neptune) — no nav link; reached from Planets
   Observatory  (/observatory/) 🔒           Missions      (/missions)
   Telescope    (/telescope/)   🔒           Currents      (/currents)
+                                              └ the 13 big programs: /jwst, /hubble, /roman, /rubin, /euclid, /gaia, /chandra, /desi, /simons-observatory, /eht, /ligo, /alma, /ska — no nav link; reached from Currents
   Fireballs    (/fireballs)                 Deep Sky      (/deepsky)
                                               └ Supernovae (/supernovae), Black holes (/blackholes), Fast radio bursts (/fast-radio-bursts), Gamma-ray bursts (/gamma-ray-bursts), Magnetars (/magnetars) — no nav link; reached from Deep Sky
                                             Our Place     (/universe)
@@ -67,7 +68,7 @@ AstroLAB
     ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
     ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
     ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + recaps, launch trackers, probe positions
-    ├─ Currents ....... research programs & observatories; big ones open into their story (/currents#<name> opens one)
+    ├─ Currents ....... research programs & observatories; big ones have their own page (/jwst …; /currents#<name> opens a card or forwards to its page)
     ├─ Deep Sky ....... 12 researched topics (black holes … dark energy), linked to Currents and the Sky chart
     ├─ Supernovae ..... how stars explode, 15 historic events, 17 landmark studies (DOI-linked)
     └─ Our Place ...... zoom-out journey, Moon → observable universe, 13 checked stops
@@ -104,7 +105,8 @@ Page-specific files:
 | Gamma-ray bursts | [gamma-ray-bursts.html](gamma-ray-bursts.html) | [deep-page.js](assets/deep-page.js) (shared) | [deep-page.css](assets/deep-page.css) + impacts.css | `data/grbs.json` (fetched; `<main data-src>`) |
 | Magnetars | [magnetars.html](magnetars.html) | [deep-page.js](assets/deep-page.js) (shared) | [deep-page.css](assets/deep-page.css) + impacts.css | `data/magnetars.json` (fetched; `<main data-src>`) |
 | Our Place in Space | [universe.html](universe.html) | [universe.js](assets/universe.js), [provenance.js](assets/provenance.js) | [universe.css](assets/universe.css) | `data/universe.json` |
-| Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [currents-detail.js](assets/currents-detail.js), [provenance.js](assets/provenance.js) | [currents.css](assets/currents.css) | bundled studies list, `data/currents-detail.json` |
+| Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [provenance.js](assets/provenance.js), astro-modal | [currents.css](assets/currents.css) | bundled studies list |
+| Program pages (/jwst, /gaia, … 13) | [jwst.html](jwst.html) etc. (one per program with `page:` in currents.js, `<main data-program data-news>`) | [currents.js](assets/currents.js) (exposes `window.Currents`, skips the hub), [currents-detail.js](assets/currents-detail.js), [program-page.js](assets/program-page.js) (shared), provenance | currents.css + planets.css + deep-page.css + library.css | `data/currents-detail.json`, Spaceflight News API |
 | Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
 | The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js), [sky-astro.js](assets/sky-astro.js), [sky-info.js](assets/sky-info.js), [sky-guide.js](assets/sky-guide.js), [sky-hop.js](assets/sky-hop.js), [sky-tonight.js](assets/sky-tonight.js), [sky-jump.js](assets/sky-jump.js), [sky-catalog.js](assets/sky-catalog.js), [sky-tools.js](assets/sky-tools.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
 | Planets | [planets.html](planets.html) | [planets.js](assets/planets.js), [planets-cards.js](assets/planets-cards.js), [planet-orbits.js](assets/planet-orbits.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js), [sky-guide.js](assets/sky-guide.js), [provenance.js](assets/provenance.js) | [planets.css](assets/planets.css) | vendored `planets.json`, `data/bright-stars.json`, `data/planet-facts.json`, `/api/ical`, Spaceflight News API |

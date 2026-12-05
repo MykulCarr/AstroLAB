@@ -13,8 +13,9 @@ Order — most value for least new machinery first:
    rise/set (`sun-moon.js` already has it), the month's phases, named features to find
    with binoculars, missions there (Artemis, Chang'e, …) from `missions.json`, news.
    Hub: Planets (a Moon card beside the planets). Facts from NASA's Moon facts page.
-3. **Currents → a page per big program** (the 13 with `currents-detail.json` entries:
-   JWST, Rubin, Gaia …). Reuses the detail data; one renderer, `data-id` on `<main>`.
+3. **Currents → a page per big program** — DONE 2026-12-05 (step 2, the Moon, is still open).
+   Thirteen pages (/jwst, /gaia, …), one renderer (`assets/program-page.js`) reading the
+   list in `currents.js` and `currents-detail.json`; the cards link out and old `#name` links forward.
 4. **Comets → a page per famous comet** (Halley, Hale-Bopp, 3I/ATLAS …) from
    `comets-history.json` + the live orbit — one renderer, `data-id` on `<main>`.
 5. **Missions → a page per mission** (93). Highest value, but 93 static files is too many:

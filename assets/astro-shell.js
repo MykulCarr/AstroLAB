@@ -13,6 +13,9 @@
     { key: "missions",     href: "/missions",     label: "Missions",      ico: "🗺️" },
     { key: "launches",     href: "/launches",     label: "Launches",      ico: "🚀" },
     { key: "currents",     href: "/currents",     label: "Currents",      ico: "🌊" },
+    // The big programs' own pages: not in the nav rows, listed so Currents lights up on them.
+    ...["roman", "jwst", "rubin", "euclid", "hubble", "chandra", "desi", "simons-observatory", "eht", "ligo", "alma", "ska", "gaia"]
+      .map((key) => ({ key, href: `/${key}`, label: key, ico: "🔭", parent: "currents" })),
     { key: "deepsky",      href: "/deepsky",      label: "Deep Sky",      ico: "🌀" },
     { key: "supernovae",   href: "/supernovae",   label: "Supernovae",    ico: "💥", parent: "deepsky" },
     { key: "blackholes",   href: "/blackholes",   label: "Black holes",   ico: "🕳️", parent: "deepsky" },

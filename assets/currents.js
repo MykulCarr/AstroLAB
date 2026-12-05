@@ -25,19 +25,19 @@
 
   const STUDIES = [
     // ---- Cosmology & Dark Universe ----
-    { name: "Dark Energy Spectroscopic Instrument (DESI)", host: "Lawrence Berkeley National Lab / DOE", loc: "Kitt Peak National Observatory, Arizona", cat: "cosmology", status: "active", tags: ["spectroscopy", "BAO"], url: "https://www.desi.lbl.gov/", checked: { date: "2026-11-20", source: "DESI collaboration", url: "https://www.desi.lbl.gov/", changed: true },
+    { name: "Dark Energy Spectroscopic Instrument (DESI)", page: "desi", host: "Lawrence Berkeley National Lab / DOE", loc: "Kitt Peak National Observatory, Arizona", cat: "cosmology", status: "active", tags: ["spectroscopy", "BAO"], url: "https://www.desi.lbl.gov/", checked: { date: "2026-11-20", source: "DESI collaboration", url: "https://www.desi.lbl.gov/", changed: true },
       desc: "Building the largest 3-D map of the Universe by measuring redshifts of tens of millions of galaxies and quasars to trace dark energy through baryon acoustic oscillations." },
-    { name: "Euclid", host: "European Space Agency (with NASA)", loc: "Sun–Earth L2", cat: "cosmology", status: "active", tags: ["space telescope", "weak lensing"], url: "https://www.esa.int/missions/about-us/directorates/science/euclid", checked: { date: "2026-11-18", source: "ESA", url: "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe", changed: true },
+    { name: "Euclid", page: "euclid", host: "European Space Agency (with NASA)", loc: "Sun–Earth L2", cat: "cosmology", status: "active", tags: ["space telescope", "weak lensing"], url: "https://www.esa.int/missions/about-us/directorates/science/euclid", checked: { date: "2026-11-18", source: "ESA", url: "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe", changed: true },
       desc: "Mapping the dark Universe over a third of the sky via weak gravitational lensing and galaxy clustering out to redshift ~2 to test dark energy and gravity." },
     { name: "Dark Energy Survey (DES)", host: "Fermilab + international collaboration", loc: "Cerro Tololo (CTIO), Chile", cat: "cosmology", status: "active", tags: ["DECam", "final analysis"], url: "https://www.darkenergysurvey.org/",
       desc: "Final cosmology analyses from a six-year wide-field imaging survey with the Dark Energy Camera, constraining dark energy from supernovae, lensing and clustering." },
-    { name: "Vera C. Rubin Observatory — LSST", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "active", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/", checked: { date: "2026-11-18", source: "University of Washington", url: "https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/", changed: true },
+    { name: "Vera C. Rubin Observatory — LSST", page: "rubin", host: "NSF–DOE (NOIRLab & SLAC)", loc: "Cerro Pachón, Chile", cat: "cosmology", status: "active", tags: ["survey", "time-domain"], url: "https://rubinobservatory.org/", checked: { date: "2026-11-18", source: "University of Washington", url: "https://www.washington.edu/news/2026/06/30/rubin-observatory-legacy-survey-space-time-lsst/", changed: true },
       desc: "The Legacy Survey of Space and Time began in June 2026 and will image the entire southern sky every few nights for a decade, cataloguing billions of objects for dark energy, the Milky Way and transients. Its first weeks of observing alone turned up more than 11,000 previously unknown asteroids." },
-    { name: "Nancy Grace Roman Space Telescope", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2", cat: "cosmology", status: "commish", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/", checked: { date: "2026-11-18", source: "NASA", url: "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/", changed: true },
+    { name: "Nancy Grace Roman Space Telescope", page: "roman", host: "NASA Goddard Space Flight Center", loc: "Sun–Earth L2", cat: "cosmology", status: "commish", tags: ["wide-field IR", "survey"], url: "https://roman.gsfc.nasa.gov/", checked: { date: "2026-11-18", source: "NASA", url: "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/", changed: true },
       desc: "A wide-field infrared survey telescope targeting dark energy, microlensing exoplanets and a vast census of galaxies. It launched on a Falcon Heavy on 30 August 2026, months ahead of its original schedule, and is finishing its roughly three-month checkout. NASA is scheduled to release its first images on December 7, 2026, with science observations to follow." },
 
     // ---- Cosmic Microwave Background ----
-    { name: "Simons Observatory", host: "Simons Foundation / Princeton, UC San Diego et al.", loc: "Cerro Toco, Atacama, Chile", cat: "cmb", status: "commish", tags: ["CMB", "polarization"], url: "https://simonsobservatory.org/", checked: { date: "2026-11-20", source: "Simons Observatory", url: "https://simonsobservatory.org/", changed: true },
+    { name: "Simons Observatory", page: "simons-observatory", host: "Simons Foundation / Princeton, UC San Diego et al.", loc: "Cerro Toco, Atacama, Chile", cat: "cmb", status: "commish", tags: ["CMB", "polarization"], url: "https://simonsobservatory.org/", checked: { date: "2026-11-20", source: "Simons Observatory", url: "https://simonsobservatory.org/", changed: true },
       desc: "New microwave telescopes measuring the cosmic microwave background to probe cosmic inflation, neutrino mass and the contents of the early Universe." },
     { name: "South Pole Telescope (SPT)", host: "University of Chicago", loc: "Amundsen–Scott South Pole Station", cat: "cmb", status: "active", tags: ["CMB", "galaxy clusters"], url: "https://pole.uchicago.edu/",
       desc: "A 10 m telescope surveying the CMB and finding galaxy clusters via the Sunyaev–Zel'dovich effect from the exceptionally dry polar plateau." },
@@ -45,7 +45,7 @@
       desc: "Small-aperture telescopes hunting the primordial gravitational-wave signature — B-mode polarization — that cosmic inflation would imprint on the CMB." },
 
     // ---- Gravitational Waves ----
-    { name: "Advanced LIGO", host: "Caltech & MIT — LIGO Laboratory (NSF)", loc: "Hanford, WA & Livingston, LA", cat: "gw", status: "commish", tags: ["interferometer", "post-O4 upgrades"], url: "https://www.ligo.caltech.edu/", checked: { date: "2026-11-20", source: "LIGO Caltech", url: "https://www.ligo.caltech.edu/news/ligo20160211", changed: true },
+    { name: "Advanced LIGO", page: "ligo", host: "Caltech & MIT — LIGO Laboratory (NSF)", loc: "Hanford, WA & Livingston, LA", cat: "gw", status: "commish", tags: ["interferometer", "post-O4 upgrades"], url: "https://www.ligo.caltech.edu/", checked: { date: "2026-11-20", source: "LIGO Caltech", url: "https://www.ligo.caltech.edu/news/ligo20160211", changed: true },
       desc: "Twin 4 km laser interferometers that detect gravitational waves from merging black holes and neutron stars. The O4 run ended in November 2025 after about 300 candidate signals; the detectors are now in an upgrade and commissioning phase ahead of the next observing run." },
     { name: "Virgo", host: "European Gravitational Observatory (EGO)", loc: "Cascina, Italy", cat: "gw", status: "active", tags: ["interferometer"], url: "https://www.virgo-gw.eu/",
       desc: "A 3 km interferometer that, with LIGO and KAGRA, forms a global network triangulating gravitational-wave sources on the sky." },
@@ -57,7 +57,7 @@
       desc: "A future trio of spacecraft forming a million-kilometre laser interferometer to detect millihertz gravitational waves from massive black-hole mergers." },
 
     // ---- Black Holes ----
-    { name: "Event Horizon Telescope (EHT)", host: "Global VLBI consortium (led from Harvard/SAO)", loc: "Earth-spanning radio array", cat: "bh", status: "active", tags: ["VLBI", "imaging"], url: "https://eventhorizontelescope.org/", checked: { date: "2026-11-20", source: "ESO", url: "https://www.eso.org/public/news/eso1907/", changed: true },
+    { name: "Event Horizon Telescope (EHT)", page: "eht", host: "Global VLBI consortium (led from Harvard/SAO)", loc: "Earth-spanning radio array", cat: "bh", status: "active", tags: ["VLBI", "imaging"], url: "https://eventhorizontelescope.org/", checked: { date: "2026-11-20", source: "ESO", url: "https://www.eso.org/public/news/eso1907/", changed: true },
       desc: "Links radio dishes worldwide into an Earth-sized telescope that imaged the shadows of the black holes in M87 and the Milky Way's own Sgr A*." },
     { name: "GRAVITY / VLT Interferometer", host: "ESO & Max Planck Inst. for Extraterrestrial Physics", loc: "Cerro Paranal, Chile", cat: "bh", status: "active", tags: ["interferometry", "infrared"], url: "https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/gravity/",
       desc: "Combines the four 8 m VLT telescopes to track stars whipping around the Galactic-centre black hole and test gravity in the strong-field regime." },
@@ -93,7 +93,7 @@
       desc: "A 64-dish radio array — an SKA precursor — imaging the radio sky, pulsars and the Galactic centre with exceptional sensitivity." },
     { name: "FAST", host: "National Astronomical Observatories, CAS", loc: "Guizhou, China", cat: "radio", status: "active", tags: ["single dish", "pulsars"], url: "https://fast.bao.ac.cn/",
       desc: "The 500 m Aperture Spherical Telescope — the world's largest filled-aperture dish — surveying pulsars, hydrogen and fast radio bursts." },
-    { name: "Square Kilometre Array (SKA)", host: "SKA Observatory (intergovernmental)", loc: "South Africa & Western Australia", cat: "radio", status: "building", tags: ["next-gen", "array"], url: "https://www.skao.int/", checked: { date: "2026-11-20", source: "SKAO", url: "https://www.skao.int/en/explore/construction-journey", changed: true },
+    { name: "Square Kilometre Array (SKA)", page: "ska", host: "SKA Observatory (intergovernmental)", loc: "South Africa & Western Australia", cat: "radio", status: "building", tags: ["next-gen", "array"], url: "https://www.skao.int/", checked: { date: "2026-11-20", source: "SKAO", url: "https://www.skao.int/en/explore/construction-journey", changed: true },
       desc: "A continent-scale radio array under construction — SKA-Mid in the Karoo and SKA-Low in Australia — to map hydrogen across cosmic time." },
     { name: "Karl G. Jansky Very Large Array (VLA)", host: "U.S. National Radio Astronomy Observatory", loc: "Plains of San Agustin, New Mexico", cat: "radio", status: "active", tags: ["interferometer"], url: "https://public.nrao.edu/telescopes/vla/",
       desc: "A 27-antenna radio interferometer studying everything from protostars to distant radio galaxies, and the testbed for the planned ngVLA." },
@@ -103,11 +103,11 @@
       desc: "The most comprehensive search for technosignatures, scanning nearby stars and the Galactic plane in radio and optical for signs of technology." },
 
     // ---- Galaxies & Optical/IR ----
-    { name: "James Webb Space Telescope (JWST)", host: "STScI — NASA, ESA & CSA", loc: "Sun–Earth L2", cat: "galaxies", status: "active", tags: ["infrared", "deep fields"], url: "https://webb.nasa.gov/", checked: { date: "2026-11-18", source: "STScI", url: "https://www.stsci.edu/contents/news/jwst/2026/stsci-announces-the-jwst-cycle-5-general-observer-program", changed: true },
+    { name: "James Webb Space Telescope (JWST)", page: "jwst", host: "STScI — NASA, ESA & CSA", loc: "Sun–Earth L2", cat: "galaxies", status: "active", tags: ["infrared", "deep fields"], url: "https://webb.nasa.gov/", checked: { date: "2026-11-18", source: "STScI", url: "https://www.stsci.edu/contents/news/jwst/2026/stsci-announces-the-jwst-cycle-5-general-observer-program", changed: true },
       desc: "The flagship 6.5 m infrared observatory probing the first galaxies, star birth and exoplanet atmospheres — the defining telescope of the decade." },
-    { name: "Hubble Space Telescope (HST)", host: "STScI — NASA & ESA", loc: "Low Earth orbit", cat: "galaxies", status: "active", tags: ["UV/optical"], url: "https://hubblesite.org/", checked: { date: "2026-11-18", source: "The Register / NASA RFI", url: "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622", changed: true },
+    { name: "Hubble Space Telescope (HST)", page: "hubble", host: "STScI — NASA & ESA", loc: "Low Earth orbit", cat: "galaxies", status: "active", tags: ["UV/optical"], url: "https://hubblesite.org/", checked: { date: "2026-11-18", source: "The Register / NASA RFI", url: "https://www.theregister.com/science/2026/10/30/nasa-ponders-a-hubble-servicing-mission-or-a-controlled-deorbit/5306622", changed: true },
       desc: "After three decades, Hubble continues UV–optical imaging and spectroscopy, complementing Webb across the electromagnetic spectrum." },
-    { name: "ALMA", host: "ESO / NRAO / NAOJ", loc: "Chajnantor plateau, Chile", cat: "galaxies", status: "active", tags: ["mm/submm", "disks"], url: "https://www.almaobservatory.org/", checked: { date: "2026-11-20", source: "ESO", url: "https://www.eso.org/public/teles-instr/alma/", changed: true },
+    { name: "ALMA", page: "alma", host: "ESO / NRAO / NAOJ", loc: "Chajnantor plateau, Chile", cat: "galaxies", status: "active", tags: ["mm/submm", "disks"], url: "https://www.almaobservatory.org/", checked: { date: "2026-11-20", source: "ESO", url: "https://www.eso.org/public/teles-instr/alma/", changed: true },
       desc: "A 66-antenna array imaging cold gas and dust — protoplanetary disks, star formation and high-redshift galaxies — at millimetre wavelengths." },
     { name: "Sloan Digital Sky Survey V (SDSS-V)", host: "International consortium", loc: "Apache Point (NM) & Las Campanas (Chile)", cat: "galaxies", status: "active", tags: ["spectroscopy", "multi-object"], url: "https://www.sdss.org/",
       desc: "An all-sky, multi-epoch spectroscopic survey — Milky Way Mapper, Black Hole Mapper and Local Volume Mapper — charting stars, black holes and the interstellar medium." },
@@ -119,7 +119,7 @@
       desc: "An 8.2 m telescope whose Hyper Suprime-Cam and Prime Focus Spectrograph deliver wide, deep surveys of galaxies and dark matter." },
     { name: "Gemini Observatory", host: "NSF NOIRLab international partnership", loc: "Maunakea (HI) & Cerro Pachón (Chile)", cat: "galaxies", status: "active", tags: ["twin 8 m"], url: "https://www.gemini.edu/",
       desc: "Twin 8.1 m telescopes giving full-sky access for flexible, fast-turnaround observing of transients, exoplanets and galaxies." },
-    { name: "Gaia", host: "European Space Agency", loc: "Retired to a solar orbit in 2025 (data releases ongoing)", cat: "galaxies", status: "data", tags: ["astrometry"], url: "https://www.cosmos.esa.int/web/gaia",
+    { name: "Gaia", page: "gaia", host: "European Space Agency", loc: "Retired to a solar orbit in 2025 (data releases ongoing)", cat: "galaxies", status: "data", tags: ["astrometry"], url: "https://www.cosmos.esa.int/web/gaia",
       desc: "Charted the positions, motions and distances of nearly two billion stars. Data Release 4 (December 2026) added 23 black holes and ~9,600 exoplanet candidates; DR5 follows no earlier than end-2030." },
     { name: "Extremely Large Telescope (ELT)", host: "European Southern Observatory", loc: "Cerro Armazones, Chile", cat: "galaxies", status: "building", tags: ["39 m", "optical/IR"], url: "https://elt.eso.org/",
       desc: "ESO's 39 m giant under construction — the largest optical/infrared telescope ever built — aimed at imaging exoplanets and the first galaxies." },
@@ -141,7 +141,7 @@
     // ---- High-Energy & Neutrinos ----
     { name: "IceCube Neutrino Observatory", host: "University of Wisconsin–Madison / NSF", loc: "Amundsen–Scott South Pole Station", cat: "highenergy", status: "active", tags: ["neutrinos", "polar ice"], url: "https://icecube.wisc.edu/",
       desc: "A cubic kilometre of instrumented Antarctic ice detecting high-energy cosmic neutrinos and tracing them back to blazars and other accelerators." },
-    { name: "Chandra X-ray Observatory", host: "Smithsonian Astrophysical Observatory / NASA", loc: "High Earth orbit", cat: "highenergy", status: "active", tags: ["X-ray imaging"], url: "https://chandra.harvard.edu/", checked: { date: "2026-11-18", source: "The Planetary Society", url: "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget", changed: true },
+    { name: "Chandra X-ray Observatory", page: "chandra", host: "Smithsonian Astrophysical Observatory / NASA", loc: "High Earth orbit", cat: "highenergy", status: "active", tags: ["X-ray imaging"], url: "https://chandra.harvard.edu/", checked: { date: "2026-11-18", source: "The Planetary Society", url: "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget", changed: true },
       desc: "NASA's flagship X-ray telescope, resolving hot gas in clusters, supernova remnants and the violent surroundings of black holes." },
     { name: "XMM-Newton", host: "European Space Agency", loc: "Highly elliptical Earth orbit", cat: "highenergy", status: "active", tags: ["X-ray spectroscopy"], url: "https://www.cosmos.esa.int/web/xmm-newton",
       desc: "A high-throughput X-ray observatory studying the hot, energetic Universe from neutron stars to active galactic nuclei." },
@@ -157,14 +157,17 @@
       desc: "A next-generation ground array under construction to study the very-high-energy gamma-ray sky with an order-of-magnitude better sensitivity." },
   ];
 
+  // The big programs (those with `page`) each have a full page, /jwst, /gaia, …,
+  // which reads this list through program-page.js. On such a page the hub below is skipped.
+  window.Currents = { STUDIES, STATUS_LABEL, CAT_LABEL };
+  if (document.querySelector("main[data-program]")) return;
+
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let activeCat = "all";
   let query = "";
   let sortBy = "theme";
-  // Stories and numbers for the big programs (assets/currents-detail.js), shown in the pop-up.
-  let DETAIL = {};
 
   const statsHost = $("#curStats");
   const chipsHost = $("#curFilter");
@@ -215,10 +218,10 @@
     return list.slice().sort(by[sortBy] || by.theme);
   }
 
-  // Each card opens its pop-up (astro-modal.js); its "Official site" link still just goes there.
+  // A big program's card opens its full page; the rest open a pop-up (astro-modal.js).
+  // The "Official site" link still just goes there.
   function card(s) {
     const tags = s.tags.map((t) => `<span class="cur-tag">${esc(t)}</span>`).join("");
-    const d = DETAIL[s.name];
     return `
       <article class="card cur-card" data-cat="${s.cat}" data-name="${esc(s.name)}" role="button" tabindex="0" aria-label="More about ${esc(s.name)}">
         <div class="cur-card-head">
@@ -231,21 +234,20 @@
         <p class="cur-desc">${esc(s.desc)}</p>
         <div class="cur-foot">
           <div class="cur-tags">${tags}</div>
-          ${d ? `<span class="cur-has-story">📖 Story &amp; numbers</span>` : ""}
+          ${s.page ? `<a class="cur-has-story" href="/${s.page}">📖 Full page →</a>` : ""}
           <a class="cur-link" href="${esc(s.url)}" target="_blank" rel="noopener">Official site ↗</a>
         </div>
       </article>`;
   }
 
   function openStudy(s) {
-    const d = DETAIL[s.name];
+    if (s.page) { location.href = `/${s.page}`; return; }
     AstroModal.open({
-      icon: "🔭", title: s.name, wide: Boolean(d),
+      icon: "🔭", title: s.name,
       sub: `${STATUS_LABEL[s.status]} · ${CAT_LABEL[s.cat]}`,
       facts: [["Run by", s.host], ["Where", s.loc], ["Theme", CAT_LABEL[s.cat]], ["Status", STATUS_LABEL[s.status]]],
       body: `<p>${esc(s.desc)}</p>
         <div class="cur-tags">${s.tags.map((t) => `<span class="cur-tag">${esc(t)}</span>`).join("")}</div>
-        ${d ? CurrentsDetail.html(d) : ""}
         ${Provenance.line(s.checked, "cur-checked")}`,
       actions: [{ label: "Official site", href: s.url, external: true, primary: true }],
     });
@@ -262,7 +264,7 @@
   searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); renderGrid(); });
   sortEl.addEventListener("change", () => { sortBy = sortEl.value; renderGrid(); });
   const openFrom = (e) => {
-    if (e.target.closest("a")) return;   // the Official site link
+    if (e.target.closest("a")) return;   // the Official site / Full page links
     const el = e.target.closest(".cur-card");
     if (el) openStudy(STUDIES.find((x) => x.name === el.dataset.name));
   };
@@ -272,11 +274,12 @@
   renderStats();
   renderChips();
   renderGrid();
-  // /currents#<program name> (Deep Sky, the Library) opens that program, once its story has loaded.
+  // /currents#<program name> (Deep Sky, the Library) opens that program; a big one forwards to its page.
   const fromHash = () => {
     const s = STUDIES.find((x) => x.name === decodeURIComponent(location.hash.slice(1)));
-    if (s) openStudy(s);
+    if (s?.page) location.replace(`/${s.page}`);
+    else if (s) openStudy(s);
   };
   addEventListener("hashchange", fromHash);
-  CurrentsDetail.load().then((d) => { DETAIL = d; renderGrid(); fromHash(); });
+  fromHash();
 })();

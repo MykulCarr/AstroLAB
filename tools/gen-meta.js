@@ -35,6 +35,8 @@ const PAGES = [
   ["missions.html", "/missions", "0.8", "weekly"],
   ["launches.html", "/launches", "0.9", "daily"],
   ["currents.html", "/currents", "0.6", "weekly"],
+  ...["roman", "jwst", "rubin", "euclid", "hubble", "chandra", "desi", "simons-observatory", "eht", "ligo", "alma", "ska", "gaia"]
+    .map((p) => [`${p}.html`, `/${p}`, "0.6", "weekly"]),
   ["deepsky.html", "/deepsky", "0.7", "monthly"],
   ["supernovae.html", "/supernovae", "0.7", "monthly"],
   ["blackholes.html", "/blackholes", "0.7", "monthly"],
