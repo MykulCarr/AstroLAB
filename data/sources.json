@@ -156,6 +156,16 @@
       "reviewed": "2026-11-21"
     },
     {
+      "name": "Moon facts",
+      "href": "/moon",
+      "source": "NASA Moon facts; NSSDC Moon Fact Sheet",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "how": "Copied into the site and checked by hand. Tonight's phase, rise and set and the month's quarters are worked out in your browser; the features to find are standard binocular targets, flagged when tonight's day/night line passes them.",
+      "every": "every 3 months",
+      "live": "curated",
+      "reviewed": "2026-12-05"
+    },
+    {
       "name": "Messier catalogue",
       "href": "/messier",
       "source": "SEDS Messier Database, Wikipedia (CC BY-SA)",

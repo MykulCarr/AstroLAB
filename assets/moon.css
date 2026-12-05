@@ -1,0 +1,9 @@
+/* AstroLAB — the Moon's own page (/moon); the rest of its look is planets.css + deep-page.css. */
+.mn-phase { display: flex; align-items: center; gap: 14px; font-size: 16px; }
+.mn-emoji { font-size: 44px; line-height: 1; flex: none; }
+.mn-phase small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.mn-phase-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.mn-phase-list li span:last-child { color: var(--muted); margin-left: 6px; }
+.mn-now { border-color: var(--accent-2); }
+.mn-flag { color: var(--good) !important; font-weight: 600; font-size: 12.5px !important; }
+.mn-sub { font-size: 14px; margin: 16px 0 8px; }

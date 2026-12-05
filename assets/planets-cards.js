@@ -1,5 +1,5 @@
 /* AstroLAB — Planets page: one card per planet, each linking to that planet's full page
-   (/mars, /jupiter, … — planet-page.js). A card shows the headline facts.
+   (/mars, /jupiter, … — planet-page.js), plus a card for /moon. A card shows the headline facts.
    Old links to /planets#jupiter (RSS feed, sky alerts, bookmarks) forward to /jupiter.
 
      PlanetCards.render(names) → fills #plCards */
@@ -17,6 +17,12 @@
     </a>`;
   }
 
+  // The Moon has its own page too (/moon, moon-page.js); it sits after the planets.
+  const MOON = `<a class="pl-card" href="/moon">
+      <span class="pl-card-emoji" aria-hidden="true">🌙</span>
+      <span class="pl-card-head"><b>The Moon</b><small>Tonight's phase, craters and seas to find</small><small class="pl-card-sub">3,476 km across · 384,400 km away</small></span>
+    </a>`;
+
   function forwardHash(names) {
     const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     if (names.some((n) => n.toLowerCase() === h)) location.replace(`/${h}`);
@@ -28,7 +34,7 @@
       fetch("/data/planet-facts.json").then((r) => r.json()).catch(() => ({ planets: {} })),
       fetch("/data/sky-objects.json").then((r) => r.json()).catch(() => ({ objects: {} })),
     ]);
-    $("#plCards").innerHTML = names.map((n) => card(n, f.planets[n] || {}, (o.objects[n] || {}).note)).join("");
+    $("#plCards").innerHTML = names.map((n) => card(n, f.planets[n] || {}, (o.objects[n] || {}).note)).join("") + MOON;
   }
 
   window.PlanetCards = { render };

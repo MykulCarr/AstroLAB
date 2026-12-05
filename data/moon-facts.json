@@ -1,0 +1,30 @@
+{
+  "_note": "Facts and features for /moon (assets/moon-page.js). Numbers are from NASA's Moon facts page and the NSSDC Moon Fact Sheet. Each feature's `lon` is its approximate selenographic longitude (degrees, + east as seen in the Moon's own map, the side lit first after new Moon); the page flags it when tonight's terminator passes within 10° of it. `checked` as in data/README.md.",
+  "facts": [
+    ["Across", "3,476 km"],
+    ["From Earth", "384,400 km on average"],
+    ["One orbit", "27.3 days"],
+    ["New Moon to new Moon", "29.5 days"],
+    ["Gravity", "about ⅙ of Earth's"],
+    ["Surface temperature", "127 °C in sunlight, −173 °C in darkness"],
+    ["Drifting away", "about 3.8 cm a year"]
+  ],
+  "note": "It turns once for every trip round Earth, so the same side always faces us. It most likely formed from the debris of a Mars-sized body hitting the young Earth.",
+  "checked": { "date": "2026-12-05", "source": "NASA Moon facts; NSSDC Moon Fact Sheet", "url": "https://science.nasa.gov/moon/facts/" },
+  "features": [
+    { "name": "Mare Crisium", "lon": 59, "s": "A dark, oval 'sea' near the eastern edge — one of the first things to see on a thin crescent." },
+    { "name": "Theophilus, Cyrillus and Catharina", "lon": 26, "s": "A chain of three big craters on the edge of Mare Nectaris; Theophilus has central peaks." },
+    { "name": "Mare Tranquillitatis", "lon": 31, "s": "The Sea of Tranquillity, where Apollo 11 landed in 1969 (the site itself is far too small to see)." },
+    { "name": "Mare Serenitatis", "lon": 17, "s": "A round sea with a pale rim, easy in binoculars." },
+    { "name": "Montes Apenninus", "lon": -3, "s": "A curving mountain range on the edge of Mare Imbrium, catching sunlight while the plain below is still dark." },
+    { "name": "Plato", "lon": -9, "s": "A flat, dark-floored crater on the north shore of Mare Imbrium." },
+    { "name": "Tycho", "lon": -11, "s": "A young crater in the southern highlands. Its bright rays stretch across the Moon and stand out best near full Moon." },
+    { "name": "Clavius", "lon": -14, "s": "One of the largest craters on the near side, with a curving line of smaller craters across its floor." },
+    { "name": "Mare Imbrium", "lon": -16, "s": "The Sea of Showers, the big dark plain in the Moon's upper left (from the northern hemisphere)." },
+    { "name": "Copernicus", "lon": -20, "s": "A sharp crater 93 km across, with terraced walls and rays — a favourite a day or two after first quarter." },
+    { "name": "Sinus Iridum", "lon": -32, "s": "The Bay of Rainbows: a half-ring of mountains on Mare Imbrium that can light up as a 'jewelled handle' before the plain does." },
+    { "name": "Kepler", "lon": -38, "s": "A smaller rayed crater out in Oceanus Procellarum." },
+    { "name": "Aristarchus", "lon": -47, "s": "The brightest spot on the Moon — visible even on the dark part when earthshine lights it." },
+    { "name": "Oceanus Procellarum", "lon": -57, "s": "The Ocean of Storms, the largest dark plain, along the western side." }
+  ]
+}

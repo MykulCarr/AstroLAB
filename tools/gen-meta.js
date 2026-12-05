@@ -48,6 +48,7 @@ const PAGES = [
   ["universe.html", "/universe", "0.7", "monthly"],
   ["sky.html", "/sky", "0.8", "weekly"],
   ["planets.html", "/planets", "0.8", "daily"],
+  ["moon.html", "/moon", "0.7", "daily"],
   ["mercury.html", "/mercury", "0.7", "daily"],
   ["venus.html", "/venus", "0.7", "daily"],
   ["mars.html", "/mars", "0.7", "daily"],

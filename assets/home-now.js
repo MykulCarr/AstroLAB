@@ -28,7 +28,7 @@
   const TILES = [
     ["launch", "/launches", "🚀", "Next launch"],
     ["aurora", "/spaceweather", "🌌", "Aurora"],
-    ["moon", "/sky", "🌙", "Moon"],
+    ["moon", "/moon", "🌙", "Moon"],
     ["tonight", "/sky", "🔭", "Tonight"],
     ["fireball", "/impacts", "🌠", "Latest fireball"],
     ["neo", "/spaceweather", "☄️", "Closest asteroid"],

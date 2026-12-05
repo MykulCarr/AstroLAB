@@ -29,6 +29,7 @@
     { key: "observatory",  href: "/observatory/", label: "Observatory",   ico: "🔭" },
     { key: "sky",          href: "/sky",          label: "The Sky",       ico: "🌌" },
     { key: "planets",      href: "/planets",      label: "Planets",       ico: "🪐" },
+    { key: "moon", href: "/moon", label: "The Moon", ico: "🌙", parent: "planets" },
     { key: "mercury", href: "/mercury", label: "Mercury", ico: "☿️", parent: "planets" },
     { key: "venus", href: "/venus", label: "Venus", ico: "♀️", parent: "planets" },
     { key: "mars", href: "/mars", label: "Mars", ico: "♂️", parent: "planets" },

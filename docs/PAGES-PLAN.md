@@ -9,7 +9,8 @@ Order — most value for least new machinery first:
 
 1. **Planets → /mercury … /neptune** — DONE 2026-12-05. Seven pages, one renderer
    (`assets/planet-page.js`); /planets cards now link to them; old `#jupiter` links forward.
-2. **The Moon → /moon** — the one big naked-eye object with no page. Tonight's phase and
+2. **The Moon → /moon** — DONE 2026-12-05. `moon.html` + `assets/moon-page.js` +
+   `data/moon-facts.json`; a Moon card on /planets, and the home Moon tile now links here. Was: the one big naked-eye object with no page. Tonight's phase and
    rise/set (`sun-moon.js` already has it), the month's phases, named features to find
    with binoculars, missions there (Artemis, Chang'e, …) from `missions.json`, news.
    Hub: Planets (a Moon card beside the planets). Facts from NASA's Moon facts page.
