@@ -10,6 +10,7 @@
   "planetDaysBack": 2,
   "hidden": [],
   "manual": [
+    { "id": "site:fast-radio-bursts", "t": "2026-12-05T18:00:00Z", "sig": 2, "title": "New page: Fast radio bursts", "detail": "Millisecond radio flashes from across the universe: the repeaters, the one-offs, the magnetar in our own galaxy that made one, and fifteen landmark studies.", "href": "/fast-radio-bursts" },
     { "id": "site:blackholes", "t": "2026-12-05T12:00:00Z", "sig": 2, "title": "New page: Black holes", "detail": "The three sizes of black hole, fifteen famous ones from Cygnus X-1 to Gaia's new record-holders, and twenty landmark studies — each linked to the paper.", "href": "/blackholes" },
     { "id": "site:supernovae", "t": "2026-11-30T12:00:00Z", "sig": 2, "title": "New page: Supernovae", "detail": "How stars explode, the great supernovae from SN 1006 to SN 1987A, and seventeen landmark studies — each linked to the paper.", "href": "/supernovae" },
     { "id": "site:universe", "t": "2026-11-22T05:00:00Z", "sig": 2, "title": "New page: Our Place in Space", "detail": "Zoom out from the Moon to the edge of the observable universe in thirteen steps — including Voyager 1, now one light-day from Earth.", "href": "/universe" },

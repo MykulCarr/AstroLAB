@@ -1,0 +1,277 @@
+{
+  "_note": "Curated, sourced content for /fast-radio-bursts (rendered by assets/deep-page.js). Every study carries its DOI (checked against Crossref); every burst links to a reference page. Don't state a number here that the linked source doesn't support.",
+  "updated": "2026-12-05",
+  "typeLabels": [
+    "Seen as",
+    "Made by"
+  ],
+  "types": [
+    {
+      "ico": "⚡",
+      "name": "One-off bursts",
+      "how": "A single flash, never seen again from the same spot. Most FRBs look like this.",
+      "leaves": "Not known. They may be one-time events, or repeaters we simply haven't caught a second time.",
+      "why": "Many have now been traced to their home galaxies, so their delay through intergalactic gas can be turned into a measurement of how much ordinary matter lies between galaxies."
+    },
+    {
+      "ico": "🔁",
+      "name": "Repeaters",
+      "how": "Bursts again and again from the same place: 83 of the 3,641 sources in CHIME's second catalogue. One switches on and off every 16.35 days.",
+      "leaves": "Probably young, highly magnetised neutron stars (magnetars), though one sits in an old star cluster where young magnetars shouldn't be.",
+      "why": "A source that repeats can be followed up and pinpointed, which is how the first FRB home galaxy was found."
+    },
+    {
+      "ico": "🌀",
+      "name": "From our own galaxy",
+      "how": "On 28 April 2020 the magnetar SGR 1935+2154 in the Milky Way fired a burst at the same moment as an X-ray flare.",
+      "leaves": "A magnetar — the only FRB-like source identified for certain.",
+      "why": "Proof that magnetars can make fast radio bursts. Whether they make all of them is still open."
+    }
+  ],
+  "events": [
+    {
+      "name": "The Lorimer burst",
+      "when": "found 2007 in 2001 data",
+      "year": 2007,
+      "where": "3° from the Small Magellanic Cloud on the sky · beyond our galaxy",
+      "scope": "other",
+      "type": "One-off · the first",
+      "url": "https://en.wikipedia.org/wiki/Fast_radio_burst",
+      "desc": "Found by Duncan Lorimer and his student David Narkevic in old Parkes telescope data: one bright pulse under 5 milliseconds long, so delayed by gas on its way that it seemed to come from outside our galaxy."
+    },
+    {
+      "name": "FRB 20121102A",
+      "when": "first seen 2012; repeats 2016",
+      "year": 2012,
+      "where": "Toward Auriga · a dwarf galaxy about 3 billion light-years away",
+      "scope": "other",
+      "type": "Repeater",
+      "url": "https://en.wikipedia.org/wiki/Fast_radio_burst",
+      "desc": "The first FRB seen to repeat and the first traced to a home galaxy, a small star-forming dwarf. Its bursts are twisted by an extremely magnetised environment."
+    },
+    {
+      "name": "FRB 20180924B",
+      "when": "2019",
+      "year": 2019,
+      "where": "A luminous galaxy at redshift 0.32",
+      "scope": "other",
+      "type": "One-off · first pinpointed",
+      "url": "https://arxiv.org/abs/1906.11476",
+      "desc": "The first single, non-repeating burst pinned to its home galaxy, 4 kiloparsecs from its centre. Its delay matched the intergalactic gas it crossed, so FRBs like it are clean probes of that gas."
+    },
+    {
+      "name": "FRB 20180916B",
+      "when": "2020",
+      "year": 2020,
+      "where": "Toward Cassiopeia · another galaxy",
+      "scope": "other",
+      "type": "Repeater · 16-day cycle",
+      "url": "https://arxiv.org/abs/2001.10275",
+      "desc": "All 38 of its bursts in CHIME's first 17 months arrived inside a 5-day window of a 16.35-day cycle — the first rhythm found in any FRB."
+    },
+    {
+      "name": "SGR 1935+2154",
+      "when": "28 April 2020",
+      "year": 2020,
+      "where": "Vulpecula · inside the Milky Way",
+      "scope": "milky",
+      "type": "Galactic magnetar",
+      "url": "https://en.wikipedia.org/wiki/SGR_1935%2B2154",
+      "desc": "A magnetar in our own galaxy fired a radio burst caught by CHIME and STARE2, together with an X-ray flare. The first FRB-like burst tied to a known object."
+    },
+    {
+      "name": "FRB 20200120E",
+      "when": "2022",
+      "year": 2022,
+      "where": "A globular cluster in the M81 galaxy system",
+      "scope": "other",
+      "type": "Repeater · old cluster",
+      "url": "https://arxiv.org/abs/2105.11445",
+      "desc": "40 times closer than any other known FRB from beyond our galaxy, and a puzzle: it sits in an ancient globular star cluster, where the young magnetars usually blamed for FRBs shouldn't exist."
+    },
+    {
+      "name": "FRB 20220610A",
+      "when": "2023",
+      "year": 2023,
+      "where": "A complex group of galaxies at redshift 1.016",
+      "scope": "other",
+      "type": "One-off · most distant",
+      "url": "https://arxiv.org/abs/2210.04680",
+      "desc": "One of the most distant FRBs pinned to a home, and energetic enough to raise the known maximum for an FRB. Its delay matched the intergalactic gas it crossed."
+    },
+    {
+      "name": "FRB 20221022A",
+      "when": "2025",
+      "year": 2025,
+      "where": "Another galaxy",
+      "scope": "other",
+      "type": "One-off · close to its star",
+      "url": "https://arxiv.org/abs/2406.11053",
+      "desc": "The way it twinkled showed its source is less than about 30,000 km across — so the burst was made within or just beyond a compact star's magnetic field, not far out in space around it."
+    },
+    {
+      "name": "FRB 20250316A (RBFLOAT)",
+      "when": "16 March 2025",
+      "year": 2025,
+      "where": "The nearby galaxy NGC 4141",
+      "scope": "other",
+      "type": "One-off · brightest",
+      "url": "https://public.nrao.edu/news/brightest-ever-fast-radio-burst-allows-researchers-to-identify-its-origin/",
+      "desc": "Nicknamed ‘Radio Brightest FLash Of All Time’: among the brightest FRBs ever seen, pinned by CHIME's new outrigger telescopes to a patch about 45 light-years across, with follow-up from Webb."
+    }
+  ],
+  "studies": [
+    {
+      "year": 2007,
+      "who": "Lorimer et al.",
+      "title": "A Bright Millisecond Radio Burst of Extragalactic Origin",
+      "journal": "Science",
+      "topic": "Discovery",
+      "doi": "10.1126/science.1147532",
+      "why": "The first fast radio burst, found in archived Parkes data."
+    },
+    {
+      "year": 2013,
+      "who": "Thornton et al.",
+      "title": "A Population of Fast Radio Bursts at Cosmological Distances",
+      "journal": "Science",
+      "topic": "Discovery",
+      "doi": "10.1126/science.1236789",
+      "why": "Four more bursts showed the Lorimer burst was no fluke: FRBs come from across the universe, up to about 3 gigaparsecs away."
+    },
+    {
+      "year": 2016,
+      "who": "Spitler et al.",
+      "title": "A repeating fast radio burst",
+      "journal": "Nature",
+      "topic": "Repeaters",
+      "doi": "10.1038/nature17168",
+      "why": "FRB 121102 burst again and again, so whatever made it survived — not a one-time catastrophe."
+    },
+    {
+      "year": 2017,
+      "who": "Chatterjee et al.",
+      "title": "A direct localization of a fast radio burst and its host",
+      "journal": "Nature",
+      "topic": "Home galaxies",
+      "doi": "10.1038/nature20797",
+      "why": "Pinpointed FRB 121102 and found its home: a dwarf galaxy about 3 billion light-years away."
+    },
+    {
+      "year": 2018,
+      "who": "Michilli et al.",
+      "title": "An extreme magneto-ionic environment associated with the fast radio burst source FRB 121102",
+      "journal": "Nature",
+      "topic": "Repeaters",
+      "doi": "10.1038/nature25149",
+      "why": "Its bursts are twisted by a magnetised environment so extreme that its like had only been seen near massive black holes."
+    },
+    {
+      "year": 2019,
+      "who": "Bannister et al.",
+      "title": "A single fast radio burst localized to a massive galaxy at cosmological distance",
+      "journal": "Science",
+      "topic": "Home galaxies",
+      "doi": "10.1126/science.aaw5903",
+      "why": "The first one-off burst traced to its galaxy — a luminous one, unlike FRB 121102's star-forming dwarf."
+    },
+    {
+      "year": 2020,
+      "who": "CHIME/FRB Collaboration",
+      "title": "Periodic activity from a fast radio burst source",
+      "journal": "Nature",
+      "topic": "Repeaters",
+      "doi": "10.1038/s41586-020-2398-2",
+      "why": "FRB 20180916B switches on and off every 16.35 days."
+    },
+    {
+      "year": 2020,
+      "who": "Macquart et al.",
+      "title": "A census of baryons in the Universe from localized fast radio bursts",
+      "journal": "Nature",
+      "topic": "Cosmology",
+      "doi": "10.1038/s41586-020-2300-2",
+      "why": "Used pinpointed FRBs to weigh the thin gas between galaxies, finding the ordinary matter that had gone ‘missing’ from counts."
+    },
+    {
+      "year": 2020,
+      "who": "CHIME/FRB Collaboration",
+      "title": "A bright millisecond-duration radio burst from a Galactic magnetar",
+      "journal": "Nature",
+      "topic": "Magnetars",
+      "doi": "10.1038/s41586-020-2863-y",
+      "why": "CHIME's view of the April 2020 burst from SGR 1935+2154 in our own galaxy."
+    },
+    {
+      "year": 2020,
+      "who": "Bochenek et al.",
+      "title": "A fast radio burst associated with a Galactic magnetar",
+      "journal": "Nature",
+      "topic": "Magnetars",
+      "doi": "10.1038/s41586-020-2872-x",
+      "why": "STARE2 caught the same burst: only 40 times weaker than the faintest FRB from another galaxy, so magnetars like it can make FRBs."
+    },
+    {
+      "year": 2021,
+      "who": "CHIME/FRB Collaboration",
+      "title": "The First CHIME/FRB Fast Radio Burst Catalog",
+      "journal": "The Astrophysical Journal Supplement Series",
+      "topic": "Surveys",
+      "doi": "10.3847/1538-4365/ac33ab",
+      "why": "536 bursts from CHIME's first year (July 2018 to July 2019), turning FRBs from oddities into a population to study."
+    },
+    {
+      "year": 2021,
+      "who": "Li et al. (FAST)",
+      "title": "A bimodal burst energy distribution of a repeating fast radio burst source",
+      "journal": "Nature",
+      "topic": "Repeaters",
+      "doi": "10.1038/s41586-021-03878-5",
+      "why": "China's FAST dish caught 1,652 bursts from FRB 121102 in 59.5 hours of watching spread over 47 days."
+    },
+    {
+      "year": 2022,
+      "who": "Kirsten et al.",
+      "title": "A repeating fast radio burst source in a globular cluster",
+      "journal": "Nature",
+      "topic": "Home galaxies",
+      "doi": "10.1038/s41586-021-04354-w",
+      "why": "A repeater in an ancient star cluster of M81 — a place without young magnetars."
+    },
+    {
+      "year": 2023,
+      "who": "Ryder et al.",
+      "title": "A luminous fast radio burst that probes the Universe at redshift 1",
+      "journal": "Science",
+      "topic": "Cosmology",
+      "doi": "10.1126/science.adf2678",
+      "why": "FRB 20220610A, at redshift 1, carried the matter census to the distant universe and raised the known maximum energy of an FRB."
+    },
+    {
+      "year": 2025,
+      "who": "Nimmo et al.",
+      "title": "Magnetospheric origin of a fast radio burst constrained using scintillation",
+      "journal": "Nature",
+      "topic": "Magnetars",
+      "doi": "10.1038/s41586-024-08297-w",
+      "why": "Its twinkling showed the source is smaller than about 30,000 km, so the burst came from within or just beyond a compact star's magnetosphere."
+    }
+  ],
+  "watch": [
+    {
+      "t": "CHIME/FRB",
+      "u": "https://www.chime-frb.ca/",
+      "s": "The Canadian telescope behind most known FRBs, with its public catalogues — 4,539 bursts in the second."
+    },
+    {
+      "t": "Transient Name Server",
+      "u": "https://www.wis-tns.org/",
+      "s": "The official registry where new FRBs get their ‘FRB 20YYMMDDx’ names."
+    },
+    {
+      "t": "NRAO — brightest-ever FRB",
+      "u": "https://public.nrao.edu/news/brightest-ever-fast-radio-burst-allows-researchers-to-identify-its-origin/",
+      "s": "The 2025 RBFLOAT story, and how its home was pinned down."
+    }
+  ]
+}
