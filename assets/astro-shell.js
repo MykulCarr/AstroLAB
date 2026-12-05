@@ -17,6 +17,7 @@
     { key: "supernovae",   href: "/supernovae",   label: "Supernovae",    ico: "💥", parent: "deepsky" },
     { key: "blackholes",   href: "/blackholes",   label: "Black holes",   ico: "🕳️", parent: "deepsky" },
     { key: "fast-radio-bursts", href: "/fast-radio-bursts", label: "Fast radio bursts", ico: "📡", parent: "deepsky" },
+    { key: "gamma-ray-bursts", href: "/gamma-ray-bursts", label: "Gamma-ray bursts", ico: "💫", parent: "deepsky" },
     { key: "universe",     href: "/universe",     label: "Our Place",     ico: "🌐" },
     { key: "observatory",  href: "/observatory/", label: "Observatory",   ico: "🔭" },
     { key: "sky",          href: "/sky",          label: "The Sky",       ico: "🌌" },

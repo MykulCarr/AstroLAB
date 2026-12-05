@@ -23,7 +23,8 @@
   }
 
   function events() {
-    $("#snFilter").innerHTML = chips(SCOPES, scope, "s");
+    // A page with nothing in our galaxy (gamma-ray bursts) gets no galaxy filter.
+    $("#snFilter").innerHTML = d.events.some((e) => e.scope === "milky") ? chips(SCOPES, scope, "s") : "";
     $("#snEvents").innerHTML = d.events.filter((e) => scope === "all" || e.scope === scope).map((e) => `
       <article class="sn-card">
         <h3>${esc(e.name)}</h3><span class="sn-tag">${esc(e.when)} · ${esc(e.type)}</span>

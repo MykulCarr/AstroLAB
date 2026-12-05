@@ -1,0 +1,331 @@
+{
+  "_note": "Curated, sourced content for /gamma-ray-bursts (rendered by assets/deep-page.js). Every study carries its DOI (checked against Crossref); claims are checked against each paper's arXiv abstract or the linked page. Don't state a number here that the linked source doesn't support.",
+  "updated": "2026-12-05",
+  "typeLabels": [
+    "Lasts",
+    "Made by"
+  ],
+  "types": [
+    {
+      "ico": "⏳",
+      "name": "Long bursts",
+      "how": "More than about two seconds, up to minutes.",
+      "leaves": "A very massive star collapsing into a black hole (a ‘collapsar’). Several have been caught with a powerful supernova at the same spot.",
+      "why": "The most common kind and usually the most distant. Their narrow jets, aimed near Earth, are why we see them across billions of light-years."
+    },
+    {
+      "ico": "⚡",
+      "name": "Short bursts",
+      "how": "Less than about two seconds.",
+      "leaves": "Two neutron stars (or a neutron star and a black hole) colliding. In 2017 one arrived 1.7 seconds after the gravitational waves from such a crash.",
+      "why": "The glowing debris, a ‘kilonova’, forges heavy elements like gold, tellurium and the lanthanides."
+    },
+    {
+      "ico": "❓",
+      "name": "Oddballs",
+      "how": "Bursts that break the rules — long ones from mergers, or one that kept flaring for about a day.",
+      "leaves": "Not settled. GRB 211211A and GRB 230307A were long but came from mergers; GRB 250702B's cause is still debated.",
+      "why": "They show the long/short split is a rule of thumb, not a law, and that some engines are still unknown."
+    }
+  ],
+  "events": [
+    {
+      "name": "The first burst (Vela)",
+      "when": "2 July 1967",
+      "year": 1967,
+      "where": "Unknown — found before anyone could pin bursts down",
+      "scope": "other",
+      "type": "The first",
+      "url": "https://apod.nasa.gov/htmltest/jbonnell/www/grbhist.html",
+      "desc": "US Vela satellites, built to watch for secret nuclear tests, recorded a gamma-ray flash unlike any bomb. Ray Klebesadel's Los Alamos team only noticed it in 1969 while looking back over old data."
+    },
+    {
+      "name": "GRB 970228",
+      "when": "28 February 1997",
+      "year": 1997,
+      "where": "A faint, distant galaxy",
+      "scope": "other",
+      "type": "Long · first afterglow",
+      "url": "https://arxiv.org/abs/astro-ph/9706065",
+      "desc": "BeppoSAX caught the burst and, about eight hours later, its fading X-ray afterglow — the first ever. That led to a fading visible-light source at the same spot, and the first look at where bursts live."
+    },
+    {
+      "name": "GRB 980425 / SN 1998bw",
+      "when": "25 April 1998",
+      "year": 1998,
+      "where": "Galaxy ESO 184-G82 · redshift 0.0085",
+      "scope": "other",
+      "type": "Long · with a supernova",
+      "url": "https://arxiv.org/abs/astro-ph/9806175",
+      "desc": "A very luminous supernova appeared in the burst's error box within about a day — the first hint that some bursts come from exploding stars."
+    },
+    {
+      "name": "GRB 030329 / SN 2003dh",
+      "when": "29 March 2003",
+      "year": 2003,
+      "where": "Redshift 0.1685",
+      "scope": "other",
+      "type": "Long · with a hypernova",
+      "url": "https://arxiv.org/abs/astro-ph/0306347",
+      "desc": "A very energetic supernova exploded within a few days of the burst at the same place, strong evidence that long bursts come from collapsing massive stars."
+    },
+    {
+      "name": "GRB 050509B",
+      "when": "9 May 2005",
+      "year": 2005,
+      "where": "Near an elliptical galaxy at redshift 0.225",
+      "scope": "other",
+      "type": "Short · first pinpointed",
+      "url": "https://arxiv.org/abs/astro-ph/0505630",
+      "desc": "The first short burst located quickly and precisely. Its home, an old galaxy making no new stars, is just what a neutron-star merger would need."
+    },
+    {
+      "name": "GRB 080319B",
+      "when": "19 March 2008",
+      "year": 2008,
+      "where": "About 7.5 billion light-years (redshift 0.94)",
+      "scope": "other",
+      "type": "Long · the naked-eye burst",
+      "url": "https://science.psu.edu/news/superbright-explosion-most-distant-object-ever-visible-naked-eye",
+      "desc": "Its afterglow briefly reached magnitude 5 to 6 — visible without a telescope from a dark site, the most distant thing ever seen with the naked eye."
+    },
+    {
+      "name": "GRB 090423",
+      "when": "23 April 2009",
+      "year": 2009,
+      "where": "Redshift 8.26",
+      "scope": "other",
+      "type": "Long · record distance",
+      "url": "https://arxiv.org/abs/0906.1577",
+      "desc": "Farther than any galaxy (redshift 6.96) or quasar (6.43) then confirmed — light from when the first stars were reionising the universe."
+    },
+    {
+      "name": "GRB 170817A",
+      "when": "17 August 2017",
+      "year": 2017,
+      "where": "Galaxy NGC 4993 in Hydra · about 130 million light-years",
+      "scope": "other",
+      "type": "Short · with gravitational waves",
+      "url": "https://chandra.si.edu/press/17_releases/press_101617.html",
+      "desc": "Arrived about 1.7 seconds after LIGO and Virgo heard two neutron stars merge, proving such crashes make short bursts. Telescopes then found the glowing kilonova."
+    },
+    {
+      "name": "GRB 190114C",
+      "when": "14 January 2019",
+      "year": 2019,
+      "where": "Another galaxy",
+      "scope": "other",
+      "type": "Long · first at TeV energies",
+      "url": "https://arxiv.org/abs/2006.07249",
+      "desc": "The MAGIC telescopes caught gamma rays a trillion times more energetic than visible light from a burst's afterglow — a long-predicted component never seen before."
+    },
+    {
+      "name": "GRB 211211A",
+      "when": "11 December 2021",
+      "year": 2021,
+      "where": "About 350 megaparsecs away",
+      "scope": "other",
+      "type": "Long · but from a merger",
+      "url": "https://arxiv.org/abs/2204.10864",
+      "desc": "A burst lasting about a minute, yet followed by a kilonova and no supernova — so it came from a neutron-star merger, not a collapsing star."
+    },
+    {
+      "name": "GRB 221009A — the BOAT",
+      "when": "9 October 2022",
+      "year": 2022,
+      "where": "Light travelling about 1.9 billion years",
+      "scope": "other",
+      "type": "Long · brightest of all time",
+      "url": "https://www.nasa.gov/universe/nasa-missions-study-what-may-be-a-1-in-10000-year-gamma-ray-burst/",
+      "desc": "About 70 times brighter than any burst seen before — the kind of event expected roughly once in 10,000 years."
+    },
+    {
+      "name": "GRB 230307A",
+      "when": "7 March 2023",
+      "year": 2023,
+      "where": "Another galaxy",
+      "scope": "other",
+      "type": "Long · heavy elements",
+      "url": "https://arxiv.org/abs/2307.02098",
+      "desc": "Another long burst from a merger. Webb found the heavy element tellurium in its kilonova, and light from freshly made lanthanides."
+    },
+    {
+      "name": "GRB 250702B",
+      "when": "2 July 2025",
+      "year": 2025,
+      "where": "Another galaxy, located by ESO's VLT",
+      "scope": "other",
+      "type": "Ultra-long · repeating",
+      "url": "https://eso.org/public/news/eso2514/",
+      "desc": "Repeated several times over about a day — 100 to 1,000 times longer than most bursts. What caused it is still debated."
+    }
+  ],
+  "studies": [
+    {
+      "year": 1973,
+      "who": "Klebesadel, Strong & Olson",
+      "title": "Observations of Gamma-Ray Bursts of Cosmic Origin",
+      "journal": "The Astrophysical Journal",
+      "topic": "Discovery",
+      "doi": "10.1086/181225",
+      "why": "Announced 16 bursts recorded by Vela satellites between July 1969 and July 1972, and showed they came from neither Earth nor the Sun."
+    },
+    {
+      "year": 1992,
+      "who": "Meegan et al.",
+      "title": "Spatial distribution of γ-ray bursts observed by BATSE",
+      "journal": "Nature",
+      "topic": "Distance",
+      "doi": "10.1038/355143a0",
+      "why": "NASA's BATSE saw bursts spread evenly over the whole sky, not along the Milky Way — a strong hint they come from far beyond it."
+    },
+    {
+      "year": 1993,
+      "who": "Kouveliotou et al.",
+      "title": "Identification of two classes of gamma-ray bursts",
+      "journal": "The Astrophysical Journal",
+      "topic": "Two kinds",
+      "doi": "10.1086/186969",
+      "why": "Split bursts into short ones and long ones, with the dividing line at about two seconds."
+    },
+    {
+      "year": 1997,
+      "who": "Costa et al.",
+      "title": "Discovery of an X-ray afterglow associated with the γ-ray burst of 28 February 1997",
+      "journal": "Nature",
+      "topic": "Afterglows",
+      "doi": "10.1038/42885",
+      "why": "The first afterglow: BeppoSAX saw X-rays fading for days after the burst."
+    },
+    {
+      "year": 1997,
+      "who": "van Paradijs et al.",
+      "title": "Transient optical emission from the error box of the γ-ray burst of 28 February 1997",
+      "journal": "Nature",
+      "topic": "Afterglows",
+      "doi": "10.1038/386686a0",
+      "why": "The same burst's fading visible-light afterglow, opening the way to finding its galaxy."
+    },
+    {
+      "year": 1998,
+      "who": "Galama et al.",
+      "title": "An unusual supernova in the error box of the γ-ray burst of 25 April 1998",
+      "journal": "Nature",
+      "topic": "Long bursts",
+      "doi": "10.1038/27150",
+      "why": "SN 1998bw appeared where and when the burst went off — the first link between bursts and exploding stars."
+    },
+    {
+      "year": 2003,
+      "who": "Hjorth et al.",
+      "title": "A very energetic supernova associated with the γ-ray burst of 29 March 2003",
+      "journal": "Nature",
+      "topic": "Long bursts",
+      "doi": "10.1038/nature01750",
+      "why": "A hypernova at the same time and place as a burst, favouring the ‘collapsar’ model of collapsing massive stars."
+    },
+    {
+      "year": 2004,
+      "who": "Gehrels et al.",
+      "title": "The Swift Gamma-Ray Burst Mission",
+      "journal": "The Astrophysical Journal",
+      "topic": "Missions",
+      "doi": "10.1086/422091",
+      "why": "The satellite built to find bursts and swing round to their afterglows within minutes."
+    },
+    {
+      "year": 2005,
+      "who": "Gehrels et al.",
+      "title": "A short γ-ray burst apparently associated with an elliptical galaxy at redshift z = 0.225",
+      "journal": "Nature",
+      "topic": "Short bursts",
+      "doi": "10.1038/nature04142",
+      "why": "The first quickly pinpointed short burst, in an old galaxy — exactly where merging neutron stars would be expected."
+    },
+    {
+      "year": 2008,
+      "who": "Racusin et al.",
+      "title": "Broadband observations of the naked-eye γ-ray burst GRB 080319B",
+      "journal": "Nature",
+      "topic": "Long bursts",
+      "doi": "10.1038/nature07270",
+      "why": "Its visible flash peaked at magnitude 5.3, and the data suggest we were looking straight down a very narrow jet."
+    },
+    {
+      "year": 2009,
+      "who": "Tanvir et al.",
+      "title": "A γ-ray burst at a redshift of z ≈ 8.2",
+      "journal": "Nature",
+      "topic": "Distance",
+      "doi": "10.1038/nature08459",
+      "why": "GRB 090423 beat every known galaxy and quasar for distance, showing massive stars were dying in the universe's first few hundred million years."
+    },
+    {
+      "year": 2017,
+      "who": "LIGO, Virgo, Fermi & INTEGRAL",
+      "title": "Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A",
+      "journal": "The Astrophysical Journal Letters",
+      "topic": "Short bursts",
+      "doi": "10.3847/2041-8213/aa920c",
+      "why": "Confirmed neutron-star mergers make short bursts, and the 1.74-second gap showed gravity travels at the speed of light to within a tiny fraction."
+    },
+    {
+      "year": 2019,
+      "who": "MAGIC Collaboration",
+      "title": "Teraelectronvolt emission from the γ-ray burst GRB 190114C",
+      "journal": "Nature",
+      "topic": "Afterglows",
+      "doi": "10.1038/s41586-019-1750-x",
+      "why": "The first burst seen at TeV energies, revealing a new afterglow component as powerful as the known one."
+    },
+    {
+      "year": 2022,
+      "who": "Rastinejad et al.",
+      "title": "A kilonova following a long-duration gamma-ray burst at 350 Mpc",
+      "journal": "Nature",
+      "topic": "Oddballs",
+      "doi": "10.1038/s41586-022-05390-w",
+      "why": "A minute-long burst followed by a kilonova: long bursts can come from mergers too."
+    },
+    {
+      "year": 2023,
+      "who": "Burns et al.",
+      "title": "GRB 221009A: The BOAT",
+      "journal": "The Astrophysical Journal Letters",
+      "topic": "Records",
+      "doi": "10.3847/2041-8213/acc39c",
+      "why": "Compared the BOAT with half a century of bursts: the brightest ever detected, and a once-in-10,000-years event."
+    },
+    {
+      "year": 2023,
+      "who": "Levan et al.",
+      "title": "Heavy-element production in a compact object merger observed by JWST",
+      "journal": "Nature",
+      "topic": "Oddballs",
+      "doi": "10.1038/s41586-023-06759-1",
+      "why": "Webb spotted tellurium in the kilonova after GRB 230307A — direct evidence such crashes forge heavy elements."
+    }
+  ],
+  "watch": [
+    {
+      "t": "Fermi — gamma-ray bursts",
+      "u": "https://fermi.gsfc.nasa.gov/ssc/observations/types/grbs/",
+      "s": "NASA's Fermi catches about 240 bursts a year; its science centre's guide to them."
+    },
+    {
+      "t": "GCN — General Coordinates Network",
+      "u": "https://gcn.nasa.gov/",
+      "s": "Where new bursts are announced to observatories within seconds — the public feed astronomers race on."
+    },
+    {
+      "t": "Swift",
+      "u": "https://swift.gsfc.nasa.gov/",
+      "s": "The burst-hunting satellite that pins down afterglows within minutes."
+    },
+    {
+      "t": "SVOM",
+      "u": "https://www.svom.eu/en/home/",
+      "s": "The China–France burst mission launched in 2024, built to catch very distant ones."
+    }
+  ]
+}
