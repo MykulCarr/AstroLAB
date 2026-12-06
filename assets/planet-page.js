@@ -2,6 +2,7 @@
    Each page names its planet in <main data-planet="Mars">. Tonight and Coming up are
    planets.js, which filters itself to that planet; this fills the rest: the facts, what
    you'll see (sky-guide.js), highlights (data/planet-facts.json, from NASA's facts page),
+   a timeline of past exploration and its key findings (planet-facts.json `exploration`),
    the missions there (data/missions.json) and the latest headlines naming it
    (Spaceflight News API — the page's only outside request, as on /planets). */
 (() => {
@@ -45,11 +46,24 @@
       const now = there.filter((m) => m.dest === key && m.status && m.status.cls === "active-mission");
       const past = there.filter((m) => !now.includes(m));
       const link = (m) => `<a href="/mission?id=${encodeURIComponent(m.id)}">${esc(m.emoji || "")} ${esc(m.name)}</a>`;
+      fillHistory(f, missions, link);
       el.innerHTML = (now.length
         ? `<ul class="pl-mission-list">${now.map((m) => `<li><span>${link(m)} <span class="pl-status">${esc(m.status.label)}</span></span><small>${esc(m.tagline || "")}</small></li>`).join("")}</ul>`
         : `<p class="pl-quiet">No spacecraft is working at ${esc(NAME)} right now.</p>`)
         + (past.length ? `<p class="pl-past"><b>Visited before by</b> ${past.map(link).join(" · ")}</p>` : "");
-    } catch { el.innerHTML = `<p class="pl-quiet">Couldn't load the missions list.</p>`; }
+    } catch { el.innerHTML = `<p class="pl-quiet">Couldn't load the missions list.</p>`; $("#ppHistory").innerHTML = ""; }
+  }
+
+  /* ---------- exploration so far: a curated timeline (planet-facts.json `exploration`),
+     each beat linked to its mission page, where the full story and its source live ---------- */
+  function fillHistory(f, missions, link) {
+    const el = $("#ppHistory");
+    if (!el) return;
+    const rows = (f.exploration || []).map((e) => ({ ...e, m: missions.find((m) => m.id === e.id) })).filter((e) => e.m);
+    el.innerHTML = rows.length
+      ? `<ol class="pp-timeline">${rows.map((e) => `<li><span class="pp-when">${esc(e.when)}</span><div>${link(e.m)}<p>${esc(e.s)}</p></div></li>`).join("")}</ol>
+        ${window.Provenance ? Provenance.line(f.explorationChecked, "pl-checked") : ""}`
+      : `<p class="pl-quiet">No exploration history yet.</p>`;
   }
 
   /* ---------- headlines naming the planet ---------- */
@@ -68,6 +82,6 @@
 
   fetch("/data/planet-facts.json").then((r) => r.json())
     .then((d) => { const f = d.planets[NAME] || {}; fillFacts(f); fillMissions(f); })
-    .catch(() => { $("#ppFacts").innerHTML = `<p class="pl-quiet">Couldn't load this planet's facts right now.</p>`; });
+    .catch(() => { $("#ppHistory").innerHTML = ""; $("#ppFacts").innerHTML = `<p class="pl-quiet">Couldn't load this planet's facts right now.</p>`; });
   fillNews();
 })();

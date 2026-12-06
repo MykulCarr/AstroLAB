@@ -4,6 +4,11 @@
     "Mercury": {
       "emoji": "☿️", "diameter_km": 4879, "sun_mkm": 57.9, "day_h": 4222.6, "year_d": 88.0, "temp_c": 167, "moons": 0, "rings": false,
       "flybys": [],
+      "exploration": [
+        { "when": "1974–75", "id": "mariner-10", "s": "First close look: mapped about 45% of the surface and found a weak magnetic field — a surprise for such a small, slow-spinning planet." },
+        { "when": "2011–15", "id": "messenger", "s": "First to orbit Mercury: imaged the whole planet and confirmed water ice hiding in permanently shadowed craters near the poles." }
+      ],
+      "explorationChecked": { "date": "2026-12-05", "source": "AstroLAB mission pages", "url": "https://astrolaboratory.net/missions" },
       "highlights": [
         { "t": "Scorching days, freezing nights", "s": "Daytime highs reach 430 °C; at night the surface drops to −180 °C." },
         { "t": "The Caloris Basin", "s": "An impact basin 1,550 km across." },
@@ -17,6 +22,16 @@
       "emoji": "♀️", "diameter_km": 12104, "sun_mkm": 108.2, "day_h": 2802.0, "year_d": 224.7, "temp_c": 464, "moons": 0, "rings": false,
       "note": "Spins backwards, so the Sun rises in the west.",
       "flybys": ["messenger", "bepicolombo", "galileo"],
+      "exploration": [
+        { "when": "1962", "id": "mariner-2", "s": "The first successful flyby of another planet showed Venus's surface is hundreds of degrees hot." },
+        { "when": "1970", "id": "venera-7", "s": "First soft landing on another planet, and the first data sent from the surface of one." },
+        { "when": "1975", "id": "venera-9", "s": "The first photograph from the surface of another planet: a rocky Venusian landscape." },
+        { "when": "1982", "id": "venera-13", "s": "The first colour pictures from Venus's surface, and a drilled and analysed soil sample." },
+        { "when": "1990–94", "id": "magellan", "s": "Radar mapped about 98% of the surface through the clouds." },
+        { "when": "2006–14", "id": "venus-express", "s": "Found signs that volcanoes erupted recently, and perhaps still do." },
+        { "when": "2015–24", "id": "akatsuki", "s": "Caught a bow-shaped wave 10,000 km long standing still above a highland while the clouds raced past." }
+      ],
+      "explorationChecked": { "date": "2026-12-05", "source": "AstroLAB mission pages", "url": "https://astrolaboratory.net/missions" },
       "highlights": [
         { "t": "Hottest planet", "s": "The surface sits at about 467 °C — hotter than Mercury, though nearly twice as far from the Sun." },
         { "t": "Crushing air", "s": "Pressure at the surface is about 93 times sea level on Earth." },
@@ -29,6 +44,18 @@
     "Mars": {
       "emoji": "♂️", "diameter_km": 6792, "sun_mkm": 228.0, "day_h": 24.7, "year_d": 687.0, "temp_c": -65, "moons": 2, "rings": false,
       "flybys": [],
+      "exploration": [
+        { "when": "1965", "id": "mariner-4", "s": "The first close-up pictures: a bleak, cratered world, not the canals many had pictured." },
+        { "when": "1971", "id": "mariner-9", "s": "The first spacecraft to orbit another planet mapped Mars from above." },
+        { "when": "1976", "id": "viking-1", "s": "The first long-lived lander photographed the surface and ran the first search for life on another planet — with results still debated." },
+        { "when": "1997", "id": "mars-pathfinder", "s": "Sojourner became the first wheeled rover on another planet." },
+        { "when": "2004", "id": "mer", "s": "Spirit and Opportunity found minerals, like hematite 'blueberries', that formed in water." },
+        { "when": "2008", "id": "phoenix", "s": "Dug up water ice just beneath the soil near the north pole." },
+        { "when": "2012", "id": "curiosity", "s": "Showed Gale Crater once held a lake." },
+        { "when": "2018–22", "id": "insight", "s": "First to measure marsquakes, revealing the size of Mars's core, mantle and crust." },
+        { "when": "2021", "id": "perseverance", "s": "Started sealing rock samples for a future return to Earth; its helicopter Ingenuity made the first powered flight on another planet." }
+      ],
+      "explorationChecked": { "date": "2026-12-05", "source": "AstroLAB mission pages", "url": "https://astrolaboratory.net/missions" },
       "highlights": [
         { "t": "Olympus Mons", "s": "The largest volcano in the solar system: more than 40 km tall from base to summit, with a base as big as Arizona." },
         { "t": "Valles Marineris", "s": "The largest canyon in the solar system, about 3,870 km long." },
@@ -41,6 +68,13 @@
     "Jupiter": {
       "emoji": "♃", "diameter_km": 142984, "sun_mkm": 778.5, "day_h": 9.9, "year_d": 4331, "temp_c": -110, "moons": 115, "rings": true,
       "flybys": ["pioneer-11", "voyager-1", "voyager-2", "new-horizons"],
+      "exploration": [
+        { "when": "1973", "id": "pioneer-10", "s": "The first spacecraft through the asteroid belt and past Jupiter." },
+        { "when": "1979", "id": "voyager-1", "s": "Revealed active volcanoes on the moon Io." },
+        { "when": "1995–2003", "id": "galileo", "s": "The first Jupiter orbiter dropped a probe into the atmosphere and found strong evidence of a salty ocean under Europa's ice." },
+        { "when": "2016–", "id": "juno", "s": "Found a core larger and more diffuse than expected, and jet streams reaching thousands of kilometres deep." }
+      ],
+      "explorationChecked": { "date": "2026-12-05", "source": "AstroLAB mission pages", "url": "https://astrolaboratory.net/missions" },
       "highlights": [
         { "t": "The Great Red Spot", "s": "A storm twice as wide as Earth, watched for more than 300 years." },
         { "t": "Ganymede", "s": "The largest moon in the solar system — bigger than the planet Mercury." },
@@ -53,6 +87,12 @@
     "Saturn": {
       "emoji": "♄", "diameter_km": 120536, "sun_mkm": 1432.0, "day_h": 10.7, "year_d": 10747, "temp_c": -140, "moons": 293, "rings": true,
       "flybys": ["voyager-1", "voyager-2"],
+      "exploration": [
+        { "when": "1979", "id": "pioneer-11", "s": "The first flyby of Saturn." },
+        { "when": "1980–81", "id": "voyager-1", "s": "Voyager 1 and 2 revealed the intricate structure of Saturn's rings." },
+        { "when": "2004–17", "id": "cassini", "s": "Found icy geysers at Enceladus's south pole and seas of liquid methane on Titan, where its Huygens probe landed." }
+      ],
+      "explorationChecked": { "date": "2026-12-05", "source": "AstroLAB mission pages", "url": "https://astrolaboratory.net/missions" },
       "highlights": [
         { "t": "The Cassini Division", "s": "The dark gap between rings A and B is 4,700 km wide." },
         { "t": "A hexagon at the pole", "s": "A six-sided jet stream about 30,000 km across circles Saturn's north pole." },
@@ -65,6 +105,10 @@
       "emoji": "⛢", "diameter_km": 51118, "sun_mkm": 2867.0, "day_h": 17.2, "year_d": 30589, "temp_c": -195, "moons": 29, "rings": true,
       "note": "Spins tipped on its side, and backwards.",
       "flybys": ["voyager-2"],
+      "exploration": [
+        { "when": "1986", "id": "voyager-2", "s": "The only visit so far found 10 new moons." }
+      ],
+      "explorationChecked": { "date": "2026-12-05", "source": "AstroLAB mission pages", "url": "https://astrolaboratory.net/missions" },
       "highlights": [
         { "t": "Tipped on its side", "s": "Its axis is tilted about 98°, so it rolls round the Sun on its side." },
         { "t": "First planet found by telescope", "s": "William Herschel discovered it in 1781." },
@@ -77,6 +121,10 @@
     "Neptune": {
       "emoji": "♆", "diameter_km": 49528, "sun_mkm": 4515.0, "day_h": 16.1, "year_d": 59800, "temp_c": -200, "moons": 16, "rings": true,
       "flybys": ["voyager-2"],
+      "exploration": [
+        { "when": "1989", "id": "voyager-2", "s": "The only visit so far photographed the Great Dark Spot, found six new moons and saw nitrogen geysers on the moon Triton." }
+      ],
+      "explorationChecked": { "date": "2026-12-05", "source": "AstroLAB mission pages", "url": "https://astrolaboratory.net/missions" },
       "highlights": [
         { "t": "Fastest winds", "s": "Winds can exceed 2,000 km/h — about nine times stronger than Earth’s." },
         { "t": "Triton", "s": "Its big moon was found by William Lassell in 1846, just 17 days after Johann Galle spotted the planet." },
