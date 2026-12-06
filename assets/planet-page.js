@@ -44,12 +44,15 @@
       const key = NAME.toLowerCase(), fly = new Set(f.flybys || []);
       const there = missions.filter((m) => m.dest === key || fly.has(m.id));
       const now = there.filter((m) => m.dest === key && m.status && m.status.cls === "active-mission");
-      const past = there.filter((m) => !now.includes(m));
+      // "profile" = not launched yet; it must not read as a past visitor
+      const planned = there.filter((m) => m.status && m.status.cls === "profile");
+      const past = there.filter((m) => !now.includes(m) && !planned.includes(m));
       const link = (m) => `<a href="/mission?id=${encodeURIComponent(m.id)}">${esc(m.emoji || "")} ${esc(m.name)}</a>`;
       fillHistory(f, missions, link);
       el.innerHTML = (now.length
         ? `<ul class="pl-mission-list">${now.map((m) => `<li><span>${link(m)} <span class="pl-status">${esc(m.status.label)}</span></span><small>${esc(m.tagline || "")}</small></li>`).join("")}</ul>`
         : `<p class="pl-quiet">No spacecraft is working at ${esc(NAME)} right now.</p>`)
+        + (planned.length ? `<p class="pl-past"><b>Planned</b> ${planned.map(link).join(" · ")}</p>` : "")
         + (past.length ? `<p class="pl-past"><b>Visited before by</b> ${past.map(link).join(" · ")}</p>` : "");
     } catch { el.innerHTML = `<p class="pl-quiet">Couldn't load the missions list.</p>`; $("#ppHistory").innerHTML = ""; }
   }
