@@ -124,7 +124,29 @@
         return `<a class="pl-ev" href="/${slug(ONLY || planet)}"><span class="pl-ev-date">${esc(dayFmt(e.at))}</span>
           <span class="pl-ev-what"><b>${esc(e.title)}</b>${why ? `<small>${esc(why)}</small>` : ""}</span></a>`;
       }).join("");
+    fitComing();
   }
+
+  /* On /planets the list shows at most CAP events and scrolls the rest; side by side it is
+     also no taller than Tonight, so the two sections end on the same line. */
+  const CAP = 9;
+  function fitComing() {
+    const list = $("#plComing"), tonight = $("#plTonight").closest("section");
+    if (ONLY || !list) return;
+    list.style.maxHeight = "";
+    list.classList.remove("pl-scroll");
+    const kids = list.children;
+    const top = list.getBoundingClientRect().top;
+    let max = kids.length > CAP ? kids[CAP - 1].getBoundingClientRect().bottom - top : Infinity;
+    if (getComputedStyle(list.closest(".pl-pair")).display === "grid") {
+      max = Math.min(max, tonight.getBoundingClientRect().bottom - parseFloat(getComputedStyle(tonight).paddingBottom) - top);
+    }
+    if (max < list.scrollHeight - 1) {
+      list.style.maxHeight = `${Math.max(max, 200)}px`;
+      list.classList.add("pl-scroll");
+    }
+  }
+  addEventListener("resize", () => requestAnimationFrame(fitComing));
 
   async function boot() {
     renderComing();
@@ -133,6 +155,7 @@
         fetch("/data/bright-stars.json").then((r) => r.json()).then((d) => d.stars).catch(() => [])]);
       renderTonight(ONLY ? [ONLY] : names, stars);
       if (window.PlanetCards) PlanetCards.render(names);
+      fitComing();
     } catch {
       $("#plTonight").innerHTML = `<div class="tm-state">Couldn't load the planet orbits — try reloading.</div>`;
     }

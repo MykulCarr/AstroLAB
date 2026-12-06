@@ -20,6 +20,8 @@
 .pl-ev-what { display: flex; flex-direction: column; min-width: 0; }
 .pl-ev-what b { font-weight: 650; }
 .pl-ev-what small { color: var(--muted); font-size: 12.5px; }
+/* planets.js sets max-height (9 events, or Tonight's height side by side); the rest scroll. */
+.pl-scroll { overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
 
 @media (max-width: 560px) {
   .pl-row { flex-wrap: wrap; gap: 6px 12px; }
