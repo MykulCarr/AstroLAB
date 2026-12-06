@@ -63,3 +63,17 @@
 .pp-timeline p { margin: 2px 0 0; line-height: 1.5; }
 .pp-when { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
 @media (max-width: 480px) { .pp-timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Short sections in pairs (Tonight | Coming up, At a glance | What you'll see, Missions | News):
+   side by side from tablet up, stacked on phones, so small lists don't each take a full-width band. */
+@media (min-width: 641px) {
+  .pl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+}
+/* Tablet: a half column is too narrow for the one-line rows, so use the phone row layout there. */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .pl-pair .pl-row { flex-wrap: wrap; gap: 6px 12px; }
+  .pl-pair .pl-name { width: auto; flex: 1 1 calc(100% - 60px); }
+  .pl-pair .pl-when { flex-basis: 100%; order: 3; }
+  .pl-pair .pl-ev { flex-direction: column; gap: 2px; }
+  .pl-pair .pl-ev-date { width: auto; }
+}
