@@ -2,7 +2,8 @@
    Positions are computed here (planet-orbits.js) for the place saved on /sky; nothing
    about the visitor leaves the page. Coming up reads the site's own sky calendar.
    On a planet's own page (<main data-planet="Mars">, planet-page.js) both lists show
-   just that planet, and Coming up looks a year ahead instead of 60 days. */
+   just that planet, and Coming up looks a year ahead instead of 60 days. The map under
+   Tonight there is planet-map.js. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -127,12 +128,12 @@
     fitComing();
   }
 
-  /* On /planets the list shows at most CAP events and scrolls the rest; side by side it is
-     also no taller than Tonight, so the two sections end on the same line. */
+  /* The list shows at most CAP events and scrolls the rest; side by side it is also no
+     taller than Tonight (on a planet page, Tonight + the orbit map), so the two end level. */
   const CAP = 9;
   function fitComing() {
     const list = $("#plComing"), tonight = $("#plTonight").closest("section");
-    if (ONLY || !list) return;
+    if (!list) return;
     list.style.maxHeight = "";
     list.classList.remove("pl-scroll");
     const kids = list.children;
@@ -146,7 +147,8 @@
       list.classList.add("pl-scroll");
     }
   }
-  addEventListener("resize", () => requestAnimationFrame(fitComing));
+  // Tonight's height changes on resize and when the map draws; fitComing never changes it.
+  new ResizeObserver(() => requestAnimationFrame(fitComing)).observe($("#plTonight").closest("section"));
 
   async function boot() {
     renderComing();

@@ -11,7 +11,9 @@
      await PlanetOrbits.load()       → the planet names, Mercury … Neptune
      PlanetOrbits.at(name, date)     → { ra, dec, r, delta, elong, mag, size, illum, evening }
                                        degrees / AU / arcsec; illum 0–1 lit fraction;
-                                       evening = east of the Sun (an evening-sky planet) */
+                                       evening = east of the Sun (an evening-sky planet)
+     PlanetOrbits.helio(name, date)  → { x, y, z, r } heliocentric ecliptic J2000, AU
+     PlanetOrbits.path(name, date)   → [{ x, y }…] one whole orbit, for drawing (planet-map.js) */
 (() => {
   "use strict";
   const D2R = Math.PI / 180, K = 0.01720209895;   // Gaussian gravitational constant (rad/day)
@@ -57,5 +59,13 @@
     };
   }
 
-  window.PlanetOrbits = { load, at };
+  const helio = (name, date) => CometOrbit.helio(orbit(els[name], date), date);
+
+  // One lap with the elements frozen at `date`: drift over a lap is far below a pixel.
+  function path(name, date, n = 120) {
+    const o = orbit(els[name], date), lap = 2 * Math.PI / (K / Math.pow(els[name].a, 1.5)) * 864e5;
+    return Array.from({ length: n }, (_, k) => CometOrbit.helio(o, new Date(date.getTime() + lap * k / n)));
+  }
+
+  window.PlanetOrbits = { load, at, helio, path };
 })();

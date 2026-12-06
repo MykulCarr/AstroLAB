@@ -23,6 +23,24 @@
 /* planets.js sets max-height (9 events, or Tonight's height side by side); the rest scroll. */
 .pl-scroll { overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
 
+/* A planet page's "Where it is now" map (planet-map.js); aspect-ratio keeps its space
+   before it draws, so Coming up's cap is measured against the final height. */
+.pm-wrap { margin-top: 18px; }
+.pm-wrap h3 { margin: 0 0 8px; font-size: 15px; }
+.pm-map { max-width: 340px; aspect-ratio: 1; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--border); background: radial-gradient(circle at center, rgba(255,196,64,.08), var(--panel) 60%); }
+.pm-map svg { display: block; width: 100%; height: auto; }
+.pm-orbit { fill: none; stroke: rgba(255,255,255,.13); stroke-width: 1; }
+.pm-earth-orbit { stroke: rgba(56,189,248,.3); }
+.pm-orbit.pm-me { stroke: var(--accent-2); stroke-width: 1.6; opacity: .8; }
+.pm-sun { fill: #ffd166; filter: drop-shadow(0 0 6px rgba(255,209,102,.8)); }
+.pm-other { fill: rgba(255,255,255,.4); }
+.pm-earth { fill: var(--cool); stroke: #0a0f1a; stroke-width: 1.5; }
+.pm-planet { fill: var(--accent-2); stroke: #0a0f1a; stroke-width: 1.5; }
+.pm-sight { stroke: rgba(255,255,255,.35); stroke-width: 1; stroke-dasharray: 3 3; }
+.pm-lbl { fill: var(--text); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: #0a0f1a; stroke-width: 3px; }
+.pm-me-lbl { font-size: 12.5px; font-weight: 700; }
+.pm-note { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; line-height: 1.5; }
+
 @media (max-width: 560px) {
   .pl-row { flex-wrap: wrap; gap: 6px 12px; }
   .pl-name { width: auto; flex: 1 1 calc(100% - 60px); }
