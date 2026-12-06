@@ -48,9 +48,13 @@
       const planned = there.filter((m) => m.status && m.status.cls === "profile");
       const past = there.filter((m) => !now.includes(m) && !planned.includes(m));
       const link = (m) => `<a href="/mission?id=${encodeURIComponent(m.id)}">${esc(m.emoji || "")} ${esc(m.name)}</a>`;
+      // launched but not arrived: missions.json says so in `when` ("2024 – en route")
+      const badge = (m) => /en route/i.test(m.when || "")
+        ? `<span class="pl-status is-enroute">ON THE WAY</span>`
+        : `<span class="pl-status">${esc(m.status.label)}</span>`;
       fillHistory(f, missions, link);
       el.innerHTML = (now.length
-        ? `<ul class="pl-mission-list">${now.map((m) => `<li><span>${link(m)} <span class="pl-status">${esc(m.status.label)}</span></span><small>${esc(m.tagline || "")}</small></li>`).join("")}</ul>`
+        ? `<ul class="pl-mission-list">${now.map((m) => `<li><span>${link(m)} ${badge(m)}</span><small>${esc(m.tagline || "")}</small></li>`).join("")}</ul>`
         : `<p class="pl-quiet">No spacecraft is working at ${esc(NAME)} right now.</p>`)
         + (planned.length ? `<p class="pl-past"><b>Planned</b> ${planned.map(link).join(" · ")}</p>` : "")
         + (past.length ? `<p class="pl-past"><b>Visited before by</b> ${past.map(link).join(" · ")}</p>` : "");

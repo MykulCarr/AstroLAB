@@ -69,6 +69,7 @@
 .pl-mission-list a, .pl-news-list a, .pl-past a { color: var(--accent-2); }
 .pl-mission-list small, .pl-news-list small { color: var(--muted); font-size: 12.5px; }
 .pl-status { font-size: 11px; font-weight: 700; color: var(--good); margin-left: 6px; }
+.pl-status.is-enroute { color: var(--warm); }
 .pl-past { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
 .pl-past b { color: var(--text); }
 .pl-quiet { color: var(--faint); font-size: 12.5px; margin: 8px 0 0; }
