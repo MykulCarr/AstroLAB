@@ -32,6 +32,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
     └ Mercury … Neptune (/mercury, /venus, /mars, /jupiter, /saturn, /uranus, /neptune) — no nav link; reached from Planets
     └ The Moon (/moon) — no nav link; reached from Planets and the home Moon tile
   Observatory  (/observatory/) 🔒           Missions      (/missions)
+                                              └ one page per mission: /mission?id=<id> (one template, mission.html) — no nav link; reached from Missions
   Telescope    (/telescope/)   🔒           Currents      (/currents)
                                               └ the 13 big programs: /jwst, /hubble, /roman, /rubin, /euclid, /gaia, /chandra, /desi, /simons-observatory, /eht, /ligo, /alma, /ska — no nav link; reached from Currents
   Fireballs    (/fireballs)                 Deep Sky      (/deepsky)
@@ -69,7 +70,7 @@ AstroLAB
 └─ The Sun & spaceflight (Row 2)
     ├─ Space Weather .. Sun/aurora/geomagnetic conditions + near-Earth-object orbit map
     ├─ Launches ....... upcoming + recent rocket launches (cached LL2)
-    ├─ Missions ....... mission-story catalogue (NASA/intl/commercial) + recaps, launch trackers, probe positions
+    ├─ Missions ....... mission catalogue (NASA/intl/commercial); each mission has its own page, /mission?id=<id>, with recaps, launch trackers, probe positions
     ├─ Currents ....... research programs & observatories; big ones have their own page (/jwst …; /currents#<name> opens a card or forwards to its page)
     ├─ Deep Sky ....... 12 researched topics (black holes … dark energy), linked to Currents and the Sky chart
     ├─ Supernovae ..... how stars explode, 15 historic events, 17 landmark studies (DOI-linked)
@@ -97,7 +98,8 @@ Page-specific files:
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [impacts-fireballs.js](assets/impacts-fireballs.js), [event-filters.js](assets/event-filters.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball-archive`, `/api/skyfall-archive` |
-| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js), [mission-recap.js](assets/mission-recap.js), [mission-replay.js](assets/mission-replay.js), [mission-launch.js](assets/mission-launch.js), [mission-probe.js](assets/mission-probe.js), [mission-journey.js](assets/mission-journey.js), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched), `/api/launches`, `/api/probes` |
+| Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) (hub: filters + card grid), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched); cards link to each mission's page |
+| Mission pages (/mission?id=…) | [mission.html](mission.html) (one template for all 162; absolute asset paths) | [mission-page.js](assets/mission-page.js), [mission-story.js](assets/mission-story.js) (`MissionStory.html`/`hydrate`), + mission-recap/replay/launch/probe/journey, provenance | missions.css + deep-page.css + library.css | `data/missions.json`, `/api/launches`, `/api/probes`, `/api/probe-paths` |
 | Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
 | Comet pages (/halley … 12) | [halley.html](halley.html) etc. (one per `comets-history.json` entry with `page:`, `<main data-comet="<des>">`) | comets-history.js (`bodyHtml`, `key`), comets.js (exposes `window.CometsLive`, skips the hub), comet-orbit, comet-map, sun-moon, sky-astro, messier-tonight, provenance, [comet-page.js](assets/comet-page.js) (shared) | comets.css + planets.css + deep-page.css + library.css | `data/comets-history.json`, `/api/comets` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
@@ -401,7 +403,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   bar and its paragraphs in columns. Open a paragraph with `<b>Lead.</b>` to give it a
   small heading. Never restyle it per page; every page that gains an About uses this.
 - **Deep links into a page** (what the Library search links to): `/messier#m42`,
-  `/missions#<id>`, `/guides#<details id>`, `/glossary?q=<term>`, `/sky?find=<name>`
+  `/mission?id=<id>` (old `/missions#<id>` forwards there), `/guides#<details id>`, `/glossary?q=<term>`, `/sky?find=<name>`
   (also `?ra=&dec=&name=`, and `?t=<ISO time>` to set the chart's moment). A `#id` naming a `<details>` (or a block holding one) is
   opened, scrolled to and flashed by `AstroShell.openHash()` in `astro-shell.js`;
   pages that render their list late call it again once the list exists (Missions does).

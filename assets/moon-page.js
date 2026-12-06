@@ -72,7 +72,7 @@
     try {
       const all = (await fetch("/data/missions.json").then((r) => r.json())).filter((m) => m.dest === "moon");
       const cls = (m) => (m.status && m.status.cls) || "";
-      const link = (m) => `<a href="/missions#${encodeURIComponent(m.id)}">${esc(m.emoji || "")} ${esc(m.name)}</a>`;
+      const link = (m) => `<a href="/mission?id=${encodeURIComponent(m.id)}">${esc(m.emoji || "")} ${esc(m.name)}</a>`;
       const row = (m) => `<li><span>${link(m)} <span class="pl-status">${esc(m.status.label)}</span></span><small>${esc(m.tagline || "")}</small></li>`;
       const now = all.filter((m) => cls(m) === "active-mission"), next = all.filter((m) => cls(m) === "profile");
       const past = all.filter((m) => !now.includes(m) && !next.includes(m));

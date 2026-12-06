@@ -2,7 +2,7 @@
    an index of it grouped by type. Everything comes from files the site already
    serves (data/*.json, the chart's own constellation list, guides.html), read in the
    browser — no new requests leave the site. Each entry links straight to its item:
-   /messier#m42, /missions#<id>, /guides#<id>, /glossary?q=<term>, /sky?find=<name>. */
+   /messier#m42, /mission?id=<id>, /guides#<id>, /glossary?q=<term>, /sky?find=<name>. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -30,7 +30,7 @@
           name: p.name, sub: p.en && p.en !== p.name ? `“${p.en}”` : "Constellation", text: `${p.desig} ${p.gen}`, href: `/sky?find=${enc(p.name)}` })) },
     { key: "missions", ico: "🗺️", title: "Missions", page: "/missions", pageName: "Missions",
       load: async () => ((await get("/data/missions.json")) || []).map((m) => ({
-        name: m.name, sub: [m.operator, m.when].filter(Boolean).join(" · "), text: `${m.tagline || ""} ${m.vehicle || ""}`, href: `/missions#${enc(m.id)}` })) },
+        name: m.name, sub: [m.operator, m.when].filter(Boolean).join(" · "), text: `${m.tagline || ""} ${m.vehicle || ""}`, href: `/mission?id=${enc(m.id)}` })) },
     { key: "events", ico: "📅", title: "Sky events", page: "/thismonth", pageName: "This Month's Sky",
       load: async () => { const d = await get("/data/astronomy-events.json"); return [...(d?.recurringEvents || []), ...(d?.events || [])].map((e) => ({
         name: stripIcon(e.title), sub: e.dateDisplay || e.date, text: `${e.type} ${e.description || ""}`, href: "/thismonth" })); } },

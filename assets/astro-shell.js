@@ -14,6 +14,7 @@
       .map((key) => ({ key, href: `/${key}`, label: key, ico: "☄️", parent: "comets" })),
     { key: "skywatch",     href: "/skywatch",     label: "Skywatch",      ico: "👁️" },
     { key: "missions",     href: "/missions",     label: "Missions",      ico: "🗺️" },
+    { key: "mission",      href: "/missions",     label: "Mission",       ico: "🗺️", parent: "missions" },  // /mission?id=… pages
     { key: "launches",     href: "/launches",     label: "Launches",      ico: "🚀" },
     { key: "currents",     href: "/currents",     label: "Currents",      ico: "🌊" },
     // The big programs' own pages: not in the nav rows, listed so Currents lights up on them.

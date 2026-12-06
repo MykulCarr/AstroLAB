@@ -21,9 +21,12 @@ Order — most value for least new machinery first:
    Twelve pages (/halley, /hale-bopp, /3i-atlas, …), one renderer (`assets/comet-page.js`):
    the `comets-history.json` entry (marked `page:`) + where it is now from the MPC orbit.
    The other 44 historical comets keep their pop-up; give one `page:` to promote it.
-5. **Missions → a page per mission** (93). Highest value, but 93 static files is too many:
-   needs one template route (e.g. `/mission?id=` or a Pages Function for `/missions/<id>`).
-   That is a structural/routing choice — **ask Mike first**.
+5. **Missions → a page per mission** — DONE 2026-12-05 (Mike chose one template route, #c1pls).
+   All 162 missions from one static page, `mission.html` at `/mission?id=<id>`
+   (`assets/mission-page.js` + the story renderer moved to `assets/mission-story.js`).
+   The /missions cards link to it; old `/missions#<id>` links forward. Not in the sitemap
+   (query-string pages; a Function for `/missions/<id>` with real tags is the upgrade if
+   search traffic ever matters).
 
 Each step: lint, docs (the three in `docs/`), /sources and privacy.html if a new
 outside call appears, phone + desktop screenshot, commit. One step per session.

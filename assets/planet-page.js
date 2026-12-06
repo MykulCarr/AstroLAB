@@ -44,7 +44,7 @@
       const there = missions.filter((m) => m.dest === key || fly.has(m.id));
       const now = there.filter((m) => m.dest === key && m.status && m.status.cls === "active-mission");
       const past = there.filter((m) => !now.includes(m));
-      const link = (m) => `<a href="/missions#${encodeURIComponent(m.id)}">${esc(m.emoji || "")} ${esc(m.name)}</a>`;
+      const link = (m) => `<a href="/mission?id=${encodeURIComponent(m.id)}">${esc(m.emoji || "")} ${esc(m.name)}</a>`;
       el.innerHTML = (now.length
         ? `<ul class="pl-mission-list">${now.map((m) => `<li><span>${link(m)} <span class="pl-status">${esc(m.status.label)}</span></span><small>${esc(m.tagline || "")}</small></li>`).join("")}</ul>`
         : `<p class="pl-quiet">No spacecraft is working at ${esc(NAME)} right now.</p>`)

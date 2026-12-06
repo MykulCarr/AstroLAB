@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mission — AstroLAB</title>
+  <meta name="description" content="One mission's full story from AstroLAB's catalogue: what it did, the firsts it claimed, the trouble it ran into and what it left behind." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="/brand/astrolab-favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/astrolab-favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/brand/astrolab-favicon-16.png" />
+  <link rel="apple-touch-icon" href="/brand/astrolab-icon-180-apple.png" />
+  <link rel="stylesheet" href="/assets/astro.css?v=2026-11-21b" />
+  <link rel="stylesheet" href="/assets/library.css?v=2026-11-20" />
+  <link rel="stylesheet" href="/assets/deep-page.css?v=2026-12-05" />
+  <link rel="stylesheet" href="/assets/missions.css?v=2026-12-07" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <!-- One template for every mission: /mission?id=<id>, where id is the entry's `id`
+       in data/missions.json. mission-page.js fills it in. -->
+  <main id="main" tabindex="-1" class="wrap">
+    <section class="page-title">
+      <a class="sn-back" href="/missions">← Missions</a>
+      <h1 id="msTitle">🚀 Mission</h1>
+      <p class="lib-intro" id="msTag"></p>
+    </section>
+
+    <div class="mission-body mission-page" id="msBody">
+      <div class="tm-loading"><span class="spinner"></span> Loading…</div>
+    </div>
+
+    <section class="page-note">
+      <h2>About this page</h2>
+      <p><b>The story, firsts and numbers</b> are kept by hand from the operator's own announcements and the sources linked; the ✓ Checked line says when and against what. Dates are UTC. Live panels — where a probe is now, its path, an upcoming launch — come from NASA/JPL and Launch Library 2 through AstroLAB's own server, so those services never see you.</p>
+    </section>
+  </main>
+
+  <footer id="astro-footer"></footer>
+  <script defer src="/assets/astro-shell.js?v=2026-12-07"></script>
+  <script defer src="/assets/mission-replay.js"></script>
+  <script defer src="/assets/mission-recap.js"></script>
+  <script defer src="/assets/mission-launch.js"></script>
+  <script defer src="/assets/mission-probe.js"></script>
+  <script defer src="/assets/mission-journey.js"></script>
+  <script defer src="/assets/provenance.js"></script>
+  <script defer src="/assets/mission-story.js"></script>
+  <script defer src="/assets/mission-page.js"></script>
+</body>
+</html>
