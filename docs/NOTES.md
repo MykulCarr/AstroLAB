@@ -578,3 +578,8 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Deployed to beta and checked at 1440 and 390 px (no script errors). Comet/Currents pages only got the stylesheet cache-bump.
 - Noticed: on planet pages "Coming up" (12 months) is much longer than "Tonight", so the left column has empty space.
   Capping that list (e.g. first 6 + "show all") would tighten it further — left for Mike to decide.
+
+## 2026-12-05 (night) — Page breakouts released
+- Mike reviewed and approved everything waiting on beta (#p8gz3 planets, #quw1k /moon, #ktp4h 13 program pages, #au3fi 12 comet pages, #ymaa3 /mission template, #8lvz2 exploration, #slesm/#5pqiq/#jq09c layout). All ticked.
+- Redeployed beta on wrangler 4.171.0 (was 4.170), spot-checked, then deployed production. Live /planets, /jupiter, /moon, /jwst, /halley, /mission?id=voyager-1: no script errors; Jupiter checked by eye at 390px and desktop.
+- Still open from earlier: "Visited before by" on /mars lists Rosalind Franklin (not launched).
