@@ -63,7 +63,9 @@
   works). `npm run prune` alone is a dry run that lists each copy with its HTTP
   status — anything but 302 on an old copy means the guard has slipped. The
   copy holding the `beta` alias refuses deletion and is skipped on purpose. A
-  bare `wrangler pages deploy` skips the prune; use the npm scripts.
+  bare `wrangler pages deploy` skips the prune; use the npm scripts. `--check`
+  is the dry run that exits 1 if any copy is left to prune; the Projects
+  Dashboard runs it as MAINTENANCE.md's weekly check.
 - **Beta = the `beta` branch of the same Pages project:** `npm run deploy:beta`
   uploads exactly what production would, to `beta.astrolaboratory.net` (behind
   Cloudflare Access, team `happening-now`; login is GitHub or an emailed

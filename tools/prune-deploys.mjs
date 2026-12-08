@@ -7,6 +7,8 @@
  * Dry run by default: prints every deployment with its HTTP status and what
  * would happen. Add --yes to actually delete. Keeps the newest N (default 5)
  * per project, plus whatever is live in production, so rollback still works.
+ * --check is the dry run that exits 1 if anything is left to prune (the
+ * Projects Dashboard's maintenance check runs it).
  *
  * WHY: every `wrangler pages deploy` leaves a permanent copy at
  * https://<hash>.<project>.pages.dev, running that build's code against the
@@ -37,6 +39,7 @@ const args = process.argv.slice(2);
 const keepIdx = args.indexOf('--keep');
 const keep = keepIdx >= 0 ? Number(args[keepIdx + 1]) : 5;
 const apply = args.includes('--yes');
+let leftover = 0; // deployments a dry run would delete; --check fails on any
 const projects = args.filter((a, i) => !a.startsWith('--') && (keepIdx < 0 || i !== keepIdx + 1));
 if (!projects.length || !(keep >= 1)) {
   console.error('usage: prune-deploys.mjs <pages-project>... [--keep N] [--yes]');
@@ -95,6 +98,7 @@ for (const proj of projects) {
   for (const [i, d] of all.entries()) {
     const keepIt = i < keep || d.id === live;
     const status = await probe(d.url);
+    if (!keepIt && !apply) leftover++;
     let action = d.id === live ? 'keep (live)' : keepIt ? 'keep' : apply ? 'delete' : 'would delete';
     if (!keepIt && apply) {
       try {
@@ -110,3 +114,4 @@ for (const proj of projects) {
   if (apply) console.log(`  → deleted ${deleted}`);
 }
 if (!apply) console.log('\nDry run — nothing deleted. Add --yes to delete.');
+if (args.includes('--check') && leftover) process.exit(1);

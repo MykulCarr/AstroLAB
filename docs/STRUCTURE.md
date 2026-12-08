@@ -273,7 +273,7 @@ AstroLAB/
     ├─ og-card.html           # source for the 1200x630 share card
     ├─ shot.js                # screenshot a URL at a real device viewport
     ├─ test-security.mjs      # unit tests for lib/cors.js + lib/admin-auth.js
-    ├─ prune-deploys.mjs      # delete old Pages deployment copies (dry run unless --yes)
+    ├─ prune-deploys.mjs      # delete old Pages deployment copies (dry run unless --yes; --check exits 1 if any left)
     ├─ workflow-fresh.mjs     # exit 0 if a GitHub workflow succeeded within N days (MAINTENANCE.md `run:` checks)
     ├─ digest-fresh.mjs       # exit 0 if the live Sky-tonight digest came from the ai-engine within N days (`run:` check)
     ├─ deploy-tools-fresh.mjs # exit 0 if the wrangler `npm run deploy` runs is the newest release (`run:` check)
