@@ -8,6 +8,7 @@
     "lint:fix": "npx --yes eslint@9 . --fix",
     "deploy": "npx --yes wrangler@latest pages deploy . --project-name astrolab --branch main && npm run prune -- --yes",
     "deploy:beta": "npx --yes wrangler@latest pages deploy . --project-name astrolab --branch beta && npm run prune -- --yes",
-    "prune": "node tools/prune-deploys.mjs astrolab"
+    "prune": "node tools/prune-deploys.mjs astrolab",
+    "beta:data": "node tools/beta-copy-data.mjs"
   }
 }

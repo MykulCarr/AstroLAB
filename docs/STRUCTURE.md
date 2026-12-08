@@ -149,7 +149,7 @@ AstroLAB/
 ├─ _headers                   # CSP + security headers (static assets only)
 ├─ robots.txt
 ├─ wrangler.toml              # Pages project + R2 binding (live + beta bucket)
-├─ package.json               # lint, deploy, deploy:beta, prune (all via npx — no install)
+├─ package.json               # lint, deploy, deploy:beta, prune, beta:data (all via npx — no install)
 ├─ eslint.config.mjs          # flat config: browser=script, server=module
 │
 ├─ docs/                      # human docs — 404'd by a Function, not served
@@ -273,6 +273,7 @@ AstroLAB/
     ├─ og-card.html           # source for the 1200x630 share card
     ├─ shot.js                # screenshot a URL at a real device viewport
     ├─ test-security.mjs      # unit tests for lib/cors.js + lib/admin-auth.js
+    ├─ beta-copy-data.mjs     # copy live's seeded R2 data into astrolab-beta (npm run beta:data)
     ├─ prune-deploys.mjs      # delete old Pages deployment copies (dry run unless --yes; --check exits 1 if any left)
     ├─ workflow-fresh.mjs     # exit 0 if a GitHub workflow succeeded within N days (MAINTENANCE.md `run:` checks)
     ├─ digest-fresh.mjs       # exit 0 if the live Sky-tonight digest came from the ai-engine within N days (`run:` check)

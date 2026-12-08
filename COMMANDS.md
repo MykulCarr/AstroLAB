@@ -14,6 +14,7 @@ docs/NOTES.md), so try changes on beta instead.
 
 ## Deploy
 - cmd: Deploy to beta (beta.astrolaboratory.net, own R2 bucket) | where: OEMMEO, PowerShell | run: npm run deploy:beta
+- cmd: Copy live's launches, fireballs, meteors, feed, calendar and digest into beta, so beta matches live for a comparison | where: OEMMEO, PowerShell | run: npm run beta:data
 - cmd: Deploy to live (astrolaboratory.net), then prune old copies | where: OEMMEO, PowerShell | run: npm run deploy
 - cmd: Dry-run the prune of old deployment copies (keeps newest 5) | where: OEMMEO, PowerShell | run: npm run prune
 - cmd: Check the wrangler the deploy scripts run is current | where: OEMMEO, PowerShell | run: node tools/deploy-tools-fresh.mjs

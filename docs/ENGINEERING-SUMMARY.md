@@ -85,11 +85,17 @@
   `wrangler.toml` and bind the **live** bucket — that's why it's a branch.
   *Gotcha:* since nothing seeds `astrolab-beta`, anything read from R2 is empty
   there — Launches (LL2 throttles Cloudflare egress, so the cold build fails) and
-  What's New showed "unavailable"/nothing. Fixed 2026-11-19 by a one-off copy of
-  `cache/launches-{upcoming,recent}.json`, `cache/launch-agencies.json` and
-  `history/feed.json`, plus `cache/ical-<year>.ics` (the home calendar and This Month — without it they fell back to only the local events) from `astrolab` to `astrolab-beta` (`wrangler r2 object get`
-  → `put --remote`). Launches then self-refresh on beta; the feed stays a frozen copy.
-  Repeat the copy if a beta section reads empty.
+  What's New showed "unavailable"/nothing. **`npm run beta:data`**
+  (`tools/beta-copy-data.mjs`, 2026-12-07) copies live's seeded objects — launch
+  snapshots and agencies, this and next year's `cache/ical-<year>.ics`, the digest,
+  `history/feed.json` and the fireball, eyewitness-fireball and meteor archives — from
+  `astrolab` into `astrolab-beta` with `wrangler r2 object get`/`put --remote`. It is an
+  allowlist: never media, captures, `feedback/` or the alert log. No upstream API, no
+  email. Run it before comparing beta with live; between runs beta is a frozen copy
+  (launches do *not* self-refresh there — LL2 throttles Cloudflare egress).
+  *Gotcha:* beta has no `PRIVATE_KEY`, so Observatory/Telescope can't be unlocked
+  there until one is set for the preview environment; the unlock cookie is per
+  hostname, so being unlocked on live doesn't carry over.
 
 ## How each feature works
 
