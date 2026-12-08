@@ -15,7 +15,12 @@
       {
         "date": "December 7, 2026",
         "heading": "First images",
-        "body": "NASA is due to release Roman's first images during a live stream from the American Geophysical Union meeting in San Francisco."
+        "body": "NASA unveiled Roman's first seven views at the American Geophysical Union meeting in San Francisco: the Carina Nebula complex, the core of the Large Magellanic Cloud, the Orion Nebula, the Milky Way's centre (300 million stars stitched from 28 fields of view), the galaxy Fornax A 65 million light-years away, the galaxy cluster Abell 3128, and a Coronagraph test on the star Beta Carinae."
+      },
+      {
+        "date": "planned January 1, 2027",
+        "heading": "Science operations begin",
+        "body": "Commissioning continues after the first images; NASA expects full science operations to begin by 1 January 2027."
       },
       {
         "date": "2027 onward",
@@ -54,8 +59,8 @@
         "url": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/"
       },
       {
-        "label": "NASA: first images on December 7",
-        "url": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/"
+        "label": "NASA: Roman's first images",
+        "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
       },
       {
         "label": "Planetary Society: Roman has launched",

@@ -584,3 +584,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Redeployed beta on wrangler 4.171.0 (was 4.170), spot-checked, then deployed production. Live /planets, /jupiter, /moon, /jwst, /halley, /mission?id=voyager-1: no script errors; Jupiter checked by eye at 390px and desktop.
 - Fixed same night: planned (`profile`) missions no longer show under "Visited before by"; they get a "Planned" line (Rosalind Franklin on /mars, Dragonfly on /saturn).
 - Same night: launched-but-not-arrived missions (`when` contains "en route": ESCAPADE, MMX, Europa Clipper, JUICE) show an orange "ON THE WAY" badge on planet pages instead of ACTIVE; Missions subtitle now "there now, on the way, and earlier visitors". BepiColombo stays ACTIVE (arriving at Mercury).
+
+## 2026-12-07 — Maintenance + Roman first images
+- Prune check (#f0y0e): already at 5 copies, all 302. Gave `tools/prune-deploys.mjs` a `--check` flag (exit 1 if any copy is left to prune) and made it the MAINTENANCE.md `run:` for that check, so the dashboard confirms it instead of a hand-kept `last:`.
+- Docs audit (#7pef1): every file, page, Function and API route added since 2026-11-30 is in STRUCTURE/ENGINEERING/EXECUTIVE; counts (162 missions) match. No fixes needed beyond documenting `--check`.
+- Roman (#g5kvg): NASA released the first seven views on 7 Dec at AGU (RELEASE26-101). Mission page, /roman, Currents card and two Deep Sky lines updated; status stays Commissioning, because NASA says full science operations start by 1 Jan 2027 — now a dated story beat ("planned January 1, 2027") that milestones.mjs tracks. The `roman-checkout` open question was deleted: it now has an official date, and at 58 days it would have failed the curation check on 9 Dec. No Roman images added to the site (would need credits: "NASA, STScI, Caltech/IPAC").
+- Next: BepiColombo separation (9 Dec), then on 2 Jan flip Roman to active.
+- Inbox item from project-manager (beta data stale; Observatory/Telescope tabs on beta) still open — not started this session.

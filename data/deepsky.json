@@ -1649,7 +1649,6 @@
     "The year Cassiopeia A's light reached Earth is estimated from its expansion; Chandra gives 'about 330 years' (2008 page) and 'over 300 years ago' (2006 page).",
     "JWST's SN 1987A result fits either a cooling neutron star or a pulsar wind nebula. Which one it is remains open.",
     "The evolving dark-energy hint depends on which supernova sample is used. The DES reanalysis lowered its own figure from 4.2 to 3.2 sigma and calls the preference 'weak'.",
-    "Roman's status after launch (commissioning, first images) was not confirmed for November 2026.",
     "How long the 1054 'guest star' stayed visible at night (often quoted as about two years) is not stated in the NASA sources checked here.",
     "The Crab Nebula's width varies between NASA pages (about 6, 10 or 11 light-years) depending on the image used.",
     "Positions are from NED, because SIMBAD could not be reached when this was written."
@@ -1900,7 +1899,7 @@
     },
     {
      "program": "Nancy Grace Roman Space Telescope",
-     "what": "Launched on 30 August 2026 and in its final (science) commissioning phase since October, with first science images expected in early 2027. NASA says it will map how dark matter is spread across space.",
+     "what": "Launched on 30 August 2026; NASA released its first images on 7 December 2026, with full science operations expected by 1 January 2027. NASA says it will map how dark matter is spread across space.",
      "currentsName": "Nancy Grace Roman Space Telescope"
     },
     {
@@ -2087,7 +2086,7 @@
     },
     {
      "program": "Nancy Grace Roman Space Telescope",
-     "what": "Launched in August 2026 and in final commissioning, with first science images expected in early 2027. It will run a Type Ia supernova survey and map how matter is spread across space to study dark energy.",
+     "what": "Launched in August 2026; first images released 7 December 2026, with full science operations expected by 1 January 2027. It will run a Type Ia supernova survey and map how matter is spread across space to study dark energy.",
      "currentsName": "Nancy Grace Roman Space Telescope"
     }
    ],
