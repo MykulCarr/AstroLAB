@@ -166,6 +166,7 @@ AstroLAB/
 ├─ assets/                    # all page CSS + JS
 │   ├─ astro-shell.js         # ← shared: topbar, nav, footer, PWA, site-analytics (every page)
 │   ├─ feedback.js / .css     # footer Feedback pop-up + survey, loaded on click by astro-shell
+│   ├─ place-picker.js        # 📍 "Your place" pop-up (search / GPS → localStorage astrolab_loc), loaded on click by astro-shell
 │   ├─ astro-expand.js        # ← shared: "pop out" overlay for maps/graphics
 │   ├─ astro.css              # ← shared: shell layout + brand theme vars
 │   ├─ <page>.{js,css}        # per-page modules

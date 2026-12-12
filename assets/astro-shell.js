@@ -83,6 +83,7 @@
         <a class="astro-brand" href="/" aria-label="AstroLAB — home">
           <img src="/brand/astrolab-wordmark.svg?v=2026-11-21" alt="AstroLAB" />
         </a>
+        <div class="astro-right"><button type="button" class="astro-place" id="astroPlace" title="Your place — tap to change">📍 <span></span></button></div>
         <button class="astro-burger" id="astroBurger" aria-label="Menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -94,6 +95,39 @@
     burger.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       burger.setAttribute("aria-expanded", String(open));
+    });
+    setupPlace();
+  }
+
+  /* 📍 Your place, from any page. The chip shows the place saved in localStorage
+     (astrolab_loc — the one /sky has always saved) and opens a small pop-up
+     (assets/place-picker.js, fetched on first use) to change it. Existing
+     "Set your place on The Sky" links open the same pop-up instead of leaving
+     the page; they stay plain links if the script can't load. */
+  function setupPlace() {
+    const chip = topbar.querySelector("#astroPlace");
+    const show = () => {
+      let loc = null;
+      try { loc = JSON.parse(localStorage.getItem("astrolab_loc") || "null"); } catch { /* none */ }
+      chip.querySelector("span").textContent = loc ? (loc.label || `${Number(loc.lat).toFixed(1)}°, ${Number(loc.lon).toFixed(1)}°`) : "Set place";
+      chip.classList.toggle("unset", !loc);
+    };
+    show();
+    addEventListener("storage", (e) => { if (e.key === "astrolab_loc") show(); });   // another tab
+    addEventListener("astrolab:place", show);   // /sky's own place box (sky.js)
+    let ready;
+    const load = () => ready || (ready = new Promise((ok, fail) => {
+      const s = Object.assign(document.createElement("script"), { src: "/assets/place-picker.js?v=2026-12-12" });
+      s.onload = ok; s.onerror = () => { ready = null; fail(); };
+      document.head.append(s);
+    }));
+    const open = () => load().then(() => window.AstroPlace.open(), () => { location.href = "/sky"; });
+    chip.addEventListener("click", open);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest?.('a[href="/sky"]');
+      if (!a || !/place/i.test(a.textContent) || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      open();
     });
   }
 
@@ -172,7 +206,7 @@
     // Only activate if a bridge was seen in the last 24h (a sliding session window).
     if (!rec || !rec.url || !(Date.now() - rec.ts < 24 * 3600 * 1000)) return;
 
-    const wrap = topbar.querySelector(".wrap");
+    const wrap = topbar.querySelector(".astro-right");
     if (!wrap) return;
     const badge = document.createElement("a");
     badge.className = "astro-bridge-badge";

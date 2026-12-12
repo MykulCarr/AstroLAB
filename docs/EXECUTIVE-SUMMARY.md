@@ -32,6 +32,11 @@ of the owner's own astrophotography.
 
 ## What each section does (in plain terms)
 
+**Your place, from anywhere.** A 📍 chip at the right of the top bar shows the
+place the site works from (or "Set place"). Tap it on any page — or any "set your
+place" link — to search for a town or use the phone's location; the page reloads
+with rise/set times, darkness and clouds for that place. It is kept on the device only.
+
 | Section | What it gives the owner |
 | ------- | ----------------------- |
 | **The Record** (home) | Tonight-and-beyond snapshot. Six "Right now" tiles up top — countdown to the next launch, aurora odds, the Moon, tonight's darkness and clouds (once you've set your place on The Sky), the latest fireball (from either NASA source, whichever is newer) and this week's closest asteroid, plus a wide comet tile (the brightest comet visible now, or the next one due) — each opening the page with the full story; then What's New, space headlines and the month's celestial calendar, with a **Show** menu to pick which kinds of event it lists (Moon, planets, meteor showers, eclipses, comets, deep sky). |

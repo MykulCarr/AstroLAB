@@ -30,7 +30,19 @@
   page-specific IIFE from `assets/`. The shared top bar/footer/nav is injected at
   runtime by [`assets/astro-shell.js`](../assets/astro-shell.js); the brand theme
   lives in [`assets/astro.css`](../assets/astro.css). A NAV entry with `parent` (Supernovae → `deepsky`) is left out of the nav rows and lights up its parent instead; Deep Sky topics with a `page` field link to such pages. The footer carries the ©
-  line and **💬 Feedback**. Clicking it loads `assets/feedback.js` + `feedback.css`
+  line and **💬 Feedback**. **📍 Your place** (2026-12-12, #39b36): the top bar's
+  right-hand chip shows the place in `localStorage.astrolab_loc` (`{lat, lon, label,
+  timezone}`, the record /sky has always written and every place-aware page reads once
+  on load). Clicking it — or any `a[href="/sky"]` whose text mentions "place" (the
+  existing "Set your place on The Sky" / "change place" links) — loads
+  `assets/place-picker.js` and opens a `<dialog>`: a town search (Open-Meteo geocoding,
+  5 matches to pick from, zone included) or *Use my location* (browser GPS; the zone
+  comes from Open-Meteo's forecast `timezone=auto` with coordinates rounded to 2 dp).
+  Saving writes the record and **reloads the page**, since no page re-reads it live.
+  `sky.js` fires an `astrolab:place` event when its own box saves, so the chip keeps
+  up there. Gotcha: Open-Meteo has **no reverse geocoder** (`/v1/reverse` is a 404),
+  so a GPS place is labelled by its numbers. Styles live in `astro.css`; the
+  Telescope bridge badge sits in the same `.astro-right` slot. Clicking the footer's Feedback loads `assets/feedback.js` + `feedback.css`
   on demand (a `<dialog>`: centred card, bottom sheet ≤ 600 px) — a 4-face rating,
   free text, and a **Contact me back** checkbox that alone reveals the email/name
   fields; after sending, an optional 3-step survey (what brings you, what you

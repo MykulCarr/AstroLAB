@@ -22,6 +22,7 @@
   };
   const saveLoc = (loc) => {
     try { localStorage.setItem(LOC_KEY, JSON.stringify(loc)); } catch {}
+    dispatchEvent(new Event("astrolab:place"));   // the top bar's 📍 chip (astro-shell.js)
   };
 
   // ---- utilities ----
