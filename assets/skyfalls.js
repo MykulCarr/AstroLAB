@@ -3,7 +3,10 @@
    tools/seed-skyfalls.mjs). Cards with a when/where filter, newest first. Hands
    the events to the map in fireballs.js through a "skyfalls" DOM event.
    The when/where filters are shared (event-filters.js); only the North
-   American regions are local. Same-origin only. */
+   American regions are local. Each card's 🎞 button opens "Photos, video &
+   news": NASA's blurb plus plain links out — the AMS event page (witness
+   reports, photos and videos people uploaded), NASA's report and a news
+   search. Links only: nothing is fetched from those sites (AMS forbids reuse). */
 (() => {
   "use strict";
 
@@ -37,6 +40,25 @@
   const mi = (km) => Math.round(km * 0.621371);
   const row = (k, v) => (v ? `<div class="imp-fb-row"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>` : "");
 
+  /* Where people's own accounts live. The AMS event page holds the witness reports
+     and any photos/videos they sent; a news search finds the local coverage. */
+  const amsUrl = (ams) => { const m = /^(\d+)-(\d{4})$/.exec(ams || ""); return m && `https://fireball.amsmeteors.org/members/imo_view/event/${m[2]}/${m[1]}`; };
+  const newsUrl = (e) => `https://news.google.com/search?q=${encodeURIComponent(`fireball ${e.place || ""} ${fmtDate(e.t)}`)}`;
+
+  function openMedia(e) {
+    const ams = amsUrl(e.ams);
+    AstroModal.open({
+      icon: "🎞", title: "Photos, video & news", sub: `${e.place || "North America"} · ${fmtDate(e.t)}`,
+      body: `<p>${esc(e.summary.split("\n\n")[0] || "NASA has not written this one up yet.")}</p>
+        <p class="ef-showing">${ams ? "Witness photos and videos, when anyone sent them, are on the American Meteor Society's event page." : "No American Meteor Society event is linked to this one."} News search results come from Google News.</p>`,
+      actions: [
+        ams && { label: "Witness reports, photos & video", href: ams, external: true, primary: true },
+        { label: "NASA's report", href: e.url, external: true, primary: !ams },
+        { label: "News coverage", href: newsUrl(e), external: true },
+      ].filter(Boolean),
+    });
+  }
+
   function card(e) {
     const lead = e.summary.split("\n\n")[0];
     const origin = e.origin && e.origin.replace(/^astroidal$/i, "asteroidal");   // NASA's own typo on some reports
@@ -52,7 +74,10 @@
         ${row("Peak brightness", e.mag != null && `magnitude ${e.mag}`)}
         ${row("Path worked out from", e.method)}
       </div>
-      <a class="sf-more" href="${esc(e.url)}" target="_blank" rel="noopener">NASA's full report →</a>
+      <div class="sf-foot">
+        <a class="sf-more" href="${esc(e.url)}" target="_blank" rel="noopener">NASA's full report →</a>
+        <button class="sf-media" type="button" data-id="${esc(e.id)}" aria-label="Photos, video and news about this fireball" title="Photos, video & news">🎞</button>
+      </div>
     </article>`;
   }
 
@@ -83,5 +108,9 @@
     document.dispatchEvent(new CustomEvent("skyfalls", { detail: a.events }));
   }).catch(() => { $("#sfList").innerHTML = `<div class="imp-err">NASA's eyewitness fireball reports are unavailable right now.</div>`; });
 
+  $("#sfList").addEventListener("click", (ev) => {
+    const b = ev.target.closest(".sf-media"), e = b && events.find((x) => x.id === b.dataset.id);
+    if (e) openMedia(e);
+  });
   $("#sfMore").addEventListener("click", (ev) => { if (ev.target.closest("button")) { shown += PAGE; render(); } });
 })();
