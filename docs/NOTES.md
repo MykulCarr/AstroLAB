@@ -607,3 +607,7 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - What runs: GitHub workflows (health + seed every 6 h, digest daily, curation/weekly digest weekly) are already justified in their comments; page timers already pause in background tabs and the bridge badge gives up after ~1 min. Only change: /spaceweather's NEO list refreshes hourly instead of every 30 min.
 - No scratch to delete: `.wrangler/` is wrangler's local dev state, `tools/factcheck/out/` holds the fact-check run's outputs (embeddings are costly to rebuild) — both gitignored and 404'd.
 - Not split yet: assets/spaceweather.js (1,366 lines) — to-do added to move the NEO orbit map into its own file, verified on beta.
+
+## 2026-12-12 — spaceweather.js split (#bzaqc)
+- NEO orbit map moved verbatim into `assets/neo-map.js` (528 lines); spaceweather.js is now 868. Shared helpers are passed in via `window.makeNeoMap(...)` so none is duplicated.
+- Lint clean, plus a one-off `no-undef` lint of both files. Beta deployed; `beta-shot` phone + desktop show no script errors, the orbit map draws, card tracing and the 🌙 close-up work. Not deployed to main.
