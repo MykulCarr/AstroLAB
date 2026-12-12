@@ -595,3 +595,9 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Mike set beta's PRIVATE_KEY; the unlock 404'd because Pages secrets only apply from the next deployment. Redeployed beta. If it still 404s, suspect URL-unsafe characters in the key (& # + % space). Pick up next: confirm Mike's beta unlock works, then tick that Your-turn step; BepiColombo separation 9 Dec.
 - Beta unlock solved: Mike's key works but contains a URL-special character, so the raw `?key=` link 404s; URL-encoded it unlocks (tested through Access). Copy kept at `~/.secrets/astrolab/beta-private-key.txt`. Tick the Your-turn step once Mike confirms in his browser.
 - Root cause of the beta unlock 404: the key had a `#`, and the browser never sends anything after `#`. Mike set a letters-and-numbers key; beta redeployed and the plain `?key=` link now unlocks (tested through Access).
+
+## 2026-12-12 — BepiColombo separation (#g5kvg, unattended)
+- ESA confirmed on 10 Dec that MPO and Mio separated at 22:47 UTC on 9 Dec, 8,847 km above Mercury, with both healthy. The story beat no longer says "planned", the journey has a 9 Dec event, journey.next is now the sunshield ejection on 16 Dec, an ESA link was added, and checked is set to 12 Dec. The open question now asks only about the 16 Dec sunshield ejection.
+- With this, all three milestones are on their pages (Hera 25 Nov and Roman 7 Dec were done before). `milestones.mjs` shows none passed. Checked on beta (phone + desktop, no script errors).
+- Seen on beta: the "Journey so far" slider date reads Nov 23 because beta's Horizons data is old. That's beta data, not the page.
+- Next: confirm the sunshield ejection after 16 Dec, then flip Roman to active on 2 Jan. The Observatory / media / Telescope session still waits on Mike (Your-turn #z0yxy).

@@ -9689,9 +9689,9 @@
         "body": "At 18:24 UTC, passing 635 km above Mercury, the main orbiter fired its four thrusters for a planned 37-minute braking burn. When contact returned, the spacecraft was in safe mode: a software issue in attitude guidance and thruster control had stopped the burn early, at about 77% of the planned slowdown. Hours later the flight dynamics team confirmed capture. BepiColombo is safe in a stable orbit, though a 75-hour one rather than the planned 58 hours, and the remaining burns were re-planned with none added. It is also the first spacecraft to enter orbit around another planet by ‘weak stability capture’, arriving slowly enough to be held loosely by Mercury's gravity before the burns made it permanent."
       },
       {
-        "date": "planned December 9, 2026",
+        "date": "December 9, 2026",
         "heading": "Two orbiters part ways",
-        "body": "ESA's Mercury Planetary Orbiter and Japan's Mio are due to separate on 9 December (10 December in Japan). Mio's sunshield stays on the European orbiter until it is ejected on 16 December; further burns then lower that orbiter to its science orbit by March 2027, with science operations due to begin in April 2027."
+        "body": "At 22:47 UTC, 8,847 km above Mercury, the power and data links between the two orbiters were cut, a blade severed the wire holding them together and a spring pushed ESA's Mercury Planetary Orbiter and Japan's Mio apart. Mio began making its own power from its solar panels for the first time, and overnight health checks confirmed both spacecraft working as expected. Mio's sunshield, still attached to the European orbiter, is due to be ejected on 16 December; that orbiter then lowers itself to its 480 × 1,500 km science orbit by March 2027, while Mio unfolds its booms and wire antennas. Both begin science operations in April 2027."
       }
     ],
     "firsts": {
@@ -9751,6 +9751,10 @@
       {
         "label": "ESA: BepiColombo safely in Mercury orbit despite unexpected challenge",
         "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+      },
+      {
+        "label": "ESA: BepiColombo becomes first two-spacecraft mission at Mercury",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
       }
     ],
     "journey": {
@@ -9796,17 +9800,22 @@
           "date": "2026-11-21",
           "label": "Mercury orbit insertion",
           "detail": "burn cut short; orbit secured"
+        },
+        {
+          "date": "2026-12-09",
+          "label": "Orbiters separate",
+          "detail": "both healthy"
         }
       ],
       "next": {
-        "when": "9 December 2026",
-        "label": "Orbiters separate"
+        "when": "16 December 2026",
+        "label": "Mio's sunshield ejected"
       }
     },
     "checked": {
-      "date": "2026-11-23",
+      "date": "2026-12-12",
       "source": "ESA",
-      "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
       "changed": true
     }
   },
