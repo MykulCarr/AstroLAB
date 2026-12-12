@@ -601,3 +601,9 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - With this, all three milestones are on their pages (Hera 25 Nov and Roman 7 Dec were done before). `milestones.mjs` shows none passed. Checked on beta (phone + desktop, no script errors).
 - Seen on beta: the "Journey so far" slider date reads Nov 23 because beta's Horizons data is old. That's beta data, not the page.
 - Next: confirm the sunshield ejection after 16 Dec, then flip Roman to active on 2 Jan. The Observatory / media / Telescope session still waits on Mike (Your-turn #z0yxy).
+
+## 2026-12-12 — clean-up pass (unattended, #59xvm)
+- Added a monthly "Clean-up pass" check to MAINTENANCE.md.
+- What runs: GitHub workflows (health + seed every 6 h, digest daily, curation/weekly digest weekly) are already justified in their comments; page timers already pause in background tabs and the bridge badge gives up after ~1 min. Only change: /spaceweather's NEO list refreshes hourly instead of every 30 min.
+- No scratch to delete: `.wrangler/` is wrangler's local dev state, `tools/factcheck/out/` holds the fact-check run's outputs (embeddings are costly to rebuild) — both gitignored and 404'd.
+- Not split yet: assets/spaceweather.js (1,366 lines) — to-do added to move the NEO orbit map into its own file, verified on beta.

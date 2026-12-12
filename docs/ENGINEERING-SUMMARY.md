@@ -138,7 +138,7 @@ straight to true fullscreen.
 Two things a panel-specific integration has to handle itself:
 
 - **Panels that redraw on a timer** (the aurora ovals refresh every 5 min,
-  the NEO map every 30) reprint a fresh trigger button in place — `wireExpand` guards
+  the NEO map every 60) reprint a fresh trigger button in place — `wireExpand` guards
   against this by checking whether the panel is already inside an overlay
   before opening a second one, and hides the trigger (`hidden` attribute; see
   `astro.css` for why a plain `display` rule would otherwise outrank it)
@@ -205,7 +205,7 @@ Two things a panel-specific integration has to handle itself:
   `AbortSignal` — there is no knob to raise, and none worth raising.
 
 - **Space Weather's timers stop when the tab is hidden.** `refreshLive` (scales,
-  sun, solar cycle, alerts) runs every 5 min and `refreshNeo` every 30; both
+  sun, solar cycle, alerts) runs every 5 min and `refreshNeo` every 60; both
   return early unless `document.visibilityState === "visible"`. Without the
   guard a background tab kept running — browsers throttle a background
   `setInterval`, they don't stop it — so one tab left open for a workday pulled

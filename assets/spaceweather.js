@@ -13,7 +13,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const SWPC = "https://services.swpc.noaa.gov";
   const REFRESH_MS = 5 * 60 * 1000;     // live panels: scales, sun, cycle, alerts
-  const NEO_MS = 30 * 60 * 1000;        // close approaches span 7 days — no rush
+  const NEO_MS = 60 * 60 * 1000;        // close approaches span 7 days and JPL updates them a few times a day — hourly is plenty
 
   async function getJSON(url) {
     const r = await fetch(url, { cache: "no-store" });

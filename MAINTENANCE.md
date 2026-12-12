@@ -26,6 +26,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - check: Planet facts — re-check moon counts on NASA's per-planet moons pages, update data/planet-facts.json `checked` and /sources `reviewed` | every: 3m | last: 2026-11-21
 - check: Telescope bridge still talks to the mount (CPWI / SkyPortal firmware updates can change things) | every: 3m | last: 2026-11-21
 - check: Review vendored libraries (d3-celestial 0.7.35 in assets/vendor) for fixes worth taking | every: 1y | last: 2026-10-11
+- check: Clean-up pass — delete scratch/temp files, split files over ~600 lines, make sure nothing (workflows, timers, polling) runs more often than it needs to | every: 1m | last: 2026-12-12
 
 ## Dependencies
 
