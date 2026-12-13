@@ -20,7 +20,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - check: Outbound links resolve (agencies move pages: ESA's 2026 reshuffle broke five) | every: 1w | auto: Curation check workflow (Mondays) runs tools/check-links.js, retries once, emails if anything is still dead | run: node tools/workflow-fresh.mjs curation-check.yml 8
 - check: Open questions — re-search each, resolve or pause | every: 2w | last: 2026-12-01 | auto: listed in the Monday Curation check and the Sunday digest; fails if one sits 60 days
 - check: Weekly digest email (fireballs, meteors, launches, mission changes) arrives | every: 1w | auto: Weekly digest workflow, Sundays | run: node tools/workflow-fresh.mjs weekly-digest.yml 8
-- check: Docs (docs/EXECUTIVE-SUMMARY, ENGINEERING-SUMMARY, STRUCTURE) still match the code | every: 1w | last: 2026-12-07
+- check: Docs (docs/EXECUTIVE-SUMMARY, ENGINEERING-SUMMARY, STRUCTURE) still match the code | every: 1w | last: 2026-12-13
 - check: Deploy tools are current (wrangler; no npm dependencies, so npm outdated/audit have nothing to check — deploy:beta before main) | every: 1m | auto: deploy scripts call wrangler@latest; tools/deploy-tools-fresh.mjs fails if the wrangler they run is behind (npm outdated can't see it: wrangler runs via npx, not a dependency) | run: node tools/deploy-tools-fresh.mjs
 - check: Old Cloudflare Pages deployments pruned to the newest 5 | every: 1w | auto: npm run deploy chains tools/prune-deploys.mjs; --check fails if any are left over | run: node tools/prune-deploys.mjs astrolab --check
 - check: Planet facts — re-check moon counts on NASA's per-planet moons pages, update data/planet-facts.json `checked` and /sources `reviewed` | every: 3m | last: 2026-11-21
