@@ -242,16 +242,9 @@
       return userTz || "UTC";
     };
 
-    const reverseLabelForCoords = async (lat, lon) => {
-      try {
-        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${coarse(lat)}&longitude=${coarse(lon)}&language=en&format=json`, { cache: "no-store" });
-        if (!res.ok) return "";
-        const j = await res.json();
-        const row = Array.isArray(j?.results) ? j.results[0] : null;
-        if (!row) return "";
-        return [String(row.name || "").trim(), String(row.admin1 || "").trim()].filter(Boolean).join(", ");
-      } catch { return ""; }
-    };
+    // A GPS fix or typed "lat, lon" is named by its numbers, as place-picker.js does —
+    // Open-Meteo has no reverse lookup (/v1/reverse is a 404), so asking only leaked coordinates.
+    const coordsLabel = (lat, lon) => `My location (${lat.toFixed(2)}, ${lon.toFixed(2)})`;
 
     const geocodePlaceText = async (query) => {
       const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`, { cache: "no-store" });
@@ -292,7 +285,7 @@
       try {
         const coords = parseCoordsInput(raw);
         if (coords) {
-          const label = (await reverseLabelForCoords(coords.lat, coords.lon)) || `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+          const label = coordsLabel(coords.lat, coords.lon);
           setTz(await findTimezoneForCoords(coords.lat, coords.lon));
           applyLocationToUi(coords.lat, coords.lon, label);
           persistManualLocation(coords.lat, coords.lon, label, userTz);
@@ -328,7 +321,7 @@
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           const { latitude, longitude } = pos.coords;
-          const label = (await reverseLabelForCoords(latitude, longitude)) || `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+          const label = coordsLabel(latitude, longitude);
           setTz(await findTimezoneForCoords(latitude, longitude));
           applyLocationToUi(latitude, longitude, label);
           persistManualLocation(latitude, longitude, label, userTz);

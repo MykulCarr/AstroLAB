@@ -41,7 +41,7 @@
   Saving writes the record and **reloads the page**, since no page re-reads it live.
   `sky.js` fires an `astrolab:place` event when its own box saves, so the chip keeps
   up there. Gotcha: Open-Meteo has **no reverse geocoder** (`/v1/reverse` is a 404),
-  so a GPS place is labelled by its numbers. Styles live in `astro.css`; the
+  so a GPS or typed-coordinates place is labelled by its numbers — in both the picker and the /sky place box (which no longer calls it). Styles live in `astro.css`; the
   Telescope bridge badge sits in the same `.astro-right` slot. Clicking the footer's Feedback loads `assets/feedback.js` + `feedback.css`
   on demand (a `<dialog>`: centred card, bottom sheet ≤ 600 px) — a 4-face rating,
   free text, and a **Contact me back** checkbox that alone reveals the email/name
