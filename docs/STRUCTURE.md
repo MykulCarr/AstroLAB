@@ -94,7 +94,7 @@ Page-specific files:
 | ---- | ---- | --------- | --- | -------------- |
 | The Record | [index.html](index.html) | [home.js](assets/home.js), [home-now.js](assets/home-now.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | [home.css](assets/home.css) | Spaceflight News API, `/api/ical`, `data/astronomy-events.json`; tiles: `/api/launches`, `/api/fireball`, `/api/neo`, NOAA Kp, Open-Meteo (saved place only) |
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js), [neo-map.js](assets/neo-map.js) (NEO orbit map; load first), [spaceweather-explain.js](assets/spaceweather-explain.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
-| Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js), [skyfalls.js](assets/skyfalls.js), [event-filters.js](assets/event-filters.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `/api/skyfall-archive`, `data/astronomy-events.json`, `assets/vendor/world/land-110m.json` |
+| Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js), [skyfalls.js](assets/skyfalls.js), [event-filters.js](assets/event-filters.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `/api/skyfall-archive`, `data/astronomy-events.json`, `data/event-media.json`, `assets/vendor/world/land-110m.json` |
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json` (fetched) |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [impacts-fireballs.js](assets/impacts-fireballs.js), [event-filters.js](assets/event-filters.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball-archive`, `/api/skyfall-archive` |
@@ -192,6 +192,7 @@ AstroLAB/
 │   ├─ sources.json           # /sources table: each section, its source, cadence, reviewed date
 │   ├─ open-questions.json    # facts we could not confirm — public on /sources, read by check-curated + digest
 │   ├─ astronomy-events.json  # celestial calendar (Record + This Month)
+│   ├─ event-media.json       # OK'd photo/video/news links for event cards' 🎞 pop-up (from event-media.mjs)
 │   ├─ comets-notable.json    # notable comets: des, tags, one-line "why" (Comets page)
 │   ├─ comets-history.json    # 56 historical comets: story, facts, sources, unconfirmed, checked; `page` = has its own page
 │   ├─ messier.json           # Messier catalog
@@ -266,7 +267,7 @@ AstroLAB/
     ├─ build-feed.mjs         # What's New items → /api/feed-seed (rules in feed-rules.json)
     ├─ health.mjs             # 6-hourly site health (+ health-cloudflare.mjs, feedback-mail.mjs)
     ├─ alerts.mjs             # owner alerts + weekly digest (config alerts.config.json; mail via mail.mjs)
-    ├─ milestones.mjs news-vs-pages.mjs check-curated.js  # curation helpers (§5)
+    ├─ milestones.mjs news-vs-pages.mjs event-media.mjs check-curated.js  # curation helpers (§5)
     ├─ build-digest.js        # tonight's-sky blurb: ai-engine, best-effort, always falls back
     ├─ gen-meta.js            # OG/Twitter/canonical tags + sitemap.xml
     ├─ gen-bright-stars.mjs   # writes data/bright-stars.json from the vendored star catalogue
@@ -457,6 +458,9 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `node tools/news-vs-pages.mjs [--days 7]` (this week’s headlines that name a
   Missions/Currents entry — the digest’s “In the news” section; run it at the
   start of a curation pass; reads the Spaceflight News API plus ESA's and NASA's own RSS),
+  `node tools/event-media.mjs [--days 7]` (the same headlines matched to event
+  cards — fireballs, launches, sky events, impacts — the digest’s “🎞 Media” section;
+  OK'd links go in `data/event-media.json`),
   `node tools/milestones.mjs` (scheduled mission milestones in `data/missions.json`
   that have passed or are coming up — read by `health.mjs` and the weekly digest).
   Add `node tools/gen-meta.js --check` when pages changed — it exits non-zero

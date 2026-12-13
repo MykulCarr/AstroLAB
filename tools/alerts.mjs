@@ -24,6 +24,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { EMAIL, ALERT_TO, sendMail } from "./mail.mjs";
 import { newsHits } from "./news-vs-pages.mjs";
+import { eventMedia } from "./event-media.mjs";
 import { upcoming, passed } from "./milestones.mjs";
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
@@ -186,6 +187,17 @@ async function newsSection() {
   } catch (e) { return `(news feed unavailable: ${e.message})`; }
 }
 
+// Headlines that could add photos/video/news to an event card (tools/event-media.mjs). Nothing reaches the site until Mike OKs it.
+async function mediaSection() {
+  try {
+    const found = await eventMedia(7);
+    if (!found.length) return "No headlines this week matched an event card.";
+    return found.slice(0, 12).map((f) => `- **${f.title}** (${f.page}${f.when ? `, ${f.when}` : ""}) — \`${f.key}\`\n` +
+      f.links.slice(0, 3).map((l) => `  - ${l.media ? "🎥 " : ""}${l.date} ${l.site}: ${l.title} — ${l.url}`).join("\n")).join("\n") +
+      `\n\nTo put any on the site, start a Claude session in AstroLAB and say which (e.g. "add the CHORUS link to its card").`;
+  } catch (e) { return `(news feed unavailable: ${e.message})`; }
+}
+
 async function weekly() {
   const now = Date.now(), wk = now - 7 * 864e5;
   const fb = (await fireballs()).filter((e) => e.t >= wk);
@@ -223,6 +235,8 @@ async function weekly() {
       ...upcoming(14).map((m) => `- **${m.name}** — ${m.label} (${m.when})`)].join("\n") || "Nothing scheduled.",
     `\n## 📰 In the news — do these pages need an edit?`,
     await newsSection(),
+    `\n## 🎞 Media for event cards — OK any to add?`,
+    await mediaSection(),
     `\n## ❓ Still unconfirmed`,
     openQuestions().map((q) => `- **${q.about}** — ${q.question} _(open ${Math.floor((now - Date.parse(q.since)) / 864e5)} days)_`).join("\n") || "Nothing outstanding.",
     `\n---\nFull pages: ${PUBLIC}/fireballs · ${PUBLIC}/launches · ${PUBLIC}/missions\nChange what gets alerted in \`tools/alerts.config.json\`.`,

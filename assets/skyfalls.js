@@ -45,8 +45,12 @@
   const amsUrl = (ams) => { const m = /^(\d+)-(\d{4})$/.exec(ams || ""); return m && `https://fireball.amsmeteors.org/members/imo_view/event/${m[2]}/${m[1]}`; };
   const newsUrl = (e) => `https://news.google.com/search?q=${encodeURIComponent(`fireball ${e.place || ""} ${fmtDate(e.t)}`)}`;
 
+  // Extra links Mike OK'd from the weekly digest's event-media scan (tools/event-media.mjs).
+  let extra = {};
+  fetch("/data/event-media.json").then((r) => r.json()).then((j) => { extra = j.links || {}; }).catch(() => {});
+
   function openMedia(e) {
-    const ams = amsUrl(e.ams);
+    const ams = amsUrl(e.ams), more = extra[`skyfall:${e.id}`] || [];
     AstroModal.open({
       icon: "🎞", title: "Photos, video & news", sub: `${e.place || "North America"} · ${fmtDate(e.t)}`,
       body: `<p>${esc(e.summary.split("\n\n")[0] || "NASA has not written this one up yet.")}</p>
@@ -54,6 +58,7 @@
       actions: [
         ams && { label: "Witness reports, photos & video", href: ams, external: true, primary: true },
         { label: "NASA's report", href: e.url, external: true, primary: !ams },
+        ...more.map((l) => ({ label: l.label, href: l.url, external: true })),
         { label: "News coverage", href: newsUrl(e), external: true },
       ].filter(Boolean),
     });

@@ -100,7 +100,7 @@ async function agency({ site, url, pages }, since) {
   return out;
 }
 
-async function headlines(days) {
+export async function headlines(days) {
   const since = new Date(Date.now() - days * 864e5);
   // An agency feed being down must not cost us the rest; the aggregator failing still throws, as before.
   const [main, ...rest] = await Promise.all([aggregator(since), ...AGENCIES.map((a) => agency(a, since).catch(() => []))]);
