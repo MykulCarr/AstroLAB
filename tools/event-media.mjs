@@ -1,8 +1,10 @@
 /* Which recent headlines could add photos, video or news to an event card?
    ------------------------------------------------------------------------
    Feeds #w26je's 🎞 "Photos, video & news" buttons (#7bg2e). Mike's picks:
-   every event card; only the feeds news-vs-pages.mjs already reads (no new
-   keys); and nothing goes on the site by itself — the Sunday digest lists
+   every event card; the feeds news-vs-pages.mjs already reads, plus YouTube
+   search for dated cards (2026-12-12, when YOUTUBE_KEY is set — a free
+   YouTube Data API key; without it the scan runs on the feeds alone); and
+   nothing goes on the site by itself — the Sunday digest lists
    what was found, and a Claude session adds the ones Mike OKs to
    data/event-media.json, which the cards read.
 
@@ -14,11 +16,15 @@
      Impacts     the curated catalogue           assets/impacts.js (by name, any date)
    Dated cards match only headlines from the event day to TRAIL days after it.
    Skywatch (UAP) has reports, not event cards, so it is not scanned.
+   YouTube: one search per dated card (the card's `q`), limited to the same
+   event-day-to-TRAIL window, results still have to pass the card's test.
+   A search costs 100 of the free 10,000 daily units, so at most YT_MAX runs.
 
    Usage:  node tools/event-media.mjs [--days 7]     (prints the finds)
            import { eventMedia } from "./event-media.mjs" */
 
 import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { headlines } from "./news-vs-pages.mjs";
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
@@ -30,6 +36,9 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[\
 const word = (s) => new RegExp(`(^|[^\\w-])${esc(s)}(?![\\w-])`, "i");
 const getJson = async (p) => { const r = await fetch(SITE + p, { headers: { "User-Agent": "AstroLAB-event-media/1.0" }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(`${p} -> ${r.status}`); return r.json(); };
 const day = (t) => new Date(t).toISOString().slice(0, 10);
+const YT_MAX = 30;
+// GitHub passes the key as a secret; locally it may sit in ~/.secrets/astrolab/youtube-key.
+const ytKey = () => { try { return process.env.YOUTUBE_KEY || readFileSync(`${homedir()}/.secrets/astrolab/youtube-key`, "utf8").trim(); } catch { return ""; } };
 
 // Place words worth matching: "Trecastle, Ontario" → Trecastle, Ontario. Short words and directions are noise.
 const placeWords = (s) => (s || "").split(/[,;/()]+|\s+(?:and|of|near|over)\s+/i).map((w) => w.trim())
@@ -45,16 +54,16 @@ async function cards(since) {
   for (const e of sf?.events || []) {
     const at = Date.parse(e.t), places = placeWords(e.place).map(word);
     if (recent(at)) out.push({ key: `skyfall:${e.id}`, page: "Fireballs (seen)", title: `Fireball over ${e.place || "North America"}`, at,
-      test: (t) => SKYWORDS.test(t) && (!places.length || places.some((re) => re.test(t))) });
+      q: `fireball ${e.place || ""}`.trim(), test: (t) => SKYWORDS.test(t) && (!places.length || places.some((re) => re.test(t))) });
   }
 
   const fb = await getJson("/api/fireball-archive").catch(skip("CNEOS fireballs"));
   if (fb) {
     const F = Object.fromEntries(fb.fields.map((f, i) => [f, i]));
     for (const r of fb.data) {
-      const at = Date.parse(r[F.date].replace(" ", "T") + "Z"), places = [r[F["near-place"]], r[F["near-country"]]].filter(Boolean).map(word);
+      const at = Date.parse(r[F.date].replace(" ", "T") + "Z"), where = [r[F["near-place"]], r[F["near-country"]]].filter(Boolean), places = where.map(word);
       if (recent(at)) out.push({ key: `fireball:${r[F.date]}`, page: "Fireballs (sensors)", title: `Fireball ${r[F.date]} UTC${r[F["near-country"]] ? `, off ${r[F["near-country"]]}` : ""}`, at,
-        test: (t) => SKYWORDS.test(t) && places.some((re) => re.test(t)) });
+        q: where.length ? `fireball ${where.join(" ")}` : null, test: (t) => SKYWORDS.test(t) && places.some((re) => re.test(t)) });
     }
   }
 
@@ -63,7 +72,7 @@ async function cards(since) {
     const at = Date.parse(l.net), mission = (l.name.split("|")[1] || l.name).trim();
     if (!recent(at) || mission.length < 4 || /^unknown/i.test(mission)) continue;
     const re = word(mission);
-    out.push({ key: `launch:${l.id}`, page: "Launches", title: l.name, at, test: (t) => re.test(t) });
+    out.push({ key: `launch:${l.id}`, page: "Launches", title: l.name, at, q: `${mission} launch`, test: (t) => re.test(t) });
   }
 
   // Recurring showers fall on this year's month/day; one-off events carry a date.
@@ -74,7 +83,7 @@ async function cards(since) {
     const name = e.title.replace(/^[^\p{L}]+/u, "").replace(/\s+Meteor Shower$/i, "").trim();
     if (!recent(at)) continue;
     const re = word(e.type === "meteor" ? name : name.replace(/^(Total|Partial|Annular|Penumbral)\s+/i, ""));
-    out.push({ key: `sky:${e.id}`, page: "This month", title: e.title.replace(/^[^\p{L}]+/u, ""), at, test: (t) => re.test(t) });
+    out.push({ key: `sky:${e.id}`, page: "This month", title: e.title.replace(/^[^\p{L}]+/u, ""), at, q: name, test: (t) => re.test(t) });
   }
 
   // Impacts are history, so any date: a new Tunguska study is news about that card.
@@ -86,17 +95,35 @@ async function cards(since) {
   return out;
 }
 
+/* YouTube videos for one card, in its window, that pass its test. The key goes in the
+   query string, so errors report only the status — never the URL. */
+async function youtube(c, key) {
+  const u = new URLSearchParams({ part: "snippet", type: "video", maxResults: "5", q: c.q, key,
+    publishedAfter: new Date(c.at - 864e5).toISOString(), publishedBefore: new Date(Math.min(Date.now(), c.at + TRAIL * 864e5)).toISOString() });
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/search?${u}`, { signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`YouTube search -> ${r.status}`);
+  return ((await r.json()).items || []).filter((v) => c.test(`${v.snippet.title} ${v.snippet.description}`))
+    .map((v) => ({ date: v.snippet.publishedAt.slice(0, 10), site: `YouTube · ${v.snippet.channelTitle}`, title: v.snippet.title,
+      url: `https://www.youtube.com/watch?v=${v.id.videoId}`, media: true }));
+}
+
 /* → [{ key, page, title, links: [{ date, site, title, url, media }] }], cards with photo/video-sounding links first. */
 export async function eventMedia(days = 7) {
   const since = Date.now() - days * 864e5;
   const [all, news] = await Promise.all([cards(since), headlines(days)]);
-  const found = [];
+  const found = [], key = ytKey();
+  let searches = 0, ytDown = !key;
   for (const c of all) {
     const links = news.filter((a) => {
       const t = Date.parse(a.published_at);
       if (c.at != null && (t < c.at - 864e5 || t > c.at + TRAIL * 864e5)) return false;
       return c.test(`${a.title} ${a.summary || ""}`);
     }).map((a) => ({ date: a.published_at.slice(0, 10), site: a.news_site, title: a.title, url: a.url, media: MEDIA.test(`${a.title} ${a.summary || ""}`) }));
+    if (!ytDown && c.q && c.at != null && searches < YT_MAX) {
+      searches++;
+      // One failure (quota, bad key) stops YouTube for this run; the feed finds still go out.
+      links.push(...await youtube(c, key).catch((e) => { console.warn(`event-media: ${e.message}`); ytDown = true; return []; }));
+    }
     if (links.length) found.push({ key: c.key, page: c.page, title: c.title, when: c.at && day(c.at), links });
   }
   const score = (f) => f.links.filter((l) => l.media).length;

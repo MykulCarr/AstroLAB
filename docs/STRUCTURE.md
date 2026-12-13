@@ -459,7 +459,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   Missions/Currents entry — the digest’s “In the news” section; run it at the
   start of a curation pass; reads the Spaceflight News API plus ESA's and NASA's own RSS),
   `node tools/event-media.mjs [--days 7]` (the same headlines matched to event
-  cards — fireballs, launches, sky events, impacts — the digest’s “🎞 Media” section;
+  cards — fireballs, launches, sky events, impacts — plus YouTube search when `YOUTUBE_KEY` is set — the digest’s “🎞 Media” section;
   OK'd links go in `data/event-media.json`),
   `node tools/milestones.mjs` (scheduled mission milestones in `data/missions.json`
   that have passed or are coming up — read by `health.mjs` and the weekly digest).

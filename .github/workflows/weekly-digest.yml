@@ -38,6 +38,7 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
           SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}   # optional: adds YouTube finds to "Media for event cards"
         run: node tools/alerts.mjs weekly
 
       - name: Send a test email

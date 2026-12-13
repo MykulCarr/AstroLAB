@@ -34,6 +34,7 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - dep: HTTPS certificate for astrolaboratory.net | why: browsers refuse the site; Cloudflare renews it itself, Site health warns under 14 days | expires: 2027-01-14
 - dep: Cloudflare Pages project astrolab + R2 buckets (astrolab, astrolab-beta) | why: hosting, Functions, archives and captures; free tier
 - dep: Cloudflare Access on beta.astrolaboratory.net and *.astrolab-bud.pages.dev | why: the only thing keeping beta and old deploy copies private (Site health checks they answer 302)
+- dep: YouTube Data API key (GitHub secret YOUTUBE_KEY) | why: YouTube finds in the digest's "Media for event cards"; without it the scan quietly uses the news feeds only
 - dep: Cloudflare Access service token in ~/.secrets/astrolab/beta-access.json | why: tools/beta-shot.mjs screenshots of beta; not watched by Site health. Expiry assumes the 1-year default duration | expires: 2027-11-19
 - dep: GitHub secret CF_API_TOKEN (Cloudflare, Pages + Analytics read) | why: Site health's deploy-copy and free-tier checks; if it was created with an expiry, add it here
 - dep: GitHub secrets SMTP_USER / SMTP_PASS (Gmail app password) / ALERT_TO | why: every owner email (health, alerts, digest); an app password dies if the Google password changes or 2-step is turned off — alerts and the digest then fall back to GitHub issues, and Site health fails so GitHub's own failure email goes out
