@@ -59,6 +59,9 @@ async function cards(since) {
   const out = [], recent = (ms) => ms >= since - TRAIL * 864e5;
   const skip = (what) => (e) => { console.warn(`event-media: ${what} unavailable (${e.message})`); return null; };
 
+  // Skywatch: anything people filmed in the sky this week. First, so a short YouTube quota still covers it. YouTube's q takes | as OR.
+  out.push({ key: "skywatch:public", page: "Skywatch", title: "Sky sightings people shared", at: since,
+    q: "lights in the sky news|unexplained lights residents report|UAP sighting news", test: (t) => UAPWORDS.test(t), bait });
   const sf = await getJson("/api/skyfall-archive").catch(skip("skyfalls"));
   for (const e of sf?.events || []) {
     const at = Date.parse(e.t), places = placeWords(e.place).map(word);
@@ -95,9 +98,6 @@ async function cards(since) {
     out.push({ key: `sky:${e.id}`, page: "This month", title: e.title.replace(/^[^\p{L}]+/u, ""), at, q: name, test: (t) => re.test(t) });
   }
 
-  // Skywatch: anything people filmed in the sky this week. YouTube's q takes | as OR.
-  out.push({ key: "skywatch:public", page: "Skywatch", title: "Sky sightings people shared", at: since,
-    q: "lights in the sky news|unexplained lights residents report|UAP sighting news", test: (t) => UAPWORDS.test(t), bait });
 
   // Impacts are history, so any date: a new Tunguska study is news about that card.
   const imp = readFileSync(new URL("assets/impacts.js", root), "utf8");
