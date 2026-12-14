@@ -625,3 +625,4 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ISS: added Starliner-1 (uncrewed, as early as Jan 2027, NASA M26-093). Missions `reviewed` set to today.
 - Not done: Starship Flight 16 ("Sunday", per Ars, 12/14). SpaceX's page needs JavaScript and Ars refused the fetch, so I couldn't confirm it. Pick it up after it flies.
 - Observatory/media/Telescope sit-down + audience decision still need Mike (YOUR-TURN #z0yxy).
+- 2026-12-14: Skywatch (#c1y3t, Mike's feedback): "The usual suspects" panel now starts open so the page opens on content even when the public list is empty; the other two panels stay closed. On beta only.
