@@ -60,14 +60,14 @@ const HIDDEN = new Set([
    matched by prefix here instead. */
 const HIDDEN_PREFIXES = ["/.github/", "/.vscode/", "/.claude/"];
 
-/* The two upload pages. They sit at the root rather than under /observatory/,
+/* The capture page. It sits at the root rather than under /observatory/,
    so the directory-middleware trick can't reach them and they were served to
    anyone — `noindex` and useless without the admin token, but visibly there,
    which is exactly what the rest of the private surface avoids. They go behind
    the same unlock cookie instead of a flat 404, so `?key=` still lets the owner
    in from a phone. Matched after normalising, because Pages answers both
    /capture and /capture.html. */
-const GATED_PAGES = new Set(["/capture", "/admin"]);
+const GATED_PAGES = new Set(["/capture"]);   // /admin is behind Cloudflare Access: functions/admin/_middleware.js
 const normalise = (p) => p.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
 
 /* www and the apex both resolve to this project, so every page was served

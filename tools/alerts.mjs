@@ -19,20 +19,22 @@
      node tools/alerts.mjs weekly  [--dry-run]
      node tools/alerts.mjs test                  # sends one test email, nothing else
 
-   Thresholds and keywords live in tools/alerts.config.json. */
+   Thresholds and keywords are the "Email alert rules" setting on /admin
+   (defaults in functions/lib/settings.js, read through tools/settings-client.mjs). */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { EMAIL, ALERT_TO, sendMail } from "./mail.mjs";
 import { newsHits } from "./news-vs-pages.mjs";
 import { eventMedia } from "./event-media.mjs";
 import { upcoming, passed } from "./milestones.mjs";
+import { setting } from "./settings-client.mjs";
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
 const PUBLIC = "https://astrolaboratory.net";
 const mode = process.argv[2];
 const DRY = process.argv.includes("--dry-run");
 const arg = (f) => { const i = process.argv.indexOf(f); return i > -1 ? parseFloat(process.argv[i + 1]) : null; };
-const CFG = JSON.parse(readFileSync(new URL("./alerts.config.json", import.meta.url), "utf8"));
+const CFG = { owner: "MykulCarr", ...await setting("alerts") };   // owner: who GitHub-issue fallbacks are assigned to
 const minKt = arg("--min-kt") ?? CFG.fireballMinKt;
 const lookback = arg("--lookback-days") ?? CFG.fireballLookbackDays;
 
@@ -150,7 +152,7 @@ async function weeklyNews() {
   const body = `Headlines from ${from} to ${to} that touch something on AstroLAB. ⚠ marks a page last checked before its news.\n\n` +
     rows.map((h) => `- ${h.behind ? "⚠ " : ""}**${h.label}** (${h.page}${h.checked ? `, checked ${h.checked}` : ""})\n` +
       h.articles.slice(0, 4).map((a) => `  - ${a.date} ${a.site}: ${a.title} — ${a.url}`).join("\n")).join("\n") +
-    `\n\nTo update the ⚠ pages, start a Claude session in AstroLAB and say "do a curation pass on this week's news".\nTurn this email off with "weeklyNews": false in tools/alerts.config.json.`;
+    `\n\nTo update the ⚠ pages, start a Claude session in AstroLAB and say "do a curation pass on this week's news".\nTurn this email off on ${PUBLIC}/admin (Email alert rules).`;
   return send(`📰 AstroLAB news — week to ${to}`, body);
 }
 
@@ -239,7 +241,7 @@ async function weekly() {
     await mediaSection(),
     `\n## ❓ Still unconfirmed`,
     openQuestions().map((q) => `- **${q.about}** — ${q.question} _(open ${Math.floor((now - Date.parse(q.since)) / 864e5)} days)_`).join("\n") || "Nothing outstanding.",
-    `\n---\nFull pages: ${PUBLIC}/fireballs · ${PUBLIC}/launches · ${PUBLIC}/missions\nChange what gets alerted in \`tools/alerts.config.json\`.`,
+    `\n---\nFull pages: ${PUBLIC}/fireballs · ${PUBLIC}/launches · ${PUBLIC}/missions\nChange what gets alerted on ${PUBLIC}/admin (Email alert rules).`,
   ].join("\n");
   await send(`📬 AstroLAB weekly — week ending ${day(now)}`, body);
 }

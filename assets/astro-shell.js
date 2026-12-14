@@ -131,6 +131,27 @@
     });
   }
 
+  /* Site notice set on /admin: one line under the top bar. Asked for at most every
+     ten minutes per tab (sessionStorage, no cookie), so a visit costs one request. */
+  function setupNotice() {
+    if (!topbar) return;
+    const show = (n) => {
+      if (!n || !n.on || !n.text) return;
+      const d = Object.assign(document.createElement("div"), { className: `astro-notice${n.level === "warn" ? " warn" : ""}`, textContent: n.text });
+      d.setAttribute("role", "status");
+      topbar.after(d);
+    };
+    try {
+      const c = JSON.parse(sessionStorage.getItem("astrolab_notice") || "null");
+      if (c && Date.now() - c.at < 6e5) return show(c.n);
+    } catch { /* storage off: just ask */ }
+    fetch("/api/notice").then((r) => (r.ok ? r.json() : null)).then((n) => {
+      try { sessionStorage.setItem("astrolab_notice", JSON.stringify({ at: Date.now(), n })); } catch { /* fine */ }
+      show(n);
+    }).catch(() => {});
+  }
+  setupNotice();
+
   const footer = document.getElementById("astro-footer");
   if (footer) {
     // Feedback opens the pop-up form (assets/feedback.js, loaded only on click). The link is

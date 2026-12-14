@@ -124,7 +124,8 @@ Page-specific files:
 | · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js), [glossary-link.js](assets/glossary-link.js) | library.css | `data/glossary.json` |
 | · Guides | [guides.html](guides.html) | [guides.js](assets/guides.js) | library.css | — |
 | Capture 🔒 | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
-| Admin 🔒 | [admin.html](admin.html) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/delete APIs |
+| Admin 🔐 (/admin) | [admin/index.html](admin/index.html) | [admin-page.js](assets/admin-page.js) | [admin-page.css](assets/admin-page.css) + admin.css | `/api/admin/*` (health, run, settings) |
+| Add a capture 🔐 (/admin/upload) | [admin/upload.html](admin/upload.html) (absolute asset paths) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/upload/delete APIs |
 | Sources & Freshness | [sources.html](sources.html) | [sources.js](assets/sources.js) | [sources.css](assets/sources.css) | `data/sources.json`, `/api/freshness`, `data/open-questions.json` |
 | Help / Privacy / Terms | `help/privacy/terms.html` | *(static)* | library.css | — |
 | 404 | [404.html](404.html) | *(static)* | — | — |
@@ -235,12 +236,19 @@ AstroLAB/
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
 │   ├─ lib/mpc-comets.js      # parse the MPC CometEls.txt fixed-column format (comets.js)
 │   ├─ lib/digest.js          # digest R2 key + validity check (digest.js + digest-seed.js)
-│   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 8 seed-token routes)
+│   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 9 seed-token routes)
+│   ├─ lib/access-auth.js     # Cloudflare Access JWT check + same-Origin check (/admin, /api/admin/*)
+│   ├─ lib/settings.js        # /admin settings: defaults, validation, R2 settings/<key>.json
+│   ├─ lib/workflows.js       # the GitHub jobs /admin shows and can start (GH_TOKEN)
+│   ├─ admin/_middleware.js   # /admin pages: Access JWT or the 404 page
+│   ├─ api/admin/             # _middleware (JWT + Origin), health.js, run.js, settings/[key].js
+│   ├─ api/settings.js        # GET a setting for the GitHub jobs (seed token)
+│   ├─ api/notice.js          # GET the site notice (public, cached 5 min)
 │   ├─ lib/horizons.js        # probe list + Horizons request + R2 helpers (probes, probe-paths)
 │   ├─ lib/fireball-enrich.js # nearest-city columns for fireball rows (fireball.js + seed-fireballs)
 │   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored
 │   │                         #   ones — .gitignore does not stop the deploy), gates
-│   │                         #   /capture + /admin
+│   │                         #   /capture
 │   ├─ lib/private-gate.js    # shared unlock logic (pages, /media/*, /api/captures)
 │   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
 │   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
@@ -267,7 +275,9 @@ AstroLAB/
     ├─ seed-meteors.mjs       # GMN daily summaries → /api/meteor-seed
     ├─ build-feed.mjs         # What's New items → /api/feed-seed (rules in feed-rules.json)
     ├─ health.mjs             # 6-hourly site health (+ health-cloudflare.mjs, feedback-mail.mjs)
-    ├─ alerts.mjs             # owner alerts + weekly digest (config alerts.config.json; mail via mail.mjs)
+    ├─ alerts.mjs             # owner alerts + weekly digest (rules: the /admin setting via settings-client.mjs; mail via mail.mjs)
+    ├─ settings-client.mjs    # a /admin setting for the GitHub jobs, falling back to the built-in default
+    ├─ test-admin.mjs         # npm test: Access gate, every settings write path, run now
     ├─ milestones.mjs news-vs-pages.mjs event-media.mjs check-curated.js  # curation helpers (§5)
     ├─ build-digest.js        # tonight's-sky blurb: ai-engine, best-effort, always falls back
     ├─ gen-meta.js            # OG/Twitter/canonical tags + sitemap.xml
@@ -362,7 +372,13 @@ hook runs under Git for Windows), `README.md` (what it is + how to run), `CLAUDE
 | `/media/*` | GET | `PRIVATE_KEY` cookie | Stream a media object from R2 |
 | `/api/upload` `/api/update` `/api/delete` `/api/storage` | POST/GET | passphrase | Observatory admin |
 | `/api/mpu-create` `/api/mpu-part` `/api/mpu-complete` | POST/PUT | passphrase | Large-file multipart upload |
-| `/observatory/` `/telescope/` `/capture` `/admin` | GET | `PRIVATE_KEY` cookie | Owner-only pages — 404 unless unlocked |
+| `/observatory/` `/telescope/` `/capture` | GET | `PRIVATE_KEY` cookie | Owner-only pages — 404 unless unlocked |
+| `/admin` `/admin/upload` | GET | Cloudflare Access (+ JWT check) | Owner admin page and capture uploader — the 404 page without a valid Access JWT |
+| `/api/admin/health` | GET | Access | Snapshot ages, health job's open problems, latest job runs (GH_TOKEN), open questions |
+| `/api/admin/run` | POST `{file}` | Access + same Origin | Start a listed GitHub job (workflow_dispatch); 409 without GH_TOKEN (beta) |
+| `/api/admin/settings/<key>` | GET / PUT / DELETE | Access (+ same Origin for writes) | `alerts`, `notice`: read, save a validated value, back to default |
+| `/api/settings?key=` | GET | `x-seed-token` | Effective setting for the GitHub jobs |
+| `/api/notice` | GET | — | Site notice `{on, text, level}` for astro-shell.js |
 
 The whole owner-only surface sits behind one cookie: the four pages, the
 manifest, and the media files. Gating only the pages left `/api/captures`
@@ -453,7 +469,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   after 60 days unresolved) — runs weekly as the "Curation check" workflow and
   emails on failure),
   `node tools/alerts.mjs instant|weekly` (owner alerts + weekly digest as GitHub
-  issues; thresholds in `tools/alerts.config.json`),
+  issues; thresholds are the Email alert rules on `/admin`),
   `node tools/health.mjs [--dry-run]` (site up, beta gated, private paths 404,
   workflows not failing twice, cert/domain expiry, a scheduled mission milestone gone by — the 6-hourly "Site health"
   workflow; email via the shared `tools/mail.mjs`; also forwards visitor feedback via `tools/feedback-mail.mjs`),

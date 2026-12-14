@@ -31,7 +31,7 @@ on:
         description: "Days of Global Meteor Network data to (re)summarise — raise for a one-off backfill"
         default: "3"
       alert_min_kt:
-        description: "Fireball alert threshold in kt (blank = tools/alerts.config.json). Lower it to force a test alert."
+        description: "Fireball alert threshold in kt (blank = the Email alert rules on /admin). Lower it to force a test alert."
         default: ""
       alert_lookback_days:
         description: "How far back an alert may reach (blank = config)"

@@ -382,7 +382,7 @@
     if (!confirm(`Delete "${c.title}"? This permanently removes the file.`)) return false;
     try {
       const res = await fetch("/api/delete", { method: "POST", headers: { Authorization: `Bearer ${adminToken()}`, "Content-Type": "application/json" }, body: JSON.stringify({ id: c.id }) });
-      if (res.status === 401) { alert("Admin passphrase missing or wrong — sign in again on /admin."); return false; }
+      if (res.status === 401) { alert("Admin passphrase missing or wrong — sign in again on /admin/upload."); return false; }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       await refresh();
       return true;
@@ -461,7 +461,7 @@
     status.textContent = "Saving…";
     try {
       const res = await fetch("/api/update", { method: "POST", headers: { Authorization: `Bearer ${adminToken()}`, "Content-Type": "application/json" }, body: JSON.stringify({ id: editingId, meta }) });
-      if (res.status === 401) { status.textContent = "Wrong passphrase — sign in on /admin."; return; }
+      if (res.status === 401) { status.textContent = "Wrong passphrase — sign in on /admin/upload."; return; }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       closeEdit();
       await refresh();
@@ -523,7 +523,7 @@
     if (!el) return;
     if (isAdmin()) {
       el.style.display = "";
-      el.innerHTML = `<span>📤</span><span><b>Admin mode.</b> Add captures at <a href="/admin" style="color:var(--accent-2)">/admin</a>, or shoot through the eyepiece from your phone at <a href="/capture" style="color:var(--accent-2)">/capture</a>.</span>`;
+      el.innerHTML = `<span>📤</span><span><b>Admin mode.</b> Add captures at <a href="/admin/upload" style="color:var(--accent-2)">/admin/upload</a>, or shoot through the eyepiece from your phone at <a href="/capture" style="color:var(--accent-2)">/capture</a>.</span>`;
     } else {
       el.style.display = "none";
     }

@@ -6,6 +6,7 @@ dev server is listed: `wrangler pages dev` does not serve this project (see
 docs/NOTES.md), so try changes on beta instead.
 
 ## Check and test
+- cmd: Run the admin + security tests | where: OEMMEO, PowerShell | run: npm test
 - cmd: Lint all JS (must be clean before committing) | where: OEMMEO, PowerShell | run: npm run lint
 - cmd: Unit-test the CORS and private-gate security helpers | where: OEMMEO, PowerShell | run: node tools/test-security.mjs
 - cmd: Check the CSP in _headers covers every external host the site loads | where: OEMMEO, PowerShell | run: node tools/check-csp.mjs

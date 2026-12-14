@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin — AstroLAB</title>
+  <meta name="theme-color" content="#0a0f1a" />
+  <link rel="icon" type="image/svg+xml" href="/brand/astrolab-favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/astrolab-favicon-32.png" />
+  <link rel="apple-touch-icon" href="/brand/astrolab-icon-180-apple.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/assets/astro.css?v=2026-12-13" />
+  <link rel="stylesheet" href="/assets/admin.css" />
+  <link rel="stylesheet" href="/assets/admin-page.css?v=2026-12-13" />
+</head>
+<body>
+  <header id="astro-topbar"></header>
+
+  <main id="main" tabindex="-1" class="wrap ap">
+    <div class="ap-head">
+      <h1>🛠 Admin</h1>
+      <div class="ap-head-right">
+        <span class="ap-muted" id="apChecked">Loading…</span>
+        <button class="adm-btn ghost" type="button" id="apRefresh">Refresh</button>
+        <a class="adm-btn ghost" href="/admin/upload">📤 Add a capture</a>
+      </div>
+    </div>
+
+    <section class="ap-card">
+      <h2>Problems right now</h2>
+      <p class="ap-muted">What the Site health job (every 6 hours) has open. It emails you when one starts and when it clears.</p>
+      <ul class="ap-list" id="apProblems"></ul>
+    </section>
+
+    <section class="ap-card">
+      <h2>Data freshness</h2>
+      <p class="ap-muted">When each stored copy of outside data was last written. "Stale" means its job has missed more than one run.</p>
+      <div class="ap-table" id="apSnapshots"></div>
+    </section>
+
+    <section class="ap-card">
+      <h2>Jobs</h2>
+      <p class="ap-muted">The scheduled GitHub jobs behind the site. "Run now" starts one at once; the result shows here when it finishes (refresh).</p>
+      <div class="ap-jobs" id="apJobs"></div>
+    </section>
+
+    <section class="ap-card">
+      <h2>Open questions</h2>
+      <p class="ap-muted">Facts searched for and not yet confirmed (data/open-questions.json). The weekly check fails on any open 60 days.</p>
+      <ul class="ap-list" id="apQuestions"></ul>
+    </section>
+
+    <section class="ap-card" id="apAlerts">
+      <h2>Email alert rules <span class="ap-badge" data-badge></span></h2>
+      <p class="ap-muted">What the alert emails and the Saturday news email go by. Changes take effect on the next run of Seed caches.</p>
+      <div class="ap-form">
+        <label>Smallest sensor fireball to email about (kilotons)<input class="adm-input" type="number" step="0.01" min="0.01" max="1000" data-f="fireballMinKt" /></label>
+        <label>Look back for sensor fireballs (days)<input class="adm-input" type="number" min="1" max="60" data-f="fireballLookbackDays" /></label>
+        <label>Look back for NASA eyewitness reports (days)<input class="adm-input" type="number" min="1" max="60" data-f="skyfallLookbackDays" /></label>
+        <label>Warn about a launch this many hours ahead<input class="adm-input" type="number" min="1" max="168" data-f="launchHoursAhead" /></label>
+        <label class="ap-wide">Launches that count (one per line; a launch matches if its name contains one)<textarea class="adm-input" rows="5" data-f="launchKeywords"></textarea></label>
+        <label class="ap-check"><input type="checkbox" data-f="weeklyNews" /> Send the Saturday "📰 AstroLAB news" email</label>
+      </div>
+      <p class="ap-preview" data-preview></p>
+      <ul class="ap-errors" data-errors></ul>
+      <div class="ap-actions">
+        <button class="adm-btn" type="button" data-save>Save</button>
+        <button class="adm-btn ghost" type="button" data-undo>Discard changes</button>
+        <button class="adm-btn ghost" type="button" data-reset>Back to default</button>
+        <span class="ap-muted" data-status></span>
+      </div>
+    </section>
+
+    <section class="ap-card" id="apNotice">
+      <h2>Site notice <span class="ap-badge" data-badge></span></h2>
+      <p class="ap-muted">One line shown under the top bar on every page, e.g. when a data source is down. Visitors see a change within about 10 minutes.</p>
+      <div class="ap-form">
+        <label class="ap-check"><input type="checkbox" data-f="on" /> Show the notice</label>
+        <label>Style<select class="adm-input" data-f="level"><option value="info">Info (purple)</option><option value="warn">Warning (amber)</option></select></label>
+        <label class="ap-wide">Message (up to 200 characters)<input class="adm-input" type="text" maxlength="200" data-f="text" /></label>
+      </div>
+      <p class="ap-muted">Preview:</p>
+      <div data-preview></div>
+      <ul class="ap-errors" data-errors></ul>
+      <div class="ap-actions">
+        <button class="adm-btn" type="button" data-save>Save</button>
+        <button class="adm-btn ghost" type="button" data-undo>Discard changes</button>
+        <button class="adm-btn ghost" type="button" data-reset>Back to default</button>
+        <span class="ap-muted" data-status></span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="astro-footer"></footer>
+  <script src="/assets/astro-shell.js?v=2026-12-13"></script>
+  <script src="/assets/admin-page.js?v=2026-12-13"></script>
+</body>
+</html>

@@ -308,6 +308,9 @@ body::before {
 /* ============================================================
    Footer
    ============================================================ */
+/* Site notice (set on /admin; astro-shell.js setupNotice) */
+.astro-notice { padding: 10px 16px; text-align: center; font-size: 14px; line-height: 1.4; color: var(--text); background: rgba(139,92,246,.18); border-bottom: 1px solid rgba(167,139,250,.4); }
+.astro-notice.warn { background: rgba(245,158,11,.2); border-bottom-color: rgba(245,158,11,.55); }
 .astro-footer { border-top: 1px solid var(--border); margin-top: 60px; padding: 28px 0 40px; }
 .astro-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; color: var(--faint); font-size: 13px; }
 .astro-footer a { color: var(--muted); }

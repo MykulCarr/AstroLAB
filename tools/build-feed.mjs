@@ -9,13 +9,14 @@
    Needs full git history (actions/checkout fetch-depth: 0) for the mission changes. */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { setting } from "./settings-client.mjs";
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
 const TOKEN = process.env.SEED_TOKEN || process.env.ADMIN_TOKEN || "";
 const DRY = process.argv.includes("--dry-run");
 const here = (f) => new URL(f, import.meta.url);
 const RULES = JSON.parse(readFileSync(here("./feed-rules.json"), "utf8"));
-const ALERTS = JSON.parse(readFileSync(here("./alerts.config.json"), "utf8"));
+const ALERTS = await setting("alerts");   // the launch names that count, shared with the email alerts
 const DAY = 864e5, now = Date.now();
 
 if (!TOKEN && !DRY) { console.error("Set SEED_TOKEN (or ADMIN_TOKEN). Use --dry-run to build without posting."); process.exit(1); }

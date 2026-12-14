@@ -4,6 +4,7 @@
   "private": true,
   "description": "AstroLAB — a personal observatory & sky guide (static site on Cloudflare Pages).",
   "scripts": {
+    "test": "node --test tools/test-admin.mjs && node tools/test-security.mjs",
     "lint": "npx --yes eslint@9 .",
     "lint:fix": "npx --yes eslint@9 . --fix",
     "deploy": "npx --yes wrangler@latest pages deploy . --project-name astrolab --branch main && npm run prune -- --yes",

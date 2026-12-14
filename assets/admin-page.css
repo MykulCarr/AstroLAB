@@ -1,0 +1,39 @@
+/* /admin (assets/admin-page.js) — builds on astro.css and admin.css (buttons, inputs). */
+.ap { padding-top: 24px; padding-bottom: 40px; }
+.ap-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ap-head h1 { margin: 0; font-size: 26px; }
+.ap-head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ap-head-right .adm-btn, .ap-job .adm-btn, .ap-actions .adm-btn { padding: 10px 16px; font-size: 14px; min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; }
+.ap-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.ap-card h2 { margin: 0 0 4px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.ap-muted { color: var(--muted); font-size: 13px; }
+.ap-good { color: #34d399; font-size: 13px; }
+.ap-bad { color: #f87171; font-size: 13px; }
+.ap-list { margin: 10px 0 0; padding-left: 18px; line-height: 1.6; }
+.ap-list li.good { list-style: none; margin-left: -18px; color: #34d399; }
+.ap-list li.bad { color: #fca5a5; }
+.ap-table { margin-top: 10px; }
+.ap-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.ap-chip { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.ap-chip.good { background: rgba(52,211,153,.15); color: #34d399; }
+.ap-chip.bad { background: rgba(248,113,113,.15); color: #f87171; }
+.ap-jobs { display: grid; gap: 10px; margin-top: 10px; }
+.ap-job { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.ap-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
+.ap-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 16px; margin: 14px 0; }
+.ap-form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.ap-form .ap-wide { grid-column: 1 / -1; }
+.ap-form .ap-check { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 14px; min-height: 44px; }
+.ap-check input { width: 22px; height: 22px; }
+.ap-preview { background: var(--panel-2); border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.5; }
+.ap-errors { color: #fca5a5; font-size: 13px; margin: 8px 0 0; padding-left: 18px; }
+.ap-errors:empty { display: none; }
+.ap-bad-field { border-color: #f87171 !important; }
+.ap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+
+/* Phones: rows and jobs stack so nothing is cut off. */
+@media (max-width: 560px) {
+  .ap-row { grid-template-columns: 1fr auto; }
+  .ap-row > :nth-child(2) { grid-column: 1 / -1; order: 3; }
+  .ap-job { flex-direction: column; align-items: stretch; }
+}

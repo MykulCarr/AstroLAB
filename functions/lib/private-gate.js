@@ -11,7 +11,9 @@
 
      /observatory/, /telescope/   the pages          (their own _middleware;
                                   includes /telescope/eyepiece-tool)
-     /capture, /admin             the upload pages   (root _middleware)
+     /capture                     the eyepiece capture page (root _middleware)
+     /admin, /admin/upload        NOT here: real auth, Cloudflare Access + a JWT
+                                  check (functions/admin/_middleware.js)
      /api/captures                the manifest       (checked in the route)
      /media/*                     the files          (its own _middleware)
 
