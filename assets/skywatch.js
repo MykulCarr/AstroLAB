@@ -40,14 +40,16 @@
     // Case videos play from DVIDS only after a tap, so nothing goes to DVIDS until the reader asks.
     const c = d.cases;
     $("#swCases").innerHTML = `<p class="meta">${esc(c.intro)}</p>
-      <div class="sw-cases">${c.list.map((k) => `<div class="sw-case">
+      <div class="sw-cases" id="swCaseList">${c.list.map((k, i) => `<div class="sw-case${i >= 6 ? " sw-more" : ""}">
         <div class="sw-vid"><button type="button" class="sw-playbtn" data-id="${esc(k.id)}" aria-label="Play ${esc(k.ref)} from DVIDS">▶<span>${esc(k.len)} · plays from DVIDS</span></button></div>
         <p class="sw-tag"><span class="sw-label">Unexplained · AARO: unresolved</span></p>
         <h3>${esc(k.where)}, ${k.year}</h3>
         <p>${esc(k.note)}</p>
         <p class="sw-src">${esc(k.ref)} · ${link({ t: "DVIDS page", u: `https://www.dvidshub.net/video/${k.id}` })}</p></div>`).join("")}</div>
+      ${c.list.length > 6 ? `<button type="button" class="imp-chip" id="swAllCases">Show all ${c.list.length} cases</button>` : ""}
       <p class="sw-src">${esc(c.credit)} Sources: ${c.sources.map(link).join(" · ")}</p>`;
     $("#swCases").addEventListener("click", (e) => {
+      if (e.target.id === "swAllCases") { $("#swCaseList").classList.add("all"); e.target.remove(); return; }
       const b = e.target.closest(".sw-playbtn");
       if (!b) return;
       b.parentElement.innerHTML = `<iframe src="https://www.dvidshub.net/video/embed/${encodeURIComponent(b.dataset.id)}" title="AARO case video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`;
@@ -60,6 +62,30 @@
     const b = ev.target.closest("button"); if (!b) return;
     pick = b.dataset.t; cards();
   });
+
+  /* "Seen by the public": sightings with photos/video that Mike OK'd from the weekly
+     scan (tools/event-media.mjs, key "skywatch:public" in data/event-media.json).
+     Pictures come through /api/event-media; a YouTube video loads only after a tap. */
+  const ytId = (u) => (/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{11})/.exec(u) || [])[1];
+  const via = (u) => `/api/event-media?u=${encodeURIComponent(u)}`;
+  function shared(items) {
+    if (!items.length) { $("#swPublic").innerHTML = `<p class="meta">Nothing added yet. Each week we look for sightings people filmed or photographed; the ones worth a look appear here after review.</p>`; return; }
+    $("#swPublic").innerHTML = `<div class="sw-cases">${items.map((l) => {
+      const id = ytId(l.url), thumb = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : l.img;
+      const pic = thumb ? `<img src="${esc(via(thumb))}" alt="" loading="lazy">` : "";
+      const vid = id ? `<button type="button" class="sw-playbtn sw-thumb" data-yt="${esc(id)}" aria-label="Play on YouTube">${pic}<span>▶ plays from YouTube</span></button>` : pic;
+      return `<div class="sw-case">${vid ? `<div class="sw-vid">${vid}</div>` : ""}
+        <p class="sw-tag"><span class="sw-label ${l.suspect ? "sw-likely" : "sw-unver"}">${l.suspect ? `Likely explained: ${esc(l.suspect)}` : "Unverified"}</span></p>
+        <h3>${esc(l.where || l.label)}${l.date ? `, ${esc(new Date(l.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}` : ""}</h3>
+        ${l.note ? `<p>${esc(l.note)}</p>` : ""}
+        <p class="sw-src">${link({ t: l.label, u: l.url })}</p></div>`;
+    }).join("")}</div>`;
+  }
+  $("#swPublic").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-yt]");
+    if (b) b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0" title="Shared sighting" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  fetch("/data/event-media.json").then((r) => r.json()).then((j) => shared(j.links?.["skywatch:public"] || [])).catch(() => shared([]));
 
   fetch("/data/uap.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { list = d.lookalikes; cards(); record(d); })

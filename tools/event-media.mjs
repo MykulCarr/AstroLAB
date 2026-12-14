@@ -15,7 +15,8 @@
      Sky events  eclipses and meteor showers     data/astronomy-events.json
      Impacts     the curated catalogue           assets/impacts.js (by name, any date)
    Dated cards match only headlines from the event day to TRAIL days after it.
-   Skywatch (UAP) has reports, not event cards, so it is not scanned.
+   Skywatch    one card, "skywatch:public": sky sightings people shared with
+               photos/video (#lrzhb). Not an event, so it spans the whole scan window.
    YouTube: one search per dated card (the card's `q`), limited to the same
    event-day-to-TRAIL window, results still have to pass the card's test.
    A search costs 100 of the free 10,000 daily units, so at most YT_MAX runs.
@@ -31,6 +32,7 @@ const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/,
 const root = new URL("../", import.meta.url);
 const TRAIL = 10;                                    // days after an event its coverage still counts
 const SKYWORDS = /\b(fireball|meteor|bolide|meteorite)s?\b/i;
+const UAPWORDS = /\b(UAPs?|UFOs?|unidentified (anomalous|aerial|flying)|(strange|mysterious|unexplained|odd|weird) (lights?|objects?|glow)|lights? (in|over) the sky)\b/i;
 const MEDIA = /\b(video|photos?|footage|camera|images?|watch|captured|pictures?)\b/i;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[\\s-]");
 const word = (s) => new RegExp(`(^|[^\\w-])${esc(s)}(?![\\w-])`, "i");
@@ -85,6 +87,10 @@ async function cards(since) {
     const re = word(e.type === "meteor" ? name : name.replace(/^(Total|Partial|Annular|Penumbral)\s+/i, ""));
     out.push({ key: `sky:${e.id}`, page: "This month", title: e.title.replace(/^[^\p{L}]+/u, ""), at, q: name, test: (t) => re.test(t) });
   }
+
+  // Skywatch: anything people filmed in the sky this week. YouTube's q takes | as OR.
+  out.push({ key: "skywatch:public", page: "Skywatch", title: "Sky sightings people shared", at: since,
+    q: "strange lights in the sky|UAP sighting|UFO sighting video", test: (t) => UAPWORDS.test(t) });
 
   // Impacts are history, so any date: a new Tunguska study is news about that card.
   const imp = readFileSync(new URL("assets/impacts.js", root), "utf8");

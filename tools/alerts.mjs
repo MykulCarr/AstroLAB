@@ -195,7 +195,7 @@ async function mediaSection() {
     const found = await eventMedia(7);
     if (!found.length) return "No headlines this week matched an event card.";
     return found.slice(0, 12).map((f) => `- **${f.title}** (${f.page}${f.when ? `, ${f.when}` : ""}) — \`${f.key}\`\n` +
-      f.links.slice(0, 3).map((l) => `  - ${l.media ? "🎥 " : ""}${l.date} ${l.site}: ${l.title} — ${l.url}`).join("\n")).join("\n") +
+      f.links.slice(0, f.key === "skywatch:public" ? 6 : 3).map((l) => `  - ${l.media ? "🎥 " : ""}${l.date} ${l.site}: ${l.title} — ${l.url}`).join("\n")).join("\n") +
       `\n\nTo put any on the site, start a Claude session in AstroLAB and say which (e.g. "add the CHORUS link to its card").`;
   } catch (e) { return `(news feed unavailable: ${e.message})`; }
 }
