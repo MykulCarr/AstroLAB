@@ -33,12 +33,17 @@ const root = new URL("../", import.meta.url);
 const TRAIL = 10;                                    // days after an event its coverage still counts
 const SKYWORDS = /\b(fireball|meteor|bolide|meteorite)s?\b/i;
 const UAPWORDS = /\b(UAPs?|UFOs?|unidentified (anomalous|aerial|flying)|(strange|mysterious|unexplained|odd|weird) (lights?|objects?|glow)|lights? (in|over) the sky)\b/i;
+// Skywatch takes itself seriously: thumbnail-bait titles never reach the digest.
+const CLICKBAIT = /\b(shocking|mothership|alien|disclosure|proof|insane|terrifying|unbelievable|compilation|top \d+|won.?t believe|don.?t want you|they.?re hiding|caught on (camera|video)|what is really)\b|!|\.\.\.|…/i;
+const bait = (title) => CLICKBAIT.test(title) || /\b[A-Z]{5,}\b/.test(title);  // a SHOUTED word, case-sensitive
 const MEDIA = /\b(video|photos?|footage|camera|images?|watch|captured|pictures?)\b/i;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[\\s-]");
 const word = (s) => new RegExp(`(^|[^\\w-])${esc(s)}(?![\\w-])`, "i");
 const getJson = async (p) => { const r = await fetch(SITE + p, { headers: { "User-Agent": "AstroLAB-event-media/1.0" }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(`${p} -> ${r.status}`); return r.json(); };
 const day = (t) => new Date(t).toISOString().slice(0, 10);
 const YT_MAX = 30;
+// YouTube returns titles HTML-escaped ("China&#39;s"); the digest is plain text.
+const unent = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 // GitHub passes the key as a secret; locally it may sit in ~/.secrets/astrolab/youtube-key.
 const ytKey = () => { try { return process.env.YOUTUBE_KEY || readFileSync(`${homedir()}/.secrets/astrolab/youtube-key`, "utf8").trim(); } catch { return ""; } };
 
@@ -90,7 +95,7 @@ async function cards(since) {
 
   // Skywatch: anything people filmed in the sky this week. YouTube's q takes | as OR.
   out.push({ key: "skywatch:public", page: "Skywatch", title: "Sky sightings people shared", at: since,
-    q: "strange lights in the sky|UAP sighting|UFO sighting video", test: (t) => UAPWORDS.test(t) });
+    q: "lights in the sky news|unexplained lights residents report|UAP sighting news", test: (t) => UAPWORDS.test(t), bait });
 
   // Impacts are history, so any date: a new Tunguska study is news about that card.
   const imp = readFileSync(new URL("assets/impacts.js", root), "utf8");
@@ -109,8 +114,8 @@ async function youtube(c, key) {
   const r = await fetch(`https://www.googleapis.com/youtube/v3/search?${u}`, { signal: AbortSignal.timeout(20000) });
   // The error reason (e.g. keyInvalid, quotaExceeded) is safe to log; the URL holds the key and is not.
   if (!r.ok) throw new Error(`YouTube search -> ${r.status} ${(await r.json().catch(() => ({}))).error?.errors?.[0]?.reason || ""}`.trim());
-  return ((await r.json()).items || []).filter((v) => c.test(`${v.snippet.title} ${v.snippet.description}`))
-    .map((v) => ({ date: v.snippet.publishedAt.slice(0, 10), site: `YouTube · ${v.snippet.channelTitle}`, title: v.snippet.title,
+  return ((await r.json()).items || []).filter((v) => c.test(unent(`${v.snippet.title} ${v.snippet.description}`)) && !c.bait?.(unent(v.snippet.title)))
+    .map((v) => ({ date: v.snippet.publishedAt.slice(0, 10), site: `YouTube · ${unent(v.snippet.channelTitle)}`, title: unent(v.snippet.title),
       url: `https://www.youtube.com/watch?v=${v.id.videoId}`, media: true }));
 }
 
