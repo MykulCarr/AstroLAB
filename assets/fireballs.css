@@ -54,8 +54,9 @@
 .sf-media:not(.has) { background: var(--panel-2); border-color: var(--border-2); font-weight: 600; }
 
 /* The pop-up's gallery: stage on top, tiles below (2 across on a phone). */
-.sf-stage { margin: 0 0 12px; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
+.sf-stage { position: relative; margin: 0 0 12px; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
 .sf-stage video, .sf-stage iframe, .sf-stage img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+.sf-noplay { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 10px; font-size: 12px; background: rgba(0,0,0,.75); color: var(--text); }
 .sf-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0 0 12px; }
 .sf-tile { margin: 0; }
 .sf-tile button, .sf-tile a { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--border-2); border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }

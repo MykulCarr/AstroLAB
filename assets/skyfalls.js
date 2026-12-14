@@ -105,8 +105,13 @@
     card.querySelector(".sf-gallery")?.addEventListener("click", (ev) => {
       const b = ev.target.closest("button[data-i]");
       if (!b) return;
-      box.innerHTML = stage(items[+b.dataset.i]);
+      const m = items[+b.dataset.i];
+      box.innerHTML = stage(m);
       box.hidden = false;
+      // A clip the browser can't decode (the seed weeds most out) falls back to its still.
+      box.querySelector("video")?.addEventListener("error", () => {
+        box.innerHTML = `<img src="${esc(m.thumb)}" alt="${esc(m.label)}"><p class="sf-noplay">This clip won't play in a browser. <a href="${esc(e.url)}" target="_blank" rel="noopener">See it on NASA's report ↗</a></p>`;
+      });
       box.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
   }

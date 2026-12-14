@@ -69,6 +69,36 @@ function parseMedia(html) {
   return { credit: from, items };
 }
 
+/* Some camera networks encode clips as H.264 "High 4:4:4" (profile 244), which no
+   browser plays — Chrome and Firefox call the file corrupted. Read each clip's
+   profile from its avcC box (the moov box sits at the start or the end of the
+   file, so two small Range reads at most) and keep only Baseline/Main/Extended/
+   High; an unplayable clip leaves its still. `vetted` marks a checked media set. */
+const PLAYABLE = new Set([66, 77, 88, 100]);
+async function h264Profile(url) {
+  for (const range of ["bytes=0-65535", "bytes=-262144"]) {
+    const r = await fetch(url, { headers: { "User-Agent": UA, Range: range } });
+    if (!r.ok) throw new Error(`${url} -> ${r.status}`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    await sleep(300);
+    const at = buf.indexOf("avcC");
+    if (at > 0) return buf[at + 5];
+  }
+  return null;
+}
+async function vetMedia(media) {
+  if (!media) return null;
+  let sure = true;   // a failed read keeps the clip and leaves the set unvetted, so the next run retries
+  for (const x of media.items) {
+    if (!x.video) continue;
+    let profile;
+    try { profile = await h264Profile(`https://fireballs.ndc.nasa.gov${x.video}`); }
+    catch (e) { console.error(`  could not check ${x.video}: ${e.message}`); sure = false; continue; }
+    if (!PLAYABLE.has(profile)) { console.log(`  unplayable clip (profile ${profile}): ${x.video}`); x.video = null; }
+  }
+  return sure ? { ...media, vetted: true } : media;
+}
+
 function parseEvent(id, html) {
   // NASA's own account: the paragraphs above the first sub-heading, minus the thank-you line.
   const intro = html.split(/<h3/i)[0];
@@ -96,8 +126,10 @@ const have = await fetch(`${SITE}/api/skyfall-archive`, { headers: { "User-Agent
 const known = new Map(have.events.map((e) => [e.id, e]));
 const fresh = (id) => Date.now() - Date.parse(id.replace(/^(\d{4})(\d\d)(\d\d).*/, "$1-$2-$3")) < REFRESH_DAYS * 864e5;
 // Re-read an event that is new, recent, or archived before we kept its media
-// (2026-12-13) — so the first run after that change backfills by itself.
-const due = (id) => ALL || !known.has(id) || fresh(id) || !("media" in known.get(id));
+// (2026-12-13) or before its clips were checked for playability — so the first
+// run after either change backfills by itself.
+const stale = (e) => !("media" in e) || (e.media && !e.media.vetted);
+const due = (id) => ALL || !known.has(id) || fresh(id) || stale(known.get(id));
 
 // Walk the list newest-first until a page has nothing new or recent. A page
 // number past the end serves the last page again, so a repeat also ends it.
@@ -115,7 +147,10 @@ const todo = listed.filter((e) => due(e.id));
 console.log(`listed ${listed.length}, archive has ${known.size}, reading ${todo.length} event page(s)`);
 const events = [];
 for (const { id, place } of todo) {
-  try { events.push({ ...parseEvent(id, await get(`${NASA}events/${id}/`)), place }); }
+  try {
+    const e = parseEvent(id, await get(`${NASA}events/${id}/`));
+    events.push({ ...e, media: await vetMedia(e.media), place });
+  }
   catch (e) { console.error(`skipped ${id}: ${e.message}`); }   // one bad page must not stop the rest
 }
 for (const e of events.slice(0, 3)) console.log(`  ${e.id} ${e.place} · ${e.method || "no path"} · ${e.summary.slice(0, 80)}…`);
