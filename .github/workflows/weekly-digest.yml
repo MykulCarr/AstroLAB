@@ -13,6 +13,10 @@ on:
         description: "Send one test email instead of the digest (checks the SMTP secrets work)"
         type: boolean
         default: false
+      media_only:
+        description: "Only print this week's event-media and Skywatch finds to the log (no email)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,7 +34,7 @@ jobs:
         with:
           node-version: "22"
       - name: Send the weekly digest
-        if: ${{ !inputs.test_email }}
+        if: ${{ !inputs.test_email && !inputs.media_only }}
         env:
           GH_TOKEN: ${{ github.token }}
           SITE: https://astrolab-bud.pages.dev
@@ -48,3 +52,10 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
         run: node tools/alerts.mjs test
+
+      - name: Print the media finds only
+        if: ${{ inputs.media_only }}
+        env:
+          SITE: https://astrolab-bud.pages.dev
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
+        run: node tools/event-media.mjs --days 7

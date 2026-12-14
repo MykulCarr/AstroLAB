@@ -107,7 +107,8 @@ async function youtube(c, key) {
   const u = new URLSearchParams({ part: "snippet", type: "video", maxResults: "5", q: c.q, key,
     publishedAfter: new Date(c.at - 864e5).toISOString(), publishedBefore: new Date(Math.min(Date.now(), c.at + TRAIL * 864e5)).toISOString() });
   const r = await fetch(`https://www.googleapis.com/youtube/v3/search?${u}`, { signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`YouTube search -> ${r.status}`);
+  // The error reason (e.g. keyInvalid, quotaExceeded) is safe to log; the URL holds the key and is not.
+  if (!r.ok) throw new Error(`YouTube search -> ${r.status} ${(await r.json().catch(() => ({}))).error?.errors?.[0]?.reason || ""}`.trim());
   return ((await r.json()).items || []).filter((v) => c.test(`${v.snippet.title} ${v.snippet.description}`))
     .map((v) => ({ date: v.snippet.publishedAt.slice(0, 10), site: `YouTube · ${v.snippet.channelTitle}`, title: v.snippet.title,
       url: `https://www.youtube.com/watch?v=${v.id.videoId}`, media: true }));
@@ -125,7 +126,8 @@ export async function eventMedia(days = 7) {
       if (c.at != null && (t < c.at - 864e5 || t > c.at + TRAIL * 864e5)) return false;
       return c.test(`${a.title} ${a.summary || ""}`);
     }).map((a) => ({ date: a.published_at.slice(0, 10), site: a.news_site, title: a.title, url: a.url, img: a.image_url || null, media: MEDIA.test(`${a.title} ${a.summary || ""}`) }));
-    if (!ytDown && c.q && c.at != null && searches < YT_MAX) {
+    // Only events that have already happened: a future date makes an empty window, which YouTube rejects (400).
+    if (!ytDown && c.q && c.at != null && c.at < Date.now() && searches < YT_MAX) {
       searches++;
       // One failure (quota, bad key) stops YouTube for this run; the feed finds still go out.
       links.push(...await youtube(c, key).catch((e) => { console.warn(`event-media: ${e.message}`); ytDown = true; return []; }));
