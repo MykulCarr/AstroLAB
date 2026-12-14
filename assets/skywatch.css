@@ -18,3 +18,6 @@
 .sw-disputed { margin: 12px 0 0; font-size: 13px; padding: 10px 12px; border: 1px dashed var(--border-2); border-radius: var(--radius-sm); color: var(--muted); }
 .sw-disputed b { color: #fff; }
 .sw-src { margin: 12px 0 0; font-size: 12.5px; color: var(--faint); }
+.sw-rec ul.sw-world { list-style: none; padding-left: 0; }
+.sw-world li { margin-bottom: 10px; }
+.sw-world b { color: var(--text); }

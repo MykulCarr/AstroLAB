@@ -35,6 +35,8 @@
       <div class="imp-stats">${g.stats.map((s) => `<div class="imp-stat"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("")}</div>
       <p class="meta" style="margin:6px 0 0">${esc(g.text)}</p>
       <p class="sw-src">Sources (in French): ${g.sources.map(link).join(" · ")}</p></div>`;
+    $("#swWorld").innerHTML = `<div class="sw-rec"><h3>Official programs around the world</h3><ul class="sw-world">${d.world.map((w) =>
+      `<li><b>${esc(w.where)}</b> · ${link({ t: w.who, u: w.u })}<br><span>${esc(w.text)}</span></li>`).join("")}</ul></div>`;
     const when = new Date(d.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     $("#swUpdated").textContent = ` Curated figures last checked ${when}.`;
   }

@@ -68,6 +68,13 @@
       { "t": "Grades explained (FAQ)", "u": "https://www.geipan.fr/fr/mentions_legales" }
     ]
   },
+  "world": [
+    { "where": "United States", "who": "AARO, Department of Defense (issuing as the Department of War)", "text": "Takes reports from the military and the public; publishes an annual report and resolved-case write-ups.", "u": "https://www.aaro.mil/" },
+    { "where": "France", "who": "GEIPAN, at the space agency CNES", "text": "The longest-running public program (since 1977). Every case is published with its grade.", "u": "https://www.geipan.fr/fr" },
+    { "where": "Canada", "who": "Office of the Chief Science Advisor (Sky Canada Project)", "text": "A June 2025 report found reports scattered across departments, most never compiled, and recommended one public office that posts its analyses.", "u": "https://ised-isde.canada.ca/site/science/en/office-chief-science-advisor/sky-canada-project/management-public-reporting-unidentified-aerial-phenomena-canada" },
+    { "where": "United Kingdom", "who": "Ministry of Defence files, at The National Archives", "text": "The MoD closed its UFO desk in 2009. Its files, 209 of them and about 52,000 pages, are open to read.", "u": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/" },
+    { "where": "Brazil", "who": "Brazilian Air Force records, at the National Archives", "text": "The Air Force hands its sighting records, photos and videos included, to the National Archives, where they are digitized and free to search.", "u": "https://www.gov.br/en/government-of-brazil/latest-news/2022/official-ufo-night-in-brazil" }
+  ],
   "nasa": {
     "title": "NASA independent study on UAP (2023)",
     "text": "A 16-member outside panel reported in September 2023 that it found no evidence UAP are extraterrestrial — and that the main obstacle is poor data: few calibrated sensors, inconsistent reports. Its advice was better, standardized measurements, not a verdict. NASA then named a UAP research director.",
