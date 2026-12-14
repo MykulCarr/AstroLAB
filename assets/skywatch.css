@@ -21,3 +21,12 @@
 .sw-rec ul.sw-world { list-style: none; padding-left: 0; }
 .sw-world li { margin-bottom: 10px; }
 .sw-world b { color: var(--text); }
+.sw-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 12px 0; }
+.sw-case { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.sw-case h3 { margin: 6px 0 4px; font-size: 15px; }
+.sw-case p { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+.sw-vid { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #05070d; }
+.sw-vid iframe { width: 100%; height: 100%; border: 0; }
+.sw-playbtn { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; }
+.sw-playbtn span { font-size: 12px; color: #aab; }
+.sw-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(251,191,36,.15); color: #fbbf24; }

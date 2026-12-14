@@ -71,6 +71,7 @@ What still legitimately leaves the browser, and why:
 | `api.helioviewer.org` | IP + referrer | 16 solar frames per filter on Space Weather |
 | `www.sgo.fi` | IP + referrer | the Sodankylä all-sky frame |
 | `thespacedevs-prod.nyc3.digitaloceanspaces.com` | IP + referrer | one rocket thumbnail per card on Launches |
+| `www.youtube-nocookie.com`, `www.dvidshub.net` | IP + referrer, **only after a tap** on a video | fireball YouTube clips; AARO case videos on Skywatch |
 
 Every one of those is named in `privacy.html`. If you add a destination, add it
 there too — that page is part of the change, not follow-up.

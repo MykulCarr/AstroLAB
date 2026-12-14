@@ -75,6 +75,34 @@
     { "where": "United Kingdom", "who": "Ministry of Defence files, at The National Archives", "text": "The MoD closed its UFO desk in 2009. Its files, 209 of them and about 52,000 pages, are open to read.", "u": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/" },
     { "where": "Brazil", "who": "Brazilian Air Force records, at the National Archives", "text": "The Air Force hands its sighting records, photos and videos included, to the National Archives, where they are digitized and free to search.", "u": "https://www.gov.br/en/government-of-brazil/latest-news/2022/official-ufo-night-in-brazil" }
   ],
+  "cases": {
+    "title": "Cases on the record",
+    "intro": "Videos the U.S. office (AARO) has released as unresolved: it could not identify them with the data it had. Each note is AARO's own account, shortened. Unresolved does not mean extraordinary — several say the data is simply too thin to judge.",
+    "credit": "Videos: All-domain Anomaly Resolution Office, via DVIDS (public domain). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+    "list": [
+      { "id": "1006111", "ref": "PR49", "where": "U.S. Army platform", "year": 2026, "len": "1:49", "note": "Infrared video from a U.S. military platform. The reporter gave no description of what they saw." },
+      { "id": "1017792", "ref": "PR134", "where": "Middle East", "year": 2025, "len": "1:39", "note": "Reported by U.S. Central Command. The sensor pans to follow an area of contrast across the background." },
+      { "id": "1006079", "ref": "PR33", "where": "Syria", "year": 2024, "len": "0:05", "note": "Five seconds of video. The mission report described a \"misshapen and uneven ball of white light\" with a glare halo." },
+      { "id": "988676", "ref": "PR-018", "where": "Europe", "year": 2024, "len": "10:30", "note": "Ten and a half minutes of infrared footage. AARO assesses with high confidence that it shows a physical object." },
+      { "id": "961723", "ref": "Middle East 2023", "where": "Middle East", "year": 2023, "len": "8:15", "note": "Infrared footage of an apparent thermal contrast. AARO cannot tell whether it is a real object or a sensor artifact; the data does not support a conclusion." },
+      { "id": "1014100", "ref": "PR024", "where": "Middle East", "year": 2023, "len": "0:18", "note": "Reported by U.S. Central Command. Two bright areas of contrast cross the infrared frame." },
+      { "id": "1017796", "ref": "PR136", "where": "Middle East", "year": 2023, "len": "0:33", "note": "Reported by U.S. Central Command. Infrared footage, partly blocked by part of the aircraft." },
+      { "id": "989430", "ref": "PR-015", "where": "Europe", "year": 2022, "len": "0:13", "note": "AARO assesses with high confidence that it shows a physical object, and calls its features and behavior unremarkable." },
+      { "id": "989429", "ref": "PR-014", "where": "Europe", "year": 2022, "len": "0:43", "note": "Infrared footage. AARO assesses with high confidence that it shows a physical object, with unremarkable features and behavior." },
+      { "id": "992262", "ref": "PR-013", "where": "Europe", "year": 2022, "len": "0:21", "note": "Infrared footage. AARO assesses with high confidence that it shows a physical object." },
+      { "id": "989428", "ref": "PR-012", "where": "Europe", "year": 2022, "len": "0:55", "note": "Infrared footage. AARO assesses with high confidence that it shows a physical object." },
+      { "id": "977839", "ref": "PR-008", "where": "Europe", "year": 2022, "len": "1:21", "note": "A heat signature consistent with a physical object, but the data is too thin to judge and AARO cannot determine the source." },
+      { "id": "973045", "ref": "PR-001", "where": "Africa", "year": 2022, "len": "0:31", "note": "A heat signature consistent with a physical object. The data is insufficient to evaluate whether it has a physical source." },
+      { "id": "1017806", "ref": "PR124", "where": "Pacific Ocean", "year": 2019, "len": "0:53", "note": "A phone or camera recording of an infrared screen, not the original footage." },
+      { "id": "1017788", "ref": "PR125", "where": "Pacific Ocean", "year": 2019, "len": "0:28", "note": "A hand-held recording of an infrared screen, tracking an area of contrast." },
+      { "id": "1017805", "ref": "PR123", "where": "Pacific Ocean", "year": 2019, "len": "1:04", "note": "A hand-held recording of an infrared screen; the sensor pans and zooms on an area of contrast." },
+      { "id": "1014108", "ref": "PR109", "where": "Eastern United States", "year": 2015, "len": "0:21", "note": "AARO notes the video was digitally altered before it was reported. An area of contrast crosses the frame." }
+    ],
+    "sources": [
+      { "t": "AARO cases on DVIDS", "u": "https://www.dvidshub.net/unit/AARO" },
+      { "t": "AARO", "u": "https://www.aaro.mil/" }
+    ]
+  },
   "nasa": {
     "title": "NASA independent study on UAP (2023)",
     "text": "A 16-member outside panel reported in September 2023 that it found no evidence UAP are extraterrestrial — and that the main obstacle is poor data: few calibrated sensors, inconsistent reports. Its advice was better, standardized measurements, not a verdict. NASA then named a UAP research director.",

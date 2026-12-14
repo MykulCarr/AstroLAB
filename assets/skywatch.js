@@ -37,6 +37,21 @@
       <p class="sw-src">Sources (in French): ${g.sources.map(link).join(" · ")}</p></div>`;
     $("#swWorld").innerHTML = `<div class="sw-rec"><h3>Official programs around the world</h3><ul class="sw-world">${d.world.map((w) =>
       `<li><b>${esc(w.where)}</b> · ${link({ t: w.who, u: w.u })}<br><span>${esc(w.text)}</span></li>`).join("")}</ul></div>`;
+    // Case videos play from DVIDS only after a tap, so nothing goes to DVIDS until the reader asks.
+    const c = d.cases;
+    $("#swCases").innerHTML = `<p class="meta">${esc(c.intro)}</p>
+      <div class="sw-cases">${c.list.map((k) => `<div class="sw-case">
+        <div class="sw-vid"><button type="button" class="sw-playbtn" data-id="${esc(k.id)}" aria-label="Play ${esc(k.ref)} from DVIDS">▶<span>${esc(k.len)} · plays from DVIDS</span></button></div>
+        <p class="sw-tag"><span class="sw-label">Unexplained · AARO: unresolved</span></p>
+        <h3>${esc(k.where)}, ${k.year}</h3>
+        <p>${esc(k.note)}</p>
+        <p class="sw-src">${esc(k.ref)} · ${link({ t: "DVIDS page", u: `https://www.dvidshub.net/video/${k.id}` })}</p></div>`).join("")}</div>
+      <p class="sw-src">${esc(c.credit)} Sources: ${c.sources.map(link).join(" · ")}</p>`;
+    $("#swCases").addEventListener("click", (e) => {
+      const b = e.target.closest(".sw-playbtn");
+      if (!b) return;
+      b.parentElement.innerHTML = `<iframe src="https://www.dvidshub.net/video/embed/${encodeURIComponent(b.dataset.id)}" title="AARO case video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+    });
     const when = new Date(d.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     $("#swUpdated").textContent = ` Curated figures last checked ${when}.`;
   }
