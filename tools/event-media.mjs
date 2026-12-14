@@ -23,7 +23,7 @@
    event-day-to-TRAIL window, results still have to pass the card's test.
    A search costs 100 of the free 10,000 daily units, so at most YT_MAX runs.
 
-   Usage:  node tools/event-media.mjs [--days 7] [--queue]   (prints the finds; --queue also sends Skywatch finds to /admin)
+   Usage:  node tools/event-media.mjs [--days 7] [--queue] [--skywatch]   (prints the finds; --queue also sends Skywatch finds to /admin; --skywatch scans only that card)
            import { eventMedia } from "./event-media.mjs" */
 
 import { readFileSync } from "node:fs";
@@ -122,9 +122,11 @@ async function youtube(c, key) {
 }
 
 /* → [{ key, page, title, links: [{ date, site, title, url, media }] }], cards with photo/video-sounding links first. */
-export async function eventMedia(days = 7) {
+export async function eventMedia(days = 7, only = null) {
   const since = Date.now() - days * 864e5;
-  const [all, news] = await Promise.all([cards(since), headlines(days)]);
+  // `only` = one card key (the nightly Skywatch run): one YouTube search instead of ~30.
+  const [every, news] = await Promise.all([cards(since), headlines(days).catch((e) => { console.warn(`event-media: news feeds unavailable (${e.message})`); return []; })]);
+  const all = only ? every.filter((c) => c.key === only) : every;
   const found = [], key = ytKey();
   let searches = 0, ytDown = !key;
   for (const c of all) {
@@ -147,7 +149,7 @@ export async function eventMedia(days = 7) {
 
 if (import.meta.url === `file://${process.argv[1].replace(/\\/g, "/").replace(/^(?=[A-Za-z]:)/, "/")}`) {
   const di = process.argv.indexOf("--days");
-  const found = await eventMedia(di > -1 ? Number(process.argv[di + 1]) || 7 : 7);
+  const found = await eventMedia(di > -1 ? Number(process.argv[di + 1]) || 7 : 7, process.argv.includes("--skywatch") ? "skywatch:public" : null);
   for (const f of found) {
     console.log(`${f.title} (${f.page}${f.when ? `, ${f.when}` : ""})  key: ${f.key}`);
     for (const l of f.links.slice(0, 4)) console.log(`    ${l.media ? "🎥" : "  "} ${l.date} ${l.site}: ${l.title}\n         ${l.url}${l.img ? `\n         picture: ${l.img}` : ""}`);

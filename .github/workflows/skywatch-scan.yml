@@ -1,0 +1,29 @@
+# Nightly Skywatch scan (#lrzhb): finds sky sightings people filmed (news feeds +
+# one YouTube search, clickbait dropped) and queues them for Mike's review on
+# /admin. Nothing is emailed and nothing reaches the site until he decides; the
+# Sunday digest says how many are waiting. See tools/event-media.mjs.
+name: Skywatch scan
+
+on:
+  schedule:
+    - cron: "30 9 * * *"      # nightly, just after YouTube's free quota resets (midnight Pacific)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Queue tonight's Skywatch finds
+        env:
+          SITE: https://astrolab-bud.pages.dev
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}   # one search, ~1% of the daily quota
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+        run: node tools/event-media.mjs --days 7 --queue --skywatch

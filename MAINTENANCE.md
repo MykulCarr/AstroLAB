@@ -46,3 +46,4 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - dep: Free external feeds — JPL (SBDB, CNEOS fireballs, NEO, Horizons), The Space Devs, Spaceflight News API, NOAA SWPC, Helioviewer, Open-Meteo, In-The-Sky.org, Sodankylä all-sky | why: live sections go stale; seeded snapshots in R2 cover short outages
 - dep: GitHub Actions on the AstroLAB repo | why: every scheduled job above
 - dep: ~/.secrets/astrolab/astrolab-alerts.json and bridge/sky-alerts.js on OEMMEO | why: Home Assistant "worth going outside" pings (only once the webhook is set up)
+- check: Skywatch scan queues sightings for /admin review | every: 1w | auto: Skywatch scan workflow, nightly 09:30 UTC | run: node tools/workflow-fresh.mjs skywatch-scan.yml 3

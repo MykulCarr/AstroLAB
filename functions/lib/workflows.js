@@ -10,6 +10,7 @@ export const FLOWS = [
   { file: "curation-check.yml", name: "Curation check", what: "Every outbound link, stale curated data, open questions. Weekly." },
   { file: "sky-digest.yml", name: "Sky-tonight digest", what: "Tonight's sky write-up from the AI engine. Daily." },
   { file: "weekly-digest.yml", name: "Weekly digest", what: "Sends you the weekly email. Sundays." },
+  { file: "skywatch-scan.yml", name: "Skywatch scan", what: "Finds sky sightings people filmed and queues them in Skywatch review below. Nightly." },
 ];
 
 export function github(env, path, init = {}) {

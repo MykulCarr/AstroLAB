@@ -141,7 +141,7 @@ AstroLAB/
 ├─ observatory/index.html     # 🔒 owner-only — gated by a Function
 ├─ observatory/data.json      # 🔒 seed data, gated with the page
 ├─ _routes.json               # keeps the root middleware off static assets
-├─ .github/workflows/         # scheduled reseeds, curation check, weekly digest, site health (404'd, see §6)
+├─ .github/workflows/         # scheduled reseeds, curation check, weekly digest, nightly Skywatch scan, site health (404'd, see §6)
 ├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ sw.js                      # service worker: install eligibility + offline fallback only
