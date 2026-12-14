@@ -617,3 +617,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - 2026-12-14 (unattended, #lrzhb): the public-media feature is already built (Dec 13–14): "Seen by the public" on /skywatch, the nightly Skywatch scan (headlines + YouTube) queues finds on /admin, Mike marks each likely explained / unverified / not real. Re-checked today: lint clean, test-admin 18/18, beta redeployed, /skywatch phone + desktop no script errors; section reads "Nothing added yet" until Mike approves a find. Live `/api/skywatch-public` answers `[]`. YouTube search still needs the `YOUTUBE_KEY` secret (Your-turn #p5rfd).
 - 2026-12-14 (unattended, #uojl6): Mike picked (b) on the telescope test step: keep Windows Phone Link screen mirroring as the PC live view, no WebRTC build. Telescope manual's "Live view on the PC" now says so as the settled way (was "not yet"). No failures reported from the hardware test. Not deployed to production (unattended); goes out with the next deploy.
 - 2026-12-14 (unattended, #c1y3t): /skywatch reordered — "Seen by the public" now sits right under the intro; the usual suspects, official record and cases fold into tap-to-open `<details class="sw-fold">` panels, closed by default. Beta only; checked phone + desktop, no script errors.
+
+## 2026-12-14 — curation pass (#7o71m, unattended)
+- BepiColombo separation (9 Dec) was already on the page (checked 12-12); next beat 16 Dec sunshield, tracked by milestones.
+- Roman stays ACTIVE with "Science operations begin — planned January 1, 2027"; it hasn't happened yet. Re-check after Jan 1.
+- `news-vs-pages.mjs` crashed: the Spaceflight News API took ~13 s per request, so a 100-article page went past the 20 s limit. Raised the aggregator timeout to 60 s (the Saturday email uses the same code).
+- ISS: added Starliner-1 (uncrewed, as early as Jan 2027, NASA M26-093). Missions `reviewed` set to today.
+- Not done: Starship Flight 16 ("Sunday", per Ars, 12/14). SpaceX's page needs JavaScript and Ars refused the fetch, so I couldn't confirm it. Pick it up after it flies.
+- Observatory/media/Telescope sit-down + audience decision still need Mike (YOUR-TURN #z0yxy).

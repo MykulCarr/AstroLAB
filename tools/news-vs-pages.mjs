@@ -56,7 +56,8 @@ async function aggregator(since) {
   let url = `${FEED}?limit=100&ordering=-published_at&published_at_gte=${since.toISOString()}`;
   const all = [];
   for (let page = 0; url && page < 5; page++) {
-    const r = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
+    // 60 s, not 20: by Dec 2026 the aggregator took ~13 s for a single article, and a 100-article page timed out.
+    const r = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(60000) });
     if (!r.ok) throw new Error(`news feed ${r.status}`);
     const j = await r.json();
     all.push(...j.results);

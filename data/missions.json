@@ -13078,6 +13078,11 @@
         "body": "The crew completed spacewalks to upgrade the station's power system and continued research including cardiac and exercise studies, as the station passed 26 years of continuous habitation."
       },
       {
+        "date": "planned January 2027",
+        "heading": "Starliner tries again, uncrewed",
+        "body": "NASA and Boeing plan to fly an uncrewed Starliner on an engineering mission called Starliner-1, as early as January 2027, on an Atlas V from Cape Canaveral. It will test the spacecraft's performance and carry some cargo to the station; the results feed redesigns needed before Starliner can rotate crews, as early as 2028. NASA says no official launch date has been set."
+      },
+      {
         "date": "planned 2030",
         "heading": "Retirement",
         "body": "The partners plan to operate the station through 2030, then a SpaceX-built US Deorbit Vehicle is to steer it into a controlled re-entry over a remote part of the Pacific. NASA is backing commercial stations to take over before then."
@@ -13124,9 +13129,9 @@
       }
     ],
     "checked": {
-      "date": "2026-11-23",
-      "source": "NASA",
-      "url": "https://www.nasa.gov/blogs/spacestation/",
+      "date": "2026-12-14",
+      "source": "NASA: media invited to Boeing's Starliner launch",
+      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
       "changed": true
     }
   },
