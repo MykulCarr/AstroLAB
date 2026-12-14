@@ -626,3 +626,4 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not done: Starship Flight 16 ("Sunday", per Ars, 12/14). SpaceX's page needs JavaScript and Ars refused the fetch, so I couldn't confirm it. Pick it up after it flies.
 - Observatory/media/Telescope sit-down + audience decision still need Mike (YOUR-TURN #z0yxy).
 - 2026-12-14: Skywatch (#c1y3t, Mike's feedback): "The usual suspects" panel now starts open so the page opens on content even when the public list is empty; the other two panels stay closed. On beta only.
+- 2026-12-14 (unattended, #ufi68): re-checked, nothing new to do. BepiColombo separation was put on the page 12 Dec. Roman flips to active only after 1 Jan 2027, and milestones.mjs will flag it the next day. Today's curation pass is done (#7o71m above). The sit-down still waits on Mike (Your-turn #z0yxy).
