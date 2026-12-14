@@ -23,7 +23,7 @@
    event-day-to-TRAIL window, results still have to pass the card's test.
    A search costs 100 of the free 10,000 daily units, so at most YT_MAX runs.
 
-   Usage:  node tools/event-media.mjs [--days 7]     (prints the finds)
+   Usage:  node tools/event-media.mjs [--days 7] [--queue]   (prints the finds; --queue also sends Skywatch finds to /admin)
            import { eventMedia } from "./event-media.mjs" */
 
 import { readFileSync } from "node:fs";
@@ -153,4 +153,11 @@ if (import.meta.url === `file://${process.argv[1].replace(/\\/g, "/").replace(/^
     for (const l of f.links.slice(0, 4)) console.log(`    ${l.media ? "🎥" : "  "} ${l.date} ${l.site}: ${l.title}\n         ${l.url}${l.img ? `\n         picture: ${l.img}` : ""}`);
   }
   if (!found.length) console.log("No headlines matched an event card.");
+  // --queue: also send the Skywatch finds to /admin's review queue (needs SEED_TOKEN), as the Sunday digest does.
+  const sky = found.find((f) => f.key === "skywatch:public");
+  if (process.argv.includes("--queue") && sky) {
+    const r = await fetch(`${SITE}/api/skywatch-queue`, { method: "POST", headers: { "x-seed-token": process.env.SEED_TOKEN || "", "content-type": "application/json" },
+      body: JSON.stringify({ finds: sky.links.map(({ url, title, site, date }) => ({ url, title, site, date })) }) });
+    console.log(`Skywatch review queue: ${r.status} ${await r.text()}`);
+  }
 }

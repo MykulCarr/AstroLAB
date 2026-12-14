@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       media_only:
-        description: "Only print this week's event-media and Skywatch finds to the log (no email)"
+        description: "Only print this week's event-media finds to the log and queue Skywatch finds on /admin (no email)"
         type: boolean
         default: false
 
@@ -58,4 +58,5 @@ jobs:
         env:
           SITE: https://astrolab-bud.pages.dev
           YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
-        run: node tools/event-media.mjs --days 7
+          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
+        run: node tools/event-media.mjs --days 7 --queue
