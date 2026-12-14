@@ -1,11 +1,11 @@
 {
   "_note": "Curated, sourced figures for /skywatch. Every number needs a link. Where sources disagree, say so in `disputed` rather than picking one. Re-check against the primary PDF when possible (see data/open-questions.json).",
-  "updated": "2026-11-18",
+  "updated": "2026-12-13",
   "aaro": {
     "title": "AARO annual report, fiscal year 2025",
     "who": "All-domain Anomaly Resolution Office (U.S. Department of Defense, issuing as the Department of War)",
-    "period": "2 Jun 2024 – 30 May 2025",
-    "released": "21 Jul 2026 (months later than the usual cycle)",
+    "period": "Jun 2, 2024 – May 30, 2025",
+    "released": "Jul 21, 2026 (months later than the usual cycle)",
     "stats": [
       {
         "n": "319",
@@ -52,9 +52,25 @@
     ],
     "caveat": "Figures checked against the report itself."
   },
+  "geipan": {
+    "title": "France's official UAP office (GEIPAN, at the space agency CNES)",
+    "text": "GEIPAN has investigated sightings reported in France since 1977 and publishes each case with a grade: A, fully identified; B, probably identified; C, not identified for lack of data; D, not identified after investigation. C and D cases are reopened if new information comes in.",
+    "asOf": "Nov 10, 2026",
+    "stats": [
+      { "n": "3,404", "l": "published cases" },
+      { "n": "2,278", "l": "explained (A 955 + B 1,323)" },
+      { "n": "1,020", "l": "too little data (C)" },
+      { "n": "106", "l": "unexplained after investigation (D), 3.1%" }
+    ],
+    "sources": [
+      { "t": "GEIPAN statistics", "u": "https://www.geipan.fr/fr/stats" },
+      { "t": "GEIPAN case search", "u": "https://www.geipan.fr/fr/recherche/cas" },
+      { "t": "Grades explained (FAQ)", "u": "https://www.geipan.fr/fr/mentions_legales" }
+    ]
+  },
   "nasa": {
     "title": "NASA independent study on UAP (2023)",
-    "text": "A 16-member outside panel reported in September 2023 that it found no evidence UAP are extraterrestrial — and that the main obstacle is poor data: few calibrated sensors, inconsistent reports. Its advice was better, standardised measurements, not a verdict. NASA then named a UAP research director.",
+    "text": "A 16-member outside panel reported in September 2023 that it found no evidence UAP are extraterrestrial — and that the main obstacle is poor data: few calibrated sensors, inconsistent reports. Its advice was better, standardized measurements, not a verdict. NASA then named a UAP research director.",
     "source": {
       "t": "NASA UAP study",
       "u": "https://science.nasa.gov/uap/"
@@ -110,7 +126,7 @@
       "ico": "☄️",
       "name": "Re-entering rocket or satellite",
       "time": "minutes",
-      "look": "Several glowing fragments travelling together on a slow, level path, sometimes for a minute or more.",
+      "look": "Several glowing fragments traveling together on a slow, level path, sometimes for a minute or more.",
       "tell": "Far slower than a meteor, and the pieces stay in formation. Often reported in the news within hours.",
       "link": "/fireballs",
       "linkText": "Compare with fireballs"

@@ -29,7 +29,14 @@
       <p class="sw-src">${a.caveat ? esc(a.caveat) + " " : ""}Sources: ${a.sources.map(link).join(" · ")}</p></div>`;
     $("#swNasa").innerHTML = `<div class="sw-rec"><h3>${esc(n.title)}</h3><p class="meta" style="margin:6px 0 0">${esc(n.text)}</p>
       <p class="sw-src">Source: ${link(n.source)}</p></div>`;
-    $("#swUpdated").textContent = ` Curated figures last checked ${d.updated}.`;
+    const g = d.geipan;
+    $("#swGeipan").innerHTML = `<div class="sw-rec"><h3>${esc(g.title)}</h3>
+      <p class="meta">Figures as of ${esc(g.asOf)}</p>
+      <div class="imp-stats">${g.stats.map((s) => `<div class="imp-stat"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("")}</div>
+      <p class="meta" style="margin:6px 0 0">${esc(g.text)}</p>
+      <p class="sw-src">Sources (in French): ${g.sources.map(link).join(" · ")}</p></div>`;
+    const when = new Date(d.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    $("#swUpdated").textContent = ` Curated figures last checked ${when}.`;
   }
 
   $("#swFilter").addEventListener("click", (ev) => {
