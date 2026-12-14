@@ -1,6 +1,6 @@
 {
   "_note": "Curated, sourced content for /blackholes (rendered by assets/deep-page.js). Every study carries its DOI (checked against Crossref); every black hole links to a reference page. Don't state a number here that the linked source doesn't support.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-13",
   "typeLabels": [
     "Forms",
     "Mass"
@@ -178,6 +178,16 @@
       "type": "Supermassive · quasar",
       "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
       "desc": "Euclid's record: the first quasar known beyond redshift 8 (8.13), powered by a black hole of about 360 million Suns that Webb weighed."
+    },
+    {
+      "name": "MG B2016+112",
+      "when": "December 2026",
+      "year": 2026,
+      "where": "Seen when the Universe was about 2 billion years old",
+      "scope": "other",
+      "type": "Supermassive · pair",
+      "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+      "desc": "Two supermassive black holes only about 570 light-years apart, the closest pair confirmed at that distance, resolved because a foreground galaxy's gravity magnifies them. Chandra, the VLT's MUSE and Hubble; each is at least 10 million Suns, and they may merge in about 2 billion years."
     }
   ],
   "studies": [

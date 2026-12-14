@@ -198,7 +198,7 @@
       "how": "Written and checked by hand. Each mission card shows when it was last checked and against what.",
       "every": "reviewed weekly",
       "live": "curated",
-      "reviewed": "2026-11-30"
+      "reviewed": "2026-12-13"
     },
     {
       "name": "Currents",
@@ -217,7 +217,7 @@
       "how": "Each topic researched from official sources, then independently fact-checked; unconfirmed claims are listed on the topic, not stated.",
       "every": "on each curation pass",
       "live": "curated",
-      "reviewed": "2026-11-20"
+      "reviewed": "2026-12-13"
     },
     {
       "name": "Impacts",
@@ -257,7 +257,7 @@
       "how": "Every study's DOI and title checked against Crossref; each black hole's facts checked against the linked page.",
       "every": "on each curation pass",
       "live": "curated",
-      "reviewed": "2026-12-05"
+      "reviewed": "2026-12-13"
     },
     {
       "name": "Fast radio bursts",

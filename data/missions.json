@@ -198,6 +198,11 @@
         "body": "NASA laid out the sequence for the planned 14-day flight: Blue Origin launches a Blue Moon test lander to Earth orbit and Orion docks with it; SpaceX then launches a Version 3 Starship lander test vehicle, and Orion undocks from Blue Moon to dock with Starship. The core stage was stacked with its boosters at Kennedy on October 28."
       },
       {
+        "date": "planned December 28, 2026",
+        "heading": "A fueling rehearsal",
+        "body": "The 'short stack' (the SLS core stage and its two boosters, without the upper stage or Orion) is due to roll out to Launch Pad 39B no earlier than December 28. Teams will fill it with liquid hydrogen and oxygen, count down to about 30 seconds before launch, drain it and run more countdown drills, and try out new fuel-line quick-disconnects. The crew (NASA's Randy Bresnik, Frank Rubio and Andre Douglas, and ESA's Luca Parmitano) inspected their Orion in November."
+      },
+      {
         "heading": "Why the south pole (Artemis IV)",
         "body": "Permanently shadowed polar craters are cold traps that may hold billions of tonnes of water ice — a potential source of drinking water, breathable oxygen, and rocket propellant for a sustained presence."
       }
@@ -254,9 +259,9 @@
       "| Artemis III"
     ],
     "checked": {
-      "date": "2026-11-18",
+      "date": "2026-12-13",
       "source": "NASA",
-      "url": "https://www.nasa.gov/missions/artemis/nasa-shares-plans-to-accelerate-artemis-return-to-moon/",
+      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
       "changed": true
     }
   },
@@ -4013,6 +4018,11 @@
         "date": "November 18, 2026",
         "heading": "One light-day from Earth",
         "body": "At 10:16 UTC, Voyager 1 became the first human-made object one light-day from Earth — about 25.9 billion km, so far that a command sent from the ground takes a full 24 hours to arrive, and an answer another 24 to come back."
+      },
+      {
+        "date": "November 14 – December 8, 2026",
+        "heading": "Silence, then a reset",
+        "body": "On November 14 the team found Voyager 1 still sending its carrier signal, so it was pointed at Earth and its radio worked, but no data. NASA traced the fault to the flight data subsystem, the computer that packages data for sending home: its settings had become misconfigured, much as in a similar event in 1981. Engineers reset the computer and set it up again, and engineering data started flowing on December 8. While they confirm the spacecraft is healthy, they are keeping it in a mode that returns no science data; what caused the fault is still being investigated, and with two days for every command and reply, NASA says that may take weeks or longer."
       }
     ],
     "firsts": {
@@ -4105,9 +4115,9 @@
       ]
     },
     "checked": {
-      "date": "2026-11-18",
-      "source": "NASA",
-      "url": "https://science.nasa.gov/mission/voyager/instruments/",
+      "date": "2026-12-13",
+      "source": "NASA Voyager blog",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
       "changed": true
     }
   },
@@ -6291,6 +6301,16 @@
       {
         "heading": "An ancient lake",
         "body": "Curiosity found a dried-up streambed and lakebed clays, confirming Gale Crater was once a habitable environment with liquid water."
+      },
+      {
+        "date": "2026",
+        "heading": "Still climbing",
+        "body": "On August 26 Curiosity passed 1 km (0.62 miles) of climb up Mount Sharp, and in November it drilled its 49th hole, 'Nazca', in rock studded with crystals that point to wet conditions. Its next target is a band of wind-carved ridges called yardangs, expected within 18 months."
+      },
+      {
+        "date": "planned December 23, 2026",
+        "heading": "Longest-working spacecraft on another planet",
+        "body": "On its 5,112th Martian day Curiosity is due to pass Opportunity's 5,111 and become the longest-operating spacecraft on the surface of another planet."
       }
     ],
     "firsts": {
@@ -6340,10 +6360,10 @@
       ]
     },
     "checked": {
-      "date": "2026-11-18",
-      "source": "NASA Curiosity blog",
-      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5072-5076-the-return-of-the-polygons/",
-      "changed": false
+      "date": "2026-12-13",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
+      "changed": true
     }
   },
   {
@@ -6905,6 +6925,11 @@
       {
         "heading": "Caching the future",
         "body": "The rover is drilling and sealing rock cores, building a collection of samples meant to come back to Earth one day. NASA cancelled the original Mars Sample Return plan over its cost (estimates had reached $11 billion), and in January 2027 a NASA team begins a year-long study of new ways to bring them home."
+      },
+      {
+        "date": "October 11, 2026",
+        "heading": "Farthest-driven vehicle on another world",
+        "body": "On its 2,006th Martian day, a drive of about 300 feet took Perseverance's odometer to 28.10 miles (45.22 km), passing Opportunity's 28.06 miles, a record that took Opportunity nearly 15 years to set and Perseverance about five and a half. It is now studying igneous rocks and impact breccias in terrain more than 3.7 billion years old, with five empty sample tubes left."
       }
     ],
     "firsts": {
@@ -6963,9 +6988,9 @@
       ]
     },
     "checked": {
-      "date": "2026-11-18",
-      "source": "SpacePolicyOnline",
-      "url": "https://spacepolicyonline.com/news/nasa-looking-for-new-ways-to-return-perseverance-samples-from-mars/",
+      "date": "2026-12-13",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
       "changed": true
     }
   },
@@ -7556,7 +7581,7 @@
       {
         "date": "December 3, 2026",
         "heading": "One last look at home",
-        "body": "At 3:14 p.m. EST on 3 December 2026, Clipper swung past Earth just 3,228 km (2,006 miles) up, taking the last, propellant-saving boost it needs to reach Jupiter in April 2030. NASA reported the spacecraft healthy and on track. Scientists used the pass to calibrate its instruments against a well-known target — Earth — and plan to share what they saw."
+        "body": "At 3:14 p.m. EST on 3 December 2026, Clipper swung past Earth just 3,228 km (2,006 miles) up, taking the last, propellant-saving boost it needs to reach Jupiter in April 2030. NASA reported the spacecraft healthy and on track. Scientists used the pass to calibrate its instruments against a well-known target — Earth — and plan to share what they saw. On December 9 NASA released them: an infrared view of Earth from the E-THEMIS instrument and a thin crescent Earth from a star-tracker camera, while the Hale Telescope at Palomar photographed Clipper itself about 36 hours after the flyby. Its science cameras stay covered until it nears Jupiter."
       },
       {
         "heading": "Dozens of close passes",
@@ -7632,9 +7657,9 @@
       }
     },
     "checked": {
-      "date": "2026-12-05",
-      "source": "NASA Europa Clipper blog",
-      "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/",
+      "date": "2026-12-13",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
       "changed": true
     }
   },
@@ -11757,6 +11782,11 @@
         "date": "November 13–14, 2026",
         "heading": "Flight 15: a ship caught from orbit",
         "body": "Starship 42 reached orbit, deployed 26 Starlink V3 satellites and circled Earth 14 times before flying back to Starbase, where the tower's arms caught it — the first time a spacecraft returning from orbit has been caught out of the air. The booster's planned catch the day before was called off when its guidance judged it out of position, and it was diverted to splash down in the Gulf; SpaceX is investigating why."
+      },
+      {
+        "date": "December 13, 2026",
+        "heading": "A booster for Florida",
+        "body": "Booster 24, the first Super Heavy meant to launch from Florida, rolled off its barge at Kennedy Space Center, without its 33 Raptor engines, to be readied in SpaceX's new Gigabay building; a ship is to follow in January. SpaceX says its Launch Complex 39A pad is complete, but has not announced a date for the first Starship launch from Florida. All 15 flights so far have launched from Starbase in Texas."
       }
     ],
     "firsts": {
@@ -11816,9 +11846,9 @@
       "Starship |"
     ],
     "checked": {
-      "date": "2026-11-18",
-      "source": "SpacePolicyOnline",
-      "url": "https://spacepolicyonline.com/news/spacex-catches-a-starship/",
+      "date": "2026-12-13",
+      "source": "Spaceflight Now",
+      "url": "https://spaceflightnow.com/2026/12/13/watch-live-first-starship-booster-bound-for-a-florida-launch-rolls-off-at-kennedy/",
       "changed": true
     }
   },
@@ -11866,6 +11896,11 @@
         "date": "November 5, 2026",
         "heading": "Return to flight slips to January 2027",
         "body": "Blue Origin had aimed to fly again before the end of 2026. Limp told staff the pad rebuild was slowed by summer weather and the return to flight moved to January 2027. The same week the company unveiled upgrades for later rockets: a third stage (GS3) for high-energy orbits and Northstar, a more powerful successor to the BE-4."
+      },
+      {
+        "date": "December 4, 2026",
+        "heading": "Upper stages tested at Stennis",
+        "body": "Blue Origin fired a New Glenn second stage (both BE-3U engines) on the B-2 position of NASA's Thad Cochran Test Stand at Stennis Space Center in Mississippi, the first upper-stage acceptance test there, and said it met its objectives. With its Florida pad still being rebuilt, the company converted the stand in five months; another stage is waiting at Stennis and 11 more are in production. The return to flight is still set for January 2027."
       }
     ],
     "firsts": {
@@ -11939,9 +11974,9 @@
       }
     ],
     "checked": {
-      "date": "2026-11-18",
-      "source": "Spaceflight Now",
-      "url": "https://spaceflightnow.com/2026/11/05/blue-origin-reveals-new-kick-stage-engines-for-its-new-glenn-rockets/",
+      "date": "2026-12-13",
+      "source": "New Space Economy",
+      "url": "https://newspaceeconomy.ca/2026/12/05/new-glenn-first-upper-stage-hotfire-stennis/",
       "changed": true
     }
   },
@@ -12608,9 +12643,14 @@
         "body": "At a live event in Berlin's Museum für Naturkunde, ESA unveiled Hera's first close-up images of Dimorphos, taken from 25–30 km away. The face DART struck has been flattened into a crater the size of a sports stadium that spans the asteroid's whole width, while the boulder fields elsewhere look just as they did in DART's 2022 images. The impact has also left Dimorphos tumbling chaotically in its orbit, and hundreds of previously unknown boulders, only a few metres across, are orbiting the pair."
       },
       {
-        "date": "planned December 2026",
-        "heading": "Moving in closer",
-        "body": "Hera is due to close in to about 13 km from the asteroids for sharper images and the first measurements of Dimorphos's mass, steering around the newly found orbiting boulders. In January 2027 the two CubeSats, Milani and Juventas, are due to be released to take risks the main spacecraft cannot, flying nearer still; Juventas carries a radar to look inside Dimorphos."
+        "date": "December 2026",
+        "heading": "Flying itself, and moving in closer",
+        "body": "Hera fired its thrusters for a course change that it worked out and carried out on its own, from its own camera images, with no one on the ground supervising: a first for a European deep-space mission (announced December 9). On December 7, from 27 km, it caught Dimorphos lined up in front of Didymos, the two looking merged though they are about 1 km apart. It then began closing in to between 13 and 25 km for the 'detailed characterisation phase': sharper images, and the first measurements of Dimorphos's mass."
+      },
+      {
+        "date": "planned January 2027",
+        "heading": "Two CubeSats go nearer still",
+        "body": "The two shoebox-sized CubeSats, Milani and Juventas, are due to be released to take risks the main spacecraft cannot, flying nearer still and possibly landing; Juventas carries a radar to look inside Dimorphos. From February 2027 Hera itself is to lean on its autonomous navigation to edge closer."
       }
     ],
     "firsts": {
@@ -12684,14 +12724,14 @@
         }
       ],
       "next": {
-        "when": "planned December 2026",
-        "label": "Closing in to about 13 km"
+        "when": "planned January 2027",
+        "label": "Milani and Juventas CubeSats released"
       }
     },
     "checked": {
-      "date": "2026-11-30",
+      "date": "2026-12-13",
       "source": "ESA",
-      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-glimpsed-in-alignment",
       "changed": true
     }
   },
@@ -12723,9 +12763,9 @@
         "body": "Tianwen-2 reached the asteroid and held station about 20 km away to begin mapping it. Its first image showed Kamoʻoalewa to be only about 20 m across, roughly half the smallest size estimated from telescopes on the ground."
       },
       {
-        "date": "planned 2026–2027",
-        "heading": "Choosing how to grab a sample",
-        "body": "Because so little was known about the surface, the spacecraft carries three ways of collecting material: hovering above it, a brief touch-and-go, or anchoring itself to the surface. Which one it uses depends on how strong the surface turns out to be."
+        "date": "December 5, 2026",
+        "heading": "A first sample",
+        "body": "The spacecraft carried three ways of collecting material, since so little was known about the surface. For its first attempt it descended vertically from 30 m, touched a chosen spot, gathered material with its brush and gas-excitation sampler, and lifted off again; China's space agency says samples were retrieved and more sampling will follow. It has not yet said how much was collected."
       },
       {
         "date": "planned April 2027",
@@ -12776,9 +12816,9 @@
       }
     ],
     "checked": {
-      "date": "2026-11-23",
-      "source": "SpaceNews",
-      "url": "https://spacenews.com/tianwen-2-arrives-at-asteroid-kamooalewa-first-image-revealed/",
+      "date": "2026-12-13",
+      "source": "CNSA",
+      "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10820726/content.html",
       "changed": true
     }
   },
@@ -15381,6 +15421,11 @@
         "date": "February 1, 2026",
         "heading": "Science begins",
         "body": "IMAP started its two-year primary science mission."
+      },
+      {
+        "date": "December 7–8, 2026",
+        "heading": "A new look at the edge",
+        "body": "Presenting six months of data at the American Geophysical Union meeting, the team showed a wispy new 'filament' suggesting the heliosphere's edge is scalloped and changes over time, and new structure in the middle of its tail whose cause is not yet known. The 'ribbon' found by IMAP's predecessor IBEX turned out much narrower than thought, and a 'belt' seen before was not confirmed as one structure. IMAP covers an energy range 15 times wider than before, with up to 100 times the sensitivity."
       }
     ],
     "stats": [
@@ -15405,9 +15450,9 @@
       }
     ],
     "checked": {
-      "date": "2026-11-23",
+      "date": "2026-12-13",
       "source": "NASA",
-      "url": "https://science.nasa.gov/blogs/imap/2026/01/12/nasas-imap-mission-reaches-its-destination",
+      "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
       "changed": true
     }
   },
