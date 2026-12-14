@@ -1,5 +1,5 @@
-/* /admin — the owner's page: health, jobs (with run now), open questions, and the
-   two settings (email alert rules, site notice). Everything it calls is under
+/* /admin — the owner's page: health, jobs (with run now), open questions, the Skywatch
+   review queue, and the two settings (email alert rules, site notice). Everything it calls is under
    /api/admin/*, behind Cloudflare Access; see functions/api/admin/. Settings are
    edited as a draft with a live preview and one Save. */
 (() => {
@@ -146,6 +146,42 @@
     });
     api(`settings/${key}`).then(({ ok, body }) => (ok ? load(body) : status(body.error || "Could not load.")));
   }
+
+  // ---- Skywatch review: one form per sighting, three outcomes ------------
+  function skyItem(x, suspects, shown) {
+    return `<form class="ap-sky" data-id="${esc(x.id)}">
+      <div><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b> ↗</a>
+        <div class="ap-muted">${esc(x.site)} · ${esc(new Date(x.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}${shown ? ` · now: ${x.suspect ? `Likely explained (${esc(x.suspect)})` : "Unverified"}` : ""}</div></div>
+      <div class="ap-form">
+        <label>Where it was seen<input class="adm-input" name="where" maxlength="80" value="${esc(x.where || "")}" placeholder="e.g. Phoenix, Arizona" /></label>
+        <label>Likely cause (for “Likely explained”)<select class="adm-input" name="suspect"><option value="">—</option>${suspects.map((s) => `<option${s === x.suspect ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+        <label class="ap-wide">Note shown on the page (optional)<input class="adm-input" name="note" maxlength="300" value="${esc(x.note || "")}" placeholder="What it shows, in one line" /></label>
+      </div>
+      <ul class="ap-errors"></ul>
+      <div class="ap-actions">
+        <button class="adm-btn" type="button" data-act="likely">Likely explained</button>
+        <button class="adm-btn ghost" type="button" data-act="open">Unverified</button>
+        <button class="adm-btn ghost" type="button" data-act="reject">${shown ? "Take down" : "Not real"}</button>
+      </div></form>`;
+  }
+  function skyRender(s) {
+    $("#apSkyCount").textContent = s.queue.length ? `${s.queue.length} waiting` : "all reviewed";
+    $("#apSkyQueue").innerHTML = s.queue.length ? s.queue.map((x) => skyItem(x, s.suspects, false)).join("") : `<p class="good">✓ Nothing waiting.</p>`;
+    $("#apSkyPublic").innerHTML = s.public.length ? s.public.map((x) => skyItem(x, s.suspects, true)).join("") : `<p class="ap-muted">None yet.</p>`;
+  }
+  $("#apSky").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const f = b.closest("form"), act = b.dataset.act;
+    if (act === "reject" && !confirm("Drop this one for good? It won't be suggested again.")) return;
+    b.disabled = true;
+    const { ok, body } = await api("skywatch", { method: "POST", body: JSON.stringify({
+      id: f.dataset.id, action: act, where: f.where.value, note: f.note.value, suspect: f.suspect.value }) });
+    b.disabled = false;
+    if (ok) skyRender(body);
+    else $(".ap-errors", f).innerHTML = (body.errors || [{ msg: "Could not save." }]).map((x) => `<li>${esc(x.msg)}</li>`).join("");
+  });
+  api("skywatch").then(({ ok, body }) => (ok ? skyRender(body) : ($("#apSkyQueue").textContent = body.error || "Could not load.")));
 
   loadHealth();
   setup("alerts");

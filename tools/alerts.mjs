@@ -192,10 +192,20 @@ async function newsSection() {
 // Headlines that could add photos/video/news to an event card (tools/event-media.mjs). Nothing reaches the site until Mike OKs it.
 async function mediaSection() {
   try {
-    const found = await eventMedia(7);
-    if (!found.length) return "No headlines this week matched an event card.";
-    return found.slice(0, 12).map((f) => `- **${f.title}** (${f.page}${f.when ? `, ${f.when}` : ""}) — \`${f.key}\`\n` +
-      f.links.slice(0, f.key === "skywatch:public" ? 6 : 3).map((l) => `  - ${l.media ? "🎥 " : ""}${l.date} ${l.site}: ${l.title} — ${l.url}`).join("\n")).join("\n") +
+    const all = await eventMedia(7);
+    // Skywatch finds go to the /admin review queue rather than into the email.
+    const sky = all.find((f) => f.key === "skywatch:public"), found = all.filter((f) => f !== sky);
+    let skyLine = "";
+    if (sky && !DRY) {
+      const finds = sky.links.map(({ url, title, site, date }) => ({ url, title, site, date }));
+      const r = await fetch(`${SITE}/api/skywatch-queue`, { method: "POST", headers: logHeaders, body: JSON.stringify({ finds }) });
+      const q = r.ok ? await r.json() : null;
+      skyLine = q ? `🛸 Skywatch: ${q.added} new sighting${q.added === 1 ? "" : "s"} found, ${q.waiting} waiting for you at ${SITE.replace("astrolab-bud.pages.dev", "astrolaboratory.net")}/admin\n\n`
+        : `🛸 Skywatch: could not queue this week's finds (${r.status})\n\n`;
+    }
+    if (!found.length) return skyLine + "No headlines this week matched an event card.";
+    return skyLine + found.slice(0, 12).map((f) => `- **${f.title}** (${f.page}${f.when ? `, ${f.when}` : ""}) — \`${f.key}\`\n` +
+      f.links.slice(0, 3).map((l) => `  - ${l.media ? "🎥 " : ""}${l.date} ${l.site}: ${l.title} — ${l.url}`).join("\n")).join("\n") +
       `\n\nTo put any on the site, start a Claude session in AstroLAB and say which (e.g. "add the CHORUS link to its card").`;
   } catch (e) { return `(news feed unavailable: ${e.message})`; }
 }

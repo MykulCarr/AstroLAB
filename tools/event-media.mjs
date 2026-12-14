@@ -17,6 +17,8 @@
    Dated cards match only headlines from the event day to TRAIL days after it.
    Skywatch    one card, "skywatch:public": sky sightings people shared with
                photos/video (#lrzhb). Not an event, so it spans the whole scan window.
+               The weekly digest posts these to /api/skywatch-queue for review on
+               /admin instead of listing them (functions/lib/skywatch-review.js).
    YouTube: one search per dated card (the card's `q`), limited to the same
    event-day-to-TRAIL window, results still have to pass the card's test.
    A search costs 100 of the free 10,000 daily units, so at most YT_MAX runs.

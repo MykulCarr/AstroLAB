@@ -63,8 +63,8 @@
     pick = b.dataset.t; cards();
   });
 
-  /* "Seen by the public": sightings with photos/video that Mike OK'd from the weekly
-     scan (tools/event-media.mjs, key "skywatch:public" in data/event-media.json).
+  /* "Seen by the public": sightings people filmed that Mike added on /admin from the
+     weekly scan (tools/event-media.mjs -> /api/skywatch-queue -> /api/skywatch-public).
      Pictures come through /api/event-media; a YouTube video loads only after a tap. */
   const ytId = (u) => (/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{11})/.exec(u) || [])[1];
   const via = (u) => `/api/event-media?u=${encodeURIComponent(u)}`;
@@ -76,16 +76,16 @@
       const vid = id ? `<button type="button" class="sw-playbtn sw-thumb" data-yt="${esc(id)}" aria-label="Play on YouTube">${pic}<span>▶ plays from YouTube</span></button>` : pic;
       return `<div class="sw-case">${vid ? `<div class="sw-vid">${vid}</div>` : ""}
         <p class="sw-tag"><span class="sw-label ${l.suspect ? "sw-likely" : "sw-unver"}">${l.suspect ? `Likely explained: ${esc(l.suspect)}` : "Unverified"}</span></p>
-        <h3>${esc(l.where || l.label)}${l.date ? `, ${esc(new Date(l.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}` : ""}</h3>
+        <h3>${esc(l.where)}${l.date ? `, ${esc(new Date(l.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}` : ""}</h3>
         ${l.note ? `<p>${esc(l.note)}</p>` : ""}
-        <p class="sw-src">${link({ t: l.label, u: l.url })}</p></div>`;
+        <p class="sw-src">${link({ t: `${l.site}: ${l.title}`, u: l.url })}</p></div>`;
     }).join("")}</div>`;
   }
   $("#swPublic").addEventListener("click", (e) => {
     const b = e.target.closest("[data-yt]");
     if (b) b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0" title="Shared sighting" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   });
-  fetch("/data/event-media.json").then((r) => r.json()).then((j) => shared(j.links?.["skywatch:public"] || [])).catch(() => shared([]));
+  fetch("/api/skywatch-public").then((r) => r.json()).then(shared).catch(() => shared([]));
 
   fetch("/data/uap.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { list = d.lookalikes; cards(); record(d); })

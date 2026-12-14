@@ -96,7 +96,7 @@ Page-specific files:
 | Space Weather | [spaceweather.html](spaceweather.html) | [spaceweather.js](assets/spaceweather.js), [neo-map.js](assets/neo-map.js) (NEO orbit map; load first), [spaceweather-explain.js](assets/spaceweather-explain.js) | [spaceweather.css](assets/spaceweather.css) | NOAA SWPC, Helioviewer, NOAA OVATION, Sodankylä cam, `/api/neo`, `/api/sbdb` |
 | Fireballs & Meteors | [fireballs.html](fireballs.html) | [fireballs.js](assets/fireballs.js), [skyfalls.js](assets/skyfalls.js), [event-filters.js](assets/event-filters.js) | [fireballs.css](assets/fireballs.css) + impacts.css | `/api/fireball-archive`, `/api/skyfall-archive`, `data/astronomy-events.json`, `data/event-media.json`, `assets/vendor/world/land-110m.json` |
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
-| Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json`, `data/event-media.json` (`skywatch:public`), `/api/event-media` |
+| Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json`, `/api/skywatch-public`, `/api/event-media` |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [impacts-fireballs.js](assets/impacts-fireballs.js), [event-filters.js](assets/event-filters.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball-archive`, `/api/skyfall-archive` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) (hub: filters + card grid), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched); cards link to each mission's page |
 | Mission pages (/mission?id=…) | [mission.html](mission.html) (one template for all 162; absolute asset paths) | [mission-page.js](assets/mission-page.js), [mission-story.js](assets/mission-story.js) (`MissionStory.html`/`hydrate`), + mission-recap/replay/launch/probe/journey, provenance | missions.css + deep-page.css + library.css | `data/missions.json`, `/api/launches`, `/api/probes`, `/api/probe-paths` |
@@ -239,11 +239,15 @@ AstroLAB/
 │   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 9 seed-token routes)
 │   ├─ lib/access-auth.js     # Cloudflare Access JWT check + same-Origin check (/admin, /api/admin/*)
 │   ├─ lib/settings.js        # /admin settings: defaults, validation, R2 settings/<key>.json
+│   ├─ lib/skywatch-review.js # Skywatch review: queue / public / rejected in R2 skywatch/review.json
 │   ├─ lib/workflows.js       # the GitHub jobs /admin shows and can start (GH_TOKEN)
 │   ├─ admin/_middleware.js   # /admin pages: Access JWT or the 404 page
 │   ├─ api/admin/             # _middleware (JWT + Origin), health.js, run.js, settings/[key].js
 │   ├─ api/settings.js        # GET a setting for the GitHub jobs (seed token)
 │   ├─ api/notice.js          # GET the site notice (public, cached 5 min)
+│   ├─ api/skywatch-queue.js  # POST the weekly scan's Skywatch finds (seed token)
+│   ├─ api/skywatch-public.js # GET the sightings Mike added (for /skywatch)
+│   ├─ api/admin/skywatch.js  # GET the review lists / POST a decision (likely, open, reject)
 │   ├─ lib/horizons.js        # probe list + Horizons request + R2 helpers (probes, probe-paths)
 │   ├─ lib/fireball-enrich.js # nearest-city columns for fireball rows (fireball.js + seed-fireballs)
 │   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored
@@ -379,6 +383,9 @@ hook runs under Git for Windows), `README.md` (what it is + how to run), `CLAUDE
 | `/api/admin/settings/<key>` | GET / PUT / DELETE | Access (+ same Origin for writes) | `alerts`, `notice`: read, save a validated value, back to default |
 | `/api/settings?key=` | GET | `x-seed-token` | Effective setting for the GitHub jobs |
 | `/api/notice` | GET | — | Site notice `{on, text, level}` for astro-shell.js |
+| `/api/skywatch-queue` | POST | `x-seed-token` (SEED or ADMIN) | Weekly digest queues Skywatch finds `{finds:[{url,title,site,date}]}`; skips anything queued, shown or rejected |
+| `/api/skywatch-public` | GET | — | Sightings Mike added: `[{url,title,site,date,where,note,suspect}]` |
+| `/api/admin/skywatch` | GET / POST | Access (+ same Origin) | Review lists; POST `{id, action: likely/open/reject, where, note, suspect}` |
 
 The whole owner-only surface sits behind one cookie: the four pages, the
 manifest, and the media files. Gating only the pages left `/api/captures`

@@ -10,6 +10,9 @@ import * as settingsRoute from "../functions/api/admin/settings/[key].js";
 import { onRequestPost as run } from "../functions/api/admin/run.js";
 import { onRequestGet as jobsRead } from "../functions/api/settings.js";
 import { onRequestGet as notice } from "../functions/api/notice.js";
+import * as skyAdmin from "../functions/api/admin/skywatch.js";
+import { onRequestPost as skyQueue } from "../functions/api/skywatch-queue.js";
+import { onRequestGet as skyPublic } from "../functions/api/skywatch-public.js";
 import { DEFAULTS, effective } from "../functions/lib/settings.js";
 import { resetCertCache } from "../functions/lib/access-auth.js";
 
@@ -144,4 +147,48 @@ test("jobs' settings read needs the seed token", async () => {
   assert.equal((await get("wrong")).status, 403);
   await put("alerts", goodAlerts);
   assert.deepEqual(await (await get("seed")).json(), goodAlerts);
+});
+
+// ---- Skywatch review -----------------------------------------------------
+const find = (n) => ({ url: `https://www.youtube.com/watch?v=abcdefghij${n}`, title: `Lights ${n}`, site: "YouTube · Someone", date: "2026-12-06" });
+const queue = (finds, tok = "seed") => skyQueue({ request: new Request(`${SITE}/api/skywatch-queue`, { method: "POST", headers: tok ? { "x-seed-token": tok } : {}, body: JSON.stringify({ finds }) }), env });
+const decideSky = (body) => skyAdmin.onRequestPost({ request: req("/api/admin/skywatch", { method: "POST", body }), env });
+const shown = async () => (await skyPublic({ env })).json();
+
+test("skywatch: queueing needs the seed token", async () => {
+  assert.equal((await queue([find(1)], null)).status, 403);
+  assert.equal((await queue([find(1)], "wrong")).status, 403);
+  assert.equal(env.MEDIA.m.size, 0);
+});
+test("skywatch: finds queue once, bad ones are skipped", async () => {
+  const r = await (await queue([find(1), find(1), { ...find(2), url: "http://x" }, { ...find(3), date: "Dec 6" }])).json();
+  assert.deepEqual(r, { added: 1, waiting: 1 });
+  assert.equal((await (await queue([find(1)])).json()).added, 0);
+  assert.equal((await queue("nope")).status, 400);
+});
+test("skywatch: likely needs where and a listed suspect; open needs where", async () => {
+  await queue([find(1)]);
+  for (const [field, body] of [["where", { id: "abcdefghij1", action: "likely", suspect: "Rocket launch plume" }],
+    ["suspect", { id: "abcdefghij1", action: "likely", where: "Phoenix", suspect: "Aliens" }],
+    ["where", { id: "abcdefghij1", action: "open", where: "  " }],
+    ["note", { id: "abcdefghij1", action: "open", where: "Phoenix", note: "x".repeat(301) }],
+    ["action", { id: "abcdefghij1", action: "publish" }], ["id", { id: "nope", action: "open", where: "Phoenix" }]]) {
+    const r = await decideSky(body);
+    assert.equal(r.status, 400, field);
+    assert.ok((await r.json()).errors.some((e) => e.field === field), field);
+  }
+  assert.equal((await decideSky("{not json")).status, 400);
+  assert.deepEqual(await shown(), []);
+});
+test("skywatch: likely and open put it on the page; reject takes it off for good", async () => {
+  await queue([find(1), find(2)]);
+  assert.equal((await decideSky({ id: "abcdefghij1", action: "likely", where: "Phoenix, Arizona", suspect: "Rocket launch plume" })).status, 200);
+  assert.equal((await decideSky({ id: "abcdefghij2", action: "open", where: "Leeds, England", note: "Three orange lights" })).status, 200);
+  let list = await shown();
+  assert.deepEqual(list.map((x) => [x.where, x.suspect]), [["Leeds, England", null], ["Phoenix, Arizona", "Rocket launch plume"]]);
+  assert.ok(list.every((x) => !("id" in x)));
+  assert.equal((await decideSky({ id: "abcdefghij2", action: "reject" })).status, 200);
+  list = await shown();
+  assert.equal(list.length, 1);
+  assert.equal((await (await queue([find(2)])).json()).added, 0, "a rejected find is never queued again");
 });
