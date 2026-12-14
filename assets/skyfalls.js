@@ -4,9 +4,10 @@
    the events to the map in fireballs.js through a "skyfalls" DOM event.
    The when/where filters are shared (event-filters.js); only the North
    American regions are local. Each card's 🎞 button opens "Photos, video &
-   news": NASA's blurb plus plain links out — the AMS event page (witness
-   reports, photos and videos people uploaded), NASA's report and a news
-   search. Links only: nothing is fetched from those sites (AMS forbids reuse). */
+   news": NASA's blurb, a gallery (NASA's camera stills and clips, approved
+   YouTube videos and news pictures, all via /api/event-media) and links out —
+   the AMS event page (witness media; AMS forbids reuse, so link only), NASA's
+   report and a news search. The button reads "Media · n" or just "Links". */
 (() => {
   "use strict";
 
@@ -47,21 +48,75 @@
 
   // Extra links Mike OK'd from the weekly digest's event-media scan (tools/event-media.mjs).
   let extra = {};
-  fetch("/data/event-media.json").then((r) => r.json()).then((j) => { extra = j.links || {}; }).catch(() => {});
+  fetch("/data/event-media.json").then((r) => r.json()).then((j) => { extra = j.links || {}; if (events.length) render(); }).catch(() => {});
+
+  /* What the pop-up can show on our own page, every file through /api/event-media:
+     NASA's camera stills (each may play its clip), YouTube videos Mike approved
+     (the player loads only after a tap, so YouTube hears nothing until then) and
+     the picture of an approved news story. AMS media stays a link: AMS forbids reuse. */
+  const via = (u) => `/api/event-media?u=${encodeURIComponent(u)}`;
+  const NASA_HOST = "https://fireballs.ndc.nasa.gov";
+  const ytId = (u) => (/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{11})/.exec(u) || [])[1];
+  function mediaOf(e) {
+    const links = extra[`skyfall:${e.id}`] || [];
+    const nasa = ((e.media && e.media.items) || []).map((x) => ({
+      kind: x.video ? "clip" : "still", thumb: via(NASA_HOST + x.img), src: x.video && via(NASA_HOST + x.video),
+      credit: `${e.media.credit}, via NASA`, label: "Camera view",
+    }));
+    const yt = links.filter((l) => ytId(l.url)).map((l) => ({
+      kind: "youtube", id: ytId(l.url), thumb: via(`https://i.ytimg.com/vi/${ytId(l.url)}/hqdefault.jpg`), credit: l.label, label: l.label, url: l.url,
+    }));
+    const news = links.filter((l) => !ytId(l.url) && l.img).map((l) => ({ kind: "news", thumb: via(l.img), credit: l.label, label: l.label, url: l.url }));
+    return { items: [...nasa, ...yt, ...news], plain: links.filter((l) => !ytId(l.url) && !l.img) };
+  }
+
+  function tile(m, i) {
+    const play = m.kind === "clip" || m.kind === "youtube";
+    const inner = `<img src="${esc(m.thumb)}" alt="${esc(m.label)}" loading="lazy">${play ? `<span class="sf-play" aria-hidden="true">▶</span>` : ""}`;
+    return `<figure class="sf-tile">
+      ${m.kind === "news" ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${inner}</a>` : `<button type="button" data-i="${i}" aria-label="${play ? "Play" : "Enlarge"}: ${esc(m.label)}">${inner}</button>`}
+      ${m.kind === "news" ? `<figcaption>📰 ${esc(m.credit)}</figcaption>` : m.kind === "youtube" ? `<figcaption>YouTube · ${esc(m.credit)}</figcaption>` : ""}
+    </figure>`;
+  }
+
+  // The tapped tile plays (or enlarges) in the stage above the grid.
+  function stage(m) {
+    if (m.kind === "youtube") return `<iframe src="https://www.youtube-nocookie.com/embed/${m.id}?autoplay=1&rel=0" title="${esc(m.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if (m.src) return `<video src="${esc(m.src)}" poster="${esc(m.thumb)}" controls autoplay playsinline muted></video>`;
+    return `<img src="${esc(m.thumb)}" alt="${esc(m.label)}">`;
+  }
 
   function openMedia(e) {
-    const ams = amsUrl(e.ams), more = extra[`skyfall:${e.id}`] || [];
-    AstroModal.open({
-      icon: "🎞", title: "Photos, video & news", sub: `${e.place || "North America"} · ${fmtDate(e.t)}`,
+    const ams = amsUrl(e.ams), { items, plain } = mediaOf(e);
+    const card = AstroModal.open({
+      icon: "🎞", title: "Photos, video & news", sub: `${e.place || "North America"} · ${fmtDate(e.t)}`, wide: items.length > 0,
       body: `<p>${esc(e.summary.split("\n\n")[0] || "NASA has not written this one up yet.")}</p>
-        <p class="ef-showing">${ams ? "Witness photos and videos, when anyone sent them, are on the American Meteor Society's event page." : "No American Meteor Society event is linked to this one."} News search results come from Google News.</p>`,
+        ${items.length ? `<div class="sf-stage" hidden></div><div class="sf-gallery">${items.map(tile).join("")}</div>
+          ${e.media ? `<p class="ef-showing">Camera views: ${esc(e.media.credit)}, via NASA.</p>` : ""}<p class="ef-showing">Tap a picture to play it here. YouTube is only contacted once you press play on one of its videos.</p>` : ""}
+        <p class="ef-showing">${ams ? "Witness photos and videos, when anyone sent them, are on the American Meteor Society's event page (they can't be shown here)." : "No American Meteor Society event is linked to this one."} News search results come from Google News.</p>`,
       actions: [
         ams && { label: "Witness reports, photos & video", href: ams, external: true, primary: true },
         { label: "NASA's report", href: e.url, external: true, primary: !ams },
-        ...more.map((l) => ({ label: l.label, href: l.url, external: true })),
+        ...plain.map((l) => ({ label: l.label, href: l.url, external: true })),
         { label: "News coverage", href: newsUrl(e), external: true },
       ].filter(Boolean),
     });
+    const box = card.querySelector(".sf-stage");
+    card.querySelector(".sf-gallery")?.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button[data-i]");
+      if (!b) return;
+      box.innerHTML = stage(items[+b.dataset.i]);
+      box.hidden = false;
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }
+
+  // The card's button says whether there is anything to see here, or only links out.
+  function mediaButton(e) {
+    const n = mediaOf(e).items.length;
+    return `<button class="sf-media${n ? " has" : ""}" type="button" data-id="${esc(e.id)}"
+      aria-label="${n ? `${n} photos and videos` : "Links to photos, video and news"} about this fireball" title="Photos, video & news">
+      <span class="ico" aria-hidden="true">🎞</span>${n ? `Media · ${n}` : "Links"}</button>`;
   }
 
   function card(e) {
@@ -81,7 +136,7 @@
       </div>
       <div class="sf-foot">
         <a class="sf-more" href="${esc(e.url)}" target="_blank" rel="noopener">NASA's full report →</a>
-        <button class="sf-media" type="button" data-id="${esc(e.id)}" aria-label="Photos, video and news about this fireball" title="Photos, video & news">🎞</button>
+        ${mediaButton(e)}
       </div>
     </article>`;
   }

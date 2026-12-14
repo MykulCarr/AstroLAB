@@ -118,7 +118,7 @@ export async function eventMedia(days = 7) {
       const t = Date.parse(a.published_at);
       if (c.at != null && (t < c.at - 864e5 || t > c.at + TRAIL * 864e5)) return false;
       return c.test(`${a.title} ${a.summary || ""}`);
-    }).map((a) => ({ date: a.published_at.slice(0, 10), site: a.news_site, title: a.title, url: a.url, media: MEDIA.test(`${a.title} ${a.summary || ""}`) }));
+    }).map((a) => ({ date: a.published_at.slice(0, 10), site: a.news_site, title: a.title, url: a.url, img: a.image_url || null, media: MEDIA.test(`${a.title} ${a.summary || ""}`) }));
     if (!ytDown && c.q && c.at != null && searches < YT_MAX) {
       searches++;
       // One failure (quota, bad key) stops YouTube for this run; the feed finds still go out.
@@ -135,7 +135,7 @@ if (import.meta.url === `file://${process.argv[1].replace(/\\/g, "/").replace(/^
   const found = await eventMedia(di > -1 ? Number(process.argv[di + 1]) || 7 : 7);
   for (const f of found) {
     console.log(`${f.title} (${f.page}${f.when ? `, ${f.when}` : ""})  key: ${f.key}`);
-    for (const l of f.links.slice(0, 4)) console.log(`    ${l.media ? "🎥" : "  "} ${l.date} ${l.site}: ${l.title}\n         ${l.url}`);
+    for (const l of f.links.slice(0, 4)) console.log(`    ${l.media ? "🎥" : "  "} ${l.date} ${l.site}: ${l.title}\n         ${l.url}${l.img ? `\n         picture: ${l.img}` : ""}`);
   }
   if (!found.length) console.log("No headlines matched an event card.");
 }

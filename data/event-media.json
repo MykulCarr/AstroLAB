@@ -1,4 +1,4 @@
 {
-  "_note": "Links Mike OK'd for event cards' 🎞 Photos, video & news pop-up. Found by tools/event-media.mjs, listed in the weekly digest; added here by hand. Each key holds [{\"label\": \"what it is\", \"url\": \"https://…\"}]. Key = the key the digest prints (skyfall:<id>, fireball:<date>, launch:<id>, sky:<id>, impact:<name>). Only skyfall: cards have the pop-up so far (#w26je).",
+  "_note": "Links Mike OK'd for event cards' 🎞 Photos, video & news pop-up. Found by tools/event-media.mjs, listed in the weekly digest; added here by hand. Each key holds [{\"label\": \"what it is\", \"url\": \"https://…\", \"img\": \"https://… (optional: a news story's picture, shown in the pop-up via /api/event-media)\"}]. A YouTube url plays in the pop-up after a tap. Key = the key the digest prints (skyfall:<id>, fireball:<date>, launch:<id>, sky:<id>, impact:<name>). Only skyfall: cards have the pop-up so far (#w26je).",
   "links": {}
 }

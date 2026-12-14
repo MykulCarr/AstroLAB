@@ -212,6 +212,7 @@ AstroLAB/
 │   │   ├─ feed.js          # GET: serve the what's-new feed
 │   │   ├─ skyfall-seed.js  # POST: merge NASA eyewitness-fireball reports into R2 (token-gated)
 │   │   ├─ skyfall-archive.js # GET: serve them
+│   │   ├─ event-media.js   # GET: event-card pictures/clips via our site (allowlisted hosts only)
 │   │   ├─ meteor-seed.js   # POST: merge GMN daily summaries into R2 (token-gated)
 │   │   ├─ meteor-archive.js # GET: serve the meteor summaries
 │   │   ├─ alert-log.js     # GET/POST: sent-alert memory for email alerts (token-gated)
@@ -349,6 +350,7 @@ hook runs under Git for Windows), `README.md` (what it is + how to run), `CLAUDE
 | `/api/feedback` | POST / GET, DELETE | public / `x-seed-token` | Footer feedback + survey (R2 `feedback/new/<id>.json`), forwarded and deleted by `tools/health.mjs` |
 | `/api/skyfall-archive` | GET | — | NASA Meteoroid Environment Office eyewitness-fireball reports from R2 (`history/skyfalls.json`); `?latest=1` → newest only (`history/skyfalls-latest.json`, home tile) |
 | `/api/skyfall-seed` | POST | `x-seed-token` | Merge-by-id Skyfalls reports, called by the seed workflow |
+| `/api/event-media?u=` | GET | — | Proxy for the 🎞 pop-up's media: NASA Skyfalls stills/clips, YouTube thumbnails, `img`s in `data/event-media.json`; anything else 404. Pictures edge-cached 7 days; clips streamed with `Range` |
 | `/api/meteor-archive` | GET | — | Nightly Global Meteor Network summaries from R2 (`history/meteors.json`) |
 | `/api/meteor-seed` | POST | `x-seed-token` | Merge-by-date meteor summaries, called by the seed workflow |
 | `/api/fireball-seed` | POST | `x-seed-token` | Merge-only archive update, called by the seed workflow |

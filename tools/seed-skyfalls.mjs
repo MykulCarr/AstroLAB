@@ -22,6 +22,9 @@ const DRY = process.argv.includes("--dry-run"), ALL = process.argv.includes("--a
 const NASA = "https://fireballs.ndc.nasa.gov/skyfalls/";
 const UA = "AstroLAB/1.0 (+https://astrolaboratory.net; fireball archive)";
 const REFRESH_DAYS = 21;
+// Seeding beta (SITE=https://beta.astrolaboratory.net) needs its Access service token.
+const ACCESS = process.env.CF_ACCESS_CLIENT_ID
+  ? { "CF-Access-Client-Id": process.env.CF_ACCESS_CLIENT_ID, "CF-Access-Client-Secret": process.env.CF_ACCESS_CLIENT_SECRET } : {};
 
 if (!TOKEN && !DRY) { console.error("Set SEED_TOKEN (or ADMIN_TOKEN). Use --dry-run to build without posting."); process.exit(1); }
 
@@ -51,6 +54,21 @@ const alts = (s) => { const m = (s || "").match(/([\d.]+)\s*km\s*→\s*([\d.]+)\
 const kms = (s) => { const m = (s || "").match(/([\d.]+)\s*km\/s/); return m ? +m[1] : null; };
 const val = (s) => (s && s !== "-" ? s : null);
 
+/* The camera stills NASA posts under "Images and Video from …", each linking its
+   clip. Paths only (the site serves them through /api/event-media, never from
+   NASA directly); the heading names whose cameras they are, for the credit. */
+function parseMedia(html) {
+  const m = html.match(/<h3[^>]*>\s*(Images?[^<]*?)<\/h3>([\s\S]*?)(?:<h3|$)/i);
+  if (!m) return null;
+  const items = [...m[2].matchAll(/<a[^>]+href="([^"]+)"[^>]*>\s*<img[^>]+src="([^"]+)"/gi)]
+    .map(([, video, img]) => ({ img, video: /\.mp4$/i.test(video) ? video : null }))
+    .filter((x) => /^\/media\/[\w/.-]+\.(png|jpe?g)$/i.test(x.img) && (!x.video || /^\/static\/event_videos\/[\w/.-]+\.mp4$/i.test(x.video)))
+    .slice(0, 12);
+  if (!items.length) return null;
+  const from = text(m[1]).replace(/^Images?( and Videos?)? from\s*/i, "") || "NASA";
+  return { credit: from, items };
+}
+
 function parseEvent(id, html) {
   // NASA's own account: the paragraphs above the first sub-heading, minus the thank-you line.
   const intro = html.split(/<h3/i)[0];
@@ -68,14 +86,18 @@ function parseEvent(id, html) {
     start: by && latLon(d[`${by} Start Lat/Lon`]), end: by && latLon(d[`${by} End Lat/Lon`]),
     altKm: by && alts(d[`${by} Altitude`]), kms: by && kms(d[`${by} Speed`]),
     url: `${NASA}events/${id}/`,
+    media: parseMedia(html),
   };
 }
 
 // What we already hold: an empty archive (404) means this is the backfill.
-const have = await fetch(`${SITE}/api/skyfall-archive`, { headers: { "User-Agent": UA } })
+const have = await fetch(`${SITE}/api/skyfall-archive`, { headers: { "User-Agent": UA, ...ACCESS } })
   .then((r) => (r.ok ? r.json() : { events: [] })).catch(() => ({ events: [] }));
 const known = new Map(have.events.map((e) => [e.id, e]));
 const fresh = (id) => Date.now() - Date.parse(id.replace(/^(\d{4})(\d\d)(\d\d).*/, "$1-$2-$3")) < REFRESH_DAYS * 864e5;
+// Re-read an event that is new, recent, or archived before we kept its media
+// (2026-12-13) — so the first run after that change backfills by itself.
+const due = (id) => ALL || !known.has(id) || fresh(id) || !("media" in known.get(id));
 
 // Walk the list newest-first until a page has nothing new or recent. A page
 // number past the end serves the last page again, so a repeat also ends it.
@@ -85,11 +107,11 @@ for (let page = 1; page <= 40; page++) {
     .map((c) => ({ id: c[0], place: val(c[3]) }));
   found.forEach((e) => seen.add(e.id));
   listed.push(...found);
-  if (!found.length || (!ALL && found.every((e) => known.has(e.id) && !fresh(e.id)))) break;
+  if (!found.length || !found.some((e) => due(e.id))) break;
 }
 if (!listed.length) throw new Error("NASA's Skyfalls list parsed to nothing — page layout changed? Refusing to seed.");
 
-const todo = listed.filter((e) => ALL || !known.has(e.id) || fresh(e.id));
+const todo = listed.filter((e) => due(e.id));
 console.log(`listed ${listed.length}, archive has ${known.size}, reading ${todo.length} event page(s)`);
 const events = [];
 for (const { id, place } of todo) {
@@ -97,11 +119,13 @@ for (const { id, place } of todo) {
   catch (e) { console.error(`skipped ${id}: ${e.message}`); }   // one bad page must not stop the rest
 }
 for (const e of events.slice(0, 3)) console.log(`  ${e.id} ${e.place} · ${e.method || "no path"} · ${e.summary.slice(0, 80)}…`);
+const withMedia = events.filter((e) => e.media);
+console.log(`${withMedia.length} with camera media (${[...new Set(withMedia.map((e) => e.media.credit))].join(" · ")})`);
 if (DRY || !events.length) { console.log(DRY ? `dry run: ${events.length} parsed` : "nothing new"); process.exit(0); }
 
 const r = await fetch(`${SITE}/api/skyfall-seed`, {
   method: "POST",
-  headers: { "content-type": "application/json", "x-seed-token": TOKEN, "User-Agent": UA },
+  headers: { "content-type": "application/json", "x-seed-token": TOKEN, "User-Agent": UA, ...ACCESS },
   body: JSON.stringify({ events }),
 });
 const out = await r.text();

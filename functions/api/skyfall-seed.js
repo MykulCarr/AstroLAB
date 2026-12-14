@@ -12,8 +12,13 @@ export const SKYFALL_KEY = "history/skyfalls.json";
 // hundred bytes instead of the whole ~250 KB archive on every home page view.
 export const SKYFALL_LATEST_KEY = "history/skyfalls-latest.json";
 
+// Camera stills/clips are NASA site paths, which /api/event-media serves; nothing else.
+const mediaOk = (m) => m == null || (typeof m.credit === "string" && m.credit.length <= 200 &&
+  Array.isArray(m.items) && m.items.length <= 12 && m.items.every((x) =>
+    /^\/media\/[\w/.-]+\.(png|jpe?g)$/i.test(x.img) && (x.video == null || /^\/static\/event_videos\/[\w/.-]+\.mp4$/i.test(x.video))));
 const ok = (e) => e && /^\d{8}-\d{6}$/.test(e.id) && !Number.isNaN(Date.parse(e.t)) &&
-  typeof e.summary === "string" && e.summary.length <= 2000 && /^https:\/\/fireballs\.ndc\.nasa\.gov\//.test(e.url);
+  typeof e.summary === "string" && e.summary.length <= 2000 && /^https:\/\/fireballs\.ndc\.nasa\.gov\//.test(e.url) &&
+  mediaOk(e.media);
 
 export async function onRequestPost({ request, env }) {
   const token = request.headers.get("x-seed-token") || "";
