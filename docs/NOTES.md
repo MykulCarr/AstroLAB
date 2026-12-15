@@ -627,3 +627,19 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Observatory/media/Telescope sit-down + audience decision still need Mike (YOUR-TURN #z0yxy).
 - 2026-12-14: Skywatch (#c1y3t, Mike's feedback): "The usual suspects" panel now starts open so the page opens on content even when the public list is empty; the other two panels stay closed. On beta only.
 - 2026-12-14 (unattended, #ufi68): re-checked, nothing new to do. BepiColombo separation was put on the page 12 Dec. Roman flips to active only after 1 Jan 2027, and milestones.mjs will flag it the next day. Today's curation pass is done (#7o71m above). The sit-down still waits on Mike (Your-turn #z0yxy).
+
+## 2026-12-14 (evening) — Skywatch countries, Set-place button
+
+- Mike answered the four UAP Your-turn steps (#y1wb4 #s0pe1 #i13p2 #bzwrz). Skywatch's
+  world list (data/uap.json) now adds Chile (SEFAA, DGAC — renamed from CEFAA 2021),
+  Argentina (CIAE, Air Force), Japan (2020 MoD reporting rule, linked via UAPedia —
+  mod.go.jp 403s automated reads) and Peru (DIFAA, via Disclosure Archives). Mike's call:
+  "official enough" research summaries are fine where no government page exists; the
+  `who` line names the summary source. Uruguay left off (no link given). /sources updated.
+- Top bar bug: with the owner pages in row 1 the nav (auto grid column) spread over the
+  📍 Set place chip, was painted on top and swallowed its clicks. Nav column is now
+  minmax(0,1fr) with wrapping rows; the owner's menu wraps to 3 lines, Mike OK'd that.
+  astro.css cache-bust -> 2026-12-14. beta-shot.mjs gained `--owner` (sets the
+  astrolab_private cookie) — use it to check the owner's view.
+- Next: Roman flips to science ops by 1 Jan 2027 (milestone email will fire); then the
+  Observatory sit-down with Mike (#z0yxy).
