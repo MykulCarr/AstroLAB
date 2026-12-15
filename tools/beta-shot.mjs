@@ -17,6 +17,7 @@
      node tools/beta-shot.mjs /comets --live       → the public site (after a deploy), no token
      node tools/beta-shot.mjs --widths / /sky …    → just each page's content width (fast; --at 1920 for another screen)
      node tools/beta-shot.mjs /comets --click "#cmEnlarge" [--click …]  → press things first, in order
+     node tools/beta-shot.mjs / --owner            → as the owner sees it (Observatory/Telescope in the menu)
    Prints each PNG path, and every console error / uncaught exception on the page.
    Shots go to the temp folder, NOT the repo: `wrangler pages deploy .` uploads the
    working directory whatever .gitignore says, so a shot saved here would go public. */
@@ -90,6 +91,9 @@ try {
   on("Runtime.consoleAPICalled", (p) => { if (p.type === "error") problems.push(`console.error: ${p.args.map((a) => a.value ?? a.description).join(" ")}`); });
   on("Log.entryAdded", (p) => { if (p.entry.level === "error") problems.push(`${p.entry.source}: ${p.entry.text} ${p.entry.url || ""}`); });
   await send("Runtime.enable"); await send("Log.enable"); await send("Page.enable");
+  // --owner: the cookie the Observatory unlock sets, so the menu shows the owner pages.
+  // It only changes the menu; the pages themselves still need the real key.
+  if (args.includes("--owner")) await send("Network.setCookie", { name: "astrolab_private", value: "1", url: BASE });
   if (token) {
     on("Fetch.requestPaused", (p) => send("Fetch.continueRequest", {
       requestId: p.requestId,
