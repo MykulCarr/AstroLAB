@@ -1,6 +1,6 @@
 {
   "_note": "Curated, sourced figures for /skywatch. Every number needs a link. Where sources disagree, say so in `disputed` rather than picking one. Re-check against the primary PDF when possible (see data/open-questions.json).",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "aaro": {
     "title": "AARO annual report, fiscal year 2025",
     "who": "All-domain Anomaly Resolution Office (U.S. Department of Defense, issuing as the Department of War)",
@@ -73,7 +73,11 @@
     { "where": "France", "who": "GEIPAN, at the space agency CNES", "text": "The longest-running public program (since 1977). Every case is published with its grade.", "u": "https://www.geipan.fr/fr" },
     { "where": "Canada", "who": "Office of the Chief Science Advisor (Sky Canada Project)", "text": "A June 2025 report found reports scattered across departments, most never compiled, and recommended one public office that posts its analyses.", "u": "https://ised-isde.canada.ca/site/science/en/office-chief-science-advisor/sky-canada-project/management-public-reporting-unidentified-aerial-phenomena-canada" },
     { "where": "United Kingdom", "who": "Ministry of Defence files, at The National Archives", "text": "The MoD closed its UFO desk in 2009. Its files, 209 of them and about 52,000 pages, are open to read.", "u": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/" },
-    { "where": "Brazil", "who": "Brazilian Air Force records, at the National Archives", "text": "The Air Force hands its sighting records, photos and videos included, to the National Archives, where they are digitized and free to search.", "u": "https://www.gov.br/en/government-of-brazil/latest-news/2022/official-ufo-night-in-brazil" }
+    { "where": "Brazil", "who": "Brazilian Air Force records, at the National Archives", "text": "The Air Force hands its sighting records, photos and videos included, to the National Archives, where they are digitized and free to search.", "u": "https://www.gov.br/en/government-of-brazil/latest-news/2022/official-ufo-night-in-brazil" },
+    { "where": "Chile", "who": "SEFAA, at the civil aviation agency DGAC", "text": "Running since 1997 (as CEFAA until 2021). Takes reports from the public and posts its resolved cases every month.", "u": "https://sefaa.dgac.gob.cl/" },
+    { "where": "Argentina", "who": "Aerospace Identification Center (CIAE), Argentine Air Force", "text": "Set up in 2019 from a 2011 commission. Takes sighting reports with photos or video and publishes a yearly case report.", "u": "https://www.argentina.gob.ar/fuerzaaerea/centro-de-identificacion-aeroespacial" },
+    { "where": "Japan", "who": "Ministry of Defense reporting rule (summary by UAPedia)", "text": "Since September 2020, Self-Defense Forces crews must report any unidentified object in the air, photograph it if they can, and send it up for analysis. Lawmakers have asked for a dedicated office; none exists yet.", "u": "https://uapedia.ai/wiki/japans-defense-ministry-uap-protocols-2020-2023/" },
+    { "where": "Peru", "who": "DIFAA, Peruvian Air Force (profile by Disclosure Archives)", "text": "Founded 2001 (some reports say 2002), closed in 2008 and reopened in 2013. It publishes no case files, and the Air Force has no page of its own for it.", "u": "https://disclosurearchives.com/government-archives/peru-difaa" }
   ],
   "cases": {
     "title": "Cases on the record",
