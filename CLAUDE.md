@@ -38,7 +38,7 @@ Every write route is behind `requireAdmin` except **`POST /api/feedback`**
 (2026-11-22): the footer form stores only what the visitor types (email only if
 they tick "Contact me back"), never IP/UA/country, and the health job deletes
 each note once it has emailed it. Since 2026-10-19 the other exception
-by design is **site-analytics** (`analytics.happening-now.net`, our own
+by design is **site-analytics** (`analytics.thegnus.net`, our own
 collector): a `sendBeacon` of anonymous daily counters, no ID, no cookie, off
 for DNT/GPC and skipped on owner-only pages — see docs/ENGINEERING-SUMMARY.md.
 Keep it that way — three rules follow from the audit.
@@ -64,7 +64,7 @@ What still legitimately leaves the browser, and why:
 | Destination | Carries | Why |
 | --- | --- | --- |
 | Cloudflare | edge logs (IP/UA/URL), NEL error reports, the `/cdn-cgi/` bot-detection script, the Web Analytics beacon | hosting + cookieless analytics |
-| `analytics.happening-now.net` | IP (hashed with a daily-destroyed salt), section names, time-on-page ranges, outbound hostnames, country + city (Cloudflare’s guess; cities under 5 visits grouped) | our own anonymous usage counters, every public page |
+| `analytics.thegnus.net` | IP (hashed with a daily-destroyed salt), section names, time-on-page ranges, outbound hostnames, country + city (Cloudflare’s guess; cities under 5 visits grouped) | our own anonymous usage counters, every public page |
 | `api.spaceflightnewsapi.net` | IP + referrer | headlines, on **every home page view**, every planet page view (/mars, /jupiter, …), every /moon view and every big-program page view (/jwst, /gaia, …) |
 | `api.open-meteo.com`, `geocoding-api.open-meteo.com` | **lat/lon rounded to ~1 km** (2 dp, `coarse()` in `assets/sky.js`), or a typed place name | sky-chart place lookup, time zone and hourly clouds; the home "Tonight" tile's clouds, only once a place is saved on /sky — the only third party that gets a location |
 | `services.swpc.noaa.gov` | IP + referrer | space-weather readings and the auroral-oval images |

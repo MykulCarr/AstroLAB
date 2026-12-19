@@ -318,7 +318,7 @@
   if (!PRIVATE.includes(top) && location.hostname === "astrolaboratory.net") {
     const sa = document.createElement("script");
     sa.defer = true;
-    sa.src = "https://analytics.happening-now.net/analytics.js";
+    sa.src = "https://analytics.thegnus.net/analytics.js";
     document.head.appendChild(sa);
   }
 })();

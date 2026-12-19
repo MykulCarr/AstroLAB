@@ -427,7 +427,7 @@ Four things to know before editing it:
   `privacy.html` described a beacon that never ran. If Web Analytics is ever
   switched off in the Pages dashboard, remove both hosts *and* fix
   `privacy.html` in the same change — the mismatch is invisible otherwise.
-- **`https://analytics.happening-now.net` is in both `script-src` and
+- **`https://analytics.thegnus.net` is in both `script-src` and
   `connect-src`** for site-analytics, our own anonymous counter (added
   2026-10-19). `astro-shell.js` injects the script on every page *except* the
   owner-only ones (first path segment in `PRIVATE`), so their names never reach
@@ -435,7 +435,10 @@ Four things to know before editing it:
   `/v1/collect` on the host it was loaded from — which is why it can't be
   vendored into `assets/vendor/`: a local copy would beacon to this site. It
   stands down on localhost and for DNT/GPC. Same rule as Web Analytics: drop
-  the host and the `privacy.html` paragraph together.
+  the host and the `privacy.html` paragraph together. Moved from
+  `analytics.happening-now.net` on 2026-12-19; the old host stays in both
+  directives only until that domain lapses (Apr 9, 2027), so a browser still
+  holding the old `astro-shell.js` isn't blocked meanwhile.
 - `_headers` is applied by the static-asset pipeline. Pages Functions build
   their own responses, so anything that must hold on `/api/*` belongs in the
   Function.

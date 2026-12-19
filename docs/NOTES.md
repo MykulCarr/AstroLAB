@@ -651,3 +651,5 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ISS: Starliner-1 matches M26-093. Crew-13 Dragon port move Mon Dec 21 (M26-092), not added — it only clears the port for Starliner.
 - BepiColombo: ESA has posted nothing since 10 Dec, so the 16 Dec sunshield ejection is still unconfirmed; open question stays, page unchanged.
 - Starship Flight 16: NASASpaceflight 403s automated reads; still unconfirmed. Pick up after it flies.
+- Analytics moved to analytics.thegnus.net (#elgkv): astro-shell.js loader, CSP (old host kept until Apr 9, 2027 — to-do added), privacy.html, CLAUDE.md, ENGINEERING-SUMMARY; astro-shell cache-bust -> 2026-12-19.
+- #rojlw (digest check): the 12-17 run fell back because the ai-engine's own web search (DuckDuckGo) timed out; 12-18 and 12-19 were source ai again. Nothing to fix here; ticked.
