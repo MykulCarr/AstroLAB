@@ -6503,6 +6503,11 @@
       {
         "heading": "New name, new target",
         "body": "With its main job done, the spacecraft was renamed OSIRIS-APEX and sent onward to study the asteroid Apophis, arriving shortly after that asteroid's close pass by Earth in 2029."
+      },
+      {
+        "date": "December 2026",
+        "heading": "Every piece of ATP, in Bennu dust",
+        "body": "Two teams led from Japan found phosphorus building blocks of life in the Bennu sample: triphosphate, the three-phosphate chain at the heart of ATP, the molecule cells use to carry energy (Nature Astronomy, December 11, led by Hiroshi Naraoka of JAXA), and carbon-oxygen-phosphorus bonds like those in ATP and in the backbones of DNA and RNA (Nature, December 2, led by Yuta Hirakawa of JAMSTEC). They are the first such phosphorus compounds found in material from beyond Earth, and with them every component of ATP has now turned up in the sample. ATP itself has not, and NASA stresses this is not a sign that life is or ever was on Bennu."
       }
     ],
     "firsts": {
@@ -6561,7 +6566,13 @@
         "url": "https://science.nasa.gov/mission/osiris-rex/",
         "note": "Official NASA mission overview"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-12-19",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/missions/osiris-rex/asteroid-bennu-sample-phosphourous-critical-for-life/",
+      "changed": true
+    }
   },
   {
     "id": "tess",
@@ -12729,10 +12740,10 @@
       }
     },
     "checked": {
-      "date": "2026-12-13",
+      "date": "2026-12-19",
       "source": "ESA",
-      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-glimpsed-in-alignment",
-      "changed": true
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion",
+      "changed": false
     }
   },
   {

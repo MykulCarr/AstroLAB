@@ -643,3 +643,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
   astrolab_private cookie) — use it to check the owner's view.
 - Next: Roman flips to science ops by 1 Jan 2027 (milestone email will fire); then the
   Observatory sit-down with Mike (#z0yxy).
+
+## 2026-12-19 — news check (Mike: "check our feeds")
+- `news-vs-pages --days 14`: most hits were already on the pages from the 12-12/13 passes.
+- OSIRIS-REx: added Dec 2026 story, Bennu triphosphate (Nature Astronomy 12-11, Naraoka/JAXA) + C-O-P bonds (Nature 12-02, Hirakawa/JAMSTEC): all ATP components found, not ATP itself, not evidence of life. checked -> NASA.
+- Hera: ESA 12-17 matches the page (13-25 km, CubeSats in January); checked bumped, unchanged.
+- ISS: Starliner-1 matches M26-093. Crew-13 Dragon port move Mon Dec 21 (M26-092), not added — it only clears the port for Starliner.
+- BepiColombo: ESA has posted nothing since 10 Dec, so the 16 Dec sunshield ejection is still unconfirmed; open question stays, page unchanged.
+- Starship Flight 16: NASASpaceflight 403s automated reads; still unconfirmed. Pick up after it flies.
