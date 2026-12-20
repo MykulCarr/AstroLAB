@@ -8,7 +8,15 @@ docs/NOTES.md), so try changes on beta instead.
 ## Sites
 - site: AstroLAB, the public site | external: https://astrolaboratory.net/
 - site: AstroLAB admin page (behind Cloudflare Access) | external: https://astrolaboratory.net/admin
+- site: AstroLAB, the public site (www, redirects to the bare domain) | external: https://www.astrolaboratory.net/
+- site: AstroLAB, the public site (Cloudflare Pages address) | external: https://astrolab-bud.pages.dev/
 - site: AstroLAB beta (behind Cloudflare Access, own R2 bucket) | external: https://beta.astrolaboratory.net/
+- site: AstroLAB beta (Cloudflare Pages address, behind Access) | external: https://beta.astrolab-bud.pages.dev/
+
+No Tailscale or LAN address: the site runs only on Cloudflare. The telescope
+bridge (`node bridge/astrolab-bridge.js`) listens on `http://localhost:8765`
+only (bound to 127.0.0.1, started by hand), so it has no site line.
+`/admin` exists on the custom domains only (`astrolab-bud.pages.dev/admin` is 404).
 
 ## Check and test
 - cmd: Run the admin + security tests | where: OEMMEO, PowerShell | run: npm test
