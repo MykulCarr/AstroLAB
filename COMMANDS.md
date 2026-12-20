@@ -5,6 +5,11 @@ All run from `C:\TEMP\Projects\AstroLAB` unless the line says otherwise. No loca
 dev server is listed: `wrangler pages dev` does not serve this project (see
 docs/NOTES.md), so try changes on beta instead.
 
+## Sites
+- site: AstroLAB, the public site | external: https://astrolaboratory.net/
+- site: AstroLAB admin page (behind Cloudflare Access) | external: https://astrolaboratory.net/admin
+- site: AstroLAB beta (behind Cloudflare Access, own R2 bucket) | external: https://beta.astrolaboratory.net/
+
 ## Check and test
 - cmd: Run the admin + security tests | where: OEMMEO, PowerShell | run: npm test
 - cmd: Lint all JS (must be clean before committing) | where: OEMMEO, PowerShell | run: npm run lint
