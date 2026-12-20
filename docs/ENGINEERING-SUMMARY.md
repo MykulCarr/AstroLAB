@@ -436,9 +436,11 @@ Four things to know before editing it:
   vendored into `assets/vendor/`: a local copy would beacon to this site. It
   stands down on localhost and for DNT/GPC. Same rule as Web Analytics: drop
   the host and the `privacy.html` paragraph together. Moved from
-  `analytics.happening-now.net` on 2026-12-19; the old host stays in both
-  directives only until that domain lapses (Apr 9, 2027), so a browser still
-  holding the old `astro-shell.js` isn't blocked meanwhile.
+  `analytics.happening-now.net` on 2026-12-19. The old host left the CSP the
+  same day, before the move reached production, so both go live in one
+  deploy (that domain lapses Apr 9, 2027). `astro-shell.js` is loaded with a
+  `?v=` stamp and the service worker is network-first, so a stale copy at
+  worst misses a few counts; it can't break a page.
 - `_headers` is applied by the static-asset pipeline. Pages Functions build
   their own responses, so anything that must hold on `/api/*` belongs in the
   Function.
