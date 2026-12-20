@@ -236,7 +236,7 @@ AstroLAB/
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
 │   ├─ lib/mpc-comets.js      # parse the MPC CometEls.txt fixed-column format (comets.js)
 │   ├─ lib/digest.js          # digest R2 key + validity check (digest.js + digest-seed.js)
-│   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 9 seed-token routes)
+│   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 11 seed-token routes)
 │   ├─ lib/access-auth.js     # Cloudflare Access JWT check + same-Origin check (/admin, /api/admin/*)
 │   ├─ lib/settings.js        # /admin settings: defaults, validation, R2 settings/<key>.json
 │   ├─ lib/skywatch-review.js # Skywatch review: queue / public / rejected in R2 skywatch/review.json

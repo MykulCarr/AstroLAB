@@ -279,7 +279,7 @@ Summary of auth tiers:
 - **Open (public GET):** `/api/neo`, `/api/sbdb`, `/api/fireball`, `/api/comets`,
   `/api/ical`, `/api/digest`, `/api/launches`, `/api/probes`, `/api/probe-paths`,
   `/api/freshness`, `/api/feed`, `/api/fireball-archive`, `/api/skyfall-archive`,
-  `/api/meteor-archive`, `/rss`. The JSON ones share `functions/lib/cors.js` (see below).
+  `/api/meteor-archive`, `/api/event-media`, `/api/notice`, `/api/skywatch-public`, `/rss`. The JSON ones share `functions/lib/cors.js` (see below).
 - **Public write, by design:** `POST /api/feedback` (footer form; see the privacy rules).
 - **Owner-only (unlock cookie, `functions/lib/private-gate.js`):** `/api/captures`,
   `/media/*`, `/observatory/`, `/telescope/`.
@@ -288,7 +288,9 @@ Summary of auth tiers:
   all via `requireAdmin()` in `functions/lib/admin-auth.js`.
 - **Token-gated (`x-seed-token`, `secretEquals()` from the same file):** the
   seeders `/api/{launches,ical,digest,fireball,skyfall,meteor,feed}-seed`, `/api/alert-log`,
-  and `GET`/`DELETE /api/feedback`.
+  `GET /api/settings`, `POST /api/skywatch-queue`, and `GET`/`DELETE /api/feedback`.
+- **Cloudflare Access + JWT (`functions/lib/access-auth.js`):** `/admin`, `/admin/upload`
+  and `/api/admin/*` (writes also check `Origin`); see Admin above.
 - **Path-hiding middleware:** `functions/{docs,bridge,tools}/_middleware.js`
   return 404 for those subtrees (see below).
 - **Owner-only pages:** `functions/{observatory,telescope}/_middleware.js` gate
@@ -524,7 +526,8 @@ four places:
 | Surface | Gated by |
 | ------- | -------- |
 | `/observatory/`, `/telescope/` | their own `_middleware.js` (directory pattern) |
-| `/capture`, `/admin` | `functions/_middleware.js` — they sit at the root, where the directory pattern can't reach; matched after stripping `.html` and a trailing slash |
+| `/capture` | `functions/_middleware.js` — it sits at the root, where the directory pattern can't reach; matched after stripping `.html` and a trailing slash |
+| `/admin`, `/admin/upload` | **not** this gate: Cloudflare Access plus a JWT check in `functions/admin/_middleware.js` (see Admin above) |
 | `/api/captures` | `isUnlocked()` checked in the route |
 | `/media/*` | `functions/media/_middleware.js` |
 
