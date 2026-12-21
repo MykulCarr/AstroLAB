@@ -585,7 +585,7 @@ check first if they stop loading.
 - **`bridge/sky-alerts.js`** ("worth going outside" pings) is a separate script
   from the bridge, because the bridge only runs while the owner is already at
   the mount. Windows Task Scheduler runs it every 30 min (`conhost --headless`,
-  so no window flashes). It checks NOAA Kp (dark + Kp ≥ threshold), Open-Meteo
+  so no window flashes). It checks NOAA Kp (dark + Kp ≥ threshold; only twice a night, the first dark run and one ≥6 h later, tracked as `aurora` in the state file — space weather is reviewed twice a day, while the ISS check needs the 30-min cadence), Open-Meteo
   hourly cloud (3+ dark hours ≤ 20%), the ISS (CelesTrak elements, cached 12 h
   in state as CelesTrak asks; SGP4 via vendored `bridge/vendor/satellite-js-5.0.0`;
   low-precision Sun + cylindrical Earth shadow for "lit ISS, dark sky"), and the

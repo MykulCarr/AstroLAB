@@ -7,6 +7,7 @@
    Assistant webhook, which turns it into a phone push or a lamp cue:
 
      aurora     NOAA Kp forecast at/above your threshold while it's dark
+                (looked up twice a night, not every run)
      clear      a run of dark, low-cloud hours tonight (Open-Meteo)
      iss        a high, sunlit ISS pass against a dark sky (CelesTrak + SGP4)
      sky-event  meteor-shower peaks, eclipses, planet conjunctions and the
@@ -83,9 +84,17 @@ const isDark = (cfg, date) => sunAlt(cfg, date) < -12;      // nautical twilight
 
 /* ---------- checks: each returns [{ key, event, title, message, at, url? }] ---------- */
 
-async function checkAurora(cfg, now) {
+// Space weather is reviewed twice a day, not every run: two looks a night, the
+// first dark run and one at least 6 h later, so both land in the dark.
+const AURORA_PER_NIGHT = 2, AURORA_GAP = 6 * HOUR;
+
+async function checkAurora(cfg, now, state) {
   if (!isDark(cfg, now)) return [];
+  const night = nightOf(now);
+  const seen = state.aurora?.night === night ? state.aurora : { night, count: 0, last: 0 };
+  if (seen.count >= AURORA_PER_NIGHT || now - seen.last < AURORA_GAP) return [];
   const rows = await getJson("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json");
+  if (!DRY) state.aurora = { night, count: seen.count + 1, last: now.getTime() };
   const near = rows.filter((r) => Math.abs(Date.parse(r.time_tag + "Z") - now) <= 3 * HOUR);
   const peak = Math.max(...near.map((r) => Number(r.kp) || 0));
   if (peak < cfg.auroraKp) return [];
