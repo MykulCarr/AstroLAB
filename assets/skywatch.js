@@ -29,6 +29,9 @@
       <p class="sw-src">${a.caveat ? esc(a.caveat) + " " : ""}Sources: ${a.sources.map(link).join(" · ")}</p></div>`;
     $("#swNasa").innerHTML = `<div class="sw-rec"><h3>${esc(n.title)}</h3><p class="meta" style="margin:6px 0 0">${esc(n.text)}</p>
       <p class="sw-src">Source: ${link(n.source)}</p></div>`;
+    const r = d.records;
+    $("#swRecords").innerHTML = `<div class="sw-rec"><h3>${esc(r.title)}</h3><p class="meta" style="margin:6px 0 0">${esc(r.text)}</p>
+      <p class="sw-src">Sources: ${r.sources.map(link).join(" · ")}</p></div>`;
     const g = d.geipan;
     $("#swGeipan").innerHTML = `<div class="sw-rec"><h3>${esc(g.title)}</h3>
       <p class="meta">Figures as of ${esc(g.asOf)}</p>

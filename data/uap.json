@@ -1,6 +1,6 @@
 {
   "_note": "Curated, sourced figures for /skywatch. Every number needs a link. Where sources disagree, say so in `disputed` rather than picking one. Re-check against the primary PDF when possible (see data/open-questions.json).",
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "aaro": {
     "title": "AARO annual report, fiscal year 2025",
     "who": "All-domain Anomaly Resolution Office (U.S. Department of Defense, issuing as the Department of War)",
@@ -105,6 +105,14 @@
     "sources": [
       { "t": "AARO cases on DVIDS", "u": "https://www.dvidshub.net/unit/AARO" },
       { "t": "AARO", "u": "https://www.aaro.mil/" }
+    ]
+  },
+  "records": {
+    "title": "Presidential records: George W. Bush Library (2026)",
+    "text": "In late 2026 the National Archives opened a collection of George W. Bush White House records about UAP, reviewed under the 2024 defense bill: about 479 pages and 1,142 electronic files, nearly all released in full. The finding aid lists emails, a 1995 GAO report on the search for Roswell records, congressional inquiries about UFOs, Area 51 correspondence, ball-lightning analyses and space-policy papers — and notes many emails are commentary, speculation and jokes. It calls the collection selective, not complete. Requests for more are slow: the library estimated one Black Vault FOIA request at about 53 months and one in its classified queue at about 12 years.",
+    "sources": [
+      { "t": "Bush Library finding aid (PDF)", "u": "https://www.georgewbushlibrary.gov/sites/default/files/2026-12/2026-0174-P%20Finding%20Aid.pdf" },
+      { "t": "The Black Vault: release and FOIA delays (Dec 16, 2026)", "u": "https://www.theblackvault.com/documentarchive/bush-presidential-library-releases-uap-records-as-outstanding-foia-requests-face-delays-of-up-to-12-more-years/" }
     ]
   },
   "nasa": {
