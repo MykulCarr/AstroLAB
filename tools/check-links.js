@@ -86,6 +86,10 @@ function fromText(text) {
 }
 
 // ---- collect ----------------------------------------------------------------
+const OWN = /^https:\/\/(www\.)?astrolaboratory\.net(\/|$)/;
+// Hosts that answer datacenter IPs (GitHub's runners) with a 404 while the page
+// loads fine in a browser. EurekAlert did this to a live release in Dec 2026.
+const FAKE_404 = new Set(["www.eurekalert.org"]);
 const found = [];
 for (const src of SOURCES) {
   if (ONLY && src.key !== ONLY) continue;
@@ -93,7 +97,10 @@ for (const src of SOURCES) {
   if (!fs.existsSync(abs)) { console.error(`  (skipped, not found: ${src.file})`); continue; }
   const raw = fs.readFileSync(abs, "utf8");
   const hits = src.kind === "json" ? (() => { const o = []; fromJson(JSON.parse(raw), [], o); return o; })() : fromText(raw);
-  for (const h of hits) found.push({ ...h, source: src.key, file: src.file });
+  // Our own address is not an outbound link: a page committed but not yet
+  // deployed (its canonical URL) would fail the sweep for a reason that isn't
+  // a broken link.
+  for (const h of hits) if (!OWN.test(h.url)) found.push({ ...h, source: src.key, file: src.file });
 }
 
 // One request per distinct URL, but remember everywhere it appears.
@@ -167,7 +174,8 @@ async function check(url) {
     // 400 on an API base is the endpoint saying "you called me without
     // parameters", not a broken link — these are fetched by code, never clicked.
     // A 5xx is the server having a bad moment, not the page being gone.
-    const blocked = r.status === 403 || r.status === 429 || r.status === 400 || r.status >= 500;
+    const blocked = r.status === 403 || r.status === 429 || r.status === 400 || r.status >= 500
+      || (r.status === 404 && FAKE_404.has(new URL(url).hostname));
     const lossy = Boolean(redirected) && isLossy(url, r.finalUrl);
     return { url, status: r.status, finalUrl: r.finalUrl, redirected, lossy, blocked, ok: r.status >= 200 && r.status < 400 };
   } catch (err) {
