@@ -18,6 +18,11 @@
         "body": "NASA unveiled Roman's first seven views at the American Geophysical Union meeting in San Francisco: the Carina Nebula complex, the core of the Large Magellanic Cloud, the Orion Nebula, the Milky Way's centre (300 million stars stitched from 28 fields of view), the galaxy Fornax A 65 million light-years away, the galaxy cluster Abell 3128, and a Coronagraph test on the star Beta Carinae."
       },
       {
+        "date": "December 22, 2026",
+        "heading": "Coronagraph passes its bar",
+        "body": "Roman's Coronagraph Instrument blocked a star's light by a factor of more than 10 million, beyond the minimum NASA set for the instrument to count as a success, and ahead of schedule, during commissioning. Over the coming months the team will test it on stars of different kinds; it may be able to image planets similar in size and brightness to Jupiter directly."
+      },
+      {
         "date": "planned January 1, 2027",
         "heading": "Science operations begin",
         "body": "Commissioning continues after the first images; NASA expects full science operations to begin by 1 January 2027."
@@ -84,6 +89,11 @@
         "date": "July 1, 2026",
         "heading": "Fifth year of science",
         "body": "Cycle 5 began after a record round of proposals: more than 2,900 were submitted and 254 approved, about 8,000 hours of prime observing time. Many pair Webb with Hubble or the ALMA radio array."
+      },
+      {
+        "date": "December 18, 2026",
+        "heading": "A glimpse of the first stars?",
+        "body": "NASA reported that Webb may have given the first look at Population III stars, the universe's earliest generation, made only of hydrogen and helium and until now known only from theory and simulations. The evidence comes from Hebe, a galaxy seen as it was when the cosmos was 440 million years old, which new research suggests is likely full of them. NASA calls it compelling evidence, not yet a confirmed detection."
       }
     ],
     "stats": [

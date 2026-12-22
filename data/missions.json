@@ -169,6 +169,12 @@
           "detail": "Pacific Ocean, 9 days 1 hour 32 minutes after launch"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-12-22",
+      "source": "NASA: Historic 2026, From Moon to Mars (Dec 22, 2026)",
+      "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+      "changed": false
     }
   },
   {
@@ -259,10 +265,10 @@
       "| Artemis III"
     ],
     "checked": {
-      "date": "2026-12-13",
-      "source": "NASA",
-      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
-      "changed": true
+      "date": "2026-12-22",
+      "source": "NASA: Artemis III short stack rollout, tanking test coverage (Dec 22, 2026)",
+      "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "changed": false
     }
   },
   {
@@ -4023,6 +4029,11 @@
         "date": "November 14 – December 8, 2026",
         "heading": "Silence, then a reset",
         "body": "On November 14 the team found Voyager 1 still sending its carrier signal, so it was pointed at Earth and its radio worked, but no data. NASA traced the fault to the flight data subsystem, the computer that packages data for sending home: its settings had become misconfigured, much as in a similar event in 1981. Engineers reset the computer and set it up again, and engineering data started flowing on December 8. While they confirm the spacecraft is healthy, they are keeping it in a mode that returns no science data; what caused the fault is still being investigated, and with two days for every command and reply, NASA says that may take weeks or longer."
+      },
+      {
+        "date": "December 17–19, 2026",
+        "heading": "Science data again",
+        "body": "The team commanded Voyager 1 to send science data again on December 17, and the first reached NASA's Deep Space Network on December 19, the first in more than a month. It also sent full memory readouts from two of its three onboard computers, which engineers are checking; the third will follow. The fault probably left two of its computers' clocks out of step, and NASA plans to fix that, and the timing of the sequence that aims the spacecraft, in the first weeks of 2027. Voyager 1 can already point its antenna well enough to talk to Earth; fine-tuning its aim could take several months."
       }
     ],
     "firsts": {
@@ -4115,9 +4126,9 @@
       ]
     },
     "checked": {
-      "date": "2026-12-13",
-      "source": "NASA Voyager blog",
-      "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+      "date": "2026-12-22",
+      "source": "NASA Voyager blog (Dec 22, 2026)",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
       "changed": true
     }
   },
@@ -7256,6 +7267,11 @@
         "date": "2022",
         "heading": "First light",
         "body": "Its debut images reached deeper into the early universe than ever before and resolved the chemistry of exoplanet skies."
+      },
+      {
+        "date": "December 18, 2026",
+        "heading": "A glimpse of the first stars?",
+        "body": "NASA reported that Webb may have given the first look at Population III stars, the universe's earliest generation, made only of hydrogen and helium and until now known only from theory and simulations. The evidence comes from Hebe, a galaxy seen as it was when the cosmos was 440 million years old, which new research suggests is likely full of them. NASA calls it compelling evidence, not yet a confirmed detection."
       }
     ],
     "firsts": {
@@ -7316,6 +7332,12 @@
           "detail": "the start of science"
         }
       ]
+    },
+    "checked": {
+      "date": "2026-12-22",
+      "source": "NASA: Evidence stacks up: Webb details some of first stars to form (Dec 18, 2026)",
+      "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+      "changed": true
     }
   },
   {
@@ -11816,8 +11838,8 @@
       },
       {
         "date": "December 21, 2026",
-        "heading": "Flight 16: first V3 booster caught",
-        "body": "A day late after a propellant-loading leak scrubbed the first try, Starship lifted off from Starbase's Pad 2 at 3:13 p.m. CST. About six and a half minutes later the tower's arms caught Booster 23, the first catch of a Version 3 Super Heavy. Ship 43 reached orbit and deployed 24 Starlink V3 satellites. SpaceX planned to bring the ship back for a tower catch on December 22, which would be the first time both stages of an orbital rocket were recovered on one flight; that outcome is not yet confirmed here."
+        "heading": "Flight 16: both stages caught",
+        "body": "A day late after a propellant-loading leak scrubbed the first try, Starship lifted off from Starbase's Pad 2 at 3:13 p.m. CST. About six and a half minutes later the tower's arms caught Booster 23, the first catch of a Version 3 Super Heavy. Ship 43 reached orbit and deployed 24 Starlink V3 satellites. On December 22, after more than 21 hours in orbit, Ship 43 came back to Starbase and was caught by the tower's arms at about 1:46 p.m. CST, roughly 22 hours and 32 minutes after liftoff: the first time an entire orbital rocket has been recovered. SpaceX says both ship and booster are in good shape and will fly again."
       }
     ],
     "firsts": {
@@ -11878,8 +11900,8 @@
     ],
     "checked": {
       "date": "2026-12-22",
-      "source": "Spaceflight Now: Starship Flight 16",
-      "url": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/",
+      "source": "SpacePolicyOnline: Starship demonstrates full reusability on Flight 16 (Dec 22, 2026)",
+      "url": "https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/",
       "changed": true
     }
   },
@@ -12682,6 +12704,16 @@
         "date": "planned January 2027",
         "heading": "Two CubeSats go nearer still",
         "body": "The two shoebox-sized CubeSats are due to be released to take risks the main spacecraft cannot. Juventas goes first, on January 16: it is to circle about 2 km from the asteroids, look inside Dimorphos with a low-frequency radar, and eventually try to land on it. Milani follows about two weeks later, flying some 3.3 km away. Once they are out, from February 2027, Hera itself is to edge progressively closer."
+      },
+      {
+        "date": "planned June 2027",
+        "heading": "Main exploration ends, then more",
+        "body": "The six-month close survey of Didymos and Dimorphos is due to end in June 2027 with a month of technology tests. ESA has extended the mission (announced December 22, 2026): close operations continue until September, including near-global surface maps down to 10 cm or better and hovering tests for the follow-on mission Ramses, which is to meet the asteroid Apophis."
+      },
+      {
+        "date": "planned May 8, 2028",
+        "heading": "A flyby of an unknown asteroid",
+        "body": "After an 11-month cruise into the inner asteroid belt, Hera is to fly past Benguella, a 12-km asteroid about which almost nothing is known: no spectral type, no light curve, no idea of its shape or spin. Orbital mechanics allow only a one-day flyby. Hera then returns to Didymos and Dimorphos at the end of 2028 to see whether they and their boulder swarm have changed."
       }
     ],
     "firsts": {
@@ -12762,8 +12794,8 @@
     },
     "checked": {
       "date": "2026-12-22",
-      "source": "ESA",
-      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
+      "source": "ESA: Extended Hera mission will go on to unknown asteroid (Dec 22, 2026)",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
       "changed": true
     }
   },
@@ -12887,6 +12919,11 @@
         "body": "NASA unveiled Roman's first seven views at the American Geophysical Union meeting in San Francisco: the Carina Nebula complex, the core of the Large Magellanic Cloud, the Orion Nebula, the Milky Way's centre (300 million stars stitched from 28 fields of view), the galaxy Fornax A 65 million light-years away, the galaxy cluster Abell 3128, and a Coronagraph test on the star Beta Carinae."
       },
       {
+        "date": "December 22, 2026",
+        "heading": "Coronagraph passes its bar",
+        "body": "Roman's Coronagraph Instrument blocked a star's light by a factor of more than 10 million, beyond the minimum NASA set for the instrument to count as a success, and ahead of schedule, during commissioning. Over the coming months the team will test it on stars of different kinds; it may be able to image planets similar in size and brightness to Jupiter directly."
+      },
+      {
         "date": "planned January 1, 2027",
         "heading": "Science operations begin",
         "body": "Commissioning continues after the first images; NASA expects full science operations to begin by 1 January 2027."
@@ -12933,10 +12970,10 @@
       }
     ],
     "checked": {
-      "date": "2026-12-19",
-      "source": "NASA",
-      "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
-      "changed": false
+      "date": "2026-12-22",
+      "source": "NASA Roman blog: Coronagraph achieves key goal (Dec 22, 2026)",
+      "url": "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/",
+      "changed": true
     }
   },
   {
@@ -13112,7 +13149,12 @@
       {
         "date": "December 21, 2026",
         "heading": "One cooling loop down",
-        "body": "Around 8:30 a.m. CST, Loop B, one of the station's two external cooling loops, shut down unexpectedly, and attempts to restart its pump on the port-side truss failed. Controllers powered down nonessential equipment in Harmony, Columbus and Kibo, and the crew moved more of the cooling load onto Loop A, which is working normally. NASA says the crew is safe and the station stable; it is weighing options including spacewalks to swap in a spare pump already on board. No date has been set."
+        "body": "Around 8:30 a.m. CST, Loop B, one of the station's two external cooling loops, shut down unexpectedly, and attempts to restart its pump on the port-side truss failed. Controllers powered down nonessential equipment in Harmony, Columbus and Kibo, and the crew moved more of the cooling load onto Loop A, which is working normally. NASA says the crew is safe and the station stable; it is weighing options including spacewalks to swap in a spare pump already on board."
+      },
+      {
+        "date": "planned December 24 and 26, 2026",
+        "heading": "Spacewalks to replace the pump",
+        "body": "NASA scheduled a series of spacewalks to swap the failed pump for a spare already at the station. On December 24 (US spacewalk 102, starting 7 a.m. EST), NASA's Anil Menon and the Canadian Space Agency's Joshua Kutryk are to disconnect the faulty pump's fluid lines and cables, install jumper cables and ready the spare; a follow-on spacewalk is planned for December 26. The crew is safe, and the station is stable on Loop A."
       },
       {
         "date": "planned January 2027",
@@ -13167,8 +13209,8 @@
     ],
     "checked": {
       "date": "2026-12-22",
-      "source": "NASA Space Station blog: thermal system issue (Dec 21, 2026)",
-      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
+      "source": "NASA: coverage of US spacewalks to fix thermal issue (Dec 22, 2026)",
+      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
       "changed": true
     }
   },
@@ -13504,10 +13546,10 @@
       }
     ],
     "checked": {
-      "date": "2026-11-23",
-      "source": "NASA / APL",
-      "url": "https://dragonfly.jhuapl.edu/",
-      "changed": true
+      "date": "2026-12-22",
+      "source": "NASA: Dragonfly gears up to probe Titan (Dec 18, 2026)",
+      "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+      "changed": false
     }
   },
   {

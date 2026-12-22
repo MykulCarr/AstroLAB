@@ -38,7 +38,9 @@ function watchList() {
   };
   for (const m of JSON.parse(readFileSync(new URL("data/missions.json", root), "utf8"))) add(m.name, "Missions", m.name, m.checked?.date);
   const cur = readFileSync(new URL("assets/currents.js", root), "utf8");
-  for (const [, n] of cur.matchAll(/\{\s*name:\s*"([^"]+)"/g)) add(n, "Currents", n);
+  // Each Currents entry is one line; its `checked: { date: … }` sits on that same line.
+  // (Not read before Dec 2026, so every Currents entry showed as never checked.)
+  for (const [, n, d] of cur.matchAll(/\{\s*name:\s*"([^"]+)"(?:[^\n]*?checked:\s*\{\s*date:\s*"([\d-]+)")?/g)) add(n, "Currents", n, d);
   // Deep Sky topics are watched by subject, not name: a discovery ("23 new black
   // holes") often names no mission we list. Words come from each topic's `news`
   // list; a short ending is allowed so "black hole" also catches "black holes".
