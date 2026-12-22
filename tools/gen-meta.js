@@ -35,6 +35,7 @@ const PAGES = [
   ["new.html", "/new", "0.7", "daily"],
   ["skywatch.html", "/skywatch", "0.7", "monthly"],
   ["missions.html", "/missions", "0.8", "weekly"],
+  ["frontier.html", "/frontier", "0.7", "monthly"],
   ["launches.html", "/launches", "0.9", "daily"],
   ["currents.html", "/currents", "0.6", "weekly"],
   ...["roman", "jwst", "rubin", "euclid", "hubble", "chandra", "desi", "simons-observatory", "eht", "ligo", "alma", "ska", "gaia"]

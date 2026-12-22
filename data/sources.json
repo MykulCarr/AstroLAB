@@ -166,6 +166,16 @@
       "reviewed": "2026-12-05"
     },
     {
+      "name": "The Frontier",
+      "href": "/frontier",
+      "source": "NASA, ESA, CNSA/CMSA, ISRO, JAXA, Roscosmos and each company's own site (per card)",
+      "url": "https://www.nasa.gov/humans-in-space/artemis/",
+      "how": "Hand-written from each builder's announcements; where only news reports exist the item is marked Unconfirmed and kept on the open-questions list.",
+      "every": "on each curation pass",
+      "live": "curated",
+      "reviewed": "2026-12-22"
+    },
+    {
       "name": "Messier catalogue",
       "href": "/messier",
       "source": "SEDS Messier Database, Wikipedia (CC BY-SA)",

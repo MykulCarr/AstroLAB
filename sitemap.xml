@@ -2,367 +2,373 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://astrolaboratory.net/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/spaceweather</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/impacts</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/fireballs</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/comets</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/halley</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/swift-tuttle</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/ikeya-seki</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/shoemaker-levy-9</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/hyakutake</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/hale-bopp</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/mcnaught</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/67p</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/oumuamua</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/neowise</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/tsuchinshan-atlas</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/3i-atlas</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/new</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/skywatch</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/missions</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://astrolaboratory.net/frontier</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://astrolaboratory.net/launches</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/currents</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/roman</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/jwst</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/rubin</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/euclid</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/hubble</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/chandra</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/desi</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/simons-observatory</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/eht</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/ligo</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/alma</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/ska</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/gaia</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/deepsky</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/supernovae</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/blackholes</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/fast-radio-bursts</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/gamma-ray-bursts</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/magnetars</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/universe</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/sky</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/planets</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/moon</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/mercury</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/venus</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/mars</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/jupiter</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/saturn</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/uranus</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/neptune</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/library</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/thismonth</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/messier</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/glossary</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/guides</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/help</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/sources</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/privacy</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://astrolaboratory.net/terms</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -1,6 +1,12 @@
 {
   "_how": "Things we searched for and could not confirm. Every weekly curation check lists each \"open\" item and fails until it is resolved: delete the entry once the page is corrected, or set status to \"paused\" (with a note) to stop being asked — e.g. no official word is ever expected. Paused items are listed but do not fail the check.",
   "questions": [
+    { "id": "frontier-2026-landers", "about": "The Frontier (/frontier, Moon companies)", "status": "open", "since": "2026-12-22", "lastChecked": "2026-12-22",
+      "question": "Did Intuitive Machines' IM-3, Astrobotic's Griffin-1 and Firefly's Blue Ghost 2 fly in 2026, and how did each landing go?",
+      "note": "All three were announced for 2026; searches on 22 Dec 2026 found only previews, no outcomes. Page marks IM-3 and Griffin-1 Unconfirmed and Blue Ghost 2 'last announced for late 2026'. Also move them to Missions if they flew." },
+    { "id": "frontier-mengzhou-gateway", "about": "The Frontier (/frontier, China card and US card)", "status": "open", "since": "2026-12-22", "lastChecked": "2026-12-22",
+      "question": "Did the first Long March 10A / Mengzhou orbital flight happen (listed for 31 Dec 2026, others say 2027)? And is NASA's Gateway officially paused or cancelled, with its power module going to SR-1 Freedom?",
+      "note": "22 Dec 2026: launch trackers list 31 Dec 2026, Wikipedia says early 2027; Gateway 'paused' (Mar 2026) per news only, no NASA page found. Both tagged Unconfirmed on the page." },
     { "id": "voyager-2-cosmic-ray", "about": "Voyager 2 (missions page)", "status": "paused", "since": "2026-10-11", "lastChecked": "2026-12-01",
       "question": "Has Voyager 2's cosmic ray subsystem been switched off yet (scheduled for 2026)?",
       "note": "Rechecked 18 Nov 2026: NASA instrument page (updated 17 Apr 2026) still lists CRS on, scheduled off in 2026. The page now states only that schedule, so nothing on it is unconfirmed. Paused 1 Dec 2026: still no switch-off report; NASA may only note it on the instrument page, so un-pause if a curation pass finds it." },

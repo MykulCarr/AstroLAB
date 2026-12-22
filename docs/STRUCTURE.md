@@ -32,6 +32,7 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
     └ Mercury … Neptune (/mercury, /venus, /mars, /jupiter, /saturn, /uranus, /neptune) — no nav link; reached from Planets
     └ The Moon (/moon) — no nav link; reached from Planets and the home Moon tile
   Observatory  (/observatory/) 🔒           Missions      (/missions)
+                                              ├ The Frontier (/frontier) — who plans what, by country and company; linked from Missions and /moon
                                               └ one page per mission: /mission?id=<id> (one template, mission.html) — no nav link; reached from Missions
   Telescope    (/telescope/)   🔒           Currents      (/currents)
                                               └ the 13 big programs: /jwst, /hubble, /roman, /rubin, /euclid, /gaia, /chandra, /desi, /simons-observatory, /eht, /ligo, /alma, /ska — no nav link; reached from Currents
@@ -98,6 +99,7 @@ Page-specific files:
 | What's New | [new.html](new.html) + home strip | [whatsnew.js](assets/whatsnew.js) | [whatsnew.css](assets/whatsnew.css) | `/api/feed`, `/rss` |
 | Skywatch | [skywatch.html](skywatch.html) | [skywatch.js](assets/skywatch.js) | [skywatch.css](assets/skywatch.css) + impacts.css | `data/uap.json`, `/api/skywatch-public`, `/api/event-media` |
 | Impacts | [impacts.html](impacts.html) | [impacts.js](assets/impacts.js), [impacts-fireballs.js](assets/impacts-fireballs.js), [event-filters.js](assets/event-filters.js), [provenance.js](assets/provenance.js) | [impacts.css](assets/impacts.css) | `/api/fireball-archive`, `/api/skyfall-archive` |
+| · The Frontier | [frontier.html](frontier.html) | none (static HTML) | library.css, [frontier.css](assets/frontier.css) | none — hand-written; unconfirmed items tracked in `data/open-questions.json` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) (hub: filters + card grid), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched); cards link to each mission's page |
 | Mission pages (/mission?id=…) | [mission.html](mission.html) (one template for all 162; absolute asset paths) | [mission-page.js](assets/mission-page.js), [mission-story.js](assets/mission-story.js) (`MissionStory.html`/`hydrate`), + mission-recap/replay/launch/probe/journey, provenance | missions.css + deep-page.css + library.css | `data/missions.json`, `/api/launches`, `/api/probes`, `/api/probe-paths` |
 | Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |

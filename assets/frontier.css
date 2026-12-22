@@ -1,0 +1,22 @@
+/* /frontier — who is building what on the Moon and in space. Static page:
+   one card per country or company, a short list of plans in each. */
+.fr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.fr-card { background: var(--panel, #111827); border: 1px solid var(--border, #1f2937); border-radius: 12px; padding: 14px 16px; }
+.fr-card h3 { margin: 0 0 2px; font-size: 17px; }
+.fr-card .fr-who { margin: 0 0 10px; font-size: 12.5px; color: var(--faint); }
+.fr-card ul { margin: 0; padding-left: 18px; }
+.fr-card li { margin: 0 0 7px; line-height: 1.45; }
+.fr-card .fr-src { margin: 10px 0 0; font-size: 12.5px; }
+.fr-card .fr-src a { color: var(--accent-2); }
+/* Status words, so the reader can tell done from planned from unconfirmed at a glance. */
+.fr-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; padding: 1px 6px; border-radius: 6px; margin-right: 4px; vertical-align: 1px; }
+.fr-done { background: #14532d; color: #bbf7d0; }
+.fr-now { background: #1e3a8a; color: #bfdbfe; }
+.fr-plan { background: #3f3f46; color: #e4e4e7; }
+.fr-unc { background: #713f12; color: #fde68a; }
+.fr-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.fr-jump a { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border, #1f2937); color: var(--accent-2); text-decoration: none; }
+/* The side notes on section heads are long; below the heading, not beside it, so phones don't squeeze the h2. */
+.tm-head { flex-wrap: wrap; }
+.tm-head .meta { margin-left: 0; flex-basis: 100%; }
+.fr-card li a { color: var(--accent-2); }
