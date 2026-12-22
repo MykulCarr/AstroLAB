@@ -643,7 +643,9 @@ check first if they stop loading.
   site. See `docs/tools.md` for the secrets this workflow needs.
   Because a green run proves nothing about the engine, the MAINTENANCE.md
   check reads the published `source` instead (`tools/digest-fresh.mjs`: fails
-  unless it is `ai` and under 2 days old).
+  unless it is `ai` and under 2 days old). The engine call is tried twice, 20 s
+  apart: on 2026-12-22 the engine was reachable but its own web search came
+  back empty ("No results found"), a one-off that a second try usually clears.
 
 ## Installable app (PWA)
 

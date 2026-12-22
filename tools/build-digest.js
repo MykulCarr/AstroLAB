@@ -164,9 +164,20 @@ async function askEngine(moon, events) {
   const moon = moonDetails(moonFrac(today));
   const events = await getUpcomingEvents(today);
 
+  // One retry: the engine's own web search sometimes comes back empty
+  // ("web search failed: No results found", 2026-12-22) and succeeds on the
+  // next try. Two attempts still fit well inside the workflow's 10 minutes.
+  const askWithRetry = async () => {
+    try { return await askEngine(moon, events); } catch (e) {
+      console.error(`first engine attempt failed — ${describe(e)}; retrying in 20s`);
+      await new Promise((ok) => setTimeout(ok, 20_000));
+      return askEngine(moon, events);
+    }
+  };
+
   let text, source;
   try {
-    text = await askEngine(moon, events);
+    text = await askWithRetry();
     source = "ai";
     console.log(`engine answered: ${text}`);
   } catch (e) {
