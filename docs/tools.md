@@ -45,7 +45,7 @@ hours and pushes the results into R2. You rarely need to run them by hand.
 SEED_TOKEN=<seed or admin token> node tools/seed-ical.js
 SEED_TOKEN=<...> node tools/seed-launches.js
 node tools/seed-ical.js --dry-run          # build without posting; no token needed
-node tools/seed-comets.mjs [--dry-run]     # MPC comet list → /api/comets-seed (same token; the MPC ignores our zone since Dec 2026)
+node tools/refresh-comets.mjs [--beta]     # MPC comet list → R2 via wrangler, from this PC (the MPC times out data centers since Dec 2026)
 ```
 
 `SEED_TOKEN` is a repository secret on GitHub and a Pages secret on Cloudflare —

@@ -7,9 +7,9 @@
 //
 // Where it comes from, in order:
 //   1. the edge cache (12 h: the file changes once a day);
-//   2. the copy in R2, pushed every 6 h by tools/seed-comets.mjs on a GitHub runner —
-//      since Dec 2026 the MPC never answers a fetch from the astrolaboratory.net zone
-//      (it hangs ~20 s, then Cloudflare 502s), while .pages.dev and runners get through;
+//   2. the copy in R2, written daily from Mike's PC by tools/refresh-comets.mjs — since
+//      Dec 2026 the MPC times out data-center traffic (our zone hung ~20 s then 502'd;
+//      GitHub runners can't connect either), while a home connection gets straight in;
 //   3. the MPC itself, kept for a fresh setup with nothing seeded yet, and so it takes
 //      over again by itself if the MPC ever answers the zone.
 //

@@ -91,16 +91,6 @@ jobs:
           SITE: https://astrolab-bud.pages.dev
         run: node tools/seed-ical.js
 
-      # Same again for the Minor Planet Center: since Dec 2026 it never answers the
-      # astrolaboratory.net zone, so the runner fetches the comet list and pushes it
-      # into R2. `if` so a calendar blip doesn't skip it. See tools/seed-comets.mjs.
-      - name: Push the comet list
-        if: ${{ !cancelled() }}
-        env:
-          SEED_TOKEN: ${{ secrets.SEED_TOKEN }}
-          SITE: https://astrolab-bud.pages.dev
-        run: node tools/seed-comets.mjs
-
       # Keeps our own copy of every CNEOS fireball since 1988 in R2 (history/
       # fireballs.json). Merge-only on the server, so a row once archived is
       # never lost. See tools/seed-fireballs.mjs.

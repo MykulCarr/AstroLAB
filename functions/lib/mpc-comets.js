@@ -7,7 +7,7 @@
 //   { name, tp (ms, UTC≈TT), q (AU), e, w, node, i (deg), H, k }
 //   magnitude = H + 5·log10(Δ) + 2.5·k·log10(r)
 
-// Where /api/comets-seed stores the parsed list and /api/comets reads it.
+// Where tools/refresh-comets.mjs stores the parsed list and /api/comets reads it.
 export const COMETS_KEY = "cache/comets.json";
 
 export function parseCometEls(text, now = Date.now(), years = 4) {

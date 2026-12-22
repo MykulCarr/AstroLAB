@@ -52,10 +52,10 @@ async function siteUp() {
   try {
     const r = await fetch(`${SITE}/api/comets`, { headers: UA, signal: AbortSignal.timeout(30000) });
     const d = r.ok ? await r.json() : {};
-    // Served from the copy tools/seed-comets.mjs refreshes every 6 h, so an old copy means the seeder stopped.
+    // Served from the R2 copy tools/refresh-comets.mjs writes daily from Mike's PC (via the dashboard); a week old means it stopped.
     const age = (Date.now() - Date.parse(d.fetched)) / DAY;
     if (!d.count) out.push({ id: "api-comets", msg: `/api/comets returned ${r.ok ? "no comets" : r.status}` });
-    else if (!(age < 3)) out.push({ id: "api-comets", msg: `/api/comets copy is ${age.toFixed(1)} days old — is the "Push the comet list" seed step failing?` });
+    else if (!(age < 7)) out.push({ id: "api-comets", msg: `/api/comets copy is ${age.toFixed(1)} days old: run node tools/refresh-comets.mjs on OEMMEO (the dashboard's daily check should have)` });
   } catch (e) { out.push({ id: "api-comets", msg: `/api/comets failed (${e.message})` }); }
   return out;
 }
