@@ -77,7 +77,7 @@ Waxing Gibbous, 78% illuminated…") built from the same feed, and *that* gets
 published instead. The job only fails if the final POST to `/api/digest-seed`
 fails — an unreachable engine is a normal day, not an error.
 
-Config: `AI_ENGINE_URL` (default `http://100.95.244.105:8800`), `SITE` (the
+Config: `AI_ENGINE_URL` (no default — the tailnet address of the AI engine, kept in the `AI_ENGINE_URL` repo secret so it stays out of the public repo; unset means the plain fallback blurb), `SITE` (the
 workflow uses the `.pages.dev` host, like the seeders above, to sidestep
 Cloudflare's bot challenge on the custom domain from a datacenter IP).
 

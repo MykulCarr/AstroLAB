@@ -64,7 +64,7 @@ jobs:
           # datacenter IP hitting the custom domain meets Cloudflare's managed
           # bot challenge before it ever reaches the Function.
           SITE: https://astrolab-bud.pages.dev
-          AI_ENGINE_URL: http://100.95.244.105:8800
+          AI_ENGINE_URL: ${{ secrets.AI_ENGINE_URL }}
         run: |
           if [ -z "$SEED_TOKEN" ]; then
             echo "SEED_TOKEN repository secret is not set — see docs/tools.md"

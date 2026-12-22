@@ -164,6 +164,7 @@ AstroLAB/
 │   ├─ TEST-PLAN.md           # real-hardware test checklist (mount + phone capture)
 │   ├─ NOTES.md               # dated session notes (moved here — kept off the public site)
 │   ├─ private-features.md    # help.html copy for the owner-only pages, kept for restore
+│   ├─ screenshots/           # README images for the GitHub page (docs/ is 404'd, so never served)
 │   └─ tools.md               # local dev/ops scripts
 │
 ├─ assets/                    # all page CSS + JS
@@ -310,7 +311,7 @@ AstroLAB/
 ```
 
 Root config also includes `.gitattributes` (forces LF on `tools/hooks/*` so the
-hook runs under Git for Windows), `README.md` (what it is + how to run), `CLAUDE.md` (working rules), `STATUS.md`
+hook runs under Git for Windows), `README.md` (the public GitHub front page: what it is, screenshots, how to run), `LICENSE` (MIT, code only), `CLAUDE.md` (working rules), `STATUS.md`
 (this project's own health/next line, collected by the Projects Dashboard sync) and
 `MAINTENANCE.md` (recurring checks and dependencies, shown on the dashboard's Maintenance tab) and
 `COMMANDS.md` (the commands the dashboard's >_ button lists). The dashboard's sync also drops

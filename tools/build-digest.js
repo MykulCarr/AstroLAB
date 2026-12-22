@@ -27,7 +27,9 @@
 
 const SITE = (process.env.SITE || "https://astrolaboratory.net").replace(/\/+$/, "");
 const TOKEN = process.env.SEED_TOKEN || process.env.ADMIN_TOKEN || "";
-const ENGINE = (process.env.AI_ENGINE_URL || "http://100.95.244.105:8800").replace(/\/+$/, "");
+// No default: the engine sits on a private tailnet, so its address comes from
+// the environment (a GitHub secret in CI) and stays out of this public repo.
+const ENGINE = (process.env.AI_ENGINE_URL || "").replace(/\/+$/, "");
 const DRY = process.argv.includes("--dry-run");
 
 if (!TOKEN && !DRY) {
@@ -168,6 +170,7 @@ async function askEngine(moon, events) {
   // ("web search failed: No results found", 2026-12-22) and succeeds on the
   // next try. Two attempts still fit well inside the workflow's 10 minutes.
   const askWithRetry = async () => {
+    if (!ENGINE) throw new Error("AI_ENGINE_URL is not set");
     try { return await askEngine(moon, events); } catch (e) {
       console.error(`first engine attempt failed — ${describe(e)}; retrying in 20s`);
       await new Promise((ok) => setTimeout(ok, 20_000));
