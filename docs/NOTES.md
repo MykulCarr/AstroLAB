@@ -654,3 +654,9 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Analytics moved to analytics.thegnus.net (#elgkv): astro-shell.js loader, CSP (old host kept until Apr 9, 2027 — to-do added), privacy.html, CLAUDE.md, ENGINEERING-SUMMARY; astro-shell cache-bust -> 2026-12-19.
 - #rojlw (digest check): the 12-17 run fell back because the ai-engine's own web search (DuckDuckGo) timed out; 12-18 and 12-19 were source ai again. Nothing to fix here; ticked.
 - 2026-12-22 (unattended, #w1rvz): digest check failed on the 02:59 UTC run — the ai-engine's own web search returned "No results found", so the fallback was published. The one-retry fix (ec9b2dd, pushed) landed after that run; the 06:12 run with it got `source: ai`, and `node tools/digest-fresh.mjs 2` passes again. No further change. If it fails again despite the retry, the cause is on the ai-engine side (its web search) — send a `to ai-engine` request rather than patching here.
+
+## 2026-12-22 — repo made public
+- Mike asked for the GitHub repo to go public and look good. History scanned first: the only secrets ever committed were the Finnhub/Twelve Data keys from the HAPPENING NOW baseline (537ed29, removed 3fe0feb), both confirmed dead (401) on 2026-12-22, so history was left as-is. The tailnet engine IP moved to the `AI_ENGINE_URL` repo secret (digest run 51189343973 confirmed the engine still answers).
+- New README (screenshots in docs/screenshots/), MIT LICENSE, description/website/11 topics, secret scanning + push protection on. All workflows are schedule/workflow_dispatch only, so fork PRs can't reach secrets — keep it that way (never add `pull_request_target`).
+- Gotcha for a public repo: GitHub disables scheduled workflows after 60 days with no commits. Not a risk while curation runs weekly.
+- Production is still on the 2026-12-21 deploy; today's commits (Frontier page, curation passes) are on beta only, waiting on Mike's `npm run deploy`.
