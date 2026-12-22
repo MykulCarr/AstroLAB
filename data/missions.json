@@ -12681,7 +12681,7 @@
       {
         "date": "planned January 2027",
         "heading": "Two CubeSats go nearer still",
-        "body": "The two shoebox-sized CubeSats, Milani and Juventas, are due to be released to take risks the main spacecraft cannot, flying nearer still and possibly landing; Juventas carries a radar to look inside Dimorphos. From February 2027 Hera itself is to lean on its autonomous navigation to edge closer."
+        "body": "The two shoebox-sized CubeSats are due to be released to take risks the main spacecraft cannot. Juventas goes first, on January 16: it is to circle about 2 km from the asteroids, look inside Dimorphos with a low-frequency radar, and eventually try to land on it. Milani follows about two weeks later, flying some 3.3 km away. Once they are out, from February 2027, Hera itself is to edge progressively closer."
       }
     ],
     "firsts": {
@@ -12696,7 +12696,8 @@
       "heading": "Challenges",
       "items": [
         "Flying around two small, low-gravity bodies demands a different style of navigation; Hera uses straight-line arcs and frequent small burns instead of a circular orbit.",
-        "Its mission manager has described getting here through an initial failure to secure funding, a pandemic, and a hurricane approaching the launch site."
+        "Its mission manager has described getting here through an initial failure to secure funding, a pandemic, and a hurricane approaching the launch site.",
+        "Hundreds of boulders, from football- to washing-machine-sized, swarm around the two asteroids; whether DART knocked them loose is not yet known. They drift at only a few centimeters per second, so a hit on Hera would be a hard but probably recoverable shove, but many are bigger than the CubeSats, which cannot see and dodge them. ESA is keeping to its planned flight path (December 21, 2026)."
       ]
     },
     "stats": [
@@ -12755,15 +12756,15 @@
         }
       ],
       "next": {
-        "when": "planned January 2027",
-        "label": "Milani and Juventas CubeSats released"
+        "when": "16 January 2027",
+        "label": "Juventas CubeSat released (Milani about two weeks later)"
       }
     },
     "checked": {
-      "date": "2026-12-19",
+      "date": "2026-12-22",
       "source": "ESA",
-      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion",
-      "changed": false
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
+      "changed": true
     }
   },
   {
