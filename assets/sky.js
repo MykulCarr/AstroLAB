@@ -102,7 +102,7 @@
     } catch { return null; }
   }
 
-  const fmtChartTime = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: userTz, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
+  const fmtChartTime = (d) => new Intl.DateTimeFormat("en-US", { timeZone: userTz, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(d);
 
   async function updateSkyPills() {
     if (!$("#time")?.value) return;
@@ -137,7 +137,7 @@
     const c = await cloudsAt(date);
     $("#cloudPill").textContent = c === null ? "☁️ Clouds: —"
       : c === undefined ? "☁️ Clouds: no forecast that far"
-      : `☁️ Clouds ${Math.round(c)}% at ${new Intl.DateTimeFormat("en-GB", { timeZone: userTz, hour: "2-digit", minute: "2-digit" }).format(date)}`;
+      : `☁️ Clouds ${Math.round(c)}% at ${new Intl.DateTimeFormat("en-US", { timeZone: userTz, hour: "numeric", minute: "2-digit" }).format(date)}`;
   }
 
   // Set the chart to a moment (used by the Tonight list).

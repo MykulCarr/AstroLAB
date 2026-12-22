@@ -25,7 +25,7 @@
     const chips = FILTERS.map(([k, label]) => `<button type="button" class="wn-chip ${k === pick ? "active" : ""}" data-k="${k}">${label}</button>`).join("");
     let last = "", rows = "";
     for (const i of shown) {
-      const day = new Date(i.added).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+      const day = new Date(i.added).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
       if (limit === Infinity && day !== last) { rows += `<h3 class="wn-day">${esc(day)}</h3>`; last = day; }
       const when = i.kind === "launch" ? ago(Date.parse(i.when), n) : ago(Date.parse(i.added), n);
       rows += `<a class="wn-item sig${i.sig}" href="${esc(i.href || "/")}"><span class="wn-ico" aria-hidden="true">${ICON[i.kind] || "•"}</span>

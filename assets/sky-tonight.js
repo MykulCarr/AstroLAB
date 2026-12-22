@@ -34,8 +34,8 @@
   const SKIP = /aphelion|perihelion|apogee|perigee|solar conjunction|greatest elongation|dichotomy|at node|equinox|solstice|asteroid|passes (perigee|perihelion)/i;
 
   const nameOf = (t) => t.label.replace(/^[^\p{L}\p{N}]+\s*/u, "").trim();
-  const clock = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: o.tz(), hour: "2-digit", minute: "2-digit" }).format(d);
-  const dayClock = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: o.tz(), weekday: "short", hour: "2-digit", minute: "2-digit" }).format(d);
+  const clock = (d) => new Intl.DateTimeFormat("en-US", { timeZone: o.tz(), hour: "numeric", minute: "2-digit" }).format(d);
+  const dayClock = (d) => new Intl.DateTimeFormat("en-US", { timeZone: o.tz(), weekday: "short", hour: "numeric", minute: "2-digit" }).format(d);
 
   function posOf(t, when) {
     if (t.planetId) {

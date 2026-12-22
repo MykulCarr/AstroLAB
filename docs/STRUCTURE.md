@@ -427,6 +427,7 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   `[tabindex]` there silently linked nothing anywhere. New terms go in `data/glossary.json`; how a term is
   written in running text, or that it must never auto-link (everyday words like "seeing"),
   goes in `ALIASES` in `glossary-link.js`.
+- **Dates and times shown are US style, always with an explicit `"en-US"`** (Dec 22, 2026 · 7:24 PM): never `undefined` (follows the visitor's device, so a European browser got day-first dates) or `"en-GB"` (was the Sky chart's 24-hour clock until 2026-12-22). Use `hour: "numeric"`, not `"2-digit"` (no 07:24 PM). Stored dates and the countdown timers stay as they are.
 - **`astro.css` is versioned** (`?v=` on every page) like `sky.css`: bump it on every
   edit, or returning visitors run new pages against a stale stylesheet for up to 4 h.
 - **About sections** are one format site-wide: `<section class="page-note"><h2>About …</h2><p>…</p>…</section>`

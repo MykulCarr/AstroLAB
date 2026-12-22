@@ -31,7 +31,7 @@
   const esc = (str) => String(str == null ? "" : str).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = (t) => 0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, t))) / 2;
-  const fmtDay = (ms) => new Date(ms).toLocaleDateString(undefined, { dateStyle: "medium", timeZone: "UTC" });
+  const fmtDay = (ms) => new Date(ms).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
   const applies = (m) => !!m.journey;
 

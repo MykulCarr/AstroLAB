@@ -12,7 +12,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const H = 36e5;
   const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const day = (iso) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+  const day = (iso) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
 
   function ago(ms) {
     if (ms < H) return `${Math.max(1, Math.round(ms / 6e4))} min ago`;

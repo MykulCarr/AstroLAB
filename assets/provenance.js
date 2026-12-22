@@ -11,7 +11,7 @@
   const UPDATED_DAYS = 30;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const ms = (iso) => Date.parse(`${iso}T00:00:00Z`);
-  const fmt = (iso, opts) => new Date(ms(iso)).toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
+  const fmt = (iso, opts) => new Date(ms(iso)).toLocaleDateString("en-US", { timeZone: "UTC", ...opts });
 
   function line(c, cls) {
     if (!c || !c.date) return "";

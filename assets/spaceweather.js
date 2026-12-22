@@ -106,7 +106,7 @@
       const now = data["0"] || {};
       window.SwExplain?.scales(now);   // the "What it means tonight" banner
       const days = ["1", "2", "3"].map((d) => data[d]).filter(Boolean);
-      const dayLabels = days.map((d) => d.DateStamp ? utc(d.DateStamp).toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" }) : "—");
+      const dayLabels = days.map((d) => d.DateStamp ? utc(d.DateStamp).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }) : "—");
       host.innerHTML = ["R", "S", "G"].map((k) => scaleCard(k, now, days, dayLabels)).join("");
     } catch (e) {
       host.innerHTML = `<div class="sw-err">Current-conditions feed is unavailable right now.</div>`;
@@ -133,7 +133,7 @@
   let imageryReady = false;
 
   const hvUrl = (w, date) => `${HV}?date=${date.toISOString().slice(0, 19)}Z&imageScale=${TL_SCALE}&layers=${encodeURIComponent(w.hv)}&x0=0&y0=0&width=512&height=512&display=true`;
-  const frameLabel = (d) => d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+  const frameLabel = (d) => d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" }) + " UTC";
   const setTLTime = (t) => { const el = $("#swSunTime"); if (el) el.textContent = t; };
   const setPlayBtn = (on) => { const b = $("#swSunPlay"); if (b) { b.textContent = on ? "⏸ Pause" : "▶ Play"; b.classList.toggle("playing", on); } };
 
@@ -161,7 +161,7 @@
     const pick = [0, Math.floor(tlSeq.length / 2), tlSeq.length - 1];
     host.innerHTML = pick.map((i) => {
       const f = tlSeq[i];
-      return `<button type="button" class="sw-still" data-i="${i}" title="${esc(frameLabel(f.date))}"><img src="${esc(f.url)}" alt="" loading="lazy"><span>${esc(f.date.toLocaleTimeString(undefined, { hour: "2-digit", timeZone: "UTC" }))}Z</span></button>`;
+      return `<button type="button" class="sw-still" data-i="${i}" title="${esc(frameLabel(f.date))}"><img src="${esc(f.url)}" alt="" loading="lazy"><span>${esc(f.date.toLocaleTimeString("en-US", { hour: "numeric", timeZone: "UTC" }))}Z</span></button>`;
     }).join("");
     host.querySelectorAll(".sw-still").forEach((b) => b.addEventListener("click", () => { stopTL(); tlIdx = +b.dataset.i; showFrame(tlIdx); }));
   }
@@ -585,7 +585,7 @@
   function neoDate(cd) {
     const d = new Date(cd + " UTC");
     return Number.isFinite(d.getTime())
-      ? d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"
+      ? d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" }) + " UTC"
       : esc(cd);
   }
 
@@ -717,7 +717,7 @@
           <span class="badge badge-${i.kind}">${esc(i.kind)}</span>
           <div class="a-body">
             <div class="a-title">${esc(i.title)}</div>
-            <div class="a-time">${esc(i.when.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))} · ${esc(relTime(i.when))}</div>
+            <div class="a-time">${esc(i.when.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} · ${esc(relTime(i.when))}</div>
           </div>`;
         if (!i.detail) return `<div class="sw-alert">${head}</div>`;
         return `<details class="sw-alert has-why">
@@ -734,7 +734,7 @@
   }
 
   /* ───────────────── Solar cycle & trends (SWPC cycle indices) ───────────────── */
-  const monLabel = (tag) => { const p = String(tag).split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" }); };
+  const monLabel = (tag) => { const p = String(tag).split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString("en-US", { month: "short", year: "numeric" }); };
 
   async function loadSolarCycle() {
     const host = $("#swCycle");
@@ -809,7 +809,7 @@
 
   /* ───────────────────────── orchestration ───────────────────────── */
   function stamp() {
-    $("#swUpdated").innerHTML = `<span class="dot"></span>Updated ${esc(new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }))} · auto-refreshes every 5 min`;
+    $("#swUpdated").innerHTML = `<span class="dot"></span>Updated ${esc(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }))} · auto-refreshes every 5 min`;
   }
 
   /* Both timers no-op while the tab is in the background. A background

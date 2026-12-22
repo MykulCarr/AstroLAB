@@ -25,11 +25,11 @@
 
   const fmtDate = (iso) => {
     const d = new Date(iso + "T00:00:00");
-    return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    return isNaN(d) ? iso : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   };
   const fmtShort = (iso) => {
     const d = new Date(iso + "T00:00:00");
-    return isNaN(d) ? iso : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    return isNaN(d) ? iso : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   };
 
   /* ============================================================

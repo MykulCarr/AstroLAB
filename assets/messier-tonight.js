@@ -11,7 +11,7 @@
   "use strict";
   const loc = (() => { try { return JSON.parse(localStorage.getItem("astrolab_loc") || "null"); } catch { return null; } })();
   const tz = (loc && loc.timezone) || Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const clock = (d) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz });
+  const clock = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
 
   function darkWindow() {
     const now = new Date();

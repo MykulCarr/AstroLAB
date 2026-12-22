@@ -14,8 +14,8 @@
 
   const loc = (() => { try { return JSON.parse(localStorage.getItem("astrolab_loc") || "null"); } catch { return null; } })();
   const tz = (loc && loc.timezone) || Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const clock = (d) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz });
-  const dayFmt = (d) => d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: tz });
+  const clock = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
+  const dayFmt = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: tz });
   const slug = (name) => name.toLowerCase();
 
   /* ---------- tonight ---------- */

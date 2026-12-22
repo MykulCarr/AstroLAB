@@ -102,7 +102,7 @@
     return out;
   }
 
-  const clock = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: opts.tz(), hour: "2-digit", minute: "2-digit", weekday: "short" }).format(d);
+  const clock = (d) => new Intl.DateTimeFormat("en-US", { timeZone: opts.tz(), hour: "numeric", minute: "2-digit", weekday: "short" }).format(d);
 
   function where(t) {
     const date = opts.chartDate(), [lat, lon] = opts.place();

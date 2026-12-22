@@ -50,7 +50,7 @@
 
   const loc = (() => { try { return JSON.parse(localStorage.getItem("astrolab_loc") || "null"); } catch { return null; } })();
   const tz = (loc && loc.timezone) || Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const clock = (d) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz });
+  const clock = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
   const ago = (t) => {
     const h = (Date.now() - t) / 36e5;
     return h < 1 ? "under an hour ago" : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`;
@@ -180,7 +180,7 @@
       const m = String(best.cd).match(/(\d{4})-(\w{3})-(\d{2}) (\d{2}):(\d{2})/);
       const mon = m ? "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[2]) / 3 : -1;
       const day = mon >= 0
-        ? new Date(Date.UTC(+m[1], mon, +m[3], +m[4], +m[5])).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: tz })
+        ? new Date(Date.UTC(+m[1], mon, +m[3], +m[4], +m[5])).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: tz })
         : best.cd;
       set("neo", `${esc(best.des)} · ${ld < 10 ? ld.toFixed(1) : Math.round(ld)} LD`,
         `closest ${esc(day)} · 1 LD = Moon's distance`, ld < 1 ? "hot" : "");
@@ -221,7 +221,7 @@
       const next = d.comets.filter((c) => c.tp > now.getTime()).sort((a, b) => a.tp - b.tp)
         .map((c) => ({ c, p: CometOrbit.peak(c) })).find((x) => x.p.peak <= 12);
       if (!next) return set("comet", "None visible right now", "and none due to brighten in the coming year");
-      const when = new Date(next.p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      const when = new Date(next.p.at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
       set("comet", `Next: ${esc(next.c.name)}`, `predicted to peak ~${next.p.peak.toFixed(1)} (${reach(next.p.peak)}) around ${esc(when)}`);
     } catch { fail("comet"); }
   }

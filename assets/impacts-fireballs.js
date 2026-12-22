@@ -14,7 +14,7 @@
   const EF = window.EventFilters, PAGE = 12, NEAR_MI = 500;
   let all = [], shown = PAGE, inWhen = () => true, inWhere = () => true;
 
-  const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  const fmtDate = (t) => new Date(t).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
   const row = (k, v) => `<div class="imp-fb-row"><span class="k">${k}</span><span class="v">${v ? esc(v) : "—"}</span></div>`;
   const kt = (e) => (e == null ? null : `${e >= 1 ? e.toFixed(e < 10 ? 1 : 0) : e.toFixed(2)} kt`);
   const mph = (kms) => (kms == null ? null : `${Math.round(kms * 2236.936).toLocaleString()} mph`);

@@ -12,7 +12,7 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fmtDateTime = (d) => d.toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  const fmtDateTime = (d) => d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
   // Upcoming: a ticking T−[Nd ]HH:MM:SS. Past: a coarse "3d 4h ago".
   function relative(target) {
     const ms = target - Date.now();

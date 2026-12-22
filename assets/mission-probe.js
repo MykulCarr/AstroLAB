@@ -63,7 +63,7 @@
         ${tile("From the Sun", au(p.r), `${bigDistance(p.r * KM_PER_AU)} km`)}
         ${tile("Signal time", signalTime(p.delta), "one way, at the speed of light")}
         ${tile("Range rate", `${away ? "+" : "−"}${n(Math.abs(p.deldot), 1)} km/s`, away ? "moving away from Earth" : "closing on Earth")}
-        ${tile("Mission day", `Day ${n(day)}`, `launched ${new Date(launched).toLocaleDateString(undefined, { dateStyle: "medium", timeZone: "UTC" })}`)}
+        ${tile("Mission day", `Day ${n(day)}`, `launched ${new Date(launched).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}`)}
       </div>
       ${p.via ? `<p class="live-source">On the surface of ${esc(p.via)} — these are ${esc(p.via)}'s own figures, which is where the rover is.</p>` : ""}
       <p class="live-source">Computed by NASA/JPL Horizons, ${esc(ago(p.at))}. Distances change slowly; refreshed every 6 hours.</p>`;

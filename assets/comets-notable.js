@@ -13,7 +13,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fmt = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const fmt = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   const DAY = 864e5, YEAR = 365.25 * DAY;
   const TAG = { return: "🔁 Returns", shower: "🌠 Meteor shower parent", visited: "🛰️ Visited", earth: "🌍 Close to Earth", interstellar: "🌌 Interstellar" };
 

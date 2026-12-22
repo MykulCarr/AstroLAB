@@ -36,7 +36,7 @@
     });
   }
 
-  const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  const fmtDate = (t) => new Date(t).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
   const fmtKt = (kt) => (kt == null ? "—" : `${kt >= 1 ? kt.toFixed(kt < 10 ? 1 : 0) : kt.toFixed(2)} kt`);
   const fmtKg = (kg) => (kg >= 1 ? kg.toFixed(1) + " kg" : Math.round(kg * 1000) + " g");
   const near = (e) => {

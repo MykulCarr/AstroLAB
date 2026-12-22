@@ -15,7 +15,7 @@
   const tz = (loc && loc.timezone) || Intl.DateTimeFormat().resolvedOptions().timeZone;
   const NIGHTS = 30, STEP = 10 * 6e4;
   const hours = (min) => (min >= 60 ? `${(min / 60).toFixed(1).replace(/\.0$/, "")}h` : min > 0 ? `${min}m` : "0");
-  const clock = (t) => new Date(t).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz });
+  const clock = (t) => new Date(t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
 
   /* One night = local noon to the next noon, so a whole night sits in one cell. */
   function night(noon) {
@@ -66,13 +66,13 @@
         const pct = r.n && r.n.dark ? Math.round((r.n.clear / r.n.dark) * 100) : 0;
         const at = r.n && r.n.firstClear ? r.n.firstClear : r.noon + 10 * 36e5;   // else 10 pm
         const tip = [
-          r.d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }),
+          r.d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }),
           r.n ? `${hours(r.n.clear)} truly dark of ${hours(r.n.dark)} dark${r.n.firstClear ? ` · from ${clock(r.n.firstClear)}` : ""}` : "",
           `Moon ${Math.round(r.moon.illum * 100)}%`,
           ...r.evs.map((e) => e.title),
         ].filter(Boolean).join("\n");
         return `<a class="tn-night${isBest(r) ? " best" : ""}${i === 0 ? " tonight" : ""}" href="/sky?t=${encodeURIComponent(new Date(at).toISOString())}" title="${esc(tip)}" data-night="${i}">
-          <span class="tn-date"><b>${r.d.getDate()}</b>${i === 0 ? "Tonight" : esc(r.d.toLocaleDateString(undefined, { weekday: "short" }))}</span>
+          <span class="tn-date"><b>${r.d.getDate()}</b>${i === 0 ? "Tonight" : esc(r.d.toLocaleDateString("en-US", { weekday: "short" }))}</span>
           ${r.n ? `<span class="tn-bar"><i style="width:${pct}%"></i></span><span class="tn-hrs">${hours(r.n.clear)}</span>` : ""}
           <span class="tn-moon">${r.moon.emoji}<small>${Math.round(r.moon.illum * 100)}%</small></span>
           <span class="tn-ev">${r.evs.slice(0, 2).map((e) => `<span aria-label="${esc(e.title)}">${icon(e.title)}</span>`).join("")}</span>
@@ -89,7 +89,7 @@
     const moonPct = Math.round(r.moon.illum * 100);
     AstroModal.open({
       icon: nightBest(r) ? "🌟" : "🌌",
-      title: `${i === 0 ? "Tonight · " : ""}${r.d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}`,
+      title: `${i === 0 ? "Tonight · " : ""}${r.d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}`,
       sub: nightBest(r) ? "One of the best nights this month" : loc ? (loc.label || "your place") : "Moon only — set your place on The Sky",
       facts: [
         ["Fully dark", r.n && r.n.darkFrom ? `${clock(r.n.darkFrom)} – ${clock(r.n.darkTo)} (${hours(r.n.dark)})` : r.n ? "never — twilight all night" : ""],

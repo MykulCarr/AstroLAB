@@ -9,8 +9,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => (
     { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
-  const fmtDate = (d) => d.toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" });
-  const fmtDateTime = (d) => d.toLocaleString(undefined, { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+  const fmtDate = (d) => d.toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+  const fmtDateTime = (d) => d.toLocaleString("en-US", { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
 
   /* ---------- News (Spaceflight News API) ---------- */
   async function loadNews() {
@@ -265,7 +265,7 @@
         <div class="num">${day}</div>${labels ? `<div class="cal-evts">${labels}</div>` : ""}</div>`;
     }
     $("#calendar").innerHTML = `<div class="cal-grid">${dow}${cells}</div>`;
-    const monthLabel = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    const monthLabel = first.toLocaleDateString("en-US", { month: "long", year: "numeric" });
     $("#calMeta").textContent = monthCount ? `${monthLabel} · ${monthCount} event${monthCount > 1 ? "s" : ""}` : monthLabel;
   }
 
@@ -296,7 +296,7 @@
   function openDay(day) {
     const { date, evs } = calDays[day];
     AstroModal.open({
-      icon: "📅", title: date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }),
+      icon: "📅", title: date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }),
       sub: `${evs.length} event${evs.length > 1 ? "s" : ""}`,
       body: `<ul class="am-list">${evs.map((e) => `<li>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)} ↗</a>` : esc(e.title)}</li>`).join("")}</ul>`,
       actions: [{ label: "🌌 That night on the Sky chart", href: skyThatNight(date), primary: true }],

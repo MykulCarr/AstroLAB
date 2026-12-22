@@ -14,7 +14,7 @@
 
   // Escapes quotes too, because some of this text lands inside attributes.
   const esc = (str) => String(str == null ? "" : str).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const fmtDate = (iso) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  const fmtDate = (iso) => new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
   // "Starship | Flight 15" → "Flight 15"; the vehicle is already the card's subject.
   const missionPart = (name) => String(name).split(" | ").slice(1).join(" | ") || name;
   // LL2 marks a date as firm only with GO; TBD/TBC dates are the provider's best guess.
@@ -22,7 +22,7 @@
 
   // An unconfirmed NET is often a month- or year-end placeholder, so it gets a
   // UTC date and a day count rather than a minute-precise clock it doesn't have.
-  const fmtDay = (iso) => new Date(iso).toLocaleDateString(undefined, { dateStyle: "medium", timeZone: "UTC" });
+  const fmtDay = (iso) => new Date(iso).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
   function countdown(netMs, firm) {
     const s = Math.round((netMs - Date.now()) / 1000);
     if (s <= 0) return firm ? "Launch time passed — awaiting result" : "Date passed — awaiting a new one";
@@ -79,12 +79,12 @@
         ${n.watch ? `<a class="btn small" href="${esc(n.watch)}" target="_blank" rel="noopener">Watch</a>` : ""}
       </div>` : `<p class="live-empty">Nothing on the published manifest yet.</p>`;
 
-    const more = next.slice(1, 4).map((l) => `<li><span>${esc(missionPart(l.name))}</span><span>${esc(FIRM.has(l.status) ? new Date(l.net).toLocaleDateString(undefined, { dateStyle: "medium" }) : `NET ${fmtDay(l.net)}`)}</span></li>`).join("");
+    const more = next.slice(1, 4).map((l) => `<li><span>${esc(missionPart(l.name))}</span><span>${esc(FIRM.has(l.status) ? new Date(l.net).toLocaleDateString("en-US", { dateStyle: "medium" }) : `NET ${fmtDay(l.net)}`)}</span></li>`).join("");
     const extra = next.length > 4 ? `<li class="live-more-n">+ ${next.length - 4} more scheduled</li>` : "";
     const lastBlock = last ? `
       <div class="live-last">
         <span class="live-kicker">Last launch</span>
-        <span>${esc(missionPart(last.name))} · ${esc(new Date(last.net).toLocaleDateString(undefined, { dateStyle: "medium" }))}</span>
+        <span>${esc(missionPart(last.name))} · ${esc(new Date(last.net).toLocaleDateString("en-US", { dateStyle: "medium" }))}</span>
         <span class="badge ${last.status === "SUCCESS" ? "complete" : "lost"}">${esc(last.statusName || last.status)}</span>
       </div>` : "";
 

@@ -12,8 +12,8 @@
 
   const loc = (() => { try { return JSON.parse(localStorage.getItem("astrolab_loc") || "null"); } catch { return null; } })();
   const tz = (loc && loc.timezone) || Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const clock = (d) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz });
-  const day = (d) => d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: tz });
+  const clock = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
+  const day = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: tz });
   const now = new Date();
   const { sun, moon, elong } = SunMoon.at(now);
 
@@ -88,7 +88,7 @@
     try {
       const r = await fetch(`${SNAPI}?title_contains=Moon&limit=6&ordering=-published_at`, { headers: { Accept: "application/json" } });
       const items = r.ok ? (await r.json()).results || [] : [];
-      const date = (s) => new Date(s).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+      const date = (s) => new Date(s).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
       el.innerHTML = items.length
         ? `<ul class="pl-news-list">${items.map((a) => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><small>${esc(a.news_site)} · ${esc(date(a.published_at))}</small></li>`).join("")}</ul>
           <p class="pl-quiet">Headlines naming the Moon, newest first, from the Spaceflight News API — not checked by AstroLAB.</p>`

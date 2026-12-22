@@ -13,16 +13,16 @@
   const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const horizon = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
 
-  const fmtFull = (d) => d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  const fmtFull = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   const dnum = (d) => d.getDate();
-  const dmon = (d) => d.toLocaleDateString(undefined, { month: "short" });
+  const dmon = (d) => d.toLocaleDateString("en-US", { month: "short" });
   const PLANETS = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
 
   /* ---------- moon (real positions: sun-moon.js) ---------- */
   function renderMoon() {
     const p = SunMoon.at(today), ph = SkyAstro.moonPhase(p.sun, p.moon);
     const up = SunMoon.phases(today, 40).slice(0, 4);
-    const when = (d) => d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const when = (d) => d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     $("#tmMoon").innerHTML = `
       <div class="tm-moon-emoji">${ph.emoji}</div>
       <div class="tm-moon-main">
@@ -149,7 +149,7 @@
     const items = feed
       .filter((e) => re.test(e.title) && e.date.getMonth() === today.getMonth() && e.date.getFullYear() === today.getFullYear() && e.date >= todayMid)
       .sort((a, b) => a.date - b.date).slice(0, 16);
-    $("#tmEventsMeta").textContent = today.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    $("#tmEventsMeta").textContent = today.toLocaleDateString("en-US", { month: "long", year: "numeric" });
     popItems.e = items;
     $("#tmEvents").innerHTML = items.length
       ? items.map((e, i) => itemHTML(e, `e:${i}`)).join("")

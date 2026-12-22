@@ -14,12 +14,12 @@
   const STATUS = window.LaunchesPage.STATUS;   // plain-words status, shared with the pop-up
   const tone = (st) => (st === "GO" || st === "IN FLIGHT" ? "go" : st === "HOLD" ? "bad" : "tbd");
   const split = (name) => { const [rocket, mission] = String(name).split(" | "); return { rocket, mission: mission || rocket }; };
-  const timeOf = (t) => new Date(t).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const timeOf = (t) => new Date(t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
   function renderHero(l) {
     const { rocket, mission } = split(l.name);
     const where = [l.site, l.place].filter(Boolean).join(" · ");
-    const when = new Date(l.t).toLocaleString(undefined, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const when = new Date(l.t).toLocaleString("en-US", { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     hero.innerHTML = `
       <div class="lh-card">
         ${l.img ? `<img class="lh-img" src="${esc(l.img)}" alt="" />` : `<div class="lh-img lh-noimg" aria-hidden="true">🚀</div>`}
@@ -55,7 +55,7 @@
       return { i, d0, items: rows.filter((l) => l.t >= Math.max(d0, Date.now() - 36e5) && l.t < d1) };
     });
     // Built by hand: en-US formats {weekday, day} as "20 Fri".
-    const label = (d) => (d.i === 0 ? "Today" : `${d.d0.toLocaleDateString(undefined, { weekday: "short" })} ${d.d0.getDate()}`);
+    const label = (d) => (d.i === 0 ? "Today" : `${d.d0.toLocaleDateString("en-US", { weekday: "short" })} ${d.d0.getDate()}`);
     const total = days.reduce((n, d) => n + d.items.length, 0);
     const busy = days.filter((d) => d.items.length), quiet = days.filter((d) => !d.items.length);
     // A TBD/TBC time is a placeholder, so show the status instead of a precise-looking clock.
