@@ -5010,13 +5010,13 @@
     "dest": "mars",
     "operator": "NASA / JPL",
     "crewed": false,
-    "when": "2001 – present",
+    "when": "2001 – Dec 2026",
     "status": {
-      "label": "ACTIVE",
-      "cls": "active-mission"
+      "label": "COMPLETE",
+      "cls": "complete"
     },
     "tagline": "The longest-operating spacecraft at Mars",
-    "significance": "2001 Mars Odyssey holds the record for the longest continuous mission at another planet, having orbited Mars since October 2001. Its gamma-ray and neutron instruments made the first orbital detection of vast reserves of subsurface water ice, reshaping the search for habitable environments on Mars. For most of its working life it has also done double duty as a communications relay, carrying data from nearly every NASA rover and lander back to Earth.",
+    "significance": "2001 Mars Odyssey holds the record for the longest continuous mission at another planet, having orbited Mars from October 2001 until it ran low on fuel in December 2026. Its gamma-ray and neutron instruments made the first orbital detection of vast reserves of subsurface water ice, reshaping the search for habitable environments on Mars. For most of its working life it also did double duty as a communications relay, carrying data from nearly every NASA rover and lander back to Earth.",
     "story": [
       {
         "date": "April 7, 2001",
@@ -5039,14 +5039,19 @@
         "body": "A powerful solar flare damaged Odyssey's MARIE instrument, which had been measuring the radiation environment in Mars orbit to help plan for future human missions, ending its data collection."
       },
       {
-        "date": "2010 – present",
+        "date": "2010 – 2026",
         "heading": "Record-setting relay",
-        "body": "In December 2010 Odyssey passed Mars Global Surveyor to become the longest-operating spacecraft ever at Mars, a record it still holds. It continues to relay communications for surface missions including Curiosity and Perseverance."
+        "body": "In December 2010 Odyssey passed Mars Global Surveyor to become the longest-operating spacecraft ever at Mars, a record it kept to the end. For the rest of its life it relayed communications for surface missions including Curiosity and Perseverance."
       },
       {
         "date": "2026",
         "heading": "A quarter-century at Mars",
-        "body": "Odyssey marked 25 years since launch in April 2026 and 25 years in Mars orbit that October, with more than 100,000 orbits and over a million THEMIS infrared images behind it. It is still at work, relaying data for the rovers and studying clouds, fog and frost. Its fuel, once feared nearly gone, turned out to be under-counted: a 2023 review found heaters had been making the tanks look emptier than they were."
+        "body": "Odyssey marked 25 years since launch in April 2026 and 25 years in Mars orbit that October, with more than 100,000 orbits and over a million THEMIS infrared images behind it. It was still relaying data for the rovers and studying clouds, fog and frost. Its fuel, once feared nearly gone, turned out to be under-counted: a 2023 review found heaters had been making the tanks look emptier than they were."
+      },
+      {
+        "date": "December 7, 2026",
+        "heading": "Out of fuel, mission over",
+        "body": "Odyssey went into safe mode on November 6, 2026, pausing its science, and NASA ended the mission on December 7, when its propellant tanks showed it was almost out of fuel. On December 21 NASA released some of its last black-and-white THEMIS images, taken on November 6: a view across Gale Crater to Mount Sharp, Curiosity's home, and cratered ground with a bright patch of sand dunes."
       }
     ],
     "firsts": {
@@ -5068,7 +5073,7 @@
       "heading": "Legacy",
       "items": [
         "Odyssey's water-ice maps helped select the landing site for the Phoenix mission and continue to inform where scientists look for habitable conditions on Mars.",
-        "By relaying data for Spirit, Opportunity, Phoenix, Curiosity, InSight, and Perseverance, Odyssey has quietly extended the reach of nearly every other Mars surface mission."
+        "By relaying data for Spirit, Opportunity, Phoenix, Curiosity, InSight, and Perseverance, Odyssey quietly extended the reach of nearly every other Mars surface mission."
       ]
     },
     "stats": [
@@ -5111,13 +5116,18 @@
         {
           "date": "2001-10-24",
           "label": "Enters Mars orbit"
+        },
+        {
+          "date": "2026-12-07",
+          "label": "Mission ends",
+          "detail": "almost out of fuel"
         }
       ]
     },
     "checked": {
-      "date": "2026-11-18",
-      "source": "NASA",
-      "url": "https://science.nasa.gov/mission/odyssey/odyssey-celebrates-25-years/",
+      "date": "2026-12-22",
+      "source": "NASA/JPL: Odyssey's final images of Mars (Dec 21, 2026)",
+      "url": "https://www.jpl.nasa.gov/news/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
       "changed": true
     }
   },
@@ -9727,7 +9737,12 @@
       {
         "date": "December 9, 2026",
         "heading": "Two orbiters part ways",
-        "body": "At 22:47 UTC, 8,847 km above Mercury, the power and data links between the two orbiters were cut, a blade severed the wire holding them together and a spring pushed ESA's Mercury Planetary Orbiter and Japan's Mio apart. Mio began making its own power from its solar panels for the first time, and overnight health checks confirmed both spacecraft working as expected. Mio's sunshield, still attached to the European orbiter, is due to be ejected on 16 December; that orbiter then lowers itself to its 480 × 1,500 km science orbit by March 2027, while Mio unfolds its booms and wire antennas. Both begin science operations in April 2027."
+        "body": "At 22:47 UTC, 8,847 km above Mercury, the power and data links between the two orbiters were cut, a blade severed the wire holding them together and a spring pushed ESA's Mercury Planetary Orbiter and Japan's Mio apart. Mio began making its own power from its solar panels for the first time, and overnight health checks confirmed both spacecraft working as expected. That left Mio's sunshield attached to the European orbiter, to be ejected a week later; the orbiter would then lower itself to its 480 × 1,500 km science orbit by March 2027, while Mio unfolds its booms and wire antennas. Both begin science operations in April 2027."
+      },
+      {
+        "date": "December 16–18, 2026",
+        "heading": "The sunshield that would not let go",
+        "body": "The European orbiter ran its sequence to eject MOSIF, the sunshield that had shielded Mio for eight years, and telemetry at first showed it had separated; ESA announced the success on December 17. A day later ESA's operations team corrected itself: further indirect measurements showed the sunshield is still attached. ESA has not yet said how this affects the descent to the science orbit planned for March 2027."
       }
     ],
     "firsts": {
@@ -9844,14 +9859,14 @@
         }
       ],
       "next": {
-        "when": "16 December 2026",
-        "label": "Mio's sunshield ejected"
+        "when": "planned March 2027",
+        "label": "European orbiter in science orbit (480 × 1,500 km)"
       }
     },
     "checked": {
-      "date": "2026-12-12",
-      "source": "ESA",
-      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+      "date": "2026-12-22",
+      "source": "ESA Operations on X (Dec 18, 2026)",
+      "url": "https://x.com/esaoperations/status/2133850799381864876",
       "changed": true
     }
   },
@@ -11798,6 +11813,11 @@
         "date": "December 13, 2026",
         "heading": "A booster for Florida",
         "body": "Booster 24, the first Super Heavy meant to launch from Florida, rolled off its barge at Kennedy Space Center, without its 33 Raptor engines, to be readied in SpaceX's new Gigabay building; a ship is to follow in January. SpaceX says its Launch Complex 39A pad is complete, but has not announced a date for the first Starship launch from Florida. All 15 flights so far have launched from Starbase in Texas."
+      },
+      {
+        "date": "December 21, 2026",
+        "heading": "Flight 16: first V3 booster caught",
+        "body": "A day late after a propellant-loading leak scrubbed the first try, Starship lifted off from Starbase's Pad 2 at 3:13 p.m. CST. About six and a half minutes later the tower's arms caught Booster 23, the first catch of a Version 3 Super Heavy. Ship 43 reached orbit and deployed 24 Starlink V3 satellites. SpaceX planned to bring the ship back for a tower catch on December 22, which would be the first time both stages of an orbital rocket were recovered on one flight; that outcome is not yet confirmed here."
       }
     ],
     "firsts": {
@@ -11857,9 +11877,9 @@
       "Starship |"
     ],
     "checked": {
-      "date": "2026-12-13",
-      "source": "Spaceflight Now",
-      "url": "https://spaceflightnow.com/2026/12/13/watch-live-first-starship-booster-bound-for-a-florida-launch-rolls-off-at-kennedy/",
+      "date": "2026-12-22",
+      "source": "Spaceflight Now: Starship Flight 16",
+      "url": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/",
       "changed": true
     }
   },
@@ -13089,6 +13109,11 @@
         "body": "The crew completed spacewalks to upgrade the station's power system and continued research including cardiac and exercise studies, as the station passed 26 years of continuous habitation."
       },
       {
+        "date": "December 21, 2026",
+        "heading": "One cooling loop down",
+        "body": "Around 8:30 a.m. CST, Loop B, one of the station's two external cooling loops, shut down unexpectedly, and attempts to restart its pump on the port-side truss failed. Controllers powered down nonessential equipment in Harmony, Columbus and Kibo, and the crew moved more of the cooling load onto Loop A, which is working normally. NASA says the crew is safe and the station stable; it is weighing options including spacewalks to swap in a spare pump already on board. No date has been set."
+      },
+      {
         "date": "planned January 2027",
         "heading": "Starliner tries again, uncrewed",
         "body": "NASA and Boeing plan to fly an uncrewed Starliner on an engineering mission called Starliner-1, as early as January 2027, on an Atlas V from Cape Canaveral. It will test the spacecraft's performance and carry some cargo to the station; the results feed redesigns needed before Starliner can rotate crews, as early as 2028. NASA says no official launch date has been set."
@@ -13140,9 +13165,9 @@
       }
     ],
     "checked": {
-      "date": "2026-12-14",
-      "source": "NASA: media invited to Boeing's Starliner launch",
-      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
+      "date": "2026-12-22",
+      "source": "NASA Space Station blog: thermal system issue (Dec 21, 2026)",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
       "changed": true
     }
   },
