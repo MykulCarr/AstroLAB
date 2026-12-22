@@ -48,6 +48,15 @@ async function siteUp() {
     const n = r.ok ? ((await r.json()).results || []).length : 0;
     if (!n) out.push({ id: "api-launches", msg: `/api/launches returned ${r.ok ? "no launches" : r.status}` });
   } catch (e) { out.push({ id: "api-launches", msg: `/api/launches failed (${e.message})` }); }
+  // The home page's comet tile and /comets both live on this one feed (MPC via our Function).
+  try {
+    const r = await fetch(`${SITE}/api/comets`, { headers: UA, signal: AbortSignal.timeout(30000) });
+    const d = r.ok ? await r.json() : {};
+    // Served from the copy tools/seed-comets.mjs refreshes every 6 h, so an old copy means the seeder stopped.
+    const age = (Date.now() - Date.parse(d.fetched)) / DAY;
+    if (!d.count) out.push({ id: "api-comets", msg: `/api/comets returned ${r.ok ? "no comets" : r.status}` });
+    else if (!(age < 3)) out.push({ id: "api-comets", msg: `/api/comets copy is ${age.toFixed(1)} days old — is the "Push the comet list" seed step failing?` });
+  } catch (e) { out.push({ id: "api-comets", msg: `/api/comets failed (${e.message})` }); }
   return out;
 }
 

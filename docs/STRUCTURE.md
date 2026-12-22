@@ -102,7 +102,7 @@ Page-specific files:
 | · The Frontier | [frontier.html](frontier.html) | none (static HTML) | library.css, [frontier.css](assets/frontier.css) | none — hand-written; unconfirmed items tracked in `data/open-questions.json` |
 | Missions | [missions.html](missions.html) | [missions.js](assets/missions.js) (hub: filters + card grid), [provenance.js](assets/provenance.js) | [missions.css](assets/missions.css) | `data/missions.json` (fetched); cards link to each mission's page |
 | Mission pages (/mission?id=…) | [mission.html](mission.html) (one template for all 162; absolute asset paths) | [mission-page.js](assets/mission-page.js), [mission-story.js](assets/mission-story.js) (`MissionStory.html`/`hydrate`), + mission-recap/replay/launch/probe/journey, provenance | missions.css + deep-page.css + library.css | `data/missions.json`, `/api/launches`, `/api/probes`, `/api/probe-paths` |
-| Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC, 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
+| Comets | [comets.html](comets.html) | [comets.js](assets/comets.js), [comet-map.js](assets/comet-map.js), [comets-notable.js](assets/comets-notable.js), [comets-history.js](assets/comets-history.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [messier-tonight.js](assets/messier-tonight.js) | [comets.css](assets/comets.css) | `/api/comets` (MPC via the R2 copy, seeded every 6 h; 12 h cache), `data/comets-notable.json`, `/api/sbdb?phys=1`, `/api/neo?kind=c` |
 | Comet pages (/halley … 12) | [halley.html](halley.html) etc. (one per `comets-history.json` entry with `page:`, `<main data-comet="<des>">`) | comets-history.js (`bodyHtml`, `key`), comets.js (exposes `window.CometsLive`, skips the hub), comet-orbit, comet-map, sun-moon, sky-astro, messier-tonight, provenance, [comet-page.js](assets/comet-page.js) (shared) | comets.css + planets.css + deep-page.css + library.css | `data/comets-history.json`, `/api/comets` |
 | Launches | [launches.html](launches.html) | [launches.js](assets/launches.js), [launch-hero.js](assets/launch-hero.js) | [launches.css](assets/launches.css) | `/api/launches` (R2 cache) |
 | Deep Sky | [deepsky.html](deepsky.html) | [deepsky.js](assets/deepsky.js), [provenance.js](assets/provenance.js) | [deepsky.css](assets/deepsky.css) | `data/deepsky.json` |
@@ -209,7 +209,8 @@ AstroLAB/
 │   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
 │   │   ├─ neo.js sbdb.js   # NASA/JPL proxies (Space Weather NEO map; sbdb ?phys=1 → comet sizes)
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (home "Latest fireball" tile)
-│   │   ├─ comets.js        # Minor Planet Center comet orbits, 12 h edge cache (Comets, home tile)
+│   │   ├─ comets.js        # comet orbits: edge cache → R2 copy → MPC live (Comets, home tile)
+│   │   ├─ comets-seed.js   # token-gated comet-list seeder (POST, from tools/seed-comets.mjs)
 │   │   ├─ fireball-seed.js # POST: merge fireballs into R2 archive (token-gated)
 │   │   ├─ fireball-archive.js # GET: serve the R2 archive
 │   │   ├─ feed-seed.js     # POST: merge what's-new items into R2 (token-gated)
@@ -237,7 +238,7 @@ AstroLAB/
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
-│   ├─ lib/mpc-comets.js      # parse the MPC CometEls.txt fixed-column format (comets.js)
+│   ├─ lib/mpc-comets.js      # parse the MPC CometEls.txt fixed-column format + R2 key (comets.js, comets-seed.js)
 │   ├─ lib/digest.js          # digest R2 key + validity check (digest.js + digest-seed.js)
 │   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 11 seed-token routes)
 │   ├─ lib/access-auth.js     # Cloudflare Access JWT check + same-Origin check (/admin, /api/admin/*)
@@ -373,6 +374,7 @@ hook runs under Git for Windows), `README.md` (the public GitHub front page: wha
 | `/api/fireball-seed` | POST | `x-seed-token` | Merge-only archive update, called by the seed workflow |
 | `/api/ical` | GET | — | Annual celestial-event calendar, read from R2 (falls back to upstream) |
 | `/api/ical-seed` | POST | `x-seed-token` | Rebuild the sky calendar (bypasses in-the-sky.org's bot challenge) |
+| `/api/comets-seed` | POST | `x-seed-token` | Store the MPC comet list in R2 (the MPC doesn't answer our zone) |
 | `/api/digest` | GET | — | Tonight's-sky blurb, read from R2 (`null` if missing or >36h stale) |
 | `/api/digest-seed` | POST | `x-seed-token` | Publish tonight's digest, built by `tools/build-digest.js` |
 | `/api/captures` | GET | `PRIVATE_KEY` cookie | Observatory media manifest |

@@ -1,12 +1,20 @@
 // Cloudflare Pages Function — comet orbits from the Minor Planet Center.
-// The MPC publishes every comet's orbital elements in one daily text file. We fetch
-// it server-side (so the visitor's IP and headers never reach the MPC — the same
-// shield as /api/neo) and return every comet as compact JSON (~120 KB for ~1,000; the
-// notable ones such as Halley are decades from perihelion, so no date window). The Comets page computes positions and predicted brightness from it.
-// The composed response is edge-cached for 12 h: the file changes once a day.
+// The MPC publishes every comet's orbital elements in one daily text file. We serve
+// every comet as compact JSON (~120 KB for ~1,000; the notable ones such as Halley are
+// decades from perihelion, so no date window). The Comets page and the home page's
+// comet tile compute positions and predicted brightness from it. The visitor's IP and
+// headers never reach the MPC — the same shield as /api/neo.
+//
+// Where it comes from, in order:
+//   1. the edge cache (12 h: the file changes once a day);
+//   2. the copy in R2, pushed every 6 h by tools/seed-comets.mjs on a GitHub runner —
+//      since Dec 2026 the MPC never answers a fetch from the astrolaboratory.net zone
+//      (it hangs ~20 s, then Cloudflare 502s), while .pages.dev and runners get through;
+//   3. the MPC itself, kept for a fresh setup with nothing seeded yet, and so it takes
+//      over again by itself if the MPC ever answers the zone.
 //
 // GET /api/comets  →  { fetched, count, comets: [{ name, tp, q, e, w, node, i, H, k }] }
-import { parseCometEls } from "../lib/mpc-comets.js";
+import { parseCometEls, COMETS_KEY } from "../lib/mpc-comets.js";
 import { corsHeaders } from "../lib/cors.js";
 
 const SOURCE = "https://www.minorplanetcenter.net/iau/MPCORB/CometEls.txt";
@@ -18,6 +26,15 @@ function withCors(res, request, env) {
   return out;
 }
 
+async function fromUpstream() {
+  // Capped: a hung MPC used to hold the page for ~20 s before failing.
+  const r = await fetch(SOURCE, { headers: { Accept: "text/plain" }, signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw new Error(`Upstream ${r.status}`);
+  const comets = parseCometEls(await r.text(), Date.now(), Infinity);
+  if (!comets.length) throw new Error("Upstream returned no comets");
+  return JSON.stringify({ fetched: new Date().toISOString(), count: comets.length, comets });
+}
+
 export async function onRequestGet({ request, env, waitUntil }) {
   const cache = caches.default;
   // Versioned key: bump it whenever the response's shape or contents change, or the edge
@@ -26,19 +43,17 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const hit = await cache.match(cacheKey);
   if (hit) return withCors(hit, request, env);
 
-  try {
-    const r = await fetch(SOURCE, { headers: { Accept: "text/plain" }, cf: { cacheTtl: TTL, cacheEverything: true } });
-    if (!r.ok) return new Response(`Upstream ${r.status}`, { status: 502 });
-    const comets = parseCometEls(await r.text(), Date.now(), Infinity);
-    if (!comets.length) return new Response("Upstream returned no comets", { status: 502 });
-
-    const fresh = new Response(JSON.stringify({ fetched: new Date().toISOString(), count: comets.length, comets }), {
-      headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${TTL}` },
-    });
-    const store = cache.put(cacheKey, fresh.clone()).catch(() => {});
-    if (typeof waitUntil === "function") waitUntil(store); else await store;
-    return withCors(fresh, request, env);
-  } catch {
-    return new Response("Proxy error", { status: 502 });
+  let body = null, source = "r2";
+  const stored = env.MEDIA && await env.MEDIA.get(COMETS_KEY);
+  if (stored) body = await stored.text();
+  else {
+    try { body = await fromUpstream(); source = "upstream"; } catch { return new Response("Proxy error", { status: 502 }); }
   }
+
+  const fresh = new Response(body, {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${TTL}`, "x-comets-source": source },
+  });
+  const store = cache.put(cacheKey, fresh.clone()).catch(() => {});
+  if (typeof waitUntil === "function") waitUntil(store); else await store;
+  return withCors(fresh, request, env);
 }
