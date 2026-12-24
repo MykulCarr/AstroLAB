@@ -735,3 +735,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Wikipedia and Atlas Obscura count as sources now. The card checker asks for the science and the unknowns instead, so only Chicxulub passes the new bar.
 - Not read directly because the sites refuse scripts: Esri's Maya settlement count, the 2026 Luna paper, Smithsonian on North Pole Dome. Their claims come from search summaries or Wikipedia.
 - Pick up next: bring the other 11 finished cards up to Chicxulub, then the rest in batches. Before live: /sources credits for EOX, USGS, the height data and the new photos.
+
+### Chicxulub becomes the template (beta only)
+
+- Mike wanted known places on the slice and the picture, then the geology, physics, lore, named sciences and oddities. New tabs: How it happened (`card-more.js`) and Lore and oddities. The template and its three tiers are in CONTENT-PLAN.md.
+- The slice now runs north to south through Chicxulub Puerto and Merida, not west to east along the coast. Places come from Wikipedia's coordinates; positions on the picture are calculated, not placed by eye (except Lonar town and Meteor Crater's visitor center, read off the satellite picture).
+- The minutes (0, 1, 3, 4, 5, 10) are the frames of the computer model in Morgan et al. 2016. The drill depths are from GSA Today.
+- Left out for lack of a source we could read: how deep the first bowl was, and "a peak higher than Everest".

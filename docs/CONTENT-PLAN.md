@@ -70,6 +70,30 @@ A small card can skip a line that has nothing true to say. It can't skip 1, 2, 8
 **Suspected things get cards too,** in their own group, each with a plain verdict: very likely, still argued,
 or not an impact. They're never mixed in as facts.
 
+## The template, and how deep each card goes
+
+Chicxulub is the model (Mike, 2026-12-24: "be thorough and cool and educational and keep me wanting to learn").
+Its tabs, in order:
+
+| Tab | What it holds |
+| --- | --- |
+| At a glance | why it matters, what you'll really see, where it stands, key numbers |
+| Story | how people found it and worked it out |
+| How it happened | the physics on a clock, with simple drawings labeled as ours |
+| The science | each finding under its real branch name with a plain meaning, how settled it is, and its sources; then what nobody knows yet |
+| Where | picture from above with places named, the slice line and its traveling dot, the slice, a globe, what's there now, what the drill met |
+| Lore and oddities | the name, beliefs, tales of the finding, strange facts, each with a source |
+| Pictures, Sources | everything, credited |
+
+Three tiers (`tier` on each card; `tools/check-cards.mjs` asks for the right things):
+
+1. **The giants:** every tab.
+2. **Most cards:** story, science, where, and something odd or unknown.
+3. **Small falls and near misses:** story, where it stands, and one bit of science or something odd. New ones
+   get this straight away, because what just happened is what we want to know first.
+
+**Never make it up.** If a tab has nothing true to say, the card doesn't show it.
+
 ## What a page looks like
 
 **Tabs, not one long scroll** (Mike's idea, 2026-12-24). A page has a few tabs under its name, for
