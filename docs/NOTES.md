@@ -701,4 +701,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Before the hall goes live: credits on /sources for the flare (SDO), DSCOVR, aurora (ISS) and GOES-19 pictures, and privacy.html should say the Sun picture also comes from NOAA.
 - Asteroids came out of the hall (Mike: they don't fit a story about the Sun). They stay on the live /spaceweather page until the Impacts hall can take them.
 - The concept pages stay on beta and off GitHub until the whole design is ready. Only fixes to existing pages go live.
-- Pick up next: Mike's reaction to the hall, then the next one (Impacts, Deep Sky, Observatories or Missions).
+- Mike rode the storm hall: "love it". The Impacts hall followed the same day.
+
+### The Impacts hall (beta only, `/concepts/impacts`)
+
+- Seven stops by size of rock: dust, 3 feet, Chelyabinsk, Meteor Crater, the dinosaurs, "What if it hit here?" (drag the size, circles on a map of your saved town, Kansas City without one) and DART. The collection underneath is the asteroid list from Space Weather plus all of today's /impacts page.
+- **The dial is a table, not a formula.** Textbook formulas gave Chelyabinsk no broken windows. The 60-foot step is what Chelyabinsk did (50 miles), the 160-foot one what Tunguska did (16 miles); only the bigger steps are calculated (Collins et al. 2005). The page calls them rough.
+- The Chicxulub picture is NASA's Shuttle radar map with the contrast raised, the sea recolored and a dashed ring drawn on. The credit says enhanced and ring added.
+- Halls now share `concepts/hall.css` and `hall.js`. On the branch the asteroid list moved out of `spaceweather.js` into `assets/neo-list.js`, and Space Weather still works with it on beta. `main` is unchanged.
+- State lines, borders and lakes are Natural Earth (public domain), stored on our own site.
+- Before it goes live: /sources credits (Perseid, Space Station meteor, Meteor Crater, Chicxulub, Dimorphos, Natural Earth), docs, and the asteroid list's km and UTC to US style.
+- Pick up next: Mike's reaction, then Deep Sky, Observatories or Missions.
