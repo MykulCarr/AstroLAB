@@ -811,3 +811,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The date (35.7 or 33.7 million years) and any link to an extinction are still argued; the card says so.
 - Go and see carries the State Department's do-not-travel notice for Russia, plus Arkansas, Nördlingen and Massignano. Yearly re-check: Arkansas prices, the travel notice.
 - Pick up next: Chesapeake Bay (it hit about the same time), then Manicouagan, Nördlinger Ries, ALH 84001, Hoba, Australasian, then the 67 smaller cards.
+
+### Chesapeake Bay finished on beta
+- Full card: story, six-step physics with a new `buried` drawing, seven sciences, places on the map, visits. Nine new pictures, four of them USGS photos taken out of its 2015 fact sheet PDF (public domain).
+- Width is given as "about 23 miles" for the deep crater and "53 to 83" for the disturbed ground, because sources count differently.
+- Left out for lack of a source: where the tektites are on show today beyond visitors' photos (Griffith, Odessa), marked "check first".
+- Recheck in spring 2027: Cape Charles Museum hours (closed for winter), LOVE Run on April 24, 2027.
+- Pick up next: Manicouagan, then Nördlinger Ries, ALH 84001, Hoba, Australasian, then the 67 smaller cards.
