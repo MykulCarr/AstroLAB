@@ -766,3 +766,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - JPL puts the brightest flash at 14.5 miles up, the 2013 study at 18.5. The card gives both.
 - The Science paper itself refuses scripts; its figures were checked through Wikipedia, UC Davis and The Watchers.
 - Pick up next: Meteor Crater.
+
+### Meteor Crater, the fourth full card (beta only)
+
+- 4 of 83 cards finished. New drawing `flap` (the rim's layers folded back over themselves).
+- It has its own festivals: Asteroid Day (listed for June 26, 2027) and Sci-Fi Fest (listed for July 24, 2027). Floor tours opened to the public in 2026, $125. Prices and dates like these need a yearly re-check.
+- New science worth knowing: a 2025 study in Geology ties the impact to a landslide lake in the Grand Canyon, 56,000 years ago. Labeled "new, not proven".
+- The Basket Meteorite story comes from the museum's own sign, read off a photo.
+- Pick up next: the other giants (Vredefort, Sudbury, Popigai, Chesapeake Bay, Manicouagan, Nördlinger Ries, ALH 84001, Hoba, Australasian).
+- `npm test` failed once while other checks ran beside it, then passed four times alone. Likely the timing check in `tools/test-security.mjs`; run the tests by themselves.
+- Vredefort is researched (page text, 8 pictures), card not written yet. Hooks: San carvings on rock the impact melted, about 15 miles of crust tipped on its side, the visitor center still unopened (June 2026).
