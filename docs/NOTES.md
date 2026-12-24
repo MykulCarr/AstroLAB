@@ -711,4 +711,5 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Halls now share `concepts/hall.css` and `hall.js`. On the branch the asteroid list moved out of `spaceweather.js` into `assets/neo-list.js`, and Space Weather still works with it on beta. `main` is unchanged.
 - State lines, borders and lakes are Natural Earth (public domain), stored on our own site.
 - Before it goes live: /sources credits (Perseid, Space Station meteor, Meteor Crater, Chicxulub, Dimorphos, Natural Earth), docs, and the asteroid list's km and UTC to US style.
-- Pick up next: Mike's reaction, then Deep Sky, Observatories or Missions.
+- **Direction change (Mike, same day):** the rides are fun once but get in the way of the content. They become an optional side trip, and the real work is the content of every card. Plan: [CONTENT-PLAN.md](CONTENT-PLAN.md). No rush, fully planned.
+- Pick up next: Mike's answers to the three questions at the end of that plan, then three sample cards on beta.
