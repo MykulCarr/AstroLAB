@@ -683,4 +683,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Mike on the airy Tonight page: "too little content for such a site with so much content to share", "too much space". So a second front page is on beta at `/concepts/lobby`: same lead, news and facts, plus twelve picture doors and three stories (459 words and 16 pictures against 180 and 2, at about the same height on a desktop). The rule it follows: **the lobby is full, the rides are quiet, and every hall keeps its full collection under the ride.**
 - Mike: plan for the tablet held sideways too. It is close to desktop but not the same: shorter (about 750 px once the browser bar is out), no mouse (nothing may appear only on hover, targets 44 px), and held by the edges (keep controls where thumbs are). Every new page gets checked at four sizes: phone, tablet sideways, tablet upright, desktop. `tools/beta-shot.mjs` now shoots the sideways tablet by itself. All sketches pass at all four; upright needed its own picture aim (`--pos-t`), or Earth fell out of the Saturn shot.
 - Sketch styles and scripts carry a `?v=` stamp: beta is cached for 4 hours, and without it the new lobby loaded with the old styles. Bump it on every change.
-- Proposed next, waiting on Mike's go: build the solar storm hall on beta.
+- **Mike approved the full lobby** ("yes that is it a nice balance"). `/concepts/lobby` is the model for the front page; `/concepts/tonight` was only for comparison.
+- Next, waiting on Mike's go: the **solar storm hall** at `/concepts/storm` on beta. Its scale is time (how long until it reaches you), not miles. Six stops, then today's full Space Weather page underneath as the collection:
+  1. The Sun today: live picture, spots facing us (`solar_regions.json`).
+  2. The flash: its light takes 8 minutes; latest flare (`xray-flares-latest.json`).
+  3. The cloud: one to three days to cross 93 million miles. The quiet stop.
+  4. The warning post, about a million miles out: live wind speed and magnetic field (`summary/solar-wind-*.json`), up to an hour's notice.
+  5. The shield: Earth's field takes the hit; live Kp.
+  6. Your sky: how far south the aurora reaches tonight, and your own odds if a place is saved.
+  - The hands-on part: a slider from calm to the strongest storm there is, showing how far south the aurora comes and whether it reaches you (`reachOf` and `magLat` in `assets/spaceweather-explain.js` already do the math). Fix that file's "No geomagnetic storm" line first, so the hall and the page agree.
