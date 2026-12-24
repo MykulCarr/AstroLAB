@@ -23,9 +23,18 @@
     const pl = 80.8 * D2R, pn = -72.7 * D2R, a = lat * D2R, b = lon * D2R;
     return Math.asin(Math.sin(a) * Math.sin(pl) + Math.cos(a) * Math.cos(pl) * Math.cos(b - pn)) / D2R;
   }
-  // How far toward the equator aurora reaches overhead, by Kp (same bands as the aurora panel).
+  // How far toward the equator aurora can be SEEN, by Kp (same bands as the aurora panel).
   const REACH = [[0, 66], [3, 60], [4, 56], [5, 52], [6, 48], [7, 45], [8, 42], [9, 40]];
   const reachOf = (kp) => REACH.reduce((acc, [k, l]) => (Math.round(kp) >= k ? l : acc), 66);
+  // Where it stands OVERHEAD is much closer to the pole. NOAA's rule: 66 degrees at Kp 0, two less per step, 48 at Kp 9.
+  const overheadOf = (kp) => 66 - 2 * Math.min(9, Math.max(0, kp));
+  const lowOf = (kp) => reachOf(kp) - 5;   // the last few degrees: on the horizon, on a good night
+
+  // Storm grade 0-5. NOAA's G scale and the Kp reading can be a step apart for a few hours,
+  // so take the higher: the banner must not say "no storm" beside a tile that shows one.
+  const gradeOf = (kp) => Math.min(5, Math.max(0, Math.floor(kp) - 4));
+  const storm = () => Math.max(st.G ?? 0, gradeOf(st.kp ?? 0));
+  const GRADE = ["no", "minor", "moderate", "strong", "severe", "extreme"];
 
   function auroraLine() {
     if (st.kp == null) return null;
@@ -33,8 +42,8 @@
     if (!loc) return { ico: "🌌", text: `Kp ${st.kp.toFixed(1)}: aurora reaches about ${reach}° magnetic latitude. <a href="/sky">Set your place</a> for your own odds.`, to: "#sec-aurora" };
     const m = magLat(loc.lat, loc.lon), side = m >= 0 ? "northern" : "southern", am = Math.abs(m);
     const where = esc(loc.label || "your place");
-    if (am >= reach) return { ico: "🌌", tone: "good", text: `<b>Aurora likely</b> from ${where} if it's dark and clear — high in the ${side} sky (Kp ${st.kp.toFixed(1)}).`, to: "#sec-aurora" };
-    if (am >= reach - 5) return { ico: "🌌", tone: "warm", text: `<b>Aurora possible</b> low on the ${side} horizon from ${where}, away from city lights (Kp ${st.kp.toFixed(1)}).`, to: "#sec-aurora" };
+    if (am >= overheadOf(st.kp)) return { ico: "🌌", tone: "good", text: `<b>Aurora likely</b> from ${where} if it's dark and clear — high in the ${side} sky (Kp ${st.kp.toFixed(1)}).`, to: "#sec-aurora" };
+    if (am >= lowOf(st.kp)) return { ico: "🌌", tone: "warm", text: `<b>Aurora possible</b> low on the ${side} horizon from ${where}, away from city lights (Kp ${st.kp.toFixed(1)}).`, to: "#sec-aurora" };
     return { ico: "🌌", text: `Aurora unlikely from ${where} tonight: Kp ${st.kp.toFixed(1)} reaches about ${reach}° magnetic latitude, and you're at ~${Math.round(am)}°.`, to: "#sec-aurora" };
   }
   function techLine() {
@@ -42,16 +51,16 @@
     const bits = [];
     if (st.R >= 1) bits.push(`shortwave radio may fade on Earth's daylit side (R${st.R})`);
     if (st.S >= 1) bits.push(`radiation can disturb satellites and polar-route radio (S${st.S})`);
-    if (st.G >= 3) bits.push(`GPS can lose accuracy and power grids feel it (G${st.G})`);
+    if (storm() >= 3) bits.push(`GPS can lose accuracy and power grids feel it (G${storm()})`);
     return bits.length
       ? { ico: "📡", tone: "warm", text: `<b>Some disruption:</b> ${bits.join("; ")}.`, to: "#sec-scales" }
       : { ico: "📡", tone: "good", text: "<b>Radio, GPS and satellites:</b> normal — nothing from the Sun getting in the way.", to: "#sec-scales" };
   }
   function stormLine() {
-    if (st.G == null) return null;
-    if (!st.G) return { ico: "🧲", text: "<b>No geomagnetic storm</b> right now.", to: "#sec-scales" };
-    const word = ["", "minor", "moderate", "strong", "severe", "extreme"][st.G];
-    return { ico: "🧲", tone: "warm", text: `<b>G${st.G} ${word} geomagnetic storm</b> in progress — aurora further from the poles than usual.`, to: "#sec-scales" };
+    if (st.G == null && st.kp == null) return null;
+    const g = storm();
+    if (!g) return { ico: "🧲", text: "<b>No geomagnetic storm</b> right now.", to: "#sec-scales" };
+    return { ico: "🧲", tone: "warm", text: `<b>G${g} ${GRADE[g]} geomagnetic storm</b> in progress — aurora further from the poles than usual.`, to: "#sec-scales" };
   }
   function rockLine() {
     if (!st.neo) return null;
@@ -151,5 +160,6 @@
     kp(v) { if (Number.isFinite(v)) { st.kp = v; renderBanner(); } },
     neo(list) { st.neo = list; renderBanner(); },
     region, asteroid,
+    overheadOf, lowOf, magLat, gradeOf, GRADE,   // the same aurora math, for other pages
   };
 })();

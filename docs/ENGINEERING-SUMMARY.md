@@ -392,6 +392,9 @@ Four things to know before editing it:
   **ⓘ More** (stopPropagation, so it doesn't trace). The asteroid safety line quotes NASA's
   actual claim (no known asteroid > 140 m with a significant chance of impact in 100 years).
   Solar-wind density is gone since NOAA's 1-day feeds were retired (summary feeds only).
+  Storm grade = the higher of NOAA's G scale and the grade Kp implies, because the two feeds can
+  disagree for hours. "High in the sky" uses NOAA's overhead rule (66° magnetic at Kp 0, 2° less per
+  Kp step); the page's Kp table is the wider "visible to" limit (2026-12-24).
 - **Missions browse (2026-11-20).** A filter bar (search, agency, destination, decade,
   status, crewed/robotic, sort) over a card grid. **Each card links to the mission's own
   page (2026-12-05, #p8gz3 step 5):** one template, `mission.html`, served at
