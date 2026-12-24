@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/brand/astrolab-favicon-16.png" />
   <link rel="apple-touch-icon" href="/brand/astrolab-icon-180-apple.png" />
   <link rel="stylesheet" href="/assets/astro.css?v=2026-12-14" />
-  <link rel="stylesheet" href="/assets/observatory.css" />
+  <link rel="stylesheet" href="/assets/observatory.css?v=2026-12-24" />
 </head>
 
 <body>
@@ -39,6 +39,10 @@
         <option value="oldest">Oldest first</option>
         <option value="target">Target A–Z</option>
       </select>
+      <span class="obs-add" id="obsAdd" hidden>
+        <a class="btn-more" href="/admin/upload">📤 Add a capture</a>
+        <a class="btn-more" href="/capture">📷 Shoot from phone</a>
+      </span>
     </div>
 
     <div class="obs-filter-row">
@@ -53,17 +57,12 @@
       <div class="obs-empty">Loading captures…</div>
     </div>
 
-    <div class="obs-upload-note">
-      <span>📤</span>
-      <span><b>Uploads coming soon.</b> This gallery currently shows sample placeholders. The admin upload flow + R2
-        storage (Phase 1 backend) will let real photos and video drop straight in.</span>
-    </div>
   </main>
 
   <footer id="astro-footer"></footer>
 
   <script src="/assets/astro-shell.js?v=2026-12-19"></script>
-  <script src="/assets/observatory.js?v=2026-12-22us"></script>
+  <script src="/assets/observatory.js?v=2026-12-24"></script>
 </body>
 
 </html>

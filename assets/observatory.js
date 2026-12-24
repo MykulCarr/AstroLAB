@@ -518,19 +518,11 @@
     } catch { el.textContent = ""; }
   }
 
-  function renderUploadNote() {
-    const el = document.querySelector(".obs-upload-note");
-    if (!el) return;
-    if (isAdmin()) {
-      el.style.display = "";
-      el.innerHTML = `<span>📤</span><span><b>Admin mode.</b> Add captures at <a href="/admin/upload" style="color:var(--accent-2)">/admin/upload</a>, or shoot through the eyepiece from your phone at <a href="/capture" style="color:var(--accent-2)">/capture</a>.</span>`;
-    } else {
-      el.style.display = "none";
-    }
-  }
+  // Upload buttons sit in the toolbar, shown only once the admin passphrase is in.
+  function renderAddButtons() { $("#obsAdd").hidden = !isAdmin(); }
 
   function renderAll() {
-    renderStats(); renderHero(); renderChips(); renderActiveTag(); renderAdmin(); renderUploadNote();
+    renderStats(); renderHero(); renderChips(); renderActiveTag(); renderAdmin(); renderAddButtons();
     applyFilters(); renderGrid();
   }
 
