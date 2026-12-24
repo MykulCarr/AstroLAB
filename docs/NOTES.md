@@ -720,9 +720,9 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 ### The Impacts page with tabs (beta only, `/concepts/impact-cards`)
 
 - Mike on the sample cards: "looking great, let's move forward with this concept". Five tabs: Cards, Timeline, Map (a globe to drag and tap), Latest fireballs (the live page's own script), How it works. The ride is a link at the top.
-- All 62 cards are rewritten in US units and plain words, in `concepts/impact-cards.json`. 1 of 62 is finished (Chelyabinsk). The other 61 have a picture or map, what it is and numbers, but no full story yet, and say so on the card. 51 still rest on Wikipedia alone.
+- All 62 cards are rewritten in US units and plain words, in `concepts/impact-cards.json`. 12 of 62 are finished: the "Start here" set. The other 50 have a picture or map and what it is, but no full story yet, and say so on the card. 40 still rest on Wikipedia alone. Edit that file directly from now on.
 - `node tools/check-cards.mjs` (branch) says what each card still lacks; `--all` lists every card, `--links` opens every source.
 - Pictures are in `concepts/img/cards` on the branch for now. The picture bucket waits until the set is bigger; its public address needs a short Cloudflare step.
 - Wikimedia limits full-size downloads: one at a time, and wait as long as its Retry-After says (10 minutes).
 - **Fixed live the same day (Mike OK'd):** Houston's tag said 26 kilotons (it was 26 tons, NASA ARES); Zagami is no longer the largest Mars meteorite (NWA 16788, 54 pounds, is); Gancedo isn't clearly the second-heaviest (Ahnighito is about equal).
-- Pick up next: finish cards in batches (story, where it stands, official sources), starting with the 12 under "Start here".
+- Pick up next: the next batch of cards, the 12 other asteroids caught before they hit (ESA and NASA pages for each).
