@@ -783,3 +783,8 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not started. Mike starts it. Asked the dashboard for an AstroLAB-only start button and an alert when the worker needs him.
 - **The checklist:** `https://beta.astrolaboratory.net/concepts/progress` lists finished cards and pages with links and the time each was added. It fills itself from `added` in the card file; `check-cards.mjs` fails a finished card without one.
 - **Worker stopped the same evening.** Mike tried one card, then chose to do the big ones here together and make a lighter template for the 68 smaller ones. The worker wrote no card.
+
+### A lighter layout for the smaller cards (beta, waiting for Mike's look)
+
+- Mike picked a mix: one page when the content about fills one, tabs when there's more. `concepts/card-short.js` decides (under 650 words and no map of its own; big impacts always keep tabs). The sample is Sutter's Mill, `/concepts/card?id=sutters-mill`.
+- Once he's happy with it: write it into CONTENT-PLAN.md and CARD-RECIPE.md, then do the other 67. Vredefort is the next big one.
