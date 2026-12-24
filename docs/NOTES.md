@@ -716,3 +716,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The dust video (30 MB, over the 25 MB file limit) is in the beta bucket at `pics/chelyabinsk/dust.mp4`, served by `functions/pics/[[path]].js` on the branch. Source: NASA SVS 11325, `11336-540-MASTER_high.mp4`.
 - Found on the way: today's Messier page doesn't have Hubble's March 2026 Crab result, and one NASA page gives Chelyabinsk's weight as 24,000 pounds (JPL: about 11,000 tons, which is right for its size).
 - Pick up next: Mike's look at the cards, then plan step 2 (picture bucket, card checker) and the Impacts page with tabs.
+
+### The Impacts page with tabs (beta only, `/concepts/impact-cards`)
+
+- Mike on the sample cards: "looking great, let's move forward with this concept". Five tabs: Cards, Timeline, Map (a globe to drag and tap), Latest fireballs (the live page's own script), How it works. The ride is a link at the top.
+- All 62 cards are rewritten in US units and plain words, in `concepts/impact-cards.json`. 1 of 62 is finished (Chelyabinsk). The other 61 have a picture or map, what it is and numbers, but no full story yet, and say so on the card. 51 still rest on Wikipedia alone.
+- `node tools/check-cards.mjs` (branch) says what each card still lacks; `--all` lists every card, `--links` opens every source.
+- Pictures are in `concepts/img/cards` on the branch for now. The picture bucket waits until the set is bigger; its public address needs a short Cloudflare step.
+- Wikimedia limits full-size downloads: one at a time, and wait as long as its Retry-After says (10 minutes).
+- **Mistakes on today's live Impacts page, found while checking:** Houston says 26 kilotons (it was 26 tons, NASA ARES); Zagami says largest Mars meteorite (NWA 16788, 54 pounds, is); Gancedo says second-largest single mass (El Chaco was reweighed; Ahnighito is about equal). Fix needs Mike's OK to deploy live.
+- Pick up next: finish cards in batches (story, where it stands, official sources), starting with the 12 under "Start here".
