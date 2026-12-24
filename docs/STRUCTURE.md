@@ -22,7 +22,9 @@ gallery of my own captures, and reference tools for planning what to look at.
 ## 1. Logical structure
 
 The top bar ([assets/astro-shell.js](assets/astro-shell.js)) renders two slim
-nav rows. The brand is pinned left; the two rows group like with like:
+nav rows. The brand is pinned left; the two rows group like with like. When the
+owner cookie is set, the two 🔒 pages get a short row of their own between them,
+centered, so row 1 never wraps:
 
 ```text
 Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight

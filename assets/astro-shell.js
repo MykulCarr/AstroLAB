@@ -66,12 +66,13 @@
     return `<a href="${n.href}" class="${active ? "active" : ""}" data-key="${n.key}"><span class="ico" aria-hidden="true">${n.ico}</span>${n.label}${soon}</a>`;
   };
   // Two slim rows, like with like. Row 1: the night sky, seen from the ground;
-  // row 2: the Sun and spaceflight.
-  const ROW1 = ["index", "sky", "planets", "observatory", "telescope", "fireballs", "comets", "impacts", "skywatch", "library"].filter(visible);
+  // row 2: the Sun and spaceflight. When unlocked, the owner pages get their own
+  // short row between them, centered, instead of pushing row 1 into a wrap.
+  const ROW1 = ["index", "sky", "planets", "fireballs", "comets", "impacts", "skywatch", "library"];
+  const OWNER = PRIVATE.filter(visible);
   const ROW2 = ["spaceweather", "launches", "missions", "currents", "deepsky", "universe"];
-  const navLinks =
-    `<div class="astro-nav-row">${ROW1.map(linkHtml).join("")}</div>` +
-    `<div class="astro-nav-row">${ROW2.map(linkHtml).join("")}</div>`;
+  const navLinks = [ROW1, OWNER, ROW2].filter((r) => r.length)
+    .map((r) => `<div class="astro-nav-row">${r.map(linkHtml).join("")}</div>`).join("");
 
   const topbar = document.getElementById("astro-topbar");
   if (topbar) {
