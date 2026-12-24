@@ -724,5 +724,5 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - `node tools/check-cards.mjs` (branch) says what each card still lacks; `--all` lists every card, `--links` opens every source.
 - Pictures are in `concepts/img/cards` on the branch for now. The picture bucket waits until the set is bigger; its public address needs a short Cloudflare step.
 - Wikimedia limits full-size downloads: one at a time, and wait as long as its Retry-After says (10 minutes).
-- **Mistakes on today's live Impacts page, found while checking:** Houston says 26 kilotons (it was 26 tons, NASA ARES); Zagami says largest Mars meteorite (NWA 16788, 54 pounds, is); Gancedo says second-largest single mass (El Chaco was reweighed; Ahnighito is about equal). Fix needs Mike's OK to deploy live.
+- **Fixed live the same day (Mike OK'd):** Houston's tag said 26 kilotons (it was 26 tons, NASA ARES); Zagami is no longer the largest Mars meteorite (NWA 16788, 54 pounds, is); Gancedo isn't clearly the second-heaviest (Ahnighito is about equal).
 - Pick up next: finish cards in batches (story, where it stands, official sources), starting with the 12 under "Start here".
