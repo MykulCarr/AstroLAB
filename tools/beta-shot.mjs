@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Screenshot a beta page at phone and desktop size, and report script errors.
+/* Screenshot a beta page at phone, tablet (sideways) and desktop size, and report script errors.
    ---------------------------------------------------------------------------
    beta.astrolaboratory.net sits behind Cloudflare Access. A service token (Zero Trust →
    Access → Service Auth) gets a machine past it; its id/secret live in
@@ -34,7 +34,8 @@ const local = args.includes("--local");
 const live = args.includes("--live");   // the public site: no token needed, none sent
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : join(tmpdir(), "astrolab-beta-shots");
 const BASE = local ? "http://127.0.0.1:8788" : live ? "https://astrolaboratory.net" : "https://beta.astrolaboratory.net";
-const SIZES = [["phone", 390, 844, true], ["desktop", 1440, 900, false]];
+// The tablet is an iPad held sideways, minus the browser bar: short and wide, with no mouse.
+const SIZES = [["phone", 390, 844, true], ["tablet", 1180, 750, true], ["desktop", 1440, 900, false]];
 
 const CHROMES = [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",

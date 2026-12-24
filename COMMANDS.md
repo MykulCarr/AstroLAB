@@ -23,7 +23,7 @@ only (bound to 127.0.0.1, started by hand), so it has no site line.
 - cmd: Lint all JS (must be clean before committing) | where: OEMMEO, PowerShell | run: npm run lint
 - cmd: Unit-test the CORS and private-gate security helpers | where: OEMMEO, PowerShell | run: node tools/test-security.mjs
 - cmd: Check the CSP in _headers covers every external host the site loads | where: OEMMEO, PowerShell | run: node tools/check-csp.mjs
-- cmd: Screenshot a beta page at phone and desktop size, report script errors | where: OEMMEO, PowerShell | run: node tools/beta-shot.mjs /sky
+- cmd: Screenshot a beta page at phone, tablet and desktop size, report script errors | where: OEMMEO, PowerShell | run: node tools/beta-shot.mjs /sky
 - cmd: Screenshot the live site page instead of beta | where: OEMMEO, PowerShell | run: node tools/beta-shot.mjs /sky --live
 
 ## Deploy
