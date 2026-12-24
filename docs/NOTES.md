@@ -759,3 +759,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The 2019, 2025 and 2026 studies were read through Wikipedia, because the journals refuse scripts. The card's "checked" line says so.
 - Places in Russia carry the State Department's "do not travel" notice. Do the same on Chelyabinsk and Popigai.
 - Pick up next: Chelyabinsk, then Meteor Crater.
+
+### Chelyabinsk, the third full card (beta only)
+
+- 3 of 83 cards finished. New for any card: `middle` (measure distances from a chosen spot), `path` (a dashed line of ours on the map), `up` (label above its dot), and pictures on lore and oddities.
+- JPL puts the brightest flash at 14.5 miles up, the 2013 study at 18.5. The card gives both.
+- The Science paper itself refuses scripts; its figures were checked through Wikipedia, UC Davis and The Watchers.
+- Pick up next: Meteor Crater.
