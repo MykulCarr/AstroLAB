@@ -1,0 +1,57 @@
+# How to finish a card, start to end
+
+For any session, including the dashboard's worker running with nobody there. What a finished card holds, and
+why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep each card goes" first.
+
+**One card (or one batch) per session, about 45 minutes.** The worker cuts a session off at 60.
+
+## Where things are (OEMMEO)
+
+| What | Where |
+| --- | --- |
+| The beta workspace: branch `sketches` of this repo | `C:\TEMP\AstroLAB-beta-desk` |
+| The cards | `concepts/impact-cards.json` there, one card per line |
+| Pictures the cards use | `concepts/img/cards/` there |
+| Card tools | `tools/cards/` there |
+| Original pictures, credits, research notes | `C:\TEMP\AstroLAB-card-work` (kept outside so it is never uploaded) |
+
+**Never push `sketches`.** The GitHub repo is public and Mike hasn't approved these pages; commit there and stop.
+Never deploy from `main` for this work. Beta only.
+
+If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketches` from this folder.
+
+## Steps
+
+1. **Look at a finished card** of the same tier. `meteor-crater` is the best full one: copy its fields and shape.
+   Check the work folder for `<id>-notes.md`; someone may have done the research.
+2. **Research.** Official pages and papers first, then Wikipedia and good local news.
+   `node tools/cards/read.mjs -g "words to find" <url>` prints a page's text. Cover the science by named branch, the
+   story, how it happened, lore and odd facts, what nobody knows, and going there (museum, town, festival, trail).
+3. **Pictures.** `node tools/cards/pics.mjs find "..."`, then `get C:/TEMP/AstroLAB-card-work name="File.jpg"`, then
+   `python -I tools/cards/shrink.py C:/TEMP/AstroLAB-card-work`. **Open every picture and look at it.** Skip photos whose
+   subject is someone's statue or mural. Copy maker, license and page from `credits.json`.
+   If Commons says wait, wait that long, or finish without the picture.
+4. **Write the card** with a small Python script using `tools/cards/save.py` (`load()`, `save()`).
+5. **Raise the `?v=` stamps** in `concepts/*.html`, `concepts/card.js` and `concepts/impact-cards.js`, all to the same new value.
+6. **Check, one after the other:** `npm run lint`, `npm test` (alone: its timing check trips on a busy PC),
+   `node tools/check-cards.mjs --links`.
+7. **Photograph it** with `node tools/cards/shots.mjs . <a temp folder> ...` at phone, upright and desktop, every tab, and
+   look at the pictures: nothing cut off, no sideways scroll, no small targets.
+8. **Commit on `sketches`, then `npm run deploy:beta`** from the workspace. Wait 15 seconds, photograph `beta`.
+9. **On `main`:** add a short dated section to `docs/NOTES.md`, commit and push that.
+
+## Rules that are easy to miss
+
+- **Never make it up.** No source, no sentence. If a source is one side's word, say whose. A tab with nothing true to say isn't shown.
+- **Nothing is a dead end:** every fact, place and number links to where you can read more.
+- Plain words, short sentences, US units, US dates, 12-hour time. Visible credit beside every picture.
+- Prices, hours and festival dates carry the year they were seen.
+- Go and see: if the US State Department says "do not travel" (level 4), say so there and link it.
+- Dates that are argued get "Still argued" or "Not proven", never "Settled".
+
+## When it can't be finished
+
+- Out of time: commit what's there with `WIP:`, write `<id>-notes.md` in the work folder saying what's left, and end with
+  `RESULT: failed` so the worker comes back to it.
+- A real choice for Mike: put it in `YOUR-TURN.md`, but only if the card can't go on without it.
+- Done: the `CHECK:` line gives the card's beta address, `https://beta.astrolaboratory.net/concepts/card?id=<id>`.

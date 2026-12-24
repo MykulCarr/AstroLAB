@@ -55,3 +55,4 @@ only (bound to 127.0.0.1, started by hand), so it has no site line.
 - cmd: Show what sky alerts would send, send nothing | where: OEMMEO, PowerShell | run: node bridge/sky-alerts.js --dry-run
 - cmd: Send one test alert to Home Assistant | where: OEMMEO, PowerShell | run: node bridge/sky-alerts.js --test
 - cmd: Start the telescope bridge (Celestron mount, same network) | where: OEMMEO, PowerShell | run: node bridge/astrolab-bridge.js
+- cmd: Let the worker finish one AstroLAB to-do by itself, such as the next card (change 1 to do more) | where: OEMMEO, PowerShell | run: cd C:\Users\mwcdo\source\repos\projects-dashboard; python sync/worker.py --project astrolab --max 1

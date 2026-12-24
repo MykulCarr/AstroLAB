@@ -162,6 +162,8 @@ AstroLAB/
 │   ├─ EXECUTIVE-SUMMARY.md   # plain-language overview (source of truth)
 │   ├─ ENGINEERING-SUMMARY.md # architecture & behaviour (source of truth)
 │   ├─ DIRECTION.md           # audience + presentation discussion (open, Mike decides)
+│   ├─ CONTENT-PLAN.md        # the content rework: what a finished card holds, and the order
+│   ├─ CARD-RECIPE.md         # how to finish a card (also read by the dashboard's worker)
 │   ├─ bridge.md              # how to run the local telescope bridge
 │   ├─ TEST-PLAN.md           # real-hardware test checklist (mount + phone capture)
 │   ├─ NOTES.md               # dated session notes (moved here — kept off the public site)

@@ -776,3 +776,8 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Pick up next: the other giants (Vredefort, Sudbury, Popigai, Chesapeake Bay, Manicouagan, Nördlinger Ries, ALH 84001, Hoba, Australasian).
 - `npm test` failed once while other checks ran beside it, then passed four times alone. Likely the timing check in `tools/test-security.mjs`; run the tests by themselves.
 - Vredefort is researched (page text, 8 pictures), card not written yet. Hooks: San carvings on rock the impact melted, about 15 miles of crust tipped on its side, the visitor center still unopened (June 2026).
+
+### Cards can now be built by the dashboard's worker
+
+- Mike asked for the card work to run by itself, with pauses when credits run out. The Projects Dashboard's worker already does that; AstroLAB now has a recipe (`docs/CARD-RECIPE.md`), a permanent workspace (`C:\TEMP\AstroLAB-beta-desk`), stored tools and one to-do per giant card.
+- Not started. Mike starts it. Asked the dashboard for an AstroLAB-only start button and an alert when the worker needs him.

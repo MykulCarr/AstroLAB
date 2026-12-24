@@ -116,6 +116,8 @@ does not gate what the page fetches. The full list is in the header comment of
   `beta.astrolaboratory.net` (behind Access, own `astrolab-beta` bucket). Try
   risky changes there before deploying `main`. `npm run beta:data` copies live's
   launches/fireballs/feed into beta first, so the two compare like for like.
+- **Card work (the content rework):** follow [docs/CARD-RECIPE.md](docs/CARD-RECIPE.md). It happens on the
+  local-only branch `sketches`, checked out at `C:\TEMP\AstroLAB-beta-desk`. Never push that branch.
 - **Don't hand-roll the top bar/footer** — `assets/astro-shell.js` owns them.
 - **Everything in the deploy root is public, including dotfiles.** Hide
   local-only paths with a `functions/<dir>/_middleware.js` (returns 404);
