@@ -750,3 +750,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Corrected on beta: the crater is named for the village of Chicxulub Pueblo, not the port; the first-day rock in the 2016 core is about 425 feet, not 300.
 - Unsettled: the Sierra Papacal crater museum is listed as closed for remodeling by Mexico's culture ministry, while its own site takes sign-ups. The card says to ask first.
 - Pick up next: Tunguska, Chelyabinsk and Meteor Crater to the same template.
+
+### Tunguska, the second full card (beta only)
+
+- Mike approved the template and the Chicxulub card. Tunguska now has every tab; 2 of 83 cards are finished.
+- New for blasts in the air: four drawings in `card-more.js` (`streak`, `squash`, `blast`, `wings`), and a card can say what its dashed ring means (`ring`), so a place with no crater still gets a map and slice. Chelyabinsk can use both.
+- "80 million trees" is a mistake copied since the 1930s (Boslough, 2025 and 2026). Don't repeat it on any page.
+- The 2019, 2025 and 2026 studies were read through Wikipedia, because the journals refuse scripts. The card's "checked" line says so.
+- Places in Russia carry the State Department's "do not travel" notice. Do the same on Chelyabinsk and Popigai.
+- Pick up next: Chelyabinsk, then Meteor Crater.
