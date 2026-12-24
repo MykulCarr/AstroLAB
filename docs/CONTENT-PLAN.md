@@ -49,11 +49,26 @@ between cards.
 5. **Where it stands now**, with a date. Finished things say how they ended.
 6. **Key numbers**, in US units.
 7. **More to see:** more pictures, and a video where a good official one exists (plays only after a tap).
-8. **Sources:** the official page first, then the paper or archive. Wikipedia is extra, never the only one.
+8. **Sources:** the official page and the paper where they exist. Wikipedia and Atlas Obscura count as good
+   sources too (Mike, 2026-12-24).
 9. **Related cards:** the comet links to its mission, the mission to its planet, the planet to tonight's sky.
 10. **Checked on** a date, against a named source.
 
 A small card can skip a line that has nothing true to say. It can't skip 1, 2, 8 or 10.
+
+**Robust, not sparse** (Mike, after seeing Chicxulub, 2026-12-24). A famous subject gets the depth it deserves:
+
+11. **The science, field by field:** geology, fossils, archaeology, climate, oceans, chemistry, whatever has
+    touched the subject. Each finding has its own source and says whether it's settled or still argued.
+12. **Where it is:** on a globe, plus real satellite pictures and the shape of the land, with a scale bar.
+    As detailed as we can get.
+13. **What nobody knows yet.** If there's no study behind something, say so plainly: the gap is worth showing.
+14. **Our own look,** where public data lets us measure something ourselves. Always labeled as ours, with how
+    it was done and what it can't show. It's a measurement, never dressed up as a published study.
+15. **No picture anywhere?** Draw it from real data, labeled as ours.
+
+**Suspected things get cards too,** in their own group, each with a plain verdict: very likely, still argued,
+or not an impact. They're never mixed in as facts.
 
 ## What a page looks like
 
@@ -113,3 +128,4 @@ Alongside, as each page comes up: US units and dates, and the known bugs in TODO
 1. The finished-card list is complete.
 2. Impacts is the pilot, and it's the place to be creative with layout (tabs).
 3. Pictures go in Cloudflare storage.
+4. Cards must be robust: every field of study, the place itself from above, the gaps, and our own measurements.

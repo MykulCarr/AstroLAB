@@ -726,3 +726,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Wikimedia limits full-size downloads: one at a time, and wait as long as its Retry-After says (10 minutes).
 - **Fixed live the same day (Mike OK'd):** Houston's tag said 26 kilotons (it was 26 tons, NASA ARES); Zagami is no longer the largest Mars meteorite (NWA 16788, 54 pounds, is); Gancedo isn't clearly the second-heaviest (Ahnighito is about equal).
 - Pick up next: the next batch of cards, the 12 other asteroids caught before they hit (ESA and NASA pages for each).
+
+### Chicxulub in depth, and the suspected impacts (beta only)
+
+- Mike found the cards sparse: "robust is the word". Chicxulub is now the model: 13 findings by field (each says settled, new or still argued, with its own source), what nobody knows yet, and a Where tab.
+- **Where tab** (`concepts/card-where.js`): a globe on every card with a place; 20 sites also get a satellite picture, and 18 of those a relief map and a measured slice you can slide along. Pictures and heights come from `python tools/crater-maps.py [id]` on the branch: Sentinel-2 cloudless 2016 (later EOX years are non-commercial), AWS Terrain Tiles, and USGS aerial photos and heights for Meteor Crater and Upheaval Dome. Luna and Patom have no relief: the height data is too coarse.
+- **19 suspected impacts**, each with a verdict; hollow dots on the map, left out of the timeline. Recent changes to know: Silverpit very likely since 2025, North Pole Dome re-dated in 2026, the Tall el-Hammam ("Sodom") paper withdrawn in April 2025, and a 2026 study calling Luna a Bronze Age copper works.
+- Wikipedia and Atlas Obscura count as sources now. The card checker asks for the science and the unknowns instead, so only Chicxulub passes the new bar.
+- Not read directly because the sites refuse scripts: Esri's Maya settlement count, the 2026 Luna paper, Smithsonian on North Pole Dome. Their claims come from search summaries or Wikipedia.
+- Pick up next: bring the other 11 finished cards up to Chicxulub, then the rest in batches. Before live: /sources credits for EOX, USGS, the height data and the new photos.
