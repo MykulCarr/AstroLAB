@@ -795,3 +795,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The visitor center there was still shut in June 2026. Its opening, and the 2027 races, need a yearly re-check.
 - Mike approved the smaller layout ("perfect"). It's in CONTENT-PLAN.md and CARD-RECIPE.md now.
 - Pick up next: Sudbury, then the other seven big ones, then the 67 smaller cards in batches.
+
+### Sudbury finished on beta
+
+- 7 of 83 cards are finished. New drawings: `sink` (metal settling in melted rock) and `squeeze` (a round crater pushed into an oval).
+- Best sources were Ontario's own free GeoTours leaflets (PDF). The "astronauts came because it looked like the Moon" story is a myth, per a geologist who was there.
+- Comet or asteroid is still open, so the card says so. Laurentian's hot-springs page was down; another source is used.
+- Needs a yearly re-check: the Superstack coming down, Dynamic Earth prices, the July 10 and 11, 2027 festival.
+- Pick up next: Popigai, then the other six big ones, then the 67 smaller cards in batches.
