@@ -11,6 +11,7 @@ docs/NOTES.md), so try changes on beta instead.
 - site: AstroLAB, the public site (www, redirects to the bare domain) | external: https://www.astrolaboratory.net/
 - site: AstroLAB, the public site (Cloudflare Pages address) | external: https://astrolab-bud.pages.dev/
 - site: AstroLAB beta (behind Cloudflare Access, own R2 bucket) | external: https://beta.astrolaboratory.net/
+- site: AstroLAB rework checklist, on beta | external: https://beta.astrolaboratory.net/concepts/progress
 - site: AstroLAB beta (Cloudflare Pages address, behind Access) | external: https://beta.astrolab-bud.pages.dev/
 
 No Tailscale or LAN address: the site runs only on Cloudflare. The telescope
