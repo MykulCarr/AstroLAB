@@ -742,3 +742,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The slice now runs north to south through Chicxulub Puerto and Merida, not west to east along the coast. Places come from Wikipedia's coordinates; positions on the picture are calculated, not placed by eye (except Lonar town and Meteor Crater's visitor center, read off the satellite picture).
 - The minutes (0, 1, 3, 4, 5, 10) are the frames of the computer model in Morgan et al. 2016. The drill depths are from GSA Today.
 - Left out for lack of a source we could read: how deep the first bowl was, and "a peak higher than Everest".
+
+### Every item links somewhere, and "Go and see" (beta only)
+
+- Mike: text with nothing behind it is "like a news site with only headlines". Every place, story step, number and open question on Chicxulub now has a link, and `tools/check-cards.mjs` lists dead ends on the other cards.
+- New tab, Go and see: seven places in the crater, plus Trinidad Lake (Colorado), Edelman Fossil Park (New Jersey) and Stevns Klint (Denmark). No festival about the crater itself turned up.
+- Corrected on beta: the crater is named for the village of Chicxulub Pueblo, not the port; the first-day rock in the 2016 core is about 425 feet, not 300.
+- Unsettled: the Sierra Papacal crater museum is listed as closed for remodeling by Mexico's culture ministry, while its own site takes sign-ups. The card says to ask first.
+- Pick up next: Tunguska, Chelyabinsk and Meteor Crater to the same template.

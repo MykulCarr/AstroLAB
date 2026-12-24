@@ -82,6 +82,7 @@ Its tabs, in order:
 | How it happened | the physics on a clock, with simple drawings labeled as ours |
 | The science | each finding under its real branch name with a plain meaning, how settled it is, and its sources; then what nobody knows yet |
 | Where | picture from above with places named, the slice line and its traveling dot, the slice, a globe, what's there now, what the drill met |
+| Go and see | museums, towns, trails, festivals and dig days, at the site or elsewhere, with a picture, what to expect and links |
 | Lore and oddities | the name, beliefs, tales of the finding, strange facts, each with a source |
 | Pictures, Sources | everything, credited |
 
@@ -91,6 +92,11 @@ Three tiers (`tier` on each card; `tools/check-cards.mjs` asks for the right thi
 2. **Most cards:** story, science, where, and something odd or unknown.
 3. **Small falls and near misses:** story, where it stands, and one bit of science or something odd. New ones
    get this straight away, because what just happened is what we want to know first.
+
+**Nothing on a card is a dead end** (Mike, 2026-12-24: "like a news site with only headlines" is what to
+avoid). Every place, story step, number, finding, open question and odd fact links to somewhere you can
+read more. The card checker lists the ones that don't. If a crater has no museum or festival, link the
+town and say plainly that none was found; opening hours are always "check before you go".
 
 **Never make it up.** If a tab has nothing true to say, the card doesn't show it.
 
