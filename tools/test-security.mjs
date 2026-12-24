@@ -74,6 +74,8 @@ const timeIt = async (guess) => {
   for (let i = 0; i < runs; i++) await secretEquals(guess, target);
   return (performance.now() - started) / runs;
 };
+// Warm up first: whichever guess ran first used to look slower, and the check failed now and then.
+for (let i = 0; i < 5; i++) await timeIt("warm-up");
 const near = await timeIt("A".repeat(63) + "B");
 const far = await timeIt("B".repeat(64));
 const skew = Math.abs(near - far) / Math.max(near, far);
