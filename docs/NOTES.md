@@ -782,3 +782,4 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Mike asked for the card work to run by itself, with pauses when credits run out. The Projects Dashboard's worker already does that; AstroLAB now has a recipe (`docs/CARD-RECIPE.md`), a permanent workspace (`C:\TEMP\AstroLAB-beta-desk`), stored tools and one to-do per giant card.
 - Not started. Mike starts it. Asked the dashboard for an AstroLAB-only start button and an alert when the worker needs him.
 - **The checklist:** `https://beta.astrolaboratory.net/concepts/progress` lists finished cards and pages with links and the time each was added. It fills itself from `added` in the card file; `check-cards.mjs` fails a finished card without one.
+- **Worker stopped the same evening.** Mike tried one card, then chose to do the big ones here together and make a lighter template for the 68 smaller ones. The worker wrote no card.
