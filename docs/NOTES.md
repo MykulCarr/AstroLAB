@@ -818,3 +818,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Left out for lack of a source: where the tektites are on show today beyond visitors' photos (Griffith, Odessa), marked "check first".
 - Recheck in spring 2027: Cape Charles Museum hours (closed for winter), LOVE Run on April 24, 2027.
 - Pick up next: Manicouagan, then Nördlinger Ries, ALH 84001, Hoba, Australasian, then the 67 smaller cards.
+
+### Manicouagan finished on beta
+- Full card with nine new pictures (one is a declassified US satellite photo from about 1964, before the lake filled) and a new `moat` drawing of the water rising.
+- Age kept at "about 214 million" to match NASA; the newer 215.4 date is explained on the card. Asteroid size is listed as open: 3 miles (NASA) against 4.5 to 6.5 (2026 model).
+- The Innu of Pessamit's side of the dam is told from Université Laval and Hydro-Québec's own page.
+- Recheck in spring 2027: dam tour dates, Baie-Comeau painting symposium (June 16 to 20, 2027), Festival Eau Grand Air's 2027 date.
+- Pick up next: Nördlinger Ries, then ALH 84001, Hoba, Australasian, then the 67 smaller cards.
