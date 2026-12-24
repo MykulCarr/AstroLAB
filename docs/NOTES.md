@@ -803,3 +803,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Comet or asteroid is still open, so the card says so. Laurentian's hot-springs page was down; another source is used.
 - Needs a yearly re-check: the Superstack coming down, Dynamic Earth prices, the July 10 and 11, 2027 festival.
 - Pick up next: Popigai, then the other six big ones, then the 67 smaller cards in batches.
+
+### Popigai finished on beta
+
+- 8 of 83 cards are finished. New drawing `shell`: the thin zone where graphite became diamond.
+- Best sources: the 1997 expedition's own report (PDF) and a declassified 1967 satellite picture. River and village positions came from OpenStreetMap.
+- The date (35.7 or 33.7 million years) and any link to an extinction are still argued; the card says so.
+- Go and see carries the State Department's do-not-travel notice for Russia, plus Arkansas, Nördlingen and Massignano. Yearly re-check: Arkansas prices, the travel notice.
+- Pick up next: Chesapeake Bay (it hit about the same time), then Manicouagan, Nördlinger Ries, ALH 84001, Hoba, Australasian, then the 67 smaller cards.
