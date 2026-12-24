@@ -712,4 +712,7 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - State lines, borders and lakes are Natural Earth (public domain), stored on our own site.
 - Before it goes live: /sources credits (Perseid, Space Station meteor, Meteor Crater, Chicxulub, Dimorphos, Natural Earth), docs, and the asteroid list's km and UTC to US style.
 - **Direction change (Mike, same day):** the rides are fun once but get in the way of the content. They become an optional side trip, and the real work is the content of every card. Plan: [CONTENT-PLAN.md](CONTENT-PLAN.md). No rush, fully planned.
-- Pick up next: Mike's answers to the three questions at the end of that plan, then three sample cards on beta.
+- Mike agreed to the plan and asked for tabs instead of one long page. Three sample cards are on beta at `/concepts/cards` (Chelyabinsk, Voyager 1, the Crab Nebula): one data file `concepts/cards.json`, drawn by `card.js`.
+- The dust video (30 MB, over the 25 MB file limit) is in the beta bucket at `pics/chelyabinsk/dust.mp4`, served by `functions/pics/[[path]].js` on the branch. Source: NASA SVS 11325, `11336-540-MASTER_high.mp4`.
+- Found on the way: today's Messier page doesn't have Hubble's March 2026 Crab result, and one NASA page gives Chelyabinsk's weight as 24,000 pounds (JPL: about 11,000 tons, which is right for its size).
+- Pick up next: Mike's look at the cards, then plan step 2 (picture bucket, card checker) and the Impacts page with tabs.

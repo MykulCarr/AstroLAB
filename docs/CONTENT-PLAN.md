@@ -1,6 +1,6 @@
 # Content plan: every card, done properly
 
-Draft for Mike, 2026-12-24. Nothing here is built until he agrees to it. Beta first, always.
+Agreed by Mike, 2026-12-24. Beta first, always. Step 1 (three sample cards) is on beta, waiting for his look.
 It replaces the "discovery center" plan in NOTES.md (same date).
 
 ## The goal, in Mike's words
@@ -57,9 +57,11 @@ A small card can skip a line that has nothing true to say. It can't skip 1, 2, 8
 
 ## What a page looks like
 
-Top to bottom, the same everywhere: what's happening now, then the cards (picture first, searchable
-and filterable as today), then the history as a timeline, then sources. Tapping a card opens its full
-story at its own address, so it can be shared. "Take the ride" sits quietly near the top.
+**Tabs, not one long scroll** (Mike's idea, 2026-12-24). A page has a few tabs under its name, for
+example Impacts: Cards, Timeline, Map, Latest fireballs, How it works. Tapping a card opens its full
+story at its own address, with its own tabs: At a glance, Story, Pictures, Sources. Every tab has a
+link that can be shared, works from the keyboard, and is still found by the browser's own search.
+Related cards and "Take the ride" sit below, whichever tab is open.
 
 ## Keeping it current without anyone remembering
 
@@ -80,7 +82,13 @@ story at its own address, so it can be shared. "Take the ride" sits quietly near
 - Copies are stored on our own site, never loaded from someone else's, so visitors stay private.
 - Two sizes each. At roughly 100 KB apiece, 578 cards come to about 120 MB. That is too much to
   keep in Git comfortably, so they'd go in the Cloudflare storage we already use (free up to 10 GB),
-  in a public area kept apart from the private Observatory photos.
+  in a public area kept apart from the private Observatory photos. Agreed 2026-12-24.
+- For the full set, use a separate public bucket with its own address, not the `/pics/` route the
+  samples use. That route costs one Function call per picture, out of 100,000 free a day, and a page
+  of 60 cards would eat through that. It's fine for the odd video.
+- Keep the originals somewhere besides that bucket, or a script that can fetch them again.
+- A picture on a NASA page isn't always NASA's: its Chelyabinsk photos belong to the photographer. Read
+  the credit every time.
 
 ## The order
 
@@ -100,8 +108,8 @@ Each step ends on beta with Mike looking at it. Nothing goes live without his OK
 
 Alongside, as each page comes up: US units and dates, and the known bugs in TODO.md.
 
-## Questions for Mike
+## Decided (Mike, 2026-12-24)
 
-1. Is the card list above right? Anything missing or not worth it?
-2. Is Impacts the right pilot, or would he rather start with Missions?
-3. Can the pictures go in Cloudflare storage as described?
+1. The finished-card list is complete.
+2. Impacts is the pilot, and it's the place to be creative with layout (tabs).
+3. Pictures go in Cloudflare storage.
