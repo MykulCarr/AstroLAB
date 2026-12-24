@@ -3,8 +3,7 @@
 For any session, including the dashboard's worker running with nobody there. What a finished card holds, and
 why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep each card goes" first.
 
-**Not for the worker yet** (Mike, 2026-12-24): the big cards are done with him in a live session, and a lighter
-template for the smaller ones comes first. A session running unattended stops here: `RESULT: failed`, no changes.
+**Not for the worker yet** (Mike, 2026-12-24): cards are done with him in a live session. A session running unattended stops here: `RESULT: failed`, no changes.
 
 **One card (or one batch) per session, about 45 minutes.** The worker cuts a session off at 60.
 
@@ -25,7 +24,8 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
 
 ## Steps
 
-1. **Look at a finished card** of the same tier. `meteor-crater` is the best full one: copy its fields and shape.
+1. **Look at a finished card** of the same tier: `meteor-crater` or `vredefort` for a big one, `sutters-mill` for a
+   smaller one. Copy its fields and shape. The page picks one page or tabs by itself.
    Check the work folder for `<id>-notes.md`; someone may have done the research.
 2. **Research.** Official pages and papers first, then Wikipedia and good local news.
    `node tools/cards/read.mjs -g "words to find" <url>` prints a page's text. Cover the science by named branch, the

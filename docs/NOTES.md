@@ -788,3 +788,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 
 - Mike picked a mix: one page when the content about fills one, tabs when there's more. `concepts/card-short.js` decides (under 650 words and no map of its own; big impacts always keep tabs). The sample is Sutter's Mill, `/concepts/card?id=sutters-mill`.
 - Once he's happy with it: write it into CONTENT-PLAN.md and CARD-RECIPE.md, then do the other 67. Vredefort is the next big one.
+
+### Vredefort finished on beta, small-card layout approved
+
+- 6 of 83 cards are finished. New drawing `roots`: what's left when a crater wears away.
+- The visitor center there was still shut in June 2026. Its opening, and the 2027 races, need a yearly re-check.
+- Mike approved the smaller layout ("perfect"). It's in CONTENT-PLAN.md and CARD-RECIPE.md now.
+- Pick up next: Sudbury, then the other seven big ones, then the 67 smaller cards in batches.

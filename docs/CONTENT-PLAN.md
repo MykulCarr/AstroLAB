@@ -93,6 +93,12 @@ Three tiers (`tier` on each card; `tools/check-cards.mjs` asks for the right thi
 3. **Small falls and near misses:** story, where it stands, and one bit of science or something odd. New ones
    get this straight away, because what just happened is what we want to know first.
 
+**The smaller cards use one page, or tabs when they outgrow it** (Mike approved it on Sutter's Mill, 2026-12-24).
+Tiers 2 and 3 hold: why it matters, where it stands, up to four numbers, the story in 3 or 4 dated steps, two or
+three things worth knowing (each with its branch of science, or an odd fact), one or two places to go and see, a
+globe, and sources. About 350 to 600 words. `concepts/card-short.js` picks the layout: one page when the words about
+fill one, tabs when there are more or the card has its own map. Suspected impacts also give the case for and against.
+
 **Nothing on a card is a dead end** (Mike, 2026-12-24: "like a news site with only headlines" is what to
 avoid). Every place, story step, number, finding, open question and odd fact links to somewhere you can
 read more. The card checker lists the ones that don't. If a crater has no museum or festival, link the
