@@ -24,6 +24,7 @@
 
    Unlock:  /observatory/?key=<PRIVATE_KEY>   → sets the cookie, redirects clean
    Re-lock: /observatory/?lock=1              → clears it (preview as the public)
+   Also unlocked by opening /admin (Cloudflare Access proves it's the owner).
 
    PRIVATE_KEY is a Pages secret, so it stays out of the repo:
      wrangler pages secret put PRIVATE_KEY --project-name astrolab            */
@@ -48,6 +49,10 @@ export async function notFound(request) {
 
 const setCookie = (value, maxAge) =>
   `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+
+/** The unlock cookie, for a route that has already proven the owner by stronger
+    means (Cloudflare Access on /admin), so the menu shows the owner pages there too. */
+export const unlockCookie = () => setCookie("1", MAX_AGE);
 
 export async function privateGate({ request, env, next }) {
   const url = new URL(request.url);

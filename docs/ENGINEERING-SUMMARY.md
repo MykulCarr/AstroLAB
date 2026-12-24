@@ -532,7 +532,7 @@ four places:
 | ------- | -------- |
 | `/observatory/`, `/telescope/` | their own `_middleware.js` (directory pattern) |
 | `/capture` | `functions/_middleware.js` — it sits at the root, where the directory pattern can't reach; matched after stripping `.html` and a trailing slash |
-| `/admin`, `/admin/upload` | **not** this gate: Cloudflare Access plus a JWT check in `functions/admin/_middleware.js` (see Admin above) |
+| `/admin`, `/admin/upload` | **not** this gate: Cloudflare Access plus a JWT check in `functions/admin/_middleware.js` (see Admin above). Once past it, that middleware also sets the unlock cookie (`unlockCookie()`), so opening `/admin` shows Observatory/Telescope in the menu on that host |
 | `/api/captures` | `isUnlocked()` checked in the route |
 | `/media/*` | `functions/media/_middleware.js` |
 
