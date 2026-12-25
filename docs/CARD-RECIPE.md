@@ -16,7 +16,7 @@ why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep 
 | What | Where |
 | --- | --- |
 | The beta workspace: branch `sketches` of this repo | `C:\TEMP\AstroLAB-beta-desk` |
-| The cards | `concepts/impact-cards.json` and `concepts/sun-cards.json` there, one card per line |
+| The cards | `concepts/impact-cards.json`, `sun-cards.json` and `planet-cards.json` there, one card per line. The model for a planet is `mars`; its extra fields are in HANDOFF.md |
 | Pictures the cards use | `concepts/img/cards/` there |
 | Card tools | `tools/cards/` there |
 | Original pictures, credits, research notes | `C:\TEMP\AstroLAB-card-work` (kept outside so it is never uploaded) |
@@ -43,7 +43,7 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
    That puts it on the checklist, `https://beta.astrolaboratory.net/concepts/progress`. A redone *page* gets
    `beta` and `added` in `concepts/progress.json` instead.
    Then run `node tools/cards/record.mjs`, so the front page knows about it.
-5. **Raise the `?v=` stamps** in `concepts/*.html`, `concepts/card.js` and `concepts/impact-cards.js`, all to the same new value.
+5. **Raise the `?v=` stamps** in `concepts/*.html`, `concepts/card.js` and every `concepts/*.js` that has one (search the folder for the old value), all to the same new value.
 6. **Check, one after the other:** `npm run lint`, `npm test` (alone: its timing check trips on a busy PC),
    `node tools/check-cards.mjs --links`.
 7. **Photograph it** with `node tools/cards/shots.mjs . <a temp folder> ...` at phone, upright and desktop, every tab, and

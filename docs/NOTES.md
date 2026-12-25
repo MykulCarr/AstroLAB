@@ -1179,3 +1179,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - No feedback, approvals or lookup notes from Mike yet (66 waiting).
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Planets, the Moon and Our Place in Space: the card list, then Mars as the sample.
+
+### Mars, the first planet card, is on beta (December 25, 2026)
+- `/concepts/card?id=mars`: 24 pictures, a live panel, a globe of Mars to turn and tap, 14 years of Curiosity's weather, and a "When to look" slider for the next good times. Waiting for Mike's Approve on the checklist.
+- The card list for the section is settled: 33 cards in one file, `planet-cards.json`. The choices and reasons are in HANDOFF.md.
+- Checked: lint, 24 tests and the card checker pass. All 119 outside links opened. Mars's facing side and day count match NASA's. Photographed at phone, upright tablet and desktop, locally and in part on beta: no sideways scroll, no small targets. A tap on a weather button before the readings loaded was ignored; fixed.
+- Not checked: other browsers than Chrome, a real phone, and a real approval on Mars (only Mike can do that).
+- Mike approved the Sun card, the Sun page and The Record on the checklist. No feedback, no lookup notes (67 links waiting, 1 new for Mars).
+- Looked up again: no word yet on Solar Orbiter's Venus flyby. Starlink 3401 was still being tracked early on December 25.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: the Moon card.
