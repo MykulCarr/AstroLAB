@@ -844,3 +844,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Left out: a Commons photo of a meteorite being picked up, because its caption names a different photographer than its credit.
 - Recheck in spring 2027: Mars New Year festival (June 11 and 12, 2027), Space Center Houston and Maine museum prices, and what the 2026-27 meteorite season found.
 - Pick up next: Hoba, then Australasian, then the 67 smaller cards.
+
+### Hoba finished on beta
+- 13 of 83 cards are finished. Six new pictures, a map, and two new drawings: `brake` (a slab falling flat side first) and `erased` (a hole worn away around it).
+- Corrected: the famous plow-and-ox story isn't how the finder told it. His signed 1954 statement says he was hunting and sat on it, and that Mrs. Brits did the first digging.
+- Corrected: Wikipedia's 6,200 mph landing speed doesn't fit the 2013 study. Our own math for a slab this size gives about 700 mph; the card labels it as ours.
+- Weight is now 66 US tons (60 metric, Spencer's 1932 measurement). The date of New York's offer to buy it is given as unsettled.
+- Not read directly: the 2013 landing study, Spargo's 2008 history and the 1968 dating paper (their sites refuse scripts). The card's "checked" line covers the first two; the third is under "What nobody knows".
+- Skipped a Commons picture filed under Hoba that comes from a 1901 leaflet, before Hoba was found.
+- Where tab: a card with its own `middle` now starts the slice at that spot (this also moves Chelyabinsk's start to under the flash).
+- Recheck in spring 2027: entry fee, museum hours, Tsumeb Copper Festival's 2027 dates.
+- Pick up next: Australasian, the last big one, then the 67 smaller cards.
