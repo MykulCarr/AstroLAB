@@ -951,3 +951,15 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Writers, in `C:/TEMP/AstroLAB-card-work`: `irons-1.py`, then `polish-3.py`. Don't rerun `irons-1.py` alone: it undoes the polish. Next time copy `irons-1.py` and read `before-batch-8.json`. The one-page layout shows picture credits but not captions, so anything important about a photo goes in the text.
 - Recheck in spring 2027: Agpalilik's return and whether Copenhagen's new museum (opens March 6) shows it, Campo del Cielo park hours, Sinaloa's travel level, Grand Ronde's June visit to Willamette.
 - Pick up next: the eighth batch (Nadir, Silverpit, Upheaval Dome, Hiawatha, Eltanin, North Pole Dome, Luna). After that: Deniliquin, Wilkes Land, Lake Cheko, Bedout, Shiva, Burckle, Younger Dryas, Mahuika, Tall el-Hammam, Richat, Patom.
+
+### Eighth batch of smaller cards on beta: Nadir to Luna
+- 70 of 81 impact cards are finished; 11 smaller ones are left. New: Nadir, Silverpit, Upheaval Dome, Hiawatha, Eltanin, North Pole Dome, Luna.
+- Corrected: Nadir was "Confirmed in 2024"; now "Very likely, not drilled yet" (its finder says most experts want physical proof, and the drilling program calls it a candidate). News: the "Into the Nadir" drilling trip is planned for early 2028.
+- Still argued, and the cards say so: Silverpit (two shocked grains in 2025; no published reply found from the salt side), North Pole Dome (3.02 billion years, or under 2.7), Luna (a 2024 impact claim against a 2026 copper-slag study; no reply found from the 2024 team). Hiawatha is 58 million years old but undrilled.
+- Upheaval Dome: the park's own page and its overlook sign give different ages. The rocks say under 170 million years.
+- Not read directly (sites down or refusing scripts): the 2024 Nadir, 2025 Silverpit, 2026 Luna and 2026 North Pole Dome studies. Those cards rest on university pages, summaries and news. Most are on Mike's running list, which now has 34, none done yet.
+- Chicxulub: added the 2028 drilling and "Did the sky cook them?" (one team's model, July 2026). Removed the crater museum's "2016 drilling" exhibit, which we couldn't confirm; added the Mérida museum's hours.
+- Reading pass: full body text of Kaali to Bosumtwi, Tunguska, Chelyabinsk and Chicxulub is done, so every card finished before this batch has now had one. `claim-check.py` ran on the seven new cards and Chicxulub only; four Chicxulub claims still cite pages that refuse scripts.
+- Writers, in `C:/TEMP/AstroLAB-card-work`: `suspects-1.py`, then `polish-4.py`. Don't rerun `suspects-1.py` alone: it undoes the polish. Next time copy `suspects-1.py` and read `before-batch-9.json`.
+- Recheck in spring 2027: Nadir's applications and dates, replies on North Pole Dome, Luna and Silverpit, the Canyonlands fee, next season's Rann Utsav dates.
+- Pick up next: the ninth and last batch of smaller ones (Deniliquin, Wilkes Land, Lake Cheko, Bedout, Shiva, Burckle, Younger Dryas, Mahuika, Tall el-Hammam, Richat, Patom).
