@@ -143,19 +143,37 @@ Related cards and "Take the ride" sit below, whichever tab is open.
 
 ## The order
 
-Each step ends on beta with Mike looking at it. Nothing goes live without his OK.
+Reordered by Mike, 2026-12-24, once Impacts was finished: the first two pages of the site come next, then the rest.
+One section at a time, one card at a time. Each step ends on beta with Mike looking at it. Nothing goes live
+without his OK.
 
-0. **Agree on this plan.**
-1. **Three sample cards**, finished completely, to settle the look: one mission, one impact, one Messier object.
-2. **The tools:** picture storage, the card checker, the score on /admin.
-3. **Impacts, all 62.** The pilot: a real page, small enough to learn from. Fix the recipe here.
-4. **Missions, 162**, in batches: the 10 unfinished and unchecked ones first, then the famous ones, then the rest.
-5. **Planets, the Moon and Our Place in Space**, 35.
-6. **Deep Sky and its five pages**, 73.
-7. **Messier**, 110. Mostly pictures, descriptions and "what you'll really see".
-8. **Comets**, 56, then **Currents**, 56, then **The Frontier**, 24.
-9. **The front page**, last, because by then it has real content to show.
-10. **Rides** for the other pages, only once their content is done.
+**The same for every section (the credo):** everything in "What a finished card has" and "The template" above. Robust,
+not sparse. Every field of science by name. What's settled, what's argued, what nobody knows. Lore and odd facts. Real
+pictures with credit. Places to go and see. Nothing is a dead end, and nothing is made up. As much as we can know
+about each subject.
+
+**Different for every section:** the list of cards, the tabs, how many get the full treatment, and what's live. So each
+section starts the same way, before any card is written: list its cards, say which are big and which are small, pick its
+tabs, finish **one** card as the sample, and get Mike's OK on that.
+
+Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards on beta, not live; Mike still to look them over).
+
+| # | Section | How many | What makes it different |
+| --- | --- | --- | --- |
+| 1 | **Space Weather** | about 7 (proposed) | It's happening now. Each card puts live readings beside the full story, and says how old the reading is. Proposed: the Sun, sunspots and the 11-year cycle, flares, solar storms, the solar wind, auroras, famous storms (1859 and on). Auroras get "go and see". Fix the old Sun pictures (#1d9h9) here. The page's asteroid list needs a home: here, or with Impacts. |
+| 2 | **The Record** (home) | a front page, not a set of cards | It picks from the other sections: what's new, headlines, events, this month. Impacts and Space Weather give it finished cards to show; it gains more as each section is done. Mike liked a full page, not an airy one. |
+| 3 | **Planets, the Moon, Our Place in Space** | 35 | Few and famous, so nearly all are giants. "Where" becomes a map of the world itself, plus where it is tonight. |
+| 4 | **Missions** | 162 | Too many for all to be giants: about 20 famous ones in full, the rest short, in batches. Unfinished and unchecked ones first. "Where" is where the craft is now; "go and see" is museums and launch sites. |
+| 5 | **Launches** and **The Frontier** | live list, and 24 | Launches updates itself, so the work is the rockets and launch sites behind it. Frontier's text has to move out of the page into a data file first, so tools can check it. |
+| 6 | **Fireballs** and **Skywatch** | live lists | Mostly live data. They need "how it works" and "how to read this", and links to the impact cards. |
+| 7 | **Comets** | 56 | Text and sources are already strong: mostly pictures, lore, and links to their missions and meteor showers. |
+| 8 | **Deep Sky** and its five pages | 73 | Nothing to stand on, so "where" is how far and in what direction, and "how it happened" carries the card. |
+| 9 | **Messier** | 110 | Many small ones, 63 with no description. A picture, a description, and what you'll really see in a telescope. |
+| 10 | **Currents** | 56 | Research still under way, so "where it stands" leads, and the checks come up most often. |
+| 11 | **The Sky, Library** | tools and lists | Last: they mainly need links to and from the finished cards. |
+| 12 | **Rides** | optional | Only for sections whose content is done. |
+
+Missions moved after the planets because every mission card links to where it went.
 
 Alongside, as each page comes up: US units and dates, and the known bugs in TODO.md.
 

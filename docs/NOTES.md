@@ -984,5 +984,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Fixed on beta: Tunguska's size (150 to 300 feet by the page it links to; another NASA page says 130), Sudbury's width (80 to 160 miles), and Chelyabinsk's windows (no cited page gives the 55 miles, so it's gone).
 - Chelyabinsk's 2013 study is readable at csu.ru: 570 kilotons, 1,210 hurt in the city, 3,613 buildings, 18 miles up and the 570 kg piece all match. Off Mike's list, which now has 39.
 - The energies we show for 2019 MO, 2022 EB5, 2024 RW1 and the Bering Sea match NASA's fireball list as of today.
-- Live page: the Bering Sea entry now says 49 kilotons and "almost three months" (`assets/impacts.js`). On `main`, not deployed yet.
+- Live page: the Bering Sea entry now says 49 kilotons and "almost three months" (`assets/impacts.js`). Live since the same evening, Mike's OK.
 - Writer: `polish-6.py` in `C:/TEMP/AstroLAB-card-work`.
+
+### What comes after Impacts (Mike's call)
+- Order agreed: Space Weather, then The Record (home), then the rest. The full queue, with how each section differs, is in docs/CONTENT-PLAN.md under "The order". Same philosophy for all, a different approach for each.
+- Claude's part of that queue, for Mike to change: the order from 3 on, and the seven Space Weather cards.
+- The integrity check is a session with Mike (YOUR-TURN.md). A US/metric switch is for later. Mike works through the blocked pages over time.
+- Pick up next: Space Weather's card list and tabs, then the Sun card as the sample.
