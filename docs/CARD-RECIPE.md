@@ -56,6 +56,7 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
 - **Never make it up.** No source, no sentence. If a source is one side's word, say whose. A tab with nothing true to say isn't shown.
 - **Nothing is a dead end:** every fact, place and number links to where you can read more.
 - Plain words, short sentences, US units, US dates, 12-hour time. Visible credit beside every picture.
+- **A page that refuses scripts goes to Mike.** Mike does those lookups (Mike's rule, December 25, 2026). Add it to the list, never push past the block. How: HANDOFF.md, "Pages Claude can't open".
 - Prices, hours and festival dates carry the year they were seen.
 - Go and see: if the US State Department says "do not travel" (level 4), say so there and link it.
 - Dates that are argued get "Still argued" or "Not proven", never "Settled".

@@ -1112,3 +1112,16 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `halloween.py` in `C:/TEMP/AstroLAB-card-work` (the readings are `hw03/needles.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at the card, then the 2012 storm that missed. Leads are in docs/HANDOFF.md.
+
+### The storm that missed is on beta (December 25, 2026)
+- `/concepts/card?id=storm-2012`: 8 story steps, 5 steps of how it got so strong, 8 fields of science, 4 unknowns, 5 places to go, 10 pictures, 3 new drawings.
+- Its point: the same spots had already hit us ten days earlier, NOAA's report for the day begins "Solar activity was low", and "twice as bad as Quebec" is only the worst case.
+- Tab "The storm, minute by minute": the magnetism the STEREO-A spacecraft measured. It pointed north first, then south for 23 hours without a break.
+- Mike on the Halloween card: "ok".
+- **New standing rule from Mike:** pages Claude can't open are Mike's to look up. It's in HANDOFF.md and CARD-RECIPE.md. Seven links from the famous storms added to the list, then 14 more from a sweep of all earlier cards and notes; 60 waiting.
+- 2024 XA1 corrected on beta: its 2026 spin study opened this time. It says "a coherent fragment or a cohesive aggregate", not surely one solid rock.
+- Read only in summary: Baker's 2013 study, and the ones on radiation, odds and ozone. The card says so.
+- Checked: lint, tests and the card checker pass, every quote was found on its saved page, this card's links all open (two slow NOAA ones by hand). The link check over all cards found no 404s: what didn't open refuses scripts, was busy, or (two or so) never answered. Every tab photographed locally at three sizes; the first tab and the chart again on beta at phone and desktop.
+- ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `missed.py` in `C:/TEMP/AstroLAB-card-work` (the readings are `ms12/stereo.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at the card, then the Starlink loss of 2022. Leads are in docs/HANDOFF.md.
