@@ -834,3 +834,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Wikipedia's crater article is flagged for AI-written text, so check anything taken from it. The glass distance, the 2,000-year cooling and the metal traces rest on it alone.
 - Recheck in spring 2027: Daniel tower hours (sources disagree), Harburg Castle season, Nördlinger Mess dates, the Town Wall Festival (September 10 to 12, 2027).
 - Pick up next: ALH 84001, then Hoba, Australasian, then the 67 smaller cards.
+
+### ALH 84001 finished on beta
+- 12 of 83 cards are finished. Full card with five new pictures and two new drawings: `spall` (rock thrown off Mars) and `belt` (ice gathering meteorites).
+- `tools/crater-maps.py` can now do Antarctica (`ICE`): USGS Landsat mosaic plus REMA heights. That Landsat server stretches any box that isn't the picture's shape and shows a coarse layer unless asked, so the tool asks in strips and names the sharp layers. Map labels turn dark on ice.
+- Corrected: Clinton spoke on August 7, 1996, not August 6. Time since it left Mars is given as about 16 million years (sources say 15 to 17).
+- The Morris and Rowlands leak story is told as wrong about the leak: Space News had it first (The Space Review).
+- Not confirmed: whether the Smithsonian's piece is on show today. Its pages refuse scripts; a May 2026 newspaper story lists it there. The card says to ask.
+- Left out: a Commons photo of a meteorite being picked up, because its caption names a different photographer than its credit.
+- Recheck in spring 2027: Mars New Year festival (June 11 and 12, 2027), Space Center Houston and Maine museum prices, and what the 2026-27 meteorite season found.
+- Pick up next: Hoba, then Australasian, then the 67 smaller cards.
