@@ -1025,3 +1025,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Sunspots still has no verdict from Mike.
 - Writer: `flares.py` in `C:/TEMP/AstroLAB-card-work` (the count is `flare/count.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at sunspots and flares, then the solar wind. Leads are in docs/HANDOFF.md.
+
+### The solar wind card is on beta (December 25, 2026)
+- `/concepts/card?id=solar-wind`: the Sun in the light where coronal holes look dark, six live readings (speed, is that a lot, when it left the Sun, when the next gust lands, how thick, which way its magnetism points), a chart of the past week, 11 story steps from 1610 to December 2026, 11 fields of science, 9 pictures.
+- New tab, "63 years of wind": our own count of NASA's hourly record, 431,741 hours since 1963. Average 971,000 mph; 2025 was the windiest year since 2003; the same wind tends to come back after 27 days.
+- Sun, sunspots and flares now link to it, and all three still work.
+- One NASA library photo turned out to be © BAE Systems and was swapped before anything went up.
+- Checked: lint, tests and the card checker pass; every tab opened at phone, upright and desktop sizes, then the first screen, chart and count again on beta.
+- The live site doesn't use the NOAA solar wind files that are gone.
+- Sunspots and flares still have no verdict from Mike. ESA hasn't said yet how Solar Orbiter's Venus flyby went.
+- Writer: `wind.py` in `C:/TEMP/AstroLAB-card-work` (the count is `wind/count.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at the three cards, then solar storms. Leads are in docs/HANDOFF.md.
