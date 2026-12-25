@@ -39,9 +39,7 @@ Read them before writing, and hold the finished card up against them.
 > "All handoffs between sessions, cards and sections have to be **descriptive enough for success on the next page, with
 > consistency, accuracy, gripping content**: our credo."
 
-He's also "open to changing names" in every section. Impacts may get a wider name now that it
-  also lists passing asteroids: Mike floated "Impacts & Wanderers" on December 25, 2026, and was offered "Impacts & Near Misses"
-  and "Impacts & Flybys". Not decided, so ask before touching it.
+He's also "open to changing names" in every section. Impacts is now **Impacts & Near Misses** (Mike picked it, December 25, 2026). Its addresses stay the same.
 
 ## The credo as a check, before a card is called done
 

@@ -159,8 +159,8 @@ section starts the same way, before any card is written: list its cards, say whi
 tabs, finish **one** card as the sample, and get Mike's OK on that.
 
 **Names are open, in every section** (Mike, 2026-12-24). The section's name, its tabs, its groups and its cards can all
-change if a plainer or better one exists. Offer name ideas along with the card list; Mike picks. **Impacts** keeps its
-name. Page addresses stay as they are unless Mike says otherwise, because other sites and saved links point at them.
+change if a plainer or better one exists. Offer name ideas along with the card list; Mike picks. **Impacts** is now
+**Impacts & Near Misses**. Page addresses stay as they are unless Mike says otherwise, because other sites and saved links point at them.
 
 Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards and the Passing by tab on beta; Mike calls it done; not live).
 
