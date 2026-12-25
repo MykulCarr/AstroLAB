@@ -1056,3 +1056,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `auroras.py` in `C:/TEMP/AstroLAB-card-work` (the count is `aurora/nights.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at auroras, then the tree-ring storm of 774. Leads are in docs/HANDOFF.md.
+
+### The 774 storm card is on beta (December 25, 2026)
+- `/concepts/card?id=storm-774`, the first of the famous storms: 9 story steps from 774 to 2026, 6 steps of how a tree catches a storm, 9 fields of science, 4 unknowns, 6 places to go, 11 pictures, 5 new drawings, and a new live reading (is there a radiation storm now?).
+- New tab, "13 trees, one storm": open measurements from 13 trees, drawn ring by ring. All 13 jump from 774 to 775 (average 1.2%); 10 peak in 776; the northern six rose a bit more than the southern six.
+- Told as "probably the Sun, not everybody is sure". The red sign in the Anglo-Saxon Chronicle was most likely seen after the storm (775 to 777), so the card says so.
+- Caught on the reread: an oak labeled British is Dutch, and the flare estimate (X285) is above the same review's limit for the Sun (X180).
+- Mike's verdicts: sunspots, flares and solar storms liked; auroras "looks good". The solar wind slot was blank again.
+- Checked: lint, tests and the card checker pass; no dead links on this card (three sites refuse scripts: nature.com, the Tucson lab, the 2026 study's DOI). Every tab opened at phone and desktop sizes (most at upright too), some of them again on beta.
+- Writer: `storm774.py` in `C:/TEMP/AstroLAB-card-work` (the count is `trees/count.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at 774 and the solar wind, then Carrington 1859. Leads are in docs/HANDOFF.md.
