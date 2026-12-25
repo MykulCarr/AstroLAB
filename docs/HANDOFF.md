@@ -64,7 +64,7 @@ He's also "open to changing names" in every section. Impacts keeps its name.
 - 13 cards to go. Big: sunspots and the 11-year cycle, solar flares, the solar wind, solar storms, auroras. Smaller: 774,
   Carrington 1859, New York Railroad 1921, Quebec 1989, Halloween 2003, the 2012 miss, Starlink 2022, Mother's Day 2024.
 - Page tabs shown to Mike, built after the cards: Right now, Cards, Aurora tonight, Famous storms, How it works. The asteroid
-  list would move to Impacts as "Passing by". He said "do it" to the plan and didn't comment on that move.
+  list moves to Impacts as a "Passing by" tab (Mike said yes, December 25, 2026). Not built yet.
 - Then The Record (home), then the queue in CONTENT-PLAN.md, "The order".
 
 ## How this section differs from Impacts
