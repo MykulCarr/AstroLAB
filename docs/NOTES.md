@@ -902,3 +902,25 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The writer is `C:/TEMP/AstroLAB-card-work/witnessed-1.py`; copy it next time.
 - Recheck in spring 2027: Ensisheim's meteorite show (June 19 and 20, 2027) and museum prices.
 - Pick up next: the fourth batch, the rest of the ones seen to fall (Hamburg Michigan, Aguas Zarcas, Winchcombe, Charlottetown, Koblenz, Houston, Jalandhar and so on).
+
+### Fourth batch of smaller cards on beta: seven more seen to fall, Jalandhar to Houston
+- 42 of 83 cards are finished; 39 smaller impact cards are left. New: Hamburg (Michigan), Aguas Zarcas, Winchcombe, Charlottetown, Koblenz, Houston, Jalandhar.
+- The hijacked passc.net link is off the **live** Impacts page too (deployed December 24, Mike's OK).
+- Koblenz: probably a eucrite, perhaps from Vesta. It has no official name, because the owners of the house can't be reached and a 20-gram sample is required.
+- Houston: the stone has been on show, free, at the Houston Museum of Natural Science since November 6, 2026. Corrected "landed on the bed" to "by the bed".
+- Corrected: Hamburg's first stones were found by hunters from Arizona, not Michigan collectors. Its size is listed as unknown (NASA said 6 feet, a 2019 study 1 to 1.6 feet).
+- Not confirmed, and the cards say so: whether pieces are out today at Houghton (Michigan), Tempe and Oberwesel; an official name for Houston. Jahangir's knife is listed as not on view.
+- The Smithsonian's photo of the knife has unclear terms ("usage conditions apply"), so the card shows a public-domain painting instead.
+- The writer is `C:/TEMP/AstroLAB-card-work/witnessed-2.py`; copy it next time. Commons allows only a few downloads at a time: ask for three, then wait.
+- Recheck in spring 2027: whether Koblenz has a name yet, whether the Oberwesel museum (closed until March 31) shows the crumbs, and Winchcombe Museum's hours.
+- Pick up next: the fifth batch (Nakhla, Zagami, Valera, Jilin, Mbale, Wolfe Creek, Lonar and so on).
+
+### Fifth batch of smaller cards on beta, and a recheck of the finished ones
+- 49 of 83 cards are finished; 32 smaller impact cards are left. New: Nakhla, Zagami, Valera, Jilin, Mbale, Wolfe Creek, Lonar.
+- Not proven, and the cards say so: Nakhla's dog, Valera's cow (the signed statement was made 29 years later), and Mbale stones eaten as medicine.
+- Lonar's age is disputed (37,500 or 570,000 years). The 2014 paper refused our scripts, so its figure comes from a search summary; read the paper by hand sometime. In March 2026 temples there were under water; nothing newer found.
+- Rechecked the finished impact cards. Claims: `claim-check.py` lists the ones not found in their cited pages, and those were read by hand (some sites refuse scripts: doi.org, amnh.org, Smithsonian Magazine). Pictures: `check-cards.mjs` now catches items pointing at a missing one.
+- Fixed in the recheck: links for Chelyabinsk's windows, the Ries church and Vredefort's Venterskroon; Hoba's "New York wanted it"; a Sudbury date.
+- Reading pass over headlines, "why" and opening lines: reworded Allende (it clashed with Murchison over "oldest"), Jilin (biggest *stony* meteorite), Wolfe Creek (not a perfect circle), Vredefort (repeated its headline) and 2026 RW1 (would go out of date). The full body text hasn't had that pass.
+- Writers, in `C:/TEMP/AstroLAB-card-work`: `witnessed-3.py`, then `fix-older.py` and `polish-1.py`. Don't rerun `witnessed-3.py` alone: it starts from an older copy and undoes the polish.
+- Pick up next: the sixth batch (Kaali, Gosses Bluff, Kamil, Wabar, Tswaing, Zhamanshin, Bosumtwi).
