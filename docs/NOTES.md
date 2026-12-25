@@ -1027,7 +1027,7 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Pick up next: Mike looks at sunspots and flares, then the solar wind. Leads are in docs/HANDOFF.md.
 
 ### The solar wind card is on beta (December 25, 2026)
-- `/concepts/card?id=solar-wind`: the Sun in the light where coronal holes look dark, six live readings (speed, is that a lot, when it left the Sun, when the next gust lands, how thick, which way its magnetism points), a chart of the past week, 11 story steps from 1610 to December 2026, 11 fields of science, 9 pictures.
+- `/concepts/card?id=solar-wind`: the Sun in the light where coronal holes look dark, six live readings (speed, is that a lot, when it left the Sun, when the next gust lands, how thick, which way its magnetism points), a chart of the past week, 12 story steps from 1610 to December 2026, 11 fields of science, 9 pictures.
 - New tab, "63 years of wind": our own count of NASA's hourly record, 431,741 hours since 1963. Average 971,000 mph; 2025 was the windiest year since 2003; the same wind tends to come back after 27 days.
 - Sun, sunspots and flares now link to it, and all three still work.
 - One NASA library photo turned out to be © BAE Systems and was swapped before anything went up.
