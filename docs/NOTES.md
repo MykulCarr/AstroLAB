@@ -827,7 +827,7 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Pick up next: Nördlinger Ries, then ALH 84001, Hoba, Australasian, then the 67 smaller cards.
 
 ### Nördlinger Ries finished on beta
-- Full card with twelve new pictures, one of them the Apollo 14 crew in a quarry there in 1970, and a new `blanket` drawing of the two layers of thrown-out rock.
+- Full card with eleven new pictures, one of them the Apollo 14 crew in a quarry there in 1970, and a new `blanket` drawing of the two layers of thrown-out rock.
 - NASA's old page for that field trip now lands on a general Apollo page; the card uses apollojournals.org and a NASA history article instead.
 - The "72,000 tons of diamonds" figure has no study behind it that we could find. The card says so, and gives Bavaria's own figure for the church (about a pound).
 - Listed as open: whether Steinheim hit at the same time (a 2020 study says 500,000 years later), and which way the asteroid came from.
