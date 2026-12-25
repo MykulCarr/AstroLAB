@@ -891,3 +891,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - New tools in `C:/TEMP/AstroLAB-card-work`: `batch-shots.mjs` (whole-page pictures of many cards in seconds), `globe-check.mjs`, `cat.mjs` (lists a Commons category; works when its search is busy). The writer is `seen-coming-2.py`; copy it next time.
 - Recheck in spring 2027: Astro Tours Broome, Kitt Peak prices, whether Apache Point's neighboring visitor center reopened.
 - Pick up next: the third batch of the 53 smaller cards.
+
+### Third batch of smaller cards on beta: seven seen to fall, Ensisheim to Carancas
+- 35 of 83 cards are finished; 46 smaller impact cards are left. New: Ensisheim, Sikhote-Alin, Allende, Murchison, Tagish Lake, Park Forest, Carancas.
+- **Hijacked link:** the Earth Impact Database's address (passc.net, also earthimpactdatabase.com) now shows an online-casino page. We found no new address. Replaced with Impact Earth (impact.uwo.ca, Western University) on beta and in `impacts.html` on `main`. Never link passc.net again. A link checker can't catch this: the page answers normally.
+- Corrected: Sikhote-Alin's old "25 tons reached the ground" is less than the 30 or so tons collected, so the total is listed as unknown.
+- Given as argued or unknown: Park Forest's size (1 to 12 tons), Carancas's speed (800 to 15,000 mph) and what made people sick there.
+- Not confirmed, and the cards say so: whether pieces are on show today at the Adler, Meteor Crater, the Royal Ontario Museum, Melbourne Museum and Tucson; the Murchison Heritage Centre's hours.
+- Globe: still blank in 3 of 21 photographs, but `globe-check.mjs` found 0 blank of 32 loads. The photo tool caught it between Chrome dropping the drawing and the redraw.
+- The writer is `C:/TEMP/AstroLAB-card-work/witnessed-1.py`; copy it next time.
+- Recheck in spring 2027: Ensisheim's meteorite show (June 19 and 20, 2027) and museum prices.
+- Pick up next: the fourth batch, the rest of the ones seen to fall (Hamburg Michigan, Aguas Zarcas, Winchcombe, Charlottetown, Koblenz, Houston, Jalandhar and so on).
