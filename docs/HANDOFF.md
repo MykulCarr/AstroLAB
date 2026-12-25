@@ -61,8 +61,8 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 - **Impacts:** done, Mike says (December 25, 2026): 81 cards and the new **Passing by** tab, on beta. Not live; that needs his OK.
   Passing by is `assets/neo-list.js` and `neo-map.js` (shared with today's Space Weather page and the ride) plus
   `concepts/passing.css`. US units, local time, JPL's own uncertainty shown, reloads hourly.
-- **Sun & Space Weather** (Mike's name for it; address stays `/spaceweather`): **the Sun card is done on beta** and is the
-  sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`. It needs his OK before the next card.
+- **Sun & Space Weather** (Mike's name for it; address stays `/spaceweather`): **the Sun card is finished on beta** (last pass
+  December 25, 2026) and is the sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`. Mike said to go on, so **sunspots is next**.
 - 13 cards to go. Big: sunspots and the 11-year cycle, solar flares, the solar wind, solar storms, auroras. Smaller: 774,
   Carrington 1859, New York Railroad 1921, Quebec 1989, Halloween 2003, the 2012 miss, Starlink 2022, Mother's Day 2024.
 - Page tabs shown to Mike, built after the cards: Right now, Cards, Aurora tonight, Famous storms, How it works. The asteroid
@@ -99,7 +99,7 @@ Copy `C:\TEMP\AstroLAB-card-work\sun.py`, the Sun's writer. Leads, to be read ag
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says we haven't seen ESA confirm it. | Next session |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? Nothing from ESA as of December 25. The Sun card says so; change it when they report. | Every session until answered |
 | Parker's 31st pass: update the Sun's "Where it stands". NASA posts at `science.nasa.gov/blogs/parker-solar-probe` | March 2027 |
 | The two December 2026 heating studies: any answer or reply? | Spring 2027 |
 | Griffith and McDonald: days and the $5 price | Each year |

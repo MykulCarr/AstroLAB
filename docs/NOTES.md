@@ -1007,4 +1007,4 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - On branch `sketches` the shared list, map and pop-up now use miles, mph, feet and local time. The list says when JPL isn't sure of a path, and says so when it shows only 30.
 - Today's Space Weather page keeps its own copy of the list until that page is rebuilt. `main` and the live site are unchanged.
 - When this goes live: update ENGINEERING-SUMMARY, STRUCTURE and EXECUTIVE-SUMMARY for the moved list.
-- Mike renamed the section **Impacts & Near Misses** (it was Impacts); addresses stay the same. Pick up next: Mike's OK on the Sun card, then sunspots.
+- Mike renamed the section **Impacts & Near Misses** (it was Impacts); addresses stay the same. The Sun card had its last pass: live readings, links and layout checked, times now say am/pm. Pick up next: sunspots and the 11-year cycle.
