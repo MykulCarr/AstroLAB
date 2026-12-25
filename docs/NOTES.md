@@ -1137,3 +1137,16 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `starlink.py` in `C:/TEMP/AstroLAB-card-work` (the satellites are `st22/fleet.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at the card, then the Mother's Day storm of 2024. Leads are in docs/HANDOFF.md.
+
+### The Mother's Day storm of 2024 is on beta, and the rework pages are on Tailscale (December 25, 2026)
+- `/concepts/card?id=storm-2024`: 10 story steps, 6 steps of why it was so strong, 8 fields of science, 4 unknowns, 5 places to go, 10 pictures, 2 new drawings. **All 14 Sun cards are now built.**
+- Its point: people saw it. By our count May 11, 2024 is the second stormiest day since 1932, and farmers were the ones caught out.
+- New tab "Who saw it": 618 sightings from an open survey, hour by hour on a map, and eyes against cameras. 544 of 618 saw pink or purple by eye.
+- Mike on the Starlink card: "ok".
+- Mike asked for "this revMp project update page" on Tailscale instead of local. Taken to mean the rework checklist, the lookup list, or both, so both are up: `https://oemmeo.tailb6b9cd.ts.net:8447/` and `https://oemmeo.tailb6b9cd.ts.net:8447/lookups`. Tailnet only, read only. Needs OEMMEO awake. Tailscale's own folder sharing needs an administrator, so a tiny Node server does it, kept alive by the scheduled task "AstroLAB rework pages".
+- Lookup list: 3 added (how rare the storm was, Hanle, India travel advice), 66 waiting. No notes from Mike yet.
+- Read only by word search or in part: most of the long studies. Lockwood's was read on NERC's copy, because the journal refuses scripts.
+- Checked: lint, tests and the card checker pass, every quote was found on its saved page, and all of the card's links opened except the journal page above. Every tab photographed locally at three sizes; four views again on beta at phone and desktop.
+- Starlink 3401 is still up (about 144 miles, December 24). ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `mothersday.py` in `C:/TEMP/AstroLAB-card-work` (the map data is `gn24/seen.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at the card, then the section's own page. The plan is in docs/HANDOFF.md.

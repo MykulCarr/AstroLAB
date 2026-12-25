@@ -48,3 +48,4 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - dep: GitHub Actions on the AstroLAB repo | why: every scheduled job above
 - dep: ~/.secrets/astrolab/astrolab-alerts.json and bridge/sky-alerts.js on OEMMEO | why: Home Assistant "worth going outside" pings (only once the webhook is set up)
 - check: Skywatch scan queues sightings for /admin review | every: 1w | auto: Skywatch scan workflow, nightly 09:30 UTC | run: node tools/workflow-fresh.mjs skywatch-scan.yml 3
+- check: Rework pages answer on Tailscale | every: 1w | auto: scheduled task on OEMMEO restarts them every 30 minutes | probe: https://oemmeo.tailb6b9cd.ts.net:8447/lookups
