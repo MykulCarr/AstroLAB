@@ -866,3 +866,16 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Commons search was busy, so there's no picture of a Bose hand ax or the Badain Jaran Desert. Worth another try.
 - Recheck in early 2027: Vat Phou Festival dates (expected February 19 to 21, 2027). Also watch for any drilling in Laos.
 - Pick up next: the 67 smaller cards, in batches, in the layout approved on Sutter's Mill.
+
+### First batch of smaller cards on beta: seven asteroids seen before they hit
+- 21 of 83 cards are finished; 60 smaller impact cards are left. New: 2008 TC3, 2014 AA, 2018 LA, 2019 MO, 2022 EB5, 2022 WJ1, 2023 CX1. Each has a story, science, an odd fact, somewhere to go, and real pictures.
+- Corrected: 2018 LA was about 5 feet wide, not 9 to 12 (2021 study). 2022 WJ1 was about 20 inches, not 3 feet (2024 study). Nobody was warned about 2019 MO; it was matched to its telescope pictures after it hit.
+- Dropped: "minerals never seen in a meteorite before" on 2008 TC3. We found no source for it.
+- 2022 EB5's size is given as unsettled (3 to 13 feet), and so is who saw it, because ESA and other reports disagree.
+- Not confirmed: whether pieces are on show today in Tempe or Paris. The cards say to ask.
+- A picture can now carry `whole` (never cropped) as well as `pos`. Every phone crop needs a look: two had to be fixed.
+- `check-cards.mjs --links` used to hang after finishing. It now closes its connections and takes about 50 seconds.
+- The writer is `C:/TEMP/AstroLAB-card-work/seen-coming-1.py`; copy it for the next batch.
+- Recheck in spring 2027: Mount Lemmon day tours, Piszkéstető's 2027 visiting season.
+- Mike's idea: "astro-pedia" as the concept for the site. It fits what the cards are becoming. As a name it clashes with the US Geological Survey's Astropedia (planet maps). For the audience talk.
+- Pick up next: the other six seen coming (2024 BX1, 2024 RW1, 2024 UQ, 2024 XA1, 2026 JN4, 2026 RW1), and the Bering Sea fireball.
