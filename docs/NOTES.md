@@ -1066,3 +1066,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests and the card checker pass; no dead links on this card (three sites refuse scripts: nature.com, the Tucson lab, the 2026 study's DOI). Every tab opened at phone and desktop sizes (most at upright too), some of them again on beta.
 - Writer: `storm774.py` in `C:/TEMP/AstroLAB-card-work` (the count is `trees/count.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at 774 and the solar wind, then Carrington 1859. Leads are in docs/HANDOFF.md.
+
+### The Carrington storm card is on beta (December 25, 2026)
+- `/concepts/card?id=storm-1859`: 9 story steps, 6 steps of how it unfolded, 8 fields of science, 4 unknowns, 6 places to go, 9 pictures, 3 new drawings.
+- New tab, "Two needles in London": the British Geological Survey's minute-by-minute readings from Kew and Greenwich, August 25 to September 5, 1859. Tap a moment to zoom in. London's wildest readable hours were the same ones when Boston and Portland worked the telegraph without batteries.
+- Its size is told as still argued: 1,760 in the old estimate, about 950 in new ones, and others defend the big one.
+- Left out: Church's aurora painting (its link to 1859 doesn't hold up) and a flare size we couldn't confirm.
+- Mike's verdicts: the solar wind "ok"; 774 "good, length and all", so that's the size for famous storms.
+- Checked: lint, tests and the card checker pass; no dead links on any card (on this one, two study pages refuse scripts). Every tab photographed at phone, upright and desktop sizes, then the first screen and new tab again on beta at phone and desktop.
+- ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `carrington.py` in `C:/TEMP/AstroLAB-card-work` (the readings are made by `carr/needles.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at Carrington, then New York Railroad 1921. Leads are in docs/HANDOFF.md.
