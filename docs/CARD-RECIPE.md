@@ -5,6 +5,8 @@ why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep 
 
 **Not for the worker yet** (Mike, 2026-12-24): cards are done with him in a live session. A session running unattended stops here: `RESULT: failed`, no changes.
 
+**In a live chat, Mike's auto approval of December 25, 2026 applies:** see "How the work runs now" in HANDOFF.md. Read `node tools/cards/reviews.mjs` first.
+
 **One card (or one batch) per session, about 45 minutes.** The worker cuts a session off at 60.
 
 **Start with [HANDOFF.md](HANDOFF.md):** the credo in Mike's words, where things stand, and leads for the next card.

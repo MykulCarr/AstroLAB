@@ -56,6 +56,22 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 | Never made up | No source, no sentence. Nothing found? Say that on the card. |
 | Consistent | Same tabs, fields and tone as the model card. Differences are on purpose, and written down here. |
 
+## How the work runs now (Mike, December 25, 2026)
+
+> "Go ahead and get this process going in a running task with **auto approval to continue to next step** of this revamp."
+> "**I'll approve from the page updates.** Add a feedback and approved box as well to approve."
+
+- **Keep going without waiting.** Finish a step on beta, then start the next. Where this file or the plan says to wait for Mike's pick or OK, choose, write
+  down what and why here, and go on. A small choice between looks no longer needs three versions first.
+- **Not covered:** the live site, pushing `sketches`, new dependencies or paid services, deleting data, other projects. Those go in `YOUR-TURN.md`, and work moves on.
+- **Mike answers on the checklist**, `https://beta.astrolaboratory.net/concepts/progress`: an Approve button and a feedback box on every card and page.
+  Read it at the start of every step: `node tools/cards/reviews.mjs` in the workspace. **Feedback comes before new work.** After fixing something, answer in
+  `concepts/progress.json`: `"replies": { "card:sun": { "at": "<time with offset>", "text": "What changed." } }`. The item then says "Changed. Have another look."
+- Only a person's sign-in can approve. The machine token can read but not write, on purpose. Never write an approval into the store or into `okd` yourself; `okd` is only
+  for what Mike said in chat.
+- An approval there means good on beta, not "put it live".
+- An hourly job in the chat on OEMMEO picks the work up again after a credit gap. It lives only as long as that chat is open. If it was cut off mid-step, `git status` in both folders comes first.
+
 ## Pages Claude can't open are Mike's to look up
 
 Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a page refuses a script, don't push past it and don't just drop it:
@@ -76,7 +92,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 ## Where it stands (December 25, 2026)
 
 - **Impacts & Near Misses:** done, Mike says: 81 cards and the **Passing by** tab, on beta. Not live; that needs his OK.
-- **Sun & Space Weather** (address stays `/spaceweather`): all 14 cards are on beta. The section's own page has three looks up for Mike to pick from; the rest of it isn't built.
+- **Sun & Space Weather** (address stays `/spaceweather`): all 14 cards are on beta. The section's own page is built, all five tabs: `https://beta.astrolaboratory.net/concepts/sun-cards`. Waiting on the checklist for Mike, as is the Sun card, which never got a verdict in writing.
   - The Sun, the sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`
   - Sunspots (`?id=sunspots`), solar flares (`?id=flares`) and solar storms (`?id=solar-storms`): **Mike likes them** (December 25).
   - Auroras (`?id=auroras`): **"looks good"** (December 25).
@@ -89,7 +105,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   - The storm that missed, 2012 (`?id=storm-2012`): **"ok"** (December 25).
   - The Starlink loss, 2022: `https://beta.astrolaboratory.net/concepts/card?id=storm-2022`: **"ok"** (December 25).
   - The Mother's Day storm, 2024: `https://beta.astrolaboratory.net/concepts/card?id=storm-2024`: **"ok"** (December 25).
-- **Next: Mike picks a look**, then the section's page gets built, with the tabs below.
+- **Next: The Record** (the home page). See below.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
@@ -162,45 +178,39 @@ Set by 774, and Mike said its length is good, so the rest match: the same tabs a
 science, 4 unknowns, 5 or 6 places to go, 3 lore items and 3 or 4 oddities, 8 to 11 pictures. `kind` is "Famous storms", the id is `storm-<year>`.
 An own-measuring tab only where there is open data for that storm.
 
-## Next: the section's own page, once Mike picks a look
+## Just built: the Sun & Space Weather page
 
-Three working looks are on beta, all with live readings and the same tabs. **Don't build the rest until Mike picks one**; a mix is fine.
+`concepts/sun-cards.html`, `.js`, `.css`. Claude picked the look, under the approval above: **today's Sun fills the first screen (Look 2), and the trip from the Sun to Earth
+(Look 3) is inside "Right now"**. Why: the live Sun is the thing no other section has, and the trip explains what the readings mean. Look 1, like Impacts, is in git at `23db750`.
 
-| Look | Address on `https://beta.astrolaboratory.net` | What it is |
-| --- | --- | --- |
-| 1 | `/concepts/sun-look?look=1` | A photo and a title on top, like Impacts. The Sun and five readings are inside "Right now" |
-| 2 | `/concepts/sun-look?look=2` | Today's Sun fills the first screen, with one plain sentence and four readings. Claude's pick |
-| 3 | `/concepts/sun-look?look=3` | The trip from the Sun to Earth: each reading sits where it happens, on the Sun, on the way, or at Earth |
-
-"Right now" and "Cards" work in all three. The other three tabs say "Not built yet". Claude suggested Look 2 on top with Look 3's trip inside "Right now"; Mike hasn't answered.
-
-Then, in `C:\TEMP\AstroLAB-beta-desk`, branch `sketches`, beta only:
-
-1. Turn `sun-look.html`, `.js` and `.css` into the real page (`sun-cards.html` fits beside `impact-cards.html`), keep only the picked look, and delete the switcher and the rest.
-2. Give "Cards" the search and filters from `impact-cards.js`, and build the other three tabs.
-3. `card-sun.js` now hands out its readings: `CardSun(...).reads.wind()` gives name, value and note, so a page can put one anywhere. `today()` in `sun-look.js` writes the plain sentence.
-4. Look 3's own lists (`data-reads`) load once; the real page should refresh them every five minutes and retry a failed one, as `card-sun.js` does. The plain sentence needs the same.
-5. NOAA's Sun picture is about 700 KB to 1.2 MB, so it comes in after the words. The page says it's loading.
-
-Mike has seen these tabs and the plan was to build them after the cards:
-
-| Tab | What we have for it |
+| Tab | What's in it |
 | --- | --- |
-| Right now | The `panel` readings and charts in `card-sun.js`, `card-storms.js`, `card-flares.js`, `card-wind.js`. Pick a few, not all. Compare with what today's live `/spaceweather` shows, so nothing useful is lost |
-| Cards | The 14 in `sun-cards.json`, by `kind` |
-| Aurora tonight | `oval`, `reach`, `tonight`, `moon`, and the 18 cities in `card-nights.js` |
-| Famous storms | The 8 `storm-` cards on a timeline, 774 to 2024. Their sizes come from different measures, so don't draw one scale without saying so |
-| How it works | From a spot to a flare to a cloud to the lights, each step linking to its card. `/concepts/storm` is the ride |
+| Right now | Nine readings placed on the Sun, on the way and at Earth; charts of storms and flares; NOAA's three scales; its last six messages in plain words |
+| Cards | All 14, with search and two groups |
+| Aurora tonight | NOAA's map, north or south; "Will I see them?" for 18 cities (it remembers the choice in the browser only); tips; cameras as links |
+| Famous storms | Four storms on one ruler, with 1921's doubt shown, and why the other four aren't on it; then all eight |
+| How it works | Six steps with the cards' own drawings, three words people mix up, where the readings come from |
 
-- Asteroids moved to Impacts: leave them off and link to `/concepts/impact-cards#passing`.
-- The card readings load only what the card names. A page with everything must not fetch every NOAA file at once: load a tab's data when it's opened.
-- Helioviewer: today's live page uses it and it can pass off old pictures as new (to-do #1d9h9). The new page uses NOAA's.
-- When done: set `beta` for this section in `concepts/progress.json` to the page's address, and take "The Sun & Space Weather page itself" out of `planned`.
+- A tab's data loads when it's opened, again every five minutes, and once more after 15 seconds if something failed. The page and the cards share one set of readings (`CardSun(...).reads`).
+- Not carried over from today's live page: the solar movie and Helioviewer (old pictures, #1d9h9), the Finnish camera picture (a link list instead), radio flux, and asteroids (in Impacts).
+- "Will I see them?" doesn't check whether it's dark at that hour. It says so. Working that out needs each city's position in `nights.rows`.
 - Ask Mike: did they see the lights in May 2024? A line in Mike's own words could go on that card.
-- After it: The Record, then the queue in CONTENT-PLAN.md.
+
+## Next: The Record (the home page)
+
+Row 2 of "The order" in CONTENT-PLAN.md: a front page, not a set of cards. It picks from the other sections: what's new, headlines, events, this month. Mike liked a full page, not an airy one.
+
+1. Read today's live `index.html` and `thismonth.html` first and list what they do, so nothing useful is lost. Then `concepts/lobby.html` and `concepts/tonight.html`: earlier tries with parts to reuse.
+2. Impacts (81 cards) and the Sun (14) are the only finished sections, so they supply the cards. Every other door opens today's page.
+3. Name ideas are welcome; put them on the checklist for Mike rather than waiting.
+4. Add it to `concepts/progress.json` under "The front page" with `beta`, `added` and a `cards` key of `record` (the checklist uses that key for its Approve button; `progress.js` reads `<cards>.json`, so give it a
+   small change or an empty `record.json` with `{ "cards": [] }`).
+5. Phone, upright tablet and desktop photographs, then beta.
+
+After it: Planets, the Moon and Our Place in Space. That section starts with one sample card.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25y`). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25za`). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
 ## Recheck
@@ -378,5 +388,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 ## Words to start the next chat with
 
-> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. For the Sun & Space Weather page I pick: (Look 1, 2, 3, or a mix).
-> Build the whole page on beta with that look, all five tabs. Check for my notes, and rewrite HANDOFF.md before you stop.
+> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first.
+> Then do the next step it names, on beta, and keep going. Rewrite HANDOFF.md after each step.

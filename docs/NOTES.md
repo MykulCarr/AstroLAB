@@ -1159,3 +1159,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - No lookup notes from Mike yet (66 waiting). ESA still silent on Solar Orbiter's flyby. Starlink 3401 still up, about 142 miles.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike picks a look, then the whole page gets built.
+
+### The Sun & Space Weather page, and an Approve button (December 25, 2026)
+- Mike: keep going with auto approval to the next step, and "I'll approve from the page updates". The rules for that are in HANDOFF.md, "How the work runs now".
+- `/concepts/sun-cards` on beta: all five tabs. Claude picked the look: today's Sun on top, the trip from the Sun to Earth inside "Right now".
+- `/concepts/progress` has Approve and a feedback box on every finished card and page. Saved by `/api/review` in beta's own bucket; reading and writing both need the Cloudflare sign-in, and only a person can write.
+- Checked: lint, 24 tests (6 new, for the approval box), security tests and the card checker pass. Photographed at phone, upright and desktop. On beta: the machine token was refused when it tried to approve, and a signed-out visitor is sent to sign in.
+- Not checked: a real approval by a signed-in person. Only Mike can do that one.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's answers, then The Record.
