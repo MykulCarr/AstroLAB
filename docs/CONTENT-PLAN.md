@@ -156,6 +156,10 @@ about each subject.
 section starts the same way, before any card is written: list its cards, say which are big and which are small, pick its
 tabs, finish **one** card as the sample, and get Mike's OK on that.
 
+**Names are open, in every section** (Mike, 2026-12-24). The section's name, its tabs, its groups and its cards can all
+change if a plainer or better one exists. Offer name ideas along with the card list; Mike picks. **Impacts** keeps its
+name. Page addresses stay as they are unless Mike says otherwise, because other sites and saved links point at them.
+
 Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards on beta, not live; Mike still to look them over).
 
 | # | Section | How many | What makes it different |
