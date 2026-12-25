@@ -879,3 +879,15 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Recheck in spring 2027: Mount Lemmon day tours, Piszkéstető's 2027 visiting season.
 - Mike's idea: "astro-pedia" as the concept for the site. It fits what the cards are becoming. As a name it clashes with the US Geological Survey's Astropedia (planet maps). For the audience talk.
 - Pick up next: the other six seen coming (2024 BX1, 2024 RW1, 2024 UQ, 2024 XA1, 2026 JN4, 2026 RW1), and the Bering Sea fireball.
+
+### Second batch of smaller cards on beta: the other six seen coming, and the Bering Sea fireball
+- 28 of 83 cards are finished; 53 smaller impact cards are left. New: 2024 BX1, 2024 RW1, 2024 UQ, 2024 XA1, 2026 JN4, 2026 RW1, Bering Sea. All 13 asteroids seen before they hit are now done.
+- Corrected: NASA's list now gives the Bering Sea blast as 49 kilotons, not 173. A 2020 sound study got about 50. We found no announcement of the change. NASA's record also gives two speeds that disagree (about 30,000 and 72,000 mph), so speed and size are listed as unknown. **The live Impacts page still says 173** (`assets/impacts.js`); it's a to-do.
+- Corrected: 2024 BX1 was about 17 inches wide (2024 study). 2024 XA1 now holds the record for fastest spin, 1.63 seconds (2026 study, read only through Wikipedia and a news report; the card says so).
+- 2024 RW1's size is given as unsettled (3 to 11 feet). Dropped "green" from its line: we didn't find a source.
+- 2026 JN4: ESA left it off its list in June 2026, then added it on one witness in Darwin.
+- Not confirmed: whether Ribbeck pieces are on show in Berlin today. The card says to ask.
+- Fixed: the globe on a card sometimes stayed blank (2 of 6 loads of Bering Sea at tablet size). Chrome drops the drawing now and then; we don't know why, but the globe now draws itself again (0 blank of 12).
+- New tools in `C:/TEMP/AstroLAB-card-work`: `batch-shots.mjs` (whole-page pictures of many cards in seconds), `globe-check.mjs`, `cat.mjs` (lists a Commons category; works when its search is busy). The writer is `seen-coming-2.py`; copy it next time.
+- Recheck in spring 2027: Astro Tours Broome, Kitt Peak prices, whether Apache Point's neighboring visitor center reopened.
+- Pick up next: the third batch of the 53 smaller cards.
