@@ -1036,3 +1036,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Sunspots and flares still have no verdict from Mike. ESA hasn't said yet how Solar Orbiter's Venus flyby went.
 - Writer: `wind.py` in `C:/TEMP/AstroLAB-card-work` (the count is `wind/count.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at the three cards, then solar storms. Leads are in docs/HANDOFF.md.
+
+### The solar storms card is on beta (December 25, 2026)
+- `/concepts/card?id=solar-storms`: NOAA's live coronagraph (clouds leaving the Sun), six live readings, a chart of the last seven days of storms and the next three, 12 story steps from 1741 to January 2026, 9 steps of how a storm hits, 10 fields of science, 7 pictures, 5 new drawings.
+- New tab, "95 years of storms": our own count of the Kp index from GFZ in Germany, 277,536 readings since 1932. About one day in five has a storm; 27 days reached G5; the stormiest year came after the sunspot peak in all nine cycles; March, April, September and October are stormiest. The seasons were checked against Kyoto's separate record and hold.
+- Christmas Eve 2026 had a small storm (G1 to G2) while the card was being made.
+- Left out: a SOHO picture (partly European) and a SpaceX photo.
+- Checked: lint, tests and the card checker pass, no dead links; every tab opened at phone and upright sizes, the first screen, charts and steps at desktop too, then again on beta. The solar wind card still works.
+- Sunspots, flares and the solar wind still have no verdict from Mike.
+- Writer: `storms.py` in `C:/TEMP/AstroLAB-card-work` (the count is `storm/count.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at the four cards, then auroras. Leads are in docs/HANDOFF.md.
