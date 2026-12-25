@@ -1001,3 +1001,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Writer: `sun.py` in `C:/TEMP/AstroLAB-card-work`. Card files: `concepts/sun-cards.json`, `card-sun.js`, `card-sun.css` on branch `sketches`.
 - Still open: today's Space Weather page can show old Sun pictures as current (#1d9h9). The card doesn't have that problem.
 - Pick up next: Mike looks at the Sun card, then sunspots and the 11-year cycle.
+
+### Impacts: the Passing by tab (December 25, 2026)
+- The asteroid list and map moved to Impacts on beta. Two views: near Earth (how close, against the Moon's orbit) and around the Sun. Sort by soonest or closest.
+- On branch `sketches` the shared list, map and pop-up now use miles, mph, feet and local time. The list says when JPL isn't sure of a path, and says so when it shows only 30.
+- Today's Space Weather page keeps its own copy of the list until that page is rebuilt. `main` and the live site are unchanged.
+- When this goes live: update ENGINEERING-SUMMARY, STRUCTURE and EXECUTIVE-SUMMARY for the moved list.
+- Open: a wider name for Impacts. Pick up next: Mike's OK on the Sun card, then sunspots.

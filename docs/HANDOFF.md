@@ -39,7 +39,9 @@ Read them before writing, and hold the finished card up against them.
 > "All handoffs between sessions, cards and sections have to be **descriptive enough for success on the next page, with
 > consistency, accuracy, gripping content**: our credo."
 
-He's also "open to changing names" in every section. Impacts keeps its name.
+He's also "open to changing names" in every section. Impacts may get a wider name now that it
+  also lists passing asteroids: Mike floated "Impacts & Wanderers" on December 25, 2026, and was offered "Impacts & Near Misses"
+  and "Impacts & Flybys". Not decided, so ask before touching it.
 
 ## The credo as a check, before a card is called done
 
@@ -58,13 +60,15 @@ He's also "open to changing names" in every section. Impacts keeps its name.
 
 ## Where it stands (December 25, 2026)
 
-- **Impacts:** 81 cards on beta. Mike still has to look them over. Not live.
+- **Impacts:** done, Mike says (December 25, 2026): 81 cards and the new **Passing by** tab, on beta. Not live; that needs his OK.
+  Passing by is `assets/neo-list.js` and `neo-map.js` (shared with today's Space Weather page and the ride) plus
+  `concepts/passing.css`. US units, local time, JPL's own uncertainty shown, reloads hourly.
 - **Sun & Space Weather** (Mike's name for it; address stays `/spaceweather`): **the Sun card is done on beta** and is the
   sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`. It needs his OK before the next card.
 - 13 cards to go. Big: sunspots and the 11-year cycle, solar flares, the solar wind, solar storms, auroras. Smaller: 774,
   Carrington 1859, New York Railroad 1921, Quebec 1989, Halloween 2003, the 2012 miss, Starlink 2022, Mother's Day 2024.
 - Page tabs shown to Mike, built after the cards: Right now, Cards, Aurora tonight, Famous storms, How it works. The asteroid
-  list moves to Impacts as a "Passing by" tab (Mike said yes, December 25, 2026). Not built yet.
+  list now lives in Impacts, so leave it off the new page and link to `/concepts/impact-cards#passing`.
 - Then The Record (home), then the queue in CONTENT-PLAN.md, "The order".
 
 ## How this section differs from Impacts

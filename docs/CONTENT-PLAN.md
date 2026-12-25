@@ -111,7 +111,7 @@ town and say plainly that none was found; opening hours are always "check before
 ## What a page looks like
 
 **Tabs, not one long scroll** (Mike's idea, 2026-12-24). A page has a few tabs under its name, for
-example Impacts: Cards, Timeline, Map, Latest fireballs, How it works. Tapping a card opens its full
+example Impacts: Cards, Timeline, Map, Latest fireballs, Passing by, How it works. Tapping a card opens its full
 story at its own address, with its own tabs: At a glance, Story, Pictures, Sources. Every tab has a
 link that can be shared, works from the keyboard, and is still found by the browser's own search.
 Related cards and "Take the ride" sit below, whichever tab is open.
@@ -162,7 +162,7 @@ tabs, finish **one** card as the sample, and get Mike's OK on that.
 change if a plainer or better one exists. Offer name ideas along with the card list; Mike picks. **Impacts** keeps its
 name. Page addresses stay as they are unless Mike says otherwise, because other sites and saved links point at them.
 
-Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards on beta, not live; Mike still to look them over).
+Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards and the Passing by tab on beta; Mike calls it done; not live).
 
 | # | Section | How many | What makes it different |
 | --- | --- | --- | --- |
