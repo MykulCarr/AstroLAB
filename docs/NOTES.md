@@ -1016,3 +1016,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The Sun card shares the panel code and still works.
 - Writer: `sunspots.py` in `C:/TEMP/AstroLAB-card-work`. Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at sunspots, then solar flares. Leads are in docs/HANDOFF.md.
+
+### The solar flares card is on beta (December 25, 2026)
+- `/concepts/card?id=flares`: the Sun in the light where flares show, the last flare, NOAA's odds for the day, a chart of the past week, 9 story steps from 1859 to February 2026, 12 fields of science, 9 pictures.
+- New tab, "50 years of flares": our own count of NOAA's lists since September 1975, on one scale. 854 X flares; 29 of the 36 biggest came after their cycle's peak. Totals for 1989 and 1991 match Belgium's.
+- All Sun cards: a NOAA reading that fails is tried again after 15 seconds. Sun and sunspots now link to flares, and both still work.
+- Checked: lint, tests and the card checker pass; every tab opened at phone, upright and desktop sizes. All the card's links answer except five that refuse scripts but were read.
+- Sunspots still has no verdict from Mike.
+- Writer: `flares.py` in `C:/TEMP/AstroLAB-card-work` (the count is `flare/count.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at sunspots and flares, then the solar wind. Leads are in docs/HANDOFF.md.

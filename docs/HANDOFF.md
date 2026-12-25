@@ -59,10 +59,12 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 ## Where it stands (December 25, 2026)
 
 - **Impacts & Near Misses:** done, Mike says: 81 cards and the **Passing by** tab, on beta. Not live; that needs his OK.
-- **Sun & Space Weather** (address stays `/spaceweather`): two of 14 cards are finished on beta.
+- **Sun & Space Weather** (address stays `/spaceweather`): three of 14 cards are finished on beta.
   - The Sun, the sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`
-  - Sunspots and the 11-year cycle: `https://beta.astrolaboratory.net/concepts/card?id=sunspots`. Mike hasn't seen it yet.
-- 12 cards to go. Big: **solar flares (next)**, the solar wind, solar storms, auroras. Smaller: 774, Carrington 1859,
+  - Sunspots and the 11-year cycle: `https://beta.astrolaboratory.net/concepts/card?id=sunspots`. **No verdict yet:** his last
+    message still had the blank "(OK, or what to change)" in it.
+  - Solar flares: `https://beta.astrolaboratory.net/concepts/card?id=flares`. Mike hasn't seen it yet.
+- 11 cards to go. Big: **the solar wind (next)**, solar storms, auroras. Smaller: 774, Carrington 1859,
   New York Railroad 1921, Quebec 1989, Halloween 2003, the 2012 miss, Starlink 2022, Mother's Day 2024.
 - Page tabs shown to Mike, built after the cards: Right now, Cards, Aurora tonight, Famous storms, How it works. The asteroid
   list now lives in Impacts, so leave it off the new page and link to `/concepts/impact-cards#passing`.
@@ -72,69 +74,88 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 
 - Cards live in `concepts/sun-cards.json`: `load("sun-cards")` and `save(data, "sun-cards")` in `tools/cards/save.py`.
 - `panel` puts live readings at the top of the first tab. Give a card the ones that fit it:
-  - Pictures: `suvi` (the Sun in ultraviolet) or `white` (ordinary light, with NOAA's spot groups ringed and Earth to scale).
+  - Pictures: `suvi` (the Sun in ultraviolet), `white` (ordinary light, with NOAA's spot groups ringed and Earth to scale) or
+    `hot` (teal light, where flares stand out).
   - Readings: `spots`, `number` (the sunspot number), `biggest` (the biggest group against Earth), `age` (how far into the
-    cycle, from the card's `cycle` field), `flare`, `wind`, `distance`.
-  - New ones go in `READS` in `concepts/card-sun.js`: what it is, the value, and a note that says how old it is.
+    cycle, from the card's `cycle` field), `flare`, `odds` (NOAA's chance of an M or X flare), `wind`, `distance`.
+  - `week`: a chart of the last seven days of flares, under the panel (`concepts/card-flares.js`).
+  - New readings go in `READS` in `concepts/card-sun.js`: what it is, the value, and a note that says how old it is. One that
+    fails is left out and tried again after 15 seconds, because NOAA rewrites its files every minute.
 - `inside` makes the "Inside and out" tab (the cutaway). Only the Sun has it.
-- `count` makes "The 280-year count" tab (`concepts/card-count.js`): a chart of every month since 1749, a slider through the
-  cycles, and what we found. Only sunspots has it. It's the model for "do our own measuring".
-- `howTab` renames "How it happened": "How it shines", "How a spot happens".
-- Side drawings go in `CardDraw` in `card-sun.js`, not in `card-more.js`. Sunspots added `wind`, `arch`, `block` and `drift`.
+- Our own measuring, one tab per card that has it: `count` is "The 280-year count" (`card-count.js`, sunspots), `years` is
+  "50 years of flares" (`card-flares.js`). Each has a chart, a slider, a table, what we found, and how we did it.
+- `howTab` renames "How it happened": "How it shines", "How a spot happens", "How a flare happens".
+- Side drawings go in `CardDraw` in `card-sun.js`, not in `card-more.js`. There now: `wind`, `arch`, `block`, `drift`, `snap`,
+  `slam`, `mute` (radio swallowed) and `race` (light against the cloud).
 - All live data comes from `services.swpc.noaa.gov`, already allowed and named in privacy.html. **Not Helioviewer:** it can
   hand back days-old pictures as if they were new. Today's Space Weather page still uses it (to-do #1d9h9).
 - No ESA pictures without the license line and a change to `/sources`. Link to ESA's page instead.
 
-## The next card: solar flares
+## The next card: the solar wind
 
-Copy `C:\TEMP\AstroLAB-card-work\sunspots.py`, the newest writer. These are leads from search results and quick looks, so
-read each page before using it:
+Copy `C:\TEMP\AstroLAB-card-work\flares.py`, the newest writer. These are leads from search summaries and quick looks, **not
+read yet**, so read each page before using it:
 
-- **Live** (all answered December 25, under `services.swpc.noaa.gov/json/`): `goes/primary/xray-flares-latest.json` (the last flare, already
-  the `flare` reading), `goes/primary/xray-flares-7-day.json` (a week of flares, 7 KB, good for a small chart), and
-  `solar_probabilities.json` (NOAA's odds of an M or X flare for the next three days; a natural new reading). Skip
-  `xrays-7-day.json`: 4.6 MB, too heavy for a phone.
-- **Current:** the strongest flare found so far for 2026 is February 1, region 4366. NASA and NOAA say X8.1, Space.com says X8.3. Not
-  confirmed as the year's biggest. NASA posts each strong one at `science.nasa.gov/blogs/solar-cycle-25`.
-- **New science:** ESA, January 2026, "Magnetic avalanches power solar flares" (Solar Orbiter). St Andrews, September 2025:
-  flares may be over six times hotter than thought. December 2024: loops that flicker hours before a flare. No study from
-  November or December 2026 turned up in one search; look again.
-- **Story:** Carrington and Hodgson each saw the first one on September 1, 1859. The biggest measured was November 4, 2003: it maxed
-  out the detectors, was first put at X28, and later at about X45. Keep Carrington short, because 1859 gets its own card.
-- **Worth explaining:** the letters (A, B, C, M, X, each ten times the last), and why a flare isn't the same as a solar storm.
-- **Our own look:** a flare list long enough to count would show how flares follow the cycle, or how much rarer each step up is.
-  `ngdc.noaa.gov/stp/space-weather/solar-data/solar-features/solar-flares/x-rays/goes/xrs/` answers; what's in it is unread.
-- **Pictures:** none chosen yet. NASA's Solar Dynamics Observatory is the first place to look.
+- **Live**, under `services.swpc.noaa.gov`: `products/summary/solar-wind-speed.json` (already the `wind` reading),
+  `products/summary/solar-wind-mag-field.json`, and `products/geospace/propagated-solar-wind-1-hour.json` (7 KB). The old
+  `products/solar-wind/plasma-7-day.json` files are **gone (404)**, and `json/rtsw/rtsw_wind_1m.json` is 2.5 MB, too heavy for a phone.
+  Does anything on the live site still use the gone ones? Check.
+- **Current:** NOAA's SOLAR-1 (it was SWFO-L1) reportedly became the working solar wind monitor on June 10, 2026
+  (`ospo.noaa.gov/data/messages/2026/06/MSG_20260610_2105.html`). Whether it replaces DSCOVR and ACE wasn't clear.
+- **New science:** NASA's PUNCH put out what's called the first 3D view of the solar wind, December 2026 (find NASA's own page).
+  University of Arizona, January 29, 2026: the shell where the wind breaks free. Mid-2026: tiny "jetlets" may feed it. No study
+  from November or December on where it starts turned up in one search; look again.
+- **Story:** comet tails (Biermann, 1951), Eugene Parker's 1958 paper, turned down until the editor stepped in, then Luna 2 in
+  1959 and Mariner 2 in 1962. NASA's `pwg.gsfc.nasa.gov/Education/whsolwi.html` and Physics Today's piece on Parker are good starts.
+  Also look up May 1999, when the wind is said to have nearly stopped for a day; the search didn't confirm it.
+- **Worth explaining:** fast and slow wind, holes in the outer atmosphere, what "one million mph" means when the gas is almost
+  nothing, and where it ends (Voyager; link that card).
+- **Our own look:** NASA's OMNI data has hourly solar wind since 1963. Speed against the cycle, or the fastest and slowest day
+  ever. Not looked at yet.
 
 ## Recheck
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? Searched again December 25: nothing yet. The Sun card says so; change it when ESA reports. | Every session until answered |
-| Belgium's cycle 25 page (`stce.be/content/sc25-tracking`): next update due. Sunspots quotes the October 2026 one | February 2027 |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Not searched again during flares. | Every session until answered |
+| Flares: 2026's strongest (X8.1, February 1), the last X flare (July 4) and the 50-year count. `python flare/count.py` in the card-work folder, after downloading the new GOES list, then `flares.py`. Change the static numbers (854, 36, 12,495) too | January 2027, then yearly |
+| Flares: has this cycle had an X10 that faced us? The "giants come late" finding says no | After any big flare |
+| MUSE launches: flares says late 2027 at the earliest | Mid-2027 |
+| Big Bear Solar Observatory's 2027 tours: flares has the 2026 dates | April 2027 |
+| Belgium's cycle 25 page (`stce.be/content/sc25-tracking`): next update due. Sunspots and flares quote the October 2026 one | February 2027 |
 | Parker's 31st pass: update the Sun's "Where it stands". NASA posts at `science.nasa.gov/blogs/parker-solar-probe` | March 2027 |
 | The two December 2026 heating studies: any answer or reply? | Spring 2027 |
 | Greenwich's Royal Observatory: sunspots says it's closed. A phased reopening was reported for summer 2027, finished in 2028 | Summer 2027 |
 | The August 2, 2027 eclipse: becomes "what happened" | August 2027 |
-| Griffith, McDonald ($5) and Mount Wilson ($20, no tours January to March): days and prices | Each year |
+| Griffith, McDonald ($5), Mount Wilson ($20, no tours January to March) and Lowell: days and prices | Each year |
 | Cycle 26 forecasts: the English team said it would know better in two years | Mid-2028 |
-| Cycle 26 begins: change sunspots' `cycle` field, its "Fading" line and the static numbers in the count tab | When Belgium or NOAA says so |
+| Cycle 26 begins: change the `cycle` field on sunspots and flares, the "Fading" line and the static numbers in the count tab | When Belgium or NOAA says so |
 
 ## Lessons that save time
 
+- **Read the original, not the retelling.** A search summary said a 1705 "flash of lightning" was maybe the first flare. The
+  letter itself says each flash lasted a second and he'd seen it more than once, which changed the story.
+- **Reread your own sentences against the page at the end.** On flares that caught a made-up year, a wrong total and "indoors".
+- **Check a count against someone else's.** Our flare totals for 1989 and 1991 match Belgium's exactly. Old flare reports (before
+  2017) need times 1.43, and before 1981 the files hold whole numbers in a different layout.
 - **Old pages lie politely.** Sunspot, New Mexico still advertises tours, but it closed in January 2026. Look up every place to visit.
-- **Reread your own sentences against the page at the end.** On sunspots about ten small touches ("nobody followed it up")
-  went further than the source did.
+- On a wide screen the title covers the lower left of the top picture. Crop so the interesting part sits right of center.
+- After a beta deploy wait 15 seconds. Sooner, you get a mix of old and new files and a script error that isn't real.
+- To replace a picture that's already shrunk, take its name out of `sizes.json` first, or `shrink.py` skips it.
 - NOAA's sunspot positions are for the end of the day listed, so the page has to turn the Sun to match the picture.
 - `card.js` loads other stylesheets too. Name new classes after their file (`count-say`, not `say`), or they pick up stray rules.
 - NASA's picture library (`images-api.nasa.gov`) is faster than Commons and its credits are clear; its files need `https`, not `http`.
   Commons search is often busy; `pics.mjs get` with an exact file name still works then, and a Wikipedia page's picture list gives the names.
 - Pages that refuse scripts: Smithsonian Magazine, phys.org, SciTechDaily, State Department, EurekAlert, McDonald Observatory. The university's own
-  page usually has the same story. A 403 from these isn't a dead link. `mtwilson.edu` needs `curl -k`.
-- `batch-shots.mjs` reports the live picture as "broken" on some tabs. It just hasn't loaded, because that tab isn't open.
-- Run `npm test` by itself; its timing check trips on a busy PC.
+  page usually has the same story. A 403 from these isn't a dead link. `mtwilson.edu` needs `curl -k`. Lowell, St Andrews and
+  AGU news refuse a plain check but open in `tools/cards/read.mjs`.
+- `check-cards.mjs --links` goes through all 84 cards and is slow. Run it once at the end, and let all of its output show.
+- `batch-shots.mjs` (in the card-work folder; ids joined by commas) reports the live picture as "broken" on some tabs. It just
+  hasn't loaded yet; `shots.mjs` waits longer and shows it.
+- Run `npm test` by itself; its timing check trips on a busy PC. Rerun once before worrying.
 
 ## Words to start the next chat with
 
-> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. I've looked at the sunspots card:
-> (OK, or what to change). Then do the solar flares card on beta to the same standard, and rewrite HANDOFF.md before you stop.
+> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Sunspots card: (OK, or what to
+> change). Solar flares card: (OK, or what to change). Then do the solar wind card on beta to the same standard, and rewrite
+> HANDOFF.md before you stop.
