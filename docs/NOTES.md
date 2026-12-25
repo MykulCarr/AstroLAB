@@ -825,3 +825,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - The Innu of Pessamit's side of the dam is told from Université Laval and Hydro-Québec's own page.
 - Recheck in spring 2027: dam tour dates, Baie-Comeau painting symposium (June 16 to 20, 2027), Festival Eau Grand Air's 2027 date.
 - Pick up next: Nördlinger Ries, then ALH 84001, Hoba, Australasian, then the 67 smaller cards.
+
+### Nördlinger Ries finished on beta
+- Full card with twelve new pictures, one of them the Apollo 14 crew in a quarry there in 1970, and a new `blanket` drawing of the two layers of thrown-out rock.
+- NASA's old page for that field trip now lands on a general Apollo page; the card uses apollojournals.org and a NASA history article instead.
+- The "72,000 tons of diamonds" figure has no study behind it that we could find. The card says so, and gives Bavaria's own figure for the church (about a pound).
+- Listed as open: whether Steinheim hit at the same time (a 2020 study says 500,000 years later), and which way the asteroid came from.
+- Wikipedia's crater article is flagged for AI-written text, so check anything taken from it. The glass distance, the 2,000-year cooling and the metal traces rest on it alone.
+- Recheck in spring 2027: Daniel tower hours (sources disagree), Harburg Castle season, Nördlinger Mess dates, the Town Wall Festival (September 10 to 12, 2027).
+- Pick up next: ALH 84001, then Hoba, Australasian, then the 67 smaller cards.
