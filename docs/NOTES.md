@@ -1150,3 +1150,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Starlink 3401 is still up (about 144 miles, December 24). ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `mothersday.py` in `C:/TEMP/AstroLAB-card-work` (the map data is `gn24/seen.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at the card, then the section's own page. The plan is in docs/HANDOFF.md.
+
+### Three looks for the Sun & Space Weather page (December 25, 2026)
+- On beta at `/concepts/sun-look?look=1`, `2` and `3`: like Impacts, today's Sun filling the screen, and the trip from the Sun to Earth. Live readings in all three. "Right now" and "Cards" work; the other three tabs wait for Mike's pick.
+- Mike on the Mother's Day card: "ok". That makes all 14 seen.
+- The reading "The best chance in the next day" is now "Best chance for northern lights, next 24 hours", on the auroras card too.
+- Checked: lint and tests pass. Photographed at phone, upright tablet and desktop, locally and on beta.
+- No lookup notes from Mike yet (66 waiting). ESA still silent on Solar Orbiter's flyby. Starlink 3401 still up, about 142 miles.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike picks a look, then the whole page gets built.

@@ -68,7 +68,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
 beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 66 links waiting, 27 added December 25: 13 from the famous storms (the last 3 for Mother's Day 2024), and 14 from a sweep of every
-earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet.
+earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet (checked again midday December 25).
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
 Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't lookups. Those stay with Claude, in "Recheck".
@@ -76,7 +76,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 ## Where it stands (December 25, 2026)
 
 - **Impacts & Near Misses:** done, Mike says: 81 cards and the **Passing by** tab, on beta. Not live; that needs his OK.
-- **Sun & Space Weather** (address stays `/spaceweather`): all 14 cards are on beta. The section's own page isn't built.
+- **Sun & Space Weather** (address stays `/spaceweather`): all 14 cards are on beta. The section's own page has three looks up for Mike to pick from; the rest of it isn't built.
   - The Sun, the sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`
   - Sunspots (`?id=sunspots`), solar flares (`?id=flares`) and solar storms (`?id=solar-storms`): **Mike likes them** (December 25).
   - Auroras (`?id=auroras`): **"looks good"** (December 25).
@@ -88,8 +88,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   - The Halloween storms of 2003 (`?id=storm-2003`): **"ok"** (December 25).
   - The storm that missed, 2012 (`?id=storm-2012`): **"ok"** (December 25).
   - The Starlink loss, 2022: `https://beta.astrolaboratory.net/concepts/card?id=storm-2022`: **"ok"** (December 25).
-  - The Mother's Day storm, 2024: `https://beta.astrolaboratory.net/concepts/card?id=storm-2024`. New; Mike hasn't seen it yet.
-- **Next: the section's page itself**, with the tabs below.
+  - The Mother's Day storm, 2024: `https://beta.astrolaboratory.net/concepts/card?id=storm-2024`: **"ok"** (December 25).
+- **Next: Mike picks a look**, then the section's page gets built, with the tabs below.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
@@ -162,10 +162,25 @@ Set by 774, and Mike said its length is good, so the rest match: the same tabs a
 science, 4 unknowns, 5 or 6 places to go, 3 lore items and 3 or 4 oddities, 8 to 11 pictures. `kind` is "Famous storms", the id is `storm-<year>`.
 An own-measuring tab only where there is open data for that storm.
 
-## Next: the section's own page
+## Next: the section's own page, once Mike picks a look
 
-The 14 cards are built, so the next job is a page, not a card: the new Sun & Space Weather page on beta, the way `concepts/impact-cards.html` is the page for Impacts.
-Read that page and its script first and reuse its parts (list, search, filters, tabs). `C:\TEMP\AstroLAB-beta-desk`, branch `sketches`, beta only.
+Three working looks are on beta, all with live readings and the same tabs. **Don't build the rest until Mike picks one**; a mix is fine.
+
+| Look | Address on `https://beta.astrolaboratory.net` | What it is |
+| --- | --- | --- |
+| 1 | `/concepts/sun-look?look=1` | A photo and a title on top, like Impacts. The Sun and five readings are inside "Right now" |
+| 2 | `/concepts/sun-look?look=2` | Today's Sun fills the first screen, with one plain sentence and four readings. Claude's pick |
+| 3 | `/concepts/sun-look?look=3` | The trip from the Sun to Earth: each reading sits where it happens, on the Sun, on the way, or at Earth |
+
+"Right now" and "Cards" work in all three. The other three tabs say "Not built yet". Claude suggested Look 2 on top with Look 3's trip inside "Right now"; Mike hasn't answered.
+
+Then, in `C:\TEMP\AstroLAB-beta-desk`, branch `sketches`, beta only:
+
+1. Turn `sun-look.html`, `.js` and `.css` into the real page (`sun-cards.html` fits beside `impact-cards.html`), keep only the picked look, and delete the switcher and the rest.
+2. Give "Cards" the search and filters from `impact-cards.js`, and build the other three tabs.
+3. `card-sun.js` now hands out its readings: `CardSun(...).reads.wind()` gives name, value and note, so a page can put one anywhere. `today()` in `sun-look.js` writes the plain sentence.
+4. Look 3's own lists (`data-reads`) load once; the real page should refresh them every five minutes and retry a failed one, as `card-sun.js` does. The plain sentence needs the same.
+5. NOAA's Sun picture is about 700 KB to 1.2 MB, so it comes in after the words. The page says it's loading.
 
 Mike has seen these tabs and the plan was to build them after the cards:
 
@@ -180,20 +195,19 @@ Mike has seen these tabs and the plan was to build them after the cards:
 - Asteroids moved to Impacts: leave them off and link to `/concepts/impact-cards#passing`.
 - The card readings load only what the card names. A page with everything must not fetch every NOAA file at once: load a tab's data when it's opened.
 - Helioviewer: today's live page uses it and it can pass off old pictures as new (to-do #1d9h9). The new page uses NOAA's.
-- Mike likes to choose between looks: show two or three options with pictures before building the whole page.
 - When done: set `beta` for this section in `concepts/progress.json` to the page's address, and take "The Sun & Space Weather page itself" out of `planned`.
 - Ask Mike: did they see the lights in May 2024? A line in Mike's own words could go on that card.
 - After it: The Record, then the queue in CONTENT-PLAN.md.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25w`). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25y`). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
 ## Recheck
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched three more times December 25: still nothing from ESA | Every session until answered |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched four more times December 25: still nothing from ESA | Every session until answered |
 | Flares: 2026's strongest (X8.1, February 1), the last X flare (July 4) and the 50-year count. `python flare/count.py` in the card-work folder, after downloading the new GOES list, then `flares.py`. Change the static numbers (854, 36, 12,495) too | January 2027, then yearly |
 | Flares: has this cycle had an X10 that faced us? The "giants come late" finding says no | After any big flare |
 | Solar wind: rerun the count with the finished year. Download the new `omni2_2026.dat` and `omni2_2027.dat` into `wind/omni`, run `wind/count.py`, then `wind.py`. Also change the static numbers (971,000 mph, 84, "windiest since 2003", 63 years) | January 2027, then yearly |
@@ -202,7 +216,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Solar wind: can scientists borrow the Genesis wafers again? | Yearly |
 | Solar wind: the Tromsø tour (the museum's page says Tuesdays at 2 pm, 150 kroner, for a season that ended in spring 2026; a travel site says daily, 270) and the Moon foil on display in Washington | Yearly |
 | Solar storms: rerun the count with the finished year. Download `kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt` as `storm/kp.txt`, run `storm/count.py`, then `storms.py`. Also change the static numbers (7,446, 34,692, 277,536, 27 days, 95 years) and the tab's name | January 2027, then yearly |
-| Solar storms: a weak glancing cloud is still possible on December 27, 2026 (NOAA's forecast of 7:30 am, December 25, still says so; no storm expected). "Where it stands" and the top line name the last G4 (January 20, 2026) | Next session, then after any G4 |
+| Solar storms: a weak glancing cloud is still possible on December 27, 2026 (NOAA's forecast of 7:30 am, December 25, still says so and expects no storm; its newer list shows a brief G1 for that afternoon). "Where it stands" and the top line name the last G4 (January 20, 2026) | Next session, then after any G4 |
 | Solar storms: is NOAA's G scale being replaced? A rework was under way in 2025; no new scale found | Mid-2027 |
 | Solar storms: studies marked not yet reviewed (arXiv 2612.23829, 2612.28912) and TRACERS' first results | Spring 2027 |
 | Solar storms: tours in Boulder (NOAA, Tuesdays 1 pm; NCAR, 363 days a year) and Göttingen (first Sunday, 2 pm) | Yearly |
@@ -229,7 +243,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | 2012: the strongest hour near Earth is still 69 (May 10, 2024) in NASA's hourly record. Rerun after any G5 | January 2027, then yearly |
 | 2012: hours: Sands in Cape Canaveral, Goddard, Fiske (closed until January 8, 2027), Lawrence Hall (closed January 4 to 8), Udvar-Hazy | April 2027, then yearly |
 | 2012: Baker's full 2013 study is on Mike's lookup list. We read only its summary | When Mike answers |
-| 2022: is Starlink 3401 still up? It was at 144 miles on December 24, 2026, and falling is a matter of time. When it goes: download the three catalog files named in `st22/fleet.py`, run `starlink.py x`, and change "nine", "9", "eight" and the date in "Where it stands", the numbers, the last day in the tab and "One is nearly back where it started" | **Next session**, then every three months for the other eight |
+| 2022: is Starlink 3401 still up? It was at 144 miles on December 24, 2026, and about 142 on the morning of the 25th (worked out from CelesTrak's orbit data), so falling is a matter of time. When it goes: download the three catalog files named in `st22/fleet.py`, run `starlink.py x`, and change "nine", "9", "eight" and the date in "Where it stands", the numbers, the last day in the tab and "One is nearly back where it started" | **Next session**, then every three months for the other eight |
 | 2022: NASA's Geospace Dynamics Constellation: which company flies first (NASA says it will decide in early 2027), and the launch, late 2027 at the earliest | Spring 2027 |
 | 2022: does NOAA have a warning for satellite drag yet? Its model page named only airlines and GPS (`swpc.noaa.gov/products/wam-ipe`) | Mid-2027 |
 | 2022: the storm count (34,692 days, 4,137, 44 a year, 43 in 2025). Same `storm/kp.txt` as the storms count | January 2027, then yearly |
@@ -357,7 +371,12 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - Open survey data on `zenodo.org` made the best tab of this card. Look there for the next own-measuring idea.
 - More sites that refuse scripts: academic.oup.com (NERC's `nora.nerc.ac.uk` often has the same paper), nature.com (503), sciencedirect.com.
 
+- **"Overflow 0" doesn't prove nothing is cut off.** Look 3 ran off the right side of a phone and the check still said 0. Look at the photo. In a grid, write `minmax(0, 1fr)`, not `1fr`.
+- `shots.mjs` names a photo after the script it ran first. Change the script and the old photos stay beside the new ones, so clear the folder.
+- A missing live picture with nine browsers open was only slow. Three at a time is fine.
+- NOAA's Sun pictures have a pure black background, which shows as a box on our page. `mix-blend-mode: lighten` hides it, but it has to be on the outermost box that has a `transform`.
+
 ## Words to start the next chat with
 
-> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. The Mother's Day storm card: (OK, or what to change). Then start
-> the Sun & Space Weather page itself on beta: show me two or three looks for it before you build it all. Check for my notes, and rewrite HANDOFF.md before you stop.
+> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. For the Sun & Space Weather page I pick: (Look 1, 2, 3, or a mix).
+> Build the whole page on beta with that look, all five tabs. Check for my notes, and rewrite HANDOFF.md before you stop.
