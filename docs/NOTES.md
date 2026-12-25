@@ -926,3 +926,15 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Pick up next: the sixth batch (Kaali, Gosses Bluff, Kamil, Wabar, Tswaing, Zhamanshin, Bosumtwi).
 - **Pages that block scripts: a running list for Mike.** `C:/TEMP/AstroLAB-card-work/blocked-list.py` makes `from-mike/open-these.html`; add a row for each new blocked page. When Mike says "check my page notes", read `astrolab-notes.txt` in Downloads (newest copy), compare each article with its card, fix the card on beta, then put the key in `DONE` and rerun it. Pasted articles are for checking only, never for publishing.
 - Papers read on a second try, and they match: Hoba (Spencer's study) and Valera. Also fixed: Chelyabinsk's "14 to 19 miles" carried the broken-windows label; `check-cards.mjs` now catches two numbers sharing one.
+
+### Sixth batch of smaller cards on beta: Kaali to Bosumtwi
+- 56 of 81 impact cards are finished; 25 smaller ones are left (earlier entries said 83; the file holds 81). New: Kaali, Gosses Bluff, Kamil, Wabar, Tswaing, Zhamanshin, Lake Bosumtwi.
+- Dates and sizes shown as unsettled: Kaali (1530 to 1450 BC in 2016; the same team said 100 to 200 years younger in 2018), Wabar's blast (1,000 tons or Hiroshima-sized), Zhamanshin's width (8 miles, or 16.5 in a 2026 preprint no other team has confirmed that we found), whether anyone saw Kamil.
+- Wabar is about 290 years old by a 2004 study, so the 1863 fireball is too late to be it. The card's sorting year is still 1750.
+- Labeled unproven: Kaali in the Kalevala and in Pytheas, and the 1648 Bosumtwi legend beside the 1400 to 1750 drought.
+- Not confirmed: Kaali museum's winter hours, whether Riyadh still shows the Wabar iron, and Tnorala's visiting rules (from a search summary; nt.gov.au refuses scripts).
+- Reading pass: the full body text of the smaller finished cards from the first five batches up to Mbale is done. One fix: 2024 RW1 is "the fastest of the first nine seen coming".
+- Mike's running list of blocked pages now has 25, none done yet.
+- Writers, in `C:/TEMP/AstroLAB-card-work`: `craters-1.py`, then `polish-2.py`. Next time copy `craters-1.py` and read `before-batch-7.json`. `claim-check.py` takes ids joined by commas, no spaces.
+- Recheck in spring 2027: Tswaing's hours and prices, Northern Territory pass prices, Kaali museum hours, Zhamanshin's size, land clearing and mining at Bosumtwi.
+- Pick up next: the seventh batch, the big irons (Cape York, Campo del Cielo, Gancedo, Willamette, Bacubirito, Gibeon, Nantan).
