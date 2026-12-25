@@ -963,3 +963,18 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Writers, in `C:/TEMP/AstroLAB-card-work`: `suspects-1.py`, then `polish-4.py`. Don't rerun `suspects-1.py` alone: it undoes the polish. Next time copy `suspects-1.py` and read `before-batch-9.json`.
 - Recheck in spring 2027: Nadir's applications and dates, replies on North Pole Dome, Luna and Silverpit, the Canyonlands fee, next season's Rann Utsav dates.
 - Pick up next: the ninth and last batch of smaller ones (Deniliquin, Wilkes Land, Lake Cheko, Bedout, Shiva, Burckle, Younger Dryas, Mahuika, Tall el-Hammam, Richat, Patom).
+
+### Ninth and last batch of smaller cards on beta: Deniliquin to Patom
+- All 81 impact cards are finished on beta. New: Deniliquin, Wilkes Land, Lake Cheko, Bedout, Shiva, Burckle, the Ice Age comet (Younger Dryas), Mahuika, the "Sodom" airburst (Tall el-Hammam), the Eye of the Sahara (Richat), Patom. Beta only; the branch is committed, not pushed.
+- Corrected: Patom was "Probably a volcano's work"; now "Not an impact", because no volcanic rock was found there and how it grew is still open. Wilkes Land is no longer "under the thickest ice on Earth" (it's more than a mile).
+- News: two Younger Dryas papers were withdrawn on February 11, 2026, and an April 2026 Texas A&M study favors volcanoes.
+- Unsettled, and the cards say so: Deniliquin and Wilkes Land (no drilling or rock sample found), Lake Cheko (at least 280 years of mud against the Italian team), and whether the Tall el-Hammam authors have republished.
+- Not read directly: the Bedout and Shiva critics' studies (through Wikipedia), Mahuika's 2022 survey and the US level for Mauritania (both from search summaries).
+- No usable photo found for Wilkes Land, Bedout or Burckle, so they open with a map. The card checker still lists those three as needing one.
+- Recheck of finished cards: `claim-check.py` ran on all 81 (1,656 claims, 250 flagged). The flags on the eleven new cards were read by hand. On the older cards only part were: nine big or early cards at a glance, plus quotes. The rest are unread; the output isn't kept, so rerun it. Body text of batch eight was read, so every card finished before this batch has had that pass.
+- Fixed: three headlines in quote marks that nobody said (two on Australasian, one on 2019 MO), and North Pole Dome now says where "under 2.7 billion" comes from.
+- Globes: white in the phone photos of Deniliquin and Wilkes Land, but blank in 0 of 72 loads when tested on this PC. Chrome drops the drawing and the page redraws it; the photo catches the gap. `globe-check.mjs` reports a false "blank" on cards with tabs, so use `globe-check-tabs.mjs` for those.
+- Mike's running list of blocked pages now has 40, none done yet.
+- Writers, in `C:/TEMP/AstroLAB-card-work`: `suspects-2.py`, then `polish-5.py`. Don't rerun `suspects-2.py` alone.
+- Recheck in 2027: the Deni Ute Muster (October 1 and 2), any Deniliquin drilling, Blackwater Draw's hours, Mauritania's travel level, Tall el-Hammam.
+- Pick up next: Mike looks over the impact cards. Then step 4 of docs/CONTENT-PLAN.md, the 162 missions, unfinished and unchecked ones first.
