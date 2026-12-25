@@ -938,3 +938,16 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Writers, in `C:/TEMP/AstroLAB-card-work`: `craters-1.py`, then `polish-2.py`. Next time copy `craters-1.py` and read `before-batch-7.json`. `claim-check.py` takes ids joined by commas, no spaces.
 - Recheck in spring 2027: Tswaing's hours and prices, Northern Territory pass prices, Kaali museum hours, Zhamanshin's size, land clearing and mining at Bosumtwi.
 - Pick up next: the seventh batch, the big irons (Cape York, Campo del Cielo, Gancedo, Willamette, Bacubirito, Gibeon, Nantan).
+
+### Seventh batch of smaller cards on beta: the big irons
+- 63 of 81 impact cards are finished; 18 smaller ones are left. New: Cape York, Campo del Cielo, Gancedo, Willamette, Bacubirito, Gibeon, Nantan.
+- News: in September 2026 Denmark and Greenland agreed to return Agpalilik (the 20-ton Cape York piece in Copenhagen). No date or place yet.
+- Corrected: Gibeon's "iron cools for millions of years, nobody can fake it" (a 2011 study's speeds work out to about 80 to 5,600 years per °F, our math); Bacubirito's map position and weight (21 tons, by laser scan); Nantan was found in 1958, and "largest piece in Tokyo" is gone. Gancedo is third by published weights, about 165 pounds behind Ahnighito, and we found no later weighing.
+- Unsettled or not confirmed, and the cards say so: when Cape York fell, whether Nantan is the star of 1516, where the Mesón de Fierro is.
+- We found no usable photo of Gancedo, so its card shows El Chaco and says so. Try Commons again (its search was too busy).
+- Bacubirito is in Sinaloa, "do not travel" (level 4), so the card offers the museum's online tour.
+- Reading pass: the full body text of ten finished cards (Wolfe Creek, Lonar, Meteor Crater, Vredefort, Sudbury, Popigai, Chesapeake Bay, Manicouagan, the Ries, Hoba). Fixed: two headlines in quote marks that nobody said (Meteor Crater, Vredefort) and two dates that would go stale (Sudbury, the Ries). `claim-check.py` was run on seven of them; its 37 flags were looked over, but not every cited page was reopened. Still without a body pass: Kaali to Bosumtwi (batch six), Tunguska, Chelyabinsk, Chicxulub.
+- Mike's running list of blocked pages now has 28, none done yet.
+- Writers, in `C:/TEMP/AstroLAB-card-work`: `irons-1.py`, then `polish-3.py`. Don't rerun `irons-1.py` alone: it undoes the polish. Next time copy `irons-1.py` and read `before-batch-8.json`. The one-page layout shows picture credits but not captions, so anything important about a photo goes in the text.
+- Recheck in spring 2027: Agpalilik's return and whether Copenhagen's new museum (opens March 6) shows it, Campo del Cielo park hours, Sinaloa's travel level, Grand Ronde's June visit to Willamette.
+- Pick up next: the eighth batch (Nadir, Silverpit, Upheaval Dome, Hiawatha, Eltanin, North Pole Dome, Luna). After that: Deniliquin, Wilkes Land, Lake Cheko, Bedout, Shiva, Burckle, Younger Dryas, Mahuika, Tall el-Hammam, Richat, Patom.
