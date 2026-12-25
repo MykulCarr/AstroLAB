@@ -855,3 +855,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Where tab: a card with its own `middle` now starts the slice at that spot (this also moves Chelyabinsk's start to under the flash).
 - Recheck in spring 2027: entry fee, museum hours, Tsumeb Copper Festival's 2027 dates.
 - Pick up next: Australasian, the last big one, then the 67 smaller cards.
+
+### Australasian (the missing crater) finished on beta
+- 14 of 83 cards are finished, and all the big ones are done. Eight new pictures, a map of the Bolaven Plateau, and two new drawings: `button` (glass melting again as it falls) and `lava` (a crater buried by volcanoes).
+- The crater is still unconfirmed, and the card says so. Laos (2019, 2023), a Chinese desert (2022, 2023) and a 2024 mineral grain pointing to the Philippines or coastal south China each get their case and their critics.
+- The map measures distances from the town of Paksong, because we found no published coordinates for the proposed crater.
+- The flight time (about 25 minutes from Laos to southern Australia) is our own math, labeled as ours. It leaves out the air and Earth's spin.
+- Not read directly: the 2019 dating study, NASA's 1962 report, Clarke's 2019 review, and all but the summary of the 2024 grain study. The card's "checked" line says so.
+- Not confirmed: whether tektites are on show today in Tempe, Washington or Adelaide. The card says to ask.
+- Commons search was busy, so there's no picture of a Bose hand ax or the Badain Jaran Desert. Worth another try.
+- Recheck in early 2027: Vat Phou Festival dates (expected February 19 to 21, 2027). Also watch for any drilling in Laos.
+- Pick up next: the 67 smaller cards, in batches, in the layout approved on Sutter's Mill.
