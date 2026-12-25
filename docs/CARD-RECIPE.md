@@ -7,12 +7,14 @@ why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep 
 
 **One card (or one batch) per session, about 45 minutes.** The worker cuts a session off at 60.
 
+**Start with [HANDOFF.md](HANDOFF.md):** the credo in Mike's words, where things stand, and leads for the next card.
+
 ## Where things are (OEMMEO)
 
 | What | Where |
 | --- | --- |
 | The beta workspace: branch `sketches` of this repo | `C:\TEMP\AstroLAB-beta-desk` |
-| The cards | `concepts/impact-cards.json` there, one card per line |
+| The cards | `concepts/impact-cards.json` and `concepts/sun-cards.json` there, one card per line |
 | Pictures the cards use | `concepts/img/cards/` there |
 | Card tools | `tools/cards/` there |
 | Original pictures, credits, research notes | `C:\TEMP\AstroLAB-card-work` (kept outside so it is never uploaded) |
@@ -44,7 +46,10 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
 7. **Photograph it** with `node tools/cards/shots.mjs . <a temp folder> ...` at phone, upright and desktop, every tab, and
    look at the pictures: nothing cut off, no sideways scroll, no small targets.
 8. **Commit on `sketches`, then `npm run deploy:beta`** from the workspace. Wait 15 seconds, photograph `beta`.
-9. **On `main`:** add a short dated section to `docs/NOTES.md`, commit and push that.
+9. **On `main`:** add a short dated section to `docs/NOTES.md`, then **rewrite `docs/HANDOFF.md`**: where it stands, what the next
+   card needs, what to recheck and when, and the words to start the next chat with. Keep the credo word for word, and add to
+   it when Mike says something new. The test: could a stranger make the next card just as good from that page alone?
+   Commit and push both.
 
 ## Rules that are easy to miss
 

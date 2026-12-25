@@ -5,6 +5,8 @@ It replaces the "discovery center" plan in NOTES.md (same date).
 
 ## The goal, in Mike's words
 
+All of them, word for word, are at the top of [HANDOFF.md](HANDOFF.md), with where things stand and what the next card needs.
+
 "Always updating, full rich, accurate, current, historical, referential, full of media and or
 links to it, images. I want to hit every card. The smoothest learning site for myself and others."
 And: take our time, fully planned.
@@ -164,7 +166,7 @@ Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards on
 
 | # | Section | How many | What makes it different |
 | --- | --- | --- | --- |
-| 1 | **Space Weather** | about 7 (proposed) | It's happening now. Each card puts live readings beside the full story, and says how old the reading is. Proposed: the Sun, sunspots and the 11-year cycle, flares, solar storms, the solar wind, auroras, famous storms (1859 and on). Auroras get "go and see". Fix the old Sun pictures (#1d9h9) here. The page's asteroid list needs a home: here, or with Impacts. |
+| 1 | **Sun & Space Weather** (was Space Weather) | 14: 6 big, 8 smaller storms. The Sun is done on beta | It's happening now. Each card puts live readings beside the full story, and says how old the reading is. Big: the Sun, sunspots and the 11-year cycle, flares, the solar wind, solar storms, auroras. Smaller: 774, 1859, 1921, 1989, 2003, 2012, 2022, 2024. Auroras get "go and see". Fix the old Sun pictures (#1d9h9) here. The page's asteroid list needs a home: here, or with Impacts. |
 | 2 | **The Record** (home) | a front page, not a set of cards | It picks from the other sections: what's new, headlines, events, this month. Impacts and Space Weather give it finished cards to show; it gains more as each section is done. Mike liked a full page, not an airy one. |
 | 3 | **Planets, the Moon, Our Place in Space** | 35 | Few and famous, so nearly all are giants. "Where" becomes a map of the world itself, plus where it is tonight. |
 | 4 | **Missions** | 162 | Too many for all to be giants: about 20 famous ones in full, the rest short, in batches. Unfinished and unchecked ones first. "Where" is where the craft is now; "go and see" is museums and launch sites. |

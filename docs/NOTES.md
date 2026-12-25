@@ -992,3 +992,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Claude's part of that queue, for Mike to change: the order from 3 on, and the seven Space Weather cards.
 - The integrity check is a session with Mike (YOUR-TURN.md). A US/metric switch is for later. Mike works through the blocked pages over time.
 - Pick up next: Space Weather's card list and tabs, then the Sun card as the sample.
+
+### Sun & Space Weather begins: the Sun card is on beta
+- Mike named the section "Sun & Space Weather" and opened up names in every section. Impacts keeps its name.
+- 14 cards agreed: 6 big, 8 smaller storms. The Sun is finished on beta at `/concepts/card?id=sun`, as the sample for the section: live picture and readings from NOAA with their age, a cutaway to scale, 11 fields of science, 13 pictures.
+- Current as of December 2026: Parker's 30th pass, two new studies on why the atmosphere is so hot, the August 2026 eclipse. Sunspot, New Mexico turned out to be closed, so the card says not to go.
+- New `docs/HANDOFF.md`: Mike's credo word for word, a check for each word, and leads for the next card. Every session reads it first and rewrites it last.
+- Writer: `sun.py` in `C:/TEMP/AstroLAB-card-work`. Card files: `concepts/sun-cards.json`, `card-sun.js`, `card-sun.css` on branch `sketches`.
+- Still open: today's Space Weather page can show old Sun pictures as current (#1d9h9). The card doesn't have that problem.
+- Pick up next: Mike looks at the Sun card, then sunspots and the 11-year cycle.

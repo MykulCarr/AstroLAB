@@ -163,6 +163,7 @@ AstroLAB/
 │   ├─ ENGINEERING-SUMMARY.md # architecture & behaviour (source of truth)
 │   ├─ DIRECTION.md           # audience + presentation discussion (open, Mike decides)
 │   ├─ CONTENT-PLAN.md        # the content rework: what a finished card holds, and the order
+│   ├─ HANDOFF.md             # read first for card work: the credo in Mike's words, where it stands, the next card
 │   ├─ CARD-RECIPE.md         # how to finish a card (also read by the dashboard's worker)
 │   ├─ bridge.md              # how to run the local telescope bridge
 │   ├─ TEST-PLAN.md           # real-hardware test checklist (mount + phone capture)
