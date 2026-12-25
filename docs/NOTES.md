@@ -1008,3 +1008,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Today's Space Weather page keeps its own copy of the list until that page is rebuilt. `main` and the live site are unchanged.
 - When this goes live: update ENGINEERING-SUMMARY, STRUCTURE and EXECUTIVE-SUMMARY for the moved list.
 - Mike renamed the section **Impacts & Near Misses** (it was Impacts); addresses stay the same. The Sun card had its last pass: live readings, links and layout checked, times now say am/pm. Pick up next: sunspots and the 11-year cycle.
+
+### The sunspots card is on beta (December 25, 2026)
+- `/concepts/card?id=sunspots`: today's Sun in ordinary light with each spot group ringed and Earth to scale, the day's sunspot number, 12 story steps from 364 BC to 2024, 11 fields of science, 11 pictures.
+- New tab, "The 280-year count": every month since 1749, with a slider through the cycles. Our own measuring, labeled as ours: 24 finished cycles average 11.0 years, but only 9 came within half a year of 11.
+- Checked: lint, tests and the card checker pass; layout looked at on phone, tablet and desktop. 74 of its 76 links answer; EurekAlert and McDonald Observatory refuse scripts.
+- The Sun card shares the panel code and still works.
+- Writer: `sunspots.py` in `C:/TEMP/AstroLAB-card-work`. Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at sunspots, then solar flares. Leads are in docs/HANDOFF.md.
