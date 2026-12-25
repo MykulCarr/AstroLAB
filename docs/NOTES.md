@@ -1198,3 +1198,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - No feedback or lookup notes from Mike. Five pages refused or didn't answer; nothing on the card rests on them. They're in HANDOFF.md to try once more.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: the 14 Moon features, Tycho first.
+
+### Tycho is on beta, the first of 14 Moon features (December 25, 2026)
+- `/concepts/card?id=moon-tycho`: 8 pictures, its next good nights to look, a globe that opens close up, and links both ways with the Moon card. Waiting for Mike's Approve on the checklist.
+- The good nights and the links are shared code. The other 13 cards only fill in fields; HANDOFF.md says which.
+- The story that Tycho came from the Baptistina asteroid family is "not proven": the 2011 study that seemed to rule it out was widened a year later.
+- Checked: lint, tests, card checker; 48 links on the card (four journal pages refuse scripts, so we used their published summaries); the Sun's height over Tycho against JPL for 61 days (within 0.05 degree) and the good hours for four cities (within 0.1 hour); photos at three sizes, here and on beta.
+- Not checked: other browsers than Chrome, a real phone, the "Use my location" button.
+- Fixed on the way: the "Your place" box filled the whole screen, unstyled, on every card.
+- Two pages added to Mike's lookup list (69 now).
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Copernicus, Mare Imbrium and the Sea of Tranquility.

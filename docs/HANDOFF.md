@@ -83,7 +83,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 4. Tell Mike in the last message how many were added, and for which cards.
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
-beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 67 links waiting, 28 added December 25: 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), and 14 from a sweep of every
+beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 69 links waiting, 30 added December 25: 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), 1 for Tycho (the 7-million-crater study), 1 for the Moon (why Moon dust smells), and 14 from a sweep of every
 earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet (checked again midday December 25).
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
@@ -108,8 +108,9 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Record** (the new home page): on beta since 2:20 pm, December 25: `https://beta.astrolaboratory.net/concepts/record`. **Mike approved it on the checklist** (December 25). "AstroLAB" at the top of the finished pages now leads there.
 - **Planets, the Moon and Our Place in Space:** the card list is settled and the sample, Mars, is on beta since about 2:45 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=mars`. Waiting for Mike on the checklist.
 - **The Moon**, the second giant, is on beta since 3:15 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=moon`. Waiting for Mike on the checklist too.
-- **Next: the 14 Moon features**, starting with Tycho. See "Next" below. Don't wait for the Mars and Moon answers, but read them first.
-- No feedback and no lookup notes from Mike as of 3:15 pm, December 25. Three approvals: the Sun card, the Sun page, The Record.
+- **Tycho**, the sample for the 14 Moon features, is on beta since late afternoon, December 25: `https://beta.astrolaboratory.net/concepts/card?id=moon-tycho`. Waiting for Mike on the checklist.
+- **Next: Copernicus, Mare Imbrium and the Sea of Tranquility.** See "Next" below. Don't wait for the Mars, Moon and Tycho answers, but read them first.
+- No feedback and no lookup notes from Mike as of the end of the Tycho step, December 25. Three approvals: the Sun card, the Sun page, The Record.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
@@ -226,7 +227,7 @@ Claude chose these under the approval above. Mike can change any of them.
 | Our Place: 10 cards, not 13 | The stops "The Moon", "The Sun" and "The rocky planets" link to the full cards instead of repeating them |
 | The checklist keeps three rows | Each has its own live page to compare with |
 
-That makes 33 cards: 8 planets (Mars done), the Moon (done), 14 features, 10 stops. The names are in `planned` in `concepts/progress.json`.
+That makes 33 cards: 8 planets (Mars done), the Moon (done), 14 features (Tycho done), 10 stops. The names are in `planned` in `concepts/progress.json`.
 
 ### The Mars card, the model for a planet
 
@@ -277,40 +278,69 @@ Written by `C:\TEMP\AstroLAB-card-work\moon.py` (`python -I -X utf8 moon.py x`; 
 | Only eclipses with a real bite or a red Moon | You can hardly see the faint ones |
 | Kennedy's Moon rock is in, with "ask at the door" | The Smithsonian lists it, but we couldn't find it on their own site |
 
-## Next: the 14 Moon features
+### The Tycho card, the model for a Moon feature
 
-Smaller cards, in `planet-cards.json`, `kind` **"The Moon"** (the checklist counts them by that word), tier 2. Ids as `moon-tycho`, `moon-crisium` and so on. In the order the Sun reaches them, with the best ones first if credits are short:
-**Tycho** (the sample; build this one, look at it, then go in batches of about three), Copernicus, Mare Imbrium, Sea of Tranquility, Apennine Mountains, Aristarchus, Plato, Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina), Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms.
+Tabs: At a glance, Story, How it was made, The science, The map, Go and see, Lore and oddities, Pictures, Sources. 7 story steps, 5 how-steps, 5 fields of science, 3 unknowns, 5 places on the globe, 5 places to go, 2 lore, 3 oddities, 8 pictures.
+Written by `C:\TEMP\AstroLAB-card-work\tycho.py` (`python -I -X utf8 tycho.py x`; it keeps its time). The pages it was read from are in `tycho/*.txt`.
 
-**Why Tycho first:** easy to find, the clearest story (a crash about 108 million years ago), good orbiter pictures, and a real argument to tell (was its rock tied to a family of asteroids?). Check that lead before using it.
+**How to make the next one: copy `tycho.py`, change the words, and fill in these fields. No new code is needed.**
 
-**What a feature card has:** At a glance, Story, How it was made, The science, The map, Go and see, Lore and oddities, Pictures, Sources. Aim for the size of `sutters-mill`, not of the Moon: 5 to 7 story steps, 3 to 5 how-steps, 3 to 5 fields of science, 2 or 3 unknowns, 5 to 8 pictures, 2 or 3 oddities.
-"Go and see" is the heart of it: which nights this month, what to look for, in binoculars and in a small telescope. Its places are the reader's own yard and public observatories; don't repeat the same three museums 14 times.
+| Field | What to put in it |
+| --- | --- |
+| `id`, `kind`, `cat`, `tier` | `moon-<name>`, `"The Moon"`, `"feature"`, 2 |
+| `spot.name` | **Exactly** the name the place has on the Moon card's map (`moon.py`). That is how the links appear: the Moon's map, its month list and other features' globes link to the card by themselves |
+| `spot.lat`, `spot.lon` | Degrees, north and east are plus, within half a degree of the Moon card's map |
+| `spot.low` | One sentence: what to look for when the Sun is low there |
+| `spot.bright` | Only Tycho, Copernicus, Kepler and Aristarchus: what to look for around full Moon. Leave it out for the rest and the full-Moon nights disappear |
+| `spot.note`, `spot.from` | How we work the nights out, and the sources. Change Tycho's name and the last sentence. **"Checked against NASA's numbers for two months and four cities" is true for Tycho only.** Run `node tycho/nights.mjs <lat> <lon>` for each new one before you say it |
+| `globe.zoom` | How close it opens on the first place. Tycho uses 2; a sea needs less |
+| `globe.places` | The feature first, then two to four things in or near it |
+| `related` | Starts with the Moon. The checker insists |
 
-**Build once, use 14 times.** Two small pieces of code before Tycho:
-1. *Its next good nights.* `state(t)` in `card-moon.js` already works out how high the Sun is over each feature. Give a feature card a field (say `spot: { name, lat, lon }`) and list the next few evenings and mornings the Sun is 1 to 12 degrees above it, in the reader's time. For the rayed craters (Tycho, Copernicus, Kepler, Aristarchus) add the nights around full Moon.
-   Put it in its own small file. If the reader has a saved place, only list hours the Moon is up there.
-2. *Its spot on the globe.* Reuse `globe` with `moon-color` and `moon-height`, opened on the feature, with two or three things in or near it.
+- `card-spot.js` makes both parts: "Find it on the Moon" in At a glance (now, the next good stretch, the bright-ray nights) and "Its next good nights" at the top of Go and see (tap one, and the Moon is drawn as it will be lit). Without a saved place it lists whole stretches; with one, only hours when the Moon is up and the sky is dark.
+- `check-cards.mjs` checks the `spot` fields, the name and position against the Moon's map, and `related`.
+- New drawings in `card-moon-draw.js`: `rays` (streaks from above) and `around` (rock flying to the far side). `hole` and `splash` were there already and fit any crater. A sea can use `basins` and `floods`.
+- The "Your place" box had no style on any card and filled the screen. It's styled now in `card.css`, for all cards.
+- `tycho/look.mjs` photographs the screen after each tap, with or without a saved place (usage in its first lines). `batch-shots.mjs` misses the globes.
 
-Then link both ways: the Moon card's map places need a link to each finished feature card (a `card` field on the place would do), and each feature's `related` starts with the Moon.
+| Choice | Why |
+| --- | --- |
+| The line under the title says "Still argued" about the date and what hit | The usual 108 million years rests on Apollo 17's landslide, and a May 2026 count says 75 |
+| The asteroid family (Baptistina) is "Not proven" | In 2007 a team gave it 70%. In 2011 NASA's WISE team seemed to rule it out, and most pages stop there. In 2012 the same lead author said 140 to 320 million years fits. So it's neither in nor out |
+| "Good" is the Sun 1 to 12 degrees up | Same rule as the Moon card's month list |
+| The people part is Tycho Brahe: the island of Ven and the grave in Prague | They belong to this crater alone, so the 14 cards don't repeat the same museums |
+| 8 pictures; the grave and a second view of the mountain were dropped | The size set below |
 
-**Where to read:** the Wikipedia pages in `moon/*.txt` are a start and hold each one's position and size, but read the page again for its own card. Pictures: the Lunar Reconnaissance Orbiter's camera site (`lroc.im-ldi.com`; check that it opens) and NASA's library. arXiv for this year's studies. `data/moon-facts.json` has the one-liners from today's page.
-The official names list (`planetarynames.wr.usgs.gov`) didn't answer on December 25; try again.
+## Next: 13 more Moon features
+
+Smaller cards, tier 2. In batches of about three:
+
+1. **Copernicus, Mare Imbrium, Sea of Tranquility** (next)
+2. Apennine Mountains, Aristarchus, Plato
+3. Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina)
+4. Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms
+
+**Leads for the first batch, to check before use:** Copernicus: the "picture of the century" from Lunar Orbiter 2, its age from Apollo 12's soil (Tycho's 2012 study lowered one count), and the name Riccioli gave it "in stormy waters". Imbrium: how old the giant crash is, from Apollo 14 and 15 rocks. Tranquility: Apollo 11, and the two openings to caves.
+
+**Size:** 5 to 7 story steps, 3 to 5 how-steps, 3 to 5 fields of science, 2 or 3 unknowns, 5 to 8 pictures, 2 or 3 oddities. About as long as Tycho or shorter.
+"Go and see" is the heart of it: the nights, what to look for in binoculars and in a small telescope. Its places are the reader's own yard and public observatories, plus one or two that belong to this feature alone.
+
+**Where to read:** the Wikipedia pages in `moon/*.txt` are a start, but read the page again for its own card. The orbiter camera's site (`lroc.im-ldi.com`) opens for scripts and is the best source for pictures and stories. NASA's library, and arXiv for this year's studies. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses. `data/moon-facts.json` has the one-liners from today's page.
 
 **Steps:** CARD-RECIPE.md, start to end. Take each name out of the Moon row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta.
 
 **After the 14:** Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the page. For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zf`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
-Run `mars.py` and `moon.py` last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zg`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+Run `mars.py`, `moon.py` and `tycho.py` last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
 ## Recheck
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched five more times December 25: still nothing from ESA | Every session until answered |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched again late December 25: still nothing from ESA | Every session until answered |
 | Flares: 2026's strongest (X8.1, February 1), the last X flare (July 4) and the 50-year count. `python flare/count.py` in the card-work folder, after downloading the new GOES list, then `flares.py`. Change the static numbers (854, 36, 12,495) too | January 2027, then yearly |
 | Flares: has this cycle had an X10 that faced us? The "giants come late" finding says no | After any big flare |
 | Solar wind: rerun the count with the finished year. Download the new `omni2_2026.dat` and `omni2_2027.dat` into `wind/omni`, run `wind/count.py`, then `wind.py`. Also change the static numbers (971,000 mph, 84, "windiest since 2003", 63 years) | January 2027, then yearly |
@@ -319,7 +349,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Solar wind: can scientists borrow the Genesis wafers again? | Yearly |
 | Solar wind: the Tromsø tour (the museum's page says Tuesdays at 2 pm, 150 kroner, for a season that ended in spring 2026; a travel site says daily, 270) and the Moon foil on display in Washington | Yearly |
 | Solar storms: rerun the count with the finished year. Download `kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt` as `storm/kp.txt`, run `storm/count.py`, then `storms.py`. Also change the static numbers (7,446, 34,692, 277,536, 27 days, 95 years) and the tab's name | January 2027, then yearly |
-| Solar storms: a weak glancing cloud is still possible on December 27, 2026 (NOAA's forecast of 7:30 am, December 25, still says so and expects no storm; its newer list shows a brief G1 for that afternoon). "Where it stands" and the top line name the last G4 (January 20, 2026) | Next session, then after any G4 |
+| Solar storms: a weak glancing cloud is still possible on December 27, 2026 (NOAA's forecast of 7:30 am, December 25, still says so and expects no storm; its newer list shows a brief G1 for that afternoon; a G2 was reached late on December 24). No card change needed. "Where it stands" and the top line name the last G4 (January 20, 2026) | Next session, then after any G4 |
 | Solar storms: is NOAA's G scale being replaced? A rework was under way in 2025; no new scale found | Mid-2027 |
 | Solar storms: studies marked not yet reviewed (arXiv 2612.23829, 2612.28912) and TRACERS' first results | Spring 2027 |
 | Solar storms: tours in Boulder (NOAA, Tuesdays 1 pm; NCAR, 363 days a year) and Göttingen (first Sunday, 2 pm) | Yearly |
@@ -346,7 +376,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | 2012: the strongest hour near Earth is still 69 (May 10, 2024) in NASA's hourly record. Rerun after any G5 | January 2027, then yearly |
 | 2012: hours: Sands in Cape Canaveral, Goddard, Fiske (closed until January 8, 2027), Lawrence Hall (closed January 4 to 8), Udvar-Hazy | April 2027, then yearly |
 | 2012: Baker's full 2013 study is on Mike's lookup list. We read only its summary | When Mike answers |
-| 2022: is Starlink 3401 still up? It was at 144 miles on December 24, 2026, and about 142 on the morning of the 25th (worked out from CelesTrak's orbit data), so falling is a matter of time. When it goes: download the three catalog files named in `st22/fleet.py`, run `starlink.py x`, and change "nine", "9", "eight" and the date in "Where it stands", the numbers, the last day in the tab and "One is nearly back where it started" | **Next session**, then every three months for the other eight |
+| 2022: is Starlink 3401 still up? It was at 144 miles on December 24, 2026, and about 142 on the morning of the 25th (worked out from CelesTrak's orbit data, checked twice that day), so falling is a matter of time. When it goes: download the three catalog files named in `st22/fleet.py`, run `starlink.py x`, and change "nine", "9", "eight" and the date in "Where it stands", the numbers, the last day in the tab and "One is nearly back where it started" | **Next session**, then every three months for the other eight |
 | 2022: NASA's Geospace Dynamics Constellation: which company flies first (NASA says it will decide in early 2027), and the launch, late 2027 at the earliest | Spring 2027 |
 | 2022: does NOAA have a warning for satellite drag yet? Its model page named only airlines and GPS (`swpc.noaa.gov/products/wam-ipe`) | Mid-2027 |
 | 2022: the storm count (34,692 days, 4,137, 44 a year, 43 in 2025). Same `storm/kp.txt` as the storms count | January 2027, then yearly |
@@ -379,7 +409,11 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Moon: the eclipse list starts January 11, 2028. Take each one off, or say what happened, once it's past | January 2028 |
 | Moon: Observe the Moon Night is September 10, 2027; then the next date | September 2027 |
 | Moon: hours at the Smithsonian and Lowell, and whether Kennedy's Moon rock is out | May 2027, then yearly |
-| Moon: five pages refused or failed on December 25. Try once more, then put them on Mike's list if they'd add something: `news.ucsc.edu/2024/12/moon-age-remelting.html`, `jpl.nasa.gov/news/ice-confirmed-at-the-moons-poles/`, `sciencenews.org/article/mysterious-smell-moondust`, `lpi.usra.edu/lunar/`, `planetarynames.wr.usgs.gov`. Nothing on the card rests on them | Next session |
+| Moon: the five pages that refused were tried again December 25 and still refuse. The smell of Moon dust went on Mike's list; the other four would add nothing | Done; when Mike answers |
+| Tycho: is the 75-million-year count (May 2026) accepted or answered? "Where it stands", the science and the unknowns lean on it | Mid-2027 |
+| Tycho: two October 2026 studies of its far-off craters: any reply? We read only the summary of one (on Mike's list) | Mid-2027 |
+| Tycho: the museum on Ven: 2027 dates and prices (2026's are on the card) | April 2027, then yearly |
+| Tycho: `skyandtelescope.org` ("Full Moon is Tycho time") refused December 25. Nothing rests on it. Try once more, then leave it | Next session |
 
 ## Lessons that save time
 
@@ -511,6 +545,11 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - `moon/dump.py` prints every sentence of the card with the pages it rests on, for the reread at the end. `moon/g.py '<page>~~<words>'` searches one saved page. `node moon/links2.mjs <card id>` opens a card's links.
 - Reread caught on the Moon: "500 miles down, more than halfway" (the catalog's middle depth is 580, and halfway is 540).
 - More sites that refuse scripts: news.ucsc.edu, lpi.usra.edu, sciencenews.org.
+
+- **"Ruled out" may be a retelling, too.** Nearly every page says Baptistina was cleared in 2011. The same scientist widened the dates a year later. Look for what the authors wrote *next*.
+- **Search all stylesheets before naming a class.** `night-list` and `spot-list` were both taken, and each broke the list in a different way. A photo showed it; no checker did.
+- **Press every button in the photos.** The "Your place" box had been broken on earlier cards for a day because nobody had pressed it.
+- More sites that refuse scripts: skyandtelescope.org.
 
 ## Words to start the next chat with
 
