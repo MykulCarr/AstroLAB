@@ -1219,3 +1219,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not checked: other browsers than Chrome, a real phone.
 - Three pages added to Mike's lookup list (72 now). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: the Apennine Mountains, Aristarchus and Plato.
+
+### Back to working together; three more Moon cards; a menu to pick (December 25, 2026, evening)
+- Mike stopped the automatic run. The scheduled check is deleted and the helper was stopped partway; the rest was done in the chat.
+- On beta, waiting for Mike: the Apennine Mountains, Aristarchus and Plato (`/concepts/card?id=moon-apennines`, `moon-aristarchus`, `moon-plato`). Mike has approved Mars, the Moon and the first four features.
+- Mike's note: a card feels like a hole with no way out. Three working menu mockups are on beta: add `&menu=1`, `2` or `3` to a Moon card's address.
+- Checked: lint, 24 tests, card checker, 113 links (four journal pages refuse scripts), quotes and the main numbers against their pages, phone photos of every tab, the menu with a real mouse, keys and scrolling.
+- Not checked: other browsers than Chrome, a real phone.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's menu pick, then Clavius, Mare Crisium and Theophilus.

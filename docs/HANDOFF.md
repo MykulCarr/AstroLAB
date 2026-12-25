@@ -61,7 +61,10 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 > "Go ahead and get this process going in a running task with **auto approval to continue to next step** of this revamp."
 > "**I'll approve from the page updates.** Add a feedback and approved box as well to approve."
 
-- **Keep going without waiting.** Finish a step on beta, then start the next. Where this file or the plan says to wait for Mike's pick or OK, choose, write
+**Changed the same evening, about 5 pm:** "let's bring the conversation back to here. Stop the automated run(s) and we'll do this together." So there is no scheduled job and no
+helper agents now. Work in the chat with Mike, one step at a time, and show before going on. The checklist, its approvals and the limits below still stand.
+
+- (Paused, see above) **Keep going without waiting.** Finish a step on beta, then start the next. Where this file or the plan says to wait for Mike's pick or OK, choose, write
   down what and why here, and go on. A small choice between looks no longer needs three versions first.
 - **Not covered:** the live site, pushing `sketches`, new dependencies or paid services, deleting data, other projects. Those go in `YOUR-TURN.md`, and work moves on.
 - **Mike answers on the checklist**, `https://beta.astrolaboratory.net/concepts/progress`: an Approve button and a feedback box on every card and page.
@@ -70,7 +73,6 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 - Only a person's sign-in can approve. The machine token can read but not write, on purpose. Never write an approval into the store or into `okd` yourself; `okd` is only
   for what Mike said in chat.
 - An approval there means good on beta, not "put it live".
-- An hourly job in the chat on OEMMEO picks the work up again after a credit gap. It lives only as long as that chat is open. If it was cut off mid-step, `git status` in both folders comes first.
 
 ## Pages Claude can't open are Mike's to look up
 
@@ -106,13 +108,14 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   - The Starlink loss, 2022: `https://beta.astrolaboratory.net/concepts/card?id=storm-2022`: **"ok"** (December 25).
   - The Mother's Day storm, 2024: `https://beta.astrolaboratory.net/concepts/card?id=storm-2024`: **"ok"** (December 25).
 - **The Record** (the new home page): on beta since 2:20 pm, December 25: `https://beta.astrolaboratory.net/concepts/record`. **Mike approved it on the checklist** (December 25). "AstroLAB" at the top of the finished pages now leads there.
-- **Planets, the Moon and Our Place in Space:** the card list is settled and the sample, Mars, is on beta since about 2:45 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=mars`. Waiting for Mike on the checklist.
-- **The Moon**, the second giant, is on beta since 3:15 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=moon`. Waiting for Mike on the checklist too.
+- **Planets, the Moon and Our Place in Space:** the card list is settled and the sample, Mars, is on beta since about 2:45 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=mars`. **Approved on the checklist** (December 25).
+- **The Moon**, the second giant, is on beta since 3:15 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=moon`. **Approved** (December 25).
 - **Tycho**, the sample for the 14 Moon features: **Mike approved it on the checklist** (December 25), so the model for the features stands. `https://beta.astrolaboratory.net/concepts/card?id=moon-tycho`
-- **Copernicus, Mare Imbrium and the Sea of Tranquility** are on beta since the evening of December 25, waiting for Mike on the checklist: `https://beta.astrolaboratory.net/concepts/card?id=moon-copernicus`, `https://beta.astrolaboratory.net/concepts/card?id=moon-imbrium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-tranquility`.
+- **Copernicus, Mare Imbrium and the Sea of Tranquility** are on beta. **All three approved** (December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-copernicus`, `https://beta.astrolaboratory.net/concepts/card?id=moon-imbrium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-tranquility`.
 - **The menu that ran off the page is fixed on every card** (Mike's note of December 25). See "The menu" below. All three of his notes are answered on the checklist.
-- **Next: the Apennine Mountains, Aristarchus and Plato.** See "Next" below. Don't wait for answers, but read them first.
-- Approvals so far: the Sun card, the Sun page, The Record, Tycho. No lookup notes yet.
+- **The Apennine Mountains, Aristarchus and Plato** are on beta since about 5:30 pm, December 25, waiting for Mike: `?id=moon-apennines`, `?id=moon-aristarchus`, `?id=moon-plato`.
+- **A site menu for every page: Mike is picking.** See "The site menu" below. This comes before more cards.
+- No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
@@ -289,6 +292,28 @@ Mike: the menu runs off the page. It did on **every** page that had one: all 42 
 - **Check it with `node ../AstroLAB-card-work/tab-check.mjs`** from the workspace: every page, 14 sizes from 320 to 1920 wide, each button against its bar and the screen, 44-pixel targets, and how the bar behaves when you scroll. `FIRST=1` opens only the first tab (quick). Name pages to check only those: `moon-plato,moon-aristarchus`. Run it on every new card, and on all after any change to shared styles.
 - Why nobody noticed: our checks measured the *page's* width. The page was fine; the bar inside it was cut off.
 
+### The site menu: three mockups, waiting for Mike's pick (December 25, 2026)
+
+Mike: "I feel once we are in a page we are in a hole with nowhere to get out. It just seems more comfortable to have the ability to see menus and where I am and where I can go."
+Real, working mockups on any planet or Moon card, off unless the address asks: `https://beta.astrolaboratory.net/concepts/card?id=moon-plato&menu=1` (2, 3).
+
+| | What it does |
+| --- | --- |
+| 1 Stays | A slim bar that never leaves: AstroLAB, "The Moon › Plato", Menu |
+| 2 Hides | The same bar. It slides away as you read down, and comes back when you scroll up or bring the mouse to the top |
+| 3 Hover | Section names on the bar, opening under the mouse. Below 900 wide it's the same as 1, because phones have no mouse |
+
+- Code: `concepts/menu-mock.js` and `.css`. `--bar` is how much of the top it covers, and the tabs stop under it. Test: `node ../AstroLAB-card-work/menu-test.mjs` (real mouse, keys and scrolling).
+- Sections already rebuilt link to their beta page, the rest to today's page.
+- **After the pick:** build it once as a shared file for every page (cards, Sun, Impacts, The Record), then delete the mockup files and their line in `card.html`. The names of the groups (Look up, Happening now, Exploring) are Claude's, not Mike's.
+
+### The Apennine Mountains, Aristarchus, Plato: what was chosen
+
+- A mountain range has `spot.path` (its crest). "Good" is when the Sun is low over any part of it, and the card says which part. Aristarchus has `spot.glow`: the evenings after new Moon when it shows by earthlight.
+- Old reports of glows, mist and plants: each says who claimed it and what later checks found. The 1963 red spots stay "unproven": nobody has repeated or explained them.
+- Plato: Patrick Moore wrote that you couldn't see the walls from the middle. Our sum disagrees (the curve hides about 2,200 feet, the peaks are over a mile), and the card gives both.
+- Found on the reread: a laugh given to the wrong astronaut. Read the brackets in the transcript, not only the words.
+
 ### The Tycho card, the model for a Moon feature
 
 **Mike approved it, December 25.** Tabs: At a glance, Story, How it was made, The science, The map, Go and see, Lore and oddities, Pictures, Sources. 7 story steps, 5 how-steps, 5 fields of science, 3 unknowns, 5 places on the globe, 5 places to go, 2 lore, 3 oddities, 8 pictures.
@@ -335,15 +360,12 @@ Written by `C:\TEMP\AstroLAB-card-work\tycho.py` (`python -I -X utf8 tycho.py x`
 | "Sea of Tranquility", but "Mare Imbrium" | The names on the Moon card's map, which the links need. The other name is on each card |
 | Kept out: "Ocean of Storms Base here" as a quote | It's our own translation of a post's title, so it stands with a question mark |
 
-## Next: 10 more Moon features
+## Next: the site menu, then 7 more Moon features
 
-Smaller cards, tier 2. In batches of about three:
+First Mike's pick of a menu (above). Then smaller cards, tier 2, in batches of about three:
 
-1. **Apennine Mountains, Aristarchus, Plato** (next)
-2. Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina)
-3. Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms
-
-**Leads for the next batch, none checked yet:** Apennines: Apollo 15 landed at their foot, by Hadley's winding valley, and they are part of Imbrium's rim (Imbrium's card has the crash, so don't tell it again). Aristarchus: said to be the brightest spot, the red glows people have reported for centuries (are they real?), Schröter's Valley. Plato: the dark flat floor, the tiny craters used to test a telescope, the "hook" of shadow, and old claims of mist or plants. For a mountain range, think first about what "good nights" and one spot on the globe mean; `wide` may fit, or the middle of the range.
+1. Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina)
+2. Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms
 
 **Size:** 5 to 7 story steps, 3 to 5 how-steps, 3 to 5 fields of science, 2 or 3 unknowns, 5 to 8 pictures, 2 or 3 oddities. About as long as Tycho or shorter.
 "Go and see" is the heart of it: the nights, what to look for in binoculars and in a small telescope. Its places are the reader's own yard and public observatories, plus one or two that belong to this feature alone.
@@ -355,7 +377,7 @@ Smaller cards, tier 2. In batches of about three:
 **After the 14:** Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the page. For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zh`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zj`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `moon.py`, `tycho.py`, then the three new ones last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -441,6 +463,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Imbrium: hours at the Air Force museum in Dayton | April 2027, then yearly |
 | Tranquility: the hovering cave robot (December 7, 2026) is only a proposal. "Where it stands" names it | Mid-2027 |
 | Tranquility: Armstrong museum days (its own pages disagree) and phone number; Cinder Lake, Hornet and Frombork | When Mike answers, then yearly |
+| Apennines, Aristarchus: "Where it stands" is the National Academies' list of October 2026; has NASA answered? Also Lowell's hours and which telescopes are open | Spring 2027 |
 
 ## Lessons that save time
 
@@ -588,4 +611,4 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 ## Words to start the next chat with
 
 > Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first.
-> Then do the next step it names, on beta, and keep going. Rewrite HANDOFF.md after each step.
+> Then we do the next step together, here in the chat, on beta. Rewrite HANDOFF.md before you stop.
