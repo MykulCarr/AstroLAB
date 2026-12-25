@@ -973,7 +973,7 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - No usable photo found for Wilkes Land, Bedout or Burckle, so they open with a map. The card checker still lists those three as needing one.
 - Recheck of finished cards: `claim-check.py` ran on all 81 (1,656 claims, 250 flagged). The flags on the eleven new cards were read by hand. On the older cards only part were: nine big or early cards at a glance, plus quotes. The rest are unread; the output isn't kept, so rerun it. Body text of batch eight was read, so every card finished before this batch has had that pass.
 - Fixed: three headlines in quote marks that nobody said (two on Australasian, one on 2019 MO), and North Pole Dome now says where "under 2.7 billion" comes from.
-- Globes: white in the phone photos of Deniliquin and Wilkes Land, but blank in 0 of 72 loads when tested on this PC. Chrome drops the drawing and the page redraws it; the photo catches the gap. `globe-check.mjs` reports a false "blank" on cards with tabs, so use `globe-check-tabs.mjs` for those.
+- Globes: white in the phone photos of Deniliquin and Wilkes Land, but blank in 0 of 66 loads across the eleven new-batch and tabbed cards tested on this PC. Chrome drops the drawing and the page redraws it; the photo catches the gap. `globe-check.mjs` reports a false "blank" on cards with tabs, so use `globe-check-tabs.mjs` for those.
 - Mike's running list of blocked pages now has 40, none done yet.
 - Writers, in `C:/TEMP/AstroLAB-card-work`: `suspects-2.py`, then `polish-5.py`. Don't rerun `suspects-2.py` alone.
 - Recheck in 2027: the Deni Ute Muster (October 1 and 2), any Deniliquin drilling, Blackwater Draw's hours, Mauritania's travel level, Tall el-Hammam.
