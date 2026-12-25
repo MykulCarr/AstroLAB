@@ -1046,3 +1046,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Sunspots, flares and the solar wind still have no verdict from Mike.
 - Writer: `storms.py` in `C:/TEMP/AstroLAB-card-work` (the count is `storm/count.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at the four cards, then auroras. Leads are in docs/HANDOFF.md.
+
+### The auroras card is on beta (December 25, 2026)
+- `/concepts/card?id=auroras`: NOAA's live map of the ring (north and south), which city can see them now and in the next day, the Moon, the ten-day storm chart, 12 story steps from about 960 BC to July 2026, 8 steps of how it works, 10 fields of science, 11 pictures, 5 new drawings.
+- New tab, "How often, where": our own count of dark nights with northern lights for 18 cities since 1932. Yellowknife 240 a year (its tourist board says up to 240), Minneapolis 12, New York 1.4, Denver seven in 95 years. Clouds, the Moon and city light are not taken off, and the card says so.
+- Mike wrote "The 3 solar pages look great". Which three of the four (sunspots, flares, solar wind, solar storms) isn't clear yet.
+- Fixed on the way: the checklist listed finished cards as "up next"; the solar wind card had the wrong day and price for the Tromsø tour.
+- Checked: lint, tests and the card checker pass. The link check found one dead link, now replaced. Every tab opened at phone, upright and desktop sizes, then the first screen and the new tab again on beta.
+- ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `auroras.py` in `C:/TEMP/AstroLAB-card-work` (the count is `aurora/nights.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at auroras, then the tree-ring storm of 774. Leads are in docs/HANDOFF.md.

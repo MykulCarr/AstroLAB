@@ -59,15 +59,16 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 ## Where it stands (December 25, 2026)
 
 - **Impacts & Near Misses:** done, Mike says: 81 cards and the **Passing by** tab, on beta. Not live; that needs his OK.
-- **Sun & Space Weather** (address stays `/spaceweather`): five of 14 cards are finished on beta.
+- **Sun & Space Weather** (address stays `/spaceweather`): six of 14 cards are finished on beta.
   - The Sun, the sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`
-  - Sunspots and the 11-year cycle: `https://beta.astrolaboratory.net/concepts/card?id=sunspots`. **No verdict yet.**
-  - Solar flares: `https://beta.astrolaboratory.net/concepts/card?id=flares`. **No verdict yet.**
-  - The solar wind: `https://beta.astrolaboratory.net/concepts/card?id=solar-wind`. **No verdict yet.** His last message still had
-    the blank "(OK, or what to change)" for these three, so don't count any of them as approved.
-  - Solar storms: `https://beta.astrolaboratory.net/concepts/card?id=solar-storms`. New; Mike hasn't seen it yet.
-- 9 cards to go. Big: **auroras (next)**. Smaller: 774, Carrington 1859,
-  New York Railroad 1921, Quebec 1989, Halloween 2003, the 2012 miss, Starlink 2022, Mother's Day 2024.
+  - Sunspots (`?id=sunspots`), solar flares (`?id=flares`), the solar wind (`?id=solar-wind`), solar storms (`?id=solar-storms`).
+    **On December 25 Mike wrote "The 3 solar pages look great"**, without saying which three of these four. No changes asked for.
+    The verdict slots in that same message were blank. Ask which one he hadn't looked at; until then, don't call any single one approved.
+  - Auroras: `https://beta.astrolaboratory.net/concepts/card?id=auroras`. New; Mike hasn't seen it yet.
+- 8 cards to go, all smaller: **774 (next)**, Carrington 1859, New York Railroad 1921, Quebec 1989, Halloween 2003, the 2012 miss,
+  Starlink 2022, Mother's Day 2024.
+- The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
+  it was listing finished cards as "up next". Fixed December 25.
 - Page tabs shown to Mike, built after the cards: Right now, Cards, Aurora tonight, Famous storms, How it works. The asteroid
   list now lives in Impacts, so leave it off the new page and link to `/concepts/impact-cards#passing`.
 - Then The Record (home), then the queue in CONTENT-PLAN.md, "The order".
@@ -78,13 +79,16 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 - `panel` puts live readings at the top of the first tab. Give a card the ones that fit it:
   - Pictures, always first in the list: `suvi` (the Sun in ultraviolet), `white` (ordinary light, with NOAA's spot groups ringed
     and Earth to scale), `hot` (teal light, where flares stand out) `holes` (bronze light, where coronal holes look dark)
-    or `cloud` (NOAA's live coronagraph: a disk hides the Sun so clouds leaving it show).
+    `cloud` (NOAA's live coronagraph: a disk hides the Sun so clouds leaving it show)
+    or `oval` (NOAA's map of the northern lights, with a button for the south).
   - Readings: `spots`, `number` (the sunspot number), `biggest` (the biggest group against Earth), `age` (how far into the
     cycle, from the card's `cycle` field), `flare`, `odds` (NOAA's chance of an M or X flare), `wind`, `distance`,
     and for the wind: `rank` (is that a lot?), `left` (when this gust left the Sun), `lands` (when the next one gets here), `thin`
     (particles per cubic inch), `lean` (which way its magnetism points; south sets off storms).
   - For storms: `storm` (is there one now?), `worst` (the last day), `ahead` (NOAA's forecast, about three days). All three and the `kp` chart
     share one small file through `CardStorms.index()`.
+  - For auroras: `reach` (the farthest-south city that has them on its horizon now), `tonight` (the same for the highest forecast in the next 24
+    hours) and `moon`. The cities and the index each one needs are the `REACH` list in `card-sun.js`, from SpaceWeatherLive.
   - `kp`: ten days of the storm index, seven past and three forecast (`concepts/card-storms.js`).
   - `week`: a chart of the last seven days of flares, under the panel (`concepts/card-flares.js`).
   - `gale`: the same idea for wind speed (`concepts/card-wind.js`). It waits until the panel is near the screen: its file is 1.1 MB (about 310 KB sent).
@@ -93,64 +97,63 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 - `inside` makes the "Inside and out" tab (the cutaway). Only the Sun has it.
 - Our own measuring, one tab per card that has it: `count` is "The 280-year count" (`card-count.js`, sunspots), `years` is
   "50 years of flares" (`card-flares.js`), `gusts` is "63 years of wind" (`card-wind.js`),
-  `storms` is "95 years of storms" (`card-storms.js`). Each has a chart, a slider, a table, what we found, and how we did it.
-- `howTab` renames "How it happened": "How it shines", "How a spot happens", "How a flare happens", "How it blows", "How a storm hits".
+  `storms` is "95 years of storms" (`card-storms.js`), `nights` is "How often, where" (`card-nights.js`, auroras: 18 cities to tap).
+  Each has a chart, something to pick with, a table, what we found, and how we did it.
+- `howTab` renames "How it happened": "How it shines", "How a spot happens", "How a flare happens", "How it blows", "How a storm hits", "How it works".
 - Side drawings go in `CardDraw` in `card-sun.js`, not in `card-more.js`. There now: `wind`, `arch`, `block`, `drift`, `snap`,
   `slam`, `mute` (radio swallowed), `race` (light against the cloud), `vent` (a coronal hole), `free` (where the wind breaks loose),
   `hose` (the spiral), `shield` (Earth's magnetic shield) `bubble` (the edge of the Sun's reach),
   `open` (the shield splits open), `whip` (the tail snaps and the northern lights flare), `girdle` (the ring current), `grid` (current in power lines)
-  and `puff` (the air swells past a satellite).
+  `puff` (the air swells past a satellite), `rush` (electrons race down to both poles), `ping` (an atom is hit and glows), `tiers` (the colors by height),
+  `halo` (the ring from above) and `drape` (a curtain from the side and from below).
 - All live data comes from `services.swpc.noaa.gov`, already allowed and named in privacy.html. **Not Helioviewer:** it can
   hand back days-old pictures as if they were new. Today's Space Weather page still uses it (to-do #1d9h9).
 - No ESA pictures without the license line and a change to `/sources`. Link to ESA's page instead.
 
-## The next card: auroras
+## The next card: the tree-ring storm of 774
 
-The storms card says what hits us. This one is about what you see: the light itself, its colors and shapes, the people who lived under it, and
-how to go and see it. Copy `C:\TEMP\AstroLAB-card-work\storms.py`, the newest writer (`python -I storms.py x` saves it again and keeps its time).
-"Aurora tonight" will be a page tab later, so keep the card about auroras in general and let live readings do the "tonight" part.
+The first of the eight famous storms. These are single events, so they are nearer to an Impacts card than to the five big ones: what happened, who
+noticed, how we know, what it would do today. Decide with the first one how big they should be, and say so here, so the other seven match.
+`storms.py` and `auroras.py` in `C:\TEMP\AstroLAB-card-work` are the newest writers (`python -I auroras.py x` saves again and keeps its time).
 
-Already told elsewhere, so only a line and a link: Birkeland's glowing ball and the Tromsø museum copy (solar wind), Celsius and Hiorter's needle,
-Humboldt, the Assyrian "red covers the sky" tablets, the tail snapping, Aurorasaurus (all solar storms).
+Run them in order if you rerun an old one: `wind.py`, then `storms.py`, then `auroras.py`, because each adds its own link to the earlier cards.
 
-Read this session, good to use again (reread the page before quoting; saved text is in `storm/*.txt`, search it with `python -I g.py <file> "<words>"`):
+Already told elsewhere, so only a line and a link: the Assyrian tablets and their tree-ring match, 679 to 655 BC (solar storms); what a storm does to
+power lines, GPS and satellites (solar storms); northern lights in old writings, and the study that uses them to rebuild the Sun's cycles (auroras).
 
-- **NOAA's viewing tips:** `swpc.noaa.gov/content/tips-viewing-aurora`: best within an hour or two of midnight, and what Kp 0 to 9 looks like from where.
-- **NOAA's G scale:** which states see it at each step.
-- **696 reports from May 2024:** arXiv 2610.19929. Auroras reached farther toward the equator than the models said. The full paper has colors and shapes; only the summary was read.
-- **THEMIS:** `svs.gsfc.nasa.gov/20141`: the tail snaps, then the lights flare. A 2022 model of the trigger: arXiv 2201.06193.
+Leads, **none of them read yet**:
 
-Leads, **not read yet**:
-
-- Colors: which gas, how high, why red sits on top of green. Pink edges, blue, and why cameras see more than eyes.
-- STEVE and the "picket fence": found with amateur photographers. Black aurora, pulsating aurora, the green "dunes" from Finland.
-- Do they make a sound? A Finnish team recorded some. Look for who disagrees.
-- Auroras on other planets: Jupiter, Saturn, Mars, a failed star. Webb and Juno have pictures.
-- People: Sámi, Inuit, Cree and Norse stories, told by those peoples' own museums where possible. The first photo (Norway, 1892). Rockets fired into auroras from Alaska.
-- **SMILE**, Europe and China's satellite, has filmed the oval in ultraviolet since 2026. News, and whether its pictures may be used (it's partly ESA, so probably only a link).
-- **Live**, from NOAA: the oval pictures `images/animations/ovation/north/latest.jpg` and the numbers in `json/ovation_aurora_latest.json` (check the size; it's big).
-  `storm`, `ahead`, `lean` and the `kp` chart already work.
-- **Our own look:** from the Kp count (`storm/kp.txt`, every three hours since 1932): how many nights a year could a given place see one, with the
-  Kp it needs? Compare with someone else's list for one city. Clouds and daylight cut it down a lot, so say so.
-- Pictures: `storm-iss` is a real aurora from January 19, 2026, already shrunk. `orig/` has room for more; NASA's library is full of Station photos.
+- The discovery: a jump in radioactive carbon in Japanese cedars, published 2012 (Fusa Miyake). How a tree keeps the year. Other events like it.
+- The argument: was it the Sun at all? Look for who says no, and what else they propose. Do not call it settled without a source.
+- The "red crucifix" in the Anglo-Saxon Chronicle, and the student who connected it. Check what the Chronicle says and which year.
+- Ice cores (beryllium, chlorine) as the second witness. How much stronger than 1859, and how sure anyone is.
+- Our own look: is there an open set of tree-ring measurements we can chart, 774 against an ordinary century?
+- News from the last few months. arXiv's own search, then the web.
+- Pictures: tree rings, a page of the Chronicle (check the library's license), an ice core. NASA has the Sun but not the event, so say what a picture shows.
 
 ## Recheck
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched December 25: nothing from ESA yet | Every session until answered |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched again December 25, midmorning: still nothing from ESA | Every session until answered |
 | Flares: 2026's strongest (X8.1, February 1), the last X flare (July 4) and the 50-year count. `python flare/count.py` in the card-work folder, after downloading the new GOES list, then `flares.py`. Change the static numbers (854, 36, 12,495) too | January 2027, then yearly |
 | Flares: has this cycle had an X10 that faced us? The "giants come late" finding says no | After any big flare |
 | Solar wind: rerun the count with the finished year. Download the new `omni2_2026.dat` and `omni2_2027.dat` into `wind/omni`, run `wind/count.py`, then `wind.py`. Also change the static numbers (971,000 mph, 84, "windiest since 2003", 63 years) | January 2027, then yearly |
 | Solar wind: who watches it? SOLAR-1 is the main satellite since June 2026, ACE the backup until NASA's IMAP can send around the clock | Spring 2027 |
 | Solar wind: three studies marked not yet reviewed (arXiv 2611.34265, 2611.19657, 2611.41516): published, or answered? | Spring 2027 |
 | Solar wind: can scientists borrow the Genesis wafers again? | Yearly |
-| Solar wind: the Tromsø tour (2 pm, 270 kroner) and the Moon foil on display in Washington | Yearly |
+| Solar wind: the Tromsø tour (the museum's page says Tuesdays at 2 pm, 150 kroner, for a season that ended in spring 2026; a travel site says daily, 270) and the Moon foil on display in Washington | Yearly |
 | Solar storms: rerun the count with the finished year. Download `kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt` as `storm/kp.txt`, run `storm/count.py`, then `storms.py`. Also change the static numbers (7,446, 34,692, 277,536, 27 days, 95 years) and the tab's name | January 2027, then yearly |
 | Solar storms: a glancing cloud was possible on December 27, 2026. "Where it stands" and the top line name the last G4 (January 20, 2026) | Next session, then after any G4 |
 | Solar storms: is NOAA's G scale being replaced? A rework was under way in 2025; no new scale found | Mid-2027 |
 | Solar storms: studies marked not yet reviewed (arXiv 2612.23829, 2612.28912) and TRACERS' first results | Spring 2027 |
 | Solar storms: tours in Boulder (NOAA, Tuesdays 1 pm; NCAR, 363 days a year) and Göttingen (first Sunday, 2 pm) | Yearly |
+| Auroras: rerun the nights with the finished year. Same `storm/kp.txt` as the storms count, then `python -I aurora/nights.py`, then `auroras.py`. Also change the static numbers (240, 12, 79, 95 years, 277,536) | January 2027, then yearly |
+| Auroras: SMILE. "Where it stands" is about its first pictures (September 2026); look for first results | Spring 2027 |
+| Auroras: what did the black aurora rocket (February 9, 2026) find? | Spring 2027 |
+| Auroras: three studies marked not yet reviewed (arXiv 2608.25764, 2605.24038, 2612.14870) | Spring 2027 |
+| Auroras: "it's the middle of the long dark season" in "Where it stands" stops being true | March 2027 |
+| Auroras: Poker Flat's 2027 tour dates, the Fairbanks planetarium's show times, Abisko, Headlands | May 2027, then yearly |
 | MUSE launches: flares says late 2027 at the earliest | Mid-2027 |
 | Big Bear Solar Observatory's 2027 tours: flares has the 2026 dates | April 2027 |
 | Belgium's cycle 25 page (`stce.be/content/sc25-tracking`): next update due. Sunspots and flares quote the October 2026 one | February 2027 |
@@ -198,10 +201,15 @@ Leads, **not read yet**:
 - Check a study's summary for *what was tested*. Two of mine said more than the studies did until the reread.
 - Work out all the quotes at once: `python -I quotes.py` in `storm/` looks for every quoted phrase in the saved pages.
 - `sheet.py`-style contact sheets (all phone shots in one picture) show a whole card at a glance.
-- More sites that refuse scripts: jpl.nasa.gov, noaa.gov, si.edu.
+- More sites that refuse scripts: jpl.nasa.gov, noaa.gov, si.edu, Travel Alaska, visitnorway.com, darksky.org, Atlas Obscura.
+- **A saved page isn't proof that the link works.** Wikipedia's page on blinking auroras was dead when the link check opened it.
+- **Read the museum's own page for hours and prices**, not a travel site's. They disagreed about Tromsø, down to the day of the week.
+- If a tap changes something farther down, scroll to it. On a phone the reader can't see that anything happened.
+- `aurora/f.py "<words>" <width> <hits>` searches every saved page at once and says which file each hit is in.
+- Write JSON from Python with `encoding="utf8"`, or Windows turns Tromsø into garbage.
 
 ## Words to start the next chat with
 
-> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Sunspots card: (OK, or what to
-> change). Solar flares card: (OK, or what to change). Solar wind card: (OK, or what to change). Solar storms card: (OK, or what to
-> change). Then do the auroras card on beta to the same standard, and rewrite HANDOFF.md before you stop.
+> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Of sunspots, solar flares, solar wind and solar
+> storms, the three I liked were: (which). The fourth: (OK, or what to change). Auroras card: (OK, or what to change). Then do the card for the
+> tree-ring storm of 774 on beta to the same standard, and rewrite HANDOFF.md before you stop.
