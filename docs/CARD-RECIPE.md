@@ -16,7 +16,7 @@ why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep 
 | What | Where |
 | --- | --- |
 | The beta workspace: branch `sketches` of this repo | `C:\TEMP\AstroLAB-beta-desk` |
-| The cards | `concepts/impact-cards.json`, `sun-cards.json` and `planet-cards.json` there, one card per line. The model for a planet is `mars`; its extra fields are in HANDOFF.md |
+| The cards | `concepts/impact-cards.json`, `sun-cards.json` and `planet-cards.json` there, one card per line. The models are `mars` for a planet and `moon` for the Moon; their extra fields are in HANDOFF.md |
 | Pictures the cards use | `concepts/img/cards/` there |
 | Card tools | `tools/cards/` there |
 | Original pictures, credits, research notes | `C:\TEMP\AstroLAB-card-work` (kept outside so it is never uploaded) |

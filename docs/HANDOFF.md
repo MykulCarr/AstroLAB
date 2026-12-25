@@ -106,9 +106,10 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   - The Starlink loss, 2022: `https://beta.astrolaboratory.net/concepts/card?id=storm-2022`: **"ok"** (December 25).
   - The Mother's Day storm, 2024: `https://beta.astrolaboratory.net/concepts/card?id=storm-2024`: **"ok"** (December 25).
 - **The Record** (the new home page): on beta since 2:20 pm, December 25: `https://beta.astrolaboratory.net/concepts/record`. **Mike approved it on the checklist** (December 25). "AstroLAB" at the top of the finished pages now leads there.
-- **Planets, the Moon and Our Place in Space:** the card list is settled and the sample, Mars, is on beta since about 2:45 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=mars`. It's the only thing waiting for Mike on the checklist.
-- **Next: the Moon**, the section's second giant. See "Next" below. Don't wait for the Mars answer, but read it first.
-- No feedback and no lookup notes from Mike as of about 3 pm, December 25. Three approvals: the Sun card, the Sun page, The Record.
+- **Planets, the Moon and Our Place in Space:** the card list is settled and the sample, Mars, is on beta since about 2:45 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=mars`. Waiting for Mike on the checklist.
+- **The Moon**, the second giant, is on beta since 3:15 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=moon`. Waiting for Mike on the checklist too.
+- **Next: the 14 Moon features**, starting with Tycho. See "Next" below. Don't wait for the Mars and Moon answers, but read them first.
+- No feedback and no lookup notes from Mike as of 3:15 pm, December 25. Three approvals: the Sun card, the Sun page, The Record.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
@@ -225,7 +226,7 @@ Claude chose these under the approval above. Mike can change any of them.
 | Our Place: 10 cards, not 13 | The stops "The Moon", "The Sun" and "The rocky planets" link to the full cards instead of repeating them |
 | The checklist keeps three rows | Each has its own live page to compare with |
 
-That makes 33 cards: 8 planets (Mars done), the Moon, 14 features, 10 stops. The names are in `planned` in `concepts/progress.json`.
+That makes 33 cards: 8 planets (Mars done), the Moon (done), 14 features, 10 stops. The names are in `planned` in `concepts/progress.json`.
 
 ### The Mars card, the model for a planet
 
@@ -248,32 +249,61 @@ New fields and files (each file's first lines explain it in full):
   Since June 2020 the nightly low jumps far more often (88 times, 7 before). It may be an aging sensor, so the card doesn't call -148°F a record. NASA says the feed is for outreach, not research; the card says so too.
 - Checked: our map's facing side against JPL's Horizons (within 0.05 degree), the Mars days against NASA's counts, and the February 2027 distance against ALPO.
 
-## Next: the Moon
+### The Moon card
 
-The second giant, `id: "moon"`, in `planet-cards.json`. Same depth as Mars. Then the 14 features, because they hang off its map; then Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth, the ten stops, and last the page.
+Tabs: At a glance, Story, How it was made, The science, The map, **Eight years of moonquakes**, **Through the month**, Go and see, Lore and oddities, Pictures, Sources. 26 pictures, 139 outside links.
+Written by `C:\TEMP\AstroLAB-card-work\moon.py` (`python -I -X utf8 moon.py x`; it keeps its time). Pages it was read from are in `moon/*.txt`, and `moon/urls.json` says which address each one came from. Notes: `moon-notes.md`.
 
-**First, one repair to the checklist.** A row counts every card in its file, so a Moon card in `planet-cards.json` would be counted under Planets and link to `/planets`. Give the rows a filter (say `"only": "The Moon"`, matched against the card's `kind`) in `concepts/progress.js`,
-set it on the three rows, and look at the photo. Do the same for where headlines point: `NEWS` in `tools/cards/record.mjs` has a line for Mars; add one for the Moon.
+| Field | What it makes | File |
+| --- | --- | --- |
+| `moon` | "The Moon right now": lit as it is this minute, distance, rise and set for a saved place, what's on the shadow line, next full and new | `card-moon.js` |
+| `month` | "Through the month": slide through 30 days; `features` light up when the Sun is less than 12 degrees above them; `eclipses`; how to look | `card-moon.js` |
+| `quakes` | "Eight years of moonquakes": `kinds` picks the chart, `days` are the nests against the Moon's closest approach. Data: `quakes-moon.json`, made by `moon/quake-chart.py` from the Apollo catalog | `card-quakes.js` |
+| `globe.places[].group` | A heading over that place and those after it, until the next one | `card-planet.js` |
 
-**What today's page has:** `/moon`: tonight, phases, 14 features (one line each), missions. Facts in `data/moon-facts.json`, partly metric. Keep what's useful.
+- `PlanetNow.moon(date)` in `planet-now.js` gives distance, the point facing Earth and the point under the Sun. Checked every six hours of 2027 against JPL Horizons (`moon/horizons.mjs`): within 0.08 degree and 160 miles.
+- `PlanetGlobe` can now show names (`names: true`) and be changed after it's drawn: `set({ lat, lon, sun, places })`.
+- Drawings: `card-moon-draw.js`: `crash`, `debris`, `clump`, `apart`, `basins`, `floods`, `facing`, and `crust`, which no step uses yet.
+- Maps: `moon-color.webp` from NASA's CGI Moon Kit, and `moon-height.webp`, colored by us from NASA's height file (`moon/maps.py`), because the ready-made one wouldn't load. The caption says so.
+- The checklist is repaired: a row in `progress.json` has `"only": "Planet"` or `"The Moon"`, matched against the card's `kind`. Our Place needs the same when its first card arrives. Headlines about the Moon now lead to the Moon card (`NEWS` in `record.mjs`; "full moon" and other planets' moons don't count).
 
-**How the tabs could change** (the plan, not a rule):
-- *The Moon right now:* the phase as it looks tonight, distance, rise and set, next full and new, which way the edge of the light falls. `assets/sun-moon.js` and `Live` already do most of it; `/concepts/tonight` and The Record use them.
-- *The map:* `planet-globe.js` with a color map and a height map, landing sites and all 14 features as places. Later each feature's card links back to its dot. The near side must be what you see first.
-- *How it was made:* the giant-impact idea, how settled it is, what argues against it.
-- *Own measuring:* a real open set. Ideas: Apollo's moonquakes, the laser distance readings, Lunar Reconnaissance Orbiter temperatures.
-- *When to look:* a slider through a month, with which features stand out along the shadow line on each day. That ties the 14 cards together.
-- *Go and see:* your own yard, Moon rocks you may touch, observatories.
+| Choice | Why |
+| --- | --- |
+| Top picture: Earth setting, by the Artemis II crew, April 2026 | Current, and people took it |
+| Moonquakes as the own-measuring tab | An open, complete list of 13,057 signals that anyone can count, and it shows something: the busiest nest keeps time with the Moon's distance |
+| A month slider in place of Mars's "When to look" | The Moon is always near enough. What changes is where the shadow line falls, and that ties the 14 features together |
+| Places on the map in four groups, starting with the 14 | You can find those from a yard |
+| Plain English names where people use them (Sea of Tranquility), Latin where they don't (Mare Crisium) | Easier to remember, and the Latin is printed with it |
+| Only eclipses with a real bite or a red Moon | You can hardly see the faint ones |
+| Kennedy's Moon rock is in, with "ask at the door" | The Smithsonian lists it, but we couldn't find it on their own site |
 
-**Leads, not facts. Read each page before writing a word:** USGS Astrogeology (Lunar Reconnaissance Orbiter mosaics and heights; check credit and terms), NASA's Moon pages and its yearly Moon phase set (`svs.gsfc.nasa.gov`), the Lunar and Planetary Institute, arXiv for this month's studies.
-Look up where Artemis stands and every other mission on or around the Moon the same day you write; that changes by the week. Our mission pages are at `/mission?id=...` (ids in `data/missions.json`).
-No ESA pictures without the license line and a change to `/sources`.
+## Next: the 14 Moon features
 
-**Steps:** CARD-RECIPE.md, start to end. The file is already known to `card.js`, `record.mjs` and `check-cards.mjs`. Take the name out of `planned`, run `record.mjs`, raise the stamp, photographs, beta.
-Link both ways: Mars and the Sun card can point to it.
+Smaller cards, in `planet-cards.json`, `kind` **"The Moon"** (the checklist counts them by that word), tier 2. Ids as `moon-tycho`, `moon-crisium` and so on. In the order the Sun reaches them, with the best ones first if credits are short:
+**Tycho** (the sample; build this one, look at it, then go in batches of about three), Copernicus, Mare Imbrium, Sea of Tranquility, Apennine Mountains, Aristarchus, Plato, Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina), Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms.
+
+**Why Tycho first:** easy to find, the clearest story (a crash about 108 million years ago), good orbiter pictures, and a real argument to tell (was its rock tied to a family of asteroids?). Check that lead before using it.
+
+**What a feature card has:** At a glance, Story, How it was made, The science, The map, Go and see, Lore and oddities, Pictures, Sources. Aim for the size of `sutters-mill`, not of the Moon: 5 to 7 story steps, 3 to 5 how-steps, 3 to 5 fields of science, 2 or 3 unknowns, 5 to 8 pictures, 2 or 3 oddities.
+"Go and see" is the heart of it: which nights this month, what to look for, in binoculars and in a small telescope. Its places are the reader's own yard and public observatories; don't repeat the same three museums 14 times.
+
+**Build once, use 14 times.** Two small pieces of code before Tycho:
+1. *Its next good nights.* `state(t)` in `card-moon.js` already works out how high the Sun is over each feature. Give a feature card a field (say `spot: { name, lat, lon }`) and list the next few evenings and mornings the Sun is 1 to 12 degrees above it, in the reader's time. For the rayed craters (Tycho, Copernicus, Kepler, Aristarchus) add the nights around full Moon.
+   Put it in its own small file. If the reader has a saved place, only list hours the Moon is up there.
+2. *Its spot on the globe.* Reuse `globe` with `moon-color` and `moon-height`, opened on the feature, with two or three things in or near it.
+
+Then link both ways: the Moon card's map places need a link to each finished feature card (a `card` field on the place would do), and each feature's `related` starts with the Moon.
+
+**Where to read:** the Wikipedia pages in `moon/*.txt` are a start and hold each one's position and size, but read the page again for its own card. Pictures: the Lunar Reconnaissance Orbiter's camera site (`lroc.im-ldi.com`; check that it opens) and NASA's library. arXiv for this year's studies. `data/moon-facts.json` has the one-liners from today's page.
+The official names list (`planetarynames.wr.usgs.gov`) didn't answer on December 25; try again.
+
+**Steps:** CARD-RECIPE.md, start to end. Take each name out of the Moon row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta.
+
+**After the 14:** Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the page. For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25ze`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zf`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+Run `mars.py` and `moon.py` last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
 ## Recheck
@@ -342,6 +372,14 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Mars: studies from late 2026 (the shelf, Alba Mons, Murphy, Pavlov): any reply? | Spring 2027 |
 | Mars: hours and prices for every place in "Go and see", and whether Space Center Houston's Mars rooms are open again | May 2027, then yearly |
 | 2024: how rare it was, and Hanle as a place to go (with the travel advice) | When Mike answers |
+
+| Moon: where Artemis III stands: rollout was set for December 28, 2026, a fueling test for January 6, 2027, launch in 2027 (it stays in Earth orbit), first landing planned for 2028. The top panel and "Where it stands" say so | January 2027, then monthly |
+| Moon: Astrobotic's Griffin-1 (planned January 2027), Chang'e 7 (slipped to 2027), China's landing with people "before 2030" | January 2027, then every three months |
+| Moon: two December 2026 studies (sulfur in the Apollo 17 tube; how fast the Moon moved off, not yet reviewed): any reply? | Spring 2027 |
+| Moon: the eclipse list starts January 11, 2028. Take each one off, or say what happened, once it's past | January 2028 |
+| Moon: Observe the Moon Night is September 10, 2027; then the next date | September 2027 |
+| Moon: hours at the Smithsonian and Lowell, and whether Kennedy's Moon rock is out | May 2027, then yearly |
+| Moon: five pages refused or failed on December 25. Try once more, then put them on Mike's list if they'd add something: `news.ucsc.edu/2024/12/moon-age-remelting.html`, `jpl.nasa.gov/news/ice-confirmed-at-the-moons-poles/`, `sciencenews.org/article/mysterious-smell-moondust`, `lpi.usra.edu/lunar/`, `planetarynames.wr.usgs.gov`. Nothing on the card rests on them | Next session |
 
 ## Lessons that save time
 
@@ -466,6 +504,13 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - `mars/links2.mjs <card id>` (from the card-work folder: `node mars/links2.mjs mars`) opens only that card's links, in about a minute. `mars/q2.py` checks quotes.
 - Europe PMC's website refuses scripts now. The same paper is usually at `pmc.ncbi.nlm.nih.gov` or `pubmed.ncbi.nlm.nih.gov`.
 - More sites that refuse scripts: pure.psu.edu, amnh.org, theconversation.com, and jpl.nasa.gov still. NASA's science.nasa.gov has most of the same news.
+
+- **Two numbers for the same hole can differ by miles.** South Pole-Aitken is 5 or 8 miles deep depending on what you measure from. Read what the number is measured from.
+- **A chart's first and last labels run off a phone.** They're centered on their bar, so keep them a few bars in from the edge.
+- `batch-shots.mjs` can catch a globe before its map has loaded, and shows an empty space. `shots.mjs` waits longer; look there before worrying.
+- `moon/dump.py` prints every sentence of the card with the pages it rests on, for the reread at the end. `moon/g.py '<page>~~<words>'` searches one saved page. `node moon/links2.mjs <card id>` opens a card's links.
+- Reread caught on the Moon: "500 miles down, more than halfway" (the catalog's middle depth is 580, and halfway is 540).
+- More sites that refuse scripts: news.ucsc.edu, lpi.usra.edu, sciencenews.org.
 
 ## Words to start the next chat with
 

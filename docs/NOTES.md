@@ -1189,3 +1189,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Looked up again: no word yet on Solar Orbiter's Venus flyby. Starlink 3401 was still being tracked early on December 25.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: the Moon card.
+
+### The Moon card is on beta (December 25, 2026)
+- `/concepts/card?id=moon`: 26 pictures, the Moon as it's lit right now, a globe with 28 places, eight years of Apollo moonquakes counted from NASA's open list, and a slider through the next 30 days. Waiting for Mike's Approve on the checklist.
+- The checklist now counts cards by their kind, so the Moon isn't counted under Planets. The Mars and Sun cards link to the Moon. Moon headlines on The Record lead to it.
+- Checked: lint, tests and the card checker pass. All 139 outside links opened. Quotes found on their pages. The Moon's tilt, light and distance match JPL's numbers for all of 2027. Every tab photographed at phone, upright tablet and desktop: no sideways scroll, no broken pictures. Checked again on beta.
+- Not checked: other browsers than Chrome, a real phone, the saved-place rising time against another source, and a real approval (only Mike can do that).
+- No feedback or lookup notes from Mike. Five pages refused or didn't answer; nothing on the card rests on them. They're in HANDOFF.md to try once more.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: the 14 Moon features, Tycho first.
