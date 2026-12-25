@@ -1125,3 +1125,15 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `missed.py` in `C:/TEMP/AstroLAB-card-work` (the readings are `ms12/stereo.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at the card, then the Starlink loss of 2022. Leads are in docs/HANDOFF.md.
+
+### The Starlink loss is on beta (December 25, 2026)
+- `/concepts/card?id=storm-2022`: 9 story steps, 6 steps of how air pulls one down, 7 fields of science, 4 unknowns, 5 places to go, 10 pictures, 4 new drawings.
+- Its point: the storm was ordinary. By our count one day in eight since 1932 was as stormy at its worst, about 44 days a year. One study says the storm alone wasn't to blame.
+- New tab "49 satellites": tap a day and watch them go, or tap a satellite for its story. Nine of the 49 were still up on December 24, 2026.
+- Mike on the 2012 card: "ok".
+- Lookup list: 3 added (the Los Angeles museum, a 2022 study, Spaceflight Now), 63 waiting. No notes from Mike yet.
+- Read only in summary or by word search: the 523-satellite study and the May 2024 one.
+- Checked: lint, tests and the card checker pass, and all 45 of the card's links opened. Every tab photographed locally at three sizes; the first tab and the new one again on beta at phone and desktop.
+- ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `starlink.py` in `C:/TEMP/AstroLAB-card-work` (the satellites are `st22/fleet.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at the card, then the Mother's Day storm of 2024. Leads are in docs/HANDOFF.md.

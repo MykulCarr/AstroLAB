@@ -67,7 +67,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 4. Tell Mike in the last message how many were added, and for which cards.
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
-beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 60 links waiting, 21 added December 25: 7 from the famous storms, and 14 from a sweep of every
+beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 63 links waiting, 24 added December 25: 10 from the famous storms (the last 3 for Starlink 2022), and 14 from a sweep of every
 earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet.
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
@@ -76,7 +76,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 ## Where it stands (December 25, 2026)
 
 - **Impacts & Near Misses:** done, Mike says: 81 cards and the **Passing by** tab, on beta. Not live; that needs his OK.
-- **Sun & Space Weather** (address stays `/spaceweather`): 12 of 14 cards are finished on beta.
+- **Sun & Space Weather** (address stays `/spaceweather`): 13 of 14 cards are finished on beta.
   - The Sun, the sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`
   - Sunspots (`?id=sunspots`), solar flares (`?id=flares`) and solar storms (`?id=solar-storms`): **Mike likes them** (December 25).
   - Auroras (`?id=auroras`): **"looks good"** (December 25).
@@ -86,8 +86,9 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   - The New York Railroad storm of 1921 (`?id=storm-1921`): **"It was good"** (December 25).
   - The Quebec blackout of 1989 (`?id=storm-1989`): **"Yes it is good"** (December 25).
   - The Halloween storms of 2003 (`?id=storm-2003`): **"ok"** (December 25).
-  - The storm that missed, 2012: `https://beta.astrolaboratory.net/concepts/card?id=storm-2012`. New; Mike hasn't seen it yet.
-- 2 cards to go, both famous storms: **Starlink 2022 (next)**, then Mother's Day 2024.
+  - The storm that missed, 2012 (`?id=storm-2012`): **"ok"** (December 25).
+  - The Starlink loss, 2022: `https://beta.astrolaboratory.net/concepts/card?id=storm-2022`. New; Mike hasn't seen it yet.
+- 1 card to go: **Mother's Day 2024 (next)**. After it, the section's page itself, with the tabs below.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
   it was listing finished cards as "up next". Fixed December 25.
@@ -128,10 +129,11 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   Its clock is whatever the file uses. 1989's file is in Quebec time (its start time was moved five hours), so the blackout sits at 2:44 am.
   2003's is in Eastern time and made by `hw03/needles.py`.
   On 2012 it's "The storm, minute by minute" (`needles-2012.json`, made by `ms12/stereo.py`): not a needle on Earth but the wind's magnetism at a spacecraft, in nanoteslas, Eastern Daylight Time.
+  `fleet` is "49 satellites" (`card-fleet.js`, 2022): seven days to tap, a grid of all 49 that go dark as they fall, and each one's story. `st22/fleet.py` makes the list from Jonathan McDowell's open catalog.
   `replay` is "Second by second" (`card-replay.js`, 1989): a map where places go dark at the speed it really happened, with a Play button, moments to tap,
   and bars for how it came back. Another blackout could use it (not Malmö in 2003: only its start is known to the minute): places, seconds and words are all in the card.
   Each has a chart, something to pick with, a table, what we found, and how we did it.
-- `howTab` renames "How it happened": "How it shines", "How a spot happens", "How a flare happens", "How it blows", "How a storm hits", "How it works", "How a tree catches it", "How it unfolded", "How a storm starts a fire", "How the Sun flips a switch", "How it hits three ways", "How it got so strong".
+- `howTab` renames "How it happened": "How it shines", "How a spot happens", "How a flare happens", "How it blows", "How a storm hits", "How it works", "How a tree catches it", "How it unfolded", "How a storm starts a fire", "How the Sun flips a switch", "How it hits three ways", "How it got so strong", "How air pulls one down".
 - Side drawings go in `CardDraw` in `card-sun.js`, not in `card-more.js`. There now: `wind`, `arch`, `block`, `drift`, `snap`,
   `slam`, `mute` (radio swallowed), `race` (light against the cloud), `vent` (a coronal hole), `free` (where the wind breaks loose),
   `hose` (the spiral), `shield` (Earth's magnetic shield) `bubble` (the edge of the Sun's reach),
@@ -143,7 +145,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   `adds` (every mile of line adds a little push, fire at the end), `flaps` (a switchboard with every flap fallen), `pair` (one wire to the ground, or two that never touch it),
   `rock` (hard rock sends the current up into the line), `core` (a swing pushed off center, its tops cut flat), `props` (a beam losing its props)
   `dark` (houses going out one by one), `speckle` (a camera picture filling with white specks) and `outward` (the blast passing planet after planet to Voyager),
-  `merge` (two clouds become one), `turn` (the spot carried around to the back) and `eyes` (Earth and the two STEREO craft around the Sun).
+  `merge` (two clouds become one), `turn` (the spot carried around to the back) `eyes` (Earth and the two STEREO craft around the Sun),
+  `low` (dropped off low, then climbing), `fin` (a flat satellite edge-on and broadside), `spiral` (an orbit winding down) and `ember` (burning up).
   Only how-steps can show a drawing. A `draw` on a science field is ignored without a word.
 - All live data comes from `services.swpc.noaa.gov`, already allowed and named in privacy.html. **Not Helioviewer:** it can
   hand back days-old pictures as if they were new. Today's Space Weather page still uses it (to-do #1d9h9).
@@ -155,35 +158,33 @@ Set by 774, and Mike said its length is good, so the rest match: the same tabs a
 science, 4 unknowns, 5 or 6 places to go, 3 lore items and 3 or 4 oddities, 8 to 11 pictures. `kind` is "Famous storms", the id is `storm-<year>`.
 An own-measuring tab only where there is open data for that storm.
 
-## The next card: the Starlink loss, February 2022
+## The next card: the Mother's Day storm, May 2024
 
-`missed.py` in `C:\TEMP\AstroLAB-card-work` is the newest writer (`python -I missed.py x` saves again and keeps its time). If you rerun an old
-one, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, because each adds its own link to the earlier cards.
-A new tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html`, three in `card.js`, and a new `?v=` stamp everywhere (now `2026-12-25u`).
-2012 keeps saved pages in `ms12/`. Copy from there: `get.mjs` (saves many pages at once as text, PDFs too), `g.py` (word search in one file, with context), `q2.py`
-(the quotation check; change the writer's name in it) and `links.mjs` (`node ms12/links.mjs storm-2022` opens only that card's links; NOAA's archive needs a longer wait than it gives).
-The id is `storm-2022`. The checklist calls it "The Starlink loss (2022)"; take it out of `planned` when done.
+`starlink.py` in `C:\TEMP\AstroLAB-card-work` is the newest writer (`python -I starlink.py x` saves again and keeps its time). If you rerun an old
+one, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, because each adds its own link to the earlier cards.
+A new tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html`, four in `card.js`, and a new `?v=` stamp everywhere (now `2026-12-25v`).
+2022 keeps saved pages in `st22/`. Copy from there: `get.mjs` (saves many pages at once as text, PDFs too), `g.py` (word search in one file, with context), `q2.py`
+(the quotation check; change the writer's name in it) and `links.mjs` (`node links.mjs storm-2024` opens only that card's links; it prints how many, then only the ones that failed).
+The id is `storm-2024`. The checklist calls it "The Mother's Day storm (2024)"; take it out of `planned` in `concepts/progress.json` when done. It's also called the Gannon storm; find out why, from a source.
 
-What makes this one different: it was a **small** storm. The interest is how little it took. The how-steps can use `puff` (the air swells past a satellite). For our own measuring, look at the storm index
-(`storm/kp.txt`, already here), which shows how ordinary the days were, and at open orbit records of the satellites falling, if their terms allow it.
+What makes this one different: **people saw it.** It was the first extreme storm of the phone-camera age, so the story can be told by those who looked up. Ask Mike whether they saw it; that could go on the card in Mike's words.
 
-Leads. Found in a search on December 25; **none read yet**:
-- NOAA: `https://www.weather.gov/news/111522-starlink`. University of Colorado (CIRES): `https://cires.colorado.edu/news/minor-geomagnetic-storm-big-impact-february-2022-starlink-satellite-loss`.
-- NASA's film: `https://svs.gsfc.nasa.gov/5193` (search gave its caption page). NASA's studio now lives on science.nasa.gov; see the lesson below.
-- Studies: Nonlinear Processes in Geophysics, 2025: `https://npg.copernicus.org/articles/32/75/2025/` (open; its draft says three different explanations were offered in 2022). Space Weather, 2024: `https://ui.adsabs.harvard.edu/abs/2024SpWea..2203716B`.
-- News at the time: `https://www.space.com/spacex-starlink-satellites-lost-geomagnetic-storm`, `https://earthsky.org/space/40-starlink-satellites-doomed-by-geomagnetic-storm/`.
-- **Likely traps:** 38 or 40 lost out of 49 (early reports said "up to 40", later ones 38); which day the storm was and which day they launched (February 3); one storm or two; "the storm fried them" (the story is
-  drag, not damage); how much thicker the air got (many numbers, for different heights); whether SpaceX's own account and the studies agree.
-- Pictures: SpaceX's own may not be free to use. Check the license on each one.
-- What changed afterward (higher parking orbits? better forecasts?), and news from the last few months: not looked at.
+What we already have:
+- The strongest hour of magnetism in NASA's record of the wind near Earth: 68.9 nanoteslas, May 10, 2024 (worked out for 2012; `ms12/`).
+- `st22/gannon.txt` (arXiv 2406.08617): thousands of satellites fired their engines at nearly the same time. `st22/twelve.txt` (arXiv 2410.16254): 12 Starlinks lost around that storm. `st22/cosmic.txt` (arXiv 2604.22685, not reviewed):
+  air up to 20 times thicker, 30 to 40% of Starlinks raised. Only searched for words, not read through.
+- `hw03/` has notes on a 2026 study comparing 2003 with May 2024 that wouldn't open. On Mike's list.
+- `storm/kp.txt` has the storm index for those days. `hw03/needles.py` shows how to get minute readings from US observatories (free to republish) for the `needles` tab.
 
-After it, Mother's Day 2024 (`storm-2024`). Useful from this session: that storm holds the strongest hour of magnetism in NASA's record of the wind near Earth, 68.9 nanoteslas on May 10, 2024.
+Leads, **none looked up yet**: farms whose GPS steering failed in planting season; how far south the lights were seen; NOAA's first G5 since 2003 (check that); the size of the spot group; the Mars rover and orbiters, which the same
+spots hit later that month; power grids, which mostly held; NASA's and NOAA's own pages for the day. **Likely traps:** "strongest since 2003" or "since 1989" (depends on the measure); how many clouds merged; how far south, by eye or by camera.
+Use NOAA's and NASA's pictures and ones with a clear license; most of the famous aurora photos belong to their photographers.
 
 ## Recheck
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched twice more December 25, during the 2003 and 2012 cards: still nothing from ESA | Every session until answered |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched three more times December 25: still nothing from ESA | Every session until answered |
 | Flares: 2026's strongest (X8.1, February 1), the last X flare (July 4) and the 50-year count. `python flare/count.py` in the card-work folder, after downloading the new GOES list, then `flares.py`. Change the static numbers (854, 36, 12,495) too | January 2027, then yearly |
 | Flares: has this cycle had an X10 that faced us? The "giants come late" finding says no | After any big flare |
 | Solar wind: rerun the count with the finished year. Download the new `omni2_2026.dat` and `omni2_2027.dat` into `wind/omni`, run `wind/count.py`, then `wind.py`. Also change the static numbers (971,000 mph, 84, "windiest since 2003", 63 years) | January 2027, then yearly |
@@ -219,6 +220,11 @@ After it, Mother's Day 2024 (`storm-2024`). Useful from this session: that storm
 | 2012: the strongest hour near Earth is still 69 (May 10, 2024) in NASA's hourly record. Rerun after any G5 | January 2027, then yearly |
 | 2012: hours: Sands in Cape Canaveral, Goddard, Fiske (closed until January 8, 2027), Lawrence Hall (closed January 4 to 8), Udvar-Hazy | April 2027, then yearly |
 | 2012: Baker's full 2013 study is on Mike's lookup list. We read only its summary | When Mike answers |
+| 2022: is Starlink 3401 still up? It was at 144 miles on December 24, 2026, and falling is a matter of time. When it goes: download the three catalog files named in `st22/fleet.py`, run `starlink.py x`, and change "nine", "9", "eight" and the date in "Where it stands", the numbers, the last day in the tab and "One is nearly back where it started" | **Next session**, then every three months for the other eight |
+| 2022: NASA's Geospace Dynamics Constellation: which company flies first (NASA says it will decide in early 2027), and the launch, late 2027 at the earliest | Spring 2027 |
+| 2022: does NOAA have a warning for satellite drag yet? Its model page named only airlines and GPS (`swpc.noaa.gov/products/wam-ipe`) | Mid-2027 |
+| 2022: the storm count (34,692 days, 4,137, 44 a year, 43 in 2025). Same `storm/kp.txt` as the storms count | January 2027, then yearly |
+| 2022: is the Starlink still on show in Los Angeles? Hours there, at Kennedy (9 am to 7 pm to December 30, then shorter) and Esperance | April 2027, then yearly |
 | MUSE launches: flares says late 2027 at the earliest | Mid-2027 |
 | Big Bear Solar Observatory's 2027 tours: flares has the 2026 dates | April 2027 |
 | Belgium's cycle 25 page (`stce.be/content/sc25-tracking`): next update due. Sunspots and flares quote the October 2026 one | February 2027 |
@@ -321,7 +327,16 @@ After it, Mother's Day 2024 (`storm-2024`). Useful from this session: that storm
 - More sites that refuse scripts: solarnews.aas.org, theguardian.com. NASA's Baker summary is on `ntrs.nasa.gov`.
 - `card-needles.js` could only label charts that run a few units up and down. It now handles bigger ones (up to about 300).
 
+- **Read the forecast from the day before, not only the warning.** NOAA had warned of a storm for February 2, 2022. On the evening of the 2nd its report expected two quiet days. Both were stormy. The daily reports show it; the press release doesn't.
+- **"Not alone" is a finding.** The Kolkata study worked out the fall with and without the storm: two to six hours apart. Look for a study that takes the famous cause away.
+- **Two accounts can use one word differently.** SpaceX said drag kept the satellites from *leaving* safe mode; the joint study says only 11 could be put *into* it. Give each its own source.
+- Reread caught on 2022: "nobody else had a warning", "every forecast was out of date" and "no one has reported finding a piece". Each said more than we knew. Watch the words every, nobody and never.
+- Jonathan McDowell's catalog (`planet4589.org/space/gcat`, CC BY 4.0) lists every satellite: `satcat.tsv` has the tracked ones, `auxcat.tsv` the ones the military never numbered, `currentcat.tsv` today's heights. A `?` after a date means a guess.
+- NASA's SDO keeps every day's Sun pictures at `sdo.gsfc.nasa.gov/assets/img/browse/<year>/<month>/<day>/`, public domain.
+- More sites that refuse scripts: spaceflightnow.com, californiasciencecenter.org, Wiley, nytimes.com. SpaceX's own updates page opens empty; SatNews reprints the 2022 statement in full.
+- `batch-shots.mjs` photographs every tab at three sizes in about a minute, whole pages. Cut the phone ones into columns and three pictures show the lot.
+
 ## Words to start the next chat with
 
-> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. The 2012 storm that missed card: (OK, or what to change). Then do
-> the card for the Starlink loss of 2022 on beta to the same standard. Put pages you can't open on my lookup list, check for my notes, and rewrite HANDOFF.md before you stop.
+> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. The Starlink loss card: (OK, or what to change). Then do
+> the card for the Mother's Day storm of 2024 on beta to the same standard. Put pages you can't open on my lookup list, check for my notes, and rewrite HANDOFF.md before you stop.
