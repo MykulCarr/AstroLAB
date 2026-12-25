@@ -1102,3 +1102,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `quebec.py` in `C:/TEMP/AstroLAB-card-work` (the readings are made by `qc89/boulder.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at 1989, then the Halloween storms of 2003. Leads are in docs/HANDOFF.md.
+
+### The Halloween storms card is on beta (December 25, 2026)
+- `/concepts/card?id=storm-2003`: 9 story steps from the 1% forecast of October 18, 2003 to Voyager 2 in April 2004, 6 steps of how it hits, 8 fields of science, 4 unknowns, 5 places to go, 10 pictures, 2 new drawings.
+- Tab "Alaska and Virginia": two US observatories, minute by minute, over eleven days. Alaska swung 31%, Virginia 4%. By Halloween night it was over, and the biggest flare ever measured left no mark.
+- Mike on the Quebec card: "Yes it is good".
+- Left off because we couldn't read it: a 2026 study comparing 2003 with May 2024, and Malmö's museum.
+- Checked: lint, tests and the card checker pass, all 56 of the card's links opened, every quote was found on its saved page. Every tab photographed at phone, upright and desktop sizes, then the main ones again on beta.
+- ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `halloween.py` in `C:/TEMP/AstroLAB-card-work` (the readings are `hw03/needles.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at the card, then the 2012 storm that missed. Leads are in docs/HANDOFF.md.

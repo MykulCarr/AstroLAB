@@ -59,7 +59,7 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 ## Where it stands (December 25, 2026)
 
 - **Impacts & Near Misses:** done, Mike says: 81 cards and the **Passing by** tab, on beta. Not live; that needs his OK.
-- **Sun & Space Weather** (address stays `/spaceweather`): ten of 14 cards are finished on beta.
+- **Sun & Space Weather** (address stays `/spaceweather`): 11 of 14 cards are finished on beta.
   - The Sun, the sample for the section: `https://beta.astrolaboratory.net/concepts/card?id=sun`
   - Sunspots (`?id=sunspots`), solar flares (`?id=flares`) and solar storms (`?id=solar-storms`): **Mike likes them** (December 25).
   - Auroras (`?id=auroras`): **"looks good"** (December 25).
@@ -67,9 +67,9 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
   - The tree-ring storm of 774 (`?id=storm-774`): **"good, length and all"** (December 25).
   - The Carrington storm of 1859 (`?id=storm-1859`): **"Yes good"** (December 25).
   - The New York Railroad storm of 1921 (`?id=storm-1921`): **"It was good"** (December 25).
-  - The Quebec blackout of 1989: `https://beta.astrolaboratory.net/concepts/card?id=storm-1989`. New; Mike hasn't seen it yet.
-- 4 cards to go, all famous storms: **Halloween 2003 (next)**, the 2012 miss,
-  Starlink 2022, Mother's Day 2024.
+  - The Quebec blackout of 1989 (`?id=storm-1989`): **"Yes it is good"** (December 25).
+  - The Halloween storms of 2003: `https://beta.astrolaboratory.net/concepts/card?id=storm-2003`. New; Mike hasn't seen it yet.
+- 3 cards to go, all famous storms: **the 2012 miss (next)**, Starlink 2022, Mother's Day 2024.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
   it was listing finished cards as "up next". Fixed December 25.
@@ -105,13 +105,14 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
   `storms` is "95 years of storms" (`card-storms.js`), `nights` is "How often, where" (`card-nights.js`, auroras: 18 cities to tap),
   `trees` is "13 trees, one storm" (`card-trees.js`, 774: tap a tree and its line lights up),
   `needles` is "Two needles in London" on 1859 and "A compass in Slovakia" on 1921 (`card-needles.js`: tap a moment and the chart zooms in).
-  On 1989 it's "The storm from Colorado". It fits any storm now: the card gives the tab's name, the file, the lines, the unit and the words in `needles.tab` and `needles.chart`.
-  The files are `needles-1859.json`, `compass-1921.json` and `boulder-1989.json`: one reading a minute, times 100, `null` where there is none.
+  On 1989 it's "The storm from Colorado", on 2003 "Alaska and Virginia" (two lines: the first in `lines` is the faint one). It fits any storm now: the card gives the tab's name, the file, the lines, the unit and the words in `needles.tab` and `needles.chart`.
+  The files are `needles-1859.json`, `compass-1921.json`, `boulder-1989.json` and `needles-2003.json`: one reading a minute, times 100, `null` where there is none.
   Its clock is whatever the file uses. 1989's file is in Quebec time (its start time was moved five hours), so the blackout sits at 2:44 am.
+  2003's is in Eastern time and made by `hw03/needles.py`.
   `replay` is "Second by second" (`card-replay.js`, 1989): a map where places go dark at the speed it really happened, with a Play button, moments to tap,
-  and bars for how it came back. Another blackout could use it (Malmö in 2003, if the times are known): places, seconds and words are all in the card.
+  and bars for how it came back. Another blackout could use it (not Malmö in 2003: only its start is known to the minute): places, seconds and words are all in the card.
   Each has a chart, something to pick with, a table, what we found, and how we did it.
-- `howTab` renames "How it happened": "How it shines", "How a spot happens", "How a flare happens", "How it blows", "How a storm hits", "How it works", "How a tree catches it", "How it unfolded", "How a storm starts a fire", "How the Sun flips a switch".
+- `howTab` renames "How it happened": "How it shines", "How a spot happens", "How a flare happens", "How it blows", "How a storm hits", "How it works", "How a tree catches it", "How it unfolded", "How a storm starts a fire", "How the Sun flips a switch", "How it hits three ways".
 - Side drawings go in `CardDraw` in `card-sun.js`, not in `card-more.js`. There now: `wind`, `arch`, `block`, `drift`, `snap`,
   `slam`, `mute` (radio swallowed), `race` (light against the cloud), `vent` (a coronal hole), `free` (where the wind breaks loose),
   `hose` (the spiral), `shield` (Earth's magnetic shield) `bubble` (the edge of the Sun's reach),
@@ -122,7 +123,8 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
   `plow` (a first cloud clears the way for a second), `wire` (a telegraph line running on current from the ground),
   `adds` (every mile of line adds a little push, fire at the end), `flaps` (a switchboard with every flap fallen), `pair` (one wire to the ground, or two that never touch it),
   `rock` (hard rock sends the current up into the line), `core` (a swing pushed off center, its tops cut flat), `props` (a beam losing its props)
-  and `dark` (houses going out one by one).
+  `dark` (houses going out one by one), `speckle` (a camera picture filling with white specks) and `outward` (the blast passing planet after planet to Voyager).
+  Only how-steps can show a drawing. A `draw` on a science field is ignored without a word.
 - All live data comes from `services.swpc.noaa.gov`, already allowed and named in privacy.html. **Not Helioviewer:** it can
   hand back days-old pictures as if they were new. Today's Space Weather page still uses it (to-do #1d9h9).
 - No ESA pictures without the license line and a change to `/sources`. Link to ESA's page instead.
@@ -133,37 +135,33 @@ Set by 774, and Mike said its length is good, so the rest match: the same tabs a
 science, 4 unknowns, 5 or 6 places to go, 3 lore items and 3 or 4 oddities, 8 to 11 pictures. `kind` is "Famous storms", the id is `storm-<year>`.
 An own-measuring tab only where there is open data for that storm.
 
-## The next card: the Halloween storms, 2003
+## The next card: the one that missed, July 23, 2012
 
-`quebec.py` in `C:\TEMP\AstroLAB-card-work` is the newest writer (`python -I quebec.py x` saves again and keeps its time). If you rerun an old
-one, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, because each adds its own link to the earlier cards.
-A new tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html`, three in `card.js`, and a new `?v=` stamp everywhere (now `2026-12-25s`).
-1989 keeps saved pages in `qc89/`. Copy from there: `get.mjs` (saves many pages at once as text, PDFs too), `f.py` (word search) and `q2.py`
-(the quotation check; change the writer's name in it). The id is `storm-2003`.
+`halloween.py` in `C:\TEMP\AstroLAB-card-work` is the newest writer (`python -I halloween.py x` saves again and keeps its time). If you rerun an old
+one, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, because each adds its own link to the earlier cards.
+A new tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html`, three in `card.js`, and a new `?v=` stamp everywhere (now `2026-12-25t`).
+2003 keeps saved pages in `hw03/`. Copy from there: `get.mjs` (saves many pages at once as text, PDFs too), `f.py` (word search) and `q2.py`
+(the quotation check; change the writer's name in it). The id is `storm-2012`. The checklist calls it "The one that missed (2012)".
 
-Already told elsewhere, so only a line and a link. Search `concepts/sun-cards.json` for "2003" and "Halloween": the solar storms card has the G5 and the
-20½ years without another, and flares has the big flare.
+Nothing on it in the finished cards yet: the 2012 dates in `sun-cards.json` are about other things. It never touched Earth, so there are no needles to chart. What there is
+to measure is the spacecraft it did hit, STEREO-A: its wind and magnetism readings are the obvious own-measuring tab. Check that the readings are open and whole first.
 
 Leads. Found in a search on December 25; **none read yet**:
-- NOAA's own look back, 2004: `https://www.weather.gov/media/publications/assessments/SWstorms_assessment.pdf`, also `https://repository.library.noaa.gov/view/noaa/6995`.
-- NOAA's archive: `https://www.ncei.noaa.gov/news/great-halloween-solar-storm-2003`.
-- A 2009 paper that lists the Malmö blackout of October 30, 2003: `https://angeo.copernicus.org/articles/27/1775/2009/angeo-27-1775-2009.pdf`.
-- `https://arxiv.org/abs/2409.00452` (read for 1989) has a section on Halloween 2003, with three flares and what each did or didn't do.
-- `https://en.wikipedia.org/wiki/2003_Halloween_solar_storms` for the list of effects. Check each at its first report.
-- NOAA's daily forecasts, as they were sent that day, are PDFs by date. For 1989 they gave the best part of the story: what the forecasters said the evening before.
-  `https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/reports_solar_geophysical_activity/1989/03/19890312RSGA.pdf`; change the year, month and day.
-- **Likely traps:** the size of the November 4 flare (X28 was a guess because the detector was full; another study says about X45) and that it didn't cause the storm;
-  which of the three storms did what; "the strongest" (November 20, 2003 went deeper, 422, but isn't one of the Halloween storms); the Mars Odyssey radiation meter; planes rerouted.
-- **SOHO pictures are partly European**, and this storm's famous pictures are SOHO's. Read the lesson below first.
-- Our own look: `https://geomag.usgs.gov/ws/data/?id=BOU&starttime=...&endtime=...&elements=H&type=definitive&format=iaga2002` gives US readings every minute, free to use.
-  2003 also has the solar wind itself, minute by minute, from NASA's OMNI files, which 1989 didn't. ACE's wind instrument was blinded for part of it, so look for holes.
-- News from the last few months: not looked at beyond one search, which found no 2025 or 2026 study. Search arXiv too.
+- NASA's story, two years later: `https://science.nasa.gov/science-news/science-at-nasa/2014/23jul_superstorm/`.
+- NASA's pictures and film: `https://svs.gsfc.nasa.gov/12142/` and `https://www.nasa.gov/image-article/july-23-2012-super-cme-seen-by-stereo/`.
+- The main study: Daniel Baker and others, "A major solar eruptive event in July 2012", Space Weather, December 2013. Wiley may refuse scripts; the University of Colorado's own story may not.
+- Open studies on arXiv: `1411.6559` (how the cloud traveled) and `2009.02392` (the path swept clear before it).
+- Pete Riley's odds: a 12% chance in ten years, by the search summary. Find what he actually worked out, and who has disagreed since.
+- **Likely traps:** "a week earlier and it would have hit us" (check whose words, and how many days); the storm index it *would* have made (a range of models, not a
+  measurement); one cloud or two; "as strong as Carrington"; the trillion-dollar damage figure, which comes from another report.
+- STEREO is NASA's, but some STEREO and SOHO pictures are partly European. Read the lesson on SOHO below first.
+- News from the last few months: not looked at.
 
 ## Recheck
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched again December 25, during the 1989 card: still nothing from ESA | Every session until answered |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched again December 25, during the 2003 card: still nothing from ESA | Every session until answered |
 | Flares: 2026's strongest (X8.1, February 1), the last X flare (July 4) and the 50-year count. `python flare/count.py` in the card-work folder, after downloading the new GOES list, then `flares.py`. Change the static numbers (854, 36, 12,495) too | January 2027, then yearly |
 | Flares: has this cycle had an X10 that faced us? The "giants come late" finding says no | After any big flare |
 | Solar wind: rerun the count with the finished year. Download the new `omni2_2026.dat` and `omni2_2027.dat` into `wind/omni`, run `wind/count.py`, then `wind.py`. Also change the static numbers (971,000 mph, 84, "windiest since 2003", 63 years) | January 2027, then yearly |
@@ -192,6 +190,9 @@ Leads. Found in a search on December 25; **none read yet**:
 | 1989: "Where it stands" leans on the US Geological Survey's February 2026 review (once every four solar cycles) and on nothing like it having happened since. "Almost 38 years ago" turns 38 in March | March 2027, then after any G5 |
 | 1989: hours: the Électrium, Robert-Bourassa and Beauharnois (tours change in mid-June), Udvar-Hazy (parking $15) | May 2027, then yearly |
 | 1989: a November 2026 study of Virginia's grid (arXiv 2611.23791) isn't reviewed yet, so it's not on the card | Spring 2027 |
+| 2003: "Where it stands" says Mars Odyssey "has just retired" (December 7, 2026) and that no flare since has come near | March 2027, then after any big flare |
+| 2003: a study comparing it with May 2024 (Solar Physics, April 15, 2026, `doi.org/10.1007/s11207-026-02642-0`) wouldn't open (error 503 every time), so it's not on the card | Next session, then spring 2027 |
+| 2003: Mills Observatory in Dundee is closed for a water problem since December 14, 2026; Houston's hours; Big Bear's 2027 dates | April 2027, then yearly |
 | MUSE launches: flares says late 2027 at the earliest | Mid-2027 |
 | Big Bear Solar Observatory's 2027 tours: flares has the 2026 dates | April 2027 |
 | Belgium's cycle 25 page (`stce.be/content/sc25-tracking`): next update due. Sunspots and flares quote the October 2026 one | February 2027 |
@@ -278,7 +279,15 @@ Leads. Found in a search on December 25; **none read yet**:
 - Old US government reports (`info.ornl.gov`, `ntrs.nasa.gov`) open for scripts and have tables with times. Australia's weather bureau kept Hydro-Québec's statement of March 15, 1989.
 - To save time: run all page reads, photo sizes and the slow link check side by side, and check only the new card's links with `curl` if the big check isn't done.
 
+- **Check the holiday in the name.** The Halloween storms were over in the US by Halloween night. Our own chart showed it, and it's the best thing in that tab.
+- **Check the victims' dates.** The satellite everyone lists as killed by the Halloween storms went silent three days before the big flare.
+- **Reread caught three slips on 2003:** the flare's time (NOAA says about 2:50 pm, a list says 2:53), 12 minutes of warning rather than 13, and "every day" where NOAA wrote "almost daily".
+- NOAA's daily reports for 2003 are `.txt`, not `.pdf`: `.../2003/10/20031028RSGA.txt`.
+- More sites that refuse scripts: Springer, jaxa.jp, malmo.se (never connects), Space Center Houston (opens with `get.mjs`). Malmö's technology museum was left off for that reason.
+- Don't write "he", "she" or "two men" about someone unless a source does. Use their name or "they".
+- Shots: `batch-shots.mjs` photographs every tab at three sizes in about a minute. A wait in the page script that never finishes hangs `shots.mjs`, so put `timeout 60` in front.
+
 ## Words to start the next chat with
 
-> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. The Quebec blackout card: (OK, or what to change). Then do
-> the card for the Halloween storms of 2003 on beta to the same standard, and rewrite HANDOFF.md before you stop.
+> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. The Halloween storms card: (OK, or what to change). Then do
+> the card for the 2012 storm that missed on beta to the same standard, and rewrite HANDOFF.md before you stop.
