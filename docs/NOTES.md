@@ -1077,3 +1077,15 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `carrington.py` in `C:/TEMP/AstroLAB-card-work` (the readings are made by `carr/needles.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at Carrington, then New York Railroad 1921. Leads are in docs/HANDOFF.md.
+
+### The New York Railroad storm card is on beta (December 25, 2026)
+- `/concepts/card?id=storm-1921`: 9 story steps, 6 steps of how a storm starts a fire, 8 fields of science, 4 unknowns, 6 places to go, 10 pictures, 3 new drawings.
+- Its point: the Manhattan fire that gave the storm its name was probably a bad cable, hours after the storm's worst. The fires in Karlstad (Sweden) and Brewster (New York) are the ones blamed on it with good reason. Told as still argued, since the US team is less sure than the British study.
+- New tab, "A compass in Slovakia": open readings from Stará Ďala, now Hurbanovo, May 13 to 15, 1921. Its biggest swing ends two minutes after the storm's worst moment.
+- `card-needles.js` now takes its words, file and unit from the card, so any storm can use it. The 1859 chart is the same as before, compared view by view.
+- Fixed on the way: 774's "added" time was in the future.
+- Mike's verdict on Carrington: "Yes good".
+- Checked: lint, tests and the card checker pass. Quotes checked against the saved pages; newspaper quotes read by eye. No dead links on this card (two study pages refuse scripts, and six archive.org clippings were rate-limited in the check; one was reopened by hand and all six were downloaded for the card). Every tab photographed at phone, upright and desktop sizes, then the first tab and new tab again on beta at phone and desktop.
+- ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `newyork.py` in `C:/TEMP/AstroLAB-card-work` (the readings are made by `ny21/compass.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at 1921, then the Quebec blackout of 1989. Leads are in docs/HANDOFF.md.
