@@ -113,8 +113,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Tycho**, the sample for the 14 Moon features: **Mike approved it on the checklist** (December 25), so the model for the features stands. `https://beta.astrolaboratory.net/concepts/card?id=moon-tycho`
 - **Copernicus, Mare Imbrium and the Sea of Tranquility** are on beta. **All three approved** (December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-copernicus`, `https://beta.astrolaboratory.net/concepts/card?id=moon-imbrium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-tranquility`.
 - **The menu that ran off the page is fixed on every card** (Mike's note of December 25). See "The menu" below. All three of his notes are answered on the checklist.
-- **The Apennine Mountains, Aristarchus and Plato** are on beta since about 5:30 pm, December 25, waiting for Mike: `?id=moon-apennines`, `?id=moon-aristarchus`, `?id=moon-plato`.
-- **A site menu for every page: Mike is picking.** See "The site menu" below. This comes before more cards.
+- **The Apennine Mountains, Aristarchus and Plato** are on beta: `?id=moon-apennines`, `?id=moon-aristarchus`, `?id=moon-plato`. Mike: **"the other stuff all looks good"** (in the chat, December 25).
+- **The site menu is on every new page on beta** (evening of December 25). Mike picked the hover one: "i like 3". See "The site menu" below. He hasn't seen the finished version yet.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -292,20 +292,19 @@ Mike: the menu runs off the page. It did on **every** page that had one: all 42 
 - **Check it with `node ../AstroLAB-card-work/tab-check.mjs`** from the workspace: every page, 14 sizes from 320 to 1920 wide, each button against its bar and the screen, 44-pixel targets, and how the bar behaves when you scroll. `FIRST=1` opens only the first tab (quick). Name pages to check only those: `moon-plato,moon-aristarchus`. Run it on every new card, and on all after any change to shared styles.
 - Why nobody noticed: our checks measured the *page's* width. The page was fine; the bar inside it was cut off.
 
-### The site menu: three mockups, waiting for Mike's pick (December 25, 2026)
+### The site menu, on every new page (December 25, 2026)
 
 Mike: "I feel once we are in a page we are in a hole with nowhere to get out. It just seems more comfortable to have the ability to see menus and where I am and where I can go."
-Real, working mockups on any planet or Moon card, off unless the address asks: `https://beta.astrolaboratory.net/concepts/card?id=moon-plato&menu=1` (2, 3).
+He tried three working mockups and picked the hover one, with "the menus up top will be dynamic to the page we are looking at".
 
-| | What it does |
-| --- | --- |
-| 1 Stays | A slim bar that never leaves: AstroLAB, "The Moon › Plato", Menu |
-| 2 Hides | The same bar. It slides away as you read down, and comes back when you scroll up or bring the mouse to the top |
-| 3 Hover | Section names on the bar, opening under the mouse. Below 900 wide it's the same as 1, because phones have no mouse |
-
-- Code: `concepts/menu-mock.js` and `.css`. `--bar` is how much of the top it covers, and the tabs stop under it. Test: `node ../AstroLAB-card-work/menu-test.mjs` (real mouse, keys and scrolling).
-- Sections already rebuilt link to their beta page, the rest to today's page.
-- **After the pick:** build it once as a shared file for every page (cards, Sun, Impacts, The Record), then delete the mockup files and their line in `card.html`. The names of the groups (Look up, Happening now, Exploring) are Claude's, not Mike's.
+- **What it does:** a slim bar that stays at the top: AstroLAB (goes to The Record), where you are ("The Moon › Plato"), then the menus. They open under the mouse, on a tap or from the keyboard; Esc closes. Below 1020 wide there's one Menu button with everything in it.
+- **The first menu follows the page:** On the Moon, Planets, Sun & storms, Impacts (the same kind of impact, plus the page's tabs), or On this page (The Record). The checklist, Voyager and M1 have none. The other three, Look up, Happening now and Exploring, are the same everywhere. Those names are Claude's, not Mike's.
+- **Code:** `concepts/site-menu.js` and `.css`. A page needs `<header class="site-bar">` with the AstroLAB link, the script, and the stylesheet **last**. Copy it from `card.html`.
+- **A new card shows up by itself:** `record.mjs` writes `concepts/menu-cards.json`, and `check-cards.mjs` fails when it's stale. **A rebuilt section** needs its address changed in `GROUPS` in `site-menu.js`; the ones not rebuilt lead to today's page.
+- `--bar` is the bar's height. Anything that sticks to the top or scrolls into view must allow for it.
+- The Record's row of section links is gone, because the menu has them. "Every section" at its foot stays.
+- **Check:** `node ../AstroLAB-card-work/menu-test.mjs use` (mouse, taps, keys) and `fit` (every kind of page, nine sizes). They can run side by side.
+- Lesson: the menu's style names (`.side`, `.whole`) were already used by other pages, and The Record ran 226 pixels too wide. Shared styles start with their own block's name.
 
 ### The Apennine Mountains, Aristarchus, Plato: what was chosen
 
@@ -360,9 +359,9 @@ Written by `C:\TEMP\AstroLAB-card-work\tycho.py` (`python -I -X utf8 tycho.py x`
 | "Sea of Tranquility", but "Mare Imbrium" | The names on the Moon card's map, which the links need. The other name is on each card |
 | Kept out: "Ocean of Storms Base here" as a quote | It's our own translation of a post's title, so it stands with a question mark |
 
-## Next: the site menu, then 7 more Moon features
+## Next: 7 more Moon features
 
-First Mike's pick of a menu (above). Then smaller cards, tier 2, in batches of about three:
+Ask Mike how the finished menu feels. Then smaller cards, tier 2, in batches of about three, shown to him before going on:
 
 1. Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina)
 2. Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms
@@ -377,7 +376,7 @@ First Mike's pick of a menu (above). Then smaller cards, tier 2, in batches of a
 **After the 14:** Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the page. For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zj`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zk`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `moon.py`, `tycho.py`, then the three new ones last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 

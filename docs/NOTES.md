@@ -1228,3 +1228,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not checked: other browsers than Chrome, a real phone.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's menu pick, then Clavius, Mare Crisium and Theophilus.
+
+### The site menu is built (December 25, 2026, evening)
+- Mike picked mockup 3, the hover menu, and said the Apennine Mountains, Aristarchus and Plato cards look good.
+- It's on every new page on beta. The first menu changes with the page, the other three stay the same, phones get one Menu button. The mockups are gone, and so is The Record's row of section links, which the menu replaces.
+- Checked: lint, 24 tests, card checker, the menu with a real mouse, taps and keys, and its fit on 14 kinds of page at nine sizes. Not checked: a real phone, other browsers than Chrome.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: how the menu feels to Mike, then Clavius, Mare Crisium and Theophilus.
