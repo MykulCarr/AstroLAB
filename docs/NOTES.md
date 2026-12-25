@@ -978,3 +978,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Writers, in `C:/TEMP/AstroLAB-card-work`: `suspects-2.py`, then `polish-5.py`. Don't rerun `suspects-2.py` alone.
 - Recheck in 2027: the Deni Ute Muster (October 1 and 2), any Deniliquin drilling, Blackwater Draw's hours, Mauritania's travel level, Tall el-Hammam.
 - Pick up next: Mike looks over the impact cards. Then step 4 of docs/CONTENT-PLAN.md, the 162 missions, unfinished and unchecked ones first.
+
+### The leftover fact-check flags on the older impact cards
+- All 81 cards rerun: 1,656 claims, 247 flagged for a reading plus 47 on pages that refuse scripts. All read; about 45 doubtful figures and quotes were compared with the source text.
+- Fixed on beta: Tunguska's size (150 to 300 feet by the page it links to; another NASA page says 130), Sudbury's width (80 to 160 miles), and Chelyabinsk's windows (no cited page gives the 55 miles, so it's gone).
+- Chelyabinsk's 2013 study is readable at csu.ru: 570 kilotons, 1,210 hurt in the city, 3,613 buildings, 18 miles up and the 570 kg piece all match. Off Mike's list, which now has 39.
+- The energies we show for 2019 MO, 2022 EB5, 2024 RW1 and the Bering Sea match NASA's fireball list as of today.
+- Live page: the Bering Sea entry now says 49 kilotons and "almost three months" (`assets/impacts.js`). On `main`, not deployed yet.
+- Writer: `polish-6.py` in `C:/TEMP/AstroLAB-card-work`.

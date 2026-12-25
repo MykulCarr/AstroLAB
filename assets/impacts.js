@@ -40,8 +40,8 @@
       desc: "The largest impact event in recorded history. A ~50–60 m object exploded ~5–10 km above the taiga with the energy of ~10–15 megatons, flattening ~80 million trees across 2,000 km². No crater formed." },
     { name: "Chelyabinsk meteor", when: "15 Feb 2013", year: 2013, loc: "Chelyabinsk Oblast, Russia", at: [55.15, 61.41], cat: "airburst", tags: ["airburst", "~20 m", "~1,500 injured"], url: "https://en.wikipedia.org/wiki/Chelyabinsk_meteor",
       desc: "A ~20 m asteroid entered over Russia at ~19 km/s and exploded with ~500 kt of energy. The shockwave shattered windows across the city, injuring ~1,500 people — the most-recorded and best-studied airburst ever, caught on countless dashcams." },
-    { name: "Bering Sea bolide", when: "18 Dec 2018", year: 2018, loc: "Bering Sea", at: [56.9, 172.4], cat: "airburst", tags: ["airburst", "~10 m", "~173 kt"], url: "https://en.wikipedia.org/wiki/Kamchatka_meteor",
-      desc: "A ~10 m asteroid detonated over the Bering Sea with ~173 kt energy — the second-largest airburst since Tunguska — yet went almost unnoticed until satellite and infrasound data revealed it days later." },
+    { name: "Bering Sea bolide", when: "18 Dec 2018", year: 2018, loc: "Bering Sea", at: [56.9, 172.4], cat: "airburst", tags: ["airburst", "~49 kt", "second strongest since 1988"], url: "https://en.wikipedia.org/wiki/Kamchatka_meteor",
+      desc: "An asteroid blew up over empty ocean with about 49 kilotons of energy, by NASA’s current figure (it first said 173). It’s still second only to Chelyabinsk on NASA’s list, which goes back to 1988, yet the public didn’t hear about it for almost three months." },
 
     // ── Predicted impacts (asteroids spotted before they hit — a very short
     //    list that only began in 2008 and has grown quickly since) ──
