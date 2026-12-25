@@ -1089,3 +1089,16 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - ESA still hasn't said how Solar Orbiter's Venus flyby went.
 - Writer: `newyork.py` in `C:/TEMP/AstroLAB-card-work` (the readings are made by `ny21/compass.py`). Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike looks at 1921, then the Quebec blackout of 1989. Leads are in docs/HANDOFF.md.
+
+### The Quebec blackout card is on beta (December 25, 2026)
+- `/concepts/card?id=storm-1989`: 9 story steps, 6 steps of how the Sun flips a switch, 8 fields of science, 4 unknowns, 5 places to go, 9 pictures, 4 new drawings.
+- Its point: the province went dark in about 90 seconds, and the storm's worst was still 17 hours away. The seven machines that failed first weren't broken; they switched themselves off.
+- New tab, "Second by second" (`card-replay.js`): the grid falls on a map at the speed it really fell. It also shows why some say 59 seconds and others 90.
+- New tab, "The storm from Colorado": open readings from Boulder on Quebec's clock. The wildest recorded minute came 14 hours after the blackout. The instrument ran out of scale for 11 minutes, and the card says so.
+- Found on the way: a table in the 1991 report seems to mix two time zones.
+- Not read: the full 2019 Boteler study (the publisher refuses scripts). The card says so. "People feared a nuclear attack" is told as something we couldn't trace to 1989.
+- Mike's verdict on New York 1921: "It was good".
+- Checked: lint, tests and the card checker pass (the timing test tripped once on a busy PC and passed alone). Quotes checked against the saved pages. On this card two study links refuse scripts; the rest open. Most tabs photographed at phone, upright and desktop sizes; the first tab and both new tabs again on beta at phone and desktop.
+- ESA still hasn't said how Solar Orbiter's Venus flyby went.
+- Writer: `quebec.py` in `C:/TEMP/AstroLAB-card-work` (the readings are made by `qc89/boulder.py`). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike looks at 1989, then the Halloween storms of 2003. Leads are in docs/HANDOFF.md.
