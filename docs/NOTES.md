@@ -1168,3 +1168,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not checked: a real approval by a signed-in person. Only Mike can do that one.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's answers, then The Record.
+
+### The Record, the new home page, is on beta (December 25, 2026)
+- `/concepts/record`: a lead picked by rule, nine live readings, headlines, launches, a five-week calendar, the Sun today, asteroids passing, and anniversaries and daily picks from the 95 finished cards. One full page, no tabs. The choices and reasons are in HANDOFF.md.
+- `tools/cards/record.mjs` makes the front page's small copy of the cards. The card checker fails if it's out of date.
+- The checklist can now hold a page that has no cards of its own. "AstroLAB" on the finished pages leads to The Record.
+- Checked: lint, tests and the card checker pass. Photographed at phone, upright tablet and desktop, locally and on beta: no sideways scroll, no small targets, no script errors. Also tried with a saved place, with every outside service down, and with each of the other six leads.
+- Not checked: a real approval (only Mike's sign-in can), other browsers than Chrome, and the card links one by one (they come from cards already checked).
+- Found on the way: today's live home page can show an event a day late for US readers, because it takes In-The-Sky's universal-time date as it stands. Fixed in the new page only.
+- No feedback, approvals or lookup notes from Mike yet (66 waiting).
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Planets, the Moon and Our Place in Space: the card list, then Mars as the sample.

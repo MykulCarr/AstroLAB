@@ -105,14 +105,15 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   - The storm that missed, 2012 (`?id=storm-2012`): **"ok"** (December 25).
   - The Starlink loss, 2022: `https://beta.astrolaboratory.net/concepts/card?id=storm-2022`: **"ok"** (December 25).
   - The Mother's Day storm, 2024: `https://beta.astrolaboratory.net/concepts/card?id=storm-2024`: **"ok"** (December 25).
-- **Next: The Record** (the home page). See below.
+- **The Record** (the new home page): on beta since 2:20 pm, December 25: `https://beta.astrolaboratory.net/concepts/record`. Waiting on the checklist for Mike. "AstroLAB" at the top of the finished pages now leads there.
+- **Next: Planets, the Moon and Our Place in Space**, starting with one sample card, Mars. See below.
+- No feedback, no approvals and no lookup notes from Mike as of 2:20 pm, December 25.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
   it was listing finished cards as "up next". Fixed December 25.
 - Page tabs shown to Mike, built after the cards: Right now, Cards, Aurora tonight, Famous storms, How it works. The asteroid
   list now lives in Impacts, so leave it off the new page and link to `/concepts/impact-cards#passing`.
-- Then The Record (home), then the queue in CONTENT-PLAN.md, "The order".
 
 ## How this section differs from Impacts
 
@@ -178,39 +179,73 @@ Set by 774, and Mike said its length is good, so the rest match: the same tabs a
 science, 4 unknowns, 5 or 6 places to go, 3 lore items and 3 or 4 oddities, 8 to 11 pictures. `kind` is "Famous storms", the id is `storm-<year>`.
 An own-measuring tab only where there is open data for that storm.
 
-## Just built: the Sun & Space Weather page
+## Just built: The Record
 
-`concepts/sun-cards.html`, `.js`, `.css`. Claude picked the look, under the approval above: **today's Sun fills the first screen (Look 2), and the trip from the Sun to Earth
-(Look 3) is inside "Right now"**. Why: the live Sun is the thing no other section has, and the trip explains what the readings mean. Look 1, like Impacts, is in git at `23db750`.
+`concepts/record.html` and `.css`, with `record.js` (lead, news, cards), `record-now.js` (readings, launches, asteroids) and `record-sky.js` (calendar). Claude made these choices under the approval above:
 
-| Tab | What's in it |
+| Choice | Why |
 | --- | --- |
-| Right now | Nine readings placed on the Sun, on the way and at Earth; charts of storms and flares; NOAA's three scales; its last six messages in plain words |
-| Cards | All 14, with search and two groups |
-| Aurora tonight | NOAA's map, north or south; "Will I see them?" for 18 cities (it remembers the choice in the browser only); tips; cameras as links |
-| Famous storms | Four storms on one ruler, with 1921's doubt shown, and why the other four aren't on it; then all eight |
-| How it works | Six steps with the cards' own drawings, three words people mix up, where the readings come from |
+| The name stays **The Record** | It suits a page laid out like a newspaper. Other ideas if Mike wants one: "Tonight & Beyond" (today's subtitle), "The Sky Today" |
+| One long page, no tabs | A front page is for looking over. Mike wanted it full, and tabs would hide most of it |
+| The lead is picked by rule | A storm, an eclipse, a meteor shower, a finished card's anniversary, a full Moon, a dark sky, or else a bright planet. See each with `?lead=storm`, `eclipse`, `meteors`, `today`, `full`, `dark`, `planet` |
+| Nine readings beside it | Today's seven tiles, plus solar storms and bright planets. A reading that fails is left out |
+| Headlines are live | The lobby sketch used a saved list, which goes stale. A subject with three headlines from two outlets in two days goes on top. One headline per subject, with a link to our page about it |
+| Five weeks from this Sunday, not the calendar month | On December 25 a month view is nearly over. Event names are put in plain words, and each date is in the reader's own time zone |
+| "This time of year" and "Three to take with you" | They bring the finished cards to the front: anniversaries near today, then an open question, an oddity and a place to go, new each day. A card whose places carry a "do not travel" warning is never offered as a trip |
 
-- A tab's data loads when it's opened, again every five minutes, and once more after 15 seconds if something failed. The page and the cards share one set of readings (`CardSun(...).reads`).
+- **After finishing any card, run `node tools/cards/record.mjs`** in the workspace. It writes `concepts/record-cards.json`, the front page's small copy of the cards (134 KB instead of 1.3 MB). `check-cards.mjs` fails until you do. A new section's card file has to be
+  added in three places: the list in `record.mjs`, the list in `check-cards.mjs`, and `NEWS` in `record.mjs` (the words that link a headline to the section).
+- What today's home page does, and where it went: What's New is "New on AstroLAB" plus `/new`; headlines, events, calendar and its filter are here; pop-ups became plain links and the box beside the calendar. This Month keeps its own page: only its darkest nights are marked here, once a place is saved on The Sky.
+- Left out on purpose: launch photos (they would send every home page visitor to another company's server), the AI-written "tonight" line (it names a town), and the site's notice banner and feedback form.
+  **Before this page goes live** it needs the last two back, from `assets/astro-shell.js`, along with the share tags, the analytics line and the app manifest. `/sources` needs the new pictures. It asks NOAA for more than today's home page does (flares, sunspots, wind, a Sun picture), so check that privacy.html says so.
+- Tried with every outside service down: the page still stands, and says what isn't loading.
+- The `/api` routes don't exist on the plain local server. To see real readings before a deploy, copy `shots.mjs` to a temp folder and pass `/api/` on to the live site; it's one line in `createServer`.
+
+## The Sun & Space Weather page, in short
+
+`concepts/sun-cards.html`, `.js`, `.css`: today's Sun fills the first screen, then five tabs: Right now, Cards, Aurora tonight, Famous storms, How it works. The other looks are in git at `23db750`.
+
+- A tab's data loads when it's opened, again every five minutes, and once more after 15 seconds if something failed. The page, the cards and The Record share one set of readings (`CardSun(...).reads`) and one picture loader (`Live.photo` in `live.js`).
 - Not carried over from today's live page: the solar movie and Helioviewer (old pictures, #1d9h9), the Finnish camera picture (a link list instead), radio flux, and asteroids (in Impacts).
 - "Will I see them?" doesn't check whether it's dark at that hour. It says so. Working that out needs each city's position in `nights.rows`.
 - Ask Mike: did they see the lights in May 2024? A line in Mike's own words could go on that card.
 
-## Next: The Record (the home page)
+## Next: Planets, the Moon and Our Place in Space
 
-Row 2 of "The order" in CONTENT-PLAN.md: a front page, not a set of cards. It picks from the other sections: what's new, headlines, events, this month. Mike liked a full page, not an airy one.
+Row 3 of "The order" in CONTENT-PLAN.md. The next session makes the card list and **one finished sample card, Mars**, then goes on without waiting (auto approval), but puts the sample on the checklist.
 
-1. Read today's live `index.html` and `thismonth.html` first and list what they do, so nothing useful is lost. Then `concepts/lobby.html` and `concepts/tonight.html`: earlier tries with parts to reuse.
-2. Impacts (81 cards) and the Sun (14) are the only finished sections, so they supply the cards. Every other door opens today's page.
-3. Name ideas are welcome; put them on the checklist for Mike rather than waiting.
-4. Add it to `concepts/progress.json` under "The front page" with `beta`, `added` and a `cards` key of `record` (the checklist uses that key for its Approve button; `progress.js` reads `<cards>.json`, so give it a
-   small change or an empty `record.json` with `{ "cards": [] }`).
-5. Phone, upright tablet and desktop photographs, then beta.
+**What's there today** (read the live pages first and list what they do, so nothing useful is lost):
 
-After it: Planets, the Moon and Our Place in Space. That section starts with one sample card.
+| Page | What it has |
+| --- | --- |
+| `/planets`, and one page each for Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune | Tonight, coming up, at a glance, what you'll see, highlights (one line each), exploration so far, missions, news. Facts in `data/planet-facts.json`, positions from `assets/planet-orbits.js` |
+| `/moon` | Tonight, phases, 14 features to find (one line each, no links), missions. `data/moon-facts.json` |
+| `/universe` | 13 stops outward, from the Moon to the edge of the observable universe. `data/universe.json`, good text and sources |
+
+Those data files are partly metric. Cards are US units only; `check-cards.mjs` catches it.
+
+**The card list to start from** (35 in the plan; change it if there's reason to, and say why here): 7 planets and the Moon as giants, 14 Moon features as smaller cards, 13 stops of Our Place in Space. Three things to settle and write down:
+
+1. The stops "The Moon", "The Sun" and "The rocky planets" repeat other cards. Suggestion: link those to the full cards and give the other ten their own.
+2. Earth has no card. Suggestion: add one, a short one, because everything else is compared with it.
+3. One page with three groups, or three pages? Suggestion: one card file, `concepts/planet-cards.json`, and one page with tabs (Tonight, Planets, The Moon, The way out, How it works). Addresses `/planets`, `/moon` and `/universe` stay.
+
+**Why Mars for the sample:** it has the most to show in every tab. Rovers working there now, a real map with places to tap, the longest story (canals, Viking's argued life test, water, the sample tubes), open questions, and ALH 84001, already one of our finished cards.
+
+**How the tabs change:** "Where" becomes a map of the world itself with named places (landing sites, volcanoes, the canyon), plus where it is tonight. "How it happened" becomes how it formed and how it lost its air and water. "Go and see" is how to see it yourself and museums with real pieces or twins of the rovers.
+
+**Leads, not facts. Read each page before writing a word:**
+- Maps: USGS Astrogeology has whole-planet maps of Mars, the Moon and Mercury (Viking color, MOLA heights, LRO). Check each one's credit and terms. `concepts/globe.js` and `card-where.js` already draw a globe and a map with places.
+- Live: `PlanetOrbits.at("Mars", new Date())` gives distance, brightness and how much is lit, with no outside request. `Live.planets()` says who is up. Mars turns up all night around its next opposition in early 2027 (work out the date, and check it against In-The-Sky), so "when to look" is timely.
+- Rover status: NASA's Curiosity and Perseverance pages. A NASA headline of December 23, 2026 calls Curiosity the longest-operating mission on the surface. Mars Odyssey finished in December 2026 (our 2003 card says so too).
+- Own measuring, if there is open data: weather from Curiosity's REMS station or InSight's marsquakes. Look on NASA's Planetary Data System and `zenodo.org`.
+- Our mission pages: `mariner-4`, `mariner-9`, `viking-1`, `mars-pathfinder`, `mer`, `phoenix`, `curiosity`, `insight`, `perseverance` at `/mission?id=...`.
+- No ESA pictures (Mars Express) without the license line and a change to `/sources`.
+
+**Steps:** CARD-RECIPE.md, start to end. Then: point `card.js` at the new file, add the section to `concepts/progress.json` (three old rows there become one or stay three, to match your choice), add it to `record.mjs` and `check-cards.mjs`, run `record.mjs`, raise the stamp, photographs, beta.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25za`). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zc`). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
 ## Recheck
@@ -271,6 +306,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | 2024: "Where it stands" says no storm this strong since, and leans on two November 2026 studies. The squeezed-cloud study is accepted, the ten-cloud one (arXiv 2603.00335) not confirmed as published | Spring 2027, then after any G5 |
 | 2024: our count (34,692 days, second stormiest day) uses the same `storm/kp.txt` as the storms count | January 2027, then yearly |
 | 2024: hours and prices: Headlands, Otago Museum, Hawaii Volcanoes ($30), NOAA's tours. The Sunflare apple is due in 2029 | May 2027, then yearly |
+| The Record: meteor showers and eclipses come from `data/astronomy-events.json`, which has no eclipse after August 2, 2027. Add the next ones, with a source | June 2027 |
 | 2024: how rare it was, and Hanle as a place to go (with the travel advice) | When Mike answers |
 
 ## Lessons that save time
@@ -385,6 +421,10 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - `shots.mjs` names a photo after the script it ran first. Change the script and the old photos stay beside the new ones, so clear the folder.
 - A missing live picture with nine browsers open was only slow. Three at a time is fine.
 - NOAA's Sun pictures have a pure black background, which shows as a box on our page. `mix-blend-mode: lighten` hides it, but it has to be on the outermost box that has a `transform`.
+
+- **A pattern that rewrites a title should build the whole new title.** Replacing only the matched part left "Venus at" on the calendar. Look at every cell in the photo.
+- **In-The-Sky's times are universal time.** The December full Moon fell on the evening of the 23rd in the US, though the list says the 24th. Today's live home page has that slip.
+- A column that stretches to match its neighbor can push its words below the first screen. Set the picture's height by the screen, and put more content under it.
 
 ## Words to start the next chat with
 
