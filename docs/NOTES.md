@@ -1209,3 +1209,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Two pages added to Mike's lookup list (69 now).
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Copernicus, Mare Imbrium and the Sea of Tranquility.
+
+### Three more Moon cards, and the menu that ran off the page (December 25, 2026)
+- Mike's note: the row of tabs runs off the page. Measured: it did on all 44 finished pages that had one (42 cards, Impacts, the Sun page). It wraps onto more rows now, and on phones a small bar takes you back up to it. Checked at 14 widths from 320 to 1920: all fit. His three notes are answered on the checklist.
+- Mike approved Tycho, so the model for the Moon features stands.
+- On beta, waiting for Approve: Copernicus, Mare Imbrium and the Sea of Tranquility (`/concepts/card?id=moon-copernicus`, `moon-imbrium`, `moon-tranquility`).
+- New shared piece for seas: a ring on the globe, and good nights that follow the shadow line across the sea. Checked against JPL for two months and four cities; Tycho's nights didn't change.
+- Checked: lint, tests, card checker, 117 links (two journal pages refuse scripts), quotes and numbers against their pages, every tab photographed at three sizes, then again on beta.
+- Not checked: other browsers than Chrome, a real phone.
+- Three pages added to Mike's lookup list (72 now). Code is on branch `sketches`, committed, not pushed.
+- Pick up next: the Apennine Mountains, Aristarchus and Plato.

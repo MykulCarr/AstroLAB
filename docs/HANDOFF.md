@@ -83,8 +83,8 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 4. Tell Mike in the last message how many were added, and for which cards.
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
-beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 69 links waiting, 30 added December 25: 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), 1 for Tycho (the 7-million-crater study), 1 for the Moon (why Moon dust smells), and 14 from a sweep of every
-earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet (checked again midday December 25).
+beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 72 links waiting, 33 added December 25: 3 for the new Moon cards (visiting Cinder Lake, Frombork and the carrier Hornet), 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), 1 for Tycho (the 7-million-crater study), 1 for the Moon (why Moon dust smells), and 14 from a sweep of every
+earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet (checked again the evening of December 25).
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
 Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't lookups. Those stay with Claude, in "Recheck".
@@ -108,9 +108,11 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Record** (the new home page): on beta since 2:20 pm, December 25: `https://beta.astrolaboratory.net/concepts/record`. **Mike approved it on the checklist** (December 25). "AstroLAB" at the top of the finished pages now leads there.
 - **Planets, the Moon and Our Place in Space:** the card list is settled and the sample, Mars, is on beta since about 2:45 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=mars`. Waiting for Mike on the checklist.
 - **The Moon**, the second giant, is on beta since 3:15 pm, December 25: `https://beta.astrolaboratory.net/concepts/card?id=moon`. Waiting for Mike on the checklist too.
-- **Tycho**, the sample for the 14 Moon features, is on beta since late afternoon, December 25: `https://beta.astrolaboratory.net/concepts/card?id=moon-tycho`. Waiting for Mike on the checklist.
-- **Next: Copernicus, Mare Imbrium and the Sea of Tranquility.** See "Next" below. Don't wait for the Mars, Moon and Tycho answers, but read them first.
-- No feedback and no lookup notes from Mike as of the end of the Tycho step, December 25. Three approvals: the Sun card, the Sun page, The Record.
+- **Tycho**, the sample for the 14 Moon features: **Mike approved it on the checklist** (December 25), so the model for the features stands. `https://beta.astrolaboratory.net/concepts/card?id=moon-tycho`
+- **Copernicus, Mare Imbrium and the Sea of Tranquility** are on beta since the evening of December 25, waiting for Mike on the checklist: `https://beta.astrolaboratory.net/concepts/card?id=moon-copernicus`, `https://beta.astrolaboratory.net/concepts/card?id=moon-imbrium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-tranquility`.
+- **The menu that ran off the page is fixed on every card** (Mike's note of December 25). See "The menu" below. All three of his notes are answered on the checklist.
+- **Next: the Apennine Mountains, Aristarchus and Plato.** See "Next" below. Don't wait for answers, but read them first.
+- Approvals so far: the Sun card, the Sun page, The Record, Tycho. No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
@@ -278,12 +280,21 @@ Written by `C:\TEMP\AstroLAB-card-work\moon.py` (`python -I -X utf8 moon.py x`; 
 | Only eclipses with a real bite or a red Moon | You can hardly see the faint ones |
 | Kennedy's Moon rock is in, with "ask at the door" | The Smithsonian lists it, but we couldn't find it on their own site |
 
+### The menu (the row of tabs), December 25, 2026
+
+Mike: the menu runs off the page. It did on **every** page that had one: all 42 finished cards with tabs, the Impacts page and the Sun page. Most were cut off on phones and tablets; the ones with the most tabs even at 1440 wide. You could slide it sideways, but nothing said so.
+
+- **Now it wraps onto more rows.** No sliding, no "More" button: every tab is in sight. It stays at the top while you scroll, unless it would cover more than a seventh of the screen (phones). Then it scrolls away, and a one-row bar says which tab you're in and "All 9 tabs ↑", which takes you back up.
+- Code: `concepts/tabs.js` and `card.css`. `--tabs` is the height covered at the top; anything that scrolls into view or sticks must use it, not a number.
+- **Check it with `node ../AstroLAB-card-work/tab-check.mjs`** from the workspace: every page, 14 sizes from 320 to 1920 wide, each button against its bar and the screen, 44-pixel targets, and how the bar behaves when you scroll. `FIRST=1` opens only the first tab (quick). Name pages to check only those: `moon-plato,moon-aristarchus`. Run it on every new card, and on all after any change to shared styles.
+- Why nobody noticed: our checks measured the *page's* width. The page was fine; the bar inside it was cut off.
+
 ### The Tycho card, the model for a Moon feature
 
-Tabs: At a glance, Story, How it was made, The science, The map, Go and see, Lore and oddities, Pictures, Sources. 7 story steps, 5 how-steps, 5 fields of science, 3 unknowns, 5 places on the globe, 5 places to go, 2 lore, 3 oddities, 8 pictures.
+**Mike approved it, December 25.** Tabs: At a glance, Story, How it was made, The science, The map, Go and see, Lore and oddities, Pictures, Sources. 7 story steps, 5 how-steps, 5 fields of science, 3 unknowns, 5 places on the globe, 5 places to go, 2 lore, 3 oddities, 8 pictures.
 Written by `C:\TEMP\AstroLAB-card-work\tycho.py` (`python -I -X utf8 tycho.py x`; it keeps its time). The pages it was read from are in `tycho/*.txt`.
 
-**How to make the next one: copy `tycho.py`, change the words, and fill in these fields. No new code is needed.**
+**How to make the next one: copy `copernicus.py` (a crater) or `imbrium.py` (a sea or anything wide), change the words, and fill in these fields.** What the cards share (sources, maps, the picture and place helpers, saving) is in `feature.py`. Run it with `python -X utf8 <name>.py <time with offset>`; after that `x` keeps the time.
 
 | Field | What to put in it |
 | --- | --- |
@@ -291,8 +302,9 @@ Written by `C:\TEMP\AstroLAB-card-work\tycho.py` (`python -I -X utf8 tycho.py x`
 | `spot.name` | **Exactly** the name the place has on the Moon card's map (`moon.py`). That is how the links appear: the Moon's map, its month list and other features' globes link to the card by themselves |
 | `spot.lat`, `spot.lon` | Degrees, north and east are plus, within half a degree of the Moon card's map |
 | `spot.low` | One sentence: what to look for when the Sun is low there |
-| `spot.bright` | Only Tycho, Copernicus, Kepler and Aristarchus: what to look for around full Moon. Leave it out for the rest and the full-Moon nights disappear |
-| `spot.note`, `spot.from` | How we work the nights out, and the sources. Change Tycho's name and the last sentence. **"Checked against NASA's numbers for two months and four cities" is true for Tycho only.** Run `node tycho/nights.mjs <lat> <lon>` for each new one before you say it |
+| `spot.bright` | What to look for around full Moon: the rays (Tycho, Copernicus, Kepler, Aristarchus) or the whole dark patch (a sea). Leave it out for the rest and the full-Moon nights disappear |
+| `spot.wide` | **Only for a sea:** half its width in degrees, seen from the Moon's middle (miles across ÷ 37.6). Same number as `wide` on the first globe place; the checker insists. It draws a ring, and the good nights become "when the line between day and night is crossing it", with how much is lit |
+| `spot.note`, `spot.from` | How we work the nights out, and the sources. Change Tycho's name and the last sentence. **Only say "checked against NASA's numbers for two months and four cities" after running `node tycho/nights.mjs <lat> <lon> [wide]`** for this place. One at a time: NASA's Horizons turns down several at once |
 | `globe.zoom` | How close it opens on the first place. Tycho uses 2; a sea needs less |
 | `globe.places` | The feature first, then two to four things in or near it |
 | `related` | Starts with the Moon. The checker insists |
@@ -311,16 +323,27 @@ Written by `C:\TEMP\AstroLAB-card-work\tycho.py` (`python -I -X utf8 tycho.py x`
 | The people part is Tycho Brahe: the island of Ven and the grave in Prague | They belong to this crater alone, so the 14 cards don't repeat the same museums |
 | 8 pictures; the grave and a second view of the mountain were dropped | The size set below |
 
-## Next: 13 more Moon features
+### Copernicus, Mare Imbrium, Sea of Tranquility: what was chosen
+
+| Choice | Why |
+| --- | --- |
+| A sea's good nights are the days the shadow line crosses it | The Sun takes two to three days to climb over a sea. "Sun 1 to 12 degrees up at the middle" would have left out the shores, which are the part worth seeing |
+| A ring instead of an outline | Neither sea is a perfect circle, and the cards say so. A drawn shore would claim more than we know |
+| Each card has its own way in | Copernicus: a *picture* (1966) that changed how the Moon looked, its rescue in an old McDonald's, and dust Apollo 12 walked on. Imbrium: a *crash* and the people who worked it out, from clay balls in 1892 to rocks from the far side in 2026. Tranquility: the *place*, not the landing again: the copy blown up in Arizona, Mount Marilyn, the cave |
+| Imbrium's "storm of asteroids" is "Falling out of favor" | The Chang'e 6 rocks (February 2026) show no crowd at 3.9 billion years |
+| What made Copernicus is "Strong hint, no proof" | The June 2026 study calls its own evidence compelling but circumstantial |
+| "Sea of Tranquility", but "Mare Imbrium" | The names on the Moon card's map, which the links need. The other name is on each card |
+| Kept out: "Ocean of Storms Base here" as a quote | It's our own translation of a post's title, so it stands with a question mark |
+
+## Next: 10 more Moon features
 
 Smaller cards, tier 2. In batches of about three:
 
-1. **Copernicus, Mare Imbrium, Sea of Tranquility** (next)
-2. Apennine Mountains, Aristarchus, Plato
-3. Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina)
-4. Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms
+1. **Apennine Mountains, Aristarchus, Plato** (next)
+2. Clavius, Mare Crisium, Theophilus (with Cyrillus and Catharina)
+3. Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms
 
-**Leads for the first batch, to check before use:** Copernicus: the "picture of the century" from Lunar Orbiter 2, its age from Apollo 12's soil (Tycho's 2012 study lowered one count), and the name Riccioli gave it "in stormy waters". Imbrium: how old the giant crash is, from Apollo 14 and 15 rocks. Tranquility: Apollo 11, and the two openings to caves.
+**Leads for the next batch, none checked yet:** Apennines: Apollo 15 landed at their foot, by Hadley's winding valley, and they are part of Imbrium's rim (Imbrium's card has the crash, so don't tell it again). Aristarchus: said to be the brightest spot, the red glows people have reported for centuries (are they real?), Schröter's Valley. Plato: the dark flat floor, the tiny craters used to test a telescope, the "hook" of shadow, and old claims of mist or plants. For a mountain range, think first about what "good nights" and one spot on the globe mean; `wide` may fit, or the middle of the range.
 
 **Size:** 5 to 7 story steps, 3 to 5 how-steps, 3 to 5 fields of science, 2 or 3 unknowns, 5 to 8 pictures, 2 or 3 oddities. About as long as Tycho or shorter.
 "Go and see" is the heart of it: the nights, what to look for in binoculars and in a small telescope. Its places are the reader's own yard and public observatories, plus one or two that belong to this feature alone.
@@ -332,15 +355,15 @@ Smaller cards, tier 2. In batches of about three:
 **After the 14:** Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the page. For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zg`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
-Run `mars.py`, `moon.py` and `tycho.py` last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zh`; it's also inside `record.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+Run `mars.py`, `moon.py`, `tycho.py`, then the three new ones last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
 ## Recheck
 
 | What | When |
 | --- | --- |
-| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched again late December 25: still nothing from ESA | Every session until answered |
+| Did Solar Orbiter's Venus flyby (December 24, 2026) work? The Sun card says so far unknown; change it when ESA reports. Searched again the evening of December 25: still nothing from ESA | Every session until answered |
 | Flares: 2026's strongest (X8.1, February 1), the last X flare (July 4) and the 50-year count. `python flare/count.py` in the card-work folder, after downloading the new GOES list, then `flares.py`. Change the static numbers (854, 36, 12,495) too | January 2027, then yearly |
 | Flares: has this cycle had an X10 that faced us? The "giants come late" finding says no | After any big flare |
 | Solar wind: rerun the count with the finished year. Download the new `omni2_2026.dat` and `omni2_2027.dat` into `wind/omni`, run `wind/count.py`, then `wind.py`. Also change the static numbers (971,000 mph, 84, "windiest since 2003", 63 years) | January 2027, then yearly |
@@ -376,7 +399,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | 2012: the strongest hour near Earth is still 69 (May 10, 2024) in NASA's hourly record. Rerun after any G5 | January 2027, then yearly |
 | 2012: hours: Sands in Cape Canaveral, Goddard, Fiske (closed until January 8, 2027), Lawrence Hall (closed January 4 to 8), Udvar-Hazy | April 2027, then yearly |
 | 2012: Baker's full 2013 study is on Mike's lookup list. We read only its summary | When Mike answers |
-| 2022: is Starlink 3401 still up? It was at 144 miles on December 24, 2026, and about 142 on the morning of the 25th (worked out from CelesTrak's orbit data, checked twice that day), so falling is a matter of time. When it goes: download the three catalog files named in `st22/fleet.py`, run `starlink.py x`, and change "nine", "9", "eight" and the date in "Where it stands", the numbers, the last day in the tab and "One is nearly back where it started" | **Next session**, then every three months for the other eight |
+| 2022: is Starlink 3401 still up? It was at 144 miles on December 24, 2026, and about 141 on the 25th (worked out from CelesTrak's orbit data, checked twice that day), so falling is a matter of time. When it goes: download the three catalog files named in `st22/fleet.py`, run `starlink.py x`, and change "nine", "9", "eight" and the date in "Where it stands", the numbers, the last day in the tab and "One is nearly back where it started" | **Next session**, then every three months for the other eight |
 | 2022: NASA's Geospace Dynamics Constellation: which company flies first (NASA says it will decide in early 2027), and the launch, late 2027 at the earliest | Spring 2027 |
 | 2022: does NOAA have a warning for satellite drag yet? Its model page named only airlines and GPS (`swpc.noaa.gov/products/wam-ipe`) | Mid-2027 |
 | 2022: the storm count (34,692 days, 4,137, 44 a year, 43 in 2025). Same `storm/kp.txt` as the storms count | January 2027, then yearly |
@@ -413,7 +436,11 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Tycho: is the 75-million-year count (May 2026) accepted or answered? "Where it stands", the science and the unknowns lean on it | Mid-2027 |
 | Tycho: two October 2026 studies of its far-off craters: any reply? We read only the summary of one (on Mike's list) | Mid-2027 |
 | Tycho: the museum on Ven: 2027 dates and prices (2026's are on the card) | April 2027, then yearly |
-| Tycho: `skyandtelescope.org` ("Full Moon is Tycho time") refused December 25. Nothing rests on it. Try once more, then leave it | Next session |
+| Copernicus: is the June 2026 asteroid-shower study accepted or answered? "Where it stands", the story and the science lean on it. We read the summary of the 2025 crater count only | Mid-2027 |
+| Imbrium: any reply to the February 2026 Chang'e 6 study? "Where it stands" and "A storm that may never have happened" lean on it; we read it through the academy's own page | Mid-2027 |
+| Imbrium: hours at the Air Force museum in Dayton | April 2027, then yearly |
+| Tranquility: the hovering cave robot (December 7, 2026) is only a proposal. "Where it stands" names it | Mid-2027 |
+| Tranquility: Armstrong museum days (its own pages disagree) and phone number; Cinder Lake, Hornet and Frombork | When Mike answers, then yearly |
 
 ## Lessons that save time
 
@@ -550,6 +577,13 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **Search all stylesheets before naming a class.** `night-list` and `spot-list` were both taken, and each broke the list in a different way. A photo showed it; no checker did.
 - **Press every button in the photos.** The "Your place" box had been broken on earlier cards for a day because nobody had pressed it.
 - More sites that refuse scripts: skyandtelescope.org.
+
+- **Measure the thing, not the page.** "No sideways scroll" was true on every page, and the menu was cut off on all of them. When Mike names three pages, check them all.
+- **A browser tab in the background gets no scroll or resize events.** The first menu check gave false alarms until each worker had its own Chrome.
+- Two careful pages can differ by a day (November 23 or 24, 1966). "November 1966" is true for both.
+- "Less than 60 miles" was true but the real distance was 16. Look for the closer number before you round off.
+- Full-page photos often miss the globes when the computer is busy. `tycho/look.mjs` shows them.
+- More sites that refuse scripts: fs.usda.gov, uss-hornet.org, frombork.art.pl, culture.pl, metmuseum.org, research.polyu.edu.hk. OpenAlex (`api.openalex.org`) often has a study's summary.
 
 ## Words to start the next chat with
 
