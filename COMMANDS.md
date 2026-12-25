@@ -12,11 +12,9 @@ docs/NOTES.md), so try changes on beta instead.
 - site: AstroLAB, the public site (Cloudflare Pages address) | external: https://astrolab-bud.pages.dev/
 - site: AstroLAB beta (behind Cloudflare Access, own R2 bucket) | external: https://beta.astrolaboratory.net/
 - site: AstroLAB rework checklist, on beta | external: https://beta.astrolaboratory.net/concepts/progress
-- site: AstroLAB rework checklist and cards, straight from OEMMEO | internal: https://oemmeo.tailb6b9cd.ts.net:8447/concepts/progress
-- site: AstroLAB pages for Mike to look up | internal: https://oemmeo.tailb6b9cd.ts.net:8447/lookups
 - site: AstroLAB beta (Cloudflare Pages address, behind Access) | external: https://beta.astrolab-bud.pages.dev/
 
-The site itself runs only on Cloudflare. The two tailnet addresses show the beta workspace and the lookup
+The site itself runs only on Cloudflare. Two tailnet pages (addresses in `YOUR-TURN.md`, not here, because this repo is public) show the beta workspace and the lookup
 list from OEMMEO (`C:\TEMP\AstroLAB-card-work\tailnet\server.mjs`, read only, tailnet only, started by the
 scheduled task "AstroLAB rework pages"). The telescope
 bridge (`node bridge/astrolab-bridge.js`) listens on `http://localhost:8765`

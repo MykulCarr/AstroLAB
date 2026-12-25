@@ -62,7 +62,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 
 1. Add a row to `PAGES` in `C:\TEMP\AstroLAB-card-work\blocked-list.py`: a short key, a group (1 = a whole story rests on it, 2 = a number or two, 3 = travel and museums), the card, the link,
    what our card says, words to search for, and one question. If the claim was left off the card, say "Nothing yet" and what it would add.
-2. Run `python -I blocked-list.py`. It rewrites `from-mike\open-these.html`, the page Mike works from (also at `https://oemmeo.tailb6b9cd.ts.net:8447/lookups` on his own devices), and prints the new count.
+2. Run `python -I blocked-list.py`. It rewrites `from-mike\open-these.html`, the page Mike works from (also at `/lookups` there on his own devices), and prints the new count.
 3. Put that count in Mike's step in `YOUR-TURN.md` (`#nhdxc`). Change the words only, never the `<!-- id: -->` part.
 4. Tell Mike in the last message how many were added, and for which cards.
 
@@ -90,7 +90,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   - The Starlink loss, 2022: `https://beta.astrolaboratory.net/concepts/card?id=storm-2022`: **"ok"** (December 25).
   - The Mother's Day storm, 2024: `https://beta.astrolaboratory.net/concepts/card?id=storm-2024`. New; Mike hasn't seen it yet.
 - **Next: the section's page itself**, with the tabs below.
-- The checklist, the cards and the lookup list also open over Tailscale: `https://oemmeo.tailb6b9cd.ts.net:8447/` and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
+- The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
 - The checklist (`/concepts/progress`): when a card is finished, take its name out of `planned` in `concepts/progress.json`. Nobody had, so
   it was listing finished cards as "up next". Fixed December 25.
@@ -349,6 +349,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - More sites that refuse scripts: spaceflightnow.com, californiasciencecenter.org, Wiley, nytimes.com. SpaceX's own updates page opens empty; SatNews reprints the 2022 statement in full.
 - `batch-shots.mjs` photographs every tab at three sizes in about a minute, whole pages. Cut the phone ones into columns and three pictures show the lot.
 
+- **This repo is public.** Tailnet names and addresses go in `YOUR-TURN.md` (git-ignored), never in a tracked file. One got pushed on December 25 and was taken out.
 - **A big number of sources disagree on small times.** The start of the 2024 storm is 12:06, 12:37 or 1:05 pm depending on the page. "Around noon" is true for all of them.
 - **Check a picture inside the tab, not only in the gallery.** The sunspot photo was cropped so the spots were gone. `whole=True` shows all of it.
 - Reread caught on 2024: how GPS goes wrong (NOAA says the signal is *bent*), a line about what "many people" saw that no source said, and a photo placed in the wrong town.
