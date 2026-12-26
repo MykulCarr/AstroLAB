@@ -1308,3 +1308,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: our angles against JPL's from 1749 on (within 0.0014 degrees), the 2025 to 2039 dates against Abrams Planetarium; lint, tests, card checker, 81 links, every control on the new tab at three sizes, every other tab at phone and desktop size, then beta. Not checked: a real phone, other browsers than Chrome.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at Saturn, then the walk across the rings.
+
+### Saturn: a walk across the rings (December 25, 2026, late night)
+
+- Mike on Saturn and the vanishing rings: "it looks great".
+- On beta, waiting for a look: the second own tab. You walk outward under the rings while a star dims and brightens overhead, from Cassini's readings of April 10, 2008 (one every six miles). 13 stops.
+- What the numbers show: 306 ups and downs of 10 parts in 100 or more; the Cassini Division lets through as much light (89 in 100) as the part of the C ring we walked; the B ring averages 13 in 100. On foot, 467 days.
+- Limits, said on the page: one track of 275, it starts partway into the C ring, and 205 miles of the A ring have no reading.
+- Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at the walk, then the 293 moons.
