@@ -1484,3 +1484,11 @@ Group, is on beta (`sketches` `05cb8b1`), with three tabs of its own: "Will it h
 published odds, run with five teams' measurements), "The star that settled it" (Gaia's 38 real readings of Hubble's 1923 star) and "The neighborhood"
 (114 galaxies, filling up by the year they were found). The heart of it is this month's argument over Andromeda's sideways motion, which isn't settled.
 Next: Mike's look, then Laniakea and the cosmic web.
+
+**December 26, 2026, twenty-first session.** Mike: the Andromeda card is "OK". The ninth stop of Our Place, Laniakea and the cosmic web, is on beta
+(`sketches` `3509938`, not pushed). Own tabs: "Follow the flow" (drop a galaxy on the team's own two maps; on one we end in Laniakea, on the other at
+Shapley), "The stick man" (the 1986 strip of sky that showed the universe looks like soap suds) and "What's pulling us?" (add up the light of
+42,379 galaxies and see where it points). Whether the Great Attractor is real is still argued, and the card says so. Caught at the end: the
+observatory's page has the Vela Supercluster ten times too light; the card uses the study. Checked: our sums against the published ones, quotes, lint,
+tests, card checker, links, every control at three sizes, an imitated slow computer, that the maps stop when done, beta. Not checked: a real phone, a
+real old computer, other browsers. Next: Mike's look, then the observable universe.
