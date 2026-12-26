@@ -1283,3 +1283,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests, card checker, 76 links, every control pressed at three sizes, then beta. Not checked: a real phone, other browsers than Chrome.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at the spot, then the ride down with no ground, then the things that hit Jupiter.
+
+### Jupiter: the ride down (December 25, 2026, night)
+- Mike said the shrinking spot is "pretty cool - ok". The third of Jupiter's four own tabs is on beta, waiting for a look: fall with the Galileo probe on its own readings, then step back to see how shallow 93 miles is.
+- What the numbers show: 70 degrees about 40 miles down, at six times our air pressure; at the end the air pressed 22 times as hard as ours but was only about a sixth heavier; the trip was a fifth of one percent of the way to the middle.
+- Caught against the sources: a first draft said nothing has gone in since, but the ship Galileo itself did in 2003. Pressure is called "How hard the air presses" here, not "Weight of the air", because this air is light.
+- The ride-down script now serves Venus and Jupiter; Venus was pressed and photographed again and is unchanged.
+- Checked: lint, tests, card checker, 81 links, every control pressed at three sizes, then beta. Not checked: a real phone, other browsers than Chrome.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at the ride, then the things that hit Jupiter.
