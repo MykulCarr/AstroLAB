@@ -1267,3 +1267,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests, card checker, 97 links (one refuses scripts), every spot and size pressed at phone size, all tabs at three sizes, then beta. Mike's download was copied, not moved.
 - Not checked: a real phone, other browsers than Chrome.
 - Pick up next: Mike's look at the volcano tab, then Jupiter, starting with which own tab it gets.
+
+### Jupiter, with Galileo's notebook (December 25, 2026, night)
+- Mike wants all four of the tabs offered for Jupiter. The card and the first one, Galileo's 64 drawings of 1610 against the real sky, are on beta, waiting for a look.
+- What the count shows: 191 dots, only one on the wrong side; 65 times a moon is missing, and 38 of those were lost in Jupiter's glare.
+- Checked: lint, tests, card checker, 75 links, quotes, every tab at three sizes, tab bar at four, every notebook control pressed at phone size, then beta. The moons agree with JPL's numbers all through 2027.
+- Caught by looking: Mars-red disks on Jupiter's "When to look", and "before dawn" when it was up most of the night. The wording fix also applies to Mars.
+- Not checked: a real phone, other browsers than Chrome.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at Jupiter, then the shrinking spot, the ride down, and the things that hit it.
