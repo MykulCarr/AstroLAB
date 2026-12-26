@@ -1504,3 +1504,10 @@ beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike
 Space, is begun on beta (`sketches` `eb761e0`, not pushed): `/concepts/planet-cards`. On top is tonight's real sky from the visitor's place, with a slider
 from sunset to sunrise. The Tonight and Planets tabs are done; The Moon and The way out only list their cards, and How it works isn't built. Our
 positions match JPL's to about half a degree. Next: Mike's look and the name, then the other three tabs, one at a time.
+
+**December 26, 2026, twenty-fourth session.** Mike: the Our Place in Space page so far is "OK", and the name stays. The Moon tab is on beta (`sketches`
+`082e63f`, not pushed): pick any of the next 30 nights and see which of the 14 places have long shadows, on a Moon lit as it will be. Found on the way:
+the Moon could stay blank for good, because the shared globe script read only the first of two on-screen reports. The same slip was in 12 other
+scripts; all are fixed and one card for each was opened again. Checked: lint, card checker, tests, 14 menu widths, Sydney, an imitated slow computer
+(1.3 seconds to open the tab at six times slower), beta at three sizes. Not checked: a real phone, a real old computer, other browsers. Next: Mike's
+look, then The way out, then How it works.
