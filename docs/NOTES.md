@@ -1455,3 +1455,10 @@ between the stars, which we made from the ship's raw recordings; a map of the fi
 when a hello sent now would land and when an answer could come. Checked: the tone's dates and pitch against NASA's, the light-day date against
 JPL, quotes, lint, tests, card checker, links, menu widths, every control at three sizes, an imitated slow computer, beta. Not checked: a real
 phone, real ears on the sounds, a real old computer, other browsers. Next: Mike's look, then the Oort Cloud.
+
+**December 26, 2026, seventeenth session.** Mike: the interstellar space card is "OK". The fifth stop of Our Place, the Oort Cloud, is on beta
+(branch `sketches`, not pushed). Own tabs: 369 real comets that pile up in one place once the planets' pull is taken away, which is how Jan
+Oort knew; a comet you let go and watch fall for up to five million years; and the star blamed in June 2026 for shaking the cloud, which new
+measurements from December 2026 don't confirm. Also: the Voyager tabs' slow-computer check was done wrong last time; done again, they pass.
+Checked: counts against the catalog, some paths against JPL, quotes, lint, tests, card checker, links, every control at three sizes, an imitated
+slow computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the nearest stars.
