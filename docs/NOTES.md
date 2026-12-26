@@ -1350,3 +1350,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look, then "The long way to Mercury".
+
+
+### Mercury, "The long way to Mercury" (December 25, 2026, late night)
+
+- Mike on "The planet that wasn't there": "its good".
+- The new tab is on beta: try to go straight to Mercury and fail to stop, then follow the real routes of MESSENGER and BepiColombo from JPL, pass by pass.
+- From JPL's data: BepiColombo went past Mercury at 14,800 mph the first time and 4,200 the sixth. MESSENGER flew 4.9 billion miles in 15 trips around the Sun, BepiColombo 6.3 billion in 22. Our own sum: going straight, 87 percent of the craft would have to be fuel to stop.
+- Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look, then Uranus, starting with which own tab it gets.
