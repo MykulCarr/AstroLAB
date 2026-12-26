@@ -1499,3 +1499,8 @@ contrast" (the real map of the Big Bang's glow), "Run it backward" (Hubble's 24 
 in a row). Caught at the end: the third chart's "that's about right" could never appear, because its limit was too strict. Checked: our sums against the
 published ones, quotes, lint, tests, card checker, 100 links, every control at three sizes, an imitated slow computer, that the charts stop when done,
 beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the section's own page.
+
+**December 26, 2026, twenty-third session.** Mike: the observable universe card is "ok", so all ten stops are. The section's own page, Our Place in
+Space, is begun on beta (`sketches` `eb761e0`, not pushed): `/concepts/planet-cards`. On top is tonight's real sky from the visitor's place, with a slider
+from sunset to sunrise. The Tonight and Planets tabs are done; The Moon and The way out only list their cards, and How it works isn't built. Our
+positions match JPL's to about half a degree. Next: Mike's look and the name, then the other three tabs, one at a time.
