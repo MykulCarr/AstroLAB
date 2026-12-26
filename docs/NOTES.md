@@ -1530,3 +1530,7 @@ pushed): the front page's Moon, Planets and Our Place boxes lead to the new page
 calendar. Found on the way: those links landed on the sky at the top, a full phone screen above the tab; they now open at the tab. The checklist called
 Planets and The Moon "Not started"; all three rows now say finished. Checked: lint, card checker, tests, the menu check, menu widths, beta. Not checked:
 a real phone, other browsers. Next: Mike's look, then Missions, starting with the list.
+
+**December 26, 2026, twenty-eighth session.** Mike: the front page's boxes and the checklist rows are "OK", and the whole Our Place in Space page is approved on
+the checklist. Missions begun: all 162 sorted into ten groups, 22 big and 140 short, with tabs, names and an order, in `docs/MISSIONS-LIST.md`. No card
+written. Next: Mike's OK on the list, then Voyager 1 as the sample.
