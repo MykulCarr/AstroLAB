@@ -1318,3 +1318,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at the walk, then the 293 moons.
+
+### Saturn: 293 moons (December 25, 2026, late night)
+
+- Mike on the walk across the rings: "it looks good - continue".
+- On beta, waiting for a look: Saturn's third and last own tab. Every known moon moving on its own path, with a slider from 1655 (1 moon) to 2026 (293). Tap a dot for who found it and when.
+- The slider uses the year a moon was announced, not JPL's year of the picture. The totals match the known ones: 62, 82, 83, 146, 274, 293.
+- What the list shows: 210 of 292 go backward; nothing between 2.2 and about 7 million miles; no far path tilted 51 to 136 degrees; 21 of the 128 moons of 2025 sit in pictures from 2004 to 2007.
+- Limits, said on the page: S/2009 S1 has no path in the list, so 292 are drawn. 11 of 105 new paths differ between JPL and the Minor Planet Center, S/2023 S38 badly.
+- Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at the moons, then Mercury, starting with which own tab it gets.

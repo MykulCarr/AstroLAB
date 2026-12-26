@@ -119,7 +119,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta. Mike: **"these 4 look great"** (in the chat, December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
 - **Venus** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Mike: **"looks good"** (in the chat, December 25). The volcano tab: **"OK"** (in the chat, December 25).
 - **Jupiter** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=jupiter`. The card with Galileo's notebook: **"looks good"** (in the chat, December 25). Its second own tab, the shrinking spot: **"pretty cool - ok"** (in the chat, December 25). Its third, the ride down: **"ok"** (in the chat, December 25). Its fourth and last, what hits it: **"OK"** (in the chat, December 25). Jupiter is done.
-- **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**, is on beta: not seen yet.
+- **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**: **"it looks good"** (in the chat, December 25). The third and last, **293 moons**, is on beta: not seen yet.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -434,17 +434,20 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 - `walk` is "A walk across the rings" (`card-walk.js`, fields in its header). `rings-starlight.json` is one Cassini starlight track, `UVIS_HSP_2008_101_BETCEN_E`, turned into light getting through (0 to 1,000, −1 = no reading). Made by the scripts in `saturn/occ/`; miles are counted from the first good reading, partway into the C ring.
 - **Don't fetch from the rings archive (`pds-rings.seti.org`) by script.** It refused a script asking for 45 labels, so we stopped. The one track we use is already in `saturn/occ/`.
 - `saturn/press-walk.mjs` presses the walk's controls: `saturn/run.sh press-walk` runs three sizes at once.
+- `swarm` is "293 moons" (`card-swarm.js`, fields in its header). `moons-saturn.json` is made in `saturn/moons/`: `join.py` (JPL's two tables), `ann.py` (year announced, from Wikipedia's table, checked against JPL's circular numbers), `pack.py` (paths into one frame). `compare.py` checks the newest paths against the Minor Planet Center; the 11 that differ are flagged and say so when tapped.
+- When JPL's list grows: save `elem.html` and `disc.html` again, run those in order, add the new year to `swarm.years`, and change 293 and the counts in the "found" texts, the tab's name and the card's numbers.
+- `saturn/run.sh press-swarm` presses its controls at three sizes.
 - `saturn/press-rings.mjs <outdir> <p|t|d>` presses every control; `press-tabs.mjs` photographs every other tab whole. Run the sizes at once (`saturn/run.sh`).
 
 ## Next
 
-1. **Saturn: Mike's look at "A walk across the rings".** Then the third and last own tab, **293 moons**: orbits from `https://ssd.jpl.nasa.gov/sats/elem/` (292 Saturn rows) and finders from `/sats/discovery.html` (293), with a slider from 1655 to now. Show Mike before the next planet.
-2. Then Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
+1. **Saturn: Mike's look at "293 moons", its last own tab.** If it's OK, Saturn is done.
+2. Then Mercury (offer choices for its own tab first), Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zv`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zw`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -453,7 +456,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | What | When |
 | --- | --- |
 | Saturn: "Where it stands" (Dragonfly, launch July 2028 at the earliest) and the winter lines at the top and in "Find it this winter", which are only true until March 2027 | March 2027, then twice a year |
-| Saturn: moon count (293 in June 2026), and any answer to the Titan ocean, ring age and decagon studies | Summer 2027 |
+| Saturn: moon count (293 in June 2026; also the tab "293 moons"), and any answer to the Titan ocean, ring age and decagon studies | Summer 2027 |
 | Saturn: hours at Griffith, Lowell and Lick (main building closed for repairs in December 2026) | Yearly |
 | Venus: "Where it stands" (DAVINCI December 2030, VERITAS and EnVision 2032, Rocket Lab late 2027), and "The bright star this winter" at the top, which is only true until spring 2027 | March 2027, then twice a year |
 | Venus: has anyone reviewed or answered the 2026 studies (seas at most 300 million years, iron in the clouds, the lost moon)? | Summer 2027 |
