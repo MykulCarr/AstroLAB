@@ -117,7 +117,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The site menu is on every new page on beta** (evening of December 25). Mike picked the hover one: "i like 3", then of the finished one **"i like the menu seems to work fine"**. See "The site menu" below.
 - **Clavius, Mare Crisium and Theophilus (with Cyrillus and Catharina)** are on beta. Mike: **"looks good"** (in the chat, December 25). `https://beta.astrolaboratory.net/concepts/card?id=moon-clavius`, `https://beta.astrolaboratory.net/concepts/card?id=moon-crisium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-theophilus`.
 - **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta. Mike: **"these 4 look great"** (in the chat, December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
-- **Venus** is on beta since the evening of December 25, waiting for Mike's look: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Its volcano tab waits for a file only Mike can download (YOUR-TURN.md).
+- **Venus** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Mike: **"looks good"** (in the chat, December 25). The volcano tab went up after that, so **he hasn't seen that tab yet**.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -394,6 +394,10 @@ Mike chose both own tabs ("c for sure"): **the ride down** first, then **the 85,
 
 - `planet.inner: true` (with `color` and `faceNote`) gives phases, "Its shape in a telescope" and best days that are far from the Sun, not close. **Mercury can use the same fields.** `next` rows carry `{ close, name, lit, evening, miles, size, say }`.
 - `dive` is the ride down (`card-dive.js`; fields in its header). Jupiter or Titan could use it, but its scale stops at 40 miles and the ground is drawn in.
+- `dots` is "85,000 volcanoes" (`card-dots.js`): every volcano on a globe, filter by size, tap anywhere to count within 300 miles. The data is `concepts/volcanoes-venus.bin` (340 KB, loads when seen), made by `venus/volcanoes/pack.py` from Mike's download; `look.py` and `look2.py` there hold the counts behind "What we found".
+- `PlanetGlobe` gained `dim`, `over(ctx, view)`, `onTap(lat, lon)`, `redraw()` and `bare` places (ring, no dot). Craters or cities on another planet could use the same tab.
+- The list is CC BY 4.0. The credit and license line are on the tab; **`/sources` needs the same line when this goes live.**
+- An idea that failed is on the card: giants do not stand in thin crowds. Their slopes do hold over a third fewer small ones; "buried by lava" is our guess and says so.
 - Drawings: `twins`, `steam`, `split`, `trap`, `slow`, `pave`, `acid`. Maps: `venus-radar`, `venus-height` (USGS, Magellan).
 - Our finding: Venera 9, 11 and 12 didn't die of heat. Their relay ships flew out of range.
 - Our sums agree with NASA's sky calculator on four dates (`venus/horizons.mjs`). `venus/press.mjs <outdir>` presses the ride-down controls at phone size.
@@ -402,14 +406,13 @@ Mike chose both own tabs ("c for sure"): **the ride down** first, then **the 85,
 
 ## Next
 
-1. Fix whatever Mike says about Venus.
-2. **The volcano tab**, when Mike says `the volcano file is in Downloads` (Washington University, 85,000 volcanoes, CC BY 4.0, so credit and license line). It's an own-measuring tab: count them ourselves, show them on the globe, look for the gap in sizes.
-3. Then Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
+1. Fix whatever Mike says about the volcano tab.
+2. **Jupiter**, with Mike: offer him the choice of its own tab first, as with Venus. Then Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zo`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zp`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 

@@ -1260,3 +1260,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not checked: a real phone, other browsers than Chrome.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at Venus, then the volcano tab or Jupiter.
+
+### Venus: the volcano tab (December 25, 2026, evening)
+- Mike said Venus looks good and downloaded the volcano list. All 85,021 are now on a globe you can turn, by size, with a count around any spot you tap. On beta, waiting for a look.
+- What the count shows: 95 volcanoes wider than 100 miles but only 47 from 25 to 100; half of them on about 15% of the ground; the high ground nearly bare.
+- Checked: lint, tests, card checker, 97 links (one refuses scripts), every spot and size pressed at phone size, all tabs at three sizes, then beta. Mike's download was copied, not moved.
+- Not checked: a real phone, other browsers than Chrome.
+- Pick up next: Mike's look at the volcano tab, then Jupiter, starting with which own tab it gets.
