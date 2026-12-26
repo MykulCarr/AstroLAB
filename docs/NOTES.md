@@ -1433,3 +1433,11 @@ NASA's Psyche past every known asteroid, all 1.5 million counted since 1801, and
 closest well-tracked asteroid passes the ship at 62,372 miles (May 9, 2028), and six come nearer than our Moon is to us. Checked: distances
 against JPL, lint, tests, card checker, links, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers.
 Next: Mike's look, then the giant planets.
+
+**December 26, 2026, fourteenth session.** Mike: the asteroid belt is "ok". The second stop of Our Place, the giant planets, is on beta (`sketches`
+`704b514`, not pushed). Own tabs: the distance between any two in any year, Voyager 2's 1977 route launched in any year, and 24 histories of the
+giants we worked out ourselves. Our own counts: this route works only in mid-1977 out of almost 900 years; rolls that start with four giants
+never kept four (0 of 8), and 7 of 16 that start with five ended with four. A hundred rolls were planned, but Mike's PC ran hot, so we stopped
+at 24, one at a time with rests. Also fixed: the asteroid belt's moving map kept drawing out of sight; now it rests, and every new moving part
+is timed on an imitated slow computer (in CARD-RECIPE.md). Checked: distances against JPL, lint, tests, card checker, links, menu widths, every
+control at three sizes, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the Kuiper Belt and Pluto.
