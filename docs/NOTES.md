@@ -1441,3 +1441,10 @@ never kept four (0 of 8), and 7 of 16 that start with five ended with four. A hu
 at 24, one at a time with rests. Also fixed: the asteroid belt's moving map kept drawing out of sight; now it rests, and every new moving part
 is timed on an imitated slow computer (in CARD-RECIPE.md). Checked: distances against JPL, lint, tests, card checker, links, menu widths, every
 control at three sizes, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the Kuiper Belt and Pluto.
+
+**December 26, 2026, fifteenth session.** Mike: the giant planets card "looks good". The third stop of Our Place, the Kuiper Belt and Pluto, is on
+beta (`sketches` `a0f4908`, not pushed). Own tabs: Clyde Tombaugh's two real plates to blink until you find Pluto, New Horizons past Pluto and
+Arrokoth minute by minute, and a map that fills up year by year since 1930, with four rules for what counts as a planet. Plus Pluto and Charon
+to turn. Our own counts from JPL's list: 9,281 worlds known beyond Neptune, a third of them from pictures taken in 2025 and 2026. Checked:
+Pluto's hop and the flyby distances against JPL, lint, tests, card checker, links, menu widths, every control at three sizes, an imitated slow
+computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then interstellar space and the Voyagers.
