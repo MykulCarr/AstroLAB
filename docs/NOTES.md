@@ -1534,3 +1534,9 @@ a real phone, other browsers. Next: Mike's look, then Missions, starting with th
 **December 26, 2026, twenty-eighth session.** Mike: the front page's boxes and the checklist rows are "OK", and the whole Our Place in Space page is approved on
 the checklist. Missions begun: all 162 sorted into ten groups, 22 big and 140 short, with tabs, names and an order, in `docs/MISSIONS-LIST.md`. No card
 written. Next: Mike's OK on the list, then Voyager 1 as the sample.
+
+**December 26, 2026, twenty-ninth session.** Mike: the Missions list, tabs, name and order are "OK". Voyager 1, the sample card, is on beta (`sketches`
+`5eb3db4`, not pushed): the real flight from JPL's numbers, where it is now with where to point, and "Spot it yourself", where you find Io's volcano,
+Jupiter's ring and Earth in the real frames. By JPL's path it was fast enough to leave the Sun after Jupiter, not after Saturn as NASA's history pages
+say; the card gives both. Checked: lint, card checker, tests, links, menu widths, every tap, an imitated slow computer, beta at three sizes. Not checked:
+a real phone, a real old computer, other browsers. Next: Mike's look, then the short sample, Aditya-L1.

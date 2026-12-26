@@ -1,6 +1,6 @@
 # Missions: the list
 
-Made December 26, 2026 from `data/missions.json`. **Proposed, waiting for Mike's OK.** Bold is big (every tab). The rest are short (one page, about 350 to 600 words).
+Made December 26, 2026 from `data/missions.json`. **Mike's OK: the list, the tabs, the name and the order (December 26, 2026, in the chat).** Bold is big (every tab). The rest are short (one page, about 350 to 600 words).
 
 ## First steps in orbit: 12 (2 big)
 
@@ -41,7 +41,8 @@ COBE (`cobe`), **Hubble Space Telescope** (`hubble`), Chandra X-ray Observatory 
 ## Rockets and private flights: 15 (1 big)
 
 Falcon 1 (`falcon-1`), Dragon (COTS Demo) (`dragon-cots`), Falcon 9 — first landing (`falcon9-landing`), New Shepard (`new-shepard`), Falcon Heavy / Starman (`falcon-heavy`), Electron (`electron`), VSS Unity (SpaceShipTwo) (`vss-unity`), Crew Dragon Demo-2 (`crew-dragon-demo2`), Inspiration4 (`inspiration4`), Axiom Mission 1 (`axiom-1`), **Starship** (`starship`), Starliner Crew Flight Test (`starliner-cft`), Vulcan (`vulcan`), Polaris Dawn (`polaris-dawn`), New Glenn (`new-glenn`).
-## Proposed with it (Mike hasn't OK'd any of this yet)
+
+## Settled with it (Mike's OK, December 26, 2026)
 
 **A big card's tabs.** At a glance · Story · The flight · What it found · Where it is now · Go and see · Lore and oddities · Pictures · Sources. A flight with people aboard also gets The people.
 A telescope or a station gets How it works instead of The flight. Each big card gets one tab of its own, the thing only it can show. A tab with nothing true to say isn't shown.
@@ -50,16 +51,16 @@ A telescope or a station gets How it works instead of The flight. Each big card 
 
 **The section's page, built after the cards:** Flying now · Find one · Where they went · Timeline · How it works. The flight maps and replays on today's Missions page carry over; don't lose them.
 
-**Name ideas:** Missions (Claude's pick: it's what people look for), Missions & Explorers, Everything We've Sent, Who Went Where.
+**Name:** Missions.
 
 **Order**
 
-1. The sample: **Voyager 1**, redone from the December 24 one. It uses every tab except The people, and where it is changes every day.
+1. The sample: **Voyager 1**. On beta December 26, 2026, waiting for Mike's look.
 2. A short sample: Aditya-L1.
 3. The other unfinished ones nobody has checked: PUNCH, New Shepard, Electron. With them Gaganyaan G1, which was due to fly in December 2026.
 4. Then group by group, big ones first, short ones 6 to 10 at a time: giant planets and beyond, Mars, comets and asteroids, the Sun with Mercury and Venus, robots on the Moon, people to the Moon, stations and shuttles, first steps in orbit, space telescopes, rockets.
 
-**Famous ones we don't have** (from memory, look them up first): Sputnik 2 (Laika), the shuttle flight that fixed Hubble, Vega 1 and 2 (balloons at Venus, then Halley's Comet), Mars Global Surveyor, Clementine. Claude would add these five at the end, if Mike wants them.
+**Famous ones we don't have** (from memory, look them up first): Sputnik 2 (Laika), the shuttle flight that fixed Hubble, Vega 1 and 2 (balloons at Venus, then Halley's Comet), Mars Global Surveyor, Clementine. These five go at the end. Mike's OK covered the list; the five weren't named in it, so mention them once before making them.
 
 **Overlaps:** the telescopes also have entries in Currents. The mission card tells the craft's story; Currents says what it's finding now. The rockets come up again in Launches.
 
