@@ -1478,3 +1478,9 @@ light, but 6,919 against 44 in infrared; and only 31 percent of the far half of 
 bend against the 2019 study, Herschel's formula against Herschel's own number, quotes, lint, tests, card checker, links, menu widths, every
 control at three sizes, an imitated slow computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then
 Andromeda and the Local Group.
+
+**December 26, 2026, twentieth session.** Mike: the Milky Way card "looks good everywhere". The eighth stop of Our Place, Andromeda and the Local
+Group, is on beta (`sketches` `05cb8b1`), with three tabs of its own: "Will it hit?" (our own four-galaxy sum, checked against the 2025 study's four
+published odds, run with five teams' measurements), "The star that settled it" (Gaia's 38 real readings of Hubble's 1923 star) and "The neighborhood"
+(114 galaxies, filling up by the year they were found). The heart of it is this month's argument over Andromeda's sideways motion, which isn't settled.
+Next: Mike's look, then Laniakea and the cosmic web.
