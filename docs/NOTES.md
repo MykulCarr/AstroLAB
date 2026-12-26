@@ -1300,3 +1300,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Left out: how much energy the comet released. Two sources differ wildly.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at this tab, then Saturn, starting with which own tab it gets.
+
+### Saturn: the card and the vanishing rings (December 25, 2026, night)
+- Mike said OK to Jupiter's last tab, so Jupiter is done. For Saturn's own tabs Mike picked "a mix": the vanishing rings, a walk across the rings, the 293 moons, in that order.
+- On beta, waiting for a look: Saturn's card with the first one. It shows how far open the rings were on any date from 1610 to 2047, beside what Galileo, Huygens and others drew.
+- What the numbers show: Galileo's rings of December 1612 weren't edge-on to us; the Sun was level with them. 30 vanishing seasons from 1612 to 2039, 13 of them single, and Saturn was lost near the Sun in 11 of those 13. Next good one: April 1, 2039.
+- Checked: our angles against JPL's from 1749 on (within 0.0014 degrees), the 2025 to 2039 dates against Abrams Planetarium; lint, tests, card checker, 81 links, every control on the new tab at three sizes, every other tab at phone and desktop size, then beta. Not checked: a real phone, other browsers than Chrome.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at Saturn, then the walk across the rings.
