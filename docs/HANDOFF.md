@@ -124,7 +124,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Uranus** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=uranus`. Mike chose its own tabs: **"yes 1, 2 and then 3 as you are thinking"**: The planet everyone missed, then 42 years of day, then One afternoon in 1986, each shown before the next. The card with the first tab: Mike said **"ready to go next"** (December 26, in the chat). The second, **42 years of day**: **"OK"** (December 26, in the chat). The third and last, **One afternoon in 1986**: **"looks good"** (December 26, in the chat). Uranus is done.
 - **Neptune** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=neptune`. Shown the card and four ideas for its own tabs, with "1, then 2, then 3, skip 4" suggested, Mike said **"yes continue"** (December 26, in the chat). So the card is OK, and the order is: The night it was found, then Triton, then Voyager's day in August 1989, each shown before the next. The first, **The night it was found**, is **OK** ("looking good", December 26, in the chat). The second, **The moon that goes backward** (Triton), is **OK** ("looks good", December 26, in the chat). The third and last, **One night in 1989**, is **OK** ("good stuff on the last card", December 26, in the chat). Neptune is done.
 - **Earth**, the short one, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth`. The card is **OK** ("looks good", December 26, in the chat). Offered four tabs of its own, Mike: **"1 thru 4"**, so it gets all four, in order, each shown before the next. The first, **Seen from out there**, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth#outthere`. **OK** ("very good", December 26). The second, **4.5 billion years**, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth#ages`. **OK** ("ok", December 26, in the chat). The third, **Where the continents were**, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth#drift`. **OK** ("ok", December 26, in the chat). The fourth and last, **Earthquakes right now**, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth#shaking`. **OK** ("good and ok", December 26, in the chat). Earth is done.
-- **Our Place in Space** has begun. Mike was given the table of ten cards (below, "Our Place: the ten stops") in the chat on December 26. The first, **the asteroid belt**, is on beta since December 26 (`sketches` `96ec92b`): `https://beta.astrolaboratory.net/concepts/card?id=asteroid-belt`. **OK** ("ok", December 26, in the chat). The second, **the giant planets**, is on beta since December 26 (`sketches` `704b514`): `https://beta.astrolaboratory.net/concepts/card?id=giant-planets`. **OK** ("looks good", December 26, in the chat). The third, **the Kuiper Belt & Pluto**, is on beta since December 26 (`sketches` `a0f4908`): `https://beta.astrolaboratory.net/concepts/card?id=kuiper-belt`. **Not seen by Mike yet.**
+- **Our Place in Space** has begun. Mike was given the table of ten cards (below, "Our Place: the ten stops") in the chat on December 26. The first, **the asteroid belt**, is on beta since December 26 (`sketches` `96ec92b`): `https://beta.astrolaboratory.net/concepts/card?id=asteroid-belt`. **OK** ("ok", December 26, in the chat). The second, **the giant planets**, is on beta since December 26 (`sketches` `704b514`): `https://beta.astrolaboratory.net/concepts/card?id=giant-planets`. **OK** ("looks good", December 26, in the chat). The third, **the Kuiper Belt & Pluto**, is on beta since December 26 (`sketches` `a0f4908`): `https://beta.astrolaboratory.net/concepts/card?id=kuiper-belt`. **OK** ("OK", December 26, in the chat). The fourth, **interstellar space & the Voyagers**, is on beta since December 26 (`sketches` `99bec96`): `https://beta.astrolaboratory.net/concepts/card?id=interstellar`. **Not seen by Mike yet.** (Mike's message for this one opened with "ok to ship"; taken as the Kuiper card's OK, not as leave to change the live site.)
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -542,7 +542,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 | 1 The asteroid belt (built) | How empty is it? | Fly with Psyche; find Ceres again |
 | 2 The giant planets (built) | The space between them. Not the four cards again | How they moved early on; the 1977 lineup that let Voyager 2 visit all four |
 | 3 The Kuiper Belt & Pluto (built) | The planet that got neighbors | Find Pluto on the 1930 plates; fly past Pluto and Arrokoth |
-| 4 Interstellar space & the Voyagers | Where does the Sun stop? | The Voyagers' own readings as they crossed |
+| 4 Interstellar space & the Voyagers (built) | Where does the Sun stop? | The Voyagers' own readings as they crossed |
 | 5 The Oort Cloud | The place nobody has seen | How we know, from comets' paths |
 | 6 The nearest stars | Who lives next door? | A 3D map, and how the neighbors change |
 | 7 The Milky Way | Mapping a house from inside one room | How the map was made |
@@ -590,16 +590,29 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - Checked: lint, tests, card checker, links, 14 menu widths, every control at three sizes, an imitated slow computer, beta. Not checked: a real phone, a real old computer, other browsers.
 - `/sources` will need: JPL, Lowell Observatory (the plates), NSF–DOE Rubin Observatory/NOIRLab (CC BY 4.0), Pretzelpaws (CC BY-SA 3.0), Louis&Clark1896 (CC BY-SA 4.0), J. Weston & Sons, US Naval Observatory, Roman Tkachenko, and New Horizons's pictures.
 
+### The interstellar space card
+
+- Written by `voyagers.py` in the card work folder; everything it rests on is in `voyagers/` there. Three tabs of its own:
+  - `crossed` is "Is it out yet?" (`card-crossed.js`, data `voyager-cross.json`): NASA's daily readings as each ship crossed. The visitor says "it's out" or "not yet" at each drop, then sees the other clues. Then the real sound of the gas outside (`sound/voyager-*.wav`, picture `img/voyager-ring.png`), made by us from 129 raw plasma-wave recordings. Sound only plays on a tap.
+  - `outbound` is "The way out" (`card-outbound.js`, data `voyager-way.json`): the five ships leaving, 1977 to 2030. Distances are JPL's; the bubble's outline is our own sketch through the two real crossings, and the page says so.
+  - `calling` is "Call Voyager" (`card-calling.js`, same data file): press to say hello, see when it lands and when an answer could come, in the visitor's own time. Nothing is sent or saved. The light-time table ends December 20, 2030.
+- Remake the data: `hz.mjs`, `light.mjs` (JPL Horizons), `tone.py`, `sound.py` (the recordings), then `data.py`. Packages for these are in `voyagers/lib` only.
+- Our analysis found the tone on the dates and at the pitch NASA published (2.1 to 2.2 kHz in October and November 2012, 2.5 to 2.75 in April and May 2013). The faint smudge above the first note is unexplained; the page says we think it's an echo in the ship.
+- We read only summaries of the studies; the card says so. Goldstone's own visitor page and two journal pages wouldn't open. **Try them again another day**, then put what still refuses on Mike's list.
+- `voyagers/press.mjs <outdir> <p|t|d>`, run from the workspace, presses everything; `voyagers/links.mjs` opens this card's links.
+- Checked: lint, tests, card checker, links, quotes word for word, 14 menu widths, every control at three sizes, an imitated slow computer, beta (sounds too). Not checked: a real phone, real ears on the sounds, a real old computer, other browsers.
+- `/sources` will need: NASA's Space Physics Data Facility, the University of Iowa plasma wave team, JPL Horizons, and the pictures (NASA/JPL-Caltech, KSC, Carla Cioffi, Aubrey Gemignani, Canberra Deep Space Communication Complex).
+
 ## Next
 
-1. **Read Mike's word on the Kuiper Belt & Pluto** and fix that first. When it's OK, add `kuiper-belt` to the `okd` list in the Our Place row of `progress.json`.
-2. **Then interstellar space and the Voyagers**, the fourth stop: where does the Sun stop? The thing to try: the Voyagers' own readings as they crossed. Show Mike on beta before the fifth, the Oort Cloud. After the ten, the section's own page.
-   There's an old sketch, `concepts/voyager.html`; look at it first. The card's `kind` must be exactly `Our Place in Space`. The site menu's "The way out" list fills itself.
+1. **Read Mike's word on interstellar space & the Voyagers** and fix that first. When it's OK, add `interstellar` to the `okd` list in the Our Place row of `progress.json`.
+2. **Then the Oort Cloud**, the fifth stop (see "Our Place: the ten stops"). Show Mike on beta before the sixth, the nearest stars. After the ten, the section's own page.
+   The card's `kind` must be exactly `Our Place in Space`. The site menu's "The way out" list fills itself. The interstellar card already says the ships need about 300 years to reach the cloud and maybe 30,000 to leave it.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26p`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26q`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -607,6 +620,10 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 | What | When |
 | --- | --- |
+| Voyagers: was Voyager 1's clock fixed? Is its science still arriving? The "now" part, the light time and the miles | February 2027, then every 3 months |
+| Voyagers: which instruments are still on (the bars in "Call Voyager", `rows` in `voyagers.py`; also "three" and "two" in the "now" part) | Every 3 months |
+| Voyagers: the light-time table ends December 20, 2030 (`light.mjs`, then `data.py`) | Fall 2030 |
+| Voyagers: new IMAP maps, and the shape argument (windsock or croissant) | Every 6 months |
 | Kuiper belt: 2026 ED138 (size, dwarf planet or not, a name) and 2002 XV93's air: confirmed or not? | Every 3 months |
 | Kuiper belt: "tonight" in "Where it stands", New Horizons's distance and health, and the counts (9,281; 3,148; 511), which will grow fast with Rubin | March 2027, then every 3 months |
 | Kuiper belt: does NASA take Pluto to the astronomers' meeting in Rome? | August 2027 |
@@ -913,10 +930,15 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **A long photo credit can run into the line under the title** at tablet width. Keep `status` under about 50 characters when the credit is long.
 - **Move unused originals out of `orig/` before `shrink.py`.** It makes web pictures of everything it finds there.
 
+- **NASA's data archive (spdf.gsfc.nasa.gov) stops answering a PC that downloads several files at once.** One at a time, with pauses. It hadn't come back by the end of the day.
+- **The raw recordings are public.** Voyager's plasma-wave sound can be remade from them, so we didn't need NASA's own clip.
+- **A test browser refuses sound without a real tap.** "The sound didn't load" there isn't a bug: start Chrome with `--autoplay-policy=no-user-gesture-required --mute-audio`.
+- **Look at a reading over its whole range.** The magnetic direction had flipped over for seven weeks before the crossing, and the first chart cut that off.
+
 ## Words to start the next chat with
 
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. The third stop of Our Place, the Kuiper Belt and Pluto, is on beta: (OK, or what to change). Then make the fourth stop here in the chat, interstellar space and the Voyagers, and show me on beta before the fifth, the Oort Cloud. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. The fourth stop of Our Place, interstellar space and the Voyagers, is on beta: (OK, or what to change). Then make the fifth stop here in the chat, the Oort Cloud, and show me on beta before the sixth, the nearest stars. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```

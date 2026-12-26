@@ -1448,3 +1448,10 @@ Arrokoth minute by minute, and a map that fills up year by year since 1930, with
 to turn. Our own counts from JPL's list: 9,281 worlds known beyond Neptune, a third of them from pictures taken in 2025 and 2026. Checked:
 Pluto's hop and the flyby distances against JPL, lint, tests, card checker, links, menu widths, every control at three sizes, an imitated slow
 computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then interstellar space and the Voyagers.
+
+**December 26, 2026, sixteenth session.** Mike: the Kuiper Belt and Pluto card is "OK". The fourth stop of Our Place, interstellar space and the
+Voyagers, is on beta (`sketches` `99bec96`, not pushed). Own tabs: decide when each ship is out from NASA's real daily readings, then hear the gas
+between the stars, which we made from the ship's raw recordings; a map of the five ships leaving, 1977 to 2030; and "Call Voyager", which shows
+when a hello sent now would land and when an answer could come. Checked: the tone's dates and pitch against NASA's, the light-day date against
+JPL, quotes, lint, tests, card checker, links, menu widths, every control at three sizes, an imitated slow computer, beta. Not checked: a real
+phone, real ears on the sounds, a real old computer, other browsers. Next: Mike's look, then the Oort Cloud.
