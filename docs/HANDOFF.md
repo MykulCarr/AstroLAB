@@ -122,6 +122,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**: **"it looks good"** (in the chat, December 25). The third and last, **293 moons**: **"this is an exceptionally good card"** (in the chat, December 25). Saturn is done, and it's a good one to copy from.
 - **Mercury**: the card and "Outwalk the sunset" have Mike's "looks good", "The planet that wasn't there" has "its good" (December 25, in the chat). The third, "The long way to Mercury": **"OK"** (December 25, in the chat). Mercury is done: `https://beta.astrolaboratory.net/concepts/card?id=mercury`. Offered five own tabs; Mike: **"i like your idea - do the mix"**, taken as: **Outwalk the sunset** (OK), then **The planet that wasn't there** (Vulcan and Einstein, OK), then **The long way to Mercury** (BepiColombo and MESSENGER, OK), each shown before the next. The black dot on the Sun is a short part of "When to look"; the ice is in the science tab.
 - **Uranus** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=uranus`. Mike chose its own tabs: **"yes 1, 2 and then 3 as you are thinking"**: The planet everyone missed, then 42 years of day, then One afternoon in 1986, each shown before the next. The card with the first tab: Mike said **"ready to go next"** (December 26, in the chat). The second, **42 years of day**: **"OK"** (December 26, in the chat). The third and last, **One afternoon in 1986**: **"looks good"** (December 26, in the chat). Uranus is done.
+- **Neptune** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=neptune`. The card has its nine usual tabs and no tab of its own yet. **Not seen by Mike yet, and he hasn't picked its own tabs.** The four he was offered are under "Next".
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -467,16 +468,30 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 - Left out: that a bad bit in the memory streaked the pictures days before. The famous version of that story wasn't in any page we could open. NASA only says a streak problem was fixed three days before.
 - `uranus/run.sh press "p t"` presses every control. Run the helpers from the workspace folder, not the work folder, or pages load empty.
 
+### The Neptune card
+
+- Written by `neptune.py` in the work folder; pages read are `neptune/*.txt`, the 2026 studies' summaries `neptune/arx.xml`, good dates from `neptune/opp.mjs`. Rerun: `python -I -X utf8 neptune.py x`, then `record.mjs`. `uranus.py` now links to Neptune too.
+- **Changed for every planet card:** light time shows hours once it passes 60 minutes, big distances have commas, and a planet fainter than magnitude 6.5 says you need binoculars. The rings drawing widens to fit the outermost ring, and its dot marks whichever pole leans toward us (Neptune's is the south one).
+- **`assets/planet-orbits.js` is shared with the live site.** Neptune's brightness went from -6.87 to -7.00, so we now say 7.8 as JPL does, not 7.9. Only on `sketches`; it reaches the live pages with the rework.
+- The picture at the top is the pale one on purpose: a 2024 study says the famous deep blue was turned up. It's saved at quality 95, because 80 made faint stripes. A rerun of `shrink.py` skips it as long as it's in `sizes.json`.
+- Sources disagree: how long the search took (under an hour, or under 30 minutes; the card says less than an hour), and whether Munich shows the telescope before 2028 (the card says ask first).
+- No ESA pictures, so no Webb or aurora picture. Of the China proposal we could read only the first lines (SpaceNews is behind a paywall).
+- `/sources` will need: Ardenau4 (CC0), tm-md (CC BY-SA 2.0), Mbzt (CC BY 3.0), and the old portraits and chart (public domain).
+- Checked: lint, tests, card checker, all links, 14 menu widths, every tab at three sizes, beta. Not checked: a real phone, other browsers.
+
 ## Next
 
-1. **Neptune.** Do the card first, and offer Mike its own tabs with a sentence each, as with Uranus. Ideas: the night it was found (Le Verrier, Adams, Galle, and Galileo's sighting in 1612 and 1613), Voyager's day in August 1989 as above, Triton going around backward. Check each before offering it.
-   Uranus's card already tells how it led to Neptune, so link the two.
+1. **Neptune's own tabs.** Mike was offered these four, best first. Build what he picks, one at a time, each shown before the next:
+   (1) **The night it was found**: the sky over Berlin on September 23, 1846, next to the chart; find the star that isn't on it. Then Galileo's, Lalande's and Challis's misses. Tested: JPL gives Neptune's place for 1612 to 1846 (use body `8`, not `899`, before 1800); NASA's HEASARC has the Tycho-2 star list.
+   (2) **Triton, the moon that goes backward**: a globe with the 40 percent we've seen, how it was caught, how it comes in. Tested: the USGS color map file opens; JPL has Triton's places.
+   (3) **Voyager's day, August 1989**: like Uranus's 1986 tab, with the same script once its names, minutes and moons live in the card. Tested: NASA's list of Neptune pictures opens, and JPL has the flight.
+   (4) **Spots that come and go**: dark spots and clouds since 1989 beside the Sun's cycle. **Not tested**: we haven't found the cloud numbers.
 2. Then Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26c`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26d`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -484,6 +499,10 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 | What | When |
 | --- | --- |
+| Neptune: the top line and "Find it this winter" (Saturn beside it, gone from about late February) | Late February 2027, then each fall |
+| Neptune: replies to the 2026 studies (clay moons, Nereid, what tipped it, its heat, its insides). We read them only in summary | Mid-2027 |
+| Neptune: China's proposed orbiter, or any approved mission; moon count (16), names for the last two | Twice a year |
+| Neptune: is the telescope on show in Munich again? Griffith's and Lowell's hours | Yearly; 2028 for Munich |
 | Uranus: "It's light in the north now" and "nobody has photographed those halves up close since" on the 1986 tab hold until a craft gets there. New finds in Voyager's old pictures? | Yearly |
 | Uranus: the winter lines at the top and in "Find it this winter" | March 2027, then each fall |
 | Uranus: the return on March 30, 2027 ("will again" becomes past) | March 31, 2027 |
@@ -735,8 +754,10 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **An archive's list is a story.** Time taken, target and time received showed that the best Miranda pictures reached Earth more than 29 hours late.
 - On a phone, put the picture right under the slider and the words after it. The first try had the words between, and Uranus was off the screen.
 - jpl.nasa.gov still refuses scripts; NASA's `ntrs.nasa.gov` has its booklets and guides as PDFs.
+- **Look at portraits inside the Story tab.** They were cropped to chins. Give every portrait a `pos` (about `50% 10%`).
+- **Check which way every arrow turns.** In the Triton drawing the moon and the planet turned the same way, which was the one thing it had to show.
 
 ## Words to start the next chat with
 
 > Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first.
-> Uranus is done. Now we do Neptune together, here in the chat, on beta: the card first, and offer me its own tabs. Rewrite HANDOFF.md before you stop.
+> Neptune's card is on beta: (OK, or what to change). For its own tabs I want: (numbers from the list, or your pick). Build the first one with me here in the chat, on beta. Rewrite HANDOFF.md before you stop.

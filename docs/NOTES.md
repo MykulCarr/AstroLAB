@@ -1373,3 +1373,8 @@ Next: his word, then "One afternoon in 1986".
 dark. Our own finds: the closest Miranda pictures reached Earth over 29 hours late, and only 21 of 80 pictures came straight home.
 Checked: lint, tests, card checker, every link, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers.
 Mike: "looks good". Uranus is done. Next: Neptune.
+
+**December 26, 2026, fourth session.** The Neptune card is on beta (`sketches` `2fb1e12`, not pushed), with 24 pictures and links both
+ways with Uranus. On every planet card, light time now shows hours and big distances have commas. Neptune's brightness formula was
+0.13 too faint against JPL and is fixed on the branch. Checked: lint, tests, card checker, links, menu widths, every tab at three
+sizes, beta. Not checked: a real phone, other browsers. Next: Mike's look, and which of the four offered tabs he wants.
