@@ -116,7 +116,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Apennine Mountains, Aristarchus and Plato** are on beta: `?id=moon-apennines`, `?id=moon-aristarchus`, `?id=moon-plato`. Mike: **"the other stuff all looks good"** (in the chat, December 25).
 - **The site menu is on every new page on beta** (evening of December 25). Mike picked the hover one: "i like 3", then of the finished one **"i like the menu seems to work fine"**. See "The site menu" below.
 - **Clavius, Mare Crisium and Theophilus (with Cyrillus and Catharina)** are on beta. Mike: **"looks good"** (in the chat, December 25). `https://beta.astrolaboratory.net/concepts/card?id=moon-clavius`, `https://beta.astrolaboratory.net/concepts/card?id=moon-crisium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-theophilus`.
-- **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta since the night of December 25, waiting for Mike: `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
+- **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta. Mike: **"these 4 look great"** (in the chat, December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -387,7 +387,10 @@ The writers are `clavius.py`, `crisium.py` and `theophilus.py`; page texts are i
 
 Two new drawings: `drown` and `swirl`. The writers are `serenity.py`, `rainbows.py`, `kepler.py` and `ocean.py`; page texts are in `trio3/`.
 
-## Next: Venus, once Mike agrees
+## Next: Venus, started with Mike
+
+Groundwork is done (dates, maps, missions, open data): `C:\TEMP\AstroLAB-card-work\venus-notes.md`. No card yet. Mike is choosing which own tab it gets: the ride down through the air, the 85,000 volcanoes, or both.
+
 
 The Moon and its 14 features are written. The queue after it: Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. **Mars is the model for a planet** (see "The Mars card").
 For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit. Show Mike before going on.
