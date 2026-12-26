@@ -117,7 +117,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The site menu is on every new page on beta** (evening of December 25). Mike picked the hover one: "i like 3", then of the finished one **"i like the menu seems to work fine"**. See "The site menu" below.
 - **Clavius, Mare Crisium and Theophilus (with Cyrillus and Catharina)** are on beta. Mike: **"looks good"** (in the chat, December 25). `https://beta.astrolaboratory.net/concepts/card?id=moon-clavius`, `https://beta.astrolaboratory.net/concepts/card?id=moon-crisium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-theophilus`.
 - **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta. Mike: **"these 4 look great"** (in the chat, December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
-- **Venus** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Mike: **"looks good"** (in the chat, December 25). The volcano tab went up after that, so **he hasn't seen that tab yet**.
+- **Venus** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Mike: **"looks good"** (in the chat, December 25). The volcano tab: **"OK"** (in the chat, December 25).
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -406,8 +406,8 @@ Mike chose both own tabs ("c for sure"): **the ride down** first, then **the 85,
 
 ## Next
 
-1. Fix whatever Mike says about the volcano tab.
-2. **Jupiter**, with Mike: offer him the choice of its own tab first, as with Venus. Then Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
+1. **Jupiter has been started:** four choices for its own tab were offered to Mike on December 25. What each one rests on is in `jupiter-notes.md` in the card-work folder. Wait for his pick.
+2. Write the Jupiter card with the tab he picks. Then Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
