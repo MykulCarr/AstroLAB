@@ -1462,3 +1462,10 @@ Oort knew; a comet you let go and watch fall for up to five million years; and t
 measurements from December 2026 don't confirm. Also: the Voyager tabs' slow-computer check was done wrong last time; done again, they pass.
 Checked: counts against the catalog, some paths against JPL, quotes, lint, tests, card checker, links, every control at three sizes, an imitated
 slow computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the nearest stars.
+
+**December 26, 2026, eighteenth session.** Mike: the Oort Cloud card is "OK". The sixth stop of Our Place, the nearest stars, is on beta
+(`sketches` `d68ef20`, not pushed). Own tabs: a map to turn with all 94 known star systems within 20 light-years; who is the closest star at
+any time in 180,000 years; and two real photo pairs, from Earth and New Horizons, where you find the star that hops. Our own sums: not one of
+the 94 has the Sun as its closest neighbor, and a dim star called LHS 288 seems to have been the closest about 27,500 years ago (we found no one
+else saying it). Checked: seven star passes against published ones, quotes, lint, tests, card checker, links, controls at three sizes, an
+imitated slow computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the Milky Way.
