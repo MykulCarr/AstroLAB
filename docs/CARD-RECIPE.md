@@ -17,7 +17,7 @@ why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep 
 | --- | --- |
 | The beta workspace: branch `sketches` of this repo | `C:\TEMP\AstroLAB-beta-desk` |
 | The cards | `concepts/impact-cards.json`, `sun-cards.json` and `planet-cards.json` there, one card per line. The models are `mars` for a planet, `moon` for the Moon and `moon-tycho` for a Moon feature; their extra fields are in HANDOFF.md |
-| Pictures the cards use | `concepts/img/cards/` there |
+| Pictures the cards use | `concepts/img/cards/` there; missions: `pics.astrolaboratory.net`, copies in `web/missions` in the work folder |
 | Card tools | `tools/cards/` there |
 | Original pictures, credits, research notes | `C:\TEMP\AstroLAB-card-work` (kept outside so it is never uploaded) |
 
@@ -35,7 +35,7 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
    `node tools/cards/read.mjs -g "words to find" <url>` prints a page's text. Cover the science by named branch, the
    story, how it happened, lore and odd facts, what nobody knows, and going there (museum, town, festival, trail).
 3. **Pictures.** `node tools/cards/pics.mjs find "..."`, then `get C:/TEMP/AstroLAB-card-work name="File.jpg"`, then
-   `python -I tools/cards/shrink.py C:/TEMP/AstroLAB-card-work`. **Open every picture and look at it.** Skip photos whose
+   `python -I tools/cards/shrink.py C:/TEMP/AstroLAB-card-work` (add `missions` for a mission: those go to our picture storage, and the card says `missions/<name>`). **Open every picture and look at it.** Skip photos whose
    subject is someone's statue or mural. Copy maker, license and page from `credits.json`.
    If Commons says wait, wait that long, or finish without the picture.
 4. **Write the card** with a small Python script using `tools/cards/save.py` (`load()`, `save()`).

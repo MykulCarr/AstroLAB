@@ -1545,3 +1545,8 @@ a real phone, a real old computer, other browsers. Next: Mike's look, then the s
 one page, 608 words, with the craft's own pictures of the Sun, the plan dreamt up in a tea shop, and its findings up to November 2026. Found on the way: the
 live site says it "arrived less than a month after" India's Moon landing (it launched ten days after and arrived in January 2024); waiting for Mike's OK. Checked: lint, card
 checker, tests, 29 links, 14 widths, beta at three sizes. Not checked: a real phone, other browsers. Next: Mike's look, then where the pictures live.
+
+**December 26, 2026, thirty-first session.** Mike: Aditya-L1 is "OK"; mission pictures get their "own picture storage", now working at
+`pics.astrolaboratory.net` (bucket `astrolab-pics`, free up to 10 GB). PUNCH, New Shepard, Electron and Gaganyaan G1 are on beta (`sketches` `09e16fe`, not
+pushed). G1 hasn't flown: ISRO now says January to March 2027. Checked: lint, card checker with links, tests, quotes, three sizes, every picture on beta. Not
+checked: a real phone, other browsers. Next: Mike's look, then giant planets and beyond.

@@ -139,6 +139,7 @@ Related cards and "Take the ride" sit below, whichever tab is open.
 - For the full set, use a separate public bucket with its own address, not the `/pics/` route the
   samples use. That route costs one Function call per picture, out of 100,000 free a day, and a page
   of 60 cards would eat through that. It's fine for the odd video.
+- **Done December 26, 2026:** bucket `astrolab-pics` at `pics.astrolaboratory.net`. Mission pictures live there; older cards' can follow.
 - Keep the originals somewhere besides that bucket, or a script that can fetch them again.
 - A picture on a NASA page isn't always NASA's: its Chelyabinsk photos belong to the photographer. Read
   the credit every time.

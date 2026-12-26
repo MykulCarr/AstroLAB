@@ -56,12 +56,12 @@ A telescope or a station gets How it works instead of The flight. Each big card 
 **Order**
 
 1. The sample: **Voyager 1**. OK (December 26, 2026, in the chat).
-2. A short sample: Aditya-L1. On beta December 26, 2026, waiting for Mike's look.
-3. The other unfinished ones nobody has checked: PUNCH, New Shepard, Electron. With them Gaganyaan G1, which was due to fly in December 2026.
+2. A short sample: Aditya-L1. OK (December 26, 2026, in the chat).
+3. PUNCH, New Shepard, Electron and Gaganyaan G1 (not flown yet, now due January to March 2027). On beta December 26, 2026, waiting for Mike's look.
 4. Then group by group, big ones first, short ones 6 to 10 at a time: giant planets and beyond, Mars, comets and asteroids, the Sun with Mercury and Venus, robots on the Moon, people to the Moon, stations and shuttles, first steps in orbit, space telescopes, rockets.
 
 **Famous ones we don't have** (from memory, look them up first): Sputnik 2 (Laika), the shuttle flight that fixed Hubble, Vega 1 and 2 (balloons at Venus, then Halley's Comet), Mars Global Surveyor, Clementine. These five go at the end. Mike's OK covered the list; the five weren't named in it, so mention them once before making them.
 
 **Overlaps:** the telescopes also have entries in Currents. The mission card tells the craft's story; Currents says what it's finding now. The rockets come up again in Launches.
 
-**Pictures:** none of the 162 has one. CONTENT-PLAN.md says the full set goes in its own public storage bucket. Settle that with Mike before the short cards start.
+**Pictures:** settled December 26, 2026: their own storage at `pics.astrolaboratory.net` (HANDOFF.md, "Where mission pictures live").

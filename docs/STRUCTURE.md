@@ -13,6 +13,8 @@ gallery of my own captures, and reference tools for planning what to look at.
   also prunes old deployment copies afterwards (`npm run prune` = dry run).
 - **Beta:** `npm run deploy:beta` → `beta` branch → `beta.astrolaboratory.net`
   (Cloudflare Access). Preview env binds `MEDIA` to the `astrolab-beta` bucket.
+- **Card pictures (beta only so far):** public R2 bucket `astrolab-pics` at `pics.astrolaboratory.net`, filled by
+  `tools/cards/upload.mjs` on the `sketches` branch. Not bound to any Function.
 - **Storage:** R2 bucket `astrolab`, bound as `MEDIA`, holds Observatory media,
   the `captures.json` manifest, the launch cache (`cache/launches-*.json`), probe positions (`cache/probes.json`) and
   the sky-events calendar (`cache/ical-<year>.ics`).
