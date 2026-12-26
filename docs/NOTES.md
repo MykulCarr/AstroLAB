@@ -1364,3 +1364,6 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 **December 26, 2026: Uranus.** The card and its first own tab, "The planet everyone missed", are on beta (`sketches` `588a684`, not
 pushed). Our own find: Uranus was back within 26 arcseconds of Flamsteed's 1690 "star" on December 19, 2026. Next: Mike's word, then
 "42 years of day", then "One afternoon in 1986".
+
+**December 26, 2026, later.** Mike on the first tab: "ready to go next". "42 years of day" is on beta (`sketches` `6ad9e7b`, not pushed).
+Next: his word, then "One afternoon in 1986".
