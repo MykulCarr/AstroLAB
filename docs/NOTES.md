@@ -1405,3 +1405,9 @@ distance and Sun position, beta. Not checked: a real phone, other browsers. Next
 moment. New rule from Mike: always give the words for the next chat, in a copy box. Checked: JPL (40 looks), NASA's captions, lint, tests,
 card checker, 116 links, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers. Next: Mike's look,
 then all 4.5 billion years on one slider.
+
+**December 26, 2026, tenth session.** Mike: Earth's first tab is "very good". The second, "4.5 billion years", is on beta (`sketches`, not
+pushed): one drawn shore through 22 stages, with the Moon's size and the length of the day from the AstroGeo22 table, the Sun's strength,
+the air, who's alive, how sure each part is, six things you can still see, and all of it as one calendar year. The press script caught a stage with no
+drawing and a slider that skipped the last two stages; both fixed. Checked: lint, tests, card checker, 159 links, menu widths, every control
+at three sizes, beta. Not checked: a real phone, other browsers. Next: Mike's look, then where the continents were.
