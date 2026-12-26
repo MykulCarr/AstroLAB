@@ -1251,3 +1251,12 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not checked: a real phone, other browsers than Chrome. Four studies were read by summary only and are on Mike's lookup list (81 now).
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Venus, if Mike agrees.
+
+### Venus (December 25, 2026, evening)
+- Mike said the last four Moon cards look great, and chose both own tabs for Venus: the ride down through the air first, then the 85,000 volcanoes.
+- The Venus card is on beta with the ride down. The volcano tab waits for a file Mike has to download (YOUR-TURN.md).
+- Checked: lint, tests, card checker, 94 links (one journal link refuses scripts), every tab at three sizes, tab bar at four, the ride-down controls pressed at phone size, then beta. Venus's position agrees with NASA's on four dates.
+- Caught by looking: ride-down text squeezed into a thin column on phones; two tabs that disagreed on "half lit"; a museum photo without its photographer's name.
+- Not checked: a real phone, other browsers than Chrome.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at Venus, then the volcano tab or Jupiter.
