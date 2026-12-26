@@ -85,7 +85,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 4. Tell Mike in the last message how many were added, and for which cards.
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
-beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 77 links waiting, 38 added December 25: 5 for Clavius, Crisium and Theophilus (four studies we know only secondhand or by summary, and travel advice for Egypt), 3 for the earlier Moon cards (visiting Cinder Lake, Frombork and the carrier Hornet), 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), 1 for Tycho (the 7-million-crater study), 1 for the Moon (why Moon dust smells), and 14 from a sweep of every
+beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 81 links waiting, 42 added December 25: 4 for Serenity, Kepler and the Ocean of Storms (studies read only by summary), 5 for Clavius, Crisium and Theophilus (four studies we know only secondhand or by summary, and travel advice for Egypt), 3 for the earlier Moon cards (visiting Cinder Lake, Frombork and the carrier Hornet), 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), 1 for Tycho (the 7-million-crater study), 1 for the Moon (why Moon dust smells), and 14 from a sweep of every
 earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet (checked again the evening of December 25).
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
@@ -115,7 +115,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The menu that ran off the page is fixed on every card** (Mike's note of December 25). See "The menu" below. All three of his notes are answered on the checklist.
 - **The Apennine Mountains, Aristarchus and Plato** are on beta: `?id=moon-apennines`, `?id=moon-aristarchus`, `?id=moon-plato`. Mike: **"the other stuff all looks good"** (in the chat, December 25).
 - **The site menu is on every new page on beta** (evening of December 25). Mike picked the hover one: "i like 3", then of the finished one **"i like the menu seems to work fine"**. See "The site menu" below.
-- **Clavius, Mare Crisium and Theophilus (with Cyrillus and Catharina)** are on beta since the evening of December 25, waiting for Mike: `https://beta.astrolaboratory.net/concepts/card?id=moon-clavius`, `https://beta.astrolaboratory.net/concepts/card?id=moon-crisium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-theophilus`.
+- **Clavius, Mare Crisium and Theophilus (with Cyrillus and Catharina)** are on beta. Mike: **"looks good"** (in the chat, December 25). `https://beta.astrolaboratory.net/concepts/card?id=moon-clavius`, `https://beta.astrolaboratory.net/concepts/card?id=moon-crisium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-theophilus`.
+- **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta since the night of December 25, waiting for Mike: `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -374,28 +375,38 @@ Written by `C:\TEMP\AstroLAB-card-work\tycho.py` (`python -I -X utf8 tycho.py x`
 Four new drawings in `card-moon-draw.js`: `string`, `buckle`, `turnover`, `relay`. Two pictures never came through Wikimedia's limit: the papyrus of Theophilus and a close-up of Catharina. The cards are whole without them.
 The writers are `clavius.py`, `crisium.py` and `theophilus.py`; page texts are in `trio2/`.
 
-## Next: 4 more Moon features
+### Serenity, Rainbows, Kepler and the Ocean of Storms: what was chosen
 
-Smaller cards, tier 2, shown to Mike before going on: Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms.
+| Choice | Why |
+| --- | --- |
+| Serenity is *the place with the most trouble*: a crater that "vanished", a rover killed by dust, a crash with a library aboard | The name does the joke by itself |
+| Bay of Rainbows is *the Golden Handle*, an event to plan for | It's the best sight on the Moon in a small telescope |
+| Kepler is *the person*: The Dream and the mother's witch trial | The crater is small and nobody has dated it. The card says so |
+| The Ocean's good nights are for Reiner Gamma (`spot.of` names the bigger place) | The ocean is too wide for one sunrise |
+| Luna 9 stays "lost" | Two teams, two spots, and no newer result found |
 
-**Size:** 5 to 7 story steps, 3 to 5 how-steps, 3 to 5 fields of science, 2 or 3 unknowns, 5 to 8 pictures, 2 or 3 oddities. About as long as Tycho or shorter.
-"Go and see" is the heart of it: the nights, what to look for in binoculars and in a small telescope. Its places are the reader's own yard and public observatories, plus one or two that belong to this feature alone.
+Two new drawings: `drown` and `swirl`. The writers are `serenity.py`, `rainbows.py`, `kepler.py` and `ocean.py`; page texts are in `trio3/`.
 
-**Where to read:** the Wikipedia pages in `moon/*.txt` are a start, but read the page again for its own card. The orbiter camera's site (`lroc.im-ldi.com`) opens for scripts and is the best source for pictures and stories. NASA's library, and arXiv for this year's studies. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses. `data/moon-facts.json` has the one-liners from today's page.
+## Next: Venus, once Mike agrees
 
-**Steps:** CARD-RECIPE.md, start to end. Take each name out of the Moon row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta.
+The Moon and its 14 features are written. The queue after it: Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. **Mars is the model for a planet** (see "The Mars card").
+For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit. Show Mike before going on.
 
-**After the 14:** Venus, Jupiter, Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the page. For Mercury and Venus read `card-planet.js` first: its "When to look" is written for a planet outside our orbit.
+**Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zl`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
-Run `mars.py`, `moon.py`, `tycho.py`, then the three new ones last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zm`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+Run `mars.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
 ## Recheck
 
 | What | When |
 | --- | --- |
+| Ocean of Storms: did Intuitive Machines' IM-3 launch to Reiner Gamma (March or April 2027), and land upright? | April 2027 |
+| Ocean of Storms: has Chandrayaan-2 or anyone settled where Luna 9 is? Searched December 25: no result found | Spring 2027 |
+| Sea of Serenity: any answer to the 2025 study that makes the basin 4.25 billion years old? | Spring 2027 |
+| Kepler: the museum's hours in Weil der Stadt; an age for the crater | Yearly |
 | Theophilus: has anyone answered the December 2026 studies that say SLIM's rock is mantle? | Spring 2027 |
 | Crisium: any published answer on Blue Ghost's glow at sunset, or a reply to the November 2026 heat reading? | Spring 2027 |
 | Crisium: Jodrell Bank's hours on the card are for winter 2026-27. Clavius: can you see SOFIA up close at Pima? | March 2027, then yearly |

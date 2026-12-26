@@ -1243,3 +1243,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not checked: a real phone, other browsers than Chrome. Four studies are known only secondhand or by summary; the cards say so for most, and all four are on Mike's lookup list (77 now).
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms.
+
+### The last four Moon features (December 25, 2026, late)
+- Mike said the Clavius, Crisium and Theophilus cards look good. The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms are now on beta, waiting for a look. All 14 Moon features are written.
+- Checked: lint, tests, card checker, links, every tab at three sizes, the tab bars at 14 sizes, the menu, each globe on its own, then again on beta. The good nights agree with NASA's numbers for two months and four cities.
+- Caught by looking: a photo captioned as a view from above that was really taken on the ground, a portrait cropped to no head, green beads drawn for orange ones.
+- Not checked: a real phone, other browsers than Chrome. Four studies were read by summary only and are on Mike's lookup list (81 now).
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Venus, if Mike agrees.
