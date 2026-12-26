@@ -1329,3 +1329,14 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at the moons, then Mercury, starting with which own tab it gets.
+
+### Mercury, with "Outwalk the sunset" (December 25, 2026, late night)
+
+- Mike picked the mix of own tabs: "i like your idea - do the mix". The card and the first tab are on beta, waiting for a look.
+- The tab: one Mercury day from four spots, then a walk that tries to stay ahead of the dark. Our own sum, within 0.11 degrees of JPL for all of 2026.
+- What it shows: the well-known "double sunrise" is only ever the Sun's edge, in strips about 29 miles wide at the equator. At 3 mph you need about 18 hours a day at the equator to keep up, 5 near the pole.
+- Fixed on every planet card: light time could read "11 minutes 60 seconds".
+- Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
+- Mike's PC gave a heat warning during the work; jobs run lighter since.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look, then "The planet that wasn't there".

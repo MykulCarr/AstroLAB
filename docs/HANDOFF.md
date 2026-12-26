@@ -120,6 +120,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Venus** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Mike: **"looks good"** (in the chat, December 25). The volcano tab: **"OK"** (in the chat, December 25).
 - **Jupiter** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=jupiter`. The card with Galileo's notebook: **"looks good"** (in the chat, December 25). Its second own tab, the shrinking spot: **"pretty cool - ok"** (in the chat, December 25). Its third, the ride down: **"ok"** (in the chat, December 25). Its fourth and last, what hits it: **"OK"** (in the chat, December 25). Jupiter is done.
 - **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**: **"it looks good"** (in the chat, December 25). The third and last, **293 moons**: **"this is an exceptionally good card"** (in the chat, December 25). Saturn is done, and it's a good one to copy from.
+- **Mercury** is on beta, waiting for a look: `https://beta.astrolaboratory.net/concepts/card?id=mercury`. Offered five own tabs; Mike: **"i like your idea - do the mix"**, taken as: **Outwalk the sunset** (done), then **The planet that wasn't there** (Vulcan and Einstein), then **The long way to Mercury** (BepiColombo and MESSENGER), each shown before the next. The black dot on the Sun is a short part of "When to look"; the ice is in the science tab.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -439,15 +440,23 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 - `saturn/run.sh press-swarm` presses its controls at three sizes.
 - `saturn/press-rings.mjs <outdir> <p|t|d>` presses every control; `press-tabs.mjs` photographs every other tab whole. Run the sizes at once (`saturn/run.sh`).
 
+### The Mercury card
+
+- Written by `mercury.py` in the work folder; pages read are `mercury/*.txt`, positions checked with `mercury/horizons.mjs`, dates from `mercury/look.mjs`.
+- `look.disk` now works for an inner planet too (pixels per arcsecond), because Mercury is so small.
+- `outwalk` is `card-outwalk.js`; the fields are in its header. The ground temperatures come from `mercury/day/heat-disk.py`, which treats the Sun as a disk. Say they're rough: the soil is the Moon's.
+- Step drawings share one list with the impact cards: check a new name isn't taken (`crash` was).
+- **Go easy on Mike's PC:** it gave a heat warning on December 25 while many jobs ran at once. Two browsers at a time at most, heavy sums alone.
+
 ## Next
 
-1. **Mercury: Mike picks its own tab.** The choices were offered in the chat on December 25; first pages read are in `mercury/` in the work folder. **The big news: BepiColombo went into orbit around Mercury on November 21, 2026.**
+1. **Mercury: Mike's look at the card and "Outwalk the sunset", then its second own tab, "The planet that wasn't there"** (pages saved in `mercury/`: vulcan, lever, tests, schmidt). Then the third, "The long way to Mercury": JPL Horizons has the tracks, -121 for BepiColombo (to March 2027) and -236 for MESSENGER; ask for one at a time.
 2. Then Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zw`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zx`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -455,6 +464,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 | What | When |
 | --- | --- |
+| Mercury: "Where it stands", BepiColombo's stuck sunshield (ESA promised word by mid-January), its science orbit (March 2027) and the start of its work (April 2027); the status line at the top names February 3 | Mid-January, February 4, then April 2027 |
 | Saturn: "Where it stands" (Dragonfly, launch July 2028 at the earliest) and the winter lines at the top and in "Find it this winter", which are only true until March 2027 | March 2027, then twice a year |
 | Saturn: moon count (293 in June 2026; also the tab "293 moons"), and any answer to the Titan ocean, ring age and decagon studies | Summer 2027 |
 | Saturn: hours at Griffith, Lowell and Lick (main building closed for repairs in December 2026) | Yearly |
