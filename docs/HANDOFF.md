@@ -123,7 +123,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Mercury**: the card and "Outwalk the sunset" have Mike's "looks good", "The planet that wasn't there" has "its good" (December 25, in the chat). The third, "The long way to Mercury": **"OK"** (December 25, in the chat). Mercury is done: `https://beta.astrolaboratory.net/concepts/card?id=mercury`. Offered five own tabs; Mike: **"i like your idea - do the mix"**, taken as: **Outwalk the sunset** (OK), then **The planet that wasn't there** (Vulcan and Einstein, OK), then **The long way to Mercury** (BepiColombo and MESSENGER, OK), each shown before the next. The black dot on the Sun is a short part of "When to look"; the ice is in the science tab.
 - **Uranus** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=uranus`. Mike chose its own tabs: **"yes 1, 2 and then 3 as you are thinking"**: The planet everyone missed, then 42 years of day, then One afternoon in 1986, each shown before the next. The card with the first tab: Mike said **"ready to go next"** (December 26, in the chat). The second, **42 years of day**: **"OK"** (December 26, in the chat). The third and last, **One afternoon in 1986**: **"looks good"** (December 26, in the chat). Uranus is done.
 - **Neptune** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=neptune`. Shown the card and four ideas for its own tabs, with "1, then 2, then 3, skip 4" suggested, Mike said **"yes continue"** (December 26, in the chat). So the card is OK, and the order is: The night it was found, then Triton, then Voyager's day in August 1989, each shown before the next. The first, **The night it was found**, is **OK** ("looking good", December 26, in the chat). The second, **The moon that goes backward** (Triton), is **OK** ("looks good", December 26, in the chat). The third and last, **One night in 1989**, is **OK** ("good stuff on the last card", December 26, in the chat). Neptune is done.
-- **Earth**, the short one, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth`. **Not seen by Mike yet.** Offered with ideas for tabs of its own, and "one or none" suggested, because Earth is meant to be short.
+- **Earth**, the short one, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth`. The card is **OK** ("looks good", December 26, in the chat). Offered four tabs of its own, Mike: **"1 thru 4"**, so it gets all four, in order, each shown before the next. None is on beta yet; the first is being made.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -504,8 +504,9 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 
 ## Next
 
-1. **Earth**: get Mike's word on the card, and whether it gets a tab of its own. Offered: (1) Earth seen from out there, live from Mars, Saturn and Voyager; (2) all 4.5 billion years on one slider;
-   (3) where the continents were; (4) earthquakes right now, which adds the USGS as a place the browser contacts, so `privacy.html` changes with it. Suggested: 1 or none.
+1. **Earth's four tabs, in this order, each shown to Mike on beta before the next:** (1) Earth seen from out there, live from the Moon, Mars, Jupiter, Saturn and Voyager 1 (started December 26; pages and
+   picture records are in `earth/out/` in the work folder); (2) all 4.5 billion years on one slider; (3) where the continents were; (4) earthquakes right now, which adds the USGS as a place the
+   browser contacts, so `privacy.html` and the table in CLAUDE.md change with it.
 2. Then the ten stops of Our Place, then the section's own page. Show Mike before going on. `progress.json` needs an `"only"` for Our Place when its first card arrives.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
@@ -787,5 +788,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 ## Words to start the next chat with
 
+**Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough.
+
 > Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first.
-> Neptune is done. Earth's card is on beta: (OK, or what to change), and its own tab: (1, 2, 3, 4 or none). Then we do the first stop of Our Place, here in the chat, on beta. Rewrite HANDOFF.md before you stop.
+> Earth's card is OK, and it gets all four tabs, in this order: Earth seen from out there, 4.5 billion years on one slider, where the continents were, earthquakes right now. Show me each one on beta before the next. Carry on with the first one that isn't on beta yet. After the four, the first stop of Our Place. Give me the words for the next chat every time, and rewrite HANDOFF.md before you stop.
