@@ -1292,3 +1292,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests, card checker, 81 links, every control pressed at three sizes, then beta. Not checked: a real phone, other browsers than Chrome.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at the ride, then the things that hit Jupiter.
+
+### Jupiter: what hits it (December 25, 2026, night)
+- Mike said ok to the ride down. The fourth and last of Jupiter's own tabs is on beta, waiting for a look: the week in July 1994 when a comet fell in, piece by piece, on a turning Jupiter, and 12 entries for the other hits people have caught.
+- What the numbers show: all 20 pieces landed just out of our sight and turned into view 8 to 20 minutes later; two of them hit about 500 miles apart, four days between them.
+- Checked: our Jupiter against JPL for that week (within 0.14 degrees) and against the study for all 20 pieces (within 0.6); lint, tests, card checker, 87 links, every control pressed at three sizes, then beta. Not checked: a real phone, other browsers than Chrome.
+- Left out: how much energy the comet released. Two sources differ wildly.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at this tab, then Saturn, starting with which own tab it gets.

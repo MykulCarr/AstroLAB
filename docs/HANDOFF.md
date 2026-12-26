@@ -118,7 +118,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Clavius, Mare Crisium and Theophilus (with Cyrillus and Catharina)** are on beta. Mike: **"looks good"** (in the chat, December 25). `https://beta.astrolaboratory.net/concepts/card?id=moon-clavius`, `https://beta.astrolaboratory.net/concepts/card?id=moon-crisium`, `https://beta.astrolaboratory.net/concepts/card?id=moon-theophilus`.
 - **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta. Mike: **"these 4 look great"** (in the chat, December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
 - **Venus** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Mike: **"looks good"** (in the chat, December 25). The volcano tab: **"OK"** (in the chat, December 25).
-- **Jupiter** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=jupiter`. The card with Galileo's notebook: **"looks good"** (in the chat, December 25). Its second own tab, the shrinking spot: **"pretty cool - ok"** (in the chat, December 25). Its third, the ride down: not seen yet.
+- **Jupiter** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=jupiter`. The card with Galileo's notebook: **"looks good"** (in the chat, December 25). Its second own tab, the shrinking spot: **"pretty cool - ok"** (in the chat, December 25). Its third, the ride down: **"ok"** (in the chat, December 25). Its fourth and last, what hits it: not seen yet.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -407,7 +407,7 @@ Mike chose both own tabs ("c for sure"): **the ride down** first, then **the 85,
 
 ### The Jupiter card, the model for a far, big planet
 
-Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 19 pictures, 81 links, 13 tabs (one more is coming).
+Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87 links, 14 tabs. All four of its own tabs are built.
 
 - `look.zoom` shrinks the orbit drawing and `look.disk` the planet's disks, for a planet that is far or big. `planet.color` now colors those disks too. `planet.moons` adds "Its four big moons" (Jupiter only).
 - `PlanetNow.jupiterMoons(date)` places the four moons. Checked against JPL Horizons 1,249 times across 2027: never off by a tenth of a Jupiter width, never wrong about front or behind.
@@ -415,20 +415,21 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 19 pictures, 81
 - `shrink` is "The shrinking spot" (`card-shrink.js`, `spot-jupiter.json`, made by `jupiter/data/spot.py`; needs `xlrd`): 103 photo measurements, 1879 to 2023, beside Earth, and a line the reader draws. CC BY 4.0, so **`/sources` needs that credit too.**
   Our findings: hardly any change before 1930, a big drop from 1936 to 1945, faster since 2014, and every straight line gives a circle between 2042 and 2051, not 2040. Our miles for 1879 (27,500) are more than the team's announcement (24,200); the tab says so.
 - `dive` is "The ride down" (`card-dive.js`, shared with Venus): the Galileo probe's own table (`jupiter/data/descent.tab`, read by `jupiter.py`), with speed and minutes. The sky colors are ours. After changing that file, press both planets.
+- `strikes` is "What hits it" (`card-strikes.js`): the 1994 comet week replayed on a turning Jupiter, then the other hits with a date. Times and places are Table 5 of Chodas and Yeomans (`jupiter/data/comet.py` makes `comet.json`); `node jupiter/comet.mjs` checks them against JPL and the study. We print no energy for the comet: the sources disagree wildly.
 - Drawings: `snow`, `gulp`, `tack`, `squeeze`, `stripes`, `family`. Map: `jupiter-color` (Cassini, 2000), clouds only, so storms have moved since.
 - Two good Juno pictures were left out: their makers allow no commercial use.
 - The six 2026 studies were read by summary only. Juno's extension is from Wikipedia; NASA's own page still says 2025.
-- `jupiter/press.mjs` and `press-shrink.mjs`, `press-dive.mjs <outdir> <p|t|d>` press every control on those tabs and take the photos; run the three sizes at once.
+- `jupiter/press.mjs` and `press-shrink.mjs`, `press-dive.mjs`, `press-strikes.mjs <outdir> <p|t|d>` press every control on those tabs and take the photos; run the three sizes at once.
 
 ## Next
 
-1. **Jupiter's last own tab.** Offered four, Mike said "really i think all 4 a-d fit well". Built: A, Galileo's notebook; B, the shrinking spot; C, the ride down. To do, once Mike has seen C: **D, things that hit Jupiter.** Data and facts for each are in `jupiter-notes.md` in the card-work folder.
+1. **Jupiter: Mike's look at the last tab, "What hits it".** Then the card is done. **Next is Saturn:** offer Mike the choices for its own tab first, as with Jupiter.
 2. Then Saturn, Mercury, Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zs`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-25zt`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
