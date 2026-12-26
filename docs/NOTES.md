@@ -1411,3 +1411,10 @@ pushed): one drawn shore through 22 stages, with the Moon's size and the length 
 the air, who's alive, how sure each part is, six things you can still see, and all of it as one calendar year. The press script caught a stage with no
 drawing and a slider that skipped the last two stages; both fixed. Checked: lint, tests, card checker, 159 links, menu widths, every control
 at three sizes, beta. Not checked: a real phone, other browsers. Next: Mike's look, then where the continents were.
+
+**December 26, 2026, eleventh session.** Mike: "4.5 billion years" is "ok". Earth's third tab, "Where the continents were", is on beta (`sketches`,
+not pushed): a globe for every 5 million years back to 540, from Scotese and Wright's open maps, and any town or tapped spot that rides along
+on its plate, with a second team's answer beside it, 15 stages and 6 clues with pictures. Our own count: the two teams differ by 250 to 400
+miles for the last 450 million years, and about 1,600 at 540. Checked: our sums against the GPlates service, the maps against rocks of known
+kind, lint, tests, card checker, all links, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers.
+Next: Mike's look, then earthquakes right now (the browser will contact the USGS, so `privacy.html` and CLAUDE.md change with it).
