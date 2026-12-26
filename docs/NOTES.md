@@ -1469,3 +1469,12 @@ any time in 180,000 years; and two real photo pairs, from Earth and New Horizons
 the 94 has the Sun as its closest neighbor, and a dim star called LHS 288 seems to have been the closest about 27,500 years ago (we found no one
 else saying it). Checked: seven star passes against published ones, quotes, lint, tests, card checker, links, controls at three sizes, an
 imitated slow computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the Milky Way.
+
+**December 26, 2026, nineteenth session.** Mike: the nearest stars card is "OK". The seventh stop of Our Place, the Milky Way, is on beta
+(`sketches` `fc1f79e`, not pushed). Own tabs: count real stars through William Herschel's telescope and get the wrong map of 1785, then see
+why in infrared; tap the middle of the star clusters, as Harlow Shapley did in 1918; and lay NASA's famous painting over what has really been
+measured, then tip the galaxy on its side and see that it's bent. Our own sums: 151 stars toward the center against 67 the other way in ordinary
+light, but 6,919 against 44 in infrared; and only 31 percent of the far half of the galaxy has anything measured in it on our map. Checked: the
+bend against the 2019 study, Herschel's formula against Herschel's own number, quotes, lint, tests, card checker, links, menu widths, every
+control at three sizes, an imitated slow computer, beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then
+Andromeda and the Local Group.
