@@ -1276,3 +1276,10 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Not checked: a real phone, other browsers than Chrome.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look at Jupiter, then the shrinking spot, the ride down, and the things that hit it.
+
+### Jupiter: the shrinking spot (December 25, 2026, night)
+- Mike said the Jupiter card and Galileo's notebook look good. The second of its four own tabs is on beta, waiting for a look: all 103 photo measurements of the Great Red Spot beside Earth, and a line you draw to see when it becomes a circle.
+- What the numbers show: hardly any change from 1879 to 1930, then a big drop; four fifths of the area gone; every line we tried says a circle between 2042 and 2051.
+- Checked: lint, tests, card checker, 76 links, every control pressed at three sizes, then beta. Not checked: a real phone, other browsers than Chrome.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look at the spot, then the ride down with no ground, then the things that hit Jupiter.
