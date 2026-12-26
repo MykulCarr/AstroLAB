@@ -1372,4 +1372,4 @@ Next: his word, then "One afternoon in 1986".
 (`sketches` `bd29656`, not pushed): January 24, 1986, from Voyager 2's seat, with all 81 pictures on NASA's list and maps of what stayed
 dark. Our own finds: the closest Miranda pictures reached Earth over 29 hours late, and only 21 of 80 pictures came straight home.
 Checked: lint, tests, card checker, every link, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers.
-Next: Mike's word, then Neptune.
+Mike: "looks good". Uranus is done. Next: Neptune.

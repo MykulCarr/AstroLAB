@@ -121,7 +121,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Jupiter** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=jupiter`. The card with Galileo's notebook: **"looks good"** (in the chat, December 25). Its second own tab, the shrinking spot: **"pretty cool - ok"** (in the chat, December 25). Its third, the ride down: **"ok"** (in the chat, December 25). Its fourth and last, what hits it: **"OK"** (in the chat, December 25). Jupiter is done.
 - **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**: **"it looks good"** (in the chat, December 25). The third and last, **293 moons**: **"this is an exceptionally good card"** (in the chat, December 25). Saturn is done, and it's a good one to copy from.
 - **Mercury**: the card and "Outwalk the sunset" have Mike's "looks good", "The planet that wasn't there" has "its good" (December 25, in the chat). The third, "The long way to Mercury": **"OK"** (December 25, in the chat). Mercury is done: `https://beta.astrolaboratory.net/concepts/card?id=mercury`. Offered five own tabs; Mike: **"i like your idea - do the mix"**, taken as: **Outwalk the sunset** (OK), then **The planet that wasn't there** (Vulcan and Einstein, OK), then **The long way to Mercury** (BepiColombo and MESSENGER, OK), each shown before the next. The black dot on the Sun is a short part of "When to look"; the ice is in the science tab.
-- **Uranus** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=uranus`. Mike chose its own tabs: **"yes 1, 2 and then 3 as you are thinking"**: The planet everyone missed, then 42 years of day, then One afternoon in 1986, each shown before the next. The card with the first tab: Mike said **"ready to go next"** (December 26, in the chat). The second, **42 years of day**: **"OK"** (December 26, in the chat). The third and last, **One afternoon in 1986**, is on beta: **shown, not seen yet**.
+- **Uranus** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=uranus`. Mike chose its own tabs: **"yes 1, 2 and then 3 as you are thinking"**: The planet everyone missed, then 42 years of day, then One afternoon in 1986, each shown before the next. The card with the first tab: Mike said **"ready to go next"** (December 26, in the chat). The second, **42 years of day**: **"OK"** (December 26, in the chat). The third and last, **One afternoon in 1986**: **"looks good"** (December 26, in the chat). Uranus is done.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -469,10 +469,9 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 
 ## Next
 
-1. **Uranus: Mike's word on "One afternoon in 1986".** When it's OK, Uranus is done: add `uranus` to `okd` on the Planets row of `concepts/progress.json`.
-2. **Neptune.** Do the card first, and offer Mike its own tabs with a sentence each, as with Uranus. Ideas: the night it was found (Le Verrier, Adams, Galle, and Galileo's sighting in 1612 and 1613), Voyager's day in August 1989 as above, Triton going around backward. Check each before offering it.
+1. **Neptune.** Do the card first, and offer Mike its own tabs with a sentence each, as with Uranus. Ideas: the night it was found (Le Verrier, Adams, Galle, and Galileo's sighting in 1612 and 1613), Voyager's day in August 1989 as above, Triton going around backward. Check each before offering it.
    Uranus's card already tells how it led to Neptune, so link the two.
-3. Then Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
+2. Then Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
@@ -740,4 +739,4 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 ## Words to start the next chat with
 
 > Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first.
-> Uranus's "One afternoon in 1986": (OK, or what to change). Then we do Neptune together, here in the chat, on beta: the card first, and offer me its own tabs. Rewrite HANDOFF.md before you stop.
+> Uranus is done. Now we do Neptune together, here in the chat, on beta: the card first, and offer me its own tabs. Rewrite HANDOFF.md before you stop.
