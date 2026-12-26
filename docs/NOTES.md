@@ -1235,3 +1235,11 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, 24 tests, card checker, the menu with a real mouse, taps and keys, and its fit on 14 kinds of page at nine sizes. Not checked: a real phone, other browsers than Chrome.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: how the menu feels to Mike, then Clavius, Mare Crisium and Theophilus.
+
+### Clavius, Mare Crisium and Theophilus (December 25, 2026, night)
+- Mike likes the finished menu, and asked for these three cards. They're on beta, waiting for a look. Ten of the 14 Moon features are done.
+- Checked: lint, tests, card checker, links (some journal pages refuse scripts), quotes against their pages, every tab photographed at three sizes, the globes on a phone size, then again on beta. The good nights agree with NASA's numbers for two months and four cities, to within about an hour for Crisium.
+- Caught by looking: the Crisium line said three spacecraft were lost (it's two), and an Apollo 16 caption named a crater the photo doesn't clearly show.
+- Not checked: a real phone, other browsers than Chrome. Four studies are known only secondhand or by summary; the cards say so for most, and all four are on Mike's lookup list (77 now).
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Sea of Serenity, Bay of Rainbows, Kepler, Ocean of Storms.
