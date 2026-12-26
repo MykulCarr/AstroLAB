@@ -1383,3 +1383,8 @@ sizes, beta. Not checked: a real phone, other browsers. Next: Mike's look, and w
 Triton, Voyager's day. The first is on beta (`sketches`, not pushed): the Berlin sky beside the real 1845 chart, five people who saw Neptune
 and missed it, and how long Le Verrier's prediction stayed good. Reading the 1846 reports fixed two lines on the card: Challis saw it on
 August 4 and 12, and the search took an evening, not under an hour. Next: Mike's look, then Triton.
+
+**December 26, 2026, sixth session.** Mike: "looking good" on the night it was found. Triton's tab, "The moon that goes backward", is on
+beta (`sketches` `193ad63`, not pushed): its lap against the other moons, the third nobody has seen and when sunlight reaches it, and two very
+different dates for its end. Our own find: 81 percent of the unseen part is in sunlight now. Checked: lint, tests, card checker, links,
+every tab and control at three sizes, JPL's places, beta. Not checked: a real phone, other browsers. Next: Mike's look, then Voyager's day.
