@@ -1540,3 +1540,8 @@ written. Next: Mike's OK on the list, then Voyager 1 as the sample.
 Jupiter's ring and Earth in the real frames. By JPL's path it was fast enough to leave the Sun after Jupiter, not after Saturn as NASA's history pages
 say; the card gives both. Checked: lint, card checker, tests, links, menu widths, every tap, an imitated slow computer, beta at three sizes. Not checked:
 a real phone, a real old computer, other browsers. Next: Mike's look, then the short sample, Aditya-L1.
+
+**December 26, 2026, thirtieth session.** Mike: Voyager 1 is "OK". Aditya-L1, the short sample for Missions, is on beta (`sketches` `c3bfbbd`, not pushed):
+one page, 608 words, with the craft's own pictures of the Sun, the plan dreamt up in a tea shop, and its findings up to November 2026. Found on the way: the
+live site says it "arrived less than a month after" India's Moon landing (it launched ten days after and arrived in January 2024); waiting for Mike's OK. Checked: lint, card
+checker, tests, 29 links, 14 widths, beta at three sizes. Not checked: a real phone, other browsers. Next: Mike's look, then where the pictures live.

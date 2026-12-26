@@ -55,8 +55,8 @@ A telescope or a station gets How it works instead of The flight. Each big card 
 
 **Order**
 
-1. The sample: **Voyager 1**. On beta December 26, 2026, waiting for Mike's look.
-2. A short sample: Aditya-L1.
+1. The sample: **Voyager 1**. OK (December 26, 2026, in the chat).
+2. A short sample: Aditya-L1. On beta December 26, 2026, waiting for Mike's look.
 3. The other unfinished ones nobody has checked: PUNCH, New Shepard, Electron. With them Gaganyaan G1, which was due to fly in December 2026.
 4. Then group by group, big ones first, short ones 6 to 10 at a time: giant planets and beyond, Mars, comets and asteroids, the Sun with Mercury and Venus, robots on the Moon, people to the Moon, stations and shuttles, first steps in orbit, space telescopes, rockets.
 
