@@ -122,7 +122,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**: **"it looks good"** (in the chat, December 25). The third and last, **293 moons**: **"this is an exceptionally good card"** (in the chat, December 25). Saturn is done, and it's a good one to copy from.
 - **Mercury**: the card and "Outwalk the sunset" have Mike's "looks good", "The planet that wasn't there" has "its good" (December 25, in the chat). The third, "The long way to Mercury": **"OK"** (December 25, in the chat). Mercury is done: `https://beta.astrolaboratory.net/concepts/card?id=mercury`. Offered five own tabs; Mike: **"i like your idea - do the mix"**, taken as: **Outwalk the sunset** (OK), then **The planet that wasn't there** (Vulcan and Einstein, OK), then **The long way to Mercury** (BepiColombo and MESSENGER, OK), each shown before the next. The black dot on the Sun is a short part of "When to look"; the ice is in the science tab.
 - **Uranus** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=uranus`. Mike chose its own tabs: **"yes 1, 2 and then 3 as you are thinking"**: The planet everyone missed, then 42 years of day, then One afternoon in 1986, each shown before the next. The card with the first tab: Mike said **"ready to go next"** (December 26, in the chat). The second, **42 years of day**: **"OK"** (December 26, in the chat). The third and last, **One afternoon in 1986**: **"looks good"** (December 26, in the chat). Uranus is done.
-- **Neptune** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=neptune`. Shown the card and four ideas for its own tabs, with "1, then 2, then 3, skip 4" suggested, Mike said **"yes continue"** (December 26, in the chat). So the card is OK, and the order is: The night it was found, then Triton, then Voyager's day in August 1989, each shown before the next. The first, **The night it was found**, is **OK** ("looking good", December 26, in the chat). The second, **The moon that goes backward** (Triton), is **OK** ("looks good", December 26, in the chat). The third and last, **One night in 1989**, is on beta: **not seen by Mike yet**.
+- **Neptune** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=neptune`. Shown the card and four ideas for its own tabs, with "1, then 2, then 3, skip 4" suggested, Mike said **"yes continue"** (December 26, in the chat). So the card is OK, and the order is: The night it was found, then Triton, then Voyager's day in August 1989, each shown before the next. The first, **The night it was found**, is **OK** ("looking good", December 26, in the chat). The second, **The moon that goes backward** (Triton), is **OK** ("looks good", December 26, in the chat). The third and last, **One night in 1989**, is **OK** ("good stuff on the last card", December 26, in the chat). Neptune is done.
+- **Earth**, the short one, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth`. **Not seen by Mike yet.** Offered with ideas for tabs of its own, and "one or none" suggested, because Earth is meant to be short.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -489,16 +490,28 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 - `/sources` will need: the Tycho-2 star list, Bremiker's chart (public domain), Ardenau4 (CC0), tm-md (CC BY-SA 2.0), Mbzt (CC BY 3.0), and the old portraits and chart (public domain).
 - Checked: lint, tests, card checker, all links, 14 menu widths, every tab at three sizes, beta. Not checked: a real phone, other browsers.
 
+### The Earth card
+
+- Written by `earth.py` in the work folder; pages read are `earth/*.txt`, the 2026 studies' summaries `earth/arx.txt`. Rerun: `python -I -X utf8 earth.py x`, then `record.mjs`.
+- `earth` is `card-earth.js` (fields in its header): the live panel, with day and night over the reader's time zone or saved place. Nothing leaves the browser. Its `next` list of seasons and closest points runs to December 2028; add dates before then.
+- `planet-globe.js` has a new option, `night`: a second map for the dark side. It needs `sun`.
+- Checked against JPL Horizons (`earth/horizons.mjs`, run from the workspace): distance within 0.00003 of the Earth-Sun distance. JPL's longitude is 2 degrees off ours on purpose: it's seen from the Sun, 8 minutes of light away.
+- The three maps are NASA's (SVS 3487 and 30876), kept in `earth/maps`. We colored the sea and the seafloor and brightened the lights; the page says so.
+- The Mars and Pale Blue Dot pictures are cut down to the part around Earth. The whole ones are `earth/unused-*-whole.img`.
+- The four 2026 studies we know only from summaries, and "Checked" on the card says so. The Oxford water study is linked through ScienceDaily, because Oxford's own page refuses scripts.
+- `/sources` will need: Rémih (CC BY-SA 3.0), Even Neuhaus and the U.S. Army (public domain), AIP Emilio Segrè Visual Archives and the Berann map (CC0), and the three NASA maps.
+- Checked: lint, tests, card checker, all 97 links, menu widths, every tab at three sizes, beta. Not checked: a real phone, other browsers.
+
 ## Next
 
-1. **Neptune's last tab, One night in 1989**: get Mike's word on it first. The other two are OK. With it, Neptune is done.
-   Skipped, Mike agreed: spots that come and go. The cloud study (arXiv 2307.08157) shows its numbers only as dots on a chart, and its license allows no changed copies.
-2. Then Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
+1. **Earth**: get Mike's word on the card, and whether it gets a tab of its own. Offered: (1) Earth seen from out there, live from Mars, Saturn and Voyager; (2) all 4.5 billion years on one slider;
+   (3) where the continents were; (4) earthquakes right now, which adds the USGS as a place the browser contacts, so `privacy.html` changes with it. Suggested: 1 or none.
+2. Then the ten stops of Our Place, then the section's own page. Show Mike before going on. `progress.json` needs an `"only"` for Our Place when its first card arrives.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26g`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26h`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -506,6 +519,9 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 | What | When |
 | --- | --- |
+| Earth: "Where it stands" (warmest November, 2026 second to 2024). Copernicus gives the whole year in January, and then "ten years before this one" and "hottest year" need checking | January 2027, then yearly |
+| Earth: the Hebei rocks (3.95 billion years) and the four 2026 studies; seafloor mapped (28.7 percent); clocks change in May 2027 | June 2027 |
+| Earth: is the Hamelin Pool boardwalk open? Griffith's hours | Yearly |
 | Neptune: the top line and "Find it this winter" (Saturn beside it, gone from about late February) | Late February 2027, then each fall |
 | Neptune: replies to the 2026 studies (clay moons, Nereid, what tipped it, its heat, its insides). We read them only in summary | Mid-2027 |
 | Neptune: is the USGS place-names site (planetarynames.wr.usgs.gov) back, so Triton's places can link to it? | January 2027 |
@@ -772,4 +788,4 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 ## Words to start the next chat with
 
 > Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first.
-> Neptune's card is OK. "The night it was found" is OK. "The moon that goes backward" is OK. "One night in 1989" is on beta: (OK, or what to change). Then we do Earth, a short one, here in the chat, on beta. Rewrite HANDOFF.md before you stop.
+> Neptune is done. Earth's card is on beta: (OK, or what to change), and its own tab: (1, 2, 3, 4 or none). Then we do the first stop of Our Place, here in the chat, on beta. Rewrite HANDOFF.md before you stop.

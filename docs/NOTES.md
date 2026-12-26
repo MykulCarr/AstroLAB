@@ -1394,3 +1394,8 @@ every tab and control at three sizes, JPL's places, beta. Not checked: a real ph
 path. Our own find: 25 times on NASA's list are wrong, by up to 89 minutes; the spacecraft's clock count on the same list gives the right
 ones. Checked: lint, tests, card checker, links, menu widths, every control at three sizes, JPL's places, beta. Not checked: a real phone,
 other browsers. Next: Mike's look, then Earth (short).
+
+**December 26, 2026, eighth session.** Mike: "good stuff" on Neptune's last tab, so Neptune is done. Earth's card, a short one, is on beta
+(`sketches` `56b54ad`, not pushed): a live globe with day, night and city lights right now, how we found out what Earth is, and a globe you
+can see by day, without water or at night. Checked: lint, tests, card checker, links, menu widths, every tab at three sizes, JPL's
+distance and Sun position, beta. Not checked: a real phone, other browsers. Next: Mike's look, then the ten stops of Our Place.
