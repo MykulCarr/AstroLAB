@@ -1378,3 +1378,8 @@ Mike: "looks good". Uranus is done. Next: Neptune.
 ways with Uranus. On every planet card, light time now shows hours and big distances have commas. Neptune's brightness formula was
 0.13 too faint against JPL and is fixed on the branch. Checked: lint, tests, card checker, links, menu widths, every tab at three
 sizes, beta. Not checked: a real phone, other browsers. Next: Mike's look, and which of the four offered tabs he wants.
+
+**December 26, 2026, fifth session.** Mike OK'd the Neptune card ("yes continue") and its tabs in this order: the night it was found,
+Triton, Voyager's day. The first is on beta (`sketches`, not pushed): the Berlin sky beside the real 1845 chart, five people who saw Neptune
+and missed it, and how long Le Verrier's prediction stayed good. Reading the 1846 reports fixed two lines on the card: Challis saw it on
+August 4 and 12, and the search took an evening, not under an hour. Next: Mike's look, then Triton.
