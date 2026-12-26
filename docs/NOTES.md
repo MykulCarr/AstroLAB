@@ -1388,3 +1388,9 @@ August 4 and 12, and the search took an evening, not under an hour. Next: Mike's
 beta (`sketches` `193ad63`, not pushed): its lap against the other moons, the third nobody has seen and when sunlight reaches it, and two very
 different dates for its end. Our own find: 81 percent of the unseen part is in sunlight now. Checked: lint, tests, card checker, links,
 every tab and control at three sizes, JPL's places, beta. Not checked: a real phone, other browsers. Next: Mike's look, then Voyager's day.
+
+**December 26, 2026, seventh session.** Mike: "looks good" on Triton. Neptune's last tab, "One night in 1989", is on beta (`sketches`
+`75f07dd`, not pushed): Voyager 2's flyby with all 212 raw pictures as taken and as they reached Earth, the sky around it, Triton and the
+path. Our own find: 25 times on NASA's list are wrong, by up to 89 minutes; the spacecraft's clock count on the same list gives the right
+ones. Checked: lint, tests, card checker, links, menu widths, every control at three sizes, JPL's places, beta. Not checked: a real phone,
+other browsers. Next: Mike's look, then Earth (short).
