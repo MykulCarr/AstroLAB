@@ -119,7 +119,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Sea of Serenity, Bay of Rainbows, Kepler and the Ocean of Storms** are on beta. Mike: **"these 4 look great"** (in the chat, December 25): `https://beta.astrolaboratory.net/concepts/card?id=moon-serenity`, `https://beta.astrolaboratory.net/concepts/card?id=moon-rainbows`, `https://beta.astrolaboratory.net/concepts/card?id=moon-kepler`, `https://beta.astrolaboratory.net/concepts/card?id=moon-ocean`. **All 14 Moon features are written.**
 - **Venus** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=venus`. Mike: **"looks good"** (in the chat, December 25). The volcano tab: **"OK"** (in the chat, December 25).
 - **Jupiter** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=jupiter`. The card with Galileo's notebook: **"looks good"** (in the chat, December 25). Its second own tab, the shrinking spot: **"pretty cool - ok"** (in the chat, December 25). Its third, the ride down: **"ok"** (in the chat, December 25). Its fourth and last, what hits it: **"OK"** (in the chat, December 25). Jupiter is done.
-- **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**: **"it looks good"** (in the chat, December 25). The third and last, **293 moons**, is on beta: not seen yet.
+- **Saturn** is on beta: `https://beta.astrolaboratory.net/concepts/card?id=saturn`. Offered five own tabs; Mike: **"lets do a mix"**, taken as: the vanishing rings, then a walk across the rings, then the 293 moons (the white storms are told in the science tab; a ride down to Titan is left out for now). The card with the first of the three, **The vanishing rings**: **"it looks great"** (in the chat, December 25). The second, **A walk across the rings**: **"it looks good"** (in the chat, December 25). The third and last, **293 moons**: **"this is an exceptionally good card"** (in the chat, December 25). Saturn is done, and it's a good one to copy from.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -441,8 +441,8 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 
 ## Next
 
-1. **Saturn: Mike's look at "293 moons", its last own tab.** If it's OK, Saturn is done.
-2. Then Mercury (offer choices for its own tab first), Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
+1. **Mercury: Mike picks its own tab.** The choices were offered in the chat on December 25; first pages read are in `mercury/` in the work folder. **The big news: BepiColombo went into orbit around Mercury on November 21, 2026.**
+2. Then Uranus, Neptune, Earth (short), the ten stops of Our Place, then the section's own page. Show Mike before going on.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
