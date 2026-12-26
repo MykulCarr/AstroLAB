@@ -1492,3 +1492,10 @@ Shapley), "The stick man" (the 1986 strip of sky that showed the universe looks 
 observatory's page has the Vela Supercluster ten times too light; the card uses the study. Checked: our sums against the published ones, quotes, lint,
 tests, card checker, links, every control at three sizes, an imitated slow computer, that the maps stop when done, beta. Not checked: a real phone, a
 real old computer, other browsers. Next: Mike's look, then the observable universe.
+
+**December 26, 2026, twenty-second session.** Mike: the Laniakea card is "OK". The tenth and last stop of Our Place, the observable universe, is on
+beta (`sketches` `cf2c728`, not pushed). Own tabs: "The light that lost ground" (light that starts toward us and gets farther away first), "Turn up the
+contrast" (the real map of the Big Bang's glow), "Run it backward" (Hubble's 24 dots, then today's exploding stars) and "The whole walk" (all ten stops
+in a row). Caught at the end: the third chart's "that's about right" could never appear, because its limit was too strict. Checked: our sums against the
+published ones, quotes, lint, tests, card checker, 100 links, every control at three sizes, an imitated slow computer, that the charts stop when done,
+beta. Not checked: a real phone, a real old computer, other browsers. Next: Mike's look, then the section's own page.
