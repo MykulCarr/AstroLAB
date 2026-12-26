@@ -1360,3 +1360,7 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look, then Uranus, starting with which own tab it gets.
+
+**December 26, 2026: Uranus.** The card and its first own tab, "The planet everyone missed", are on beta (`sketches` `588a684`, not
+pushed). Our own find: Uranus was back within 26 arcseconds of Flamsteed's 1690 "star" on December 19, 2026. Next: Mike's word, then
+"42 years of day", then "One afternoon in 1986".
