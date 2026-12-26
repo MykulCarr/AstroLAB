@@ -1418,3 +1418,11 @@ on its plate, with a second team's answer beside it, 15 stages and 6 clues with 
 miles for the last 450 million years, and about 1,600 at 540. Checked: our sums against the GPlates service, the maps against rocks of known
 kind, lint, tests, card checker, all links, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers.
 Next: Mike's look, then earthquakes right now (the browser will contact the USGS, so `privacy.html` and CLAUDE.md change with it).
+
+**December 26, 2026, twelfth session.** Mike: "Where the continents were" is "ok". Earth's fourth and last tab, "Earthquakes right now", is on
+beta (`sketches` `9a57f0b`, not pushed): the USGS's live list on a globe, any quake's waves followed through the Earth to your town, nine famous
+quakes, and a test of the old beliefs about season, hour and Moon. Decision: the list comes through our own `/api/quakes`, so the USGS never
+sees a reader and no new outside address is needed. Our own count: 87,864 quakes since 1973 keep no calendar worth the name; March stands out
+only because of Japan in 2011. Catalog address: `https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventtype=earthquake&orderby=time-asc&starttime=...&endtime=...&minmagnitude=5`
+(at most 20,000 rows a request, so about seven years at a time). Checked: wave times against published ones, lint, tests, card checker, links,
+menu widths, every control at three sizes, the USGS being down, beta. Not checked: a real phone, other browsers. Next: Mike's look, then Our Place.
