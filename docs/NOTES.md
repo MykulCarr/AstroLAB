@@ -1367,3 +1367,9 @@ pushed). Our own find: Uranus was back within 26 arcseconds of Flamsteed's 1690 
 
 **December 26, 2026, later.** Mike on the first tab: "ready to go next". "42 years of day" is on beta (`sketches` `6ad9e7b`, not pushed).
 Next: his word, then "One afternoon in 1986".
+
+**December 26, 2026, third session.** Mike on "42 years of day": "OK". The last Uranus tab, "One afternoon in 1986", is on beta
+(`sketches` `bd29656`, not pushed): January 24, 1986, from Voyager 2's seat, with all 81 pictures on NASA's list and maps of what stayed
+dark. Our own finds: the closest Miranda pictures reached Earth over 29 hours late, and only 21 of 80 pictures came straight home.
+Checked: lint, tests, card checker, every link, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers.
+Next: Mike's word, then Neptune.
