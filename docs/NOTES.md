@@ -1511,3 +1511,10 @@ the Moon could stay blank for good, because the shared globe script read only th
 scripts; all are fixed and one card for each was opened again. Checked: lint, card checker, tests, 14 menu widths, Sydney, an imitated slow computer
 (1.3 seconds to open the tab at six times slower), beta at three sizes. Not checked: a real phone, a real old computer, other browsers. Next: Mike's
 look, then The way out, then How it works.
+
+**December 26, 2026, twenty-fifth session.** Mike: The Moon tab is "OK". The way out tab is on beta (`sketches` `adea4d6`, not pushed): one zoom from the
+Moon to the edge of what we can see, "How empty is it?" in golf balls, the ten stops with light times, and what's new at each. Star distances come from
+ESA's Hipparcos catalog; of the 1,169 brightest stars, half are within about 250 light-years and nine in ten within 1,000 (our own count). Found on the
+way: the full link check had been crashing since "The whole walk" went up; fixed. Checked: lint, card checker, tests, 14 menu widths, every button, an
+imitated slow computer (8 percent busy at six times slower), beta at three sizes. Not checked: a real phone, a real old computer, other browsers.
+Next: Mike's look, then How it works, the last tab.
