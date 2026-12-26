@@ -1426,3 +1426,10 @@ sees a reader and no new outside address is needed. Our own count: 87,864 quakes
 only because of Japan in 2011. Catalog address: `https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventtype=earthquake&orderby=time-asc&starttime=...&endtime=...&minmagnitude=5`
 (at most 20,000 rows a request, so about seven years at a time). Checked: wave times against published ones, lint, tests, card checker, links,
 menu widths, every control at three sizes, the USGS being down, beta. Not checked: a real phone, other browsers. Next: Mike's look, then Our Place.
+
+**December 26, 2026, thirteenth session.** Mike: "Earthquakes right now" is "good and ok", so Earth is done. Our Place in Space has begun: the ten
+cards are laid out in HANDOFF.md, and the first, the asteroid belt, is on beta (`sketches` `96ec92b`, not pushed). Own tabs: a ride with
+NASA's Psyche past every known asteroid, all 1.5 million counted since 1801, and the hunt for Ceres after it was lost. Our own counts: the
+closest well-tracked asteroid passes the ship at 62,372 miles (May 9, 2028), and six come nearer than our Moon is to us. Checked: distances
+against JPL, lint, tests, card checker, links, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers.
+Next: Mike's look, then the giant planets.
