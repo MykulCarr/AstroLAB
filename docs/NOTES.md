@@ -1399,3 +1399,9 @@ other browsers. Next: Mike's look, then Earth (short).
 (`sketches` `56b54ad`, not pushed): a live globe with day, night and city lights right now, how we found out what Earth is, and a globe you
 can see by day, without water or at night. Checked: lint, tests, card checker, links, menu widths, every tab at three sizes, JPL's
 distance and Sun position, beta. Not checked: a real phone, other browsers. Next: Mike's look, then the ten stops of Our Place.
+
+**December 26, 2026, ninth session.** Mike: Earth's card "looks good", and it gets all four tabs. The first, "Seen from out there", is on beta
+(`sketches`, not pushed): Earth live from the Moon, Mars, Jupiter, Saturn and Voyager 1, and six real pictures that turn the view to their
+moment. New rule from Mike: always give the words for the next chat, in a copy box. Checked: JPL (40 looks), NASA's captions, lint, tests,
+card checker, 116 links, menu widths, every control at three sizes, beta. Not checked: a real phone, other browsers. Next: Mike's look,
+then all 4.5 billion years on one slider.

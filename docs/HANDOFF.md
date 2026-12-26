@@ -123,7 +123,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Mercury**: the card and "Outwalk the sunset" have Mike's "looks good", "The planet that wasn't there" has "its good" (December 25, in the chat). The third, "The long way to Mercury": **"OK"** (December 25, in the chat). Mercury is done: `https://beta.astrolaboratory.net/concepts/card?id=mercury`. Offered five own tabs; Mike: **"i like your idea - do the mix"**, taken as: **Outwalk the sunset** (OK), then **The planet that wasn't there** (Vulcan and Einstein, OK), then **The long way to Mercury** (BepiColombo and MESSENGER, OK), each shown before the next. The black dot on the Sun is a short part of "When to look"; the ice is in the science tab.
 - **Uranus** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=uranus`. Mike chose its own tabs: **"yes 1, 2 and then 3 as you are thinking"**: The planet everyone missed, then 42 years of day, then One afternoon in 1986, each shown before the next. The card with the first tab: Mike said **"ready to go next"** (December 26, in the chat). The second, **42 years of day**: **"OK"** (December 26, in the chat). The third and last, **One afternoon in 1986**: **"looks good"** (December 26, in the chat). Uranus is done.
 - **Neptune** is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=neptune`. Shown the card and four ideas for its own tabs, with "1, then 2, then 3, skip 4" suggested, Mike said **"yes continue"** (December 26, in the chat). So the card is OK, and the order is: The night it was found, then Triton, then Voyager's day in August 1989, each shown before the next. The first, **The night it was found**, is **OK** ("looking good", December 26, in the chat). The second, **The moon that goes backward** (Triton), is **OK** ("looks good", December 26, in the chat). The third and last, **One night in 1989**, is **OK** ("good stuff on the last card", December 26, in the chat). Neptune is done.
-- **Earth**, the short one, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth`. The card is **OK** ("looks good", December 26, in the chat). Offered four tabs of its own, Mike: **"1 thru 4"**, so it gets all four, in order, each shown before the next. None is on beta yet; the first is being made.
+- **Earth**, the short one, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth`. The card is **OK** ("looks good", December 26, in the chat). Offered four tabs of its own, Mike: **"1 thru 4"**, so it gets all four, in order, each shown before the next. The first, **Seen from out there**, is on beta since December 26: `https://beta.astrolaboratory.net/concepts/card?id=earth#outthere`. **Not seen by Mike yet.** The other three aren't started.
 - No lookup notes yet.
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -502,17 +502,23 @@ Writer: `jupiter.py`; page texts, data and checks in `jupiter/`. 22 pictures, 87
 - `/sources` will need: Rémih (CC BY-SA 3.0), Even Neuhaus and the U.S. Army (public domain), AIP Emilio Segrè Visual Archives and the Berann map (CC0), and the three NASA maps.
 - Checked: lint, tests, card checker, all 97 links, menu widths, every tab at three sizes, beta. Not checked: a real phone, other browsers.
 
+- `outthere` is "Seen from out there" (`card-outthere.js`, fields in its header); the sums are `earth-from.js`: Earth from the Moon, Mars, Jupiter, Saturn or Voyager 1 at any moment. `earth/out/` holds the pages read, `hz.mjs` (asks JPL, writes `jpl.json`) and `check.mjs`
+  (compares; run from the workspace). Worst of 40 looks: half a degree in which side faces you, 0.13 percent in distance. Voyager's path is a table that ends in 2030.
+- JPL's "leads / trails the Sun" mark isn't left or right for a spacecraft, so `check.mjs` prints WRONG SIDE for Voyager. That's expected: the 1990 Family Portrait agrees with us.
+- Six dated photos turn the view to their moment. Two hours are ours, and the tab says so: 2016 (set so Australia is in the middle) and 2014 (from Mars's clock).
+- `earth/press-out.mjs <outdir> <p|t|d>`, run from the workspace, presses everything.
+- Checked: lint, tests, card checker, all 116 links, 14 menu widths, three sizes. Not checked: a real phone, other browsers.
+
 ## Next
 
-1. **Earth's four tabs, in this order, each shown to Mike on beta before the next:** (1) Earth seen from out there, live from the Moon, Mars, Jupiter, Saturn and Voyager 1 (started December 26; pages and
-   picture records are in `earth/out/` in the work folder); (2) all 4.5 billion years on one slider; (3) where the continents were; (4) earthquakes right now, which adds the USGS as a place the
-   browser contacts, so `privacy.html` and the table in CLAUDE.md change with it.
+1. **Earth's own tabs, in this order, each shown to Mike on beta before the next.** (1) Seen from out there: built, waiting for Mike's word. (2) **Next: all 4.5 billion years on one slider.** (3) Where the continents were.
+   (4) Earthquakes right now, which adds the USGS as a place the browser contacts, so `privacy.html` and the table in CLAUDE.md change with it.
 2. Then the ten stops of Our Place, then the section's own page. Show Mike before going on. `progress.json` needs an `"only"` for Our Place when its first card arrives.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26h`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26i`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -522,6 +528,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | --- | --- |
 | Earth: "Where it stands" (warmest November, 2026 second to 2024). Copernicus gives the whole year in January, and then "ten years before this one" and "hottest year" need checking | January 2027, then yearly |
 | Earth: the Hebei rocks (3.95 billion years) and the four 2026 studies; seafloor mapped (28.7 percent); clocks change in May 2027 | June 2027 |
+| Earth, Seen from out there: Voyager 1’s table ends in 2030; any new picture of Earth from far away (Psyche, Artemis) | Yearly |
 | Earth: is the Hamelin Pool boardwalk open? Griffith's hours | Yearly |
 | Neptune: the top line and "Find it this winter" (Saturn beside it, gone from about late February) | Late February 2027, then each fall |
 | Neptune: replies to the 2026 studies (clay moons, Nereid, what tipped it, its heat, its insides). We read them only in summary | Mid-2027 |
@@ -633,6 +640,10 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Jupiter: is Lick's main building open again? Griffith, Lowell and Yerkes hours; Museo Galileo's hours page didn't open | May 2027, then yearly |
 
 ## Lessons that save time
+
+- **Search for ids too, not only class names.** Mercury's tab already had `#outSky` and `#outBall`, and its styles turned Earth's planets gray. No checker noticed; a photo did.
+- **`cd folder && job &` moves only that job.** Everything after the `&` still runs in the old folder. Three files landed in the live repo that way and were moved out.
+- **Hold a drawing against a dated photo.** NASA's captions say which land is in view. That tests the turning of the Earth better than any table.
 
 - **Read the original, not the retelling.** A search summary said a 1705 "flash of lightning" was maybe the first flare. The
   letter itself says each flash lasted a second and he'd seen it more than once, which changed the story.
@@ -791,5 +802,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Earth's card is OK, and it gets all four tabs, in this order: Earth seen from out there, 4.5 billion years on one slider, where the continents were, earthquakes right now. Show me each one on beta before the next. Carry on with the first one that isn't on beta yet. After the four, the first stop of Our Place. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Earth's first tab, Seen from out there, is on beta: (OK, or what to change). Then make Earth's second tab, all 4.5 billion years on one slider, here in the chat, and show me on beta before the next. After that come where the continents were, earthquakes right now, and the first stop of Our Place. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```
