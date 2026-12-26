@@ -705,33 +705,36 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - **Tonight** (done): a row for each planet and the Moon in the order they show up, with how it looks in one telescope; dates to save, from the cards' own `look.next`; five weeks of In-The-Sky's calendar.
 - **Planets** (done): all eight to scale beside the Sun's edge, seven things to compare them by (NASA's fact sheet; the distance is live), the eight cards, and the first three sentences of each card's `now`.
 - **The Moon** (done, OK): "Which night for which place" (`moon-nights.js`). The next 30 nights, and which of the 14 places have long shadows on each while the Moon is up in the dark. Pick a night and the Moon is drawn as it will be lit, with those places marked, their hours and what to look for. On a nearly full night it shows the bright and dark patches instead. Then the 15 cards with each one's next good night, who's there and who's going (the Moon card's `now`), and links to the card's month, map and moonquakes. A night is named for its evening and runs on to the next noon, so hours after midnight say "Early on Jan 1". The hours are `SpotNights` from `card-spot.js`, the same as on the cards. It's worked out when the tab is first opened.
-- **The way out** (done, waits for Mike's look), four parts:
+- **The way out** (done, OK December 26), four parts:
   - **Zoom out** (`out-zoom.js`, `out-zoom.json`): one picture with Earth always in the middle, from 720,000 miles wide to 100 billion light-years. A slider, "10 times closer / wider", "Go all the way" (about 54 seconds) and 12 places to jump to. The little square is the picture one step ago. 19 short texts, in `SAY`, each for a stretch of the scale. Almost everything drawn is real: planets, Moon and ships for today, 1,445 belt asteroids, 1,460 Kuiper Belt worlds, Sedna's path, the 94 nearest star systems, 1,118 bright stars (Hipparcos), the Local Group, 3,500 galaxies. The Oort haze and the Laniakea circle are guesses and say so. Distances are true; directions are laid flat, on three different levels (planets, galaxy, nearby galaxies).
   - **How empty is it?** Each thing as a golf ball, and how far the next ball is. Stars: 766 miles. Galaxies: 4 feet. Jupiter to Saturn is worked out for today.
   - **The ten stops**, with light times from the card's own `wholewalk`, and **What's new out there**: each card's `status` and the first two sentences of its `now`. Both come through `record.mjs`, so keeping the cards current keeps this current.
   - The data maker is `page/out/data.py` in the card work folder (`gal.py` beside it has the galaxies; `hip.csv` the star distances). Rerun it if the belt, Kuiper, star or galaxy files change.
   - It doesn't repeat "The whole walk" (what was happening on Earth); it links to it.
-- **How it works:** a line saying it isn't built.
+- **How it works** (done, waits for Mike's look; `planet-how.js`), four parts:
+  - **Seven steps**, from what you see any day to the far end of space, each with a drawing and a link. Four drawings are this page's own (`OWN` in the script); three come from `card-planet-draw.js`.
+  - **Watch a planet back up:** Mars, Jupiter or Saturn, its track among the stars beside the view from above, with a date slider, Play and Today. It picks the pass nearest to today, so it moves on by itself. Turn dates match JPL's within a day (checked for all three, 2026 and 2027).
+  - **Five things people mix up**, with today's distance to the Sun worked out live, and **Where the numbers come from** with eight links. The closest-to-the-Sun dates link to the US Naval Observatory, because timeanddate.com refuses scripts.
 - The name "Our Place in Space" is Mike's choice to keep (December 26).
 - `place-cards.json` (28 KB) is the page's small copy of the 1.4 MB card file. `record.mjs` writes it and `check-cards.mjs` fails if it's old. `tonight-stars.json` is made by `tools/cards/tonight-stars.mjs`.
 - The front page's calendar and this page share `sky-events.js` now. A new kind of event is put in plain words there, once.
 - The site menu's "Planets" and "Our Place in Space" lead here. The front page's boxes still go to today's `/planets`, `/moon` and `/universe`: change them when the page is finished.
-- The page isn't on the checklist yet. When all five tabs are done, put `beta` and `added` on the "Our Place in Space" row in `progress.json`.
+- The page isn't on the checklist yet. All five tabs are built. Once Mike OKs the last one, put `beta` and `added` on the "Our Place in Space" row in `progress.json`.
 - Tools, in `page/` in the card work folder: `horizons.mjs` holds our positions against JPL's (within about half a degree); `shots.mjs` is the photo script with the live site's `/api/` behind it; `pre.mjs` pretends a place and a time; `slowshots.mjs` imitates a slow computer; `sheet.py` puts photos side by side.
 - Checked: positions against JPL, Sydney, Tromsø in December and in June, the middle of the night, lint, tests, card checker, links, 14 menu widths, an imitated slow computer (36 ms a step at six times slower), beta. Not checked: a real phone, a real old computer, other browsers, setting a place through the box on this page.
 - `/sources` will need: ESA's Hipparcos star catalog, the 2MASS Redshift Survey, NASA/JPL-Caltech's Milky Way painting, NASA's fact sheet, JPL's orbits, d3-celestial's star list and constellation lines, In-The-Sky.org.
 
 ## Next
 
-1. **Read Mike's word on The way out tab** and fix that first.
-2. **Then the last tab**, shown to Mike on beta before going on:
-   - **How it works.** Copy the shape of the Sun page's: a few steps with the cards' own drawings (`card-planet-draw.js`, `card-moon-draw.js`), things people mix up, where the numbers come from, read more.
-3. Then the front page's boxes, the checklist row, and the queue in CONTENT-PLAN.md.
+1. **Read Mike's word on the How it works tab** and fix that first. It's the last tab of Our Place in Space.
+2. **Then the front page's boxes:** they still go to `/planets`, `/moon` and `/universe`. Point them at the new page's tabs on beta.
+3. **And the checklist row:** `beta` and `added` on "Our Place in Space" in `concepts/progress.json`. Show Mike both on beta.
+4. Then the queue in CONTENT-PLAN.md.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26z`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-26za`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1117,5 +1120,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. On the Our Place in Space page, The way out tab is on beta: (OK, or what to change). Then make How it works, the last tab, here in the chat, and show me on beta before going on to the front page’s boxes and the checklist row. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. On the Our Place in Space page, How it works, the last tab, is on beta: (OK, or what to change). Then do the front page’s boxes and the checklist row here in the chat, and show me on beta before starting the next thing in docs/CONTENT-PLAN.md. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```

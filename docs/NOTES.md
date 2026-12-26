@@ -1518,3 +1518,9 @@ ESA's Hipparcos catalog; of the 1,169 brightest stars, half are within about 250
 way: the full link check had been crashing since "The whole walk" went up; fixed. Checked: lint, card checker, tests, 14 menu widths, every button, an
 imitated slow computer (8 percent busy at six times slower), beta at three sizes. Not checked: a real phone, a real old computer, other browsers.
 Next: Mike's look, then How it works, the last tab.
+
+**December 26, 2026, twenty-sixth session.** Mike: The way out tab is "OK". How it works, the last tab of Our Place in Space, is on beta (`sketches`
+`a97df01`, not pushed): seven steps with drawings, "Watch a planet back up" (Mars, Jupiter or Saturn, on real dates), five things people mix up, and
+where the numbers come from. The turn dates match JPL's within a day. Checked: lint, card checker, tests, menu widths, every date and planet, an
+imitated slow computer (14 percent busy at six times slower), beta at three sizes. Not checked: a real phone, a real old computer, other browsers.
+Next: Mike's look, then the front page's boxes and the checklist row.
