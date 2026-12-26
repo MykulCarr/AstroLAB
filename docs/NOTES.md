@@ -1524,3 +1524,9 @@ Next: Mike's look, then How it works, the last tab.
 where the numbers come from. The turn dates match JPL's within a day. Checked: lint, card checker, tests, menu widths, every date and planet, an
 imitated slow computer (14 percent busy at six times slower), beta at three sizes. Not checked: a real phone, a real old computer, other browsers.
 Next: Mike's look, then the front page's boxes and the checklist row.
+
+**December 26, 2026, twenty-seventh session.** Mike: How it works is "OK", so all five tabs of Our Place in Space are. On beta (`sketches` `ba07f32`, not
+pushed): the front page's Moon, Planets and Our Place boxes lead to the new page's tabs, with card counts, and so do its "Right now" row, top story and
+calendar. Found on the way: those links landed on the sky at the top, a full phone screen above the tab; they now open at the tab. The checklist called
+Planets and The Moon "Not started"; all three rows now say finished. Checked: lint, card checker, tests, the menu check, menu widths, beta. Not checked:
+a real phone, other browsers. Next: Mike's look, then Missions, starting with the list.
