@@ -788,7 +788,8 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 ## Words to start the next chat with
 
-**Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough.
+**Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
-> Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first.
-> Earth's card is OK, and it gets all four tabs, in this order: Earth seen from out there, 4.5 billion years on one slider, where the continents were, earthquakes right now. Show me each one on beta before the next. Carry on with the first one that isn't on beta yet. After the four, the first stop of Our Place. Give me the words for the next chat every time, and rewrite HANDOFF.md before you stop.
+```text
+Skip the opening sync. Read docs/HANDOFF.md first, credo and all, then docs/CARD-RECIPE.md. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Earth's card is OK, and it gets all four tabs, in this order: Earth seen from out there, 4.5 billion years on one slider, where the continents were, earthquakes right now. Show me each one on beta before the next. Carry on with the first one that isn't on beta yet. After the four, the first stop of Our Place. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+```
