@@ -992,6 +992,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **`slow.mjs` takes the card's id only** (`oort-cloud`, not `card?id=oort-cloud`). The Voyager tabs were timed the wrong way at first; done again properly, they're fine (at most 45 percent busy at six times slower).
 - **Search for the newest data release behind a claim.** The June study was only half the story: the test it asked for had been done two weeks before we wrote the card. Wikipedia's page for the star had it first.
 - **Same name, different comet.** Check the designation and the year, not only the name.
+- **`shots.mjs` steps that wait must be wrapped:** `(async()=>{ … return something })()`. A bare `await` fails without a word, and every photo shows the first tab. Have each step return some text, so you can tell it ran.
 - **Try one question before asking 48.** A completeness check that was wrong threw away 48 good answers from the star catalog.
 - **Ask where the telescopes stood before you explain a gap on a map.** The first words on the map tab blamed dust for a hole that was mostly the edge of the survey.
 - **Run checks that don't disturb each other side by side** (lint, links, quotes, the three photo sizes), but `npm test` alone. Give each a time limit, and look for the one the limit cut off.
