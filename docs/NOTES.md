@@ -1340,3 +1340,13 @@ Pick up next: (1) the 10 open questions; (2) optional GMN meteor overlay on the 
 - Mike's PC gave a heat warning during the work; jobs run lighter since.
 - Code is on branch `sketches`, committed, not pushed.
 - Pick up next: Mike's look, then "The planet that wasn't there".
+
+
+### Mercury, "The planet that wasn't there" (December 25, 2026, late night)
+
+- Mike on the card and "Outwalk the sunset": "looks good".
+- The new tab is on beta: build the hidden planet Vulcan (distance and size) until its pull comes to 43, then judge three cases: the doctor's dot of 1859, the eclipse of 1878, and Einstein's sum of 1915.
+- Our own sums: any planet from 4 to 26 million miles out that fits would shine at least 60 times brighter than Theta Cancri. Le Verrier's Vulcan would have crossed the Sun about 73 times from 1859 to 1908. One as dim as Watson's would be about 150 miles wide, and it would take about 24,000 of them.
+- Checked: lint, tests, card checker, links, 14 page sizes, every control at three sizes, then beta. Not checked: a real phone, other browsers.
+- Code is on branch `sketches`, committed, not pushed.
+- Pick up next: Mike's look, then "The long way to Mercury".
