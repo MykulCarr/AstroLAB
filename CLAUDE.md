@@ -1,6 +1,6 @@
 # AstroLAB — working rules for Claude
 
-AstroLAB is a personal astronomy dashboard + observatory journal on Cloudflare
+AstroLAB is a personal astronomy dashboard on Cloudflare
 Pages (static site + Pages Functions, R2 storage). No framework, no build step.
 
 ## Documentation is the source of truth — keep it current
@@ -40,7 +40,7 @@ they tick "Contact me back"), never IP/UA/country, and the health job deletes
 each note once it has emailed it. Since 2026-10-19 the other exception
 by design is **site-analytics** (`analytics.thegnus.net`, our own
 collector): a `sendBeacon` of anonymous daily counters, no ID, no cookie, off
-for DNT/GPC and skipped on owner-only pages — see docs/ENGINEERING-SUMMARY.md.
+for DNT/GPC and skipped on /admin — see docs/ENGINEERING-SUMMARY.md.
 Keep it that way — three rules follow from the audit.
 
 - **Never point client code at a third-party asset host.** It is not the obvious
@@ -76,20 +76,13 @@ What still legitimately leaves the browser, and why:
 Every one of those is named in `privacy.html`. If you add a destination, add it
 there too — that page is part of the change, not follow-up.
 
-**Uploads keep originals byte for byte.** `assets/admin.js` posts the `File`
-as-is; only the thumbnail goes through a canvas, which is what strips metadata.
-So an original in R2 still carries whatever EXIF the camera wrote, GPS included.
-That is why `/media/*` is gated (see below) — if you ever un-gate it, strip EXIF
-first.
-
 **Two things deliberately not done**, so they don't get re-proposed as ideas:
 
 - *Proxying the launch thumbnails* through a Function like the rest. DigitalOcean
   Spaces is The Space Devs' image host, not an ad network, and a proxy would put
   every thumbnail on the Functions free tier. Disclosure was judged proportionate.
   Revisit only if the volume or the host changes.
-- *Removing `'unsafe-inline'`* from `script-src`. One page (the eyepiece tool) carries ~10 KB of
-  inline `<script>` and there are 36 inline `style=` attributes; hashes would
+- *Removing `'unsafe-inline'`* from `script-src`. There are inline `style=` attributes and a few inline scripts; hashes would
   break on every edit. See docs/ENGINEERING-SUMMARY.md.
 
 **Making a public route private is two steps, not one.** Changing the route only
@@ -97,13 +90,6 @@ changes future responses; Cloudflare still serves whatever it cached under the
 old headers. `/media/*` demonstrated it live — gated, and still returning the
 image from edge cache. Purge in the same sitting, then re-check with the bare
 URL, not a cache-busted one.
-
-### The owner-only surface is four gates, not one
-
-`/observatory/` and `/telescope/` 404'd correctly while `/api/captures` served
-the entire manifest to anyone and `/media/*` streamed every file. Gating a page
-does not gate what the page fetches. The full list is in the header comment of
-`functions/lib/private-gate.js` — read it before adding anything to that surface.
 
 ## Other standing rules
 
@@ -171,7 +157,7 @@ does not gate what the page fetches. The full list is in the header comment of
 - **Session notes live at `docs/NOTES.md`**, not the repo root — `docs/` is 404'd,
   so internal notes stay off the public site. Append there; don't create a new
   root `NOTES.md`.
-- **Owner-only pages** (`/observatory/`, `/telescope/`) are gated by
-  `functions/lib/private-gate.js` and hidden from the nav by `astro-shell.js`.
-  It's concealment, not auth — never put anything sensitive behind it. Pages in a
-  subdirectory need **absolute** asset paths (`/assets/…`).
+- **The telescope pages are gone from here** (Mike, December 27, 2026): Observatory, Telescope, Capture and the uploader live in
+  their own project, `C:\TEMP\Projects\Celestron Manager`, and nothing on this site may point to them. The captures' second copy is still in
+  the `astrolab` bucket (`media/`, `captures.json`), with no route that serves it: don't delete it without asking.
+- Pages in a subdirectory need **absolute** asset paths (`/assets/…`).

@@ -2,7 +2,7 @@ name = "astrolab"
 pages_build_output_dir = "."
 compatibility_date = "2024-11-01"
 
-# R2 bucket for Observatory media + the captures.json manifest.
+# R2 bucket for saved copies of outside data (launches, fireballs, the feed). Named MEDIA because it once held the Observatory's photos.
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "astrolab"

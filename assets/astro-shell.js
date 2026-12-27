@@ -28,7 +28,6 @@
     { key: "gamma-ray-bursts", href: "/gamma-ray-bursts", label: "Gamma-ray bursts", ico: "💫", parent: "deepsky" },
     { key: "magnetars",    href: "/magnetars",    label: "Magnetars",     ico: "🧲", parent: "deepsky" },
     { key: "universe",     href: "/universe",     label: "Our Place",     ico: "🌐" },
-    { key: "observatory",  href: "/observatory/", label: "Observatory",   ico: "🔭" },
     { key: "sky",          href: "/sky",          label: "The Sky",       ico: "🌌" },
     { key: "planets",      href: "/planets",      label: "Planets",       ico: "🪐" },
     { key: "moon", href: "/moon", label: "The Moon", ico: "🌙", parent: "planets" },
@@ -39,19 +38,10 @@
     { key: "saturn", href: "/saturn", label: "Saturn", ico: "♄", parent: "planets" },
     { key: "uranus", href: "/uranus", label: "Uranus", ico: "⛢", parent: "planets" },
     { key: "neptune", href: "/neptune", label: "Neptune", ico: "♆", parent: "planets" },
-    { key: "telescope",    href: "/telescope/",   label: "Telescope",     ico: "🛰️" },
     { key: "library",      href: "/library",      label: "Library",       ico: "📚" },
   ];
 
-  /* Owner-only pages. They live in their own directories behind a 404 gate
-     (functions/lib/private-gate.js); this just keeps them out of the nav so the
-     public site shows no trace of them. The gate sets a JS-readable cookie
-     precisely so this check can work — it's concealment, not security. */
-  const PRIVATE = ["observatory", "telescope"];
-  const unlocked = document.cookie.split(";").some((c) => c.trim() === "astrolab_private=1");
-  const visible = (key) => unlocked || !PRIVATE.includes(key);
-
-  // Handles both /missions.html and directory URLs like /observatory/.
+  // Handles both /missions.html and directory URLs like /admin/.
   const seg = location.pathname.replace(/\/index\.html$/, "/").split("/").filter(Boolean).pop() || "index";
   const current = seg.toLowerCase().replace(/\.html$/, "");
 
@@ -66,13 +56,10 @@
     return `<a href="${n.href}" class="${active ? "active" : ""}" data-key="${n.key}"><span class="ico" aria-hidden="true">${n.ico}</span>${n.label}${soon}</a>`;
   };
   // Two slim rows, like with like. Row 1: the night sky, seen from the ground;
-  // row 2: the Sun and spaceflight. When unlocked, the owner pages get their own
-  // short row between them, centered, instead of pushing row 1 into a wrap.
+  // row 2: the Sun and spaceflight.
   const ROW1 = ["index", "sky", "planets", "fireballs", "comets", "impacts", "skywatch", "library"];
-  const OWNER = PRIVATE.filter(visible);
   const ROW2 = ["spaceweather", "launches", "missions", "currents", "deepsky", "universe"];
-  const navLinks = [ROW1, OWNER, ROW2].filter((r) => r.length)
-    .map((r) => `<div class="astro-nav-row">${r.map(linkHtml).join("")}</div>`).join("");
+  const navLinks = [ROW1, ROW2].map((r) => `<div class="astro-nav-row">${r.map(linkHtml).join("")}</div>`).join("");
 
   const topbar = document.getElementById("astro-topbar");
   if (topbar) {
@@ -213,65 +200,6 @@
     el.replaceWith(link);
   }
 
-  /* ── Opt-in global mount-status badge ───────────────────────────────────────
-     The mount connection lives in a *local* bridge (http://localhost:8765), so
-     it persists no matter which page you're on. To keep mount awareness while
-     browsing other tabs, any page can show a small topbar badge — but ONLY if
-     the Telescope page recently recorded a reachable bridge (assets/telescope.js
-     writes astrolab_bridge_v1). For everyone else this does nothing and never
-     touches localhost, so there's no console noise or wasted requests.
-     The Telescope page has its own prominent badge, so we skip it there.       */
-  function setupBridgeBadge() {
-    // Also skipped when locked — the badge links to Telescope and would give it away.
-    if (current === "telescope" || !topbar || !unlocked) return;
-    let rec;
-    try { rec = JSON.parse(localStorage.getItem("astrolab_bridge_v1") || "null"); } catch { rec = null; }
-    // Only activate if a bridge was seen in the last 24h (a sliding session window).
-    if (!rec || !rec.url || !(Date.now() - rec.ts < 24 * 3600 * 1000)) return;
-
-    const wrap = topbar.querySelector(".astro-right");
-    if (!wrap) return;
-    const badge = document.createElement("a");
-    badge.className = "astro-bridge-badge";
-    badge.id = "astroBridgeBadge";
-    badge.href = "/telescope/";
-    badge.title = "Telescope mount status — click to open the console";
-    badge.hidden = true;
-    badge.innerHTML = `<span class="abb-dot" aria-hidden="true"></span><span class="abb-text">Mount</span>`;
-    wrap.appendChild(badge);
-
-    const show = (state, text, busy) => {
-      badge.hidden = false;
-      badge.className = "astro-bridge-badge " + state + (busy ? " busy" : "");
-      badge.querySelector(".abb-text").textContent = text;
-    };
-
-    let fails = 0, poll = null;
-    async function probe() {
-      try {
-        const r = await fetch(rec.url + "/status", { cache: "no-store" });
-        if (!r.ok) throw new Error(String(r.status));
-        const s = await r.json();
-        fails = 0;
-        try { localStorage.setItem("astrolab_bridge_v1", JSON.stringify({ url: rec.url, ts: Date.now() })); } catch {}
-        if (s.connected === false) show("warn", "Mount off");
-        else {
-          const sim = s.kind === "simulator";
-          const hint = s.slewing ? "Slewing" : s.tracking ? "Tracking" : sim ? "Simulator" : "Connected";
-          show(sim && !s.slewing && !s.tracking ? "sim" : "ok", hint, !!s.slewing);
-        }
-      } catch {
-        badge.hidden = true;
-        // The bridge is likely just not running now — give up after ~1 min so we
-        // aren't probing localhost (and logging connection errors) indefinitely.
-        if (++fails >= 6 && poll) { clearInterval(poll); poll = null; }
-      }
-    }
-    probe();
-    poll = setInterval(probe, 10000);
-  }
-  setupBridgeBadge();
-
   /* Deep links (e.g. from the Library search): /guides#collimation, /missions#voyager-1.
      Opens the <details> the hash names (or the first one inside it), scrolls to it and
      flashes it. Pages that render their list late call AstroShell.openHash() after. */
@@ -312,12 +240,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addGlossary); else addGlossary();
 
   /* Anonymous usage counters (site-analytics, our own collector — see
-     privacy.html). Skipped on owner-only pages so their names never show up
-     in the counts, and on any host but the live one so beta and preview visits
+     privacy.html). Skipped on /admin, and on any host but the live one so beta and preview visits
      don't pose as real traffic. The script itself stands down on localhost and
      for DNT/GPC. */
   const top = location.pathname.split("/")[1] || "";
-  if (!PRIVATE.includes(top) && location.hostname === "astrolaboratory.net") {
+  if (top !== "admin" && location.hostname === "astrolaboratory.net") {
     const sa = document.createElement("script");
     sa.defer = true;
     sa.src = "https://analytics.thegnus.net/analytics.js";

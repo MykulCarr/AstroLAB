@@ -16,16 +16,14 @@ docs/NOTES.md), so try changes on beta instead.
 
 The site itself runs only on Cloudflare. Two tailnet pages (addresses in `YOUR-TURN.md`, not here, because this repo is public) show the beta workspace and the lookup
 list from OEMMEO (`C:\TEMP\AstroLAB-card-work\tailnet\server.mjs`, read only, tailnet only, started by the
-scheduled task "AstroLAB rework pages"). The telescope
-bridge (`node bridge/astrolab-bridge.js`) listens on `http://localhost:8765`
-only (bound to 127.0.0.1, started by hand), so it has no site line.
+scheduled task "AstroLAB rework pages").
 `/admin` exists on the custom domains only (`astrolab-bud.pages.dev/admin` is 404).
 
 ## Check and test
 - cmd: Restart the rework pages on Tailscale | where: OEMMEO, PowerShell | run: Start-ScheduledTask 'AstroLAB rework pages'
 - cmd: Run the admin + security tests | where: OEMMEO, PowerShell | run: npm test
 - cmd: Lint all JS (must be clean before committing) | where: OEMMEO, PowerShell | run: npm run lint
-- cmd: Unit-test the CORS and private-gate security helpers | where: OEMMEO, PowerShell | run: node tools/test-security.mjs
+- cmd: Unit-test the CORS and token security helpers | where: OEMMEO, PowerShell | run: node tools/test-security.mjs
 - cmd: Check the CSP in _headers covers every external host the site loads | where: OEMMEO, PowerShell | run: node tools/check-csp.mjs
 - cmd: Screenshot a beta page at phone, tablet and desktop size, report script errors | where: OEMMEO, PowerShell | run: node tools/beta-shot.mjs /sky
 - cmd: Screenshot the live site page instead of beta | where: OEMMEO, PowerShell | run: node tools/beta-shot.mjs /sky --live
@@ -54,9 +52,8 @@ only (bound to 127.0.0.1, started by hand), so it has no site line.
 - cmd: Anything shown as "current" that is out of date | where: OEMMEO, PowerShell | run: node tools/check-currency.js
 - cmd: Check every outbound link still resolves | where: OEMMEO, PowerShell | run: node tools/check-links.js
 
-## Sky alerts and telescope bridge (OEMMEO only)
+## Sky alerts (OEMMEO only)
 - cmd: Run the sky-alerts task now (every 30 min otherwise) | where: OEMMEO, PowerShell | run: schtasks /run /tn "AstroLAB sky alerts"
 - cmd: Show what sky alerts would send, send nothing | where: OEMMEO, PowerShell | run: node bridge/sky-alerts.js --dry-run
 - cmd: Send one test alert to Home Assistant | where: OEMMEO, PowerShell | run: node bridge/sky-alerts.js --test
-- cmd: Start the telescope bridge (Celestron mount, same network) | where: OEMMEO, PowerShell | run: node bridge/astrolab-bridge.js
 - cmd: Let the worker finish one AstroLAB to-do by itself, such as the next card (change 1 to do more) | where: OEMMEO, PowerShell | run: cd C:\Users\mwcdo\source\repos\projects-dashboard; python sync/worker.py --project astrolab --max 1

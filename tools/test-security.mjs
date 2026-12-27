@@ -7,7 +7,7 @@
    an allowance — a protocol downgrade. */
 
 import { corsHeaders, allowOrigin } from "../functions/lib/cors.js";
-import { requireAdmin, secretEquals, bearer } from "../functions/lib/admin-auth.js";
+import { secretEquals } from "../functions/lib/admin-auth.js";
 
 let fail = 0;
 const check = (desc, got, want) => {
@@ -46,8 +46,6 @@ check("every response carries vary: Origin", missingVary.length, 0);
 // --------------------------------------------------------- admin token ----
 console.log("\nAdmin token — functions/lib/admin-auth.js");
 
-const auth = (value) => new Request("https://x.test/api/storage", value ? { headers: { Authorization: value } } : {});
-
 check("identical secrets match", await secretEquals("s3cret", "s3cret"), true);
 check("different secrets reject", await secretEquals("s3cret", "s3crev"), false);
 check("prefix of the real token rejects", await secretEquals("s3cre", "s3cret"), false);
@@ -55,16 +53,6 @@ check("longer guess rejects", await secretEquals("s3cretX", "s3cret"), false);
 check("empty guess rejects", await secretEquals("", "s3cret"), false);
 check("unicode handled", await secretEquals("pä§§", "pä§§"), true);
 
-check("bearer strips prefix", bearer(auth("Bearer abc")), "abc");
-check("bearer is case-insensitive", bearer(auth("bearer abc")), "abc");
-check("bearer tolerates a raw token", bearer(auth("abc")), "abc");
-check("bearer with no header", bearer(auth(null)), "");
-
-const env = { ADMIN_TOKEN: "token-for-tests" };
-check("correct token allowed", await requireAdmin(auth("Bearer token-for-tests"), env), null);
-check("wrong token denied", (await requireAdmin(auth("Bearer nope"), env))?.status, 401);
-check("no header denied", (await requireAdmin(auth(null), env))?.status, 401);
-check("unset ADMIN_TOKEN denies everyone", (await requireAdmin(auth("Bearer anything"), {}))?.status, 401);
 
 // The whole point: a near-miss must not be cheaper to reject than a far-miss.
 const target = "A".repeat(64);

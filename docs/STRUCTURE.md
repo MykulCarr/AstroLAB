@@ -1,7 +1,7 @@
 # AstroLAB — Site Structure
 
-A personal astronomy dashboard: live launches & space weather, an observatory
-gallery of my own captures, and reference tools for planning what to look at.
+A personal astronomy dashboard: live launches & space weather, and
+reference tools for planning what to look at.
 
 - **Stack:** vanilla HTML/CSS/JS — no framework, no build step. Each page is a
   static `.html` file with one page-specific IIFE script.
@@ -15,8 +15,7 @@ gallery of my own captures, and reference tools for planning what to look at.
   (Cloudflare Access). Preview env binds `MEDIA` to the `astrolab-beta` bucket.
 - **Card pictures (beta only so far):** public R2 bucket `astrolab-pics` at `pics.astrolaboratory.net`, filled by
   `tools/cards/upload.mjs` on the `sketches` branch. Not bound to any Function.
-- **Storage:** R2 bucket `astrolab`, bound as `MEDIA`, holds Observatory media,
-  the `captures.json` manifest, the launch cache (`cache/launches-*.json`), probe positions (`cache/probes.json`) and
+- **Storage:** R2 bucket `astrolab`, bound as `MEDIA`, holds the launch cache (`cache/launches-*.json`), probe positions (`cache/probes.json`) and
   the sky-events calendar (`cache/ical-<year>.ics`).
 
 ---
@@ -35,10 +34,10 @@ Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
   Planets      (/planets)
     └ Mercury … Neptune (/mercury, /venus, /mars, /jupiter, /saturn, /uranus, /neptune) — no nav link; reached from Planets
     └ The Moon (/moon) — no nav link; reached from Planets and the home Moon tile
-  Observatory  (/observatory/) 🔒           Missions      (/missions)
+                                             Missions      (/missions)
                                               ├ The Frontier (/frontier) — who plans what, by country and company; linked from Missions and /moon
                                               └ one page per mission: /mission?id=<id> (one template, mission.html) — no nav link; reached from Missions
-  Telescope    (/telescope/)   🔒           Currents      (/currents)
+                                             Currents      (/currents)
                                               └ the 13 big programs: /jwst, /hubble, /roman, /rubin, /euclid, /gaia, /chandra, /desi, /simons-observatory, /eht, /ligo, /alma, /ska — no nav link; reached from Currents
   Fireballs    (/fireballs)                 Deep Sky      (/deepsky)
                                               └ Supernovae (/supernovae), Black holes (/blackholes), Fast radio bursts (/fast-radio-bursts), Gamma-ray bursts (/gamma-ray-bursts), Magnetars (/magnetars) — no nav link; reached from Deep Sky
@@ -60,8 +59,6 @@ AstroLAB
 ├─ The night sky (Row 1)
 │   ├─ The Sky ....... interactive all-sky star map (d3-celestial)
 │   ├─ Planets ....... tonight from your place, 60 days of planet events, a card per planet → its own page (/mars …), and one for /moon
-│   ├─ Observatory ... gallery of my own captures (R2-backed, admin upload)
-│   ├─ Telescope ..... mount control console (talks to a local bridge)
 │   ├─ Skywatch ...... "what did I see?" lookalikes + official UAP record
 │   ├─ Fireballs ..... CNEOS archive since 1988 + NASA eyewitness reports: map, chart, log, shower peaks
 │   ├─ Comets ........ visible comets, orbit map, coming perihelions (MPC orbits)
@@ -82,7 +79,7 @@ AstroLAB
     └─ Our Place ...... zoom-out journey, Moon → observable universe, 13 checked stops
 
 Footer links:  Help & About · Data Sources · Privacy · Terms
-Utility pages: 404 · Admin · Capture  (Eyepiece Tool moved under /telescope/, owner-only)
+Utility pages: 404 · Admin
 ```
 
 ---
@@ -118,24 +115,19 @@ Page-specific files:
 | Our Place in Space | [universe.html](universe.html) | [universe.js](assets/universe.js), [provenance.js](assets/provenance.js) | [universe.css](assets/universe.css) | `data/universe.json` |
 | Currents | [currents.html](currents.html) | [currents.js](assets/currents.js), [provenance.js](assets/provenance.js), astro-modal | [currents.css](assets/currents.css) | bundled studies list |
 | Program pages (/jwst, /gaia, … 13) | [jwst.html](jwst.html) etc. (one per program with `page:` in currents.js, `<main data-program data-news>`) | [currents.js](assets/currents.js) (exposes `window.Currents`, skips the hub), [currents-detail.js](assets/currents-detail.js), [program-page.js](assets/program-page.js) (shared), provenance | currents.css + planets.css + deep-page.css + library.css | `data/currents-detail.json`, Spaceflight News API |
-| Observatory 🔒 | [observatory/index.html](observatory/index.html) | [observatory.js](assets/observatory.js) | [observatory.css](assets/observatory.css) | `/api/captures`, `/media/*` |
 | The Sky | [sky.html](sky.html) | [sky.js](assets/sky.js), [sky-astro.js](assets/sky-astro.js), [sky-info.js](assets/sky-info.js), [sky-guide.js](assets/sky-guide.js), [sky-hop.js](assets/sky-hop.js), [sky-tonight.js](assets/sky-tonight.js), [sky-jump.js](assets/sky-jump.js), [sky-catalog.js](assets/sky-catalog.js), [sky-tools.js](assets/sky-tools.js) | [sky.css](assets/sky.css) | d3-celestial (self-hosted, `assets/vendor/`) |
 | Planets | [planets.html](planets.html) | [planets.js](assets/planets.js), [planets-cards.js](assets/planets-cards.js), [planet-orbits.js](assets/planet-orbits.js), [comet-orbit.js](assets/comet-orbit.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js), [sky-guide.js](assets/sky-guide.js), [provenance.js](assets/provenance.js) | [planets.css](assets/planets.css) | vendored `planets.json`, `data/bright-stars.json`, `data/planet-facts.json`, `/api/ical`, Spaceflight News API |
 | Mercury … Neptune | [mercury.html](mercury.html) … [neptune.html](neptune.html) (one per planet, `<main data-planet>`) | [planets.js](assets/planets.js) (filtered to the planet), [planet-page.js](assets/planet-page.js) (shared), [planet-map.js](assets/planet-map.js) (orbit map), + planet-orbits/sun-moon/sky-astro/comet-orbit/sky-guide/provenance | planets.css + deep-page.css + library.css | `data/planet-facts.json` (incl. `highlights`, `exploration`), `data/missions.json`, `/api/ical`, Spaceflight News API |
 | The Moon | [moon.html](moon.html) | [moon-page.js](assets/moon-page.js), + sun-moon/sky-astro/provenance | planets.css + deep-page.css + library.css + [moon.css](assets/moon.css) | `data/moon-facts.json`, `data/missions.json`, Spaceflight News API |
-| Telescope 🔒 | [telescope/index.html](telescope/index.html) | [telescope.js](assets/telescope.js), + [sky-astro.js](assets/sky-astro.js), [sky-catalog.js](assets/sky-catalog.js), [sky-hop.js](assets/sky-hop.js) for star-hop | [telescope.css](assets/telescope.css) | local bridge (see `bridge/`) |
 | Library | [library.html](library.html) | [library.js](assets/library.js) | [library.css](assets/library.css) | the data files it indexes (see ENGINEERING-SUMMARY) |
 | · This Month | [thismonth.html](thismonth.html) | [thismonth.js](assets/thismonth.js), [thismonth-nights.js](assets/thismonth-nights.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | library.css | `/api/ical`, `/api/digest` |
 | · Messier | [messier.html](messier.html) | [messier.js](assets/messier.js), [messier-tonight.js](assets/messier-tonight.js), [sun-moon.js](assets/sun-moon.js), [sky-astro.js](assets/sky-astro.js) | library.css | `data/messier.json` (incl. J2000 `ra`/`dec`) |
 | · Glossary | [glossary.html](glossary.html) | [glossary.js](assets/glossary.js), [glossary-link.js](assets/glossary-link.js) | library.css | `data/glossary.json` |
 | · Guides | [guides.html](guides.html) | [guides.js](assets/guides.js) | library.css | — |
-| Capture 🔒 | [capture.html](capture.html) | [capture.js](assets/capture.js) | [capture.css](assets/capture.css) + admin.css | upload APIs |
 | Admin 🔐 (/admin) | [admin/index.html](admin/index.html) | [admin-page.js](assets/admin-page.js) | [admin-page.css](assets/admin-page.css) + admin.css | `/api/admin/*` (health, run, settings) |
-| Add a capture 🔐 (/admin/upload) | [admin/upload.html](admin/upload.html) (absolute asset paths) | [admin.js](assets/admin.js) | [admin.css](assets/admin.css) | storage/upload/delete APIs |
 | Sources & Freshness | [sources.html](sources.html) | [sources.js](assets/sources.js) | [sources.css](assets/sources.css) | `data/sources.json`, `/api/freshness`, `data/open-questions.json` |
 | Help / Privacy / Terms | `help/privacy/terms.html` | *(static)* | library.css | — |
 | 404 | [404.html](404.html) | *(static)* | — | — |
-| Eyepiece Tool 🔒 | [telescope/eyepiece-tool.html](telescope/eyepiece-tool.html) | *(self-contained)* | — | — (owner-only since 2026-11-19: behind the /telescope/ gate, embedded in the Telescope console) |
 
 ---
 
@@ -144,11 +136,8 @@ Page-specific files:
 ```text
 AstroLAB/
 ├─ *.html                     # one file per public page (see table above)
-├─ observatory/index.html     # 🔒 owner-only — gated by a Function
-├─ observatory/data.json      # 🔒 seed data, gated with the page
 ├─ _routes.json               # keeps the root middleware off static assets
 ├─ .github/workflows/         # scheduled reseeds, curation check, weekly digest, nightly Skywatch scan, site health (404'd, see §6)
-├─ telescope/index.html       # 🔒 owner-only — gated by a Function
 ├─ manifest.json              # PWA manifest (app icons, shortcuts)
 ├─ sw.js                      # service worker: install eligibility + offline fallback only
 ├─ offline.html               # shown by sw.js when a page load fails offline
@@ -168,10 +157,7 @@ AstroLAB/
 │   ├─ MISSIONS-LIST.md       # the content rework: all 162 missions, which are big, tabs, order
 │   ├─ HANDOFF.md             # read first for card work: the credo in Mike's words, where it stands, the next card
 │   ├─ CARD-RECIPE.md         # how to finish a card (also read by the dashboard's worker)
-│   ├─ bridge.md              # how to run the local telescope bridge
-│   ├─ TEST-PLAN.md           # real-hardware test checklist (mount + phone capture)
 │   ├─ NOTES.md               # dated session notes (moved here — kept off the public site)
-│   ├─ private-features.md    # help.html copy for the owner-only pages, kept for restore
 │   ├─ screenshots/           # README images for the GitHub page (docs/ is 404'd, so never served)
 │   └─ tools.md               # local dev/ops scripts
 │
@@ -209,7 +195,6 @@ AstroLAB/
 │   ├─ comets-history.json    # 56 historical comets: story, facts, sources, unconfirmed, checked; `page` = has its own page
 │   ├─ messier.json           # Messier catalog
 │   ├─ glossary.json          # astronomy terms
-│   └─ (observatory seed data moved to observatory/data.json — gated)
 │
 ├─ functions/                 # Cloudflare Pages Functions (server-side)
 │   ├─ api/
@@ -236,12 +221,7 @@ AstroLAB/
 │   │   ├─ ical-seed.js       # token-gated calendar seeder (POST)
 │   │   ├─ digest.js          # tonight's-sky digest reader (R2 only, hides if stale)
 │   │   ├─ digest-seed.js     # token-gated digest seeder (POST)
-│   │   ├─ captures.js        # Observatory manifest (R2)
-│   │   ├─ upload.js update.js delete.js storage.js   # admin (passphrase)
-│   │   └─ mpu-create.js mpu-part.js mpu-complete.js  # multipart upload
-│   ├─ media/[[path]].js      # streams Observatory media from R2
 │   ├─ rss.js                 # GET /rss: What's New (notable items) as RSS 2.0
-│   ├─ media/_middleware.js   # gates /media/* behind the unlock cookie
 │   ├─ lib/cities.js          # GeoNames city lookup (geolocation)
 │   ├─ lib/cors.js            # shared CORS policy for the /api/* proxies
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
@@ -262,24 +242,14 @@ AstroLAB/
 │   ├─ lib/horizons.js        # probe list + Horizons request + R2 helpers (probes, probe-paths)
 │   ├─ lib/fireball-enrich.js # nearest-city columns for fireball rows (fireball.js + seed-fireballs)
 │   ├─ _middleware.js         # www→apex 301, 404s root config files (incl. gitignored
-│   │                         #   ones — .gitignore does not stop the deploy), gates
-│   │                         #   /capture
-│   ├─ lib/private-gate.js    # shared unlock logic (pages, /media/*, /api/captures)
-│   ├─ lib/_middleware.js     # 404s the served /lib/* path (exif.mjs et al.)
-│   ├─ {observatory,telescope}/_middleware.js  # gate the owner-only pages
+│   │                         #   ones — .gitignore does not stop the deploy)
 │   └─ {docs,bridge,tools}/_middleware.js  # 404 these subtrees (hide from public)
 │
-├─ lib/
-│   └─ exif.mjs               # EXIF parser (shared module)
-│
-├─ bridge/                    # LOCAL telescope bridge — relays mount commands
-│   ├─ astrolab-bridge.js     #   (runs on my machine; /bridge/* 404'd by middleware)
-│   ├─ start-bridge.cmd       #   double-click starter (Windows)
+├─ bridge/                    # LOCAL sky alerts to Home Assistant
 │   ├─ sky-alerts.js          #   "worth going outside" pings → Home Assistant webhook (Task Scheduler, 30 min)
 │   └─ vendor/satellite-js-5.0.0/  # SGP4 for ISS passes (MIT, verbatim copy)
 │
 └─ tools/                     # LOCAL dev/ops scripts (/tools/* 404'd by middleware)
-    ├─ nexlab-watch.js
     ├─ check-links.js         # link-liveness sweep over every dataset/page (§6)
     ├─ check-csp.mjs          # verifies _headers CSP against what pages load
     ├─ check-currency.js      # is anything shown as "current" actually stale?
@@ -328,7 +298,7 @@ hook runs under Git for Windows), `README.md` (the public GitHub front page: wha
 > **Not publicly served:** `wrangler pages deploy .` uploads the whole root and
 > Pages serves every static file (dotfiles included), and `_redirects` can't
 > 404 a file that exists. So a tiny `_middleware.js` Function in
-> `functions/{docs,bridge,tools,lib}/` returns 404 for those subtrees —
+> `functions/{docs,bridge,tools}/` returns 404 for those subtrees —
 > Functions run before static serving, so the docs and local-only bridge/tools
 > code stay in the repo but are unreachable on the live site.
 >
@@ -349,10 +319,6 @@ hook runs under Git for Windows), `README.md` (the public GitHub front page: wha
 >
 > **`.assetsignore` does not work here** — it was tried first; Pages ignored it
 > and served both the listed files and the ignore file itself.
->
-> Observatory's seed data lives at `observatory/data.json`, *inside* the gated
-> directory, not `data/`. At the old path it was public, which handed anyone
-> the contents of a page that is otherwise hidden.
 
 ---
 
@@ -383,12 +349,7 @@ hook runs under Git for Windows), `README.md` (the public GitHub front page: wha
 | `/api/ical-seed` | POST | `x-seed-token` | Rebuild the sky calendar (bypasses in-the-sky.org's bot challenge) |
 | `/api/digest` | GET | — | Tonight's-sky blurb, read from R2 (`null` if missing or >36h stale) |
 | `/api/digest-seed` | POST | `x-seed-token` | Publish tonight's digest, built by `tools/build-digest.js` |
-| `/api/captures` | GET | `PRIVATE_KEY` cookie | Observatory media manifest |
-| `/media/*` | GET | `PRIVATE_KEY` cookie | Stream a media object from R2 |
-| `/api/upload` `/api/update` `/api/delete` `/api/storage` | POST/GET | passphrase | Observatory admin |
-| `/api/mpu-create` `/api/mpu-part` `/api/mpu-complete` | POST/PUT | passphrase | Large-file multipart upload |
-| `/observatory/` `/telescope/` `/capture` | GET | `PRIVATE_KEY` cookie | Owner-only pages — 404 unless unlocked |
-| `/admin` `/admin/upload` | GET | Cloudflare Access (+ JWT check) | Owner admin page and capture uploader — the 404 page without a valid Access JWT |
+| `/admin` | GET | Cloudflare Access (+ JWT check) | Owner admin page — the 404 page without a valid Access JWT |
 | `/api/admin/health` | GET | Access | Snapshot ages, health job's open problems, latest job runs (GH_TOKEN), open questions |
 | `/api/admin/run` | POST `{file}` | Access + same Origin | Start a listed GitHub job (workflow_dispatch); 409 without GH_TOKEN (beta) |
 | `/api/admin/settings/<key>` | GET / PUT / DELETE | Access (+ same Origin for writes) | `alerts`, `notice`: read, save a validated value, back to default |
@@ -398,14 +359,8 @@ hook runs under Git for Windows), `README.md` (the public GitHub front page: wha
 | `/api/skywatch-public` | GET | — | Sightings Mike added: `[{url,title,site,date,where,note,suspect}]` |
 | `/api/admin/skywatch` | GET / POST | Access (+ same Origin) | Review lists; POST `{id, action: likely/open/reject, where, note, suspect}` |
 
-The whole owner-only surface sits behind one cookie: the four pages, the
-manifest, and the media files. Gating only the pages left `/api/captures`
-listing every capture and `/media/*` serving every file to anyone who asked —
-see the header comment in `functions/lib/private-gate.js`.
-
 **Bindings:** `MEDIA` (R2 bucket `astrolab`). Secrets are set in the Pages
-dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
-`PRIVATE_KEY`, optional `LL2_TOKEN`).
+dashboard / `wrangler` (e.g. `SEED_TOKEN`/`ADMIN_TOKEN`, optional `LL2_TOKEN`).
 
 ---
 
@@ -448,15 +403,15 @@ dashboard / `wrangler` (e.g. upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`,
   opened, scrolled to and flashed by `AstroShell.openHash()` in `astro-shell.js`;
   pages that render their list late call it again once the list exists (Missions does).
 - **Pages in a subdirectory must use absolute asset paths** (`/assets/…`, not
-  `assets/…`). Observatory and Telescope live one level down, where a relative
-  path would resolve to `/observatory/assets/…` and 404. This applies to
+  `assets/…`). `/admin` lives one level down, where a relative
+  path would resolve to `/admin/assets/…` and 404. This applies to
   `fetch()` calls in their JS too.
 - **Link to other AstroLAB pages without the `.html`** — `/messier`, not
   `messier.html`. Pages 308s the extensioned form to the clean one, which the
   sitemap and canonical tags already use, so the old style made Googlebot crawl
   a redirect on every link; Search Console flagged it as "Page with redirect" in
   August 2026. Use an absolute path (`/help`) so the link also works from
-  `/observatory/` and `/telescope/`.
+  `/admin`.
 - **A JS-rendered page needs standing prose in the HTML.** Pages whose content
   arrives by `fetch` served barely 30 words to a crawler, which reads as thin
   content. `/glossary`, `/messier`, `/launches`, `/missions` and `/sky` each end

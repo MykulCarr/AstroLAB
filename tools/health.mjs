@@ -73,7 +73,7 @@ async function betaGated() {
   return out;
 }
 
-// Owner-only pages and files that must never be served publicly (see functions/lib/private-gate.js).
+// Files that must never be served, and the telescope pages that moved off the site (December 27, 2026) and must stay gone.
 async function privateHidden() {
   const out = [];
   for (const p of ["/observatory/", "/telescope/", "/api/captures", "/media/probe.jpg", "/YOUR-TURN.md", "/TODO.md", "/docs/NOTES.md", "/README.md", "/MAINTENANCE.md"]) {

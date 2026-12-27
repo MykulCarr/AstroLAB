@@ -1,7 +1,7 @@
 {
     "name": "AstroLAB — Tonight & Beyond",
     "short_name": "AstroLAB",
-    "description": "A personal observatory and sky guide: live launches, space headlines, astronomical events, an interactive sky chart, and a gallery of telescope captures.",
+    "description": "A sky guide: live launches, space headlines, astronomical events, and an interactive sky chart.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#0a0f1a",

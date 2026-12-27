@@ -7,16 +7,14 @@
 
 ## What it is
 
-AstroLAB is a **personal astronomy dashboard and observatory journal** — one
-private site that answers "what's happening in the sky and in space right now,
-what can I see tonight, and what have I captured through my own telescope." It
-pulls live data from public space agencies and pairs it with a growing gallery
-of the owner's own astrophotography.
+AstroLAB is a **personal astronomy dashboard** — one site that answers "what's happening
+in the sky and in space right now, and what can I see tonight." It pulls live data
+from public space agencies.
 
 - **Audience:** one person (the owner) — a hobbyist astronomer. It's tuned for
   personal use, not a public product.
 - **Promise:** open it any night and get a clear picture of current space
-  conditions, upcoming events, and a home for everything captured through the scope.
+  conditions and upcoming events.
 - **Where it lives:** a fast static website on Cloudflare (no app to install;
   works on phone and desktop, installable as a PWA).
 
@@ -25,8 +23,8 @@ of the owner's own astrophotography.
 1. **The wider cosmos (live feeds)** — real-time conditions and events from
    official sources: solar/space weather, near-Earth objects, active missions,
    rocket launches, and the world's major research programs.
-2. **My observatory (personal tools)** — plan and record personal observing:
-   a star map, a telescope console, and a gallery of captured images.
+2. **The sky tonight** — plan an evening outside: a star map and what's up from
+   your place.
 3. **The library (reference)** — the month's celestial calendar, the Messier
    catalog, a glossary, and how-to guides.
 
@@ -58,20 +56,13 @@ with rise/set times, darkness and clouds for that place. It is kept on the devic
 | **Supernovae** | A full page under Deep Sky (its card there links to it; it is no longer in the top nav). Exploding stars in plain language: the two ways a star blows up (and why a nova isn't one), fifteen famous supernovae from SN 185 and the Crab to SN 1987A and SN 2023ixf — filterable by our galaxy or others — and seventeen landmark studies from Baade & Zwicky (1934) to JWST's neutron star in SN 1987A (2024), each linked to the paper and filterable by topic (dark energy, neutrinos, elements, light echoes…). Ends with where to catch the next one. |
 | **Our Place in Space** | A zoom-out journey in thirteen stops, from the Moon to the edge of the observable universe — the Sun, the rocky and giant planets, the asteroid and Kuiper belts, Voyager in interstellar space, the Oort Cloud, the nearest stars, the Milky Way, Andromeda, the cosmic web. Each stop gives its distance (with how long light takes), a few checked facts with their source, and links to the pages here that go deeper; a sticky ruler shows how far out you are. |
 | **Currents** | A curated directory of the world's ongoing astronomical research programs and instruments, filterable by theme and status. The thirteen biggest observatories (Webb, Hubble, Rubin, Gaia, …) each have their own page: what it is, its story so far, key numbers, sources and the latest headlines naming it. |
-| **Observatory** 🔒 | The owner's own captured images — a browsable gallery with a private upload flow (`/admin/upload`). |
 | **Admin** 🔐 | The owner's control page at `/admin`, behind a Cloudflare sign-in: whether the site and its data are healthy and fresh, the scheduled jobs with a "run now", open curation questions, the Skywatch review queue (sightings people filmed: likely explained, unverified, or not real), and two settings — the email alert rules and a one-line site notice. |
 | **The Sky** | An interactive star chart for the owner's place and time. Point at anything for its name; tap it to learn what it is, where it is now, when it rises and sets, what it looks like by eye, binoculars and telescope, and the best time of year — and *How to find it* walks you there hop by hop from a bright star; search or *Jump to* planets, bright stars, all 88 constellations (each with its brightest stars), galaxies, nebulae and clusters — every jump frames the object closely with its neighbours in view. Beside the chart: the Moon's real phase, how dark it is, the cloud forecast for the chosen hour, and **Tonight** — planets up in darkness, the best deep-sky objects and the next few nights' events. Full screen adds a bigger chart, a mouse-over readout, night-vision red, a time-lapse and layer toggles. Works on phones, including turned sideways. |
 | **Planets** | Mercury to Neptune tonight from the owner's place — when each is up and where, how bright, its phase and size, the nearest bright star to find it by, and a tap into the Sky chart at its best moment. Below: the planet events of the next 60 days (oppositions, elongations, conjunctions, the Moon passing by), each with a line on why it matters, and a card per planet that opens its own full page (/mars, /jupiter, …): that planet tonight with a small map of the solar system showing where it and Earth are in their orbits today (and how long its light takes to reach us), its events for the next year beside it, NASA facts and highlights (Olympus Mons, the Great Red Spot, Saturn's hexagon…), what you'll see by eye, binoculars and telescope, an *Exploration so far* timeline (every visit from the first flyby on, with what each one found, linked to its mission page), the spacecraft there now and before, and the latest headlines naming it. Major planet events also appear in the What's New feed and the owner's Home Assistant pings. **The Moon** has its own page too (/moon, also where the home page's Moon tile goes): tonight's phase and when it rises and sets, the month's quarters, NASA facts, fourteen seas and craters to find with binoculars — the ones on the day/night line tonight marked as best now — the spacecraft there, coming and before, and the latest headlines. |
-| **Telescope** 🔒 | A control console that talks to the owner's physical mount (via a small program running on their own computer). *Star-hop there* lists a route from a bright star to the chosen target — directions by eye or finder, and a GoTo on every step so the mount walks you there and a drifting alignment shows up early. Alongside it, a small sky-alerts script on that computer pings the owner's Home Assistant when it's worth going outside: aurora, clear skies, a bright ISS pass, or a major sky event. |
 | **Library** | One search box across everything you can look up on the site — 110 deep-sky objects, constellations, planets, 162 missions, sky events, guides, glossary terms, Skywatch lookalikes — with each result opening the exact item; below it, the same index browsed by type. Messier entries show whether each object is up tonight from your place and open it on the Sky chart. Glossary is an A–Z list whose terms pop up their definitions — and those terms are linked (in italics) at their first mention in every section of every page: hover for a quick hint, tap for the full definition with links to more on the site and the official source. The Library also lists where every section's data comes from. Guides are cards that open into a reading view. Reference hub → This Month (a 30-night *best nights* planner for your saved place — how long each night is truly dark with the Moon down, best nights highlighted, tap one to see that sky — then the month's calendar, plus a short daily "Tonight" blurb written by an AI helper when it's reachable), Messier catalog, Glossary, Guides. |
 
-🔒 **Observatory and Telescope are owner-only**, along with the eyepiece
-capture page (/capture). They don't appear in the navigation and return a normal
-"page not found" for anyone else. The owner unlocks them once per device by
-visiting the page with a key in the URL, which remembers the choice for a year.
-The lock covers the captured photos and videos themselves, not just the pages
-that show them. This hides everything from visitors and search engines; it is
-not a security boundary, so nothing sensitive should go there.
+The Observatory, Telescope and Capture pages moved to a project of their own on December 27, 2026 and are no longer part of the site. The sky-alerts script
+stays here: it runs on the owner's computer and pings their Home Assistant when it's worth going outside (aurora, clear skies, a bright ISS pass, a major sky event).
 
 🔐 **Admin is different:** /admin and the upload page behind it need a real
 Cloudflare sign-in, checked again by the site itself.
@@ -97,11 +88,7 @@ a phone that view fills the whole screen.
   site stays fast and never breaks when an upstream API throttles requests.
 - **Low-cost & low-maintenance:** static hosting + serverless functions means
   near-zero running cost and nothing to patch or keep online manually.
-- **Owns its data:** captured images and their details live in the owner's own
-  cloud storage, not a third-party gallery service.
 
 ## Status
 
-Feature-complete and deployed. The only open items are real-hardware tests of the
-telescope mount and the phone-capture upload flow. (See the project memory for
-live status.)
+Feature-complete and deployed; the content rework is on beta (docs/HANDOFF.md).

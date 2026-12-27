@@ -21,9 +21,8 @@ const OG_IMAGE = "/brand/astrolab-og.png";
 const CHECK = process.argv.includes("--check");
 
 /* Public pages only. Left out on purpose:
-     admin.html, capture.html   — noindex owner tools
-     404.html                   — error page
-     observatory/, telescope/   — gated, must never appear in a sitemap */
+     admin/                     — noindex owner page
+     404.html                   — error page */
 const PAGES = [
   ["index.html", "/", "1.0", "daily"],
   ["spaceweather.html", "/spaceweather", "0.9", "hourly"],
