@@ -151,13 +151,13 @@
           "detail": "after a day of checkout in high Earth orbit"
         },
         {
-          "h": 91.35,
+          "h": 115.37,
           "at": "arrive:0.9",
           "label": "Farther than Apollo 13",
           "detail": "passes the 1970 crewed distance record of 248,655 mi"
         },
         {
-          "h": 96.42,
+          "h": 120.42,
           "at": "farside:0.5",
           "label": "Closest approach",
           "detail": "about 4,067 mi above the far side; a record 252,756 mi from Earth two minutes later"
@@ -171,10 +171,10 @@
       ]
     },
     "checked": {
-      "date": "2026-12-22",
-      "source": "NASA: Historic 2026, From Moon to Mars (Dec 22, 2026)",
-      "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
-      "changed": false
+      "date": "2026-12-27",
+      "source": "NASA: Artemis II flight day 6, lunar flyby updates",
+      "url": "https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-lunar-flyby-updates/",
+      "changed": true
     }
   },
   {
@@ -9918,14 +9918,14 @@
         }
       ],
       "next": {
-        "when": "planned March 2027",
-        "label": "European orbiter in science orbit (480 × 1,500 km)"
+        "when": "planned April 2027",
+        "label": "Science phase begins at Mercury"
       }
     },
     "checked": {
-      "date": "2026-12-22",
-      "source": "ESA Operations on X (Dec 18, 2026)",
-      "url": "https://x.com/esaoperations/status/2133850799381864876",
+      "date": "2026-12-27",
+      "source": "ESA: latest updates on BepiColombo",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
       "changed": true
     }
   },
@@ -13306,7 +13306,7 @@
       {
         "date": "planned December 24, 2026",
         "heading": "Venus flyby to 24 degrees",
-        "body": "The next Venus flyby is due to raise the orbit's tilt to about 24 degrees, starting the mission's high-latitude phase. Later flybys in a proposed extension would take it to 33 degrees."
+        "body": "This Venus flyby was due to raise the orbit's tilt to about 24 degrees, starting the mission's high-latitude phase. As of December 27, 2026, we haven't found word from ESA of how it went. Later flybys in a proposed extension would take it to 33 degrees."
       }
     ],
     "firsts": {
@@ -13365,16 +13365,21 @@
           "date": "2025-02-18",
           "label": "Venus flyby 4",
           "detail": "orbit tilted to 17°"
+        },
+        {
+          "date": "2026-12-24",
+          "label": "Venus flyby 5",
+          "detail": "planned, to tilt the orbit to 24°; ESA hasn't reported the result yet"
         }
       ],
       "next": {
-        "when": "24 December 2026",
-        "label": "Venus flyby, tilt to 24°"
+        "when": "February 6, 2027",
+        "label": "Close pass of the Sun"
       }
     },
     "checked": {
-      "date": "2026-11-23",
-      "source": "ESA",
+      "date": "2026-12-27",
+      "source": "ESA: Solar Orbiter perihelia and flybys",
       "url": "https://www.esa.int/articles/about-us/directorates/science/solar-orbiter/solar-orbiter-perihelia-and-flybys",
       "changed": true
     }

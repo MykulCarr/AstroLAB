@@ -762,7 +762,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
   - **To the Moon** it's the shape, not to scale, and the page says so. Times are Eastern.
   - Checks, in the card work folder: `went-check.mjs` opens all 51 and presses all 265 moments at three sizes, checks the tab starts right under the buttons, and takes photos (`NOAPI=1` plays JPL being down). `went/meet.mjs` measures how close each ship comes to its planet on the date we give; all 57 meetings are within 2.2% of its distance from the Sun. `slow2.mjs mission-cards went=#wentPlay` times playing on a slow machine: 16% busy.
   - BepiColombo asks JPL for 1,000 points now, not 500 (`functions/lib/horizons.js`), because it missed Mercury by 1.5 million miles between points. Beta kept its older copy when this went up; it renews itself within a day.
-  - **Today's live `/missions` has mistakes that this tab doesn't:** Artemis II's "Farther than Apollo 13" and "Closest approach" are exactly a day early (right: April 6, 2026, 1:57 pm and 7:00 pm Eastern), BepiColombo's next date says March 2027 (ESA says April), and Solar Orbiter's next date has passed. Live isn't changed. Mike was asked on December 27; no answer yet.
+  - **Three mistakes on the live `/missions` are fixed** (December 27, Mike's yes in the chat): two Artemis II moments were a day early, BepiColombo's next date said March 2027 (ESA: April), and Solar Orbiter's had passed. Live's `data/missions.json` still says ESA hasn't reported Solar Orbiter's December 24 pass; change that there too when it does.
   - Checked too: lint, tests, card checker, the 26 source links, 14 menu widths, beta. Not checked: a real phone, a real old computer, other browsers.
 - **The tabs don't wait for JPL.** They used to, up to 7 seconds when nobody had asked in a while. `slow-jpl.mjs` in the card work folder plays a slow JPL and a script that won't load.
 - **It all comes from the cards.** `fly` says a mission is still going: `in` (earth, moon, sunward, outward, sun, rocks, mars, road, far, or gone), `since`, and `up` (usual height), `at` (its name in `/api/probes`), `crew`, `short`, `until`. `ahead` is `[last day it can still be ahead, words for the date or "" for that exact day, what happens]`. The page drops a date once it passes, and `check-cards.mjs` then asks for a new one. It also fails if a card says "Finished" while `fly` says it's going.
@@ -1087,7 +1087,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 1. **Read Mike's word on Where they went**, in the chat or on the checklist. Fix that first.
 2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass, where ESA had said nothing yet. Update the card and its `ahead`. Checked the evening of December 27: neither had happened, and both cards say so.
-3. **The Missions page, fourth tab: Timeline.** Then How it works. One at a time, each shown first. If Mike says yes to fixing the live flight dates, do that first, in `data/missions.json` on `main`, one entry at a time.
+3. **The Missions page, fourth tab: Timeline.** Then How it works. One at a time, each shown first.
    When all five are OK: point the site menu's Missions, the cards' "Missions" crumb and the front page's box at it, and give the checklist row `beta` and `added`.
 4. Then CONTENT-PLAN.md row 5: Launches and The Frontier.
 
