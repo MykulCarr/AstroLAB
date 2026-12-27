@@ -49,7 +49,7 @@ A telescope or a station gets How it works instead of The flight. Each big card 
 
 **A short card** is one page: what it did, why it matters, how it ended or where it is, numbers, the story in a few dated steps, one odd or unknown thing, a place to see it or its twin, sources.
 
-**The section's page, begun December 27, 2026** (`/concepts/mission-cards`; Flying now is on beta): Flying now · Find one · Where they went · Timeline · How it works. The flight maps and replays on today's Missions page carry over; don't lose them.
+**The section's page, begun December 27, 2026** (`/concepts/mission-cards`; Flying now is OK, Find one is on beta): Flying now · Find one · Where they went · Timeline · How it works. The flight maps and replays on today's Missions page carry over; don't lose them.
 
 **Name:** Missions.
 

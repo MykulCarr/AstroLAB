@@ -145,8 +145,7 @@ URL, not a cache-busted one.
 - **Secrets** live in the Pages dashboard / `wrangler`, never in the repo. Local
   secret files live in `~/.secrets/astrolab/` (moved there 2026-12-03):
   `beta-access.json` (Access service token, read by `tools/beta-shot.mjs`),
-  `beta-admin-token` (beta's `ADMIN_TOKEN`, used by hand), `beta-private-key.txt`
-  (beta's Observatory unlock key; keep it letters and numbers — a `#` in `?key=` never reaches the server) and
+  `beta-admin-token` (beta's `ADMIN_TOKEN`, used by hand) and
   `astrolab-alerts.json` (HA webhook, read by `bridge/sky-alerts.js`).
   Logs/state (`~/astrolab-alerts.log`, `-state.json`) stay in home.
 - **`YOUR-TURN.md` (git-ignored)** is the checklist of steps only Mike can do —

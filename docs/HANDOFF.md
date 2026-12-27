@@ -148,11 +148,11 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   list now lives in Impacts, so leave it off the new page and link to `/concepts/impact-cards#passing`.
 - **Space telescopes** is written, all 16, and in the missions menu. Hubble and James Webb: **"all good"** (Mike, December 27, in the chat). The 14 short ones, `cobe`, `chandra`, `wmap`, `spitzer`, `swift`, `fermi`, `kepler`, `herschel`, `planck`, `gaia`, `tess`, `euclid`, `spherex`, `roman`, are on beta since December 27 (`sketches` `7dd640f`). **OK** ("good stuff - OK", December 27, in the chat).
 - **Rockets and private flights** is written, all 15, and in the missions menu. New Shepard and Electron were OK before. The 12 short ones, `falcon-1`, `dragon-cots`, `falcon9-landing`, `falcon-heavy`, `vss-unity`, `crew-dragon-demo2`, `inspiration4`, `axiom-1`, `starliner-cft`, `vulcan`, `polaris-dawn`, `new-glenn` (`6202d80`), and **Starship** (`starship`), with its own tab Both halves (`f6e1f28`). **OK** (the same message).
-- **So all 167 mission cards are written.** **All 167 are OK'd.** What's left of Missions is its own page, begun December 27: `https://beta.astrolaboratory.net/concepts/mission-cards`. The map on top and the first tab, **Flying now**, are on beta (`sketches` `66f62c2`, `2bb4b4b`). **Not seen yet.** See "The section's own page: Missions" below.
+- **So all 167 mission cards are written.** **All 167 are OK'd.** What's left of Missions is its own page, begun December 27: `https://beta.astrolaboratory.net/concepts/mission-cards`. The map on top and the first tab, **Flying now**: **OK** (December 27, in the chat). The second tab, **Find one**, is on beta (`sketches` `2c4436c`). **Not seen yet.** See "The section's own page: Missions" below.
 - **Mike's second batch of pages** changed about 17 cards on beta (`3623977`): travel advice, museum hours, the Murchison quote, a full-size Perseverance at NASA Headquarters, JPL's free tours.
-- **The Observatory and Telescope pages come off the public site: Mike decided it** (December 27, in the chat): "yes we want that just disassociated to the public site - nothing to be tied to it at least for now". Kept, not thrown away.
-  Step 1 is done: all three captures, their thumbnails and `captures.json` are copied to `C:\TEMP\AstroLAB-captures` (424 MB, outside the site folder; every file checked to be complete, not watched). Nothing has been removed.
-  **Ask before the rest:** where the pages should live (a small local project of their own is the suggestion), then taking `/observatory/`, `/telescope/`, `/capture`, `/media`, `/api/captures`, the upload side of `/admin` and the menu links off the live site, then a purge of the edge cache. Visitors already get a 404 on them, so it isn't urgent.
+- **The Observatory and Telescope pages are off the site** (December 27, Mike's yes in the chat). They live in `C:\TEMP\Projects\Celestron Manager`, which runs on this PC only, with the captures. Live and beta answer 404. `main` is merged into `sketches`.
+  Pages kept serving the deleted pages from earlier deployments, so `functions/_middleware.js` answers 404 for them on purpose. A few old scripts under `/assets/` still answer from Cloudflare's cache; they hold nothing private.
+  The captures are also still in the `astrolab` bucket, with no address that serves them. Don't delete them without asking.
 
 ## How this section differs from Impacts
 
@@ -746,10 +746,16 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 ### The section's own page: Missions
 
-`concepts/mission-cards.html`, `.js`, `.css` and `fleet-map.js`. Tabs, settled: Flying now, Find one, Where they went, Timeline, How it works. The last four say they aren't built yet.
+`concepts/mission-cards.html`, `.js`, `.css` and `fleet-map.js`. Tabs, settled: Flying now, Find one, Where they went, Timeline, How it works. The last three say they aren't built yet.
 
 - **On top: where every working ship is right now**, in three pictures: Near home, The planets, All the way out. Tap a dot for its distance, how long radio takes, how fast the gap is changing and what it's doing. Directions are real, except near Earth, and the page says so. It draws only when something changes.
 - **Flying now:** Coming up (dates, with a countdown when the day is known), Everyone still working (41, by place), What the big ones are up to, Farther off, Lately lost.
+- **Find one** (`mission-find.js`, loaded the first time the tab opens): all 167, with a search, the ten groups, where to, who sent it, when, People aboard, and four ways to sort. "Start here" is a hand-picked order of the 22 big ones, then newest first.
+  - **The search looks inside the whole card**, not just its first lines, so "Laika" or "golden record" works. When the word isn't in what you can see, the row says it's inside. A name typed exactly comes first.
+  - `record.mjs` writes `find-cards.json` (51 KB) and `find-words.json` (every word and which cards have it, 274 KB, 85 on the wire). The words load only when someone starts a search. `check-cards.mjs` fails if either is out of date.
+  - Where to, who sent it and people aboard are `trip` on the card, set in `page/missions/find.py`. It stops at any label the card's own words don't back up. **"Where to" means where it was sent**; a planet it only swung past for a push doesn't count, and the page says so. The year and "Hasn't left yet" come from the card's date by themselves.
+  - On a phone the groups are a pull-down. As buttons they pushed the answers off the screen, so you'd type and see nothing happen.
+  - `find-check.mjs` in the card work folder tries the searches and filters and takes the photos, in about 20 seconds.
 - **It all comes from the cards.** `fly` says a mission is still going: `in` (earth, moon, sunward, outward, sun, rocks, mars, road, far, or gone), `since`, and `up` (usual height), `at` (its name in `/api/probes`), `crew`, `short`, `until`. `ahead` is `[last day it can still be ahead, words for the date or "" for that exact day, what happens]`. The page drops a date once it passes, and `check-cards.mjs` then asks for a new one. It also fails if a card says "Finished" while `fly` says it's going.
 - **Change them in `page/missions/fly.py`** in the card work folder, then run `record.mjs`, which writes `fleet-cards.json`. When a crew changes, change `crew` too.
 - **Positions:** `/api/probes` now has eight more craft and which way each one lies (`lon`, `lat`). A craft marked `ended` keeps its last reading and isn't asked about again. JPL has no file for Tianwen-2, so its asteroid stands in. All 31 take JPL about 7 seconds.
@@ -1070,17 +1076,16 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 ## Next
 
-1. **Read Mike's word on the Missions page's map and Flying now**, in the chat or on the checklist. Fix that first.
-2. **The Observatory and Telescope pages:** decided, and the captures are copied. The rest waits for where they should live and a yes to the live change ("Where it stands").
-3. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest). Update the card and its `ahead`.
-4. **The Missions page, second tab: Find one.** Search, the ten groups, big ones first, and filters worth having (people aboard, where to, when). The Impacts page's Cards tab is the model. Then Where they went (carry over the flight maps and replays from today's `/missions`), Timeline, How it works. One at a time, each shown first.
+1. **Read Mike's word on Find one**, in the chat or on the checklist. Fix that first.
+2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest). Update the card and its `ahead`. Checked the evening of December 27: neither had happened, and both cards say so.
+3. **The Missions page, third tab: Where they went.** Carry over the flight maps and replays from today's `/missions`; don't lose any. Then Timeline, How it works. One at a time, each shown first.
    When all five are OK: point the site menu's Missions, the cards' "Missions" crumb and the front page's box at it, and give the checklist row `beta` and `added`.
-5. Then CONTENT-PLAN.md row 5: Launches and The Frontier.
+4. Then CONTENT-PLAN.md row 5: Launches and The Frontier.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27ze`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zf`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1608,5 +1613,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs`, and fix those first. The Missions page's top map and its first tab, Flying now, are on beta: (say OK, or what to change). The Observatory and Telescope pages: (say where they should live, and yes or no to taking them off the live site). Check the news on Artemis III's rollout and on the space station's third spacewalk, and update both cards and their "ahead" dates if anything changed. Then build the Missions page's second tab, Find one, and show me on beta before the next. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs`, and fix those first. The Missions page's second tab, Find one, is on beta: (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's third spacewalk, and update both cards and their "ahead" dates if anything changed. Then build the Missions page's third tab, Where they went, carrying over the flight maps and replays from today's Missions page, and show me on beta before the next. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```
