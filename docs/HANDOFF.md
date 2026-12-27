@@ -133,7 +133,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   `2d6fe4e` Luna 2 to Chandrayaan-1 (9), `95dd311` Lunar Reconnaissance Orbiter to Chandrayaan-2 (7), `f22872c` Chang'e 5 to Chang'e 7 (10). The group is in the missions menu.
 - **People to the Moon** is done, all 15, and in the missions menu. **All OK** (Artemis II and the 11 short ones: December 27, in the chat). The address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`, with `artemis-2`, `apollo-1` and so on.
 - **Stations and shuttles** is done, all 13. **All OK** ("THESE ARE GOOD", December 27, in the chat). Own tabs: Over your house (`iss`) and The night before (`sts-51l`).
-- **First steps in orbit** is written, all 12, on beta since December 27, and in the missions menu. **Not seen yet.** Sputnik 1 (`sputnik-1`) has Catch the beep, Vostok 1 (`vostok-1`) has Once around (`sketches` `7d3c52c`). The ten short ones: `d33ff8f`.
+- **First steps in orbit** is written, all 12, on beta since December 27, and in the missions menu. **"They look great"** (Mike, December 27), and so are the five extras. Sputnik 1 (`sputnik-1`) has Catch the beep, Vostok 1 (`vostok-1`) has Once around (`sketches` `7d3c52c`). The ten short ones: `d33ff8f`.
 - **The five famous ones that were missing** are written, on beta since December 27 (`2ae6d40`, `d1282ea`, `b6b8ca8`): `sputnik-2`, `sts-61`, `vega`, `mars-global-surveyor`, `clementine`, each in its own group. **Not seen yet.**
 - **Mike answered lookups 1, 3, 4 and 5** (December 27) and saved the papers. Tianwen-2, Clavius, Theophilus, Crisium, Tunguska, Aguas Zarcas and two source notes are changed on beta (`52fd54e`).
 - **The live site's DART and Apollo 11 numbers are fixed** (Mike's yes, December 27; `d1333bb`, live the same day).
@@ -147,6 +147,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   it was listing finished cards as "up next". Fixed December 25.
 - Page tabs shown to Mike, built after the cards: Right now, Cards, Aurora tonight, Famous storms, How it works. The asteroid
   list now lives in Impacts, so leave it off the new page and link to `/concepts/impact-cards#passing`.
+- **Space telescopes** are begun, on beta since December 27: Hubble (`hubble`, `c481fe5`) with How long it's got, and James Webb (`webb`, `c987a61`) with Two sets of eyes. **Not seen yet.** The 14 short ones are next. The group isn't in the missions menu until they're done.
 
 ## How this section differs from Impacts
 
@@ -980,6 +981,15 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - **Sources disagree**, and the card says so: NASA's round distance and speed against JPL's, Wikipedia's 57 minutes behind the Moon against 54, five or six impact flashes.
 - `/sources` will need the photographers named on the people cards (NASA/Joel Kowsky, Bill Ingalls, Kim Shiflett, Frank Michaux, Cory Huston, Helen Arase Vargas and the ones on Artemis II).
 
+### Hubble and James Webb (December 27, 2026)
+
+- Writers: `hubble.py` and `webb.py` (run with `x` to keep their time). Both are in the group `scopes`. Pages, pictures and tools are in `scopes/`: `get.mjs`, `rd2.py`, `g.py`, `ps.mjs`, `nid.mjs`, `wi.mjs`, `cdl.mjs`, `sheet.py`, `cols.py`.
+- **How long it's got** (`concepts/card-sinking.js`, field `sinking`, `hubble-sinking.json`): Hubble's real height every month since 1990 (JPL Horizons) with the Sun's activity (GFZ Potsdam), then a push of your own. Rebuild the data in `scopes/hst/`: `get.mjs`, `pack.py`, `fit3.py`, `data.py`, in that order. The air is Australia's space weather formula, tuned to how Hubble has really fallen. With no push it says 2032 or 2033; NASA says 10 percent by September 2032 and 50 percent by December 2033.
+- **Two sets of eyes** (`concepts/card-eyes.js`, field `eyes`): eight pairs that ESA already lined up (`esawebb.org/images/comparisons/`, 42 of them), cut by `scopes/eyes.py`. It fits any two pictures of the same place.
+- **Sources disagree, or we left it out:** the *Naked Gun* wall picture (found for the Titanic, not for Hubble; the `sts-61` card still says it, so recheck that line). Webb's budget cuts (the page with the numbers refuses scripts, and nobody said what Congress did). The secret ship and pirates story: no source found.
+- **`/sources` will need:** JPL Horizons, GFZ Potsdam (CC BY 4.0), Australia's space weather service, ESA/Webb and ESA/Hubble (CC BY 4.0, with the names on each pair), Arianespace/ESA/NASA/CSA/CNES (CC BY 2.0), Dual Freq (CC BY 2.5), Jud McCranie (CC BY-SA 4.0), Eric Long/Smithsonian (CC0). It must stop saying no ESA picture is shown.
+- **Already found for the 14:** Roman went up August 30, 2026, and on December 22 NASA said its coronagraph met its goal. Swift fell on November 4, 2026, after Katalyst's LINK robot couldn't catch it. ScienceDaily (December 14, 2026) has Euclid finding the farthest quasar. `scopes/` has pages on Swift, Spitzer and Roman (`w-nro.txt` is really Roman's Wikipedia page).
+
 ### First steps in orbit, and the five extras (December 27, 2026)
 
 - Writers: `sputnik.py` (writes `sputnik-1` and `vostok-1`; run with `x` to keep their time), `cards20.py` (the ten short ones), `cards21.py` (the five extras, **the short-card model to copy now**). Pages and tools are in `first/`; pictures come from `first/mk20.py`.
@@ -1024,16 +1034,16 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 ## Next
 
-1. **Read Mike's word on the 17 new cards** (first steps in orbit and the five extras), in the chat, on the checklist, or on the Your-turn step. Fix what Mike says first.
+1. **Read Mike's word on Hubble and James Webb**, in the chat or on the checklist. Fix what Mike says first. (The 17 before them: "They look great", December 27.)
 2. **Read the lookup answers** in `YOUR-TURN.md` (ticked lines with `— Mike:`) and Downloads. Change the card *and* its writer, then add the key to `DONE` in `blocked-list.py`. `from-mike/apply.py` shows how; `from-mike/txt.py` turns saved pages into text.
-3. **News:** Artemis III's rollout (due December 28) and the space station's third spacewalk (December 29 at the earliest). Both cards were right on December 27.
-4. **Space telescopes**, 16 cards: Hubble and James Webb first, each with a tab of its own, then the 14 short ones. Link Hubble to `sts-61`. When done, add the group to `TRIPS` in `site-menu.js`.
+3. **News:** Artemis III's rollout (due December 28) and the space station's third spacewalk (December 29 at the earliest). Both cards were right on December 27, about 3:35 pm.
+4. **The 14 short space telescopes:** COBE, Chandra, WMAP, Spitzer, Swift, Fermi, Kepler, Herschel, Planck, Gaia, TESS, Euclid, SPHEREx, Roman. Copy `cards21.py`, with `cat` `scopes`. Look for this month's news on each one still flying. Then add `scopes: "Space telescopes"` to `TRIPS` in `site-menu.js`.
 5. Then rockets and private flights, and last the Missions page itself.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27x`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27z`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1043,7 +1053,8 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | --- | --- |
 | Sputnik 1: 70 years on October 4, 2027; Sputnik 2 and Laika, November 3, 2027 | September 2027 |
 | Tianwen-2: 65 or 100 feet? A second sample? It leaves about April 2027 | monthly |
-| Hubble: still taking pictures? The STS-61 card says so | every 3 months |
+| Hubble: what companies answered NASA (due about November 30, 2026), any mission approved, still on one gyro, its height and forecast (rerun `scopes/hst`). The STS-61 card says it's still taking pictures | January 2027, then every 3 months |
+| James Webb: is Hebe confirmed? The three maybe-moons of STORM 58? Still MoM-z14 for the farthest galaxy? TRAPPIST-1e's air? | monthly |
 | Space station: the third spacewalk (December 29, 2026 at the earliest) to hook up the new pump's four lines, and is the cooling loop back? Did the President sign the law keeping it to 2032? | December 30, 2026, then monthly |
 | Who is aboard the space station and Tiangong: both cards name people. Zhu Yangzhu's year ends about May 2027 | monthly |
 | Tiangong: the fourth piece and the Xuntian telescope, both planned for 2027. The gap between American stations: GAO's decision in 2027 | every 3 months |
@@ -1547,5 +1558,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs`, and read my lookup answers in YOUR-TURN.md (the ticked lines, and the pages I saved in Downloads), and fix those first. First steps in orbit are all on beta (Sputnik 1, Vostok 1 and the ten short ones), and so are the five famous ones that were missing (Sputnik 2, the Hubble repair, Vega 1 and 2, Mars Global Surveyor, Clementine): (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's new pump, and update both cards if anything changed. Then go on with space telescopes: Hubble first, then James Webb, then the 14 short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs`, and read my lookup answers in YOUR-TURN.md (the ticked lines, and the pages I saved in Downloads), and fix those first. Hubble and James Webb are on beta: (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's new pump, and update both cards if anything changed. Then go on with the 14 short space telescopes: COBE, Chandra, WMAP, Spitzer, Swift, Fermi, Kepler, Herschel, Planck, Gaia, TESS, Euclid, SPHEREx and Roman. Show me each on beta and keep going, then rockets and private flights. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```

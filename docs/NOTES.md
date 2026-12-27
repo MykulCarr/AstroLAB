@@ -1665,3 +1665,7 @@ beta. Not checked: a real phone, other browsers, the short cards all the way dow
 short ones. Mike said yes to all five famous missions that were missing, so those are on beta too (`2ae6d40`). The blocked lookups became 19 Your-turn steps; Mike answered four the same day and saved the papers, and the cards were
 corrected from them (`52fd54e`): Tianwen-2's asteroid is 65 to 100 feet, Blue Ghost's heat has its give-or-take, and Clavius, Theophilus and Tunguska say only what the studies say. Artemis III and the station's pump were already right.
 Checked: lint, tests, card checker, links, phone photos at real size. Not checked: a real phone, other browsers, the short cards on a desktop. Next: Mike's look at the 17, then space telescopes, Hubble first.
+
+**December 27, 2026, fifty-second session.** Mike on first steps in orbit and the five extras: "They look great", so all 17 are OK'd. Hubble and James Webb are on beta (`sketches` `c481fe5`, `c987a61`, not pushed), each with its own tab.
+Hubble's How long it's got shows its real height since 1990 and lets you push it. Webb's Two sets of eyes puts a window into Webb's picture over Hubble's, for eight places. Artemis III's rollout and the station's pump: nothing changed.
+Checked: lint, tests, card checker, layout at 14 sizes, phone, upright and desktop photos, an imitated slow computer, and Webb's 62 links. Not checked: a real phone, other browsers. Next: the 14 short space telescopes.
