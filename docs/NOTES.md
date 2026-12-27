@@ -1574,3 +1574,10 @@ were corrected on the live site. The seven short giant-planet missions are on be
 Europa Clipper, Dragonfly. Found on the way: JUICE may drop its two Europa passes (decision early 2027), and names for Dragonfly close January 15, 2027. No NASA word
 found on Juno's future. Checked: lint, card checker, tests, 80 links, 14 widths, photos, every picture on beta. Not checked: a real phone, other browsers.
 Next: Mike's look, then Mars, starting with Spirit & Opportunity.
+
+**December 26, 2026, thirty-sixth session.** Mike: the seven short giant-planet missions are OK. JUICE on the live site had no answer, so nothing live was touched.
+Spirit & Opportunity is on beta (`sketches` `19c27e5`, not pushed), one card for both, with "The drive" (their real tracks on pictures from orbit) and "Living on
+sunlight" (463 power readings, down to 22 watt-hours on the last day, and a slider that shows the wind cleaning the panels). NASA's reports for 2015 to 2019 looked
+lost, but the feed behind the old page still works. New this year: both of Opportunity's records fell, and a study found missed minerals in Spirit's old readings.
+Fixed: the picture uploader skipped pictures named inside a tab. Checked: lint, card checker, tests, links, quotes, 14 widths, an imitated slow computer, photos on
+beta. Not checked: a real phone, other browsers. Next: Mike's look, then Curiosity.
