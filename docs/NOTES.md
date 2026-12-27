@@ -1636,3 +1636,8 @@ browsers. Open: the live DART entry's three numbers need Mike's yes. Next: Mike'
 `f22872c`, not pushed), Luna 2 to Chang'e 7, and the group is in the missions menu. Freshest finds: SLIM's five kinds of rock (December 17, 2026), Chang'e 7 called off hours before launch and put on China's
 2027 list on December 24, and the VIPER test wheel sold on Facebook. Checked: lint, card checker, tests, every link, layout at 14 sizes, phone and desktop photos, a sample of pictures on beta. Not checked: a real
 phone, other browsers. Open: the live DART entry's three numbers need Mike's yes. Next: Mike's look, then people to the Moon, Apollo 11 first.
+
+**December 27, 2026, forty-eighth session.** Mike: the 26 robots on the Moon are "great stuff". Apollo 11 is on beta (`sketches` `1ff544d`, not pushed), with three new tabs: The flight (our own worked-out
+path, checked against the 1969 report), The landing (the last 138 seconds with the real recording) and The people. Found on the way: NASA's 2022 rebuild and Aldrin's callouts disagree on forward speed, and the
+ship's tilt sides with Aldrin. Checked: lint, card checker, tests, 84 links, 54 quotes, layout at 14 sizes, phone and desktop, an imitated slow computer, sound loading on beta. Not checked: a real phone, the
+sound by ear, other browsers. Open: the live DART and Apollo 11 entries need Mike's yes to fix. Next: Apollo 8.
