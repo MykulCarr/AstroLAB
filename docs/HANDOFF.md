@@ -756,6 +756,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
   - Where to, who sent it and people aboard are `trip` on the card, set in `page/missions/find.py`. It stops at any label the card's own words don't back up. **"Where to" means where it was sent**; a planet it only swung past for a push doesn't count, and the page says so. The year and "Hasn't left yet" come from the card's date by themselves.
   - On a phone the groups are a pull-down. As buttons they pushed the answers off the screen, so you'd type and see nothing happen.
   - `find-check.mjs` in the card work folder tries the searches and filters and takes the photos, in about 20 seconds.
+- **The tabs don't wait for JPL.** They used to, up to 7 seconds when nobody had asked in a while. `slow-jpl.mjs` in the card work folder plays a slow JPL and a script that won't load.
 - **It all comes from the cards.** `fly` says a mission is still going: `in` (earth, moon, sunward, outward, sun, rocks, mars, road, far, or gone), `since`, and `up` (usual height), `at` (its name in `/api/probes`), `crew`, `short`, `until`. `ahead` is `[last day it can still be ahead, words for the date or "" for that exact day, what happens]`. The page drops a date once it passes, and `check-cards.mjs` then asks for a new one. It also fails if a card says "Finished" while `fly` says it's going.
 - **Change them in `page/missions/fly.py`** in the card work folder, then run `record.mjs`, which writes `fleet-cards.json`. When a crew changes, change `crew` too.
 - **Positions:** `/api/probes` now has eight more craft and which way each one lies (`lon`, `lat`). A craft marked `ended` keeps its last reading and isn't asked about again. JPL has no file for Tianwen-2, so its asteroid stands in. All 31 take JPL about 7 seconds.
@@ -1085,7 +1086,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zf`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zg`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1607,6 +1608,8 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **When a photo of a page comes out blank, ask what a reader would see.** It was a slow load twice, but looking into it showed that one failed file left an empty page.
 - **Some sites won't let a person save the page either** (Mike's browser cancelled four). Ask a question that takes a few typed words.
 - **`real.mjs` names a photo from the first 24 letters of its script.** Put a short helper in the fifth argument (`window.q=…`) or the photos overwrite each other.
+
+- **A new script can take over 18 seconds to reach beta after a deploy.** Find one came up empty in the first photo. Wait 30, and give anything loaded later a line that says when it failed.
 
 ## Words to start the next chat with
 
