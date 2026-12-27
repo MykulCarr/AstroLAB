@@ -1603,3 +1603,8 @@ captions. Not checked: a real phone, other browsers. Next: Mike's look at it, an
 Nine short Mars cards are on beta (`sketches` `c58bdf7`, not pushed): Mariner 4, Mariner 9, Viking 1, Viking 2, Pathfinder, Odyssey (it ended December 7), Mars Express,
 Mars Reconnaissance Orbiter and Phoenix. Checked: lint, card checker, tests, links, phone and desktop photos, every picture on beta. Not checked: a real phone, other
 browsers. Next: Mike's look, then the last eight in Mars, which finishes the group.
+
+**December 26, 2026, forty-first session.** Mike: the nine short Mars cards are "ok". The last eight in Mars are on beta (`sketches` `76844f0`, not pushed): Mangalyaan,
+MAVEN, InSight, Hope, Tianwen-1 & Zhurong, ESCAPADE, MMX and Rosalind Franklin, so all 20 Mars missions are written. Found on the way: MAVEN's final report (July 17, 2026),
+which the live site doesn't mention yet; Mike was asked. Mike also asked if beta is public: it isn't, every address asks for a sign-in. Checked: lint, card checker, tests,
+links, phone and desktop photos, every picture on beta. Not checked: a real phone, other browsers. Next: Mike's look, then Rosetta & Philae.
