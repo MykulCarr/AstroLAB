@@ -1621,3 +1621,8 @@ the hour now. Checked: lint, card checker, tests, 67 links, quotes, phone, table
 **December 27, 2026, forty-fourth session.** DART is on beta (`sketches` `4a3a8b6`, not pushed), with "The last four minutes" (the ship's own pictures, right way around, with DART drawn to scale) and
 "Did it move?" (the new orbit beside the old). Hera's November and December 2026 pictures are in it. Checked: lint, card checker, tests, 57 links, quotes, layout at 14 sizes, phone, tablet and desktop
 photos, an imitated slow computer. Not checked: a real phone, other browsers. Next: the 12 short comet and asteroid missions.
+
+**December 27, 2026, forty-fifth session.** The twelve short comet and asteroid cards are on beta (`sketches` `285af33`, `b0cc1d2`, `15a052e`, not pushed): Giotto to Deep Impact, then Dawn,
+Hayabusa2, Lucy, Psyche, Hera and Tianwen-2. That's all 15 in the group. The site menu now lists the finished mission groups. Found by looking at beta: Tianwen-2 was showing a picture of Mars, because two
+pictures had the same name; fixed, and the card checker stops on it now. Checked: lint, card checker, tests, links, tablet or phone photos of each card, the menu on phone and desktop. Not checked: a real
+phone, other browsers. Next: Mike's look, then the Sun, Mercury and Venus, starting with Parker Solar Probe.
