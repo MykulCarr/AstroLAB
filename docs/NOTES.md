@@ -1631,3 +1631,8 @@ phone, other browsers. Next: Mike's look, then the Sun, Mercury and Venus, start
 `eebef7d`, `8308e22`, `0530cd7`, `67548eb`, not pushed): Parker Solar Probe, with its own tab The dives, and 16 short ones, Mariner 2 to IMAP. The group is in the missions menu. Found on the way: NASA's
 history of every deep-space flight, good for the Moon robots next. Checked: lint, card checker, tests, links, phone, tablet and desktop photos, the menu, pictures on beta. Not checked: a real phone, other
 browsers. Open: the live DART entry's three numbers need Mike's yes. Next: Mike's look, then robots on the Moon, 26 short ones, Luna 2 first.
+
+**December 27, 2026, forty-seventh session.** Mike: Parker Solar Probe and the 16 short Sun, Mercury and Venus cards are OK. All 26 robots on the Moon are on beta (`sketches` `2d6fe4e`, `95dd311`,
+`f22872c`, not pushed), Luna 2 to Chang'e 7, and the group is in the missions menu. Freshest finds: SLIM's five kinds of rock (December 17, 2026), Chang'e 7 called off hours before launch and put on China's
+2027 list on December 24, and the VIPER test wheel sold on Facebook. Checked: lint, card checker, tests, every link, layout at 14 sizes, phone and desktop photos, a sample of pictures on beta. Not checked: a real
+phone, other browsers. Open: the live DART entry's three numbers need Mike's yes. Next: Mike's look, then people to the Moon, Apollo 11 first.
