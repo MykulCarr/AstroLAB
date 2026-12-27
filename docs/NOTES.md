@@ -1617,3 +1617,7 @@ computer. Not checked: a real phone, other browsers. Next: Mike's look, then OSI
 **December 27, 2026, forty-third session.** Mike: Rosetta & Philae is "ok", and to keep going through the rest the same way. OSIRIS-REx is on beta (`sketches` `30519d7`, `b36d997`, not pushed), with
 "The touch" (the ship's real track over the real crater, down to the second), "Life's parts list" (what's in the sample so far) and live distances. A craft newly added to the live list gets its numbers within
 the hour now. Checked: lint, card checker, tests, 67 links, quotes, phone, tablet and desktop photos, an imitated slow computer. Not checked: a real phone, other browsers. Next: DART.
+
+**December 27, 2026, forty-fourth session.** DART is on beta (`sketches` `4a3a8b6`, not pushed), with "The last four minutes" (the ship's own pictures, right way around, with DART drawn to scale) and
+"Did it move?" (the new orbit beside the old). Hera's November and December 2026 pictures are in it. Checked: lint, card checker, tests, 57 links, quotes, layout at 14 sizes, phone, tablet and desktop
+photos, an imitated slow computer. Not checked: a real phone, other browsers. Next: the 12 short comet and asteroid missions.
