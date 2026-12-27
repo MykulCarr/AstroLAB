@@ -45,7 +45,7 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
    Then run `node tools/cards/record.mjs`, so the front page knows about it.
 5. **Raise the `?v=` stamps** in `concepts/*.html`, `concepts/card.js` and every `concepts/*.js` that has one (search the folder for the old value), all to the same new value.
 6. **Check, one after the other:** `npm run lint`, `npm test` (alone: its timing check trips on a busy PC),
-   `node tools/check-cards.mjs --links`.
+   `node tools/check-cards.mjs --links` (or four at once: `--links=1/4` to `4/4`, about a minute).
 7. **Photograph it** with `node tools/cards/shots.mjs . <a temp folder> ...` at phone, upright and desktop, every tab, and
    look at the pictures: nothing cut off, no sideways scroll, no small targets.
    Then `node ../AstroLAB-card-work/tab-check.mjs <page name>` measures the menu and every row of buttons at 14 widths. All must fit.

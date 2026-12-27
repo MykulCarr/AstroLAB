@@ -1675,3 +1675,8 @@ Starship has its own tab, Both halves: 16 flights and how far each half got. Mik
 The STS-61 movie line now names the film, and Starliner has its January 19 date. Artemis III and the space station: nothing changed. Mike is leaning toward taking the Observatory and Telescope pages off the site; nothing removed, it needs a yes and a safe place for the captures.
 Mike's last four lookups came back typed the same evening and are on beta: North Pole Dome now has the other team's answer.
 Checked: lint, tests, card checker with links, phone and desktop photos on beta. Not checked: a real phone, other browsers. Next: Mike's look at the 27, then the Missions page itself.
+
+**December 27, 2026, fifty-fourth session.** Mike OK'd the 14 short telescopes, the 12 short rockets and Starship, so all 167 mission cards are OK'd. The Missions page is begun on beta (`sketches` `66f62c2`, not pushed): a map of where all 41 working
+ships are right now, and the first tab, Flying now. It's built from two new fields on the cards, `fly` and `ahead`, and the card checker says when a date has passed. `/api/probes` knows eight more craft and their directions. Artemis III's rollout and the station's
+third spacewalk: nothing had changed by 5:50 pm. Mike decided the Observatory and Telescope pages come off the public site, kept but untied; the three captures are copied to `C:\TEMP\AstroLAB-captures`, and nothing is removed yet.
+Checked: lint, tests, card checker, links (now in four parts, about a minute), 14 menu widths, phone, upright and desktop photos, tapping all over the map, NASA's numbers missing, beta. Not checked: a real phone, other browsers. Next: Mike's look, then Find one.
