@@ -85,7 +85,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 4. Tell Mike in the last message how many were added, and for which cards.
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
-beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 13 links waiting, 79 done. Mike answered steps 2 to 19 on December 27 and saved 51 pages; copies are in `from-mike/pages/` in the work folder (Mike has deleted the originals), the text is in `papers/`, `papers2/`, `papers3/`. Four go to Mike as "four quick answers, just type them", because those sites also stop a person from saving the page. **Ask for typed answers, never only for saved pages.**
+beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 9 links waiting, 83 done, and nothing left that Mike has been asked. Mike answered steps 2 to 19 on December 27 and saved 51 pages; copies are in `from-mike/pages/` in the work folder (Mike has deleted the originals), the text is in `papers/`, `papers2/`, `papers3/`. The last four came back typed or pasted into Word files the same evening (`from-mike/docs4/`, applied by `from-mike/apply5.py`): Alec Brenner’s answer on North Pole Dome, Lonar’s give-or-take of 5,000 years, about four years for plants to recover on Chicxulub, and Russia’s level 4, dated December 29, 2025, on nine cards. Some sites also stop a person from saving the page. **Ask for typed answers, never only for saved pages.**
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
 Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't lookups. Those stay with Claude, in "Recheck".
@@ -1055,7 +1055,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 ## Next
 
 1. **Read Mike's word on the 14 short telescopes, the 12 short rockets and Starship**, in the chat or on the checklist. Fix what Mike says first.
-2. **Read the four typed answers** in `YOUR-TURN.md` (`— Mike:` on the ticked line). Change the card *and* its writer, then add the key to `DONE` in `blocked-list.py`.
+2. **Lookups:** all answered. If you rerun an old writer for a card with a Russian place on it, run `from-mike/apply5.py` after it.
 3. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest).
 4. **The Missions page itself**: the tabs, name and order are settled in MISSIONS-LIST.md. The Sun section's page and Our Place in Space are the models. Show Mike the first tab, then the next.
 5. Then CONTENT-PLAN.md row 5: Launches and The Frontier.
@@ -1591,5 +1591,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs`, and my typed lookup answers in YOUR-TURN.md, and fix those first. The 14 short space telescopes, the 12 short rockets and Starship are on beta: (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's third spacewalk, and update both cards if anything changed. Then start on the Missions page itself, with the tabs, name and order we settled: show me the first tab on beta before the next. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs`, and fix those first. The 14 short space telescopes, the 12 short rockets and Starship are on beta: (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's third spacewalk, and update both cards if anything changed. Then start on the Missions page itself, with the tabs, name and order we settled: show me the first tab on beta before the next. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```
