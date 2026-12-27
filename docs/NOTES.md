@@ -1686,3 +1686,7 @@ Deleting the pages wasn't enough: beta still served them from an earlier deploym
 Mike OK'd the Missions page's map and Flying now. The second tab, Find one, is on beta (`sketches` `2c4436c`, not pushed): a search that looks inside all 167 cards, the ten groups, where to, who sent it, when, people aboard.
 Artemis III's rollout and the station's third spacewalk: neither had happened, and both cards already say so. `tools/check-csp.mjs` fails on `assets/skyfalls.js` and `fireballs.ndc.nasa.gov`; that file wasn't touched today, and it wasn't looked into.
 Checked: lint, tests, card checker, 7 menu widths, 15 searches, every filter, phone, upright and desktop photos. Not checked: a real phone, other browsers, the real telescope mount from its new home. Next: Mike's look at Find one, then Where they went.
+
+**December 27, 2026, fifty-sixth session.** Mike OK'd Find one. The Missions page's third tab, Where they went, is on beta (`sketches` `7a08c6a`, not pushed): 51 flights, moment by moment, all 44 from today's page plus seven more.
+Photos caught what the counts didn't: a blank first screen, and Parker drawn on the wrong side of the Sun. Both fixed. News: Artemis III's rollout and the third spacewalk hadn't happened yet, so no dates changed.
+Found on the live Missions page, not changed: two Artemis II moments a day early, BepiColombo's next date, Solar Orbiter's passed date. Next: Mike's word on this tab and on fixing live, then Timeline.
