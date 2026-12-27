@@ -1613,3 +1613,7 @@ links, phone and desktop photos, every picture on beta. Not checked: a real phon
 begun: Rosetta & Philae is on beta (`sketches` `d027da7`, not pushed), with two tabs of its own: Philae's real bounce over the comet's real shape, from ESA's files, and two years of pictures and
 distances. Our own measurement puts the bounce at about 420 feet, not the often-quoted 0.6 mile; the card says so. Checked: lint, card checker, tests, 78 links, phone and desktop photos, an imitated slow
 computer. Not checked: a real phone, other browsers. Next: Mike's look, then OSIRIS-REx.
+
+**December 27, 2026, forty-third session.** Mike: Rosetta & Philae is "ok", and to keep going through the rest the same way. OSIRIS-REx is on beta (`sketches` `30519d7`, `b36d997`, not pushed), with
+"The touch" (the ship's real track over the real crater, down to the second), "Life's parts list" (what's in the sample so far) and live distances. A craft newly added to the live list gets its numbers within
+the hour now. Checked: lint, card checker, tests, 67 links, quotes, phone, tablet and desktop photos, an imitated slow computer. Not checked: a real phone, other browsers. Next: DART.
