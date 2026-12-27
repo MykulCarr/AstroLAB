@@ -1550,3 +1550,9 @@ checker, tests, 29 links, 14 widths, beta at three sizes. Not checked: a real ph
 `pics.astrolaboratory.net` (bucket `astrolab-pics`, free up to 10 GB). PUNCH, New Shepard, Electron and Gaganyaan G1 are on beta (`sketches` `09e16fe`, not
 pushed). G1 hasn't flown: ISRO now says January to March 2027. Checked: lint, card checker with links, tests, quotes, three sizes, every picture on beta. Not
 checked: a real phone, other browsers. Next: Mike's look, then giant planets and beyond.
+
+**December 26, 2026, thirty-second session.** Mike: PUNCH, New Shepard, Electron and Gaganyaan G1 are "OK". Voyager 2 is on beta (`sketches` `2349ff5`, not
+pushed): the real flight past four planets, where it is now, and "Get it to hear you", where you try to reach a ship whose radio hears one note. NASA's pages
+disagree on how close it came to Jupiter and Saturn; JPL's path backs the bigger numbers, and the card says so. The live-site slips had no answer, so nothing live
+was touched. Checked: lint, card checker with links, tests, quotes, 14 menu widths, an imitated slow computer, beta at three sizes. Not checked: a real phone,
+other browsers. Next: Mike's look, then Cassini–Huygens.
