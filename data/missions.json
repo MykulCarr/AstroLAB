@@ -10809,9 +10809,14 @@
         "body": "JUICE skimmed the outer edge of Earth's atmosphere for its next-to-last gravity assist, bending its course toward Jupiter while using almost no fuel. Along the way it photographed the Moon's limb to rehearse the optical navigation it will need for close passes of Jupiter's icy moons."
       },
       {
+        "date": "December 3, 2026",
+        "heading": "Europa in doubt",
+        "body": "ESA said the two planned passes of Europa may have to be dropped. Jupiter's radiation is fierce there, and some transistors, tiny switches in the electronics, may fail under it. Skipping Europa would help JUICE finish its work at Ganymede safely, and could allow better science at Callisto. A decision is expected in early 2027."
+      },
+      {
         "date": "July 2031 (planned)",
         "heading": "Arrival at Jupiter",
-        "body": "JUICE is due to reach the Jupiter system in mid-2031, then spend several years making repeated flybys of Callisto and Europa before finally braking into orbit around Ganymede around the end of 2034, the mission's ultimate destination."
+        "body": "JUICE is due to reach the Jupiter system in mid-2031, then spend several years making repeated flybys of Callisto, plus two of Europa that may be dropped, before finally braking into orbit around Ganymede around the end of 2034, the mission's ultimate destination."
       }
     ],
     "firsts": {
@@ -10840,7 +10845,8 @@
       },
       {
         "label": "Target moons",
-        "value": "Ganymede, Callisto, Europa"
+        "value": "Ganymede, Callisto, Europa",
+        "note": "the Europa passes may be dropped"
       },
       {
         "label": "Jupiter arrival",
@@ -10863,6 +10869,10 @@
       }
     ],
     "links": [
+      {
+        "label": "ESA: JUICE tour planning update, December 3, 2026",
+        "url": "https://www.cosmos.esa.int/web/juice"
+      },
       {
         "label": "ESA — JUICE mission",
         "url": "https://www.esa.int/missions/about-us/directorates/science/juice"
@@ -10895,9 +10905,9 @@
       }
     },
     "checked": {
-      "date": "2026-11-18",
+      "date": "2026-12-26",
       "source": "ESA",
-      "url": "https://www.esa.int/articles/about-us/directorates/science/juice/successful-earth-flyby-improves-juice-s-course-to-jupiter",
+      "url": "https://www.cosmos.esa.int/web/juice",
       "changed": true
     }
   },
