@@ -1973,7 +1973,7 @@
       {
         "date": "Jul 20",
         "heading": "Powered descent",
-        "body": "Armstrong took manual control of the lunar module Eagle as it overflew a boulder-strewn crater, setting down on the Sea of Tranquility with the computer throwing overload alarms and barely 25 seconds of fuel to spare."
+        "body": "Armstrong took manual control of the lunar module Eagle as it overflew a boulder-strewn crater, setting down on the Sea of Tranquility with the computer throwing overload alarms and about 45 seconds of fuel left. Houston's count that day said about 25; NASA worked out afterward that there was more."
       },
       {
         "date": "Jul 20",
@@ -1998,7 +1998,7 @@
       "items": [
         "1202/1201 guidance-computer alarms during descent — overloaded but never actually failing",
         "Automatic targeting aimed Eagle at a rocky crater; Armstrong flew long and landed manually",
-        "Landed with only ~25 seconds of descent fuel remaining"
+        "Landed with only about 45 seconds of descent fuel left"
       ]
     },
     "legacy": {
@@ -2051,6 +2051,12 @@
         "note": "NASA Apollo 11"
       }
     ],
+    "checked": {
+      "date": "2026-12-27",
+      "source": "NASA Apollo 11 landing journal: fuel left",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html",
+      "changed": true
+    },
     "replay": {
       "profile": "orbit-return",
       "parking": "leo",
@@ -7196,11 +7202,11 @@
       {
         "date": "September 26, 2022",
         "heading": "Impact",
-        "body": "Guiding itself in its final hours with its own onboard camera and an autonomous navigation system called SMART Nav, the roughly 600-kilogram spacecraft deliberately struck Dimorphos, the smaller of the two asteroids, at about 6.6 kilometers per second. A shoebox-sized Italian companion craft, LICIACube, released from DART days earlier, flew past minutes afterward and photographed the impact plume."
+        "body": "Guiding itself in its final hours with its own onboard camera and an autonomous navigation system called SMART Nav, the 1,277-pound (579-kilogram) spacecraft deliberately struck Dimorphos, the smaller of the two asteroids, at about 13,700 mph (6.1 kilometers per second). A shoebox-sized Italian companion craft, LICIACube, released from DART days earlier, flew past minutes afterward and photographed the impact plume."
       },
       {
         "heading": "Deflection confirmed",
-        "body": "Over the following weeks, ground-based telescopes tracked how the combined brightness of the Didymos system varied as Dimorphos orbited its companion, showing that the impact had shortened Dimorphos's orbital period by about 32 minutes, far beyond the minimum change mission planners had set as the threshold for success."
+        "body": "Over the following weeks, ground-based telescopes tracked how the combined brightness of the Didymos system varied as Dimorphos orbited its companion, showing that the impact had shortened Dimorphos's orbital period by about 33 minutes, far beyond the minimum change mission planners had set as the threshold for success."
       }
     ],
     "firsts": {
@@ -7236,13 +7242,13 @@
       },
       {
         "label": "Impact speed",
-        "value": "~6.6 km/s",
-        "note": "about 22,500 km/h"
+        "value": "~13,700 mph",
+        "note": "6.1 km/s"
       },
       {
         "label": "Spacecraft mass",
-        "value": "~600 kg",
-        "note": "at impact"
+        "value": "1,277 lb",
+        "note": "579 kg, at impact"
       },
       {
         "label": "Distance from Earth at impact",
@@ -7250,7 +7256,7 @@
       },
       {
         "label": "Orbital period change",
-        "value": "−32 minutes",
+        "value": "−33 minutes",
         "note": "Dimorphos's orbit around Didymos"
       }
     ],
@@ -7260,7 +7266,13 @@
         "url": "https://science.nasa.gov/mission/dart/",
         "note": "Official NASA mission page"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-12-27",
+      "source": "Daly et al. and Thomas et al., Nature 2023: speed, weight, orbit change",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115643/",
+      "changed": true
+    }
   },
   {
     "id": "jwst",
