@@ -1581,3 +1581,9 @@ sunlight" (463 power readings, down to 22 watt-hours on the last day, and a slid
 lost, but the feed behind the old page still works. New this year: both of Opportunity's records fell, and a study found missed minerals in Spirit's old readings.
 Fixed: the picture uploader skipped pictures named inside a tab. Checked: lint, card checker, tests, links, quotes, 14 widths, an imitated slow computer, photos on
 beta. Not checked: a real phone, other browsers. Next: Mike's look, then Curiosity.
+
+**December 26, 2026, thirty-seventh session.** Mike: Spirit & Opportunity is OK. JUICE on the live site had no answer again, so nothing live was touched.
+Curiosity is on beta (`sketches` `fe65cef`, not pushed), with "The climb" (the whole drive from the side, 3,501 feet, all 49 drill holes with their pictures),
+"Seven minutes" (the real landing from NASA's own motion record, second by second) and a live "Where it is now" for a rover. Noticed: the live Curiosity entry still
+calls December 23's record "planned". Checked: lint, card checker, tests, links, quotes, 14 widths, an imitated slow computer, photos on beta. Not checked: a real
+phone, other browsers. Next: Mike's look, then Perseverance & Ingenuity.
