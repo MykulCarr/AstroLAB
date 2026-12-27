@@ -1561,3 +1561,10 @@ other browsers. Next: Mike's look, then Cassini–Huygens.
 loops" (all 294 around Saturn, steered by Titan) and "The ride down to Titan" on the Huygens probe's own readings. Our count of loops and of the last dives matches
 NASA's. The live-site slips again had no answer, so nothing live was touched. Checked: lint, card checker, tests, quotes, links, 14 menu widths, an imitated slow
 computer, every tab on beta at phone and desktop size; Venus, Jupiter and both Voyagers again, since they share parts. Not checked: a real phone, other browsers. Next: Mike's look, then New Horizons.
+
+**December 26, 2026, thirty-fourth session.** Mike: Cassini–Huygens is "OK". New Horizons is on beta (`sketches` `546f74e`, not pushed): the real flight, where it is
+now, and "The shadow chase", where you stand with the 24 telescopes in Argentina in 2017 and build Arrokoth's shape from five blinks. From the study's own tables:
+the mission leader's telescope stood in the shadow, but its star had drifted out of view. No word found on whether two instruments were switched off on October 1.
+Fixed: the picture uploader could make Cloudflare remember "not found" for a new picture. The live-site slips again had no answer, so nothing live was touched.
+Checked: lint, card checker, tests, quotes, links, 14 menu widths, an imitated slow computer, every tab on beta at phone and desktop size, Voyager 2 again. Not
+checked: a real phone, other browsers. Next: Mike's look, then the group's seven short ones.
