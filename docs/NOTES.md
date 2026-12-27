@@ -1587,3 +1587,9 @@ Curiosity is on beta (`sketches` `fe65cef`, not pushed), with "The climb" (the w
 "Seven minutes" (the real landing from NASA's own motion record, second by second) and a live "Where it is now" for a rover. Noticed: the live Curiosity entry still
 calls December 23's record "planned". Checked: lint, card checker, tests, links, quotes, 14 widths, an imitated slow computer, photos on beta. Not checked: a real
 phone, other browsers. Next: Mike's look, then Perseverance & Ingenuity.
+
+**December 26, 2026, thirty-eighth session.** Mike: Curiosity is OK. JUICE on the live site had no answer again, so nothing live was touched.
+Perseverance & Ingenuity is on beta (`sketches` `f48dd8b`, not pushed), one card for both: all 72 flights on NASA's color map, the drive from the side with what's
+in 30 of its 31 tubes, the landing second by second with the real film, and a live "Where it is now". Films now live in our own picture storage and play in the card.
+Fixed on the Mars card: it said 30 rock samples, it's 31 samples. Checked: lint, card checker, tests, links, quotes, an imitated slow computer, photos on beta.
+Not checked: a real phone, other browsers. That's the last big one in Mars. Next: Mike's look, then the 17 short ones.
