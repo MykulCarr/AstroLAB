@@ -131,7 +131,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Sun, Mercury and Venus** is done, all 19: Parker Solar Probe, with its own tab, The dives, and the 16 short ones. **All OK** (December 27, in the chat).
 - **Robots on the Moon** is written, all 26 short ones, on beta since December 27. **All OK** ("great stuff", December 27, in the chat). Ids are in MISSIONS-LIST.md; the address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`. Three commits on `sketches`:
   `2d6fe4e` Luna 2 to Chandrayaan-1 (9), `95dd311` Lunar Reconnaissance Orbiter to Chandrayaan-2 (7), `f22872c` Chang'e 5 to Chang'e 7 (10). The group is in the missions menu.
-- **People to the Moon** has begun. **Apollo 11** is on beta since December 27 (`sketches` `1ff544d`), **not seen yet**: `https://beta.astrolaboratory.net/concepts/card?id=apollo-11`. It brought three new tabs: The flight, The landing (with the real recording) and The people. **Apollo 8** is on beta since December 27 (`31bc065`), **not seen yet**: `https://beta.astrolaboratory.net/concepts/card?id=apollo-8`. Its own tab is Earthrise (`concepts/card-earthrise.js`, field `earthrise`): the two minutes, with the ship's own recording. **Apollo 13** is on beta since December 27 (`37b4ae5`), **not seen yet**: `https://beta.astrolaboratory.net/concepts/card?id=apollo-13`. Its own tab is The night it broke (`concepts/card-lifeboat.js`, field `lifeboat`): the last oxygen tank running down, the radio recording, the air filter and what was left. Artemis II is next.
+- **People to the Moon** is written, all 15, on beta since December 27, and in the missions menu. **Apollo 11, Apollo 8 and Apollo 13: OK** (December 27, in the chat). **Not seen yet:** **Artemis II** (`58abeef`), with its own tab, At the window (`concepts/card-awindow.js`, field `awindow`), and the 11 short ones: Apollo 1, 7, 9, 10 (`04ee3ad`), Apollo 12, 14, 15, 16, 17, Artemis I, Artemis III (`f354202`). The address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`, with `artemis-2`, `apollo-1`, `apollo-7` and so on.
+- **The live site's DART and Apollo 11 numbers are fixed** (Mike's yes, December 27; `d1333bb`, live the same day).
 - **The site menu**: on a mission card, "More missions" lists its own group and the big ones from the other finished groups. When a group is done, add its `cat` and name to `TRIPS` in `site-menu.js`.
 - Mike, December 27: **"after this run continue the rest with the same philosophy and thorough work"**. Taken as: show each card on beta with its link, then go on to the next without waiting. Beta only; the live site still needs his OK.
 - No lookup notes yet.
@@ -924,7 +925,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - Not confirmed, and the card says so: Dimorphos's weight, where the boulder swarm came from, a DART exhibit anywhere.
 - **ESA's Hera pictures** are under the "ESA Standard Licence" (teaching and information use, credit ESA), not CC. Mike was told December 27; if he'd rather not, take out `dart-crater`, `dart-hera`, `dart-full`, `dart-swarm`.
 - `/sources` will need: NASA PDS (DRACO), NAIF, JPL Horizons, ESA (Hera), Thomas et al. and Jewitt et al. (CC BY 4.0), SOAR/NOIRLab, Nrco0e (CC BY 4.0), Arecibo (CC0), ASI (LICIACube).
-- The live site's DART entry says 32 minutes, 6.6 km/s and about 600 kg. The studies say 33 minutes, 6.1 km/s and 579 kg. Fixing it on the live site needs Mike's OK.
+- The live site's DART entry had three wrong numbers. Fixed December 27 with Mike's yes.
 
 ### The twelve short comet and asteroid cards (December 27, 2026)
 
@@ -967,6 +968,21 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - The 1968 mission report's entry longitude for Apollo 8 is a misprint (179.89 W; about 177.1 E fits everything else).
 - Work files: `a11.py` (the model for a big flight card), `apollo/`, and `people/` for the other 14.
 
+### The Artemis II card (December 27, 2026)
+
+- Writer `ar2.py` (`python -X utf8 ar2.py x` keeps its date); pictures `people/ar2/pics.py`; `people/ar2/look.sh <size> <minutes>` photographs the window tab.
+- **At the window** draws the Moon as the crew saw it, from JPL's path (`concepts/artemis2-window.json`). The hills come from `concepts/img/moon-slopes.webp`, made by `people/ar2/slopes.py` from NASA's real height file. `moon-height.webp` is a rainbow-colored picture, not heights: using it gave gravel.
+- It draws fewer dots on a slow computer by itself, and names give way to each other on a phone. It matches the crew's photos.
+- **Sources disagree**, and the card says so: NASA's round distance and speed against JPL's, Wikipedia's 57 minutes behind the Moon against 54, five or six impact flashes.
+- `/sources` will need the photographers named on the people cards (NASA/Joel Kowsky, Bill Ingalls, Kim Shiflett, Frank Michaux, Cory Huston, Helen Arase Vargas and the ones on Artemis II).
+
+### The eleven short people-to-the-Moon cards (December 27, 2026)
+
+- Writers: `cards17.py` (Apollo 1, 7, 9, 10) and `cards18.py` (Apollo 12, 14, 15, 16, 17, Artemis I, Artemis III). Either can be rerun alone; put new wording in the writer, not in the JSON.
+- Tools in `people/sh/`: `ps.mjs <file> "words"` searches NASA's pictures, `nid.mjs <ids>` fetches them, `sheet.py` puts them on one sheet, `mkpics.py b1.json` copies the chosen ones and writes the credits. `people/sec.py file --grep words` reads a saved page.
+- They lean on each flight's Wikipedia page for the story, with NASA's page beside it. What the Moon cards already tell (the golf, the orange dirt, the Genesis Rock, the burned-out TV camera) is linked, not retold.
+- Left out for want of a source: which parts of the Artemis I capsule are on show, and any public event for Apollo 1's 60th anniversary.
+
 ### The twenty-six robots on the Moon (December 27, 2026)
 
 - Writers: `cards14.py` (Luna 2 to Chandrayaan-1), `cards15.py` (LRO to Chandrayaan-2), `cards16.py` (Chang'e 5 to Chang'e 7); each builds on the one before, and any can be rerun alone. Pictures: `moonbots/pics14.py`, `pics15.py`, `pics16.py`.
@@ -987,15 +1003,15 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 ## Next
 
-1. **Read Mike's word on Apollo 11, Apollo 8 and Apollo 13**, and fix what Mike says first.
-2. **Then the rest of people to the Moon.** Big ones first, each with a tab of its own: **Artemis II** (its Wikipedia page is saved as `people/w-ar2.txt`; it flew in April 2026, so search for the newest). Then the 11 short ones: Apollo 1, 7, 9, 10, 12, 14, 15, 16, 17, Artemis I and Artemis III. The Moon card, the Sea of Tranquility and the Apennines cards already tell parts of these: link, don't repeat. Artemis III is news: its rollout for a fueling test was set for no earlier than December 28, 2026, so search it again. When all 15 are done, add `people` to `TRIPS` in `site-menu.js`.
-3. After that, in the order in MISSIONS-LIST.md: stations and shuttles, first steps in orbit, space telescopes, rockets. Then the Missions page itself.
-4. **The live site:** DART's entry has three numbers to fix (32 minutes, 6.6 km/s and about 600 kg should be 33 minutes, 6.1 km/s and 579 kg). Asked December 27; needs Mike's yes. The live Apollo 11 entry says about 25 seconds of fuel were left; NASA worked out about 45 afterward. Also needs a yes.
+1. **Read Mike's word on Artemis II and the 11 short ones**, and fix what Mike says first.
+2. **Artemis III is news.** Its rocket was due to roll out December 28, 2026, and the fueling test is January 6, 2027. Search it, and fix the card's "now" and the story's "Next".
+3. **Then stations and shuttles**: 12 to write (Gaganyaan G1 is done). Big ones first, each with a tab of its own: **the International Space Station**, then **STS-51-L (Challenger)**. Then the ten short ones: Salyut 1, Soyuz 11, Skylab, Apollo–Soyuz, STS-1, Mir, Shenzhou 5, STS-107, STS-135, Tiangong. Three of them are about people who died: plain and quiet, no jokes, no burned or falling pictures. When all are done, add the group's `cat` to `TRIPS` in `site-menu.js`.
+4. After that, in the order in MISSIONS-LIST.md: first steps in orbit, space telescopes, rockets. Then the Missions page itself. **Before making them, ask Mike once about five famous missions that aren't on the list:** Sputnik 2, the shuttle's Hubble repair, Vega 1 and 2, Mars Global Surveyor and Clementine.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27o`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27q`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1003,7 +1019,11 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 | What | When |
 | --- | --- |
-| Artemis III: the fueling test, the crew, the date (planned mid-2027, near Earth). Its card, and Apollo 11's "now" | January 2027, then monthly |
+| Artemis III: did the rollout happen (December 28, 2026)? The fueling test (January 6, 2027), one lander or two, the date. Its card, and Apollo 11's "now" | December 29, 2026, January 7, 2027, then monthly |
+| Apollo 1: 60 years on January 27, 2027. "Now" says it's coming | January 28, 2027 |
+| Artemis II: the official word on the crater names Carroll and Integrity, where the capsule will be shown, and the exhibit that ends March 7, 2027 | March 2027, then every 3 months |
+| Who is still living: Aldrin, Scott, Duke, Schmitt (walked on the Moon), Schweickart (Apollo 9). Ages are on Apollo 9's and 17's cards | every 3 months |
+| Hours and prices on the Apollo cards: Dallas, San Diego, London, Dayton, Huntsville (winter hours end February 28, 2027), Houston | March 2027, then yearly |
 | Apollo 8's bomb flash: posted December 22, 2026, and still unproven on the card. Has a historian or a study settled it? | January 2027, then monthly |
 | Apollo 13: Fred Haise's age (93) and news, and the Cosmosphere's hours | April 2027, then yearly |
 | Buzz Aldrin turns 97 on January 20, 2027: Apollo 11's card gives an age | January 20, 2027 |
@@ -1489,5 +1509,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Apollo 11, Apollo 8 and Apollo 13 are on beta: (say OK, or what to change). Then go on with people to the Moon: Artemis II first, then the 11 short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Artemis II and the 11 short ones (Apollo 1, 7, 9, 10, 12, 14, 15, 16, 17, Artemis I, Artemis III) are on beta: (say OK, or what to change). Check the news on Artemis III's rollout and update its card. Then go on with stations and shuttles: the International Space Station first, then Challenger, then the ten short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```

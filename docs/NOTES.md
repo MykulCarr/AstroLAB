@@ -1651,3 +1651,7 @@ ear, other browsers. Next: Apollo 13.
 Houston gave that night and Glynn Lunney's handwritten log. Our flight path matches the 1970 report to better than a tenth of a percent in speed, and says that with nothing fixed they'd have missed Earth by roughly
 2,700 miles. Checked: lint, card checker, tests, 50 links, 39 quotes, layout at four widths, phone and desktop photos, an imitated slow computer, pictures and the recording on beta. Not checked: a real phone, the sound
 by ear, other browsers. Open: the live DART and Apollo 11 entries need Mike's yes to fix. Next: Artemis II.
+
+**December 27, 2026, forty-ninth session.** Mike OK'd Apollo 11, Apollo 8 and Apollo 13, and said yes to the two live corrections: DART's speed, weight and minutes, and Apollo 11's fuel left (`d1333bb`, live and checked).
+Artemis II is on beta with its own tab, At the window. So are the 11 short ones, which finishes people to the Moon, all 15 (`sketches` `58abeef`, `04ee3ad`, `f354202`, not pushed). Checked: lint, card checker, links, phone
+photos on beta. Not checked: a real phone, other browsers, the short cards on a desktop screen. One museum page refuses scripts (Apollo 12's capsule), so it's on Mike's lookup list. Next: Artemis III's rollout news, then stations and shuttles.
