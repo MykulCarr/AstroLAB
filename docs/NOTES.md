@@ -1568,3 +1568,9 @@ the mission leader's telescope stood in the shadow, but its star had drifted out
 Fixed: the picture uploader could make Cloudflare remember "not found" for a new picture. The live-site slips again had no answer, so nothing live was touched.
 Checked: lint, card checker, tests, quotes, links, 14 menu widths, an imitated slow computer, every tab on beta at phone and desktop size, Voyager 2 again. Not
 checked: a real phone, other browsers. Next: Mike's look, then the group's seven short ones.
+
+**December 26, 2026, thirty-fifth session.** Mike: New Horizons is "ok", and "Yes fix those pages first" on the live slips, so Aditya-L1, Gaganyaan G1 and PUNCH
+were corrected on the live site. The seven short giant-planet missions are on beta (`sketches` `020b333`, not pushed): Pioneer 10, Pioneer 11, Galileo, Juno, JUICE,
+Europa Clipper, Dragonfly. Found on the way: JUICE may drop its two Europa passes (decision early 2027), and names for Dragonfly close January 15, 2027. No NASA word
+found on Juno's future. Checked: lint, card checker, tests, 80 links, 14 widths, photos, every picture on beta. Not checked: a real phone, other browsers.
+Next: Mike's look, then Mars, starting with Spirit & Opportunity.
