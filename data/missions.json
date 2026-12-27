@@ -6431,6 +6431,16 @@
         "date": "December 6, 2025",
         "heading": "Extended service and sudden silence",
         "body": "Long past its one-year primary mission, MAVEN kept collecting data and relaying communications for Mars rovers for over a decade. Mission controllers lost contact with the spacecraft after it passed behind Mars, and the loss proved permanent, closing out an eleven-year mission."
+      },
+      {
+        "date": "June 3, 2026",
+        "heading": "NASA says goodbye",
+        "body": "After months of trying to reach it, NASA declared the mission over."
+      },
+      {
+        "date": "July 17, 2026",
+        "heading": "What the review board found",
+        "body": "NASA’s review board reported that the trouble most likely began when the flight computer restarted by itself, set off by a stray particle of radiation or a software fault. That switched on a worn-out sensor that measures turning. Its false readings most likely made the spacecraft spin itself up trying to correct a turn that wasn’t there. The board can’t be certain. It thinks MAVEN is probably still in one piece, in a stable orbit around Mars."
       }
     ],
     "firsts": {
@@ -6453,7 +6463,7 @@
       "items": [
         "Reframed the story of Mars as a planet whose climate changed dramatically because its atmosphere was slowly eroded by the solar wind, helping explain how an early Mars capable of supporting liquid water became today's thin, cold atmosphere.",
         "For much of its operating life it also served as a relay, carrying data from Curiosity and later Perseverance back to Earth alongside its own science mission.",
-        "Its eleven-plus years in orbit made it one of NASA's longest-running Mars missions before an abrupt, still not fully understood signal loss ended it in December 2025."
+        "Its eleven-plus years in orbit made it one of NASA's longest-running Mars missions before it fell silent in December 2025. A review board has a most likely cause, but no proof."
       ]
     },
     "stats": [
@@ -6487,8 +6497,19 @@
         "label": "MAVEN mission page",
         "url": "https://science.nasa.gov/mission/maven/",
         "note": "NASA Science"
+      },
+      {
+        "label": "What happened to MAVEN",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf",
+        "note": "the review board’s final report, July 17, 2026 (PDF)"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-12-26",
+      "source": "NASA: MAVEN Anomaly Review Board final report (July 17, 2026)",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/maven/MAVEN%20ARB%20Final%20Reprt%20-%20cleared%20by%20URS.pdf",
+      "changed": true
+    }
   },
   {
     "id": "osiris-rex",
