@@ -1556,3 +1556,8 @@ pushed): the real flight past four planets, where it is now, and "Get it to hear
 disagree on how close it came to Jupiter and Saturn; JPL's path backs the bigger numbers, and the card says so. The live-site slips had no answer, so nothing live
 was touched. Checked: lint, card checker with links, tests, quotes, 14 menu widths, an imitated slow computer, beta at three sizes. Not checked: a real phone,
 other browsers. Next: Mike's look, then Cassini–Huygens.
+
+**December 26, 2026, thirty-third session.** Mike: Voyager 2 is "OK". Cassini–Huygens is on beta (`sketches` `7a69d73`, not pushed): the real flight, "13 years of
+loops" (all 294 around Saturn, steered by Titan) and "The ride down to Titan" on the Huygens probe's own readings. Our count of loops and of the last dives matches
+NASA's. The live-site slips again had no answer, so nothing live was touched. Checked: lint, card checker, tests, quotes, links, 14 menu widths, an imitated slow
+computer, every tab on beta at phone and desktop size; Venus, Jupiter and both Voyagers again, since they share parts. Not checked: a real phone, other browsers. Next: Mike's look, then New Horizons.
