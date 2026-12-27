@@ -1593,3 +1593,8 @@ Perseverance & Ingenuity is on beta (`sketches` `f48dd8b`, not pushed), one card
 in 30 of its 31 tubes, the landing second by second with the real film, and a live "Where it is now". Films now live in our own picture storage and play in the card.
 Fixed on the Mars card: it said 30 rock samples, it's 31 samples. Checked: lint, card checker, tests, links, quotes, an imitated slow computer, photos on beta.
 Not checked: a real phone, other browsers. That's the last big one in Mars. Next: Mike's look, then the 17 short ones.
+
+**December 26, 2026, thirty-ninth session.** Mike: "YES" on JUICE, so the live site now says its two Europa passes may be dropped (ESA, December 3; decision early
+2027). The JUICE card on beta said it "will" spend more time at Callisto; ESA only says "could", so it was softened (`sketches` `b237ca3`, not pushed). The words asked for
+Perseverance & Ingenuity again, but it was already on beta, so it was checked instead of rebuilt: every tab at phone and desktop size, and all three films play with
+captions. Not checked: a real phone, other browsers. Next: Mike's look at it, and a yes or no on the live Curiosity entry, then the 17 short Mars missions.
