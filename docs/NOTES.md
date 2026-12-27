@@ -1626,3 +1626,8 @@ photos, an imitated slow computer. Not checked: a real phone, other browsers. Ne
 Hayabusa2, Lucy, Psyche, Hera and Tianwen-2. That's all 15 in the group. The site menu now lists the finished mission groups. Found by looking at beta: Tianwen-2 was showing a picture of Mars, because two
 pictures had the same name; fixed, and the card checker stops on it now. Checked: lint, card checker, tests, links, tablet or phone photos of each card, the menu on phone and desktop. Not checked: a real
 phone, other browsers. Next: Mike's look, then the Sun, Mercury and Venus, starting with Parker Solar Probe.
+
+**December 27, 2026, forty-sixth session.** Mike: OSIRIS-REx, DART, the 12 short comet and asteroid cards and the missions menu are OK. All of the Sun, Mercury and Venus is on beta (`sketches`
+`eebef7d`, `8308e22`, `0530cd7`, `67548eb`, not pushed): Parker Solar Probe, with its own tab The dives, and 16 short ones, Mariner 2 to IMAP. The group is in the missions menu. Found on the way: NASA's
+history of every deep-space flight, good for the Moon robots next. Checked: lint, card checker, tests, links, phone, tablet and desktop photos, the menu, pictures on beta. Not checked: a real phone, other
+browsers. Open: the live DART entry's three numbers need Mike's yes. Next: Mike's look, then robots on the Moon, 26 short ones, Luna 2 first.
