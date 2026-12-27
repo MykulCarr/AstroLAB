@@ -85,7 +85,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 4. Tell Mike in the last message how many were added, and for which cards.
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
-beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 91 links waiting (one for Apollo 12, its museum’s hours; one for Pathfinder, is the spare rover on display; one for Perseverance, a full-size model at NASA Headquarters; one for Curiosity, the Smithsonian model; four from December 26: the tides study, for the earthquakes tab, two for Cassini, the Los Angeles model and the Enceladus study, and one for Spirit & Opportunity, the test twin), 42 added December 25: 4 for Serenity, Kepler and the Ocean of Storms (studies read only by summary), 5 for Clavius, Crisium and Theophilus (four studies we know only secondhand or by summary, and travel advice for Egypt), 3 for the earlier Moon cards (visiting Cinder Lake, Frombork and the carrier Hornet), 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), 1 for Tycho (the 7-million-crater study), 1 for the Moon (why Moon dust smells), and 14 from a sweep of every
+beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 92 links waiting (one for Apollo–Soyuz, its museum’s hours; one for Apollo 12, its museum’s hours; one for Pathfinder, is the spare rover on display; one for Perseverance, a full-size model at NASA Headquarters; one for Curiosity, the Smithsonian model; four from December 26: the tides study, for the earthquakes tab, two for Cassini, the Los Angeles model and the Enceladus study, and one for Spirit & Opportunity, the test twin), 42 added December 25: 4 for Serenity, Kepler and the Ocean of Storms (studies read only by summary), 5 for Clavius, Crisium and Theophilus (four studies we know only secondhand or by summary, and travel advice for Egypt), 3 for the earlier Moon cards (visiting Cinder Lake, Frombork and the carrier Hornet), 13 from the famous storms (the last 3 for Mother's Day 2024), 1 for Mars (are the lab's public tours running?), 1 for Tycho (the 7-million-crater study), 1 for the Moon (why Moon dust smells), and 14 from a sweep of every
 earlier card and note, which Mike also asked for (Tunguska, Aguas Zarcas, Ensisheim, Carancas, Hoba, Carrington, Chicxulub, museum pages, travel advice). None answered yet (checked again the evening of December 25).
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
@@ -131,7 +131,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Sun, Mercury and Venus** is done, all 19: Parker Solar Probe, with its own tab, The dives, and the 16 short ones. **All OK** (December 27, in the chat).
 - **Robots on the Moon** is written, all 26 short ones, on beta since December 27. **All OK** ("great stuff", December 27, in the chat). Ids are in MISSIONS-LIST.md; the address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`. Three commits on `sketches`:
   `2d6fe4e` Luna 2 to Chandrayaan-1 (9), `95dd311` Lunar Reconnaissance Orbiter to Chandrayaan-2 (7), `f22872c` Chang'e 5 to Chang'e 7 (10). The group is in the missions menu.
-- **People to the Moon** is written, all 15, on beta since December 27, and in the missions menu. **Apollo 11, Apollo 8 and Apollo 13: OK** (December 27, in the chat). **Not seen yet:** **Artemis II** (`58abeef`), with its own tab, At the window (`concepts/card-awindow.js`, field `awindow`), and the 11 short ones: Apollo 1, 7, 9, 10 (`04ee3ad`), Apollo 12, 14, 15, 16, 17, Artemis I, Artemis III (`f354202`). The address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`, with `artemis-2`, `apollo-1`, `apollo-7` and so on.
+- **People to the Moon** is done, all 15, and in the missions menu. **All OK** (Artemis II and the 11 short ones: December 27, in the chat). The address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`, with `artemis-2`, `apollo-1` and so on.
+- **Stations and shuttles** is written, all 13, on beta since December 27, and in the missions menu. Gaganyaan G1 was OK'd on December 26. **Not seen yet: the other twelve.** **The International Space Station** (`iss`, `238038b`, pump news `d83878f`) has its own tab, Over your house. **Challenger** (`sts-51l`, `ff7d05a`) has The night before. The ten short ones are `017268c`: `salyut-1`, `soyuz-11`, `skylab`, `apollo-soyuz`, `sts-1`, `mir`, `shenzhou-5`, `sts-107`, `sts-135`, `tiangong`.
 - **The live site's DART and Apollo 11 numbers are fixed** (Mike's yes, December 27; `d1333bb`, live the same day).
 - **The site menu**: on a mission card, "More missions" lists its own group and the big ones from the other finished groups. When a group is done, add its `cat` and name to `TRIPS` in `site-menu.js`.
 - Mike, December 27: **"after this run continue the rest with the same philosophy and thorough work"**. Taken as: show each card on beta with its link, then go on to the next without waiting. Beta only; the live site still needs his OK.
@@ -976,6 +977,15 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - **Sources disagree**, and the card says so: NASA's round distance and speed against JPL's, Wikipedia's 57 minutes behind the Moon against 54, five or six impact flashes.
 - `/sources` will need the photographers named on the people cards (NASA/Joel Kowsky, Bill Ingalls, Kim Shiflett, Frank Michaux, Cory Huston, Helen Arase Vargas and the ones on Artemis II).
 
+### Stations and shuttles (December 27, 2026)
+
+- Writers: `iss.py` and `ch.py` (run with `x` to keep their time), `cards19.py` (the ten short ones, safe to rerun). Tools and pages are in `st/`; `cards19.py` is now the short-card model to copy.
+- **Over your house** (`concepts/card-overhead.js`, field `overhead`): works out when the space station and Tiangong pass over the reader's place. The place stays in the browser. Orbits come from our own `/api/stations` (`functions/api/stations.js`), which reads CelesTrak and keeps a copy in R2; the math is satellite.js 5.0.0 in `assets/vendor/`. Checked against Heavens-Above to 10 to 15 seconds. `tools/test-stations.mjs` is in `npm test`.
+- **The night before** (`concepts/card-nightbefore.js`, field `nightbefore`): the phone call hour by hour, then the engineers' chart in three steps. It fits any story with a call and a chart of dots.
+- Soyuz 11, Challenger and STS-107 are plain and quiet: portraits, the crew at work, memorials.
+- **Sources disagree:** Mir's visitors (one page says both 104 and 105), so the card doesn't give a number. Salyut 1's length (43 or 66 feet at NASA), so it gives the weight. When Kubasov's X-ray was taken (three or four days before), so it says "early June".
+- **When this goes live:** STRUCTURE and ENGINEERING need `/api/stations`, its R2 copy and satellite.js. `/sources` needs CelesTrak, satellite.js, China News Service (CC BY 3.0 and 4.0), China Manned Space Engineering Office (CC BY 4.0), Shujianyang (CC BY-SA 4.0) and the photographers on Challenger.
+
 ### The eleven short people-to-the-Moon cards (December 27, 2026)
 
 - Writers: `cards17.py` (Apollo 1, 7, 9, 10) and `cards18.py` (Apollo 12, 14, 15, 16, 17, Artemis I, Artemis III). Either can be rerun alone; put new wording in the writer, not in the JSON.
@@ -1003,15 +1013,15 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 ## Next
 
-1. **Read Mike's word on Artemis II and the 11 short ones**, and fix what Mike says first.
-2. **Artemis III is news.** Its rocket was due to roll out December 28, 2026, and the fueling test is January 6, 2027. Search it, and fix the card's "now" and the story's "Next".
-3. **Then stations and shuttles**: 12 to write (Gaganyaan G1 is done). Big ones first, each with a tab of its own: **the International Space Station**, then **STS-51-L (Challenger)**. Then the ten short ones: Salyut 1, Soyuz 11, Skylab, Apollo–Soyuz, STS-1, Mir, Shenzhou 5, STS-107, STS-135, Tiangong. Three of them are about people who died: plain and quiet, no jokes, no burned or falling pictures. When all are done, add the group's `cat` to `TRIPS` in `site-menu.js`.
-4. After that, in the order in MISSIONS-LIST.md: first steps in orbit, space telescopes, rockets. Then the Missions page itself. **Before making them, ask Mike once about five famous missions that aren't on the list:** Sputnik 2, the shuttle's Hubble repair, Vega 1 and 2, Mars Global Surveyor and Clementine.
+1. **Read Mike's word on stations and shuttles**, and fix what Mike says first.
+2. **Two cards are news this week.** Artemis III: rollout was set for December 28, 2026, the fueling test for January 6, 2027. The space station: a third spacewalk, December 29 at the earliest, hooks up the new pump. Search both, and fix each card's "now" and story.
+3. **Then first steps in orbit**, 12 cards: the big ones first, each with a tab of its own: **Sputnik 1**, then **Vostok 1**. Then the ten short ones: Explorer 1, Freedom 7, Friendship 7, Vostok 6, Voskhod 2, Gemini 3, Gemini 4, Gemini 6A & 7, Gemini 8, Gemini 12. When all are done, add the group's `cat` to `TRIPS` in `site-menu.js`.
+4. After that, in the order in MISSIONS-LIST.md: space telescopes, rockets. Then the Missions page itself. **Before making them, ask Mike once about five famous missions that aren't on the list:** Sputnik 2, the shuttle's Hubble repair, Vega 1 and 2, Mars Global Surveyor and Clementine.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27q`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27t`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1019,6 +1029,11 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 | What | When |
 | --- | --- |
+| Space station: the third spacewalk (December 29, 2026 at the earliest) to hook up the new pump's four lines, and is the cooling loop back? Did the President sign the law keeping it to 2032? | December 30, 2026, then monthly |
+| Who is aboard the space station and Tiangong: both cards name people. Zhu Yangzhu's year ends about May 2027 | monthly |
+| Tiangong: the fourth piece and the Xuntian telescope, both planned for 2027. The gap between American stations: GAO's decision in 2027 | every 3 months |
+| STS-107: the Hemphill museum reopens January 5, 2027, and February 1 is 24 years. "Now" says both are coming | January 6 and February 2, 2027 |
+| Skylab's twin at the Air and Space Museum: is its hall open? | March 2027, then yearly |
 | Artemis III: did the rollout happen (December 28, 2026)? The fueling test (January 6, 2027), one lander or two, the date. Its card, and Apollo 11's "now" | December 29, 2026, January 7, 2027, then monthly |
 | Apollo 1: 60 years on January 27, 2027. "Now" says it's coming | January 28, 2027 |
 | Artemis II: the official word on the crater names Carroll and Integrity, where the capsule will be shown, and the exhibit that ends March 7, 2027 | March 2027, then every 3 months |
@@ -1245,6 +1260,12 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 
 ## Lessons that save time
+
+- **Upload new pictures before opening the card anywhere, even in a layout check.** Order: writer, `node tools/cards/upload.mjs`, then checks. The upload only sends pictures a card already names, so running it before the writer sends nothing ("0 new"). `st/stuck.mjs <ids>` finds pictures Cloudflare still calls missing; give those a new name.
+- **A very tall photograph stretches the top picture.** Judge it with `shots.mjs` at real phone size: that's how Yang Liwei's cut-off face showed up.
+- **Check that everybody in a crew portrait is in the frame on a phone.**
+- `st/wi.mjs` lists the pictures a Wikipedia page uses with licenses, and `st/cdl.mjs name="File title.jpg"` downloads Commons files with their credits.
+- `menu-test.mjs` expected mission pages to have no menu of their own. Fixed. Run its halves side by side: `use` and `fit`.
 
 - **NASA's picture list says what a picture shows** (`images-api.nasa.gov`). Three captions on OSIRIS-REx were wrong until checked against it.
 - **JPL steps of a day or more miss a close pass.** March 2027 looked like 39,000 miles; it's 2,600. Ask again by the minute.
@@ -1509,5 +1530,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Artemis II and the 11 short ones (Apollo 1, 7, 9, 10, 12, 14, 15, 16, 17, Artemis I, Artemis III) are on beta: (say OK, or what to change). Check the news on Artemis III's rollout and update its card. Then go on with stations and shuttles: the International Space Station first, then Challenger, then the ten short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Stations and shuttles are all on beta (the International Space Station, Challenger, and the ten short ones: Salyut 1, Soyuz 11, Skylab, Apollo–Soyuz, STS-1, Mir, Shenzhou 5, STS-107, STS-135, Tiangong): (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's new pump, and update both cards. Ask me once about the five famous missions that aren't on the list. Then go on with first steps in orbit: Sputnik 1 first, then Vostok 1, then the ten short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```

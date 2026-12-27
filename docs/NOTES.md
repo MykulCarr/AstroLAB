@@ -1655,3 +1655,8 @@ by ear, other browsers. Open: the live DART and Apollo 11 entries need Mike's ye
 **December 27, 2026, forty-ninth session.** Mike OK'd Apollo 11, Apollo 8 and Apollo 13, and said yes to the two live corrections: DART's speed, weight and minutes, and Apollo 11's fuel left (`d1333bb`, live and checked).
 Artemis II is on beta with its own tab, At the window. So are the 11 short ones, which finishes people to the Moon, all 15 (`sketches` `58abeef`, `04ee3ad`, `f354202`, not pushed). Checked: lint, card checker, links, phone
 photos on beta. Not checked: a real phone, other browsers, the short cards on a desktop screen. One museum page refuses scripts (Apollo 12's capsule), so it's on Mike's lookup list. Next: Artemis III's rollout news, then stations and shuttles.
+
+**December 27, 2026, fiftieth session.** Mike OK'd Artemis II and the 11 short ones, so people to the Moon is done. Stations and shuttles is written, all 13, on beta (`sketches` `238038b`, `ff7d05a`, `017268c`, `d83878f`, not
+pushed). The space station card works out when it and Tiangong pass over your house, from a new route of ours, `/api/stations`. Challenger tells the phone call of the night before, with the chart the engineers should have been
+shown. Artemis III's card has the rollout date, and the space station's has the day's spacewalk: the spare pump is in, its lines come next. Checked: lint, tests, card checker, links, layout at 14 sizes, the menu, phone photos on
+beta. Not checked: a real phone, other browsers, the short cards all the way down on a desktop. One museum page refuses scripts, so it's on Mike's lookup list (92). Next: first steps in orbit, Sputnik 1 first.
