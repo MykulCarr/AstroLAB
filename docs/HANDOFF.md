@@ -132,11 +132,14 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Robots on the Moon** is written, all 26 short ones, on beta since December 27. **All OK** ("great stuff", December 27, in the chat). Ids are in MISSIONS-LIST.md; the address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`. Three commits on `sketches`:
   `2d6fe4e` Luna 2 to Chandrayaan-1 (9), `95dd311` Lunar Reconnaissance Orbiter to Chandrayaan-2 (7), `f22872c` Chang'e 5 to Chang'e 7 (10). The group is in the missions menu.
 - **People to the Moon** is done, all 15, and in the missions menu. **All OK** (Artemis II and the 11 short ones: December 27, in the chat). The address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`, with `artemis-2`, `apollo-1` and so on.
-- **Stations and shuttles** is written, all 13, on beta since December 27, and in the missions menu. Gaganyaan G1 was OK'd on December 26. **Not seen yet: the other twelve.** **The International Space Station** (`iss`, `238038b`, pump news `d83878f`) has its own tab, Over your house. **Challenger** (`sts-51l`, `ff7d05a`) has The night before. The ten short ones are `017268c`: `salyut-1`, `soyuz-11`, `skylab`, `apollo-soyuz`, `sts-1`, `mir`, `shenzhou-5`, `sts-107`, `sts-135`, `tiangong`.
+- **Stations and shuttles** is done, all 13. **All OK** ("THESE ARE GOOD", December 27, in the chat). Own tabs: Over your house (`iss`) and The night before (`sts-51l`).
+- **First steps in orbit** is written, all 12, on beta since December 27, and in the missions menu. **Not seen yet.** Sputnik 1 (`sputnik-1`) has Catch the beep, Vostok 1 (`vostok-1`) has Once around (`sketches` `7d3c52c`). The ten short ones: `d33ff8f`.
+- **The five famous ones that were missing** are written, on beta since December 27 (`2ae6d40`, `d1282ea`, `b6b8ca8`): `sputnik-2`, `sts-61`, `vega`, `mars-global-surveyor`, `clementine`, each in its own group. **Not seen yet.**
+- **Mike answered lookups 1, 3, 4 and 5** (December 27) and saved the papers. Tianwen-2, Clavius, Theophilus, Crisium, Tunguska, Aguas Zarcas and two source notes are changed on beta (`52fd54e`).
 - **The live site's DART and Apollo 11 numbers are fixed** (Mike's yes, December 27; `d1333bb`, live the same day).
 - **The site menu**: on a mission card, "More missions" lists its own group and the big ones from the other finished groups. When a group is done, add its `cat` and name to `TRIPS` in `site-menu.js`.
 - Mike, December 27: **"after this run continue the rest with the same philosophy and thorough work"**. Taken as: show each card on beta with its link, then go on to the next without waiting. Beta only; the live site still needs his OK.
-- No lookup notes yet.
+- **Lookups are Your-turn steps now** (Mike: "make sure i can find them as YTs"): 14 of the 19 are still open, plus one more try for step 2 (ticked, no answer came through) and the Halloween-storms link. An answer shows up in `YOUR-TURN.md` after `— Mike:` on the ticked line; long ones are pages Mike saved to Downloads. **Read those lines at the start of every session.**
 - The checklist, the cards and the lookup list also open over Tailscale: port 8447 on OEMMEO's Tailscale name and `/lookups`. It shows the workspace as it is on OEMMEO, deployed or not. Mike asked for this in one garbled line, so both pages went up; how it runs is in COMMANDS.md.
 - Mike sometimes pastes the words from one chat earlier. Check the last commits before building anything: Perseverance & Ingenuity was asked for again after it was done.
 - Mike often leaves "(OK, or what to change)" blank in the pick-up words. That isn't a verdict: say so in one line, write "not seen yet", and go on.
@@ -977,6 +980,14 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - **Sources disagree**, and the card says so: NASA's round distance and speed against JPL's, Wikipedia's 57 minutes behind the Moon against 54, five or six impact flashes.
 - `/sources` will need the photographers named on the people cards (NASA/Joel Kowsky, Bill Ingalls, Kim Shiflett, Frank Michaux, Cory Huston, Helen Arase Vargas and the ones on Artemis II).
 
+### First steps in orbit, and the five extras (December 27, 2026)
+
+- Writers: `sputnik.py` (writes `sputnik-1` and `vostok-1`; run with `x` to keep their time), `cards20.py` (the ten short ones), `cards21.py` (the five extras, **the short-card model to copy now**). Pages and tools are in `first/`; pictures come from `first/mk20.py`.
+- **Catch the beep** (`concepts/card-beepfit.js`): the reader matches the beep as it goes by, three passes, and gets the orbit out of it. **Once around** (`concepts/card-oncearound.js`, `vostok1-path.json`): the flight minute by minute on the globe. The path is ours: `first/v1path.py`, then always `first/v1fix.py`, which bends the last heights to the ones on record.
+- Laika's card is plain and quiet, like Challenger's.
+- **Sources disagree:** when Sputnik 2 left (the Laika page gives two times, so no hour on the card); how long Halley's middle is (8.7 or 9.5 miles, so "about 9"); whether Clementine's echo was ice; what makes the gullies on Mars.
+- **`/sources` will need:** Museum of Cosmonautics / Moscow Main Archive (CC BY 4.0), RIA Novosti / Alexander Mokletsov (CC BY-SA 3.0), TASS (CC BY 4.0), Andrey Butko (CC BY-SA 3.0), Geoffrey Landis (CC BY-SA 4.0), and the other Wikimedia photographers on these 17 cards.
+
 ### Stations and shuttles (December 27, 2026)
 
 - Writers: `iss.py` and `ch.py` (run with `x` to keep their time), `cards19.py` (the ten short ones, safe to rerun). Tools and pages are in `st/`; `cards19.py` is now the short-card model to copy.
@@ -1013,15 +1024,16 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 ## Next
 
-1. **Read Mike's word on stations and shuttles**, and fix what Mike says first.
-2. **Two cards are news this week.** Artemis III: rollout was set for December 28, 2026, the fueling test for January 6, 2027. The space station: a third spacewalk, December 29 at the earliest, hooks up the new pump. Search both, and fix each card's "now" and story.
-3. **Then first steps in orbit**, 12 cards: the big ones first, each with a tab of its own: **Sputnik 1**, then **Vostok 1**. Then the ten short ones: Explorer 1, Freedom 7, Friendship 7, Vostok 6, Voskhod 2, Gemini 3, Gemini 4, Gemini 6A & 7, Gemini 8, Gemini 12. When all are done, add the group's `cat` to `TRIPS` in `site-menu.js`.
-4. After that, in the order in MISSIONS-LIST.md: space telescopes, rockets. Then the Missions page itself. **Before making them, ask Mike once about five famous missions that aren't on the list:** Sputnik 2, the shuttle's Hubble repair, Vega 1 and 2, Mars Global Surveyor and Clementine.
+1. **Read Mike's word on the 17 new cards** (first steps in orbit and the five extras), in the chat, on the checklist, or on the Your-turn step. Fix what Mike says first.
+2. **Read the lookup answers** in `YOUR-TURN.md` (ticked lines with `— Mike:`) and Downloads. Change the card *and* its writer, then add the key to `DONE` in `blocked-list.py`. `from-mike/apply.py` shows how; `from-mike/txt.py` turns saved pages into text.
+3. **News:** Artemis III's rollout (due December 28) and the space station's third spacewalk (December 29 at the earliest). Both cards were right on December 27.
+4. **Space telescopes**, 16 cards: Hubble and James Webb first, each with a tab of its own, then the 14 short ones. Link Hubble to `sts-61`. When done, add the group to `TRIPS` in `site-menu.js`.
+5. Then rockets and private flights, and last the Missions page itself.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27t`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27x`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1029,6 +1041,9 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 | What | When |
 | --- | --- |
+| Sputnik 1: 70 years on October 4, 2027; Sputnik 2 and Laika, November 3, 2027 | September 2027 |
+| Tianwen-2: 65 or 100 feet? A second sample? It leaves about April 2027 | monthly |
+| Hubble: still taking pictures? The STS-61 card says so | every 3 months |
 | Space station: the third spacewalk (December 29, 2026 at the earliest) to hook up the new pump's four lines, and is the cooling loop back? Did the President sign the law keeping it to 2032? | December 30, 2026, then monthly |
 | Who is aboard the space station and Tiangong: both cards name people. Zhu Yangzhu's year ends about May 2027 | monthly |
 | Tiangong: the fourth piece and the Xuntian telescope, both planned for 2027. The gap between American stations: GAO's decision in 2027 | every 3 months |
@@ -1261,6 +1276,8 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 
 ## Lessons that save time
 
+- **`ship.sh`'s photos are 6,500 pixels tall, so the top picture looks far too zoomed.** Judge the top with `seven/real.mjs` (a real phone screen). A picture made of two halves can't be the top one: on a phone you see the line between them.
+- **Rerunning a writer re-saves every card in it** and moves them to the end. Compare with git before shipping, and put the others back.
 - **Upload new pictures before opening the card anywhere, even in a layout check.** Order: writer, `node tools/cards/upload.mjs`, then checks. The upload only sends pictures a card already names, so running it before the writer sends nothing ("0 new"). `st/stuck.mjs <ids>` finds pictures Cloudflare still calls missing; give those a new name.
 - **A very tall photograph stretches the top picture.** Judge it with `shots.mjs` at real phone size: that's how Yang Liwei's cut-off face showed up.
 - **Check that everybody in a crew portrait is in the frame on a phone.**
@@ -1530,5 +1547,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Stations and shuttles are all on beta (the International Space Station, Challenger, and the ten short ones: Salyut 1, Soyuz 11, Skylab, Apollo–Soyuz, STS-1, Mir, Shenzhou 5, STS-107, STS-135, Tiangong): (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's new pump, and update both cards. Ask me once about the five famous missions that aren't on the list. Then go on with first steps in orbit: Sputnik 1 first, then Vostok 1, then the ten short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs`, and read my lookup answers in YOUR-TURN.md (the ticked lines, and the pages I saved in Downloads), and fix those first. First steps in orbit are all on beta (Sputnik 1, Vostok 1 and the ten short ones), and so are the five famous ones that were missing (Sputnik 2, the Hubble repair, Vega 1 and 2, Mars Global Surveyor, Clementine): (say OK, or what to change). Check the news on Artemis III's rollout and on the space station's new pump, and update both cards if anything changed. Then go on with space telescopes: Hubble first, then James Webb, then the 14 short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```

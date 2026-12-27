@@ -1660,3 +1660,8 @@ photos on beta. Not checked: a real phone, other browsers, the short cards on a 
 pushed). The space station card works out when it and Tiangong pass over your house, from a new route of ours, `/api/stations`. Challenger tells the phone call of the night before, with the chart the engineers should have been
 shown. Artemis III's card has the rollout date, and the space station's has the day's spacewalk: the spare pump is in, its lines come next. Checked: lint, tests, card checker, links, layout at 14 sizes, the menu, phone photos on
 beta. Not checked: a real phone, other browsers, the short cards all the way down on a desktop. One museum page refuses scripts, so it's on Mike's lookup list (92). Next: first steps in orbit, Sputnik 1 first.
+
+**December 27, 2026, fifty-first session.** Mike OK'd stations and shuttles. First steps in orbit is written, all 12, on beta (`sketches` `7d3c52c`, `d33ff8f`, not pushed): Sputnik 1 with Catch the beep, Vostok 1 with Once around, and ten
+short ones. Mike said yes to all five famous missions that were missing, so those are on beta too (`2ae6d40`). The blocked lookups became 19 Your-turn steps; Mike answered four the same day and saved the papers, and the cards were
+corrected from them (`52fd54e`): Tianwen-2's asteroid is 65 to 100 feet, Blue Ghost's heat has its give-or-take, and Clavius, Theophilus and Tunguska say only what the studies say. Artemis III and the station's pump were already right.
+Checked: lint, tests, card checker, links, phone photos at real size. Not checked: a real phone, other browsers, the short cards on a desktop. Next: Mike's look at the 17, then space telescopes, Hubble first.

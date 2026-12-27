@@ -2,29 +2,29 @@
 
 Made December 26, 2026 from `data/missions.json`. **Mike's OK: the list, the tabs, the name and the order (December 26, 2026, in the chat).** Bold is big (every tab). The rest are short (one page, about 350 to 600 words).
 
-## First steps in orbit: 12 (2 big)
+## First steps in orbit: 13 (2 big)
 
-**Sputnik 1** (`sputnik-1`), Explorer 1 (`explorer-1`), **Vostok 1** (`vostok-1`), Freedom 7 (Mercury-Redstone 3) (`freedom-7`), Friendship 7 (Mercury-Atlas 6) (`friendship-7`), Vostok 6 (`vostok-6`), Voskhod 2 (`voskhod-2`), Gemini 3 (`gemini-3`), Gemini 4 (`gemini-4`), Gemini 6A & 7 (`gemini-6-7`), Gemini 8 (`gemini-8`), Gemini 12 (`gemini-12`).
+**Sputnik 1** (`sputnik-1`), Sputnik 2 (`sputnik-2`), Explorer 1 (`explorer-1`), **Vostok 1** (`vostok-1`), Freedom 7 (Mercury-Redstone 3) (`freedom-7`), Friendship 7 (Mercury-Atlas 6) (`friendship-7`), Vostok 6 (`vostok-6`), Voskhod 2 (`voskhod-2`), Gemini 3 (`gemini-3`), Gemini 4 (`gemini-4`), Gemini 6A & 7 (`gemini-6a-7`), Gemini 8 (`gemini-8`), Gemini 12 (`gemini-12`).
 
 ## People to the Moon: 15 (4 big)
 
 Apollo 1 (`apollo-1`), Apollo 7 (`apollo-7`), **Apollo 8** (`apollo-8`), Apollo 9 (`apollo-9`), Apollo 10 (`apollo-10`), **Apollo 11** (`apollo-11`), Apollo 12 (`apollo-12`), **Apollo 13** (`apollo-13`), Apollo 14 (`apollo-14`), Apollo 15 (`apollo-15`), Apollo 16 (`apollo-16`), Apollo 17 (`apollo-17`), Artemis I (`artemis-1`), **Artemis II** (`artemis-2`), Artemis III (`artemis-3`).
 
-## Stations and shuttles: 13 (2 big)
+## Stations and shuttles: 14 (2 big)
 
-Salyut 1 (`salyut-1`), Soyuz 11 (`soyuz-11`), Skylab (`skylab`), Apollo–Soyuz Test Project (`apollo-soyuz`), STS-1 (Columbia) (`sts-1`), **STS-51-L (Challenger)** (`sts-51l`), Mir (`mir`), **International Space Station (ISS)** (`iss`), Shenzhou 5 (`shenzhou-5`), STS-107 (Columbia) (`sts-107`), STS-135 (Atlantis) (`sts-135`), Tiangong (`tiangong`), Gaganyaan G1 (`gaganyaan-g1`).
+Salyut 1 (`salyut-1`), Soyuz 11 (`soyuz-11`), Skylab (`skylab`), Apollo–Soyuz Test Project (`apollo-soyuz`), STS-1 (Columbia) (`sts-1`), **STS-51-L (Challenger)** (`sts-51l`), Mir (`mir`), STS-61, the Hubble repair (`sts-61`), **International Space Station (ISS)** (`iss`), Shenzhou 5 (`shenzhou-5`), STS-107 (Columbia) (`sts-107`), STS-135 (Atlantis) (`sts-135`), Tiangong (`tiangong`), Gaganyaan G1 (`gaganyaan-g1`).
 
-## Robots on the Moon: 26 (0 big)
+## Robots on the Moon: 27 (0 big)
 
-Luna 2 (`luna-2`), Luna 3 (`luna-3`), Ranger 7 (`ranger-7`), Luna 9 (`luna-9`), Surveyor 1 (`surveyor-1`), Luna 16 (`luna-16`), Lunokhod 1 (`lunokhod-1`), Lunar Prospector (`lunar-prospector`), Chandrayaan-1 (`chandrayaan-1`), Lunar Reconnaissance Orbiter (`lro`), LCROSS (`lcross`), GRAIL (`grail`), Chang'e 3 (`change-3`), Chang'e 4 (`change-4`), Beresheet (`beresheet`), Chandrayaan-2 (`chandrayaan-2`), Chang'e 5 (`change-5`), HAKUTO-R (ispace) (`hakuto-r`), Chandrayaan-3 (`chandrayaan-3`), SLIM (`slim`), IM-1 Odysseus (`im-1`), Chang'e 6 (`change-6`), Blue Ghost Mission 1 (`blue-ghost-1`), IM-2 Athena (`im-2`), VIPER (`viper`), Chang'e 7 (`change-7`).
+Luna 2 (`luna-2`), Luna 3 (`luna-3`), Ranger 7 (`ranger-7`), Luna 9 (`luna-9`), Surveyor 1 (`surveyor-1`), Luna 16 (`luna-16`), Lunokhod 1 (`lunokhod-1`), Clementine (`clementine`), Lunar Prospector (`lunar-prospector`), Chandrayaan-1 (`chandrayaan-1`), Lunar Reconnaissance Orbiter (`lro`), LCROSS (`lcross`), GRAIL (`grail`), Chang'e 3 (`change-3`), Chang'e 4 (`change-4`), Beresheet (`beresheet`), Chandrayaan-2 (`chandrayaan-2`), Chang'e 5 (`change-5`), HAKUTO-R (ispace) (`hakuto-r`), Chandrayaan-3 (`chandrayaan-3`), SLIM (`slim`), IM-1 Odysseus (`im-1`), Chang'e 6 (`change-6`), Blue Ghost Mission 1 (`blue-ghost-1`), IM-2 Athena (`im-2`), VIPER (`viper`), Chang'e 7 (`change-7`).
 
-## Mars: 20 (3 big)
+## Mars: 21 (3 big)
 
-Mariner 4 (`mariner-4`), Mariner 9 (`mariner-9`), Viking 1 (`viking-1`), Viking 2 (`viking-2`), Mars Pathfinder & Sojourner (`mars-pathfinder`), 2001 Mars Odyssey (`mars-odyssey`), Mars Express (`mars-express`), **Spirit & Opportunity (Mars Exploration Rovers)** (`mer`), Mars Reconnaissance Orbiter (`mro`), Phoenix (`phoenix`), **Curiosity (Mars Science Laboratory)** (`curiosity`), Mars Orbiter Mission (Mangalyaan) (`mangalyaan`), MAVEN (`maven`), InSight (`insight`), Hope (Emirates Mars Mission) (`hope`), Tianwen-1 & Zhurong (`tianwen-1`), **Perseverance & Ingenuity** (`perseverance`), ESCAPADE (`escapade`), MMX (Martian Moons eXploration) (`mmx`), Rosalind Franklin (ExoMars rover) (`rosalind-franklin`).
+Mariner 4 (`mariner-4`), Mariner 9 (`mariner-9`), Viking 1 (`viking-1`), Viking 2 (`viking-2`), Mars Pathfinder & Sojourner (`mars-pathfinder`), Mars Global Surveyor (`mars-global-surveyor`), 2001 Mars Odyssey (`mars-odyssey`), Mars Express (`mars-express`), **Spirit & Opportunity (Mars Exploration Rovers)** (`mer`), Mars Reconnaissance Orbiter (`mro`), Phoenix (`phoenix`), **Curiosity (Mars Science Laboratory)** (`curiosity`), Mars Orbiter Mission (Mangalyaan) (`mangalyaan`), MAVEN (`maven`), InSight (`insight`), Hope (Emirates Mars Mission) (`hope`), Tianwen-1 & Zhurong (`tianwen-1`), **Perseverance & Ingenuity** (`perseverance`), ESCAPADE (`escapade`), MMX (Martian Moons eXploration) (`mmx`), Rosalind Franklin (ExoMars rover) (`rosalind-franklin`).
 
-## The Sun, Mercury and Venus: 19 (1 big)
+## The Sun, Mercury and Venus: 20 (1 big)
 
-Mariner 2 (`mariner-2`), Venera 7 (`venera-7`), Mariner 10 (`mariner-10`), Venera 9 (`venera-9`), Venera 13 (`venera-13`), Magellan (`magellan`), Ulysses (`ulysses`), SOHO (`soho`), Genesis (`genesis`), MESSENGER (`messenger`), Venus Express (`venus-express`), Akatsuki (`akatsuki`), IKAROS (`ikaros`), **Parker Solar Probe** (`parker`), BepiColombo (`bepicolombo`), Solar Orbiter (`solar-orbiter`), Aditya-L1 (`aditya-l1`), PUNCH (`punch`), IMAP (`imap`).
+Mariner 2 (`mariner-2`), Venera 7 (`venera-7`), Mariner 10 (`mariner-10`), Venera 9 (`venera-9`), Venera 13 (`venera-13`), Vega 1 and 2 (`vega`), Magellan (`magellan`), Ulysses (`ulysses`), SOHO (`soho`), Genesis (`genesis`), MESSENGER (`messenger`), Venus Express (`venus-express`), Akatsuki (`akatsuki`), IKAROS (`ikaros`), **Parker Solar Probe** (`parker`), BepiColombo (`bepicolombo`), Solar Orbiter (`solar-orbiter`), Aditya-L1 (`aditya-l1`), PUNCH (`punch`), IMAP (`imap`).
 
 ## Comets and asteroids: 15 (3 big)
 
@@ -60,7 +60,7 @@ A telescope or a station gets How it works instead of The flight. Each big card 
 3. PUNCH, New Shepard, Electron and Gaganyaan G1 (not flown yet, now due January to March 2027). All four OK (December 26, 2026, in the chat).
 4. Then group by group, big ones first, short ones 6 to 10 at a time: giant planets and beyond, Mars, comets and asteroids, the Sun with Mercury and Venus, robots on the Moon, people to the Moon, stations and shuttles, first steps in orbit, space telescopes, rockets.
 
-**Famous ones we don't have** (from memory, look them up first): Sputnik 2 (Laika), the shuttle flight that fixed Hubble, Vega 1 and 2 (balloons at Venus, then Halley's Comet), Mars Global Surveyor, Clementine. These five go at the end. Mike's OK covered the list; the five weren't named in it, so mention them once before making them.
+**The five famous ones that were missing** (Sputnik 2, the shuttle's Hubble repair, Vega 1 and 2, Mars Global Surveyor, Clementine): Mike said to do all five (December 27, 2026, in the chat). Written, on beta, each in its own group. They aren't in `data/missions.json`, so the old Missions page doesn't have them. The list is 167 now.
 
 **Overlaps:** the telescopes also have entries in Currents. The mission card tells the craft's story; Currents says what it's finding now. The rockets come up again in Launches.
 
