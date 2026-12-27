@@ -510,7 +510,9 @@ varied to force endless misses.
 
 Observatory, Telescope, Capture and the uploader are a project of their own now, `C:\TEMP\Projects\Celestron Manager`, served on the owner's PC only. Their routes
 (`/observatory/`, `/telescope/`, `/capture`, `/media/*`, `/api/captures`, `/api/{upload,update,delete,storage,mpu-*}`), the unlock cookie and `PRIVATE_KEY` are gone from
-here. Site health still checks that they answer 404. The files themselves are still in the `astrolab` bucket as a second copy; no route serves them.
+here. `functions/_middleware.js` answers 404 for them on purpose: after the files were deleted, Pages still served `/observatory/` and `/telescope/`
+from an earlier deployment (seen on beta, December 27, 2026). **Deleting a file does not take it off the site.** `/assets/*` skips the middleware, so old scripts there can linger
+for a while. Site health also checks for the 404s. The files themselves are still in the `astrolab` bucket as a second copy; no route serves them.
 
 **Making a public route private, or removing it, does not evict what the edge already cached.** `/media/*` once answered `public, max-age=31536000, immutable`, and
 Cloudflare went on serving it after the gate shipped. Purge in the same sitting, then check the bare URL, not a cache-busted one.

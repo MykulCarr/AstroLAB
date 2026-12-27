@@ -58,7 +58,10 @@ const HIDDEN = new Set([
    The directory-middleware trick used for docs/ and tools/ needs a real
    directory under functions/, which a dotted name can't be — so these are
    matched by prefix here instead. */
-const HIDDEN_PREFIXES = ["/.github/", "/.vscode/", "/.claude/"];
+const HIDDEN_PREFIXES = ["/.github/", "/.vscode/", "/.claude/",
+  /* The telescope pages, moved to a project of their own on December 27, 2026. Deleting the files isn't
+     enough: Pages goes on serving files from earlier deployments, and did (beta answered 200). */
+  "/observatory", "/telescope", "/capture", "/media/", "/admin/upload"];
 
 /* www and the apex both resolve to this project, so every page was served
    twice under two hostnames. The canonical tags point at the apex, so Google
