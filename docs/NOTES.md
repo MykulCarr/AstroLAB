@@ -1646,3 +1646,8 @@ sound by ear, other browsers. Open: the live DART and Apollo 11 entries need Mik
 recording. Freshest find: on December 22, 2026, somebody at Anthropic posted that three of its pictures seem to show China's December 27, 1968 hydrogen bomb, spotted by Claude. The card says it isn't proven. Checked:
 lint, card checker, tests, 47 links (one refuses scripts now), quotes, layout, phone, tablet and desktop, an imitated slow computer, and the recording playing in step on beta. Not checked: a real phone, the sound by
 ear, other browsers. Next: Apollo 13.
+
+**December 27, 2026, forty-eighth session, end.** Apollo 13 is on beta (`sketches` `37b4ae5`, not pushed), with its own tab The night it broke. We made the curve of the last oxygen tank from readings the crew and
+Houston gave that night and Glynn Lunney's handwritten log. Our flight path matches the 1970 report to better than a tenth of a percent in speed, and says that with nothing fixed they'd have missed Earth by roughly
+2,700 miles. Checked: lint, card checker, tests, 50 links, 39 quotes, layout at four widths, phone and desktop photos, an imitated slow computer, pictures and the recording on beta. Not checked: a real phone, the sound
+by ear, other browsers. Open: the live DART and Apollo 11 entries need Mike's yes to fix. Next: Artemis II.
