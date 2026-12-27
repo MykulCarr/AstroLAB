@@ -36,7 +36,7 @@ Pioneer 10 (`pioneer-10`), Pioneer 11 (`pioneer-11`), **Voyager 2** (`voyager-2`
 
 ## Space telescopes: 16 (2 big)
 
-COBE (`cobe`), **Hubble Space Telescope** (`hubble`), Chandra X-ray Observatory (`chandra`), WMAP (`wmap`), Spitzer Space Telescope (`spitzer`), Neil Gehrels Swift Observatory (`swift`), Fermi Gamma-ray Space Telescope (`fermi`), Kepler (`kepler`), Herschel Space Observatory (`herschel`), Planck (`planck`), Gaia (`gaia`), TESS (`tess`), **James Webb Space Telescope** (`jwst`), Euclid (`euclid`), SPHEREx (`spherex`), Nancy Grace Roman Space Telescope (`roman`).
+COBE (`cobe`), **Hubble Space Telescope** (`hubble`), Chandra X-ray Observatory (`chandra`), WMAP (`wmap`), Spitzer Space Telescope (`spitzer`), Neil Gehrels Swift Observatory (`swift`), Fermi Gamma-ray Space Telescope (`fermi`), Kepler (`kepler`), Herschel Space Observatory (`herschel`), Planck (`planck`), Gaia (`gaia`), TESS (`tess`), **James Webb Space Telescope** (`webb`), Euclid (`euclid`), SPHEREx (`spherex`), Nancy Grace Roman Space Telescope (`roman`).
 
 ## Rockets and private flights: 15 (1 big)
 
@@ -60,7 +60,7 @@ A telescope or a station gets How it works instead of The flight. Each big card 
 3. PUNCH, New Shepard, Electron and Gaganyaan G1 (not flown yet, now due January to March 2027). All four OK (December 26, 2026, in the chat).
 4. Then group by group, big ones first, short ones 6 to 10 at a time: giant planets and beyond, Mars, comets and asteroids, the Sun with Mercury and Venus, robots on the Moon, people to the Moon, stations and shuttles, first steps in orbit, space telescopes, rockets.
 
-**The five famous ones that were missing** (Sputnik 2, the shuttle's Hubble repair, Vega 1 and 2, Mars Global Surveyor, Clementine): Mike said to do all five (December 27, 2026, in the chat). Written, on beta, each in its own group. They aren't in `data/missions.json`, so the old Missions page doesn't have them. The list is 167 now.
+**The five famous ones that were missing** (Sputnik 2, the shuttle's Hubble repair, Vega 1 and 2, Mars Global Surveyor, Clementine): Mike said to do all five (December 27, 2026, in the chat). Written, on beta, each in its own group. They aren't in `data/missions.json`, so the old Missions page doesn't have them. The list is 167 now, and **all 167 are written, on beta** (December 27, 2026).
 
 **Overlaps:** the telescopes also have entries in Currents. The mission card tells the craft's story; Currents says what it's finding now. The rockets come up again in Launches.
 
