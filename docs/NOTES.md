@@ -1608,3 +1608,8 @@ browsers. Next: Mike's look, then the last eight in Mars, which finishes the gro
 MAVEN, InSight, Hope, Tianwen-1 & Zhurong, ESCAPADE, MMX and Rosalind Franklin, so all 20 Mars missions are written. Found on the way: MAVEN's final report (July 17, 2026),
 which the live site doesn't mention yet; Mike was asked. Mike also asked if beta is public: it isn't, every address asks for a sign-in. Checked: lint, card checker, tests,
 links, phone and desktop photos, every picture on beta. Not checked: a real phone, other browsers. Next: Mike's look, then Rosetta & Philae.
+
+**December 27, 2026, forty-second session.** Mike: the last eight Mars cards are "OK", and "yes" to MAVEN's July 2026 report on the live site; it went live December 26 (`81daaba`). Comets and asteroids
+begun: Rosetta & Philae is on beta (`sketches` `d027da7`, not pushed), with two tabs of its own: Philae's real bounce over the comet's real shape, from ESA's files, and two years of pictures and
+distances. Our own measurement puts the bounce at about 420 feet, not the often-quoted 0.6 mile; the card says so. Checked: lint, card checker, tests, 78 links, phone and desktop photos, an imitated slow
+computer. Not checked: a real phone, other browsers. Next: Mike's look, then OSIRIS-REx.
