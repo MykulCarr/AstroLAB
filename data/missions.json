@@ -6329,9 +6329,9 @@
         "body": "On August 26 Curiosity passed 1 km (0.62 miles) of climb up Mount Sharp, and in November it drilled its 49th hole, 'Nazca', in rock studded with crystals that point to wet conditions. Its next target is a band of wind-carved ridges called yardangs, expected within 18 months."
       },
       {
-        "date": "planned December 23, 2026",
+        "date": "December 23, 2026",
         "heading": "Longest-working spacecraft on another planet",
-        "body": "On its 5,112th Martian day Curiosity is due to pass Opportunity's 5,111 and become the longest-operating spacecraft on the surface of another planet."
+        "body": "On its 5,112th Martian day Curiosity passed Opportunity's 5,111 and became the longest-operating spacecraft on the surface of another planet. It was sent for two years."
       }
     ],
     "firsts": {
@@ -6369,6 +6369,10 @@
         "label": "Mission site",
         "url": "https://science.nasa.gov/mission/msl-curiosity/",
         "note": "NASA Curiosity"
+      },
+      {
+        "label": "NASA: the longest-working mission on Mars",
+        "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/"
       }
     ],
     "journey": {
@@ -6381,9 +6385,9 @@
       ]
     },
     "checked": {
-      "date": "2026-12-13",
+      "date": "2026-12-26",
       "source": "NASA",
-      "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
+      "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
       "changed": true
     }
   },
