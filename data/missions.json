@@ -10449,16 +10449,16 @@
       "cls": "active-mission"
     },
     "tagline": "India's first solar observatory",
-    "significance": "Aditya-L1 is India's first space-based observatory dedicated to studying the Sun, parked in a halo orbit around the Sun-Earth L1 Lagrange point roughly 1.5 million kilometers from Earth. From that vantage point it watches the Sun continuously, without the day-night cycle or atmospheric interference that limit ground telescopes, gathering data on the solar corona, chromosphere, and solar wind. The mission made India one of only a few nations to operate a dedicated solar observatory at L1, and it arrived less than a month after Chandrayaan-3's Moon landing, capping a rapid run of ISRO successes.",
+    "significance": "Aditya-L1 is India's first space-based observatory dedicated to studying the Sun, parked in a halo orbit around the Sun-Earth L1 Lagrange point roughly 930,000 miles from Earth. From that vantage point it watches the Sun continuously, without the day-night cycle or atmospheric interference that limit ground telescopes, gathering data on the solar corona, chromosphere, and solar wind. The mission made India one of only a few nations to operate a dedicated solar observatory at L1, launching ten days after Chandrayaan-3's Moon landing and arriving in January 2024.",
     "story": [
       {
         "date": "September 2, 2023",
         "heading": "Launch from Sriharikota",
-        "body": "A PSLV-C57 rocket carried Aditya-L1 into orbit from the Satish Dhawan Space Centre, less than three weeks after Chandrayaan-3 touched down near the Moon's south pole. The spacecraft is named for Aditya, a Sanskrit word for the Sun, and carries seven instruments built to study solar radiation, particles, and magnetic fields."
+        "body": "A PSLV-C57 rocket carried Aditya-L1 into orbit from the Satish Dhawan Space Centre, ten days after Chandrayaan-3 touched down near the Moon's south pole. The spacecraft is named for Aditya, a Sanskrit word for the Sun, and carries seven instruments built to study solar radiation, particles, and magnetic fields."
       },
       {
         "heading": "The long cruise to L1",
-        "body": "After several loops around Earth to build up speed, Aditya-L1 fired its engines for a trans-Lagrangian injection and spent about 127 days coasting roughly 1.5 million kilometers toward the L1 point, the spot where the gravitational pull of the Sun and Earth balance."
+        "body": "After several loops around Earth to build up speed, Aditya-L1 fired its engines for a trans-Lagrangian injection and spent about 110 days coasting roughly 930,000 miles toward the L1 point, the spot where the gravitational pull of the Sun and Earth balance."
       },
       {
         "date": "January 6, 2024",
@@ -10500,11 +10500,11 @@
       },
       {
         "label": "Distance to L1",
-        "value": "~1.5 million km"
+        "value": "~930,000 miles"
       },
       {
-        "label": "Transit time",
-        "value": "~127 days"
+        "label": "Launch to L1",
+        "value": "126 days"
       },
       {
         "label": "Halo orbit period",
@@ -10520,8 +10520,18 @@
         "label": "ISRO — Aditya-L1 Mission",
         "url": "https://www.isro.gov.in/Aditya_L1.html",
         "note": "Official mission page"
+      },
+      {
+        "label": "ISRO: arrival at L1, January 2024",
+        "url": "https://www.isro.gov.in/halo-orbit-insertion-adtya-l1.html"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-12-26",
+      "source": "ISRO",
+      "url": "https://www.isro.gov.in/halo-orbit-insertion-adtya-l1.html",
+      "changed": true
+    }
   },
   {
     "id": "slim",
@@ -15449,7 +15459,17 @@
       {
         "date": "August 2025",
         "heading": "Science orbit",
-        "body": "All four spacecraft reached their final positions on 7 August and data began flowing publicly. In a first test, PUNCH images predicted the arrival of a May 2025 solar storm to within about half an hour."
+        "body": "All four spacecraft reached their final positions on August 7 and data began flowing publicly."
+      },
+      {
+        "date": "August 2026",
+        "heading": "A first forecasting test",
+        "body": "Working back over a May 2025 solar storm, the team used PUNCH images from its first 12 hours to work out when it would reach Earth, and came within half an hour. The usual window is about five hours wide. It is one storm, tested after the fact."
+      },
+      {
+        "date": "December 2026",
+        "heading": "The solar wind in 3D",
+        "body": "The team released the first 3D images of the solar wind, made from the way sunlight lines up when it bounces off it."
       }
     ],
     "stats": [
@@ -15471,8 +15491,18 @@
       {
         "label": "NASA: PUNCH sharpens solar storm forecasting",
         "url": "https://science.nasa.gov/science-research/heliophysics/nasas-punch-sharpens-solar-storm-forecasting-in-first-test/"
+      },
+      {
+        "label": "SwRI: first 3D images of the solar wind",
+        "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-release-first-3d-images-of-the-solar-wind-nasas-punch-mission"
       }
-    ]
+    ],
+    "checked": {
+      "date": "2026-12-26",
+      "source": "Southwest Research Institute",
+      "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-release-first-3d-images-of-the-solar-wind-nasas-punch-mission",
+      "changed": true
+    }
   },
   {
     "id": "imap",
@@ -15608,41 +15638,45 @@
     "dest": "earth",
     "operator": "ISRO",
     "crewed": false,
-    "when": "Planned · Dec 2026",
+    "when": "Planned · Jan–Mar 2027",
     "status": {
       "label": "PLANNED",
       "cls": "profile"
     },
     "tagline": "The uncrewed first flight of India's astronaut capsule",
     "vehicle": "LVM3 (human-rated)",
-    "significance": "Gaganyaan is India's programme to launch its own astronauts, which would make it the fourth country after the Soviet Union, the United States and China to do so. G1 is the first full test: an uncrewed capsule with a humanoid robot, Vyommitra, aboard, flying to orbit and back to prove the launch, life support, re-entry and parachutes before people ride it.",
+    "significance": "Gaganyaan is India's program to launch its own astronauts, which would make it the fourth country after the Soviet Union, the United States and China to do so. G1 is the first full test: an uncrewed capsule with a humanoid robot, Vyommitra, aboard, flying to orbit and back to prove the launch, life support, re-entry and parachutes before people ride it.",
     "story": [
       {
         "date": "2024–2026",
         "heading": "Repeated slips",
-        "body": "G1 had been expected in December 2024, then December 2025, then early 2026, as testing of the human-rated rocket and capsule systems continued."
+        "body": "G1 had been expected in December 2024, then December 2025, then early 2026, then December 2026, as testing of the human-rated rocket and capsule systems continued."
       },
       {
-        "date": "planned December 2026",
+        "date": "planned by March 2027",
         "heading": "First uncrewed flight",
-        "body": "ISRO's chairman said in mid-November 2026 that G1 was set for December. One report says it has slipped again to 2027, so the date is not yet firm. The capsule is to splash down in the Bay of Bengal."
+        "body": "ISRO's year-end report, published December 25, 2026, targets January to March 2027 and names no day. The capsule is to splash down in the Bay of Bengal."
       },
       {
-        "date": "2027 onward",
-        "heading": "Towards a crew",
+        "date": "After G1",
+        "heading": "Toward a crew",
         "body": "Two more uncrewed flights, G2 and G3, are planned before the first crewed mission, H1."
       }
     ],
     "links": [
+      {
+        "label": "ISRO: the year 2026, with the new G1 target",
+        "url": "https://www.isro.gov.in/Achievements_of_Department_of_Space_2026.html"
+      },
       {
         "label": "Business Today: Gaganyaan's first test flight set for December",
         "url": "https://www.businesstoday.in/latest/trends/photo/gaganyaans-first-test-flight-is-set-for-december-what-flies-what-it-tests-and-when-astronauts-follow-568238-2026-11-18"
       }
     ],
     "checked": {
-      "date": "2026-11-23",
-      "source": "Business Today",
-      "url": "https://www.businesstoday.in/latest/trends/photo/gaganyaans-first-test-flight-is-set-for-december-what-flies-what-it-tests-and-when-astronauts-follow-568238-2026-11-18",
+      "date": "2026-12-26",
+      "source": "ISRO",
+      "url": "https://www.isro.gov.in/Achievements_of_Department_of_Space_2026.html",
       "changed": true
     }
   },
