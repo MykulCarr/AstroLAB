@@ -1598,3 +1598,8 @@ Not checked: a real phone, other browsers. That's the last big one in Mars. Next
 2027). The JUICE card on beta said it "will" spend more time at Callisto; ESA only says "could", so it was softened (`sketches` `b237ca3`, not pushed). The words asked for
 Perseverance & Ingenuity again, but it was already on beta, so it was checked instead of rebuilt: every tab at phone and desktop size, and all three films play with
 captions. Not checked: a real phone, other browsers. Next: Mike's look at it, and a yes or no on the live Curiosity entry, then the 17 short Mars missions.
+
+**December 26, 2026, fortieth session.** Mike: Perseverance & Ingenuity is OK, and yes to the live Curiosity entry, which now says the December 23 record is done (live).
+Nine short Mars cards are on beta (`sketches` `c58bdf7`, not pushed): Mariner 4, Mariner 9, Viking 1, Viking 2, Pathfinder, Odyssey (it ended December 7), Mars Express,
+Mars Reconnaissance Orbiter and Phoenix. Checked: lint, card checker, tests, links, phone and desktop photos, every picture on beta. Not checked: a real phone, other
+browsers. Next: Mike's look, then the last eight in Mars, which finishes the group.
