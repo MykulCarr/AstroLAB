@@ -1641,3 +1641,8 @@ phone, other browsers. Open: the live DART entry's three numbers need Mike's yes
 path, checked against the 1969 report), The landing (the last 138 seconds with the real recording) and The people. Found on the way: NASA's 2022 rebuild and Aldrin's callouts disagree on forward speed, and the
 ship's tilt sides with Aldrin. Checked: lint, card checker, tests, 84 links, 54 quotes, layout at 14 sizes, phone and desktop, an imitated slow computer, sound loading on beta. Not checked: a real phone, the
 sound by ear, other browsers. Open: the live DART and Apollo 11 entries need Mike's yes to fix. Next: Apollo 8.
+
+**December 27, 2026, forty-eighth session, continued.** Apollo 8 is on beta (`sketches` `31bc065`, not pushed), with its own tab Earthrise: Earth coming up at its true size and speed, with the ship's own
+recording. Freshest find: on December 22, 2026, somebody at Anthropic posted that three of its pictures seem to show China's December 27, 1968 hydrogen bomb, spotted by Claude. The card says it isn't proven. Checked:
+lint, card checker, tests, 47 links (one refuses scripts now), quotes, layout, phone, tablet and desktop, an imitated slow computer, and the recording playing in step on beta. Not checked: a real phone, the sound by
+ear, other browsers. Next: Apollo 13.

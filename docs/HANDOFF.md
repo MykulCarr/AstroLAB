@@ -131,7 +131,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **The Sun, Mercury and Venus** is done, all 19: Parker Solar Probe, with its own tab, The dives, and the 16 short ones. **All OK** (December 27, in the chat).
 - **Robots on the Moon** is written, all 26 short ones, on beta since December 27. **All OK** ("great stuff", December 27, in the chat). Ids are in MISSIONS-LIST.md; the address is `https://beta.astrolaboratory.net/concepts/card?id=<id>`. Three commits on `sketches`:
   `2d6fe4e` Luna 2 to Chandrayaan-1 (9), `95dd311` Lunar Reconnaissance Orbiter to Chandrayaan-2 (7), `f22872c` Chang'e 5 to Chang'e 7 (10). The group is in the missions menu.
-- **People to the Moon** has begun. **Apollo 11** is on beta since December 27 (`sketches` `1ff544d`), **not seen yet**: `https://beta.astrolaboratory.net/concepts/card?id=apollo-11`. It brought three new tabs: The flight, The landing (with the real recording) and The people. Apollo 8 is next; its pages are read and saved in the work folder's `people/`.
+- **People to the Moon** has begun. **Apollo 11** is on beta since December 27 (`sketches` `1ff544d`), **not seen yet**: `https://beta.astrolaboratory.net/concepts/card?id=apollo-11`. It brought three new tabs: The flight, The landing (with the real recording) and The people. **Apollo 8** is on beta since December 27 (`31bc065`), **not seen yet**: `https://beta.astrolaboratory.net/concepts/card?id=apollo-8`. Its own tab is Earthrise (`concepts/card-earthrise.js`, field `earthrise`): the two minutes, with the ship's own recording. Apollo 13 is next; its journal, mission report and review board report are saved in the work folder's `people/a13/`.
 - **The site menu**: on a mission card, "More missions" lists its own group and the big ones from the other finished groups. When a group is done, add its `cat` and name to `TRIPS` in `site-menu.js`.
 - Mike, December 27: **"after this run continue the rest with the same philosophy and thorough work"**. Taken as: show each card on beta with its link, then go on to the next without waiting. Beta only; the live site still needs his OK.
 - No lookup notes yet.
@@ -956,7 +956,12 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - **When two records disagree, find a third.** NASA's 2022 rebuild and Aldrin's callouts give different forward speeds. The ship's tilt says Aldrin is right, so the card uses the callouts and says so.
 - Sound goes in picture storage as `missions/<name>.mp3`; `upload.mjs` sends it.
 - With "use strict" inside a function, the brackets of the function can't unpack things (`(c, {esc})`). Take `(c, tools)` and unpack on the next line.
-- NASA's Apollo by the Numbers pages are at `www.nasa.gov/wp-content/uploads/static/history/SP-4029/`. Many NASA journal sound files are gone; the web archive has them. The words over the Earthrise pictures are in `people/earthrise-transcript.txt`, from NASA's page 4593.
+- NASA's Apollo by the Numbers pages are at `www.nasa.gov/wp-content/uploads/static/history/SP-4029/`. Many NASA journal sound files are gone; the web archive has them. `people/earthrise-transcript.txt` is only a menu page; the real words are in `people/a8/orbit4.txt`.
+- **Best source for the Apollo flights: `https://apollojournals.org/afj/`** (`ap08fj/`, `ap13fj/` …): every word with its time, the onboard sound, big scans, and a documents page with the mission reports as PDFs (`…/a13-documents.html`).
+- **The picture uploader sends only files a card names.** A cut-out used only by a drawing must be named in the card's own field too, or it's missing on beta. Once its plain address has been asked for and missed, Cloudflare remembers that for 4 hours: rename the file.
+- To test sound with a script, use `seven/tall-sound.mjs`. Plain `tall.mjs` makes Chrome refuse sound, and the card then says the recording didn't load.
+- In Git Bash, give Node `C:/…` paths when `MSYS_NO_PATHCONV=1` is on, not `/c/…`.
+- The 1968 mission report's entry longitude for Apollo 8 is a misprint (179.89 W; about 177.1 E fits everything else).
 - Work files: `a11.py` (the model for a big flight card), `apollo/`, and `people/` for the other 14.
 
 ### The twenty-six robots on the Moon (December 27, 2026)
@@ -979,15 +984,15 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 
 ## Next
 
-1. **Read Mike's word on Apollo 11**, and fix what Mike says first.
-2. **Then the rest of people to the Moon.** Big ones first, each with a tab of its own: **Apollo 8** (Earthrise, minute by minute), Apollo 13, Artemis II. Then the 11 short ones: Apollo 1, 7, 9, 10, 12, 14, 15, 16, 17, Artemis I and Artemis III. The Moon card, the Sea of Tranquility and the Apennines cards already tell parts of these: link, don't repeat. Artemis III is news: its rollout for a fueling test was set for no earlier than December 28, 2026, so search it again. When all 15 are done, add `people` to `TRIPS` in `site-menu.js`.
+1. **Read Mike's word on Apollo 11 and Apollo 8**, and fix what Mike says first.
+2. **Then the rest of people to the Moon.** Big ones first, each with a tab of its own: **Apollo 13**, then Artemis II. Then the 11 short ones: Apollo 1, 7, 9, 10, 12, 14, 15, 16, 17, Artemis I and Artemis III. The Moon card, the Sea of Tranquility and the Apennines cards already tell parts of these: link, don't repeat. Artemis III is news: its rollout for a fueling test was set for no earlier than December 28, 2026, so search it again. When all 15 are done, add `people` to `TRIPS` in `site-menu.js`.
 3. After that, in the order in MISSIONS-LIST.md: stations and shuttles, first steps in orbit, space telescopes, rockets. Then the Missions page itself.
 4. **The live site:** DART's entry has three numbers to fix (32 minutes, 6.6 km/s and about 600 kg should be 33 minutes, 6.1 km/s and 579 kg). Asked December 27; needs Mike's yes. The live Apollo 11 entry says about 25 seconds of fuel were left; NASA worked out about 45 afterward. Also needs a yes.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27m`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27n`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -996,6 +1001,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | What | When |
 | --- | --- |
 | Artemis III: the fueling test, the crew, the date (planned mid-2027, near Earth). Its card, and Apollo 11's "now" | January 2027, then monthly |
+| Apollo 8's bomb flash: posted December 22, 2026, and still unproven on the card. Has a historian or a study settled it? | January 2027, then monthly |
 | Buzz Aldrin turns 97 on January 20, 2027: Apollo 11's card gives an age | January 20, 2027 |
 | Chang'e 7: a launch month (its telescope's owners said January to March 2027). Card, menu status and VIPER's card | end of January 2027, then monthly |
 | VIPER: did Blue Origin's rocket fly again (February 2027 at the earliest) and its first lander land? The stolen wheel's sentencing is February 25, 2027 | March 2027, then monthly |
@@ -1479,5 +1485,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Apollo 11 is on beta: (say OK, or what to change). Then go on with people to the Moon: Apollo 8 first, then Apollo 13, Artemis II and the 11 short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. Read docs/HANDOFF.md first, then docs/MISSIONS-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` and fix those first. Apollo 11 and Apollo 8 are on beta: (say OK, or what to change). Then go on with people to the Moon: Apollo 13 first, then Artemis II and the 11 short ones. Show me each on beta and keep going. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```
