@@ -1719,3 +1719,7 @@ New and reusable: The pads, a map from above with a dot on every pad. The card c
 Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: no news by 8:20 pm, so no cards changed.
 Checked: lint, tests, security test, card checker, this section's links (two museum and travel pages refuse scripts), quotes against the saved pages, 14 tab-bar widths, all 20 pads tapped, phone, upright and desktop photos, a phone photo on beta. Not checked: a real phone, other browsers, an imitated slow phone. Next: Mike's word on the card and a pick for its own tab, then Vandenberg.
 Then, with Mike's yes, the live Frontier page was corrected: the three company landers' dates and the space station's end. The bill keeping the station to 2032 has passed Congress; no word of a signature, so it's an open question now.
+
+**December 27, 2026, sixty-second session, later.** Mike OK'd the Cape Canaveral card. Its own tab, Where would you stand?, is on beta (`sketches`, not pushed): pick a rocket and a spot, launch it at real speed, and wait for the sound. It can be reused for Vandenberg.
+Mike's two saved pages changed the Māhia card: who gave the place its name, and that the pad is closed to visitors.
+Checked: lint, tests, card checker, all 35 pad-and-spot pairs, distances against the guide's, phone and desktop photos, a launch on beta itself (it caught one small error, fixed). Not checked: a real phone, other browsers. Next: Mike's word on the tab, then Vandenberg.
