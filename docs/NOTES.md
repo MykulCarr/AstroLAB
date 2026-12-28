@@ -1694,3 +1694,7 @@ Fixed on the live Missions page, with Mike's yes: two Artemis II moments a day e
 **December 27, 2026, fifty-seventh session.** Mike OK'd Where they went. The Missions page's fourth tab, Timeline, is on beta (`sketches` `a661b60`, not pushed): a line for every mission, any year since 1957, today's date in other years, and 47 big moments.
 It's built from the 959 dated steps already on the cards. Artemis III's rollout, the station's third spacewalk and Solar Orbiter's Venus pass: no news by 7 pm, and all three cards already say so, so nothing changed.
 Checked: lint, tests, card checker, 14 menu widths, all 70 years, tapping the chart, phone, upright and desktop photos, an imitated slow phone, beta. Not checked: a real phone, other browsers. Next: Mike's word on Timeline, then How it works.
+
+**December 27, 2026, fifty-eighth session.** Mike OK'd Timeline. The Missions page's fifth and last tab, How it works, is on beta (`sketches` `f6767ed`, not pushed): nine steps with drawings, and "When can you leave for Mars?", which works out the easiest path from any day and shows when our missions really left.
+The sums were held against NASA's own planning book for 2026 to 2033. Artemis III's rollout, the station's third spacewalk and Solar Orbiter's Venus pass: no news, so no cards changed.
+Checked: lint, tests, card checker with links, 14 menu widths, all 17 chances, phone, upright and desktop photos, an imitated slow phone, beta. Not checked: a real phone, other browsers. Next: Mike's word on it, then finish Missions and begin Launches and The Frontier.
