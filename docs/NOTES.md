@@ -1728,3 +1728,8 @@ Checked: lint, tests, card checker, all 35 pad-and-spot pairs, distances against
 The USGS map service is blank over the base, so the map is Landsat, which will work for Baikonur too. Mike caught a picture with Joshua trees in it: wrong desert, dropped.
 Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: still no news, so no cards changed.
 Checked: lint, tests, card checker, links (only Explore Lompoc refuses the script), quotes and figures against the saved pages, the tab bar at 5 widths, every tab at phone width, phone, tablet and desktop photos on beta. All 13 pads walked through. Not checked: a real phone, other browsers. Next: Mike's word and a pick for the tab, then Baikonur.
+
+**December 27, 2026, sixty-fourth session.** Mike OK'd the Vandenberg card and picked its own tab. Seven ships in the dark (Honda Point, 1923) is on beta (`sketches` `e4fa82f`, not pushed): the choice on the bridge, a map that plays the turn, the wreck photo with names, and a slider for turning later.
+Our own sums on it: where the wrecks lay, from two Navy photos, and that turning up to 32 minutes later would still have hit land. Jalama Beach's link is fixed (Mike caught it).
+Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: still no news, so no cards changed.
+Checked: lint, unit and security tests, card checker, the card's 83 links, every control at phone and desktop width, 14 menu widths, phone and tablet photos on beta. Not checked: every control on a tablet, an imitated slow computer, a real phone, other browsers. Next: Mike's word on the tab, then Baikonur.
