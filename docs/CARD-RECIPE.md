@@ -48,6 +48,7 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
    `node tools/check-cards.mjs --links` (or four at once: `--links=1/4` to `4/4`, about a minute).
 7. **Photograph it** with `node tools/cards/shots.mjs . <a temp folder> ...` at phone, upright and desktop, every tab, and
    look at the pictures: nothing cut off, no sideways scroll, no small targets.
+   Run separate checks side by side, in parts where they have them.
    Then `node ../AstroLAB-card-work/tab-check.mjs <page name>` measures the menu and every row of buttons at 14 widths. All must fit.
    **If anything on it moves,** time it on an imitated slow computer (`node ../AstroLAB-card-work/slow.mjs <card id> "<tab>=<button to press>"`).
    Draw at most 30 times a second, stop when it's out of sight, and never run on forever by itself.

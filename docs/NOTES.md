@@ -1698,3 +1698,8 @@ Checked: lint, tests, card checker, 14 menu widths, all 70 years, tapping the ch
 **December 27, 2026, fifty-eighth session.** Mike OK'd Timeline. The Missions page's fifth and last tab, How it works, is on beta (`sketches` `f6767ed`, not pushed): nine steps with drawings, and "When can you leave for Mars?", which works out the easiest path from any day and shows when our missions really left.
 The sums were held against NASA's own planning book for 2026 to 2033. Artemis III's rollout, the station's third spacewalk and Solar Orbiter's Venus pass: no news, so no cards changed.
 Checked: lint, tests, card checker with links, 14 menu widths, all 17 chances, phone, upright and desktop photos, an imitated slow phone, beta. Not checked: a real phone, other browsers. Next: Mike's word on it, then finish Missions and begin Launches and The Frontier.
+
+**December 27, 2026, fifty-ninth session.** Mike OK'd How it works, so Missions is finished on beta (`sketches` `c3d3174`, not pushed): the menu, the cards' "Missions" link, the front page's box and 35 links on other cards lead to the new page, and the checklist says so.
+The missions menu ran 6 pixels off a 1021-wide screen, from before today; fixed. Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: no news by 7:30 pm, so no cards changed.
+The list, tabs and names for Launches and The Frontier are in LAUNCHES-LIST.md, waiting for Mike's OK. Today's live Frontier page is behind on three company landers and on the space station's end date; not changed yet.
+Checked: lint, tests, card checker with links, the menu by mouse, tap and keyboard and at nine sizes, photos on beta. Not checked: a real phone, other browsers. Next: Mike's word on the list, then the Falcon 9 card.
