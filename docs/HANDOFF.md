@@ -152,7 +152,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Launches and The Frontier** have begun. The lists, tabs and order: **OK** ("yes that looks amazing", December 27, in the chat): [LAUNCHES-LIST.md](LAUNCHES-LIST.md). The name "The Frontier" stays. Mike found "rockets" in "Rockets & Launches" a little juvenile, so the name is **Launches & Spaceports**: **OK** (December 27, in the chat).
   The big sample, **Falcon 9**, is on beta since December 27 (`sketches` `519eaf4` and `c557ca4`): `https://beta.astrolaboratory.net/concepts/card?id=falcon-9`. **Mike approved it on the checklist** (December 27). See "The Falcon 9 card" below.
   The short sample, and the first launch site, **Māhia**, is on beta since December 27 (`sketches` `94740e3`): `https://beta.astrolaboratory.net/concepts/card?id=mahia`. **OK** (December 27, in the chat and on the checklist). See "The Māhia card" below.
-  The big launch site, **Cape Canaveral and Kennedy**, is on beta since December 27 (`sketches` `089603f`): `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Where would you stand?**, is on beta too: `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral#standhere`. **Not seen yet.** Mike said "do the next part here" without naming one of the five ideas, so Claude built the suggested one. See "The Cape Canaveral card" below.
+  The big launch site, **Cape Canaveral and Kennedy**, is on beta since December 27 (`sketches` `089603f`): `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Where would you stand?**, is on beta too: `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral#standhere`. **OK** (December 27, in the chat). See "The Cape Canaveral card" below.
+  The second big launch site, **Vandenberg**, is on beta since December 27 (`sketches` `e96510d`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg`. **Not seen yet.** Its own tab isn't built: Mike picks from five ideas. See "The Vandenberg card" below.
 - **The checklist has totals** (Mike asked, December 27): cards and pages finished, cards OK'd, pictures, links to read more, and a bar. It counts them itself from the card files. "Up next" lists the 20 launch cards and 23 Frontier cards still to do. **OK** (December 27, in the chat).
 - **Mike's second batch of pages** changed about 17 cards on beta (`3623977`): travel advice, museum hours, the Murchison quote, a full-size Perseverance at NASA Headquarters, JPL's free tours.
 - **The Observatory and Telescope pages are off the site** (December 27, Mike's yes in the chat). They live in `C:\TEMP\Projects\Celestron Manager`, which runs on this PC only, with the captures. Live and beta answer 404. `main` is merged into `sketches`.
@@ -1124,7 +1125,7 @@ The model for a launch site: one page, 621 words, tier 3, kind `Launch site`. Wr
 The model for a big launch site: nine tabs, tier 1, kind `Launch site`, id `cape-canaveral`. Writer: `cape.py` in the work folder (`python -X utf8 cape.py`). Research is in `cape/`; `cape/pics.py` made the pictures and the map.
 
 - **The pads** (`launchpads`, `card-pads.js`, styles in `card-launch.css`) is new and fits any launch site: a picture from above with a dot on each pad, tapped or walked north and south, with a word, dates and links for each. The schema is at the top of the script. It stands in for "How it works" on a site's card, and `check-cards.mjs` knows that.
-  To make a map: the USGS picture service in `cape/pics.py` (free to use, US only) with the corners in degrees; Vandenberg can use it as is. Baikonur needs a NASA Landsat picture. The dots are placed by latitude and longitude, so the picture has to be in the web's usual map shape (Mercator, EPSG:3857), cut exactly to `box`.
+  To make a map: the USGS picture service in `cape/pics.py` (free to use, US only, and blank over military ground like Vandenberg) with the corners in degrees. Anywhere else, use Landsat: `vandenberg/map2.py`. The dots are placed by latitude and longitude, so the picture has to be in the web's usual map shape (Mercator, EPSG:3857), cut exactly to `box`.
   The survey had no picture of the top right corner of the ocean. It's filled with the water's own color, and the credit says so.
 - **The land** is the science tab's name here: the Earth's spin, turtles, the lost sparrow, the rising sea.
 - **Its flights** splits by pad: 40, 41, 39A, 39B, 36.
@@ -1137,6 +1138,18 @@ The model for a big launch site: nine tabs, tier 1, kind `Launch site`, id `cape
 - `ccspacemuseum.org` opened once and then refused a script. Its hours were read on the page.
 - **`/sources` will need:** USGS The National Map, Blue Origin for NASA, and NASA's Ben Smegelsky, Jamie Peer, Jim Ross, Aubrey Gemignani, Amber Jean Notvest and Rick Wetherington.
 
+### The Vandenberg card (December 27, 2026)
+
+Built on the Cape's plan: nine tabs, tier 1, id `vandenberg`, 13 pads, 16 pictures. Writer: `vandenberg.py` in the work folder (`python -X utf8 vandenberg.py`). Research, pictures and the map are in `vandenberg/` (`pics.py`, `map2.py`, `body.py` for the words of a saved Wikipedia page).
+
+- **It has no tab of its own yet.** Five ideas are with Mike: (1) **Why they go south**: a globe; the satellite keeps its circle, the Earth turns under it, and you watch the strips fill in (suggested: no other card has the reason this place exists); (2) **Catch it in the air**: the 1960 film capsule, you fly the plane, three passes; (3) **Seven ships in the dark**: Honda Point minute by minute on a map; (4) **Will it glow?** pick a time after sunset and a city and see whether a launch lights up; (5) **Where the boom lands**, by season. **Where would you stand?** can be reused here too, but the Cape has it.
+- **The map** is Landsat 8 in natural color, from Esri's free Landsat service (`map2.py`: corners in degrees, already in the web's map shape). It works anywhere on Earth, so **Baikonur can use it as is**. The USGS service the Cape used is blank over this whole base.
+- **Counts.** 83 launches in 2026 and 80 from pad 4 East are from our own list. The base's number is higher because it counts missile tests (72nd on October 27). Don't mix them.
+- **Left off:** how many flew from pad 6 (Wikipedia's total and its own list disagree); a Titan explosion picture with Joshua trees in it (they grow in the Mojave, Mike says, so it isn't here); shark attacks at Surf; Falcon Heavy's first date (one page says 2027, another 2030).
+- The snowy plover in the picture is in Alabama, and the caption says so.
+- `explorelompoc.com` answers `get.mjs` and refuses the link checker. `sbparks.com` refused, so Jalama's price is from Explore Lompoc (a step in YOUR-TURN.md).
+- **`/sources` will need:** Landsat (USGS and NASA) through Esri, SpaceX for NASA, NASA's Bill Ingalls, the US Air Force (James R. Pearson, Joe Davila), the US Space Force (Daekwon Stith), the National Reconnaissance Office, the National Archives, the US Fish and Wildlife Service, and Dreamyshade (CC BY-SA 4.0).
+
 ### Where mission pictures live (Mike, December 26, 2026: "Own picture storage")
 
 - Cloudflare bucket `astrolab-pics`, public at `https://pics.astrolaboratory.net`, one folder per section (`missions/`). Reason: this repo is public and Git keeps every picture forever.
@@ -1148,9 +1161,9 @@ The model for a big launch site: nine tabs, tier 1, kind `Launch site`, id `cape
 
 ## Next
 
-1. **Read Mike's word** on the Cape's own tab, Where would you stand? (`node tools/cards/reviews.mjs`, and the chat). The card itself is OK.
-2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked about 8:20 pm on December 27: nothing had changed. **The Cape card says the rollout is due December 28, too**: change its "Where it stands".
-3. **Next is Vandenberg**, with ideas for its own tab, then Baikonur, both big, one at a time; then the eight short ones together (Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, Andøya and SaxaVord). Then the rockets, and the Launches page tab by tab.
+1. **Read Mike's word** on the Vandenberg card, and which tab of its own they picked (`node tools/cards/reviews.mjs`, and the chat). Build that tab.
+2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked again on the evening of December 27: nothing had changed. **The Cape card says the rollout is due December 28, too**: change its "Where it stands".
+3. **Then Baikonur**, the last big launch site, with ideas for its own tab; then the eight short ones together (Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, Andøya and SaxaVord). Then the rockets, and the Launches page tab by tab.
    One card page already loads about 4.6 MB (to-do #1jasm), so keep new files small.
 4. The Frontier's text moves out of `frontier.html` into a data file before its cards are written, so tools can check it. LAUNCHES-LIST.md has leads, all still to be checked on official pages.
 5. **The live Frontier page is corrected** (Mike's yes, December 27): Griffin-1 and IM-3 early 2027, Blue Ghost 2 in 2027, and the station's end (2030, with Congress's vote for September 2032). **Look up whether the President has signed the NASA bill** (H.R. 7273; open question `iss-2032-signed`). When signed: the Frontier page, the live `iss` mission entry ("through 2030") and beta's `iss` card.
@@ -1158,7 +1171,7 @@ The model for a big launch site: nine tabs, tier 1, kind `Launch site`, id `cape
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zr`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zs`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1172,6 +1185,8 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Starliner-1, on the calendar for January 19, 2027 | January 20, 2027 |
 | New Glenn's return, Vulcan's investigation, Axiom-5 (all hoped for in January) | end of January 2027 |
 | Virgin Galactic's new ships | spring 2027 |
+| Vandenberg: 83 launches in 2026, 80 from pad 4 East, more than the Cape's 64 (make them full-year numbers in January), 40 landings, the last one from pad 8 | January 2027, then every 3 months |
+| Vandenberg: the museum's hours (the page lists autumn 2026 only), Jalama's $10, who's on pads 3 East, 6 and 14, and the beach dates (March 1 to September 30) | March 2027 |
 | Falcon 9: the landing card's count (688 of 701 on December 27), and on its own card the flights (715), good ones (712), the busiest booster (37), the clearance (40), the nose cone record (40) and the booster chart | every 3 months |
 | The Cape: 64 flights and 62 good ones in 2026 (make it a full-year number in January), 53 from pad 40, the launch record (109), Artemis III's rollout, New Glenn's return to pad 36 (end of January to March 2027), Starship's first Florida flight, which pads have new tenants | January 2027, then monthly |
 | The Cape: turtle count (17,000), museum days, the refuge's $10, the tours' ID rule | every 6 months |
@@ -1702,10 +1717,13 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **On a card about one place, don't print the place on every line.** The shared chart did, and only the phone photo showed it. Look at an older card that shares the part, too: Falcon 9 was photographed again.
 - **Read the test log's own totals.** The filter printed nothing, and "exit 0" alone isn't a pass. (30 of 30 had passed.)
 
+- **Check every line against the saved pages after writing, not only the quotes.** Vandenberg's first draft had about ten lines nobody had said: a "ranch house" that is a golf clubhouse, a missile range from the wrong ocean, famous burgers. All read well.
+- **Check links in quarters, side by side:** `node tools/check-cards.mjs --links=1/4` and so on. The whole run takes two and a half minutes. For one card, open just its own.
+
 ## Words to start the next chat with
 
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. The Cape Canaveral card is OK. Its tab Where would you stand?: (say OK, or what to change). Check the news on Artemis III's rollout (December 28), on the space station's third spacewalk (December 29 at the earliest) and on Solar Orbiter's December 24 Venus pass, and update the cards, the Cape card too, and their "ahead" dates if anything changed. Then build Vandenberg, the next big launch site: show me the card first, with ideas for the one tab only it can have. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. The Vandenberg card: (say OK, or what to change). Its own tab: (pick one: Why they go south, Catch it in the air, Seven ships in the dark, Will it glow, Where the boom lands). Check the news on Artemis III's rollout (December 28), on the space station's third spacewalk (December 29 at the earliest) and on Solar Orbiter's December 24 Venus pass, and update the cards, the Cape card too, and their "ahead" dates if anything changed. Build the tab I picked and show me. After that comes Baikonur, the last big launch site, with ideas for the one tab only it can have. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```
