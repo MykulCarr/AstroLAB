@@ -1703,3 +1703,9 @@ Checked: lint, tests, card checker with links, 14 menu widths, all 17 chances, p
 The missions menu ran 6 pixels off a 1021-wide screen, from before today; fixed. Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: no news by 7:30 pm, so no cards changed.
 The list, tabs and names for Launches and The Frontier are in LAUNCHES-LIST.md, waiting for Mike's OK. Today's live Frontier page is behind on three company landers and on the space station's end date; not changed yet.
 Checked: lint, tests, card checker with links, the menu by mouse, tap and keyboard and at nine sizes, photos on beta. Not checked: a real phone, other browsers. Next: Mike's word on the list, then the Falcon 9 card.
+
+**December 27, 2026, sixtieth session.** Mike OK'd the lists, tabs and order for Launches and The Frontier. The first card, Falcon 9, is on beta (`sketches` `519eaf4`, `c557ca4`, not pushed), with two new tabs: Its flights, which any rocket or launch site can use, and 105 boosters.
+The section is called Launches & Spaceports on beta, not confirmed yet. The checklist has totals now, counted by itself: 296 of 341 planned cards done.
+Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: no news by 7:35 pm, so no cards changed. Beta's launch list was an old copy; refreshed, and the tab now says when its list is old.
+A stuck test script of Claude's ran the PC hot; stopped, and the lesson is in HANDOFF.md.
+Checked: lint, tests, card checker, links (explorelompoc.com refuses scripts), all 105 boosters and 133 flights pressed on phone and tablet sizes, photos, beta. Not checked: a real phone, other browsers, an imitated slow phone. Next: Mike's word on Falcon 9, then Mahia.
