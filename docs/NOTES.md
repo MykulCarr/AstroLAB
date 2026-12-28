@@ -1709,3 +1709,7 @@ The section is called Launches & Spaceports on beta, not confirmed yet. The chec
 Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: no news by 7:35 pm, so no cards changed. Beta's launch list was an old copy; refreshed, and the tab now says when its list is old.
 A stuck test script of Claude's ran the PC hot; stopped, and the lesson is in HANDOFF.md.
 Checked: lint, tests, card checker, links (explorelompoc.com refuses scripts), all 105 boosters and 133 flights pressed on phone and tablet sizes, photos, beta. Not checked: a real phone, other browsers, an imitated slow phone. Next: Mike's word on Falcon 9, then Mahia.
+
+**December 27, 2026, sixty-first session.** Mike OK'd Falcon 9, the totals on the progress page and the name Launches & Spaceports. The first launch site and short sample, Māhia, is on beta (`sketches` `94740e3`, not pushed), one page with its flights on it.
+The flights chart can now split by pad and name the kinds of cargo, for the other launch sites. Two pages about Māhia refuse scripts, so they're a step in YOUR-TURN.md. Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: no news by 8 pm, so no cards changed.
+Checked: lint, tests, card checker with links, quotes and figures against the saved pages, 14 menu widths, phone, upright and desktop photos on beta. Not checked: a real phone, other browsers. Next: Mike's word on Māhia, then Cape Canaveral and Kennedy.

@@ -85,7 +85,7 @@ Mike's standing rule, December 25, 2026: **Mike does these lookups.** When a pag
 4. Tell Mike in the last message how many were added, and for which cards.
 
 **At the start of every session, look for the answers:** `astrolab-notes*.txt` in Downloads, or "check my page notes" in the chat. For each one: if it matches, put the key in `DONE`. If it's different, fix the card on
-beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 9 links waiting, 83 done, and nothing left that Mike has been asked. Mike answered steps 2 to 19 on December 27 and saved 51 pages; copies are in `from-mike/pages/` in the work folder (Mike has deleted the originals), the text is in `papers/`, `papers2/`, `papers3/`. The last four came back typed or pasted into Word files the same evening (`from-mike/docs4/`, applied by `from-mike/apply5.py`): Alec Brenner’s answer on North Pole Dome, Lonar’s give-or-take of 5,000 years, about four years for plants to recover on Chicxulub, and Russia’s level 4, dated December 29, 2025, on nine cards. Some sites also stop a person from saving the page. **Ask for typed answers, never only for saved pages.**
+beta and tell Mike what changed. If it wouldn't open there either, find another source or take the claim off. Now: 11 links waiting, 83 done. Mike has been asked about the two newest, both for Māhia (a step in `YOUR-TURN.md`); the other 9 are old ones nobody is waiting on. Mike answered steps 2 to 19 on December 27 and saved 51 pages; copies are in `from-mike/pages/` in the work folder (Mike has deleted the originals), the text is in `papers/`, `papers2/`, `papers3/`. The last four came back typed or pasted into Word files the same evening (`from-mike/docs4/`, applied by `from-mike/apply5.py`): Alec Brenner’s answer on North Pole Dome, Lonar’s give-or-take of 5,000 years, about four years for plants to recover on Chicxulub, and Russia’s level 4, dated December 29, 2025, on nine cards. Some sites also stop a person from saving the page. **Ask for typed answers, never only for saved pages.**
 **Try a blocked page once more on another day before adding it.** 2024 XA1's spin study had refused, then opened on December 25, and it said less than the card did. Fixed.
 
 Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't lookups. Those stay with Claude, in "Recheck".
@@ -149,9 +149,10 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
 - **Space telescopes** is written, all 16, and in the missions menu. Hubble and James Webb: **"all good"** (Mike, December 27, in the chat). The 14 short ones, `cobe`, `chandra`, `wmap`, `spitzer`, `swift`, `fermi`, `kepler`, `herschel`, `planck`, `gaia`, `tess`, `euclid`, `spherex`, `roman`, are on beta since December 27 (`sketches` `7dd640f`). **OK** ("good stuff - OK", December 27, in the chat).
 - **Rockets and private flights** is written, all 15, and in the missions menu. New Shepard and Electron were OK before. The 12 short ones, `falcon-1`, `dragon-cots`, `falcon9-landing`, `falcon-heavy`, `vss-unity`, `crew-dragon-demo2`, `inspiration4`, `axiom-1`, `starliner-cft`, `vulcan`, `polaris-dawn`, `new-glenn` (`6202d80`), and **Starship** (`starship`), with its own tab Both halves (`f6e1f28`). **OK** (the same message).
 - **So all 167 mission cards are written.** **All 167 are OK'd.** What's left of Missions is its own page, begun December 27: `https://beta.astrolaboratory.net/concepts/mission-cards`. The map on top and the first tab, **Flying now**: **OK** (December 27, in the chat). The second tab, **Find one**: **OK** (December 27, in the chat). The third tab, **Where they went**, is on beta (`sketches` `7a08c6a`): `https://beta.astrolaboratory.net/concepts/mission-cards#went`. **OK** ("PK", read as OK, December 27, in the chat). The fourth tab, **Timeline**, is on beta (`sketches` `a661b60`): `https://beta.astrolaboratory.net/concepts/mission-cards#timeline`. **OK** (December 27, in the chat). The fifth and last, **How it works**, is on beta (`sketches` `f6767ed`): `https://beta.astrolaboratory.net/concepts/mission-cards#how`. **OK** (December 27, in the chat). **So Missions is finished** (`c3d3174`): the site menu, the cards' "Missions" link, the front page's box and 35 links on other cards lead to the new page, and it's a finished row on the checklist. See "The section's own page: Missions" below.
-- **Launches and The Frontier** have begun. The lists, tabs and order: **OK** ("yes that looks amazing", December 27, in the chat): [LAUNCHES-LIST.md](LAUNCHES-LIST.md). The name "The Frontier" stays. Mike found "rockets" in "Rockets & Launches" a little juvenile, so beta says **Launches & Spaceports**; not confirmed yet, and "Rockets & Launches" is fine with Mike if not.
-  The big sample, **Falcon 9**, is on beta since December 27 (`sketches` `519eaf4` and `c557ca4`): `https://beta.astrolaboratory.net/concepts/card?id=falcon-9`. **Not seen yet.** See "The Falcon 9 card" below.
-- **The checklist has totals** (Mike asked, December 27): cards and pages finished, cards OK'd, pictures, links to read more, and a bar. It counts them itself from the card files. "Up next" lists the 22 launch cards and 23 Frontier cards still to do. **Not seen yet.**
+- **Launches and The Frontier** have begun. The lists, tabs and order: **OK** ("yes that looks amazing", December 27, in the chat): [LAUNCHES-LIST.md](LAUNCHES-LIST.md). The name "The Frontier" stays. Mike found "rockets" in "Rockets & Launches" a little juvenile, so the name is **Launches & Spaceports**: **OK** (December 27, in the chat).
+  The big sample, **Falcon 9**, is on beta since December 27 (`sketches` `519eaf4` and `c557ca4`): `https://beta.astrolaboratory.net/concepts/card?id=falcon-9`. **Mike approved it on the checklist** (December 27). See "The Falcon 9 card" below.
+  The short sample, and the first launch site, **Māhia**, is on beta since December 27 (`sketches` `94740e3`): `https://beta.astrolaboratory.net/concepts/card?id=mahia`. **Not seen yet.** See "The Māhia card" below.
+- **The checklist has totals** (Mike asked, December 27): cards and pages finished, cards OK'd, pictures, links to read more, and a bar. It counts them itself from the card files. "Up next" lists the 21 launch cards and 23 Frontier cards still to do. **OK** (December 27, in the chat).
 - **Mike's second batch of pages** changed about 17 cards on beta (`3623977`): travel advice, museum hours, the Murchison quote, a full-size Perseverance at NASA Headquarters, JPL's free tours.
 - **The Observatory and Telescope pages are off the site** (December 27, Mike's yes in the chat). They live in `C:\TEMP\Projects\Celestron Manager`, which runs on this PC only, with the captures. Live and beta answer 404. `main` is merged into `sketches`.
   Pages kept serving the deleted pages from earlier deployments, so `functions/_middleware.js` answers 404 for them on purpose. A few old scripts under `/assets/` still answer from Cloudflare's cache; they hold nothing private.
@@ -1102,6 +1103,20 @@ The model for a rocket, and the first in `concepts/launch-cards.json` (kind `Roc
 - **Left off:** the strut "built for 10,000 pounds that broke at 2,000" (no saved page says it), and B1067 on show at a NASA event (one social post).
 - **`/sources` will need:** SpaceX (CC0), Launch Library 2 for the card, Steve Jurvetson, Michael Seeley and Charles Boyer (CC BY 2.0), Shujianyang and Karaj28 (CC BY 4.0), Bubba73 (CC BY-SA 4.0), U.S. Space Force/Gwendolyn Kurzen, NASA/Bill Ingalls, NASA/Tony Gray and Kevin O'Connell.
 
+### The Māhia card (December 27, 2026)
+
+The model for a launch site: one page, 621 words, tier 3, kind `Launch site`. Writer: `mahia.py` in the work folder (`python -X utf8 mahia.py`, without `-I`, because it imports `falcon9.py`; it prints the word count, 650 at most). Research is in `mahia/`.
+
+- **What it holds:** why it matters, where it stands, four numbers, five dated steps, **Its flights**, two science pieces, three oddities, two unknowns, three places to go, seven pictures, 19 sources.
+- **Its flights is on the short card too**, between the story and Worth knowing. It isn't counted in the 650 words, because it's live. A launch site gives `goingup` two more fields:
+  `split` colors the dots by pad (`[name, color, pattern on "pad | place"]`) and makes the lines name the pad instead of the place; `kinds` names the "What it carried" bars (`[name, pattern on the rocket and payload]`), with "Everything else" last. `match` is a word from the list's own place name, without accents: `Mahia`, `Vandenberg`, `Baikonur`. Look at the list's names first (`mahia/recent.json`).
+- **Local people disagree about it, and the card says so with one person's change of mind** (Pauline Tangiora, for it in 2016, against it in 2021) and the company's answer beside it. Do the same at other sites where there's a dispute, such as Starbase: both sides, each with its source.
+- **Our own sums:** 17 miles from Blucks Pit Road to the pad and 53 from Napier, from map positions. 22 launches in 2026, from our list.
+- **Left off:** a council's idea of sending sewage to space (the only page that had it came up empty), whale sand and Ruawharo (Te Ara refuses scripts; Mike has been asked), and a tonnage of debris (one magazine's figure).
+- The list names BlackSky for the December 27 satellite, but the company never said. The card says it wouldn't say.
+- **`/sources` will need:** Grumpy Eye (CC BY-SA 2.0), Pam from near Matamata (CC BY 2.0), Pseudopanax (public domain), Rocket Lab for NASA, NASA Landsat.
+- Electron's card now says 105 launches and links here.
+
 ### Where mission pictures live (Mike, December 26, 2026: "Own picture storage")
 
 - Cloudflare bucket `astrolab-pics`, public at `https://pics.astrolaboratory.net`, one folder per section (`missions/`). Reason: this repo is public and Git keeps every picture forever.
@@ -1113,9 +1128,10 @@ The model for a rocket, and the first in `concepts/launch-cards.json` (kind `Roc
 
 ## Next
 
-1. **Read Mike's word** on the Falcon 9 card, the totals, and the name Launches & Spaceports. To change the name: `UP` in `record.mjs`, the row in `progress.json`, then run `record.mjs`.
-2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked at 7:35 pm on December 27: nothing had changed.
-3. **When Falcon 9 is OK:** the short sample, Mahia, shown before going on. Then the other places, the rockets, and the Launches page tab by tab.
+1. **Read Mike's word** on Māhia (`node tools/cards/reviews.mjs`, and the chat), and any answer to the Māhia step in `YOUR-TURN.md`.
+2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked at 8 pm on December 27: nothing had changed, and Europe had still said nothing about Solar Orbiter.
+3. **When Māhia is OK:** the other 11 launch sites. Suggested order: the big three first, one at a time (Cape Canaveral and Kennedy, Vandenberg, Baikonur), then the eight short ones together (Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, Andøya and SaxaVord). Then the rockets, and the Launches page tab by tab.
+   A big site gets tabs: At a glance, Story, The pads, Its flights, Go and see, Lore and oddities, Pictures, Sources, plus one tab only it can show.
    One card page already loads about 4.6 MB (to-do #1jasm), so keep new files small.
 4. The Frontier's text moves out of `frontier.html` into a data file before its cards are written, so tools can check it. LAUNCHES-LIST.md has leads, all still to be checked on official pages.
 5. **Tell Mike:** today's live Frontier page is behind on three company landers and on the space station's end date (see the leads). Changing the live page needs Mike's OK.
@@ -1123,7 +1139,7 @@ The model for a rocket, and the first in `concepts/launch-cards.json` (kind `Roc
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zm`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zn`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1138,6 +1154,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | New Glenn's return, Vulcan's investigation, Axiom-5 (all hoped for in January) | end of January 2027 |
 | Virgin Galactic's new ships | spring 2027 |
 | Falcon 9: the landing card's count (688 of 701 on December 27), and on its own card the flights (715), good ones (712), the busiest booster (37), the clearance (40), the nose cone record (40) and the booster chart | every 3 months |
+| Māhia: 91 launches, 4 that failed, 22 this year; "about two a month"; the launch limit; the hot springs’ price and days. Electron: 105 launches | every 3 months |
 | Roman: its first surveys. SPHEREx: its next maps. TESS: its planet count | every 3 months |
 | Euclid's first big release, mid-2027. Gaia's last one, about 2030 | when due |
 | JPL's free tours: April dates open January 4, 2027, 9 am Pacific | January 5, 2027 |
@@ -1658,10 +1675,14 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **Beta's live data is a copy that only refreshes by hand.** Run `npm run beta:data` before showing anything that counts down.
 - **Photographs with our own data:** `f9/shots-f9.mjs` is `shots.mjs` with a saved launch list.
 
+- **Count the words before the checks.** Māhia came out at 735, and over 650 a short card turns into tabs.
+- **On a card about one place, don't print the place on every line.** The shared chart did, and only the phone photo showed it. Look at an older card that shares the part, too: Falcon 9 was photographed again.
+- **Read the test log's own totals.** The filter printed nothing, and "exit 0" alone isn't a pass. (30 of 30 had passed.)
+
 ## Words to start the next chat with
 
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk, and fix those first. The Falcon 9 card: (say OK, or what to change). The totals on the progress page: (say OK, or what to change). The name Launches & Spaceports: (say OK, or your own). Check the news on Artemis III's rollout (December 28), on the space station's third spacewalk (December 29 at the earliest) and on Solar Orbiter's December 24 Venus pass, and update the cards and their "ahead" dates if anything changed. If Falcon 9 is OK, build the short sample card, Mahia, and show it to me on beta. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. The Māhia card: (say OK, or what to change). Check the news on Artemis III's rollout (December 28), on the space station's third spacewalk (December 29 at the earliest) and on Solar Orbiter's December 24 Venus pass, and update the cards and their "ahead" dates if anything changed. If Māhia is OK, build the next launch site, Cape Canaveral and Kennedy, a big one: show me the card first, with ideas for the one tab only it can have. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```
