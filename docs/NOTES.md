@@ -1724,7 +1724,7 @@ Then, with Mike's yes, the live Frontier page was corrected: the three company l
 Mike's two saved pages changed the Māhia card: who gave the place its name, and that the pad is closed to visitors.
 Checked: lint, tests, card checker, all 35 pad-and-spot pairs, distances against the guide's, phone and desktop photos, a launch on beta itself (it caught one small error, fixed). Not checked: a real phone, other browsers. Next: Mike's word on the tab, then Vandenberg.
 
-**December 27, 2026, sixty-third session.** Mike OK'd the Cape's own tab, Where would you stand? The second big launch site, Vandenberg, is on beta (`sketches` `e96510d`, not pushed): nine tabs, 13 pads, 16 pictures. Five ideas for its own tab are with Mike; none is built.
+**December 27, 2026, sixty-third session.** Mike OK'd the Cape's own tab, Where would you stand? The second big launch site, Vandenberg, is on beta (`sketches` `ac9d617`, not pushed): nine tabs, 13 pads, 16 pictures. Five ideas for its own tab are with Mike; none is built.
 The USGS map service is blank over the base, so the map is Landsat, which will work for Baikonur too. Mike caught a picture with Joshua trees in it: wrong desert, dropped.
 Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: still no news, so no cards changed.
 Checked: lint, tests, card checker, links (only Explore Lompoc refuses the script), quotes and figures against the saved pages, the tab bar at 5 widths, every tab at phone width, phone, tablet and desktop photos on beta. All 13 pads walked through. Not checked: a real phone, other browsers. Next: Mike's word and a pick for the tab, then Baikonur.
