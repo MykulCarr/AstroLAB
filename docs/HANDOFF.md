@@ -153,7 +153,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   The big sample, **Falcon 9**, is on beta since December 27 (`sketches` `519eaf4` and `c557ca4`): `https://beta.astrolaboratory.net/concepts/card?id=falcon-9`. **Mike approved it on the checklist** (December 27). See "The Falcon 9 card" below.
   The short sample, and the first launch site, **Māhia**, is on beta since December 27 (`sketches` `94740e3`): `https://beta.astrolaboratory.net/concepts/card?id=mahia`. **OK** (December 27, in the chat and on the checklist). See "The Māhia card" below.
   The big launch site, **Cape Canaveral and Kennedy**, is on beta since December 27 (`sketches` `089603f`): `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Where would you stand?**, is on beta too: `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral#standhere`. **OK** (December 27, in the chat). See "The Cape Canaveral card" below.
-  The second big launch site, **Vandenberg**, is on beta since December 27 (`sketches` `ac9d617`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Seven ships in the dark**, is on beta too (`e4fa82f`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg#inthedark`. **Not seen yet.** See "The Vandenberg card" below.
+  The second big launch site, **Vandenberg**, is on beta since December 27 (`sketches` `ac9d617`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Seven ships in the dark**, is on beta too (`e4fa82f`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg#inthedark`. **OK** ("GOOD OK", December 27, in the chat). See "The Vandenberg card" below.
+  The third and last big launch site, **Baikonur**, is on beta since December 27 (`sketches` `f41d1bf`): `https://beta.astrolaboratory.net/concepts/card?id=baikonur`. **Not seen yet**, and Mike picks its own tab. See "The Baikonur card" below.
 - **The checklist has totals** (Mike asked, December 27): cards and pages finished, cards OK'd, pictures, links to read more, and a bar. It counts them itself from the card files. "Up next" lists the 20 launch cards and 23 Frontier cards still to do. **OK** (December 27, in the chat).
 - **Mike's second batch of pages** changed about 17 cards on beta (`3623977`): travel advice, museum hours, the Murchison quote, a full-size Perseverance at NASA Headquarters, JPL's free tours.
 - **The Observatory and Telescope pages are off the site** (December 27, Mike's yes in the chat). They live in `C:\TEMP\Projects\Celestron Manager`, which runs on this PC only, with the captures. Live and beta answer 404. `main` is merged into `sketches`.
@@ -1142,11 +1143,11 @@ The model for a big launch site: nine tabs, tier 1, kind `Launch site`, id `cape
 
 Built on the Cape's plan: nine tabs, tier 1, id `vandenberg`, 13 pads, 16 pictures. Writer: `vandenberg.py` in the work folder (`python -X utf8 vandenberg.py`). Research, pictures and the map are in `vandenberg/` (`pics.py`, `map2.py`, `body.py` for the words of a saved Wikipedia page).
 
-- **Its own tab is Seven ships in the dark** (Mike's pick, December 27, in YOUR-TURN.md): `inthedark`, `card-inthedark.js` (fields in its header), `https://beta.astrolaboratory.net/concepts/card?id=vandenberg#inthedark`. On beta (`sketches` `e4fa82f`), **not seen yet**. The four ideas not picked: Why they go south, Catch it in the air, Will it glow, Where the boom lands.
+- **Its own tab is Seven ships in the dark** (Mike's pick, December 27, in YOUR-TURN.md): `inthedark`, `card-inthedark.js` (fields in its header), `https://beta.astrolaboratory.net/concepts/card?id=vandenberg#inthedark`. On beta (`sketches` `e4fa82f`). **OK** (December 27, in the chat). The four ideas not picked: Why they go south, Catch it in the air, Will it glow, Where the boom lands.
   - The words are in `vandenberg/honda/tab.py`, which `vandenberg.py` imports. The coast is `honda-1923.json`, made by `coast.py` from OpenStreetMap (the USGS height service was down).
   - Where the wrecks lay: `solve.py` works it out from two Navy photos. They agree to within about 25 meters on four ships; Nicholas, S.P. Lee and Delphy are rougher, and the tab says so.
   - **Our own sum:** at the same speed and headings, turning up to 32 minutes later still hits land; 33 or more clears Point Conception. It leaves out currents. The 300 yards between ships is our assumption. The tab says both.
-  - The names of the 23 rest on one source (Shipwrecks and Sea Dogs); three also match The Atavist. The Navy's own list refuses scripts, so it's a step in YOUR-TURN.md.
+  - The names of the 23 now have two sources (Shipwrecks and Sea Dogs, and the blog Chant du Départ); all 23 match. The Navy's own list wouldn't open for Mike either.
   - `node dark.mjs <outdir> [base url]` in `vandenberg/honda/` presses everything, one Chrome, and closes it. `node vandenberg/links-l.mjs <card id>` checks one launch card's links.
   - Checked: lint, unit and security tests, card checker, the card's 83 links, every ship, choice and slider stop on phone and desktop, 14 menu widths, phone and tablet photos on beta. Not checked: every control on a tablet, an imitated slow computer, a real phone, other browsers.
   - `/sources` will also need: OpenStreetMap contributors (ODbL), the US Navy, HummersRock88 (CC0).
@@ -1156,6 +1157,28 @@ Built on the Cape's plan: nine tabs, tier 1, id `vandenberg`, 13 pads, 16 pictur
 - The snowy plover in the picture is in Alabama, and the caption says so.
 - `explorelompoc.com` answers `get.mjs` and refuses the link checker. Jalama Beach's right address is `sbparks.org/jalama` (Mike caught the bad `.com` one). It gives no price, so the $10 is still from Explore Lompoc.
 - **`/sources` will need:** Landsat (USGS and NASA) through Esri, SpaceX for NASA, NASA's Bill Ingalls, the US Air Force (James R. Pearson, Joe Davila), the US Space Force (Daekwon Stith), the National Reconnaissance Office, the National Archives, the US Fish and Wildlife Service, and Dreamyshade (CC BY-SA 4.0).
+
+### The Baikonur card (December 27, 2026)
+
+The last big launch site, on the Cape's plan: nine tabs, tier 1, id `baikonur`, 13 places on the map, 14 pictures. On beta (`sketches` `f41d1bf`), `https://beta.astrolaboratory.net/concepts/card?id=baikonur`. **Not seen yet.** Writer: `python -X utf8 baikonur.py` in the work folder. Research, pictures (`pics.py`) and the map (`map2.py`) are in `baikonur/`.
+
+- **Ideas for its own tab, with Mike to pick** (YOUR-TURN.md and the chat); none is built:
+  - (a) **Follow the track** (suggested): you're the U-2 pilot in August 1957. Follow the railroad on the satellite picture, find the track going north, find the pad. Then see where the Soviets said it was in 1961. The track shows on our own map picture. Facts: Gruntman's page and the National Security Archive, both saved.
+  - (b) **The last night on Earth**: what a crew does, hour by hour, from the movie to the bus tire.
+  - (c) **The shuttles in the shed**: Buran's one flight, the roof, the two that are left, and the khan's skull.
+  - (d) **October 24**: the day nobody launches. 1960 and 1963.
+  - (e) **What falls downrange**: where the pieces land and who picks them up. The health part is argued over and needs more reading.
+- **Caught while checking the draft:** site 81 sent up the *first* piece of the space station, not the first two (Unity went on a shuttle); "everybody Russia sends" is wrong because some fly with SpaceX; the power cuts were in the 1970s, the water cuts in the 1990s.
+- **Counts of the dead in 1960 differ:** 78 (the 1994 commission, the one we use), 126, "60 to 150", and Gruntman's "more than 90". The card says so.
+- **The spy photo:** August 5, 1957 got only slanted shots. The one straight down is from later that month, so the caption says "August 1957".
+- **The man who died in 2024:** the investigators said dehydration plus long illness, and that the two hid for three days. TASS reports they said they weren't trying to get in. The card keeps to what the AFP story says.
+- **Two tour companies disagree** on whether Americans can go in the Russian part. The card says both and says to ask.
+- **Rests on one tour company:** prices, the 1.6 miles, the extras, and that Gagarin's Start has really changed hands (Euronews only had the plan, for June 1, 2025).
+- **Left off:** the second shuttle's 95 to 97 percent (the caption says "almost done"); a priest blessing the crew (we have the pictures of the rocket and reporters); the museum's hours (none found).
+- Refuse scripts: nasaspaceflight.com, spaceflightnow.com, travel.state.gov, osac.gov.
+- `node look.mjs <outdir> <card id> [https://beta.astrolaboratory.net]` in `baikonur/`, run from the beta workspace: photographs every tab of any launch-site card at three sizes and presses every pad, one Chrome, always closed. `TAB=pads` does one tab. **Never pipe it into `head`**: that cuts it off before it can close Chrome.
+- Checked: lint, 30 unit tests, the security test, card checker, every link on this card and Vandenberg's, the quotes and the facts against the saved pages, the menu at 14 widths, every tab and all 13 pads at phone, tablet and desktop size on beta. Not checked: a real phone, other browsers, an imitated slow computer.
+- **`/sources` will need:** NASA (Bill Ingalls, John Kraus), the CIA, the National Reconnaissance Office, the US Air Force (Dave Casey), Panikovskij and Nikolai Bulykin (CC BY-SA 4.0), Yuriy75 (CC BY-SA 3.0), Yuriy Danilevsky, and Landsat through Esri.
 
 ### Where mission pictures live (Mike, December 26, 2026: "Own picture storage")
 
@@ -1168,9 +1191,9 @@ Built on the Cape's plan: nine tabs, tier 1, id `vandenberg`, 13 pads, 16 pictur
 
 ## Next
 
-1. **Read Mike's word** on Vandenberg's own tab, Seven ships in the dark (`node tools/cards/reviews.mjs`, YOUR-TURN.md and the chat).
-2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked again on the evening of December 27: nothing had changed. **The Cape card says the rollout is due December 28, too**: change its "Where it stands".
-3. **Then Baikonur**, the last big launch site (model: `vandenberg.py`, map: `map2.py`), with ideas for its own tab. Only two searches done so far, no page read. Leads to check: pad 31 was damaged on November 27, 2025 and flew again on March 22, 2026; Soyuz-5's first flight from Site 45, April 30, 2026; the Buran hangar roof, May 12, 2002; and, from memory only, how a U-2 found the place by its railroad in 1957. After it, the eight short ones together (Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, Andøya and SaxaVord). Then the rockets, and the Launches page tab by tab.
+1. **Read Mike's word** on Baikonur and which tab only it gets, (a) to (e) (`node tools/cards/reviews.mjs`, YOUR-TURN.md and the chat).
+2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked again late on December 27: nothing had changed. The second spacewalk put in the new pump that day; the tanking test is at 7 am Eastern on January 6, with a news conference January 7. **The Cape card says the rollout is due December 28, too**: change its "Where it stands".
+3. **Then build that tab.** After it, the eight short launch sites (Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, Andøya and SaxaVord; model: Māhia), then the rockets, then the Launches page tab by tab.
    One card page already loads about 4.6 MB (to-do #1jasm), so keep new files small.
 4. The Frontier's text moves out of `frontier.html` into a data file before its cards are written, so tools can check it. LAUNCHES-LIST.md has leads, all still to be checked on official pages.
 5. **The live Frontier page is corrected** (Mike's yes, December 27): Griffin-1 and IM-3 early 2027, Blue Ghost 2 in 2027, and the station's end (2030, with Congress's vote for September 2032). **Look up whether the President has signed the NASA bill** (H.R. 7273; open question `iss-2032-signed`). When signed: the Frontier page, the live `iss` mission entry ("through 2030") and beta's `iss` card.
@@ -1178,7 +1201,7 @@ Built on the Cape's plan: nine tabs, tier 1, id `vandenberg`, 13 pads, 16 pictur
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zu`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zv`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1194,6 +1217,8 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Virgin Galactic's new ships | spring 2027 |
 | Vandenberg: 83 launches in 2026, 80 from pad 4 East, more than the Cape's 64 (make them full-year numbers in January), 40 landings, the last one from pad 8 | January 2027, then every 3 months |
 | Vandenberg: the museum's hours (the page lists autumn 2026 only), Jalama's $10, who's on pads 3 East, 6 and 14, and the beach dates (March 1 to September 30) | March 2027 |
+| Baikonur: 7 launches in 2026 (make it a full-year number in January), pad 31’s 449, pad 81’s latest Proton (February 12, 2026), Soyuz MS-30 and Progress MS-37, Kazakhstan’s museum at Gagarin’s Start | January 2027, then every 3 months |
+| Baikonur: tour prices ($1,250 and $1,400), who may go in the Russian part, US travel level 1 (August 18, 2026) | every 6 months |
 | Falcon 9: the landing card's count (688 of 701 on December 27), and on its own card the flights (715), good ones (712), the busiest booster (37), the clearance (40), the nose cone record (40) and the booster chart | every 3 months |
 | The Cape: 64 flights and 62 good ones in 2026 (make it a full-year number in January), 53 from pad 40, the launch record (109), Artemis III's rollout, New Glenn's return to pad 36 (end of January to March 2027), Starship's first Florida flight, which pads have new tenants | January 2027, then monthly |
 | The Cape: turtle count (17,000), museum days, the refuge's $10, the tours' ID rule | every 6 months |
@@ -1727,10 +1752,12 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 - **Check every line against the saved pages after writing, not only the quotes.** Vandenberg's first draft had about ten lines nobody had said: a "ranch house" that is a golf clubhouse, a missile range from the wrong ocean, famous burgers. All read well.
 - **Check links in quarters, side by side:** `node tools/check-cards.mjs --links=1/4` and so on. The whole run takes two and a half minutes. For one card, open just its own.
 
+- **Press things where they are.** A script's plain `click()` lands in the corner of the screen, so a map that goes by position picks the same dot 13 times. Send the position too.
+
 ## Words to start the next chat with
 
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. Vandenberg's own tab, Seven ships in the dark: (say OK, or what to change). Check the news on Artemis III's rollout (December 28), on the space station's third spacewalk (December 29 at the earliest) and on Solar Orbiter's December 24 Venus pass, and update the cards, the Cape card too, and their "ahead" dates if anything changed. Then build Baikonur, the last big launch site, put it on beta and show me, with ideas for the one tab only it can have. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. Baikonur: (say OK, or what to change). Its own tab: (pick a, b, c, d or e). Check the news on Artemis III's rollout (December 28), on the space station's third spacewalk (December 29 at the earliest) and on Solar Orbiter's December 24 Venus pass, and update the cards, the Cape card too, and their "ahead" dates if anything changed. Then build the tab I picked for Baikonur, put it on beta and show me. After that, start the eight short launch sites. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
 ```
