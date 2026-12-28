@@ -1,6 +1,6 @@
 # Launches and The Frontier: the list
 
-Drafted December 27, 2026. **OK'd by Mike the same day: the lists, the tabs and the order.** Falcon 9 is OK; Māhia is built, on beta.
+Drafted December 27, 2026. **OK'd by Mike the same day: the lists, the tabs and the order.** Falcon 9 and Māhia are OK; Cape Canaveral and Kennedy is built, on beta.
 Bold is big (every tab). The rest are short (one page, about 350 to 600 words).
 
 **Two pages, not one.** Launches is what's leaving the ground now, with the rockets and pads behind it. The Frontier is what's being built and hasn't happened yet. They link to each other.
