@@ -1,6 +1,6 @@
 # Launches and The Frontier: the list
 
-Drafted December 27, 2026. **OK'd by Mike the same day: the lists, the tabs and the order.** Falcon 9, Māhia, and Cape Canaveral and Kennedy (with its own tab) are OK. So is Vandenberg, with its own tab, Seven ships in the dark. Baikonur is on beta and waits for a look and a pick of its own tab. The eight short launch sites are next.
+Drafted December 27, 2026. **OK'd by Mike the same day: the lists, the tabs and the order.** Falcon 9, Māhia, and Cape Canaveral and Kennedy (with its own tab) are OK. So is Vandenberg, with its own tab, Seven ships in the dark. Baikonur, with its own tab, The last night on Earth, is on beta and waits for a look. The eight short launch sites are next.
 Bold is big (every tab). The rest are short (one page, about 350 to 600 words).
 
 **Two pages, not one.** Launches is what's leaving the ground now, with the rockets and pads behind it. The Frontier is what's being built and hasn't happened yet. They link to each other.
