@@ -1149,7 +1149,7 @@ The model for a big launch site: nine tabs, tier 1, kind `Launch site`, id `cape
 3. **When the Cape card is OK:** build the own tab Mike picked. Then Vandenberg, then Baikonur, both big, one at a time; then the eight short ones together (Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, Andøya and SaxaVord). Then the rockets, and the Launches page tab by tab.
    One card page already loads about 4.6 MB (to-do #1jasm), so keep new files small.
 4. The Frontier's text moves out of `frontier.html` into a data file before its cards are written, so tools can check it. LAUNCHES-LIST.md has leads, all still to be checked on official pages.
-5. **Tell Mike:** today's live Frontier page is behind on three company landers and on the space station's end date (see the leads). Changing the live page needs Mike's OK.
+5. **The live Frontier page is corrected** (Mike's yes, December 27): Griffin-1 and IM-3 early 2027, Blue Ghost 2 in 2027, and the station's end (2030, with Congress's vote for September 2032). **Look up whether the President has signed the NASA bill** (H.R. 7273; open question `iss-2032-signed`). When signed: the Frontier page, the live `iss` mission entry ("through 2030") and beta's `iss` card.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 

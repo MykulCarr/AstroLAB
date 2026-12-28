@@ -66,8 +66,8 @@ Page addresses stay as they are.
 ## Leads, to be checked on official pages before anything is written
 
 - NASA put out a new set of plans on December 17, 2026: four volumes (Artemis, the Moon base, Mars and the groundwork), and 13 things it still needs to know for a base. https://nasawatch.com/2026/12/17/nasa-exploration-architecture-update-moon-base/
-- Griffin hasn't flown: our launch list has it in February 2027. Trackers put IM-3 in early 2027 and Blue Ghost 2 later in 2027. **Today's live page still calls these unconfirmed or late 2026**, and open question `frontier-2026-landers` asks the same.
+- Griffin hasn't flown: our launch list has it in February 2027. Trackers put IM-3 in early 2027 and Blue Ghost 2 later in 2027. NASA’s launch schedule says early 2027 for Griffin-1 and IM-3, and 2027 for Blue Ghost 2. The live page is corrected (December 27, 2026).
 - NASA's pick of a new station is due in spring 2027. Vast says Haven-1 goes up in early 2027. Trackers have Axiom's first module in early 2028 and Starlab in 2029.
-- Congress voted to keep the space station until at least September 2032; no word that it's signed (see the `iss` card). Today's Frontier page says it retires in 2030.
+- Congress voted to keep the space station until at least September 2032; no word that it's signed (see the `iss` card). The live page now says both, as of December 27.
 - Isar's Spectrum reached orbit from Andøya on September 5, 2026, the first from western European soil (Wikipedia, 2026 in spaceflight).
 - Orbit Codex counts 307 orbital launches in 2026 so far, against 324 in 2025, with Vandenberg the busiest pad area (82). It uses the same source as our list. https://orbitcodex.com/tracker/launches
