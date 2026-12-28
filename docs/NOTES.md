@@ -1690,3 +1690,7 @@ Checked: lint, tests, card checker, 7 menu widths, 15 searches, every filter, ph
 **December 27, 2026, fifty-sixth session.** Mike OK'd Find one. The Missions page's third tab, Where they went, is on beta (`sketches` `7a08c6a`, not pushed): 51 flights, moment by moment, all 44 from today's page plus seven more.
 Photos caught what the counts didn't: a blank first screen, and Parker drawn on the wrong side of the Sun. Both fixed. News: Artemis III's rollout and the third spacewalk hadn't happened yet, so no dates changed.
 Fixed on the live Missions page, with Mike's yes: two Artemis II moments a day early, BepiColombo's next date, Solar Orbiter's passed date. Next: Mike's word on this tab, then Timeline.
+
+**December 27, 2026, fifty-seventh session.** Mike OK'd Where they went. The Missions page's fourth tab, Timeline, is on beta (`sketches` `a661b60`, not pushed): a line for every mission, any year since 1957, today's date in other years, and 47 big moments.
+It's built from the 959 dated steps already on the cards. Artemis III's rollout, the station's third spacewalk and Solar Orbiter's Venus pass: no news by 7 pm, and all three cards already say so, so nothing changed.
+Checked: lint, tests, card checker, 14 menu widths, all 70 years, tapping the chart, phone, upright and desktop photos, an imitated slow phone, beta. Not checked: a real phone, other browsers. Next: Mike's word on Timeline, then How it works.
