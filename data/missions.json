@@ -13118,7 +13118,7 @@
     "dest": "moon",
     "operator": "CNSA",
     "crewed": false,
-    "when": "Planned · 2027 at the earliest",
+    "when": "Planned · 2027",
     "status": {
       "label": "PLANNED",
       "cls": "profile"
@@ -13130,7 +13130,7 @@
       {
         "date": "August 2026",
         "heading": "Called off on the eve of launch",
-        "body": "The spacecraft and its Long March 5 were rolled to the pad at Wenchang on 19 August for a launch on the 24th. A day before, the China Manned Space Agency said in a one-line statement that the probe did not meet launch conditions and could not fly in this year's window. It gave no reason; news reports linked it to a tropical storm in the Gulf of Tonkin. Because the launch depends on a particular Earth–Moon alignment, the next chance is in 2027. No new date has been announced."
+        "body": "The spacecraft and its Long March 5 were rolled to the pad at Wenchang on 19 August for a launch on the 24th. A day before, the China Manned Space Agency said in a one-line statement that the probe did not meet launch conditions and could not fly in this year's window. It gave no reason; news reports linked it to a tropical storm in the Gulf of Tonkin. Because the launch depends on a particular Earth–Moon alignment, the next chance is in 2027. On 24 December 2026 the agency put Chang'e 7 on its list of flights for 2027, without giving a date."
       },
       {
         "date": "after launch",
@@ -13156,9 +13156,9 @@
       }
     ],
     "checked": {
-      "date": "2026-11-23",
-      "source": "Space.com",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/bad-weather-delays-launch-of-chinas-historic-change-7-mission-to-moons-south-pole",
+      "date": "2026-12-28",
+      "source": "China Manned Space Agency: 2027 flight list (Dec 24, 2026)",
+      "url": "https://www.cmse.gov.cn/xwzx/202612/t20261224_58017.html",
       "changed": true
     }
   },

@@ -1744,3 +1744,8 @@ Checked: lint, unit and security tests, card checker, links, menu widths, every 
 **December 27, 2026, sixty-sixth session.** Mike OK'd Baikonur and its own tab, The last night on Earth. The eight short launch sites, Starbase to Andøya and SaxaVord, are on beta (`sketches` `05c1783`, not pushed): one page each, 416 to 616 words, 48 pictures in all.
 Artemis III's rollout, the third spacewalk and Solar Orbiter's Venus pass: still no news, so no cards changed.
 Checked: lint, 30 unit tests, security test, card checker, every link on the eight, quotes against the saved pages (the French and Chinese ones by hand), phone and desktop photos on the local copy, phone and tablet photos on beta. Not checked: a real phone, other browsers. Next: Mike's word, then the rockets, starting with Soyuz.
+
+**December 28, 2026, maintenance.** Open questions re-searched: the Mengzhou and Gateway one is settled and gone (China's space agency listed Mengzhou-1 and Chang'e 7 for 2027 on Dec 24; NASA's own March release says it intends to pause Gateway). The Frontier page and Chang'e 7 updated; the Frontier page also still called Tiangong's first foreign visitor "planned". Five stay open, nothing new on them.
+Docs check: fixed what the uploader's removal left behind (`requireAdmin`, the upload page, the owner nav row, nexlab-watch) and added the missing files.
+`check-csp.mjs` reports `fireballs.ndc.nasa.gov` in `skyfalls.js`: a false alarm, those pictures go through `/api/event-media`.
+Checked: lint, 18 admin tests, security test, curated check, share tags, both pages at phone width on a local copy (not beta: it holds the card rework). When The Frontier's cards are written on `sketches`, use these facts.

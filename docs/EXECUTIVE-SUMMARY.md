@@ -64,7 +64,7 @@ with rise/set times, darkness and clouds for that place. It is kept on the devic
 The Observatory, Telescope and Capture pages moved to a project of their own on December 27, 2026 and are no longer part of the site. The sky-alerts script
 stays here: it runs on the owner's computer and pings their Home Assistant when it's worth going outside (aurora, clear skies, a bright ISS pass, a major sky event).
 
-🔐 **Admin is different:** /admin and the upload page behind it need a real
+🔐 **Admin is different:** /admin needs a real
 Cloudflare sign-in, checked again by the site itself.
 
 Every page's footer carries the © AstroLAB notice, a credit pointing to Data

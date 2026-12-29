@@ -34,7 +34,7 @@ updating docs as you go.
 
 Audited 2026-08-27. The site keeps **nothing** about individual visitors: no
 accounts, no visitor cookies, no visitor database, no WebSocket.
-Every write route is behind `requireAdmin` except **`POST /api/feedback`**
+Every write route is behind a seed token or Cloudflare Access except **`POST /api/feedback`**
 (2026-11-22): the footer form stores only what the visitor types (email only if
 they tick "Contact me back"), never IP/UA/country, and the health job deletes
 each note once it has emailed it. Since 2026-10-19 the other exception

@@ -23,9 +23,7 @@ reference tools for planning what to look at.
 ## 1. Logical structure
 
 The top bar ([assets/astro-shell.js](assets/astro-shell.js)) renders two slim
-nav rows. The brand is pinned left; the two rows group like with like. When the
-owner cookie is set, the two 🔒 pages get a short row of their own between them,
-centered, so row 1 never wraps:
+nav rows. The brand is pinned left; the two rows group like with like:
 
 ```text
 Row 1 — the night sky (from the ground)   Row 2 — the Sun & spaceflight
@@ -155,10 +153,14 @@ AstroLAB/
 │   ├─ DIRECTION.md           # audience + presentation discussion (open, Mike decides)
 │   ├─ CONTENT-PLAN.md        # the content rework: what a finished card holds, and the order
 │   ├─ MISSIONS-LIST.md       # the content rework: all 162 missions, which are big, tabs, order
+│   ├─ LAUNCHES-LIST.md       # the content rework: Launches and The Frontier, which are big, tabs, order
 │   ├─ HANDOFF.md             # read first for card work: the credo in Mike's words, where it stands, the next card
 │   ├─ CARD-RECIPE.md         # how to finish a card (also read by the dashboard's worker)
 │   ├─ NOTES.md               # dated session notes (moved here — kept off the public site)
 │   ├─ screenshots/           # README images for the GitHub page (docs/ is 404'd, so never served)
+│   ├─ PAGES-PLAN.md          # the plan behind the full-page breakouts (planets, programs, comets …)
+│   ├─ sharing.md             # copy and channel notes for sharing the site
+│   ├─ sw-refresh-test.mjs    # test of Space Weather's refresh timers
 │   └─ tools.md               # local dev/ops scripts
 │
 ├─ assets/                    # all page CSS + JS
@@ -227,7 +229,8 @@ AstroLAB/
 │   ├─ lib/ical.js            # iCal trim/validate + R2 key (ical.js + ical-seed.js)
 │   ├─ lib/mpc-comets.js      # parse the MPC CometEls.txt fixed-column format + R2 key (comets.js, tools/refresh-comets.mjs)
 │   ├─ lib/digest.js          # digest R2 key + validity check (digest.js + digest-seed.js)
-│   ├─ lib/admin-auth.js      # constant-time token checks (7 admin + 11 seed-token routes)
+│   ├─ lib/admin-auth.js      # constant-time token check, secretEquals() (11 seed-token routes)
+│   ├─ lib/not-found.js       # the real 404 page, for paths that must not be served
 │   ├─ lib/access-auth.js     # Cloudflare Access JWT check + same-Origin check (/admin, /api/admin/*)
 │   ├─ lib/settings.js        # /admin settings: defaults, validation, R2 settings/<key>.json
 │   ├─ lib/skywatch-review.js # Skywatch review: queue / public / rejected in R2 skywatch/review.json
@@ -255,6 +258,7 @@ AstroLAB/
     ├─ check-currency.js      # is anything shown as "current" actually stale?
     ├─ seed-launches.js       # rebuild the launch cache from a non-throttled IP
     ├─ seed-ical.js           # rebuild the sky calendar from an un-challenged IP
+    ├─ refresh-comets.mjs     # MPC comet list → R2, from Mike's PC (the dashboard runs it daily)
     ├─ seed-fireballs.mjs     # JPL fireball history + nearest city → /api/fireball-seed
     ├─ seed-skyfalls.mjs      # NASA Skyfalls eyewitness reports → /api/skyfall-seed
     ├─ seed-meteors.mjs       # GMN daily summaries → /api/meteor-seed
@@ -475,7 +479,7 @@ dashboard / `wrangler` (e.g. `SEED_TOKEN`/`ADMIN_TOKEN`, optional `LL2_TOKEN`).
 
 ## 6. Fact-check pipeline (`tools/factcheck/`)
 
-Local-first verification of the 115-mission catalogue, ordered so everything
+Local-first verification of the mission catalogue (115 missions when it was built, 162 now), ordered so everything
 decidable for free is decided before anything costs tokens. Layers 0–2 run
 entirely on localhost via Ollama; only the Layer 3 verification spends anything.
 

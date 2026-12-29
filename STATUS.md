@@ -4,7 +4,7 @@ Read by the Projects Dashboard's sync. Only the `key: value` lines are parsed;
 prose around them is ignored. Rewrite this at the end of a session — a STATUS
 older than the last commit counts against the project in the ranking.
 
-updated: 2026-12-27
+updated: 2026-12-28
 health: ok
 next: the content rework on beta: Missions is finished, all 167 cards and its page; Launches and The Frontier come next, and their list waits for Mike’s OK (docs/LAUNCHES-LIST.md); Mike looks over the 81 impact cards when he likes; flip Roman to science operations once NASA confirms (by Jan 1, 2027; the milestone email flags it); work down the Currents backlog (44 of 56 entries never checked); keep the weekly curation pass; then the audience decision with Mike
 blocked:

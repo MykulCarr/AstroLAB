@@ -309,28 +309,19 @@ cache can serve one origin's allowance to another. For the same reason
 `/api/fireball` stores its cached copy *without* CORS headers and re-applies
 them per request.
 
-### Admin token — `functions/lib/admin-auth.js`
+### Seed tokens — `functions/lib/admin-auth.js`
 
-Eight routes each compared `token !== env.ADMIN_TOKEN` inline. Now they call
-`requireAdmin(request, env)`, which compares SHA-256 digests in constant time:
-`!==` on strings stops at the first differing character, so response timing
-leaked how many leading characters of a guess were correct, and comparing
-digests also hides the length of the guess. `/api/launches-seed` uses
-`secretEquals()` directly and always evaluates both candidate tokens, so timing
-doesn't reveal which one matched.
+The 11 token-gated routes (listed above) compare the `x-seed-token` header with `secretEquals()`, which compares SHA-256 digests in constant time:
+`!==` on strings stops at the first differing character, so response timing leaked how many leading characters of a guess were correct, and comparing
+digests also hides the length of the guess. Each route accepts `SEED_TOKEN` or `ADMIN_TOKEN`. (The old `requireAdmin()` left with the uploader on
+December 27, 2026; the owner's own writes go through Cloudflare Access now.)
 
-**Rate limiting is still the missing control, and it is deliberately open.**
-Constant-time comparison removes the timing signal; it does nothing to slow a
-guesser down. `GET /api/storage` remains an unlimited 401/200 oracle until a
-rule exists. This is dashboard configuration, not code:
+**Rate limiting is still the missing control, and it is deliberately open.** Constant-time comparison does nothing to slow a guesser down: the seed
+routes still answer yes or no as often as they are asked. This is dashboard configuration, not code:
 
 > Cloudflare dashboard → the zone → **Security → WAF → Rate limiting rules →
-> Create rule**. Match `URI Path starts with /api/`, choose a counting period
-> of 1 minute with a threshold around 60 requests per IP, action **Block** for
-> 10 minutes. Add a second, tighter rule for the admin routes — match
-> `URI Path` in `/api/storage /api/upload /api/update /api/delete`, ~10
-> requests per minute per IP. The free plan allows one rule, so if only one can
-> exist, make it the admin one.
+> Create rule**. Match `URI Path starts with /api/`, a counting period of 1 minute, around 60 requests per IP, action **Block** for
+> 10 minutes. The free plan allows one rule.
 
 ### Security headers — `_headers`
 
@@ -607,7 +598,7 @@ doesn't run on them.
   `no-unreachable`. Run before committing JS.
 - **One IIFE per page**; shared helpers are the exception. Never hand-roll the
   top bar/footer — `astro-shell.js` owns them and highlights the active tab.
-- **Secrets** (upload passphrase, `SEED_TOKEN`/`ADMIN_TOKEN`, optional
+- **Secrets** (`SEED_TOKEN`/`ADMIN_TOKEN`, optional
   `LL2_TOKEN`) are set in the Pages dashboard / `wrangler`, never committed.
 - **Docs stay in sync:** these summaries are source of truth (rule in
   [`/CLAUDE.md`](../CLAUDE.md)). A `tools/hooks/pre-commit` hook (enable with
