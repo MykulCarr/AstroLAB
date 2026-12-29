@@ -40,14 +40,7 @@
       if (shortName) abbr = shortName;
       const rawOffset = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "shortOffset" })
         .formatToParts(now).find((p) => p.type === "timeZoneName")?.value || "";
-      const match = rawOffset.match(/^GMT([+-])(\d{1,2})(?::(\d{2}))?$/);
-      if (match) {
-        const sign = match[1] === "-" ? "+" : "-";
-        const mins = match[3] || "00";
-        offsetText = mins === "00" ? `UTC ${sign}${match[2]}` : `UTC ${sign}${match[2]}:${mins}`;
-      } else {
-        offsetText = rawOffset.replace("GMT", "UTC ") || "UTC";
-      }
+      offsetText = rawOffset.replace("GMT", "UTC ").trim() || "UTC";   // "GMT-5" → "UTC -5"
     } catch { offsetText = "UTC"; }
     return `${abbr} ${city} (${offsetText})`;
   }

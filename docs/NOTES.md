@@ -1749,3 +1749,8 @@ Checked: lint, 30 unit tests, security test, card checker, every link on the eig
 Docs check: fixed what the uploader's removal left behind (`requireAdmin`, the upload page, the owner nav row, nexlab-watch) and added the missing files.
 `check-csp.mjs` reports `fireballs.ndc.nasa.gov` in `skyfalls.js`: a false alarm, those pictures go through `/api/event-media`.
 Checked: lint, 18 admin tests, security test, curated check, share tags, both pages at phone width on a local copy (not beta: it holds the card rework). When The Frontier's cards are written on `sketches`, use these facts.
+
+**December 28, 2026, quick fixes.** Sky page: New York reads UTC -5 (the sign was flipped). Space Weather's Sun pictures now carry their real time, from the new `/api/sun-time`; Helioviewer's newest was 2 days old. NOAA's current pictures were left out: about 11 MB a filter.
+Spacecraft distances: the 6-hourly Seed caches job now asks for them, and fails if they're over a day old. Moon phase: ours is right (Waning Gibbous, 69% on Dec 28 at 7 PM ET), so any fix is in news-pages.
+Checked: lint, unit and security tests, the refresh test (its asteroid wait was out of date: 30 minutes, the page uses 60), the Sun panel at phone width with the lookup working and failing. Not on beta, which holds the card rework.
+Mike approved the eight short launch sites on the checklist, so nothing there is waiting. Next card: Soyuz.

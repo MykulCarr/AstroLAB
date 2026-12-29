@@ -115,16 +115,17 @@
 
   /* ───────────────────────── Sun imagery (SDO) ───────────────────────── */
   const WAVES = [
-    { id: "0193", name: "Corona", tag: "193 Å", hv: "[SDO,AIA,193,1,100]", cap: "SDO/AIA 193 Å — the million-degree corona; bright active regions, dark coronal holes." },
-    { id: "0304", name: "Chromosphere", tag: "304 Å", hv: "[SDO,AIA,304,1,100]", cap: "SDO/AIA 304 Å — cooler plasma of the chromosphere; prominences and filaments." },
-    { id: "0171", name: "Coronal loops", tag: "171 Å", hv: "[SDO,AIA,171,1,100]", cap: "SDO/AIA 171 Å — quiet-corona magnetic loops at ~600,000 K." },
-    { id: "0211", name: "Active regions", tag: "211 Å", hv: "[SDO,AIA,211,1,100]", cap: "SDO/AIA 211 Å — hotter active-region plasma at ~2 million K." },
-    { id: "HMIIC", name: "Sunspots", tag: "Visible", hv: "[SDO,HMI,continuum,1,100]", cap: "SDO/HMI continuum — visible-light surface; dark sunspots mark strong magnetic fields." },
-    { id: "HMIB", name: "Magnetogram", tag: "Magnetic", hv: "[SDO,HMI,magnetogram,1,100]", cap: "SDO/HMI magnetogram — surface magnetic polarity (black = negative, white = positive)." },
+    { id: "0193", src: 11, name: "Corona", tag: "193 Å", hv: "[SDO,AIA,193,1,100]", cap: "SDO/AIA 193 Å — the million-degree corona; bright active regions, dark coronal holes." },
+    { id: "0304", src: 13, name: "Chromosphere", tag: "304 Å", hv: "[SDO,AIA,304,1,100]", cap: "SDO/AIA 304 Å — cooler plasma of the chromosphere; prominences and filaments." },
+    { id: "0171", src: 10, name: "Coronal loops", tag: "171 Å", hv: "[SDO,AIA,171,1,100]", cap: "SDO/AIA 171 Å — quiet-corona magnetic loops at ~600,000 K." },
+    { id: "0211", src: 12, name: "Active regions", tag: "211 Å", hv: "[SDO,AIA,211,1,100]", cap: "SDO/AIA 211 Å — hotter active-region plasma at ~2 million K." },
+    { id: "HMIIC", src: 18, name: "Sunspots", tag: "Visible", hv: "[SDO,HMI,continuum,1,100]", cap: "SDO/HMI continuum — visible-light surface; dark sunspots mark strong magnetic fields." },
+    { id: "HMIB", src: 19, name: "Magnetogram", tag: "Magnetic", hv: "[SDO,HMI,magnetogram,1,100]", cap: "SDO/HMI magnetogram — surface magnetic polarity (black = negative, white = positive)." },
   ];
   let wave = WAVES[0];
 
-  // Recent-activity time-lapse via Helioviewer takeScreenshot. Hourly-rounded frame times so
+  // Recent-activity time-lapse via Helioviewer takeScreenshot. It answers any time with its closest
+  // picture, however old, so the frames count back from its newest one (/api/sun-time). Same times for all, so
   // the URLs are shared/cacheable across loads. Built once per filter (heavy — N screenshots),
   // not on every 5-min refresh.
   const HV = "https://api.helioviewer.org/v2/takeScreenshot/";
@@ -137,10 +138,15 @@
   const setTLTime = (t) => { const el = $("#swSunTime"); if (el) el.textContent = t; };
   const setPlayBtn = (on) => { const b = $("#swSunPlay"); if (b) { b.textContent = on ? "⏸ Pause" : "▶ Play"; b.classList.toggle("playing", on); } };
 
-  function hourFrames() {
-    const out = [], now = new Date(); now.setUTCMinutes(0, 0, 0);
-    for (let k = TL_FRAMES - 1; k >= 0; k--) out.push(new Date(now.getTime() - k * 3600000)); // oldest → newest
+  function hourFrames(newest) {
+    const out = [];
+    for (let k = TL_FRAMES - 1; k >= 0; k--) out.push(new Date(newest - k * 3600000)); // oldest → newest
     return out;
+  }
+  // Said under the picture once the newest one is over 6 hours old.
+  function ageNote(newest) {
+    const h = Math.round((Date.now() - newest) / 3600000);
+    return h > 6 ? ` These are the newest pictures we can get, and they're ${h < 48 ? `${h} hours` : `${Math.round(h / 24)} days`} old.` : "";
   }
   function showFrame(i) {
     const f = tlSeq[i]; if (!f) return;
@@ -166,14 +172,24 @@
     host.querySelectorAll(".sw-still").forEach((b) => b.addEventListener("click", () => { stopTL(); tlIdx = +b.dataset.i; showFrame(tlIdx); }));
   }
 
-  function buildTimelapse(w) {
+  async function buildTimelapse(w) {
     const token = ++tlToken;           // ignore late callbacks if the user switches filter / refreshes
     stopTL();
     $("#swSunCap").textContent = w.cap;
     $("#swWaveTabs").querySelectorAll(".sw-wave").forEach((b) => b.classList.toggle("active", b.dataset.w === w.id));
-    tlSeq = hourFrames().map((d) => ({ date: d, url: hvUrl(w, d) }));
-    tlIdx = tlSeq.length - 1;
+    tlSeq = [];
     if (!$("#swTlImg")) $("#swSunFrame").innerHTML = `<div class="sw-img-load">Building time-lapse…</div>`;
+    setTLTime("Building time-lapse…");
+    const newest = await getJSON(`/api/sun-time?id=${w.src}`).then((j) => Date.parse(j.newest)).catch(() => NaN);
+    if (token !== tlToken) return;
+    if (!newest) {   // without the real time we'd be guessing, so show nothing
+      $("#swSunFrame").innerHTML = `<div class="sw-img-load">Sun pictures are unavailable right now.</div>`;
+      $("#swSunStills").innerHTML = ""; setTLTime("");
+      return;
+    }
+    $("#swSunCap").textContent = w.cap + ageNote(newest);
+    tlSeq = hourFrames(newest).map((d) => ({ date: d, url: hvUrl(w, d) }));
+    tlIdx = tlSeq.length - 1;
     let done = 0;
     setTLTime(`Building time-lapse… 0/${tlSeq.length}`);
     tlSeq.forEach((f) => {
@@ -311,7 +327,7 @@
     try { renderFlareWatch(regions.status === "fulfilled" ? regions.value : null); }
     catch (e) { const f = $("#swFlares"); if (f) f.innerHTML = `<div class="sw-err">Flare watch is unavailable right now.</div>`; }
     loadAurora(kpVal);
-    $("#swSunMeta").textContent = "live · NASA/SDO via Helioviewer · NOAA SWPC";
+    $("#swSunMeta").textContent = "readings live from NOAA SWPC · pictures NASA/SDO via Helioviewer";
   }
 
   /* ──────────── Active-region & flare watch (solar-disk map) ──────────── */

@@ -217,6 +217,12 @@ Two things a panel-specific integration has to handle itself:
   log is undici's own 10 s connect timeout, not the script's 30 s
   `AbortSignal` — there is no knob to raise, and none worth raising.
 
+- **Helioviewer hands back its closest picture for any date and never says how old it is.** On December 28, 2026 its newest was 2 days old while the page
+  labeled it with the current hour. So the time-lapse asks `/api/sun-time` (a Function, because Helioviewer sends no CORS header) for the newest
+  picture's real time and counts its 16 hourly frames back from that; over 6 hours old, the caption says so; no time, no pictures. NOAA's GOES-19
+  pictures are current but about 0.7 MB each (11 MB a filter), with no visible-light or magnetic view.
+- **Spacecraft distances rebuild only on request**, so `tools/check-currency.js`, the last step of the 6-hourly Seed caches job, asks for them and waits
+  for the rebuild. It fails if they are over a day old.
 - **Space Weather's timers stop when the tab is hidden.** `refreshLive` (scales,
   sun, solar cycle, alerts) runs every 5 min and `refreshNeo` every 60; both
   return early unless `document.visibilityState === "visible"`. Without the
@@ -275,7 +281,7 @@ This keeps the page instant and immune to upstream throttling.
 See the route table in [STRUCTURE.md](STRUCTURE.md#4-server-side-surface-pages-functions).
 Summary of auth tiers:
 
-- **Open (public GET):** `/api/neo`, `/api/sbdb`, `/api/fireball`, `/api/comets`,
+- **Open (public GET):** `/api/neo`, `/api/sbdb`, `/api/sun-time`, `/api/fireball`, `/api/comets`,
   `/api/ical`, `/api/digest`, `/api/launches`, `/api/probes`, `/api/probe-paths`,
   `/api/freshness`, `/api/feed`, `/api/fireball-archive`, `/api/skyfall-archive`,
   `/api/meteor-archive`, `/api/event-media`, `/api/notice`, `/api/skywatch-public`, `/rss`. The JSON ones share `functions/lib/cors.js` (see below).

@@ -6,7 +6,7 @@
    dropping the `lastLive`/`lastNeo` staleness check, breaks it silently and the
    page still looks fine. This asserts the behaviour instead.
 
-   Playwright's virtual clock does the 5- and 30-minute waits instantly, and
+   Playwright's virtual clock does the 5- and 60-minute waits instantly, and
    every upstream call is stubbed, so nothing here touches a real API.
 
    Run from a scratch dir, so nothing is installed into the project (that would
@@ -79,9 +79,9 @@ await page.clock.fastForward("05:00"); await page.waitForTimeout(400);
 let d = since();
 check("+5 min refreshes live panels only", d.swpc > 0 && d.neo === 0, `neo=+${d.neo} swpc=+${d.swpc}`);
 
-await page.clock.fastForward("25:00"); await page.waitForTimeout(400);
+await page.clock.fastForward("55:00"); await page.waitForTimeout(400);
 d = since();
-check("+30 min refreshes NEO", d.neo > 0, `neo=+${d.neo}`);
+check("+60 min refreshes NEO", d.neo > 0, `neo=+${d.neo}`);
 
 await setVis(page, "hidden");
 await page.clock.fastForward("01:00:00"); await page.waitForTimeout(400);

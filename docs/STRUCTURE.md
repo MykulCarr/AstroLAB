@@ -202,6 +202,7 @@ AstroLAB/
 │   ├─ api/
 │   │   ├─ launches.js        # LL2 launch-cache reader (R2)
 │   │   ├─ launches-seed.js   # token-gated cache seeder (POST)
+│   │   ├─ sun-time.js      # GET: when Helioviewer's newest Sun picture was taken (Space Weather)
 │   │   ├─ neo.js sbdb.js   # NASA/JPL proxies (Space Weather NEO map; sbdb ?phys=1 → comet sizes)
 │   │   ├─ fireball.js      # JPL CNEOS fireball proxy (home "Latest fireball" tile)
 │   │   ├─ comets.js        # comet orbits: edge cache → R2 copy → MPC live (Comets, home tile)
@@ -333,6 +334,7 @@ hook runs under Git for Windows), `README.md` (the public GitHub front page: wha
 | `/api/launches` | GET | — | Read upcoming/recent launches from R2 cache |
 | `/api/launches-seed` | POST | `x-seed-token` | Rebuild the launch cache (bypasses LL2 rate limit) |
 | `/api/neo` `/api/sbdb` | GET | — | NASA/JPL proxies for the Space Weather near-Earth-object map |
+| `/api/sun-time?id=` | GET | — | Real time of Helioviewer's newest picture for one of six filters (edge-cached 10 min) |
 | `/api/fireball` | GET | — | JPL CNEOS fireball/bolide proxy (home "Latest fireball" tile) |
 | `/api/probe-paths` | GET | — | One probe's path round the Sun since launch (`?id=`), JPL Horizons, R2 `cache/probe-path/<id>.json`, rebuilt daily |
 | `/api/probes` | GET | — | Deep-space probe positions from JPL Horizons, R2 snapshot (`cache/probes.json`) rebuilt every 6 h |

@@ -51,7 +51,7 @@
       "href": "/missions",
       "source": "NASA/JPL Horizons",
       "url": "https://ssd.jpl.nasa.gov/horizons/",
-      "how": "Distances rebuilt in the background once the last reading is 6 hours old.",
+      "how": "Rebuilt when a page asks and the last reading is over 6 hours old. A scheduled job asks every 6 hours (GitHub sometimes starts it late).",
       "every": "6 hours",
       "live": "probes"
     },
@@ -96,7 +96,7 @@
       "href": "/spaceweather",
       "source": "NOAA SWPC, Helioviewer, Sodankylä Geophysical Observatory",
       "url": "https://www.swpc.noaa.gov/",
-      "how": "Fetched by your browser each time you open the page.",
+      "how": "Fetched by your browser each time you open the page. The Sun pictures can run a day or more behind, and each shows when it was taken.",
       "every": "every visit",
       "live": "visit"
     },

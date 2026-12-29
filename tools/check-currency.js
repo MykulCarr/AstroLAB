@@ -135,6 +135,19 @@ const getJSON = async (name, url) => {
     check("spaceflight news", age < 3 * DAY, `newest headline ${fmtAge(age)} ago`);
   } catch (e) { check("spaceflight news", e instanceof Throttled, e.message); }
 
+  /* Spacecraft distances only rebuild when someone asks for them, so this is also what keeps them
+     moving: the first request starts the rebuild (6 h rule in functions/api/probes.js), which takes
+     about half a minute, and the later ones see it land. */
+  try {
+    let age;
+    for (let i = 0; i < 5; i++) {
+      if (i) await new Promise((res) => setTimeout(res, 15000));
+      age = Date.now() - (await getJSON("/api/probes", `${SITE}/api/probes?t=${Date.now()}`)).builtAt;
+      if (age < 6 * HOUR) break;
+    }
+    check("/api/probes", age < DAY, `spacecraft distances ${fmtAge(age)} old`);
+  } catch (e) { check("/api/probes", e instanceof Throttled, e.message); }
+
   /* Externally hosted images embedded in a page, checked by Last-Modified. The
      Sodankyla all-sky frame was four months old while the page called it "live"
      -- a whole class of staleness the feed checks above cannot see, because the
