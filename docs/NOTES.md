@@ -1811,3 +1811,8 @@ Gotcha: `tools/gen-meta.js` has no `--help`; any run rewrites every page's heade
 - **It protects the good copy:** a run that stops halfway doesn't count as a copy, and it refuses to run if over half the files have gone (`--shrunk-ok` says that was meant).
 - **Left out on purpose:** `__pycache__`, `.wrangler` and one leftover test-browser profile (`trio2/ch`, which holds cookies).
 - **Checked:** all 35,529 files have the same contents on both PCs. Restored the branch (888 commits, same last commit), the beta-desk folder and three card-work folders into a new folder, and they matched. Changed a file and ran the job from the scheduler: the older copy kept the old version. A full 12 GB restore was not run. Restore commands are in COMMANDS.md.
+
+**January 2, 2027, unattended (#mar9h).** Built the **Saturn V** card on beta: every tab, 21 pictures, three new step drawings and its own tab, Where they all went, which shows where each of the 13 rockets' stages ended up, five of them on the Moon (branch `sketches`, `2e80477`, not pushed).
+- **Checked:** lint, tests, the card checker, all 61 links, the quotes against the saved pages, the menu at many widths, and phone, upright-tablet and desktop photos on the local copy and on beta. Not checked: a real phone, other browsers.
+- **Fixed on the way:** the heading under the launch buttons was too close to them, and a few lines said more than their source did.
+- Mike approved the eight short launch sites on the checklist; HANDOFF.md says so now. Next card: Long March, the first of the short rockets.

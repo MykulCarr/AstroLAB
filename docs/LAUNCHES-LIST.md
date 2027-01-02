@@ -1,6 +1,6 @@
 # Launches and The Frontier: the list
 
-Drafted December 27, 2026. **OK'd by Mike the same day: the lists, the tabs and the order.** Falcon 9, Māhia, and Cape Canaveral and Kennedy (with its own tab) are OK. So is Vandenberg, with its own tab, Seven ships in the dark. So is Baikonur, with its own tab, The last night on Earth. The eight short launch sites are on beta and wait for a look. So is Soyuz (January 2, 2027), with its own tab, Every year since 1957. Saturn V is next.
+Drafted December 27, 2026. **OK'd by Mike the same day: the lists, the tabs and the order.** Falcon 9, Māhia, and Cape Canaveral and Kennedy (with its own tab) are OK. So is Vandenberg, with its own tab, Seven ships in the dark. So is Baikonur, with its own tab, The last night on Earth. The eight short launch sites are OK too. Soyuz (own tab: Every year since 1957) and Saturn V (own tab: Where they all went) are on beta since January 2, 2027, and wait for a look. Long March is next, the first of the short rockets.
 Bold is big (every tab). The rest are short (one page, about 350 to 600 words).
 
 **Two pages, not one.** Launches is what's leaving the ground now, with the rockets and pads behind it. The Frontier is what's being built and hasn't happened yet. They link to each other.

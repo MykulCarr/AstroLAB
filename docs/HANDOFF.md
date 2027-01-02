@@ -161,7 +161,8 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   The second big launch site, **Vandenberg**, is on beta since December 27 (`sketches` `ac9d617`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Seven ships in the dark**, is on beta too (`e4fa82f`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg#inthedark`. **OK** ("GOOD OK", December 27, in the chat). See "The Vandenberg card" below.
   The third and last big launch site, **Baikonur**, is on beta since December 27 (`sketches` `f41d1bf`): `https://beta.astrolaboratory.net/concepts/card?id=baikonur`. **OK** (December 27, on the checklist and in the chat). Its own tab, **The last night on Earth**, is on beta too (`58dcf5d`): `https://beta.astrolaboratory.net/concepts/card?id=baikonur#lastnight`. **OK** (December 27, in the chat). See "The Baikonur card" below.
   **Soyuz**, the second big rocket, is on beta since January 2, 2027 (`sketches` `aa0dfb9`), built by the worker with its own tab, **Every year since 1957**: `https://beta.astrolaboratory.net/concepts/card?id=soyuz`. **Not seen yet.** See "The Soyuz card" below.
-  **The eight short launch sites** are on beta since December 27 (`sketches` `05c1783`): `?id=starbase`, `?id=wallops`, `?id=kourou`, `?id=jiuquan`, `?id=wenchang`, `?id=sriharikota`, `?id=tanegashima`, `?id=andoya-saxavord` after `https://beta.astrolaboratory.net/concepts/card`. **Not seen yet.** See "The eight short launch sites" below.
+  **Saturn V**, the third and last big rocket, is on beta since January 2, 2027 (`sketches` `2e80477`), built by the worker with its own tab, **Where they all went**: `https://beta.astrolaboratory.net/concepts/card?id=saturn-v#allgone`. **Not seen yet.** See "The Saturn V card" below.
+  **The eight short launch sites** are on beta since December 27 (`sketches` `05c1783`): `?id=starbase`, `?id=wallops`, `?id=kourou`, `?id=jiuquan`, `?id=wenchang`, `?id=sriharikota`, `?id=tanegashima`, `?id=andoya-saxavord` after `https://beta.astrolaboratory.net/concepts/card`. **Mike approved all eight on the checklist.** See "The eight short launch sites" below.
 - **The checklist has totals** (Mike asked, December 27): cards and pages finished, cards OK'd, pictures, links to read more, and a bar. It counts them itself from the card files. "Up next" lists the 20 launch cards and 23 Frontier cards still to do. **OK** (December 27, in the chat).
 - **Mike's second batch of pages** changed about 17 cards on beta (`3623977`): travel advice, museum hours, the Murchison quote, a full-size Perseverance at NASA Headquarters, JPL's free tours.
 - **The older public pages are in US style** (January 2, 2027, #shwyu: miles, °F, US spelling, "July 20, 1969"). On `main` and on beta (`sketches` `b061517`), not live. New data goes in the same way; what stays metric is listed in docs/STRUCTURE.md.
@@ -1192,7 +1193,7 @@ The last big launch site, on the Cape's plan: nine tabs, tier 1, id `baikonur`, 
 
 ### The eight short launch sites (December 27, 2026)
 
-Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, and Andøya with SaxaVord. Model: Māhia (tier 3, one page, 650 words at most). They came out at 416 to 616 words with 5 to 7 pictures each. On beta (`sketches` `05c1783`), **not seen yet**.
+Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, and Andøya with SaxaVord. Model: Māhia (tier 3, one page, 650 words at most). They came out at 416 to 616 words with 5 to 7 pictures each. On beta (`sketches` `05c1783`), **approved on the checklist**.
 
 - **One writer for all eight:** `python -X utf8 sites8.py` in the work folder prints the word counts; add `write` to save. Then `record.mjs`. Saved pages, pictures (`pics.py`) and tools are in `sites8/`.
 - `node eight.mjs <.|beta> <outdir> <id,id,…> phone|upright|desktop` photographs many cards full length in one Chrome; `cover.mjs` does the same at real screen height. The stretched cover in `eight.mjs` pictures is only the very tall window. Run both from the beta workspace. `python -X utf8 quotes.py` looks for every quote in the saved pages.
@@ -1218,6 +1219,20 @@ Model: Falcon 9. Writer: `soyuz.py` in the work folder (`python -X utf8 soyuz.py
 - `state.gov` refused the script; the level 4 line is the one Mike checked (December 29, 2025).
 - **`/sources` will need:** NASA (Bill Ingalls, Carla Cioffi), Audin, Jonathan McDowell's launch list (CC BY 4.0), A. Sdobnikov (CC BY 3.0), Arianespace (CC BY 4.0), Michael live (CC BY-SA 4.0).
 
+### The Saturn V card (January 2, 2027)
+
+Model: Soyuz. Writer: `saturnv.py` in the work folder (`python -X utf8 saturnv.py`); saved pages, pictures (`pics.py`) and tools are in `saturnv/`. Built by the worker, so Mike picked nothing in it.
+
+- **Its own tab, Where they all went** (`allgone`, `card-allgone.js`): pick one of the 13 launches and see where its three stages ended up, on an Atlantic map and a Moon picture. Why this one: nobody asks where the pieces are, and five are on the Moon. It fits any rocket that drops its stages in known places.
+- **The ocean spots** come from NASA's *Apollo by the Numbers* (`nasa.gov`, SP-4029, a big PDF). We measured each one's distance from the pad: within 8 miles of NASA's own figure, except Apollo 13's middle stage (about 17). Wikipedia's longitude for Apollo 12's first stage is a typo (74.9 for 73.9).
+- **Skylab's middle stage fell in the Indian Ocean** (NASA). One Wikipedia page says the Atlantic.
+- **The Moon spots** are from NASA's table of what hit the Moon. `concepts/img/moon-near.webp` is our own flat view made from `moon-color.webp`.
+- Step drawings `svlight`, `svring`, `svturn` are in `card-rocket-draw.js`.
+- **Left off:** exact ocean spots for Apollo 4, Apollo 6 and Skylab's first stages. NASA's report server (`ntrs.nasa.gov`) timed out, so try the flight evaluation reports there again.
+- The designers' Nazi past and the Dora camp are in the Story, told plainly.
+- Not checked: a real phone, other browsers.
+- **`/sources` will need:** NASA (Kim Shiflett), NASA/GSFC/Arizona State University, NASA's Scientific Visualization Studio (the Moon), Natural Earth (coasts), Jim Evans (CC BY-SA 4.0), 350z33 (CC BY-SA 3.0).
+
 ### Where mission pictures live (Mike, December 26, 2026: "Own picture storage")
 
 - Cloudflare bucket `astrolab-pics`, public at `https://pics.astrolaboratory.net`, one folder per section (`missions/`). Reason: this repo is public and Git keeps every picture forever.
@@ -1229,9 +1244,9 @@ Model: Falcon 9. Writer: `soyuz.py` in the work folder (`python -X utf8 soyuz.py
 
 ## Next
 
-1. **Read Mike's word** on the eight short launch sites (`node tools/cards/reviews.mjs`, YOUR-TURN.md and the chat).
+1. **Read Mike's word** on Soyuz and Saturn V (`node tools/cards/reviews.mjs`, YOUR-TURN.md and the chat).
 2. **News:** Artemis III's fueling test (January 6, news conference January 7): the `artemis-3` and Cape cards. The space station's third spacewalk and Solar Orbiter's December 24 Venus pass weren't checked on January 2. Done that day: the rocket's rollout (Cape card) and Kourou's Vega-C, which worked.
-3. **Then the rockets.** Falcon 9 and Soyuz are done. Next: **Saturn V** (big), then the short ones: Long March, Ariane 6 and Vega-C, SLS, Atlas V, PSLV and LVM3, H3, China's new private rockets, Goddard's first rocket. Then the Launches page tab by tab. Baikonur's research (`baikonur/`) already has a lot on Soyuz.
+3. **Then the rockets.** Falcon 9, Soyuz and Saturn V are done, so the big ones are finished. Next, the short ones, starting with **Long March**, then Ariane 6 and Vega-C, SLS, Atlas V, PSLV and LVM3, H3, China's new private rockets, Goddard's first rocket. Then the Launches page tab by tab. Baikonur's research (`baikonur/`) already has a lot on Soyuz.
    A card page loads only its own file now (`concepts/card-data/`, written by `record.mjs`), so **a card edit shows up only after `record.mjs`**. `npm run deploy:beta` runs it first.
 4. The Frontier's text moves out of `frontier.html` into a data file before its cards are written, so tools can check it. LAUNCHES-LIST.md has leads, all still to be checked on official pages.
 5. **The live Frontier page is corrected** (Mike's yes, December 27): Griffin-1 and IM-3 early 2027, Blue Ghost 2 in 2027, and the station's end (2030, with Congress's vote for September 2032). **Look up whether the President has signed the NASA bill** (H.R. 7273; open question `iss-2032-signed`). When signed: the Frontier page, the live `iss` mission entry ("through 2030") and beta's `iss` card.
@@ -1239,7 +1254,7 @@ Model: Falcon 9. Writer: `soyuz.py` in the work folder (`python -X utf8 soyuz.py
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2027-01-02f`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2027-01-02g`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1258,6 +1273,7 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 | Baikonur: 7 launches in 2026 (make it a full-year number in January), pad 31’s 449, pad 81’s latest Proton (February 12, 2026), Soyuz MS-30 and Progress MS-37, Kazakhstan’s museum at Gagarin’s Start | January 2027, then every 3 months |
 | Baikonur: tour prices ($1,250 and $1,400), who may go in the Russian part, US travel level 1 (August 18, 2026) | every 6 months |
 | Kourou: how the December 28 Vega-C went | December 29, 2026 |
+| Saturn V: the Huntsville museum’s hours (the page lists them through February 28, 2027), INFINITY’s hours, and how many rockets push harder (three now) | March 2027 |
 | The eight short launch sites: “Where it stands”, what’s flown since, and any price, hours or rule for visitors (each carries the year we saw it) | every 3 months |
 | Falcon 9: the landing card's count (688 of 701 on December 27), and on its own card the flights (715), good ones (712), the busiest booster (37), the clearance (40), the nose cone record (40) and the booster chart | every 3 months |
 | The Cape: 64 flights and 62 good ones in 2026 (make it a full-year number in January), 53 from pad 40, the launch record (109), Artemis III's rollout, New Glenn's return to pad 36 (end of January to March 2027), Starship's first Florida flight, which pads have new tenants | January 2027, then monthly |
@@ -1801,5 +1817,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. Soyuz: (say OK, or what to change). The eight short launch sites: (say OK, or what to change). Then build Saturn V, a big card with every tab and one of its own, put it on beta and show me.
+Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. Soyuz: (say OK, or what to change). Saturn V: (say OK, or what to change). Then build Long March, a short rocket card, put it on beta and show me.
 ```
