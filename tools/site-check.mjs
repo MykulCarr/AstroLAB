@@ -81,13 +81,15 @@ const LOOK = `(() => {
 /* ---- the hidden Chrome ---- */
 const chrome = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/usr/bin/google-chrome"].find((p) => existsSync(p));
 const token = JSON.parse(readFileSync(join(homedir(), ".secrets", "astrolab", "beta-access.json"), "utf8"));
-const PORT = 9333 + Math.floor(Math.random() * 500), profile = mkdtempSync(join(tmpdir(), "site-check-"));
-const proc = spawn(chrome, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--mute-audio", "about:blank"], { stdio: "ignore" });
+const profile = mkdtempSync(join(tmpdir(), "site-check-"));
+// Chrome picks a free port itself and writes it here. With a random one, two runs side by side once shared a browser.
+const port = () => readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0];
+const proc = spawn(chrome, ["--headless=new", `--remote-debugging-port=0`, `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--mute-audio", "about:blank"], { stdio: "ignore" });
 
 async function connect() {
   let url;
   for (let i = 0; i < 50 && !url; i++) {
-    try { url = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl; } catch { /* not up yet */ }
+    try { url = (await (await fetch(`http://127.0.0.1:${port()}/json/list`)).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl; } catch { /* not up yet */ }
     if (!url) await sleep(200);
   }
   const ws = new WebSocket(url), waiting = new Map(), handlers = {};
@@ -104,15 +106,15 @@ try {
   const ask = async (expression) => (await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result?.value;
   let now;   // what the page being measured has done so far
   const touch = () => { if (now) now.last = Date.now(); };
-  const quiet = async (limit) => { const end = Date.now() + limit; do await sleep(150); while (Date.now() < end && Date.now() - now.last < 400); };   // nothing has arrived for 0.4 s
+  const quiet = async (limit) => { const end = Date.now() + limit; do await sleep(150); while (Date.now() < end && (now.open.size || Date.now() - now.last < 400)); };   // nothing on its way, and nothing new for 0.4 s
   const wrong = (t) => { if (!/analytics\.thegnus|cloudflareinsights/.test(t)) now?.errors.add(t.slice(0, 300)); };
   handlers["Runtime.exceptionThrown"] = (p) => wrong(`script: ${p.exceptionDetails.exception?.description || p.exceptionDetails.text}`);
   handlers["Runtime.consoleAPICalled"] = (p) => { if (p.type === "error") wrong(`console: ${p.args.map((a) => a.value ?? a.description).join(" ")}`); };
   handlers["Log.entryAdded"] = ({ entry }) => { if (entry.level === "error" && entry.source !== "network") wrong(`${entry.source}: ${entry.text}`); };
-  handlers["Network.requestWillBeSent"] = ({ requestId, request }) => { touch(); now?.asked.set(requestId, request.url); };
+  handlers["Network.requestWillBeSent"] = ({ requestId, request }) => { touch(); if (!request.url.startsWith("data:")) now?.open.add(requestId); now?.asked.set(requestId, request.url); };
   handlers["Network.responseReceived"] = ({ requestId, type, response }) => { touch(); if (!now || response.url.startsWith("data:")) return; now.files.set(requestId, { url: response.url, type, size: 0, cache: response.headers["cache-control"] || response.headers["Cache-Control"] || "" }); if (response.status >= 400) wrong(`${response.status}: ${response.url}`); };
-  handlers["Network.loadingFinished"] = ({ requestId, encodedDataLength }) => { touch(); const f = now?.files.get(requestId); if (f) f.size = encodedDataLength; };
-  handlers["Network.loadingFailed"] = ({ requestId, type, errorText, canceled }) => { touch(); if (!canceled && type !== "Ping") wrong(`didn't arrive (${errorText}): ${now?.asked.get(requestId)}`); };
+  handlers["Network.loadingFinished"] = ({ requestId, encodedDataLength }) => { touch(); now?.open.delete(requestId); const f = now?.files.get(requestId); if (f) f.size = encodedDataLength; };
+  handlers["Network.loadingFailed"] = ({ requestId, type, errorText, canceled }) => { touch(); now?.open.delete(requestId); if (!canceled && type !== "Ping") wrong(`didn't arrive (${errorText}): ${now?.asked.get(requestId)}`); };
   handlers["Page.loadEventFired"] = () => now?.loaded();
   handlers["Fetch.requestPaused"] = ({ requestId, request }) => send("Fetch.continueRequest", { requestId, headers: [...Object.entries(request.headers).map(([name, value]) => ({ name, value })), { name: "CF-Access-Client-Id", value: token.id }, { name: "CF-Access-Client-Secret", value: token.secret }] });
   for (const d of ["Runtime", "Log", "Page", "Network"]) await send(`${d}.enable`);
@@ -127,7 +129,7 @@ try {
 
   for (const [i, path] of pages.entries()) {
     await send("Network.clearBrowserCache");   // every page is measured as a first visit
-    const load = new Promise((r) => { now = { errors: new Set(), files: new Map(), asked: new Map(), loaded: r, last: Date.now() }; });
+    const load = new Promise((r) => { now = { errors: new Set(), files: new Map(), asked: new Map(), open: new Set(), loaded: r, last: Date.now() }; });
     await send("Page.navigate", { url: BASE + path });
     await Promise.race([load, sleep(slow ? 60000 : 20000)]);
     await quiet(slow ? 15000 : 4000);

@@ -351,6 +351,11 @@ Four things to know before editing it:
   M13 skipped η Herculis. Checked on M31, M13, M57, M42, M1, M33: each now follows the
   textbook route. Directions are up/down/left/right from alt-az at the chart's time; when
   the target is below the horizon they fall back to compass points, and the panel says so.
+- **Checking all of beta (`tools/site-check.mjs`).** Opens every page in `sitemap.xml`, the new section pages and every
+  card (the lists are read from `--root`, the beta workspace), plus every tab, at phone size. It records load times,
+  size, script errors, files that didn't arrive, and basic accessibility. Two halves side by side take about ten
+  minutes; run no more than two (PC heat). Speed figures count only from a run on its own, with `--slow`. It blocks our
+  own analytics, so a check-up doesn't count as visits. It uses the same beta-only token as `beta-shot.mjs`.
 - **Seeing beta (`tools/beta-shot.mjs`).** A Cloudflare Access *service token* (Zero Trust →
   Service Auth, plus a Service Auth policy on the beta app) gets a machine past the login;
   its id/secret live in `~/.secrets/astrolab/beta-access.json`, never the repo or the chat. The

@@ -27,6 +27,8 @@ scheduled task "AstroLAB rework pages").
 - cmd: Check the CSP in _headers covers every external host the site loads | where: OEMMEO, PowerShell | run: node tools/check-csp.mjs
 - cmd: Screenshot a beta page at phone, tablet and desktop size, report script errors | where: OEMMEO, PowerShell | run: node tools/beta-shot.mjs /sky
 - cmd: Screenshot the live site page instead of beta | where: OEMMEO, PowerShell | run: node tools/beta-shot.mjs /sky --live
+- cmd: Check every page on beta, first half (run the second half beside it with 2/2 and its own file) | where: OEMMEO, PowerShell | run: node tools/site-check.mjs --root C:\TEMP\AstroLAB-beta-desk --part 1/2 --out C:\TEMP\AstroLAB-card-work\diagnostics\half-1.jsonl
+- cmd: Sum up a finished check of beta | where: OEMMEO, PowerShell | run: node tools/site-check.mjs --report C:\TEMP\AstroLAB-card-work\diagnostics\half-1.jsonl C:\TEMP\AstroLAB-card-work\diagnostics\half-2.jsonl
 
 ## Deploy
 - cmd: Deploy to beta (beta.astrolaboratory.net, own R2 bucket) | where: OEMMEO, PowerShell | run: npm run deploy:beta

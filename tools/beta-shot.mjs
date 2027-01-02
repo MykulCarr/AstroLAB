@@ -53,15 +53,16 @@ if (!local && !live) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const PORT = 9333 + Math.floor(Math.random() * 500);
 const profile = mkdtempSync(join(tmpdir(), "beta-shot-"));
-const proc = spawn(chrome, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+// Chrome picks a free port itself and writes it here. With a random one, two runs side by side once shared a browser.
+const port = () => readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0];
+const proc = spawn(chrome, ["--headless=new", `--remote-debugging-port=0`, `--user-data-dir=${profile}`,
   "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
 
 async function cdpTarget() {
   for (let i = 0; i < 50; i++) {
     try {
-      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+      const list = await (await fetch(`http://127.0.0.1:${port()}/json/list`)).json();
       const page = list.find((t) => t.type === "page");
       if (page) return page.webSocketDebuggerUrl;
     } catch { /* not up yet */ }

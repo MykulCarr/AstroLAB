@@ -282,6 +282,7 @@ AstroLAB/
     ├─ digest-fresh.mjs       # exit 0 if the live Sky-tonight digest came from the ai-engine within N days (`run:` check)
     ├─ deploy-tools-fresh.mjs # exit 0 if the wrangler `npm run deploy` runs is the newest release (`run:` check)
     ├─ beta-shot.mjs          # phone, tablet + desktop screenshots of a beta page, and its script errors
+    ├─ site-check.mjs         # check-up of every page on beta as a phone sees it: speed, weight, errors, accessibility; --report sums it up
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)
     ├─ factcheck/             # mission-catalogue verification pipeline (see §6)
     │   ├─ layer0-checks.js       # deterministic self-consistency — no model
