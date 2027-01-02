@@ -2,14 +2,18 @@
 
 ## Where the decision stands (January 2, 2027, #e90ra)
 
-- **Decided by Mike:** the audience is **D, teachers and students**.
-- **Waiting for Mike** (a step in `YOUR-TURN.md`): which grades to write for, and how much to make for classrooms:
-  (a) a "For teachers and students" box on the front page, leading to one page with a few short paths through finished
-  cards, and a plain line saying no accounts and no student data (suggested); (b) the same plus a printable question
-  sheet with answers for each path; (c) nothing special, just the cards.
-- **Waiting separately:** whether the new cards or the original figures pages sit at the main address
-  (docs/CONTENT-PLAN.md, "The figures site"). The box goes on the new cards' front page either way.
-- **Nothing is built.** First step after the answer: one sample path on beta, for Mike's OK.
+Mike, answering how the site should welcome teachers and students:
+
+> "I am not ready to move in this direction fully. I want the site to be **educationally oriented as a philosophy** of sorts but
+> **not functionality**, at least not yet. This is for **the average person wanting to know more and see what's happening**."
+
+- **Audience:** the average curious person. This replaces his earlier pick of "teachers and students".
+- **Educational is the philosophy, not a feature.** It shows in how things are written: plain words, the why behind each
+  fact, sources, and honesty about what isn't known.
+- **Don't build for now:** a teachers' box or page, lesson paths, question sheets, or writing to a school grade. "Not yet"
+  means Mike may come back to it; don't propose it again until he does.
+- **Presentation:** both halves of his sentence already have a home in docs/CONTENT-PLAN.md, "The figures site": the cards
+  for knowing more, the figures site for seeing what's happening. This answer adds no new page.
 
 Everything below is the December 5, 2026 discussion, kept as background. Its page list, its counts and its suggestion
 (C first) are out of date.

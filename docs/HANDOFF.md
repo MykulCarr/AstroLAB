@@ -39,6 +39,10 @@ Read them before writing, and hold the finished card up against them.
 > "All handoffs between sessions, cards and sections have to be **descriptive enough for success on the next page, with
 > consistency, accuracy, gripping content**: our credo."
 
+> "I am not ready to move in this direction fully. I want the site to be **educationally oriented as a philosophy** of sorts but
+> **not functionality**, at least not yet. This is for **the average person wanting to know more and see what's happening**."
+> (January 2, 2027. Who every card is written for. No lesson pages or school grades.)
+
 He's also "open to changing names" in every section. Impacts is now **Impacts & Near Misses** (Mike picked it, December 25, 2026). Its addresses stay the same.
 
 ## The credo as a check, before a card is called done

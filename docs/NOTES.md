@@ -1816,3 +1816,5 @@ Gotcha: `tools/gen-meta.js` has no `--help`; any run rewrites every page's heade
 - **Checked:** lint, tests, the card checker, all 61 links, the quotes against the saved pages, the menu at many widths, and phone, upright-tablet and desktop photos on the local copy and on beta. Not checked: a real phone, other browsers.
 - **Fixed on the way:** the heading under the launch buttons was too close to them, and a few lines said more than their source did.
 - Mike approved the eight short launch sites on the checklist; HANDOFF.md says so now. Next card: Long March, the first of the short rockets.
+
+**January 2, 2027, unattended (#e90ra, answered).** Mike settled the direction: the site is for the average person who wants to know more and see what's happening. Educational is its philosophy, not a set of features, so nothing gets built for classrooms for now. This replaces "teachers and students" in DIRECTION.md, the Executive Summary, HANDOFF.md (his words are in the credo), CONTENT-PLAN.md, sharing.md and STATUS.md. No page changed. His step about sharing the site was waiting on this, so it's rewritten; it now suggests waiting until the new cards are live.

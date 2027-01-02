@@ -207,7 +207,7 @@ them, and to universities and companies? He put it "way at the end". Nothing her
 - **Companies:** one card on the launchers, one on the landers and stations.
 
 Each card says who they are, what they do up there, what they have flown (links to our own cards), and where it stands now.
-Teachers and students, the audience Mike picked, are the ones most likely to ask "who does this?"
+It answers a question any curious reader may have: "who does this?"
 
 - **Link, don't repeat.** The Frontier's planned "Who's building what" tab already covers what's coming. This page is who they are. If the two
   feel like one when we get there, fold these cards into that tab and skip the page.

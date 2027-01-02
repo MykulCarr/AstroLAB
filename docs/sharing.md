@@ -74,9 +74,9 @@ glossary with hover hints, the Sky chart's "How to find it", and the
 provenance/open-questions trail are all explainers. Going "educational" is
 mainly a change of *framing and way in*, not a pile of new features:
 
-- **Decide the audience first.** EXECUTIVE-SUMMARY says "one person (the
-  owner)". If learners become the audience, that line and the home page pitch
-  change, and every later choice follows from it. Mike's call.
+- **The audience is decided** (Mike, January 2, 2027): the average person who wants
+  to know more and see what's happening. Educational in spirit, no classroom
+  features for now. See [DIRECTION.md](DIRECTION.md).
 - **A front door for learners.** Home is a "Right now" dashboard — great for a
   returning skywatcher, opaque to a newcomer. Add one "Start here / Learn"
   entry (a strip on home or a nav item) offering two or three short paths,
@@ -114,5 +114,5 @@ and punishes vagueness and errors):
 6. **Mike free for the first few hours** to answer comments; post on a weekday
    US morning. The feedback form on every page is where the quieter replies go.
 
-Order that makes sense: decide the audience → add the learner front door →
+Order that makes sense: the new cards go live →
 one week of use from a local club or a forum (per the etiquette above) → HN.

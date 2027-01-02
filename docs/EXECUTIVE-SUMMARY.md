@@ -11,9 +11,9 @@ AstroLAB is a **personal astronomy dashboard** — one site that answers "what's
 in the sky and in space right now, and what can I see tonight." It pulls live data
 from public space agencies.
 
-- **Audience:** teachers and students (Mike's pick, recorded January 2, 2027). It
-  began as one hobbyist's own dashboard, and nothing has been built specially for
-  classrooms yet; see [DIRECTION.md](DIRECTION.md) for what's still open.
+- **Audience:** the average person who wants to know more and see what's happening
+  (Mike, January 2, 2027). Being educational is the site's philosophy, not a set of
+  classroom features; see [DIRECTION.md](DIRECTION.md).
 - **Promise:** open it any night and get a clear picture of current space
   conditions and upcoming events.
 - **Where it lives:** a fast static website on Cloudflare (no app to install;
