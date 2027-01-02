@@ -1782,3 +1782,9 @@ Gotcha: `tools/gen-meta.js` has no `--help`; any run rewrites every page's heade
 - **Imitated slow phone, before and after:** Saturn 6.1 and 1.6 seconds, Voyager 1 3.9 and 1.8, Apollo 11 8.9 and 2.2, HAKUTO-R 4.4 and 1.8. One reading each. Nothing jumps, no script errors.
 - The top is ready made by `record.mjs`, as `top` in each `concepts/card-data/<id>.json`. An address with no such card, or a server without Functions (`shots.mjs .`), gets the plain page, and `card.js` builds the top itself.
 - **Gotcha:** beta went on sending the old page for a short while after the deploy said it was done. Check that the new one is there before measuring.
+
+**January 2, 2027, unattended (#r9eag).** Every card page now has its own title, description and share picture, on beta (branch `sketches`). `record.mjs` writes them into each `concepts/card-data/<id>.json` as `title` and `head`, and `functions/concepts/card.js` puts them in the page, because search engines and link previews don't run scripts.
+- The description is the card's first line plus as many whole sentences of its "why" as fit in about 200 characters. The picture is the card's main one. The two cards called Kepler say which they are: "Kepler (Mission)" and "Kepler (The Moon)".
+- The "don't list me" tag (noindex) comes off only at astrolaboratory.net, and only for a real card. Beta, pages.dev and addresses with no such card keep it.
+- **Checked on a local copy answering as the live address:** all 309 have a different title, a description, a picture that opens, and no noindex. Not checked: a real link preview, because beta is behind the sign-in. The pictures are WebP; most apps show those, but one that doesn't would show the link without a picture.
+- **Left for the go-live:** the cards in `sitemap.xml`, and share tags for the section pages. Both are in HANDOFF.md.
