@@ -1788,3 +1788,5 @@ Gotcha: `tools/gen-meta.js` has no `--help`; any run rewrites every page's heade
 - The "don't list me" tag (noindex) comes off only at astrolaboratory.net, and only for a real card. Beta, pages.dev and addresses with no such card keep it.
 - **Checked on a local copy answering as the live address:** all 309 have a different title, a description, a picture that opens, and no noindex. Not checked: a real link preview, because beta is behind the sign-in. The pictures are WebP; most apps show those, but one that doesn't would show the link without a picture.
 - **Left for the go-live:** the cards in `sitemap.xml`, and share tags for the section pages. Both are in HANDOFF.md.
+
+**January 2, 2027, unattended (#8n6cv).** Mike dropped the US / metric button. Its step and its how-to are out of docs/CONTENT-PLAN.md, with one line left saying it was dropped. Nothing had been built, so no page changed. The site stays in US units.
