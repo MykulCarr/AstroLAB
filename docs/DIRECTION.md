@@ -1,6 +1,22 @@
 # Direction — who AstroLAB is for, and how it's presented
 
-Started 2026-12-05 for to-do #1ry8b. **Nothing here is decided** — it is the
+## Where the decision stands (January 2, 2027, #e90ra)
+
+- **Decided by Mike:** the audience is **D, teachers and students**.
+- **Waiting for Mike** (a step in `YOUR-TURN.md`): which grades to write for, and how much to make for classrooms:
+  (a) a "For teachers and students" box on the front page, leading to one page with a few short paths through finished
+  cards, and a plain line saying no accounts and no student data (suggested); (b) the same plus a printable question
+  sheet with answers for each path; (c) nothing special, just the cards.
+- **Waiting separately:** whether the new cards or the original figures pages sit at the main address
+  (docs/CONTENT-PLAN.md, "Keep the original site as the figures site"). The box goes on the new cards' front page either way.
+- **Nothing is built.** First step after the answer: one sample path on beta, for Mike's OK.
+
+Everything below is the December 5, 2026 discussion, kept as background. Its page list, its counts and its suggestion
+(C first) are out of date.
+
+## The December 2026 discussion
+
+Started 2026-12-05 for to-do #1ry8b. It was the
 opening of a conversation with Mike. Builds on the last section of
 [sharing.md](sharing.md) (the educational angle / Show HN), which is where the
 open audience decision (#tese3) was first raised.

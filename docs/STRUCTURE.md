@@ -150,7 +150,7 @@ AstroLAB/
 │   ├─ STRUCTURE.md           # ← this file
 │   ├─ EXECUTIVE-SUMMARY.md   # plain-language overview (source of truth)
 │   ├─ ENGINEERING-SUMMARY.md # architecture & behaviour (source of truth)
-│   ├─ DIRECTION.md           # audience + presentation discussion (open, Mike decides)
+│   ├─ DIRECTION.md           # audience (teachers and students) + presentation (open, Mike decides)
 │   ├─ CONTENT-PLAN.md        # the content rework: what a finished card holds, and the order
 │   ├─ MISSIONS-LIST.md       # the content rework: all 162 missions, which are big, tabs, order
 │   ├─ LAUNCHES-LIST.md       # the content rework: Launches and The Frontier, which are big, tabs, order
