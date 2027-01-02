@@ -10,17 +10,16 @@
 (() => {
   "use strict";
 
-  const KM_PER_AU = 149597870.7;
+  const MI_PER_AU = 92955807.3;
   const LIGHT_SEC_PER_AU = 499.004784;
-  const MI_PER_KM = 0.621371;
 
   const esc = (str) => String(str == null ? "" : str).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const n = (v, digits = 0) => v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
-  function bigDistance(km) {
-    if (km >= 1e9) return `${n(km / 1e9, 2)} billion`;
-    if (km >= 1e6) return `${n(km / 1e6, 2)} million`;
-    return n(Math.round(km / 1000) * 1000);
+  function bigDistance(mi) {
+    if (mi >= 1e9) return `${n(mi / 1e9, 2)} billion`;
+    if (mi >= 1e6) return `${n(mi / 1e6, 2)} million`;
+    return n(Math.round(mi / 1000) * 1000);
   }
   const au = (v) => `${n(v, v < 1 ? 4 : 2)} AU`;
   function signalTime(deltaAu) {
@@ -52,17 +51,16 @@
   }
 
   function render(panel, p) {
-    const earthKm = p.delta * KM_PER_AU;
     const away = p.deldot >= 0;
     const launched = Date.parse(`${p.launched}T00:00:00Z`);
     const day = Math.floor((Date.now() - launched) / 86400000) + 1;
     panel.innerHTML = `
       <div class="live-head"><span class="badge active-mission">LIVE</span> Where it is now</div>
       <div class="artemis-stats-grid recap-stats">
-        ${tile("From Earth", `${bigDistance(earthKm)} km`, `${au(p.delta)} · ${bigDistance(earthKm * MI_PER_KM)} mi`)}
-        ${tile("From the Sun", au(p.r), `${bigDistance(p.r * KM_PER_AU)} km`)}
+        ${tile("From Earth", `${bigDistance(p.delta * MI_PER_AU)} mi`, au(p.delta))}
+        ${tile("From the Sun", au(p.r), `${bigDistance(p.r * MI_PER_AU)} mi`)}
         ${tile("Signal time", signalTime(p.delta), "one way, at the speed of light")}
-        ${tile("Range rate", `${away ? "+" : "−"}${n(Math.abs(p.deldot), 1)} km/s`, away ? "moving away from Earth" : "closing on Earth")}
+        ${tile("Range rate", `${away ? "+" : "−"}${n(Math.abs(p.deldot) * 2236.936)} mph`, away ? "moving away from Earth" : "closing on Earth")}
         ${tile("Mission day", `Day ${n(day)}`, `launched ${new Date(launched).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}`)}
       </div>
       ${p.via ? `<p class="live-source">On the surface of ${esc(p.via)} — these are ${esc(p.via)}'s own figures, which is where the rover is.</p>` : ""}

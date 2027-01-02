@@ -268,7 +268,7 @@
       const speed = Math.round(parseFloat(last.proton_speed));
       if (Number.isFinite(speed)) {
         const tone = speed >= 600 ? "warn" : speed >= 500 ? "" : "calm";
-        cells.push(stat(tone, "💨 Solar wind", esc(speed), "km/s", `measured ${esc(relTime(utc(last.time_tag)))}`));
+        cells.push(stat(tone, "💨 Solar wind", esc((Math.round(speed * 2.236936) * 1000).toLocaleString("en-US")), "mph", `measured ${esc(relTime(utc(last.time_tag)))}`));
       }
     }
     // IMF Bz
@@ -476,7 +476,7 @@
       ${dots}
     </svg>`;
 
-    const diskNote = `Numbered NOAA active regions plotted at their position on the visible solar disk (N up, E left). Colour shows the strongest flare class each region is forecast to produce; a pulsing ring marks regions that have already flared in the last 24 hours. <strong>Drag the disk left/right</strong> to spin the Sun and bring limb regions to centre.`;
+    const diskNote = `Numbered NOAA active regions plotted at their position on the visible solar disk (N up, E left). Color shows the strongest flare class each region is forecast to produce; a pulsing ring marks regions that have already flared in the last 24 hours. <strong>Drag the disk left/right</strong> to spin the Sun and bring limb regions to center.`;
     const planeNote = `Top-down schematic of the inner solar system. Wedges show the direction each flare-prone region currently faces — roughly where a coronal mass ejection or particle storm would be aimed. A flare's light reaches every sunlit planet at once; the plasma is what's directional, so planets inside a wedge sit in that firing line.${earthInLine.length ? ` <strong>⚠ Earth is roughly aligned with AR ${esc(earthInLine.join(", "))} — watch for Earth-directed eruptions.</strong>` : ""}`;
 
     const view = (name, body) => `<div class="sw-frview${flareView === name ? "" : " hidden"}" data-view="${name}">${body}</div>`;
@@ -493,9 +493,9 @@
       <details class="sw-frwhy has-why">
         <summary><span class="k">What am I looking at?</span></summary>
         <div class="sw-why">
-          <p><b>Active regions</b> are knots of tangled magnetic field on the Sun, seen as sunspot groups. NOAA numbers each one — the <b>AR</b> label — and gives its position on the disk, so <span class="mono">N12W45</span> means 12° north of the equator and 45° west of the centre line.</p>
+          <p><b>Active regions</b> are knots of tangled magnetic field on the Sun, seen as sunspot groups. NOAA numbers each one — the <b>AR</b> label — and gives its position on the disk, so <span class="mono">N12W45</span> means 12° north of the equator and 45° west of the center line.</p>
           <p><b>Flare odds</b> are NOAA's forecast that a given region produces a flare of each class in the next 24 hours. <b>C</b> is routine and harmless from the ground; <b>M</b> can disturb shortwave radio; <b>X</b> is the strongest class and can black it out on the daylit side.</p>
-          <p>The <b>24 h flares</b> count in the header is what actually fired in the last day, not a forecast. Colour marks how complex a region's magnetism is — the tangled ones are the ones that flare.</p>
+          <p>The <b>24 h flares</b> count in the header is what actually fired in the last day, not a forecast. Color marks how complex a region's magnetism is — the tangled ones are the ones that flare.</p>
         </div>
       </details>
       <div class="sw-frbody">
@@ -535,7 +535,7 @@
     const t = Math.floor(Date.now() / 300000); // 5-min cache key
     const fig = (hemi, label) => `<figure class="sw-oval">
       <img src="https://services.swpc.noaa.gov/images/aurora-forecast-${hemi}-hemisphere.jpg?t=${t}" alt="${label} auroral oval" loading="lazy"
-        title="${label} — NOAA OVATION 30-minute forecast. Colour = chance of seeing aurora overhead (green→red = low→high); the shaded edge is the day/night line.">
+        title="${label} — NOAA OVATION 30-minute forecast. Color = chance of seeing aurora overhead (green→red = low→high); the shaded edge is the day/night line.">
       <figcaption>${label} · NOAA SWPC</figcaption></figure>`;
     host.innerHTML = fig("northern", "Northern hemisphere") + fig("southern", "Southern hemisphere");
   }
@@ -595,8 +595,8 @@
   }
   function sizeStr(m) {
     if (m == null) return "—";
-    if (m >= 1000) return `~${(m / 1000).toFixed(1)} km`;
-    return `~${Math.round(m / 5) * 5} m`;
+    if (m >= 1609) return `~${(m / 1609.344).toFixed(1)} miles`;
+    return `~${Math.round(m * 3.28084 / 10) * 10} feet`;
   }
   function neoDate(cd) {
     const d = new Date(cd + " UTC");
@@ -622,7 +622,7 @@
       })).sort((a, b) => cdTs(a.cd) - cdTs(b.cd)); // soonest → latest
 
       if (!rows.length) {
-        host.innerHTML = `<div class="sw-err">No catalogued asteroids pass within 0.05 AU (~19 lunar distances) of Earth in this window. Quiet skies.</div>`;
+        host.innerHTML = `<div class="sw-err">No cataloged asteroids pass within 0.05 AU (~19 lunar distances) of Earth in this window. Quiet skies.</div>`;
         neoMap.render([]);
         return;
       }
@@ -652,8 +652,8 @@
             <div class="sw-neo-head">${swatch}<h3>${esc(o.des)}</h3>${near ? '<span class="pill tbd">Close</span>' : ""}<span class="sw-neo-when">${esc(neoDate(o.cd))}</span></div>
             <div class="sw-neo-line">
               <span class="big">${ld.toFixed(1)} LD</span>
-              <span class="sub">${(km / 1e6).toFixed(2)} M km</span>
-              <span>💨 ${Math.round(o.v).toLocaleString()} km/s</span>
+              <span class="sub">${(km / 1.609344e6).toFixed(2)} million miles</span>
+              <span>💨 ${Math.round(o.v * 2236.936).toLocaleString("en-US")} mph</span>
               <span>⌀ ${sizeStr(estDiameter(o.h))}</span>
             </div>
             ${(origin || loc) ? `<div class="sw-neo-meta">${origin}${loc}</div>` : ""}
@@ -815,7 +815,7 @@
         <p class="sw-cycle-text">The Sun runs an <strong>~11-year cycle</strong> of waxing and waning magnetic activity, tracked by the sunspot number. We're in <strong>Solar Cycle 25</strong>, which began December 2019 and reached its smoothed maximum of about <strong>${peak ? Math.round(peak.s) : "—"} sunspots</strong> around ${peak ? esc(monLabel(peak.t)) : "2024"}. Activity is now <strong>${trend}</strong> as the Sun heads toward the next minimum, expected around 2030.</p>
         <div class="sw-cyc-records">
           <span class="sw-cyc-rec">📈 Modern record: smoothed SSN <b>${recSm ? Math.round(recSm.s) : "—"}</b> (${recSm ? esc(monLabel(recSm.t)) : "—"}, Cycle 19)</span>
-          <span class="sw-cyc-rec">☀️ Strongest flare on record: <b>X28+</b> (4 Nov 2003)</span>
+          <span class="sw-cyc-rec">☀️ Strongest flare on record: <b>X28+</b> (Nov 4, 2003)</span>
           <span class="sw-cyc-rec">🧲 Strongest geomagnetic storm: the <b>Carrington Event</b> (Sep 1859)</span>
         </div>`;
     } catch (e) {

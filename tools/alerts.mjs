@@ -112,7 +112,7 @@ async function instant() {
     if (e.t < cutoff || (e.kt ?? 0) < minKt) continue;
     sent += await send(`☄️ Fireball ${kt(e.kt)} — ${e.date} UTC`,
       `A fireball of **${kt(e.kt)}** was logged by NASA/JPL CNEOS.\n\n- When: ${e.date} UTC\n- Where: ${where(e)}\n` +
-      `- Altitude: ${e.alt != null ? e.alt + " km" : "—"}, speed: ${e.vel != null ? e.vel + " km/s" : "—"}\n` +
+      `- Altitude: ${e.alt != null ? (e.alt * 0.621371).toFixed(1) + " miles" : "—"}, speed: ${e.vel != null ? Math.round(e.vel * 2236.936).toLocaleString("en-US") + " mph" : "—"}\n` +
       (e.lat != null ? `- Map: https://www.google.com/maps?q=${e.lat},${e.lon}\n` : "") +
       `\nSee it on the archive map: ${PUBLIC}/fireballs\n\n_JPL publishes with a delay of hours to days, so this is not live._`);
   }

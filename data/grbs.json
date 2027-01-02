@@ -31,7 +31,7 @@
   "events": [
     {
       "name": "The first burst (Vela)",
-      "when": "2 July 1967",
+      "when": "July 2, 1967",
       "year": 1967,
       "where": "Unknown — found before anyone could pin bursts down",
       "scope": "other",
@@ -41,7 +41,7 @@
     },
     {
       "name": "GRB 970228",
-      "when": "28 February 1997",
+      "when": "February 28, 1997",
       "year": 1997,
       "where": "A faint, distant galaxy",
       "scope": "other",
@@ -51,7 +51,7 @@
     },
     {
       "name": "GRB 980425 / SN 1998bw",
-      "when": "25 April 1998",
+      "when": "April 25, 1998",
       "year": 1998,
       "where": "Galaxy ESO 184-G82 · redshift 0.0085",
       "scope": "other",
@@ -61,7 +61,7 @@
     },
     {
       "name": "GRB 030329 / SN 2003dh",
-      "when": "29 March 2003",
+      "when": "March 29, 2003",
       "year": 2003,
       "where": "Redshift 0.1685",
       "scope": "other",
@@ -71,7 +71,7 @@
     },
     {
       "name": "GRB 050509B",
-      "when": "9 May 2005",
+      "when": "May 9, 2005",
       "year": 2005,
       "where": "Near an elliptical galaxy at redshift 0.225",
       "scope": "other",
@@ -81,7 +81,7 @@
     },
     {
       "name": "GRB 080319B",
-      "when": "19 March 2008",
+      "when": "March 19, 2008",
       "year": 2008,
       "where": "About 7.5 billion light-years (redshift 0.94)",
       "scope": "other",
@@ -91,17 +91,17 @@
     },
     {
       "name": "GRB 090423",
-      "when": "23 April 2009",
+      "when": "April 23, 2009",
       "year": 2009,
       "where": "Redshift 8.26",
       "scope": "other",
       "type": "Long · record distance",
       "url": "https://arxiv.org/abs/0906.1577",
-      "desc": "Farther than any galaxy (redshift 6.96) or quasar (6.43) then confirmed — light from when the first stars were reionising the universe."
+      "desc": "Farther than any galaxy (redshift 6.96) or quasar (6.43) then confirmed — light from when the first stars were reionizing the universe."
     },
     {
       "name": "GRB 170817A",
-      "when": "17 August 2017",
+      "when": "August 17, 2017",
       "year": 2017,
       "where": "Galaxy NGC 4993 in Hydra · about 130 million light-years",
       "scope": "other",
@@ -111,7 +111,7 @@
     },
     {
       "name": "GRB 190114C",
-      "when": "14 January 2019",
+      "when": "January 14, 2019",
       "year": 2019,
       "where": "Another galaxy",
       "scope": "other",
@@ -121,7 +121,7 @@
     },
     {
       "name": "GRB 211211A",
-      "when": "11 December 2021",
+      "when": "December 11, 2021",
       "year": 2021,
       "where": "About 350 megaparsecs away",
       "scope": "other",
@@ -131,9 +131,9 @@
     },
     {
       "name": "GRB 221009A — the BOAT",
-      "when": "9 October 2022",
+      "when": "October 9, 2022",
       "year": 2022,
-      "where": "Light travelling about 1.9 billion years",
+      "where": "Light traveling about 1.9 billion years",
       "scope": "other",
       "type": "Long · brightest of all time",
       "url": "https://www.nasa.gov/universe/nasa-missions-study-what-may-be-a-1-in-10000-year-gamma-ray-burst/",
@@ -141,7 +141,7 @@
     },
     {
       "name": "GRB 230307A",
-      "when": "7 March 2023",
+      "when": "March 7, 2023",
       "year": 2023,
       "where": "Another galaxy",
       "scope": "other",
@@ -151,7 +151,7 @@
     },
     {
       "name": "GRB 250702B",
-      "when": "2 July 2025",
+      "when": "July 2, 2025",
       "year": 2025,
       "where": "Another galaxy, located by ESO's VLT",
       "scope": "other",
@@ -310,7 +310,7 @@
     {
       "t": "Fermi — gamma-ray bursts",
       "u": "https://fermi.gsfc.nasa.gov/ssc/observations/types/grbs/",
-      "s": "NASA's Fermi catches about 240 bursts a year; its science centre's guide to them."
+      "s": "NASA's Fermi catches about 240 bursts a year; its science center's guide to them."
     },
     {
       "t": "GCN — General Coordinates Network",

@@ -5,7 +5,7 @@
       {
         "date": "August 30, 2026",
         "heading": "Launch on Falcon Heavy",
-        "body": "Roman lifted off from Kennedy Space Center's pad 39A at 7:26 a.m. EDT, ahead of its planned schedule, and headed for the Sun–Earth L2 point about 1.5 million km away."
+        "body": "Roman lifted off from Kennedy Space Center's pad 39A at 7:26 a.m. EDT, ahead of its planned schedule, and headed for the Sun–Earth L2 point about 930,000 miles away."
       },
       {
         "date": "Sep – Dec 2026",
@@ -15,7 +15,7 @@
       {
         "date": "December 7, 2026",
         "heading": "First images",
-        "body": "NASA unveiled Roman's first seven views at the American Geophysical Union meeting in San Francisco: the Carina Nebula complex, the core of the Large Magellanic Cloud, the Orion Nebula, the Milky Way's centre (300 million stars stitched from 28 fields of view), the galaxy Fornax A 65 million light-years away, the galaxy cluster Abell 3128, and a Coronagraph test on the star Beta Carinae."
+        "body": "NASA unveiled Roman's first seven views at the American Geophysical Union meeting in San Francisco: the Carina Nebula complex, the core of the Large Magellanic Cloud, the Orion Nebula, the Milky Way's center (300 million stars stitched from 28 fields of view), the galaxy Fornax A 65 million light-years away, the galaxy cluster Abell 3128, and a Coronagraph test on the star Beta Carinae."
       },
       {
         "date": "December 22, 2026",
@@ -25,18 +25,18 @@
       {
         "date": "planned January 1, 2027",
         "heading": "Science operations begin",
-        "body": "Commissioning continues after the first images; NASA expects full science operations to begin by 1 January 2027."
+        "body": "Commissioning continues after the first images; NASA expects full science operations to begin by January 1, 2027."
       },
       {
         "date": "2027 onward",
         "heading": "Five years of surveys",
-        "body": "The primary mission is five years, with a possible five-year extension: wide surveys to measure how dark energy has shaped the expanding Universe, a microlensing census of exoplanets toward the Milky Way's centre, and a test of technology for imaging planets around other stars."
+        "body": "The primary mission is five years, with a possible five-year extension: wide surveys to measure how dark energy has shaped the expanding Universe, a microlensing census of exoplanets toward the Milky Way's center, and a test of technology for imaging planets around other stars."
       }
     ],
     "stats": [
       {
         "label": "Mirror",
-        "value": "2.4 m",
+        "value": "7.9 ft",
         "note": "same size as Hubble's"
       },
       {
@@ -83,7 +83,7 @@
       {
         "date": "July 12, 2022",
         "heading": "First images",
-        "body": "The first full-colour images — including the deepest infrared view of the Universe yet taken — opened science operations."
+        "body": "The first full-color images — including the deepest infrared view of the Universe yet taken — opened science operations."
       },
       {
         "date": "July 1, 2026",
@@ -99,7 +99,7 @@
     "stats": [
       {
         "label": "Mirror",
-        "value": "6.5 m",
+        "value": "21 ft",
         "note": "18 hexagonal segments"
       },
       {
@@ -191,7 +191,7 @@
       {
         "date": "November 12, 2026",
         "heading": "DR1-Foundation",
-        "body": "ESA released the first part of Euclid's first major data release: about 13 months of observations covering some 1,900 square degrees, catalogues of more than 900 million galaxies and about 15,000 candidate gravitational lenses."
+        "body": "ESA released the first part of Euclid's first major data release: about 13 months of observations covering some 1,900 square degrees, catalogs of more than 900 million galaxies and about 15,000 candidate gravitational lenses."
       },
       {
         "date": "November 24, 2026",
@@ -214,7 +214,7 @@
         "value": "~1,900 deg²"
       },
       {
-        "label": "Galaxies catalogued",
+        "label": "Galaxies cataloged",
         "value": "900 million+"
       },
       {
@@ -252,13 +252,13 @@
       {
         "date": "October 2026",
         "heading": "Reboost, service or deorbit?",
-        "body": "Hubble's orbit is decaying, with about a 50% chance of reentry by the end of 2033. NASA asked industry for ideas on raising it to at least 600 km, servicing it, or grappling it for a controlled reentry. Congress funded it at $98.3 million for fiscal 2026."
+        "body": "Hubble's orbit is decaying, with about a 50% chance of reentry by the end of 2033. NASA asked industry for ideas on raising it to at least 370 miles, servicing it, or grappling it for a controlled reentry. Congress funded it at $98.3 million for fiscal 2026."
       }
     ],
     "stats": [
       {
         "label": "Mirror",
-        "value": "2.4 m"
+        "value": "7.9 ft"
       },
       {
         "label": "Orbit",
@@ -292,7 +292,7 @@
       {
         "date": "July 23, 1999",
         "heading": "Launch on Columbia",
-        "body": "Space Shuttle Columbia carried Chandra to orbit; its first image, of the supernova remnant Cassiopeia A, revealed the neutron star at the centre."
+        "body": "Space Shuttle Columbia carried Chandra to orbit; its first image, of the supernova remnant Cassiopeia A, revealed the neutron star at the center."
       },
       {
         "date": "2006",
@@ -338,7 +338,7 @@
       {
         "date": "May 2021",
         "heading": "Main survey begins",
-        "body": "DESI started its five-year survey on the 4-metre Mayall Telescope at Kitt Peak, Arizona. Robots aim 5,000 optical fibres at 5,000 galaxies at once, and ten spectrographs split each one's light into a spectrum, which gives the galaxy's distance."
+        "body": "DESI started its five-year survey on the 13-foot Mayall Telescope at Kitt Peak, Arizona. Robots aim 5,000 optical fibers at 5,000 galaxies at once, and ten spectrographs split each one's light into a spectrum, which gives the galaxy's distance."
       },
       {
         "date": "June 13, 2023",
@@ -369,11 +369,11 @@
     "stats": [
       {
         "label": "Telescope",
-        "value": "4 m Mayall",
+        "value": "13 ft Mayall",
         "note": "Kitt Peak National Observatory, Arizona"
       },
       {
-        "label": "Fibres",
+        "label": "Fibers",
         "value": "5,000",
         "note": "robotically positioned, feeding 10 spectrographs"
       },
@@ -425,12 +425,12 @@
       {
         "date": "Late April 2024",
         "heading": "Small telescopes start observing",
-        "body": "Two of the observatory's Small Aperture Telescopes, each 0.4 m across, were calibrated and taking measurements high in Chile's Atacama Desert. They hunt the faint swirls called B-modes in the cosmic microwave background, the afterglow of the Big Bang."
+        "body": "Two of the observatory's Small Aperture Telescopes, each 16 inches across, were calibrated and taking measurements high in Chile's Atacama Desert. They hunt the faint swirls called B-modes in the cosmic microwave background, the afterglow of the Big Bang."
       },
       {
         "date": "February 22, 2025",
         "heading": "Large telescope first light",
-        "body": "After its two roughly 6-metre mirrors were installed, the Large Aperture Telescope took its first image, of Mars. The milestone was announced on March 17, 2025."
+        "body": "After its two roughly 20-foot mirrors were installed, the Large Aperture Telescope took its first image, of Mars. The milestone was announced on March 17, 2025."
       },
       {
         "date": "October 22, 2026",
@@ -452,7 +452,7 @@
       {
         "label": "Telescopes",
         "value": "4",
-        "note": "3 Small Aperture (0.4 m) + 1 Large Aperture (6 m mirrors)"
+        "note": "3 Small Aperture (16 inches) + 1 Large Aperture (20-foot mirrors)"
       },
       {
         "label": "Detectors",
@@ -503,27 +503,27 @@
       {
         "date": "April 10, 2019",
         "heading": "First image of a black hole",
-        "body": "Eight radio telescopes, linked across the globe into one Earth-sized dish, revealed the shadow of M87*, the black hole at the centre of galaxy M87. The technique is called VLBI, and the telescopes recorded together at a 1.3 mm wavelength. The data were taken in 2017. M87* is 6.5 billion times the Sun's mass and 55 million light-years away."
+        "body": "Eight radio telescopes, linked across the globe into one Earth-sized dish, revealed the shadow of M87*, the black hole at the center of galaxy M87. The technique is called VLBI, and the telescopes recorded together at a 1.3 mm wavelength. The data were taken in 2017. M87* is 6.5 billion times the Sun's mass and 55 million light-years away."
       },
       {
         "date": "March 24, 2021",
-        "heading": "Magnetic fields in polarised light",
-        "body": "Polarised light, whose waves vibrate in a preferred direction, traced the magnetic fields at the edge of M87*. Only models with strongly magnetised gas fit, which helps explain how the black hole feeds and launches its jet."
+        "heading": "Magnetic fields in polarized light",
+        "body": "Polarized light, whose waves vibrate in a preferred direction, traced the magnetic fields at the edge of M87*. Only models with strongly magnetized gas fit, which helps explain how the black hole feeds and launches its jet."
       },
       {
         "date": "May 12, 2022",
         "heading": "Our own black hole",
-        "body": "The EHT showed Sagittarius A*, the 4-million-solar-mass black hole 27,000 light-years away at the centre of the Milky Way. It is more than a thousand times smaller than M87* yet looks remarkably similar."
+        "body": "The EHT showed Sagittarius A*, the 4-million-solar-mass black hole 27,000 light-years away at the center of the Milky Way. It is more than a thousand times smaller than M87* yet looks remarkably similar."
       },
       {
         "date": "March 27, 2024",
-        "heading": "Sgr A* in polarised light",
+        "heading": "Sgr A* in polarized light",
         "body": "Strong, orderly magnetic fields spiral from the edge of Sagittarius A*, much like M87*'s. That hints at a jet that has not yet been seen."
       },
       {
         "date": "September 16, 2025",
         "heading": "A pattern that flips",
-        "body": "Comparing 2017, 2018 and 2021 shows that M87*'s ring stayed the same size, but its polarisation pattern spiralled the opposite way by 2021. The 2021 array added Kitt Peak in Arizona and NOEMA in France, and detected faint emission at the base of the jet for the first time."
+        "body": "Comparing 2017, 2018 and 2021 shows that M87*'s ring stayed the same size, but its polarization pattern spiraled the opposite way by 2021. The 2021 array added Kitt Peak in Arizona and NOEMA in France, and detected faint emission at the base of the jet for the first time."
       },
       {
         "date": "January 28, 2026",
@@ -603,8 +603,8 @@
       },
       {
         "date": "May 26, 2026",
-        "heading": "Catalogue reaches 390",
-        "body": "The GWTC-5.0 catalogue added 161 new detections from the middle part of O4 (April 2024 to January 2025), bringing the total confirmed since 2015 to 390. It includes GW250114, the clearest signal recorded so far."
+        "heading": "Catalog reaches 390",
+        "body": "The GWTC-5.0 catalog added 161 new detections from the middle part of O4 (April 2024 to January 2025), bringing the total confirmed since 2015 to 390. It includes GW250114, the clearest signal recorded so far."
       },
       {
         "date": "mid-January 2027",
@@ -615,13 +615,13 @@
     "stats": [
       {
         "label": "Arm length",
-        "value": "4 km",
-        "note": "each L-shaped detector, two sites about 3,000 km apart"
+        "value": "2.5 mi",
+        "note": "each L-shaped detector, two sites about 1,900 miles apart"
       },
       {
         "label": "Confirmed detections",
         "value": "390",
-        "note": "since 2015, as of the May 2026 GWTC-5.0 catalogue"
+        "note": "since 2015, as of the May 2026 GWTC-5.0 catalog"
       },
       {
         "label": "O4 real-time candidates",
@@ -670,7 +670,7 @@
       {
         "date": "October 3, 2011",
         "heading": "Opens to astronomers",
-        "body": "ALMA, the Atacama Large Millimeter/submillimeter Array, opened for its first round of science, called Early Science, with about a third of its antennas in place on the 5,000 m Chajnantor plateau in northern Chile. More than 900 proposals competed for about a hundred slots. ALMA sees the cold dust and gas where stars and planets form."
+        "body": "ALMA, the Atacama Large Millimeter/submillimeter Array, opened for its first round of science, called Early Science, with about a third of its antennas in place on the 16,000-foot Chajnantor plateau in northern Chile. More than 900 proposals competed for about a hundred slots. ALMA sees the cold dust and gas where stars and planets form."
       },
       {
         "date": "March 13, 2013",
@@ -680,7 +680,7 @@
       {
         "date": "November 6, 2014",
         "heading": "HL Tauri's rings",
-        "body": "Using baselines up to 15 km, ALMA imaged the dusty disc around the young star HL Tauri. Its rings and gaps, probably carved by forming planets, suggested that planets may form faster than thought."
+        "body": "Using baselines up to 9.3 miles, ALMA imaged the dusty disk around the young star HL Tauri. Its rings and gaps, probably carved by forming planets, suggested that planets may form faster than thought."
       },
       {
         "date": "August 24, 2026",
@@ -690,7 +690,7 @@
       {
         "date": "October 2026",
         "heading": "Band 2 opens to science",
-        "body": "Band 2 (67–116 GHz), the first of the new wideband receivers, was set to be offered to astronomers on the 12 m antennas from the start of Cycle 13 in October 2026, with up to 43 receivers available. Cycle 13 drew a record 1,843 proposals."
+        "body": "Band 2 (67–116 GHz), the first of the new wideband receivers, was set to be offered to astronomers on the 39-foot antennas from the start of Cycle 13 in October 2026, with up to 43 receivers available. Cycle 13 drew a record 1,843 proposals."
       },
       {
         "date": "early 2030s",
@@ -702,17 +702,17 @@
       {
         "label": "Antennas",
         "value": "66",
-        "note": "54 twelve-metre, 12 seven-metre"
+        "note": "54 are 39 feet across, 12 are 23 feet"
       },
       {
         "label": "Altitude",
-        "value": "~5,000 m",
+        "value": "~16,000 ft",
         "note": "Chajnantor plateau, Chile"
       },
       {
         "label": "Longest baseline",
-        "value": "16 km",
-        "note": "shortest 150 m"
+        "value": "9.9 mi",
+        "note": "shortest 490 feet"
       },
       {
         "label": "Wavelengths",
@@ -726,7 +726,7 @@
       {
         "label": "Cycle 13 proposals",
         "value": "1,843",
-        "note": "a record, asking for over 37,000 hours of 12 m time"
+        "note": "a record, asking for over 37,000 hours on the 39-foot antennas"
       }
     ],
     "links": [
@@ -784,7 +784,7 @@
       {
         "date": "January 7, 2026",
         "heading": "SKA-Mid's first fringes",
-        "body": "Two 15 m SKA-Mid dishes worked together as an interferometer (a pair of dishes combined to act like one larger telescope) for the first time, observing a radio galaxy about 2.6 billion light-years away. The next goal is a first image from four dishes."
+        "body": "Two 49-foot SKA-Mid dishes worked together as an interferometer (a pair of dishes combined to act like one larger telescope) for the first time, observing a radio galaxy about 2.6 billion light-years away. The next goal is a first image from four dishes."
       },
       {
         "date": "2027",
@@ -796,7 +796,7 @@
       {
         "label": "SKA-Low antennas",
         "value": "131,072",
-        "note": "in 512 stations, spread over 74 km"
+        "note": "in 512 stations, spread over 46 miles"
       },
       {
         "label": "SKA-Mid dishes",
@@ -847,12 +847,12 @@
       {
         "date": "December 19, 2013",
         "heading": "Launch",
-        "body": "Gaia launched on a Soyuz from Kourou and settled near the Sun–Earth L2 point, where it spun slowly and scanned the whole sky over and over, measuring each star's position, distance, motion and colour."
+        "body": "Gaia launched on a Soyuz from Kourou and settled near the Sun–Earth L2 point, where it spun slowly and scanned the whole sky over and over, measuring each star's position, distance, motion and color."
       },
       {
         "date": "2016–2023",
         "heading": "Four releases that rewrote the Milky Way",
-        "body": "DR1 (2016), DR2 (2018), EDR3 (2020), DR3 (2022) and a focused product release (2023) grew to 1.8 billion stars. They revealed the warp and ripples in our galaxy's disc and the remains of an ancient merger, Gaia-Enceladus."
+        "body": "DR1 (2016), DR2 (2018), EDR3 (2020), DR3 (2022) and a focused product release (2023) grew to 1.8 billion stars. They revealed the warp and ripples in our galaxy's disk and the remains of an ancient merger, Gaia-Enceladus."
       },
       {
         "date": "April 2024",
@@ -867,7 +867,7 @@
       {
         "date": "December 2, 2026",
         "heading": "Data Release 4",
-        "body": "The first half of the mission (66 months, July 2014 – January 2020): 1.5 trillion observations of 2.8 billion stars and other objects, more than 400 TB, about 40 times DR3. It brought 23 new dormant black holes (26 in all), including the Milky Way's heaviest stellar one, Gaia BH15 at about 37 Suns, and the closest known, Gaia BH21 at 650 light-years; about 9,600 exoplanet candidates, ~550 as good as confirmed; more than 400 million variable stars; millions of binaries; the first direct 3D map of the Large Magellanic Cloud's disc; and the biggest catalogue of asteroid spectra yet."
+        "body": "The first half of the mission (66 months, July 2014 – January 2020): 1.5 trillion observations of 2.8 billion stars and other objects, more than 400 TB, about 40 times DR3. It brought 23 new dormant black holes (26 in all), including the Milky Way's heaviest stellar one, Gaia BH15 at about 37 Suns, and the closest known, Gaia BH21 at 650 light-years; about 9,600 exoplanet candidates, ~550 as good as confirmed; more than 400 million variable stars; millions of binaries; the first direct 3D map of the Large Magellanic Cloud's disk; and the biggest catalog of asteroid spectra yet."
       },
       {
         "date": "not before end of 2030",

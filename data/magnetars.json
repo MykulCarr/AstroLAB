@@ -30,8 +30,8 @@
   ],
   "events": [
     {
-      "name": "SGR 0526−66 — the 5 March 1979 event",
-      "when": "5 March 1979",
+      "name": "SGR 0526−66 — the March 5, 1979, event",
+      "when": "March 5, 1979",
       "year": 1979,
       "where": "Supernova remnant N49 · Large Magellanic Cloud",
       "scope": "other",
@@ -41,7 +41,7 @@
     },
     {
       "name": "SGR 1900+14",
-      "when": "27 August 1998",
+      "when": "August 27, 1998",
       "year": 1998,
       "where": "Aquila · Milky Way",
       "scope": "milky",
@@ -61,7 +61,7 @@
     },
     {
       "name": "SGR 1806−20",
-      "when": "27 December 2004",
+      "when": "December 27, 2004",
       "year": 2004,
       "where": "Sagittarius · Milky Way",
       "scope": "milky",
@@ -81,7 +81,7 @@
     },
     {
       "name": "SGR 1935+2154",
-      "when": "28 April 2020",
+      "when": "April 28, 2020",
       "year": 2020,
       "where": "Vulpecula · Milky Way",
       "scope": "milky",
@@ -91,23 +91,23 @@
     },
     {
       "name": "GRB 200415A",
-      "when": "15 April 2020",
+      "when": "April 15, 2020",
       "year": 2020,
       "where": "Sculptor galaxy NGC 253 · 3.5 megaparsecs",
       "scope": "other",
       "type": "Giant flare in another galaxy",
       "url": "https://arxiv.org/abs/2101.05104",
-      "desc": "A flash that looked like a short gamma-ray burst, pinned to the centre of a nearby galaxy. Its sharp spike and fading tail matched a magnetar giant flare."
+      "desc": "A flash that looked like a short gamma-ray burst, pinned to the center of a nearby galaxy. Its sharp spike and fading tail matched a magnetar giant flare."
     },
     {
       "name": "GRB 231115A",
-      "when": "15 November 2023",
+      "when": "November 15, 2023",
       "year": 2023,
       "where": "Cigar Galaxy M82",
       "scope": "other",
       "type": "Giant flare in another galaxy",
       "url": "https://arxiv.org/abs/2312.14645",
-      "desc": "INTEGRAL and Fermi caught it from M82. Only three giant flares had been seen from magnetars in our neighbourhood in about 50 years; this one, from another galaxy, adds to that tiny sample."
+      "desc": "INTEGRAL and Fermi caught it from M82. Only three giant flares had been seen from magnetars in our neighborhood in about 50 years; this one, from another galaxy, adds to that tiny sample."
     }
   ],
   "studies": [
@@ -118,7 +118,7 @@
       "journal": "Nature",
       "topic": "Discovery",
       "doi": "10.1038/282587a0",
-      "why": "The Soviet team's account of the 5 March 1979 event and its pulsing tail, from the direction of the Large Magellanic Cloud."
+      "why": "The Soviet team's account of the March 5, 1979, event and its pulsing tail, from the direction of the Large Magellanic Cloud."
     },
     {
       "year": 1992,

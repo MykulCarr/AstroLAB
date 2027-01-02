@@ -372,7 +372,7 @@
     {
       "t": "Solar wind",
       "c": "Space weather",
-      "d": "The stream of charged particles flowing out from the Sun in every direction, usually at 300–800 km/s. Faster, denser wind hitting Earth means a more active magnetic field and better odds of aurora.",
+      "d": "The stream of charged particles flowing out from the Sun in every direction, usually at 700,000 to 1.8 million mph. Faster, denser wind hitting Earth means a more active magnetic field and better odds of aurora.",
       "official": {
         "label": "NOAA SWPC: Solar Wind",
         "url": "https://www.spaceweather.gov/phenomena/solar-wind"
@@ -381,7 +381,7 @@
     {
       "t": "Coronal mass ejection (CME)",
       "c": "Space weather",
-      "d": "A huge cloud of magnetised gas thrown off the Sun. One aimed at Earth takes about one to four days to arrive and can set off a geomagnetic storm, with aurora far from the poles.",
+      "d": "A huge cloud of magnetized gas thrown off the Sun. One aimed at Earth takes about one to four days to arrive and can set off a geomagnetic storm, with aurora far from the poles.",
       "official": {
         "label": "NOAA SWPC: Coronal Mass Ejections",
         "url": "https://www.spaceweather.gov/phenomena/coronal-mass-ejections"
@@ -444,7 +444,7 @@
     {
       "t": "Lunar distance (LD)",
       "c": "Space weather",
-      "d": "The average distance from Earth to the Moon, about 384,400 km, used as a yardstick for asteroid close approaches. An asteroid passing at 2 LD comes twice as far away as the Moon.",
+      "d": "The average distance from Earth to the Moon, about 238,855 miles, used as a yardstick for asteroid close approaches. An asteroid passing at 2 LD comes twice as far away as the Moon.",
       "official": {
         "label": "NASA JPL CNEOS: NEO Earth Close Approaches",
         "url": "https://cneos.jpl.nasa.gov/ca/"

@@ -38,7 +38,9 @@
 
   const fmtDate = (t) => new Date(t).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
   const fmtKt = (kt) => (kt == null ? "—" : `${kt >= 1 ? kt.toFixed(kt < 10 ? 1 : 0) : kt.toFixed(2)} kt`);
-  const fmtKg = (kg) => (kg >= 1 ? kg.toFixed(1) + " kg" : Math.round(kg * 1000) + " g");
+  const fmtKg = (kg) => (kg >= 0.4536 ? (kg * 2.20462).toFixed(1) + " lb" : (kg * 35.274).toFixed(1) + " oz");
+  const clock12 = (hms) => { const [h, m] = hms.split(":"); return `${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`; };
+  const fmtMph = (kms) => `${Math.round(kms * 2236.936).toLocaleString("en-US")} mph`;
   const near = (e) => {
     if (!e.place) return "";
     const where = e.country ? `${e.place}, ${e.country}` : e.place;
@@ -133,7 +135,7 @@
     t.innerHTML = s
       ? `<b>${esc(fmtDate(s.t))}</b>${esc(s.place || "")}${s.origin ? ` · ${esc(s.origin)}` : ""}<br>Seen by people — NASA report below`
       : m
-      ? `<b>${esc(fmtDate(m.t))}</b>${esc(fmtKg(m.kg))} · ${m.v} km/s · ${esc(showerName(m.shower))}<br>Global Meteor Network`
+      ? `<b>${esc(fmtDate(m.t))}</b>${esc(fmtKg(m.kg))} · ${fmtMph(m.v)} · ${esc(showerName(m.shower))}<br>Global Meteor Network`
       : `<b>${esc(fmtDate(e.t))}</b>${esc(fmtKt(e.kt))}${e.place ? `<br>${esc(near(e))}` : ""}`;
     t.hidden = false;
     const cv = $("#fbMap");   // offsets: in full screen the canvas is centred inside its box
@@ -167,7 +169,7 @@
         <div class="imp-fb-rows">
           <div class="imp-fb-row"><span class="k">Impact energy</span><span class="v">${esc(fmtKt(e.kt))}</span></div>
           <div class="imp-fb-row"><span class="k">Altitude</span><span class="v">${e.alt != null ? `${(e.alt * 0.621371).toFixed(1)} mi` : "—"}</span></div>
-          <div class="imp-fb-row"><span class="k">Velocity</span><span class="v">${e.vel != null ? `${Math.round(e.vel * 2236.936).toLocaleString()} mph` : "—"}</span></div>
+          <div class="imp-fb-row"><span class="k">Velocity</span><span class="v">${e.vel != null ? fmtMph(e.vel) : "—"}</span></div>
         </div></div>`;
     }).join("");
     $("#fbMore").innerHTML = shown < sorted.length
@@ -225,7 +227,7 @@
 
     const big = week.flatMap((d) => d.top.map((t) => ({ date: d.date, t }))).sort((a, b) => b.t[5] - a.t[5]).slice(0, 6);
     $("#mtTop").innerHTML = big.map(({ date, t }) =>
-      `<div class="fb-row"><b>${esc(date)} ${esc(t[0])} UTC</b><span>${t[5] >= 1 ? t[5].toFixed(1) + " kg" : Math.round(t[5] * 1000) + " g"} · ${t[4]} km/s · ${esc(showerName(t[6]))}</span></div>`).join("");
+      `<div class="fb-row"><b>${esc(fmtDate(Date.parse(`${date}T00:00:00Z`)))}, ${esc(clock12(t[0]))} UTC</b><span>${fmtKg(t[5])} · ${fmtMph(t[4])} · ${esc(showerName(t[6]))}</span></div>`).join("");
   }
 
   /* ---- full-screen view for the map and the nightly bars ----

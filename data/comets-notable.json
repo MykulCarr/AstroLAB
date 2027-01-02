@@ -1,5 +1,5 @@
 {
-  "_note": "Comets worth knowing whether or not they are bright now — famous returners, meteor-shower parents, spacecraft targets, Earth close-passers and interstellar visitors. `des` is matched against the MPC list (name starts with `des/`); comets the MPC file lacks are fetched from JPL (/api/sbdb?phys=1). Positions, next return and distances are computed live; only `why` is written here. Facts are standard and cross-checked against JPL's numbers (e.g. 109P 26 km, 46P 1.2 km); the historical-comets pass re-verifies each with a named source. `studied` = what spacecraft or major telescopes actually found (shown as \"What's been found\"); comets without it and without a JPL-measured size say plainly that they haven't been studied up close.",
+  "_note": "Comets worth knowing whether or not they are bright now — famous returners, meteor-shower parents, spacecraft targets, Earth close-passers and interstellar visitors. `des` is matched against the MPC list (name starts with `des/`); comets the MPC file lacks are fetched from JPL (/api/sbdb?phys=1). Positions, next return and distances are computed live; only `why` is written here. Facts are standard and cross-checked against JPL's numbers (e.g. 109P 16 miles, 46P 0.75 miles); the historical-comets pass re-verifies each with a named source. `studied` = what spacecraft or major telescopes actually found (shown as \"What's been found\"); comets without it and without a JPL-measured size say plainly that they haven't been studied up close.",
   "comets": [
     {
       "des": "1P",
@@ -9,7 +9,7 @@
         "visited"
       ],
       "why": "The most famous comet, back every ~76 years. ESA's Giotto flew past it in 1986, and its dust makes the Eta Aquariid and Orionid meteors.",
-      "studied": "ESA's Giotto (1986) saw a potato-shaped nucleus about 15 km long and darker than coal, with jets of gas and dust bursting from its sunlit side."
+      "studied": "ESA's Giotto (1986) saw a potato-shaped nucleus about 9.3 miles long and darker than coal, with jets of gas and dust bursting from its sunlit side."
     },
     {
       "des": "109P",
@@ -17,7 +17,7 @@
         "shower",
         "earth"
       ],
-      "why": "Parent of the August Perseids. Its 26 km nucleus makes it the largest object that repeatedly passes near Earth's orbit."
+      "why": "Parent of the August Perseids. Its 16-mile nucleus makes it the largest object that repeatedly passes near Earth's orbit."
     },
     {
       "des": "55P",
@@ -50,7 +50,7 @@
         "visited"
       ],
       "why": "ESA's Rosetta orbited it for two years (2014–16), and its lander Philae made the first touchdown on a comet.",
-      "studied": "Rosetta found a two-lobed nucleus about 4 km across, and in the gas around it the amino acid glycine, phosphorus and molecular oxygen. Its water differs in make-up from Earth's oceans."
+      "studied": "Rosetta found a two-lobed nucleus about 2.5 miles across, and in the gas around it the amino acid glycine, phosphorus and molecular oxygen. Its water differs in make-up from Earth's oceans."
     },
     {
       "des": "9P",
@@ -80,7 +80,7 @@
       "tags": [
         "earth"
       ],
-      "why": "Passed just 11.6 million km from Earth in December 2018, one of the closest comet passes in decades."
+      "why": "Passed just 7.2 million miles from Earth in December 2018, one of the closest comet passes in decades."
     },
     {
       "des": "73P",

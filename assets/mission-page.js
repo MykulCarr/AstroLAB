@@ -18,9 +18,9 @@
       const r = await fetch("/data/missions.json");
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       list = await r.json();
-    } catch { return notFound("The mission catalogue couldn't be loaded just now. Please refresh to try again."); }
+    } catch { return notFound("The mission catalog couldn't be loaded just now. Please refresh to try again."); }
     const m = list.find((x) => x.id === id);
-    if (!m) return notFound("There's no mission by that name in the catalogue.");
+    if (!m) return notFound("There's no mission by that name in the catalog.");
 
     window.MissionReplay?.setCatalogue(list);  // the replay and journey maps look missions up by id
     document.title = `${m.name} — AstroLAB`;

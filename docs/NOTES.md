@@ -1760,3 +1760,7 @@ Mike approved the eight short launch sites on the checklist, so nothing there is
 
 **January 2, 2027, unattended (#3cuwh).** Mike picked the US / metric button that changes measurements in the text on every page. Written into
 docs/CONTENT-PLAN.md as step 14; nothing is built, because he wants it after the new cards go live and the US units cleanup is done. It has its own to-do.
+
+**January 2, 2027, unattended (#shwyu).** US style cleanup of the public pages: about 600 metric figures, 500 day-first dates and 150 British spellings changed in the data files, the page text and the live readings
+(missions, comets, impacts, planets, Deep Sky, Currents, fireballs, Space Weather, Universe). The list of what stays metric on purpose is in docs/STRUCTURE.md. One fact fixed on the way: Our Place in Space said the Moon drifts
+"about an inch (2.5 cm)" a year; it is about an inch and a half (3.8 cm), as the Moon page already said. Not deployed live. Space Weather's asteroid list was already in miles on `sketches`; that version wins when `main` is merged.

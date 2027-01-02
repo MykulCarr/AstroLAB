@@ -23,7 +23,7 @@
         name, sub: o.type, text: o.note, href: `/sky?find=${enc(name)}` })) },
     { key: "planets", ico: "🪐", title: "Planets", page: "/planets", pageName: "Planets",
       load: async () => Object.entries((await get("/data/planet-facts.json"))?.planets || {}).map(([name, p]) => ({
-        name, sub: `${p.moons ? `${p.moons} moons` : "no moons"} · ${p.diameter_km.toLocaleString("en-US")} km across`, text: `planet ${p.note || ""}`, href: `/${name.toLowerCase()}` })) },
+        name, sub: `${p.moons ? `${p.moons} moons` : "no moons"} · ${Math.round(p.diameter_km * 0.621371).toLocaleString("en-US")} miles across`, text: `planet ${p.note || ""}`, href: `/${name.toLowerCase()}` })) },
     { key: "cons", ico: "⭐", title: "Constellations", page: "/sky", pageName: "The Sky",
       load: async () => ((await get("/assets/vendor/d3-celestial-0.7.35/data/constellations.json"))?.features || [])
         .map((f) => f.properties).sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({
@@ -105,7 +105,7 @@
           <span class="lib-hit-ico" aria-hidden="true">${t.ico}</span>
           <span class="lib-hit-main"><b>${esc(e.name)}</b><small>${esc(e.sub)}</small></span>
           <span class="lib-tag">${esc(t.title)}</span></a>`).join("")
-      : `<div class="lib-count">Nothing matches “${esc(q)}”. Try fewer words, or a catalogue number like M31.</div>`;
+      : `<div class="lib-count">Nothing matches “${esc(q)}”. Try fewer words, or a catalog number like M31.</div>`;
   }
 
   const box = $("#libSearch");

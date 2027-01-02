@@ -16,14 +16,14 @@
     {
       "ico": "🔁",
       "name": "Repeaters",
-      "how": "Bursts again and again from the same place: 83 of the 3,641 sources in CHIME's second catalogue. One switches on and off every 16.35 days.",
-      "leaves": "Probably young, highly magnetised neutron stars (magnetars), though one sits in an old star cluster where young magnetars shouldn't be.",
+      "how": "Bursts again and again from the same place: 83 of the 3,641 sources in CHIME's second catalog. One switches on and off every 16.35 days.",
+      "leaves": "Probably young, highly magnetized neutron stars (magnetars), though one sits in an old star cluster where young magnetars shouldn't be.",
       "why": "A source that repeats can be followed up and pinpointed, which is how the first FRB home galaxy was found."
     },
     {
       "ico": "🌀",
       "name": "From our own galaxy",
-      "how": "On 28 April 2020 the magnetar SGR 1935+2154 in the Milky Way fired a burst at the same moment as an X-ray flare.",
+      "how": "On April 28, 2020, the magnetar SGR 1935+2154 in the Milky Way fired a burst at the same moment as an X-ray flare.",
       "leaves": "A magnetar — the only FRB-like source identified for certain.",
       "why": "Proof that magnetars can make fast radio bursts. Whether they make all of them is still open."
     }
@@ -47,7 +47,7 @@
       "scope": "other",
       "type": "Repeater",
       "url": "https://en.wikipedia.org/wiki/Fast_radio_burst",
-      "desc": "The first FRB seen to repeat and the first traced to a home galaxy, a small star-forming dwarf. Its bursts are twisted by an extremely magnetised environment."
+      "desc": "The first FRB seen to repeat and the first traced to a home galaxy, a small star-forming dwarf. Its bursts are twisted by an extremely magnetized environment."
     },
     {
       "name": "FRB 20180924B",
@@ -57,7 +57,7 @@
       "scope": "other",
       "type": "One-off · first pinpointed",
       "url": "https://arxiv.org/abs/1906.11476",
-      "desc": "The first single, non-repeating burst pinned to its home galaxy, 4 kiloparsecs from its centre. Its delay matched the intergalactic gas it crossed, so FRBs like it are clean probes of that gas."
+      "desc": "The first single, non-repeating burst pinned to its home galaxy, 4 kiloparsecs from its center. Its delay matched the intergalactic gas it crossed, so FRBs like it are clean probes of that gas."
     },
     {
       "name": "FRB 20180916B",
@@ -71,7 +71,7 @@
     },
     {
       "name": "SGR 1935+2154",
-      "when": "28 April 2020",
+      "when": "April 28, 2020",
       "year": 2020,
       "where": "Vulpecula · inside the Milky Way",
       "scope": "milky",
@@ -107,11 +107,11 @@
       "scope": "other",
       "type": "One-off · close to its star",
       "url": "https://arxiv.org/abs/2406.11053",
-      "desc": "The way it twinkled showed its source is less than about 30,000 km across — so the burst was made within or just beyond a compact star's magnetic field, not far out in space around it."
+      "desc": "The way it twinkled showed its source is less than about 19,000 miles across — so the burst was made within or just beyond a compact star's magnetic field, not far out in space around it."
     },
     {
       "name": "FRB 20250316A (RBFLOAT)",
-      "when": "16 March 2025",
+      "when": "March 16, 2025",
       "year": 2025,
       "where": "The nearby galaxy NGC 4141",
       "scope": "other",
@@ -164,7 +164,7 @@
       "journal": "Nature",
       "topic": "Repeaters",
       "doi": "10.1038/nature25149",
-      "why": "Its bursts are twisted by a magnetised environment so extreme that its like had only been seen near massive black holes."
+      "why": "Its bursts are twisted by a magnetized environment so extreme that its like had only been seen near massive black holes."
     },
     {
       "year": 2019,
@@ -254,14 +254,14 @@
       "journal": "Nature",
       "topic": "Magnetars",
       "doi": "10.1038/s41586-024-08297-w",
-      "why": "Its twinkling showed the source is smaller than about 30,000 km, so the burst came from within or just beyond a compact star's magnetosphere."
+      "why": "Its twinkling showed the source is smaller than about 19,000 miles, so the burst came from within or just beyond a compact star's magnetosphere."
     }
   ],
   "watch": [
     {
       "t": "CHIME/FRB",
       "u": "https://www.chime-frb.ca/",
-      "s": "The Canadian telescope behind most known FRBs, with its public catalogues — 4,539 bursts in the second."
+      "s": "The Canadian telescope behind most known FRBs, with its public catalogs — 4,539 bursts in the second."
     },
     {
       "t": "Transient Name Server",

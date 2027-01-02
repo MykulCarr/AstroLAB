@@ -67,7 +67,7 @@
     const c = st.neo.slice().sort((a, b) => a.dist - b.dist)[0];
     if (!c) return { ico: "☄️", text: "No asteroid passes within 19 lunar distances in this window.", to: "#sec-neo" };
     const ld = c.dist * 389.17;
-    return { ico: "☄️", text: `<b>Closest asteroid:</b> ${esc(c.des)} passes at ${ld.toFixed(1)} times the Moon's distance (${(c.dist * 149.6).toFixed(1)} million km) — no danger.`, to: "#sec-neo" };
+    return { ico: "☄️", text: `<b>Closest asteroid:</b> ${esc(c.des)} passes at ${ld.toFixed(1)} times the Moon's distance (${(c.dist * 92.956).toFixed(1)} million miles) — no danger.`, to: "#sec-neo" };
   }
 
   function renderBanner() {
@@ -100,7 +100,7 @@
   function region(r) {
     const m = String(r.location || "").match(/([NS])(\d+)([EW])(\d+)/);
     const lon = m ? (+m[4]) * (m[3] === "W" ? 1 : -1) : null;
-    const facing = lon == null ? "" : Math.abs(lon) < 30 ? "Near the centre of the disk, facing Earth — an eruption here would head our way."
+    const facing = lon == null ? "" : Math.abs(lon) < 30 ? "Near the center of the disk, facing Earth — an eruption here would head our way."
       : lon >= 60 ? "Near the west limb: rotating off the visible disk within days." : lon <= -60 ? "Near the east limb: just rotating into view." : "Part-way across the disk.";
     // NOAA writes the class as words ("Beta-Gamma") or letters ("BG", "BGD").
     const raw = String(r.mag_class || "");
@@ -111,7 +111,7 @@
     AstroModal.open({
       icon: "☀️", title: `Active region AR ${r.region}`, sub: `${r.location || ""}${magName ? ` · ${magName}` : ""}`,
       facts: [
-        ["Position", m ? `${m[2]}° ${m[1] === "N" ? "north" : "south"} of the Sun's equator, ${m[4]}° ${m[3] === "W" ? "west" : "east"} of centre` : ""],
+        ["Position", m ? `${m[2]}° ${m[1] === "N" ? "north" : "south"} of the Sun's equator, ${m[4]}° ${m[3] === "W" ? "west" : "east"} of center` : ""],
         ["Facing", facing],
         ["Sunspots", +r.number_spots ? `${r.number_spots}` : ""],
         ["Flares, 24 h", ev || "none"],
@@ -127,17 +127,17 @@
   const ORBIT = [[/apollo/i, "Apollo — crosses Earth's orbit, on a path mostly wider than ours."], [/aten/i, "Aten — crosses Earth's orbit, on a path mostly inside ours."],
     [/amor/i, "Amor — comes inside Mars's orbit but stays just outside Earth's."], [/atira/i, "Atira — its whole orbit lies inside Earth's."]];
   function asteroid(o) {
-    const ld = o.dist * 389.17, km = o.dist * 149.6e6;
+    const ld = o.dist * 389.17, mi = o.dist * 92.956e6;
     const orbit = ORBIT.find(([re]) => re.test(o.cls || ""));
     AstroModal.open({
       icon: "☄️", title: o.des, sub: `Closest approach ${o.when}`,
       facts: [
-        ["Miss distance", `${ld.toFixed(1)} times the Moon's distance (${Math.round(km).toLocaleString()} km)`],
-        ["Speed past Earth", Number.isFinite(o.v) ? `${o.v.toFixed(1)} km/s (${Math.round(o.v * 3600).toLocaleString()} km/h)` : ""],
+        ["Miss distance", `${ld.toFixed(1)} times the Moon's distance (${Math.round(mi).toLocaleString("en-US")} miles)`],
+        ["Speed past Earth", Number.isFinite(o.v) ? `${Math.round(o.v * 2236.936).toLocaleString("en-US")} mph` : ""],
         ["Size", o.size ? `${o.size} — estimated from its brightness; the real size depends on how dark its surface is` : ""],
         ["Orbit", orbit ? orbit[1] : o.cls || ""],
       ],
-      body: `<p>${ld < 1 ? "Closer than the Moon — close by asteroid standards, and still a clean miss." : "A routine pass: no danger to Earth."} NASA says no known asteroid larger than 140 m has a significant chance of hitting Earth in the next 100 years.</p>`,
+      body: `<p>${ld < 1 ? "Closer than the Moon — close by asteroid standards, and still a clean miss." : "A routine pass: no danger to Earth."} NASA says no known asteroid larger than about 460 feet has a significant chance of hitting Earth in the next 100 years.</p>`,
       actions: [
         ...(o.sky ? [{ label: "🔭 Find in the sky", href: o.sky, primary: true }] : []),
         { label: "JPL orbit details", href: `https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(o.des)}`, external: true },

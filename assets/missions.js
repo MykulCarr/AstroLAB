@@ -122,7 +122,7 @@
       if (!Array.isArray(data) || !data.length) throw new Error("empty catalogue");
       MISSIONS = data;
     } catch {
-      if (list) list.innerHTML = `<p class="mission-soon-note">The mission catalogue couldn't be loaded just now. Please refresh to try again.</p>`;
+      if (list) list.innerHTML = `<p class="mission-soon-note">The mission catalog couldn't be loaded just now. Please refresh to try again.</p>`;
       return;
     }
 

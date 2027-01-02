@@ -39,9 +39,9 @@
       "desc": "The most recent supernova in our galaxy unquestionably seen with the naked eye. Johannes Kepler described it in De Stella Nova. Every Milky Way supernova since has been hidden by dust or missed." },
     { "name": "Cassiopeia A", "when": "light arrived ~1680s", "year": 1680, "where": "Cassiopeia · ~11,000 light-years", "scope": "milky", "type": "Type IIb", "url": "https://en.wikipedia.org/wiki/Cassiopeia_A",
       "desc": "No one clearly recorded the explosion, but its remnant is one of the brightest radio sources in the sky. Light echoes found in 2008 revealed its spectrum centuries later: a Type IIb, a star that had lost most of its hydrogen." },
-    { "name": "G1.9+0.3", "when": "light arrived ~1890–1908", "year": 1900, "where": "Sagittarius · near the Galactic Centre", "scope": "milky", "type": "Type Ia", "url": "https://en.wikipedia.org/wiki/G1.9%2B0.3",
-      "desc": "The youngest known remnant in the Milky Way. Dust around the Galactic Centre hid the explosion completely; its age was worked out only in 2008 from Chandra X-ray and VLA radio images." },
-    { "name": "SN 1987A", "when": "23 Feb 1987", "year": 1987, "where": "Large Magellanic Cloud · 168,000 light-years", "scope": "other", "type": "Type II", "url": "https://en.wikipedia.org/wiki/SN_1987A",
+    { "name": "G1.9+0.3", "when": "light arrived ~1890–1908", "year": 1900, "where": "Sagittarius · near the Galactic Center", "scope": "milky", "type": "Type Ia", "url": "https://en.wikipedia.org/wiki/G1.9%2B0.3",
+      "desc": "The youngest known remnant in the Milky Way. Dust around the Galactic Center hid the explosion completely; its age was worked out only in 2008 from Chandra X-ray and VLA radio images." },
+    { "name": "SN 1987A", "when": "Feb 23, 1987", "year": 1987, "where": "Large Magellanic Cloud · 168,000 light-years", "scope": "other", "type": "Type II", "url": "https://en.wikipedia.org/wiki/SN_1987A",
       "desc": "The closest supernova seen since 1604, and the first studied with modern instruments. Neutrino detectors caught a burst hours before the light — the first neutrinos ever seen from beyond the Sun. In 2024 JWST found evidence of the neutron star left inside." },
     { "name": "SN 1993J", "when": "1993", "year": 1993, "where": "M81 · ~12 million light-years", "scope": "other", "type": "Type IIb", "url": "https://en.wikipedia.org/wiki/SN_1993J",
       "desc": "A star whose spectrum switched from hydrogen-rich to hydrogen-poor as it faded — the prototype of the Type IIb class. Its progenitor turned out to have had a companion star that stripped its outer layers." },
@@ -99,6 +99,6 @@
     { "t": "Vera C. Rubin Observatory", "u": "https://rubinobservatory.org/", "s": "Its ten-year sky survey is expected to find supernovae by the hundreds of thousands." },
     { "t": "Chandra — supernovae & remnants", "u": "https://chandra.harvard.edu/xray_sources/supernovas.html", "s": "NASA's X-ray observatory explains remnants, with images of Cas A, Tycho, Kepler and more." },
     { "t": "Nobel Prize in Physics 2011", "u": "https://www.nobelprize.org/prizes/physics/2011/summary/", "s": "The accelerating universe, discovered with Type Ia supernovae." },
-    { "t": "List of supernovae", "u": "https://en.wikipedia.org/wiki/List_of_supernovae", "s": "A longer catalogue of notable events, for the ones that don't make this page's cut." }
+    { "t": "List of supernovae", "u": "https://en.wikipedia.org/wiki/List_of_supernovae", "s": "A longer catalog of notable events, for the ones that don't make this page's cut." }
   ]
 }

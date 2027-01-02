@@ -15,7 +15,7 @@
     Mercury: [["👁 Eye", "A bright star low in twilight, never far from the Sun."], ["🔭 Telescope", "A tiny disc showing a phase, like a small Moon."]],
     Venus: [["👁 Eye", "The brightest thing in the sky after the Moon."], ["🔭 Telescope", "Its phase, from crescent to almost full — no surface, only cloud tops."]],
     Mars: [["👁 Eye", "A distinctly orange-red star."], ["🔭 Telescope", "Polar cap and dark markings, but only within a few months of opposition."]],
-    Jupiter: [["👁 Eye", "A steady, very bright cream-coloured star."], ["🔭 Binoculars", "Up to four moons in a line, changing night to night."], ["🔭 Telescope", "Cloud belts, the moons' shadows, and the Great Red Spot when it faces us."]],
+    Jupiter: [["👁 Eye", "A steady, very bright cream-colored star."], ["🔭 Binoculars", "Up to four moons in a line, changing night to night."], ["🔭 Telescope", "Cloud belts, the moons' shadows, and the Great Red Spot when it faces us."]],
     Saturn: [["👁 Eye", "A steady golden star."], ["🔭 Telescope", "The rings at any power; an 8-inch adds the Cassini Division and Titan."]],
     Uranus: [["👁 Eye", "At the very limit, under a dark sky."], ["🔭 Binoculars", "A faint 'star' you can find with a chart."], ["🔭 Telescope", "A tiny pale blue-green disc."]],
     Neptune: [["🔭 Binoculars", "A faint 'star', findable with a chart."], ["🔭 Telescope", "A small blue disc at high power."]],
@@ -26,11 +26,11 @@
   const KIND = [
     [/planetary/, ["Too small and faint to pick out.", "A tiny blur at best.", "A small disc at medium power, often blue-green; an OIII filter makes it pop."], [3.5, 8, 11]],
     [/supernova/, ["Not visible.", "A faint patch at best.", "A faint oval glow — the Crab's filaments need a camera."], [3.5, 8.5, 11]],
-    [/nebula/, ["A misty patch under dark skies.", "A soft glow, best on a moonless night.", "Grey glow with structure; a UHC or OIII filter helps a lot."], [5, 8, 11]],
+    [/nebula/, ["A misty patch under dark skies.", "A soft glow, best on a moonless night.", "Gray glow with structure; a UHC or OIII filter helps a lot."], [5, 8, 11]],
     [/galax/, ["A faint smudge, only from a dark site.", "A small oval glow.", "The bright core; spiral arms need dark skies and patience."], [4.5, 8.5, 11]],
     [/globular/, ["A faint fuzzy 'star'.", "A round fuzzy ball.", "An 8-inch starts breaking the edges into stars."], [5.5, 8.5, 11]],
     [/open|cluster/, ["A hazy patch of light.", "The best view — a scatter of stars.", "Use the lowest power: the field is wider than many clusters."], [5, 8.5, 11]],
-    [/star/, ["A point of light.", "Its colour shows more clearly.", "Still a point — stars are too far to show a disc; doubles split."], [6, 9, 13]],
+    [/star/, ["A point of light.", "Its color shows more clearly.", "Still a point — stars are too far to show a disc; doubles split."], [6, 9, 13]],
   ];
   const LABELS = ["👁 Eye", "🔭 Binoculars", "🔭 Telescope"];
 
@@ -38,7 +38,7 @@
     const p = PLANETS[name(t)];
     if (p) return p;
     const ty = String(type || "").toLowerCase();
-    if (/constellation/.test(ty)) return [["👁 Eye", "Learn its shape first — a dark site shows its fainter stars."], ["🔭 Binoculars", "Sweep along it for colours, doubles and clusters."]];
+    if (/constellation/.test(ty)) return [["👁 Eye", "Learn its shape first — a dark site shows its fainter stars."], ["🔭 Binoculars", "Sweep along it for colors, doubles and clusters."]];
     const kind = KIND.find(([re]) => re.test(ty));
     if (!kind || !Number.isFinite(Number(mag))) return [];
     const m = Number(mag), [, text, limit] = kind;

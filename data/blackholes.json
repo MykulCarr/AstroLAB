@@ -25,7 +25,7 @@
       "name": "Supermassive",
       "how": "They grew from smaller ‘seeds’ in the early universe by swallowing gas and merging. How they got so big so fast is still open.",
       "leaves": "Millions to billions of Suns: about 4 million for our own Sagittarius A*, about 6.5 billion for M87*.",
-      "why": "One sits at the centre of nearly every big galaxy. When gas falls in, they shine as quasars, the brightest steady lights in the universe."
+      "why": "One sits at the center of nearly every big galaxy. When gas falls in, they shine as quasars, the brightest steady lights in the universe."
     }
   ],
   "events": [
@@ -73,7 +73,7 @@
       "name": "Sagittarius A*",
       "when": "stars tracked since the 1990s",
       "year": 2002,
-      "where": "Centre of the Milky Way · about 27,000 light-years",
+      "where": "Center of the Milky Way · about 27,000 light-years",
       "scope": "milky",
       "type": "Supermassive",
       "url": "https://www.eso.org/public/news/eso2208-eht-mw/",
@@ -81,7 +81,7 @@
     },
     {
       "name": "GW150914",
-      "when": "14 September 2015",
+      "when": "September 14, 2015",
       "year": 2015,
       "where": "The merger happened 1.3 billion years ago",
       "scope": "other",
@@ -101,7 +101,7 @@
     },
     {
       "name": "GW190521",
-      "when": "21 May 2019",
+      "when": "May 21, 2019",
       "year": 2019,
       "where": "About 5 gigaparsecs away",
       "scope": "other",
@@ -216,7 +216,7 @@
       "journal": "Nature",
       "topic": "Supermassive",
       "doi": "10.1038/1971040a0",
-      "why": "Recognised the first quasar, far beyond our galaxy. Explaining that much light from so small a place eventually pointed to giant black holes."
+      "why": "Recognized the first quasar, far beyond our galaxy. Explaining that much light from so small a place eventually pointed to giant black holes."
     },
     {
       "year": 1965,
@@ -234,7 +234,7 @@
       "journal": "Nature",
       "topic": "Supermassive",
       "doi": "10.1038/223690a0",
-      "why": "Proposed that quasars are powered by gas falling onto huge collapsed objects, and that dead ones should sit quietly in the centres of nearby galaxies, ours included."
+      "why": "Proposed that quasars are powered by gas falling onto huge collapsed objects, and that dead ones should sit quietly in the centers of nearby galaxies, ours included."
     },
     {
       "year": 1972,
@@ -268,7 +268,7 @@
       "who": "Schödel et al.",
       "title": "A star in a 15.2-year orbit around the supermassive black hole at the centre of the Milky Way",
       "journal": "Nature",
-      "topic": "Milky Way's centre",
+      "topic": "Milky Way's center",
       "doi": "10.1038/nature01121",
       "why": "Followed the star S2 through its closest pass to Sagittarius A*, squeezing millions of Suns into a space too small to be anything but a black hole."
     },
@@ -277,7 +277,7 @@
       "who": "Ghez et al.",
       "title": "Measuring Distance and Properties of the Milky Way's Central Supermassive Black Hole with Stellar Orbits",
       "journal": "The Astrophysical Journal",
-      "topic": "Milky Way's centre",
+      "topic": "Milky Way's center",
       "doi": "10.1086/592738",
       "why": "Used a decade of star orbits from Keck to weigh Sagittarius A* and measure our distance to it. With Genzel's team's work, the 2020 Nobel Prize in Physics."
     },
@@ -396,7 +396,7 @@
     {
       "t": "Nobel Prize in Physics 2020",
       "u": "https://www.nobelprize.org/prizes/physics/2020/summary/",
-      "s": "Penrose for the theory; Genzel and Ghez for the black hole at our galaxy's centre."
+      "s": "Penrose for the theory; Genzel and Ghez for the black hole at our galaxy's center."
     }
   ]
 }

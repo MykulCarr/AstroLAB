@@ -91,7 +91,7 @@
       const future = p.t > now;
       return `<div class="cm-row${future ? " is-future" : ""}" role="button" tabindex="0" data-pass="${i}" aria-label="${esc(p.name)} close approach">
         <span class="cm-when">${esc(fmt(p.t))}</span>
-        <span class="cm-name"><b>${esc(p.name)}</b><small>${ld(p.dist).toFixed(1)} times the Moon's distance · ${(p.dist * 149.6).toFixed(1)} million km${p.pieces ? ` · ${p.pieces} fragments` : ""}</small></span>
+        <span class="cm-name"><b>${esc(p.name)}</b><small>${ld(p.dist).toFixed(1)} times the Moon's distance · ${(p.dist * 92.956).toFixed(1)} million miles${p.pieces ? ` · ${p.pieces} fragments` : ""}</small></span>
         <span class="cm-peak"><span class="cm-reach ${future ? "scope" : "big"}">${future ? "Coming" : "Past"}</span></span>
       </div>`;
     }).join("") : `<div class="tm-state">JPL's close-approach list couldn't be loaded just now.</div>`;
@@ -105,8 +105,8 @@
     AstroModal.open({
       icon: "🌍", title: p.name, sub: `${p.t > Date.now() ? "Coming" : "Passed"} close to Earth · ${fmt(p.t)}`,
       facts: [
-        ["Closest", `${(p.dist * 389.17).toFixed(1)} times the Moon's distance (${(p.dist * 149.6).toFixed(1)} million km, ${p.dist.toFixed(4)} AU)`],
-        ["Speed past Earth", Number.isFinite(p.v) ? `${p.v.toFixed(1)} km/s relative to Earth` : ""],
+        ["Closest", `${(p.dist * 389.17).toFixed(1)} times the Moon's distance (${(p.dist * 92.956).toFixed(1)} million miles, ${p.dist.toFixed(4)} AU)`],
+        ["Speed past Earth", Number.isFinite(p.v) ? `${Math.round(p.v * 2236.936).toLocaleString("en-US")} mph relative to Earth` : ""],
         ["Pieces", p.pieces ? `${p.pieces} separate fragments, each tracked` : ""],
       ],
       body: `<p>A close pass for a comet, but no danger: 0.1 AU is still about 39 times farther than the Moon. Close passes are when comets look brightest and move fastest across the sky.</p>`,

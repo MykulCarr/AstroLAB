@@ -10,7 +10,7 @@
   const num = (n) => Number(n).toLocaleString("en-US");
 
   function card(name, f, note) {
-    const sub = [`${num(f.diameter_km)} km across`, f.moons ? `${num(f.moons)} moon${f.moons > 1 ? "s" : ""}` : "no moons", f.rings ? "rings" : ""].filter(Boolean).join(" · ");
+    const sub = [`${num(Math.round(f.diameter_km * 0.621371))} miles across`, f.moons ? `${num(f.moons)} moon${f.moons > 1 ? "s" : ""}` : "no moons", f.rings ? "rings" : ""].filter(Boolean).join(" · ");
     return `<a class="pl-card" href="/${name.toLowerCase()}">
       <span class="pl-card-emoji" aria-hidden="true">${esc(f.emoji || "🪐")}</span>
       <span class="pl-card-head"><b>${esc(name)}</b><small>${esc(note || sub)}</small>${note ? `<small class="pl-card-sub">${esc(sub)}</small>` : ""}</span>
@@ -20,7 +20,7 @@
   // The Moon has its own page too (/moon, moon-page.js); it sits after the planets.
   const MOON = `<a class="pl-card" href="/moon">
       <span class="pl-card-emoji" aria-hidden="true">🌙</span>
-      <span class="pl-card-head"><b>The Moon</b><small>Tonight's phase, craters and seas to find</small><small class="pl-card-sub">3,476 km across · 384,400 km away</small></span>
+      <span class="pl-card-head"><b>The Moon</b><small>Tonight's phase, craters and seas to find</small><small class="pl-card-sub">2,160 miles across · 238,855 miles away</small></span>
     </a>`;
 
   function forwardHash(names) {

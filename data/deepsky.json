@@ -8,7 +8,7 @@
    "name": "Black holes",
    "emoji": "🕳️",
    "headline": "Places where matter is packed so tightly that nothing, not even light, can climb back out.",
-   "whatItIs": "A black hole is a huge amount of mass squeezed into a tiny space. Its gravity is so strong that, inside a boundary called the event horizon, nothing can escape, not even light. The event horizon is not a solid surface. It is a point of no return.\n\nThey come in two broad sizes. Stellar-mass black holes form when very massive stars run out of fuel and collapse, and they weigh a few to a few dozen times the Sun. Supermassive black holes sit at the centres of galaxies and weigh millions to billions of Suns. Ours, Sagittarius A*, is about 4 million times the Sun's mass.\n\nWe cannot see a black hole directly. We see what it does: stars whipping around an empty-looking point, hot gas glowing in X-rays as it spirals in, a dark shadow against glowing gas, or the ripples in space (gravitational waves) sent out when two black holes merge.",
+   "whatItIs": "A black hole is a huge amount of mass squeezed into a tiny space. Its gravity is so strong that, inside a boundary called the event horizon, nothing can escape, not even light. The event horizon is not a solid surface. It is a point of no return.\n\nThey come in two broad sizes. Stellar-mass black holes form when very massive stars run out of fuel and collapse, and they weigh a few to a few dozen times the Sun. Supermassive black holes sit at the centers of galaxies and weigh millions to billions of Suns. Ours, Sagittarius A*, is about 4 million times the Sun's mass.\n\nWe cannot see a black hole directly. We see what it does: stars whipping around an empty-looking point, hot gas glowing in X-rays as it spirals in, a dark shadow against glowing gas, or the ripples in space (gravitational waves) sent out when two black holes merge.",
    "history": [
     {
      "date": "1965",
@@ -17,21 +17,21 @@
     },
     {
      "date": "Early 1990s onward",
-     "heading": "Watching stars orbit the Milky Way's centre",
+     "heading": "Watching stars orbit the Milky Way's center",
      "body": "Teams led by Reinhard Genzel and Andrea Ghez tracked stars such as S2 around Sagittarius A* and showed that a compact object of about 4 million solar masses sits there. They shared the other half of the 2020 Nobel Prize."
     },
     {
-     "date": "14 Sep 2015",
+     "date": "Sep 14, 2015",
      "heading": "First gravitational waves heard",
-     "body": "LIGO detected GW150914, from two black holes of about 29 and 36 solar masses merging. Around 3 solar masses were turned into gravitational-wave energy. It was announced on 11 February 2016."
+     "body": "LIGO detected GW150914, from two black holes of about 29 and 36 solar masses merging. Around 3 solar masses were turned into gravitational-wave energy. It was announced on February 11, 2016."
     },
     {
-     "date": "10 Apr 2019",
+     "date": "Apr 10, 2019",
      "heading": "First picture of a black hole",
      "body": "The Event Horizon Telescope released the first image of a black hole's shadow, M87* in the galaxy Messier 87, about 55 million light-years away and about 6.5 billion times the Sun's mass."
     },
     {
-     "date": "12 May 2022",
+     "date": "May 12, 2022",
      "heading": "Our own black hole pictured",
      "body": "The EHT released the first image of Sagittarius A*, about 27,000 light-years away."
     },
@@ -41,7 +41,7 @@
      "body": "Gaia found a dormant black hole of about 33 solar masses, then the most massive stellar black hole known in the Milky Way, about 1,926 light-years away. It was spotted by the wobble of the star orbiting it."
     },
     {
-     "date": "2 Dec 2026",
+     "date": "Dec 2, 2026",
      "heading": "Gaia DR4: 23 more sleeping black holes",
      "body": "Gaia's fourth data release added 23 dormant black holes, bringing its total to 26, plus 111 candidates. Gaia BH15, about 37 solar masses and 9,000 light-years away in Sagittarius, takes BH3's record as the heaviest stellar black hole known in the Milky Way (BH3 is now refined to about 31). Gaia BH21, 650 light-years away, is the closest known black hole, and its companion is a white dwarf: the first time that pairing has been unambiguously confirmed."
     },
@@ -64,7 +64,7 @@
     },
     {
      "program": "Advanced LIGO",
-     "what": "Its fourth observing run ended on 18 November 2025 with about 250 candidate signals. A six-month Intermediate Run 1 is next: the April 2026 plan said late October to mid-November 2026, while the Max Planck Institute for Gravitational Physics now gives a mid-January 2027 target.",
+     "what": "Its fourth observing run ended on November 18, 2025, with about 250 candidate signals. A six-month Intermediate Run 1 is next: the April 2026 plan said late October to mid-November 2026, while the Max Planck Institute for Gravitational Physics now gives a mid-January 2027 target.",
      "currentsName": "Advanced LIGO"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
      "program": "Gaia",
-     "what": "Data Release 4 (2 December 2026) found 23 new dormant black holes from the wobble of their companion stars, including the Milky Way's heaviest known stellar black hole (Gaia BH15, about 37 Suns) and the closest known one (Gaia BH21, 650 light-years).",
+     "what": "Data Release 4 (December 2, 2026) found 23 new dormant black holes from the wobble of their companion stars, including the Milky Way's heaviest known stellar black hole (Gaia BH15, about 37 Suns) and the closest known one (Gaia BH21, 650 light-years).",
      "currentsName": "Gaia"
     },
     {
@@ -96,7 +96,7 @@
    "examples": [
     {
      "name": "Sagittarius A*",
-     "what": "The supermassive black hole at the centre of the Milky Way, about 4 million solar masses and about 27,000 light-years away.",
+     "what": "The supermassive black hole at the center of the Milky Way, about 4 million solar masses and about 27,000 light-years away.",
      "ra": 266.416816625,
      "dec": -29.007824972,
      "see": "not visible in ordinary light"
@@ -210,7 +210,7 @@
      "url": "https://www.aei.mpg.de/gwastronomy"
     },
     {
-     "title": "MPIfR press release (16 Sep 2025): New EHT images reveal unexpected polarization flips at M87*",
+     "title": "MPIfR press release (Sep 16, 2025): New EHT images reveal unexpected polarization flips at M87*",
      "url": "https://www.mpifr-bonn.mpg.de/pressreleases/2025/6"
     },
     {
@@ -244,17 +244,17 @@
    "name": "Neutron stars and pulsars",
    "emoji": "💫",
    "headline": "City-sized leftovers of exploded stars, so dense that a sugar cube of their matter would weigh about a billion tons.",
-   "whatItIs": "When a massive star explodes as a supernova, its core can collapse until protons and electrons are crushed together into neutrons. What is left is a neutron star: about 20 km across but holding about 1.4 times the Sun's mass. A sugar cube of it would weigh around a billion tons.\n\nA pulsar is a spinning neutron star whose magnetic field shoots beams of radio waves (and sometimes light or X-rays) out into space. As it turns, the beams sweep past Earth like a lighthouse, so we see regular pulses. Some spin about once a second. 'Millisecond pulsars' spin hundreds of times a second, and the fastest known spins 716 times a second.\n\nPulsars keep time so well that astronomers use them as clocks scattered across the galaxy. They have been used to test Einstein's gravity, to weigh stars and to find the first planets beyond the Sun.",
+   "whatItIs": "When a massive star explodes as a supernova, its core can collapse until protons and electrons are crushed together into neutrons. What is left is a neutron star: about 12 miles across but holding about 1.4 times the Sun's mass. A sugar cube of it would weigh around a billion tons.\n\nA pulsar is a spinning neutron star whose magnetic field shoots beams of radio waves (and sometimes light or X-rays) out into space. As it turns, the beams sweep past Earth like a lighthouse, so we see regular pulses. Some spin about once a second. 'Millisecond pulsars' spin hundreds of times a second, and the fastest known spins 716 times a second.\n\nPulsars keep time so well that astronomers use them as clocks scattered across the galaxy. They have been used to test Einstein's gravity, to weigh stars and to find the first planets beyond the Sun.",
    "history": [
     {
-     "date": "28 Nov 1967",
+     "date": "Nov 28, 1967",
      "heading": "The first pulsar",
-     "body": "Cambridge PhD student Jocelyn Bell saw a string of pulses about one and a third seconds apart from the source CP 1919. It had first appeared on her charts on 6 August 1967. The discovery was published in Nature on 24 February 1968."
+     "body": "Cambridge PhD student Jocelyn Bell saw a string of pulses about one and a third seconds apart from the source CP 1919. It had first appeared on her charts on August 6, 1967. The discovery was published in Nature on February 24, 1968."
     },
     {
-     "date": "2 Jul 1974",
+     "date": "Jul 2, 1974",
      "heading": "The first binary pulsar",
-     "body": "Russell Hulse and Joseph Taylor used the 300 m Arecibo radio telescope to find PSR 1913+16, a pulsar orbiting another neutron star. Its slowly shrinking orbit was the first evidence of gravitational waves, and it won the 1993 Nobel Prize."
+     "body": "Russell Hulse and Joseph Taylor used the 980-foot Arecibo radio telescope to find PSR 1913+16, a pulsar orbiting another neutron star. Its slowly shrinking orbit was the first evidence of gravitational waves, and it won the 1993 Nobel Prize."
     },
     {
      "date": "2004–2006",
@@ -262,7 +262,7 @@
      "body": "Using the Green Bank Telescope, Jason Hessels and colleagues found PSR J1748−2446ad in the globular cluster Terzan 5, spinning 716 times per second. It broke the 642-Hz record that PSR B1937+21 had held for 23 years."
     },
     {
-     "date": "17 Aug 2017",
+     "date": "Aug 17, 2017",
      "heading": "Neutron stars collide",
      "body": "LIGO and Virgo detected GW170817, two neutron stars merging about 130 million light-years away in the galaxy NGC 4993. Fermi caught a short gamma-ray burst 1.7 seconds later, and telescopes then saw a kilonova (a glow from newly made heavy elements). It was the first event seen in both gravitational waves and light."
     },
@@ -274,7 +274,7 @@
     {
      "date": "2024",
      "heading": "Measuring a neutron star's size",
-     "body": "A NICER X-ray analysis of PSR J0437−4715, the nearest and brightest millisecond pulsar, gave a mass of 1.418 Suns and a radius of about 11.4 km. A reanalysis by another NICER team, published in 2026, argued for a larger range of 11.8–15.1 km."
+     "body": "A NICER X-ray analysis of PSR J0437−4715, the nearest and brightest millisecond pulsar, gave a mass of 1.418 Suns and a radius of about 7.1 miles. A reanalysis by another NICER team, published in 2026, argued for a larger range of 7.3–9.4 miles."
     }
    ],
    "now": [
@@ -290,7 +290,7 @@
     },
     {
      "program": "FAST",
-     "what": "China's 500 m dish, used to find faint new pulsars.",
+     "what": "China's 1,600-foot dish, used to find faint new pulsars.",
      "currentsName": "FAST"
     },
     {
@@ -366,7 +366,7 @@
    "numbers": [
     {
      "label": "Typical diameter",
-     "value": "about 20 km"
+     "value": "about 12 mi"
     },
     {
      "label": "Typical mass",
@@ -444,7 +444,7 @@
     }
    ],
    "unconfirmed": [
-    "The true radius of PSR J0437−4715 is still disputed between two NICER analyses: about 11.4 km (Choudhury et al. 2024) or 11.8–15.1 km (Miller et al., ApJL 2026)."
+    "The true radius of PSR J0437−4715 is still disputed between two NICER analyses: about 7.1 miles (Choudhury et al. 2024) or 7.3–9.4 miles (Miller et al., ApJL 2026)."
    ],
    "checked": {
     "date": "2026-11-20",
@@ -463,27 +463,27 @@
    "whatItIs": "A magnetar is a neutron star with an extreme magnetic field, around 10^14 to 10^15 gauss (gauss is a unit of magnetic strength). NASA puts it at about 10 trillion times a fridge magnet, and up to a thousand times stronger than an ordinary neutron star.\n\nThat field is under strain. It twists and stresses the star's solid crust until the crust cracks, releasing bursts of X-rays and soft gamma rays. Very rarely, one lets out a 'giant flare' that can briefly outshine everything else in the gamma-ray sky.\n\nOnly about 30 are known. In 2020 one in our own galaxy was caught sending out a fast radio burst, a millisecond flash of radio waves. This made magnetars the leading suspects for at least some of these mysterious bursts from distant galaxies.",
    "history": [
     {
-     "date": "5 Mar 1979",
+     "date": "Mar 5, 1979",
      "heading": "The 1979 flash",
      "body": "Spacecraft recorded an intense gamma-ray burst from the supernova remnant N49 in the Large Magellanic Cloud, now called SGR 0526−66. Its fading tail pulsed every 8 seconds, the first strong hint of an ultra-strong magnetic field."
     },
     {
-     "date": "10 Jun 1992",
+     "date": "Jun 10, 1992",
      "heading": "The magnetar idea",
      "body": "Robert Duncan and Christopher Thompson proposed that some newborn neutron stars build up enormous magnetic fields. They coined the term 'magnetar' and linked them to soft gamma repeaters."
     },
     {
-     "date": "27 Dec 2004",
+     "date": "Dec 27, 2004",
      "heading": "The brightest flash from beyond the Solar System",
      "body": "SGR 1806−20 let out a giant flare of about 2 × 10^46 erg. It was the brightest event from beyond the Solar System ever recorded, briefly brighter than the full Moon for 0.2 seconds."
     },
     {
-     "date": "28 Apr 2020",
+     "date": "Apr 28, 2020",
      "heading": "A fast radio burst at home",
      "body": "CHIME and STARE2 detected a millisecond radio burst (FRB 200428) from the Milky Way magnetar SGR 1935+2154, a day after Swift saw it become active. It was the first fast radio burst traced to a known source."
     },
     {
-     "date": "15 Nov 2023",
+     "date": "Nov 15, 2023",
      "heading": "A giant flare in another galaxy",
      "body": "INTEGRAL and Fermi caught GRB 231115A from the direction of the galaxy M82. A 2024 Nature paper identified it with high confidence as a magnetar giant flare, calling it by far the most compelling case of one seen outside our Local Group of galaxies."
     }
@@ -496,7 +496,7 @@
     },
     {
      "program": "FAST",
-     "what": "Detected a weak, highly polarised radio burst from SGR 1935+2154 on 30 April 2020, and is used to watch magnetars for radio emission.",
+     "what": "Detected a weak, highly polarized radio burst from SGR 1935+2154 on April 30, 2020, and is used to watch magnetars for radio emission.",
      "currentsName": "FAST"
     },
     {
@@ -537,7 +537,7 @@
     },
     {
      "name": "SGR 0526−66",
-     "what": "Source of the 5 March 1979 event, in the supernova remnant N49 in the Large Magellanic Cloud.",
+     "what": "Source of the March 5, 1979, event, in the supernova remnant N49 in the Large Magellanic Cloud.",
      "ra": 81.50292,
      "dec": -66.07639,
      "see": "not visible in ordinary light"
@@ -567,7 +567,7 @@
      "value": "about 10 trillion times stronger"
     },
     {
-     "label": "Known magnetars (McGill catalogue)",
+     "label": "Known magnetars (McGill catalog)",
      "value": "30 (24 confirmed, 6 candidates)"
     },
     {
@@ -626,11 +626,11 @@
     }
    ],
    "unconfirmed": [
-    "The count of about 30 known magnetars comes from the McGill catalogue, last updated 17 November 2020. The current total may be higher.",
+    "The count of about 30 known magnetars comes from the McGill catalog, last updated November 17, 2020. The current total may be higher.",
     "The distance to SGR 1806−20 is uncertain: first estimated at about 15 kpc, later revised to about 8.7 kpc, which also changes the flare's energy.",
     "How often each magnetar produces a giant flare (a figure of about once per 50 years is often quoted) was not checked against a primary source.",
     "Whether GRB 231115A was the first extragalactic giant flare: earlier candidates exist (for example GRB 200415A toward NGC 253), so the page calls it the most compelling case rather than the first.",
-    "Which spacecraft first recorded the 5 March 1979 burst was not checked against a primary source, so the page says only 'spacecraft'."
+    "Which spacecraft first recorded the March 5, 1979, burst was not checked against a primary source, so the page says only 'spacecraft'."
    ],
    "checked": {
     "date": "2026-11-20",
@@ -653,7 +653,7 @@
      "body": "Friedrich Bessel announced that Sirius wobbles because of an unseen companion, with an orbit of about 50 years."
     },
     {
-     "date": "31 Jan 1862",
+     "date": "Jan 31, 1862",
      "heading": "Sirius B is seen",
      "body": "Alvan Graham Clark first saw the faint companion, Sirius B, while testing an 18.5-inch refractor."
     },
@@ -680,13 +680,13 @@
     {
      "date": "2021",
      "heading": "A census from Gaia",
-     "body": "A catalogue built from Gaia EDR3 listed about 359,000 high-confidence white dwarf candidates."
+     "body": "A catalog built from Gaia EDR3 listed about 359,000 high-confidence white dwarf candidates."
     }
    ],
    "now": [
     {
      "program": "Gaia",
-     "what": "Data Release 4 (2 December 2026) added 66 months of measurements for finding and weighing white dwarfs, and confirmed the first black hole with a white-dwarf companion, Gaia BH21.",
+     "what": "Data Release 4 (December 2, 2026) added 66 months of measurements for finding and weighing white dwarfs, and confirmed the first black hole with a white-dwarf companion, Gaia BH21.",
      "currentsName": "Gaia"
     },
     {
@@ -725,7 +725,7 @@
     },
     {
      "name": "40 Eridani B",
-     "what": "The first star recognised as a white dwarf (1910).",
+     "what": "The first star recognized as a white dwarf (1910).",
      "ra": 63.84081549227875,
      "dec": -7.6581122185525,
      "see": "small telescope"
@@ -817,7 +817,7 @@
     }
    ],
    "unconfirmed": [
-    "Who deserves first credit for recognising 40 Eridani B in 1910 (Fleming, or Russell and Pickering): the sources disagree.",
+    "Who deserves first credit for recognizing 40 Eridani B in 1910 (Fleming, or Russell and Pickering): the sources disagree.",
     "The Chandrasekhar limit is quoted as 1.4 or 1.44 Suns depending on the source and assumptions.",
     "The 'how to see' ratings for these white dwarfs are estimates. Their magnitudes were not checked in this pass.",
     "The specific current white-dwarf programs of SDSS-V, DESI, JWST and TESS are described in general terms and were not checked against each mission's own pages this pass.",
@@ -836,13 +836,13 @@
    "news": ["quasar", "blazar", "active galactic nucle"],
    "name": "Quasars and active galaxies",
    "emoji": "🌀",
-   "headline": "Some galaxies have a feeding supermassive black hole at their centre that can outshine all of the galaxy's stars put together.",
-   "whatItIs": "Most big galaxies have a supermassive black hole at their centre, millions to billions of times the mass of the Sun. When gas spirals into one it heats up in a swirling disc and glows fiercely. A galaxy whose centre is doing this is called an active galaxy, and its bright core is an active galactic nucleus (AGN).\n\nQuasars are the most powerful AGN. They are so bright and so far away that through a telescope they look like single stars, which is where the name comes from: 'quasi-stellar' radio source. Some also fire jets of particles moving at nearly the speed of light, and when a jet points almost straight at us the object is called a blazar.\n\nBecause quasars can be seen across most of the universe, astronomers use them as distant lamps. Their light shows how black holes and galaxies grew, and the gas it passes through on the way to us maps the large-scale structure of the cosmos.",
+   "headline": "Some galaxies have a feeding supermassive black hole at their center that can outshine all of the galaxy's stars put together.",
+   "whatItIs": "Most big galaxies have a supermassive black hole at their center, millions to billions of times the mass of the Sun. When gas spirals into one it heats up in a swirling disk and glows fiercely. A galaxy whose center is doing this is called an active galaxy, and its bright core is an active galactic nucleus (AGN).\n\nQuasars are the most powerful AGN. They are so bright and so far away that through a telescope they look like single stars, which is where the name comes from: 'quasi-stellar' radio source. Some also fire jets of particles moving at nearly the speed of light, and when a jet points almost straight at us the object is called a blazar.\n\nBecause quasars can be seen across most of the universe, astronomers use them as distant lamps. Their light shows how black holes and galaxies grew, and the gas it passes through on the way to us maps the large-scale structure of the cosmos.",
    "history": [
     {
      "date": "1963-03-16",
      "heading": "3C 273 turns out to be far away",
-     "body": "Maarten Schmidt at Caltech recognised that the star-like radio source 3C 273 had a redshift of 0.158, putting it far beyond the Milky Way. The result appeared with companion papers in Nature on 16 March 1963, and 3C 273 became the first known quasar."
+     "body": "Maarten Schmidt at Caltech recognized that the star-like radio source 3C 273 had a redshift of 0.158, putting it far beyond the Milky Way. The result appeared with companion papers in Nature on March 16, 1963, and 3C 273 became the first known quasar."
     },
     {
      "date": "2018-11",
@@ -898,7 +898,7 @@
     },
     {
      "program": "eROSITA",
-     "what": "Scientists are still mining its all-sky X-ray survey, which is full of active galactic nuclei. The telescope itself has been in safe mode since 26 February 2022.",
+     "what": "Scientists are still mining its all-sky X-ray survey, which is full of active galactic nuclei. The telescope itself has been in safe mode since February 26, 2022.",
      "currentsName": "eROSITA"
     },
     {
@@ -968,7 +968,7 @@
      "value": "about 300 million Suns"
     },
     {
-     "label": "Supermassive black holes in eROSITA's first half-sky catalogue",
+     "label": "Supermassive black holes in eROSITA's first half-sky catalog",
      "value": "about 710,000 (of about 900,000 sources)"
     },
     {
@@ -1102,7 +1102,7 @@
     },
     {
      "program": "SVOM (China-France)",
-     "what": "Launched 22 June 2024 to hunt bursts, including very distant ones. It detected more than 100 in its first year, among them GRB 250314A at redshift 7.3.",
+     "what": "Launched June 22, 2024 to hunt bursts, including very distant ones. It detected more than 100 in its first year, among them GRB 250314A at redshift 7.3.",
      "currentsName": null
     },
     {
@@ -1129,7 +1129,7 @@
    "examples": [
     {
      "name": "GRB 221009A (the 'BOAT')",
-     "what": "The brightest gamma-ray burst ever recorded, in Sagitta. Its light travelled about 1.9 billion years to reach us.",
+     "what": "The brightest gamma-ray burst ever recorded, in Sagitta. Its light traveled about 1.9 billion years to reach us.",
      "ra": 288.2645,
      "dec": 19.7735,
      "see": "not visible now (the afterglow has faded)"
@@ -1205,7 +1205,7 @@
      "url": "https://fermi.gsfc.nasa.gov/ssc/observations/types/grbs"
     },
     {
-     "title": "CNES: SVOM launched (22 June 2024)",
+     "title": "CNES: SVOM launched (June 22, 2024)",
      "url": "https://cnes.fr/communiques/mission-svom-destinee-letude-plus-lointaines-explosions-detoiles-ete-lancee-succes"
     },
     {
@@ -1225,7 +1225,7 @@
      "url": "https://science.nasa.gov/missions/swift/nasa-highlights-lessons-learned-from-swift-boost-mission/"
     },
     {
-     "title": "NASA Swift blog: NASA's Swift restarts science observations (28 Aug 2026)",
+     "title": "NASA Swift blog: NASA's Swift restarts science observations (Aug 28, 2026)",
      "url": "https://science.nasa.gov/blogs/swift/2026/08/28/nasas-swift-restarts-science-observations/"
     },
     {
@@ -1255,12 +1255,12 @@
    "name": "Fast radio bursts",
    "emoji": "📡",
    "headline": "Fast radio bursts are flashes of radio waves lasting a few thousandths of a second, mostly from other galaxies, and their cause is still being worked out.",
-   "whatItIs": "A fast radio burst (FRB) is a pulse of radio waves that lasts about a millisecond, a thousandth of a second, yet can carry as much energy as the Sun gives off over days. Almost all of them come from far outside the Milky Way.\n\nOn the way to Earth, a burst passes through thin gas in space, which slows its lower radio frequencies slightly. Measuring that delay, called the dispersion measure, tells astronomers how much material the burst crossed and so roughly how far it travelled. That makes FRBs a tool for weighing the 'missing' ordinary matter between galaxies.\n\nMost bursts have been seen only once, but some sources repeat, and one repeats on a 16-day cycle. In 2020 a burst from a magnetar inside our own galaxy (a neutron star with an extreme magnetic field) showed that magnetars can make at least some FRBs. Whether they explain all of them is still open.",
+   "whatItIs": "A fast radio burst (FRB) is a pulse of radio waves that lasts about a millisecond, a thousandth of a second, yet can carry as much energy as the Sun gives off over days. Almost all of them come from far outside the Milky Way.\n\nOn the way to Earth, a burst passes through thin gas in space, which slows its lower radio frequencies slightly. Measuring that delay, called the dispersion measure, tells astronomers how much material the burst crossed and so roughly how far it traveled. That makes FRBs a tool for weighing the 'missing' ordinary matter between galaxies.\n\nMost bursts have been seen only once, but some sources repeat, and one repeats on a 16-day cycle. In 2020 a burst from a magnetar inside our own galaxy (a neutron star with an extreme magnetic field) showed that magnetars can make at least some FRBs. Whether they explain all of them is still open.",
    "history": [
     {
      "date": "2007",
      "heading": "The Lorimer burst",
-     "body": "Duncan Lorimer's team found a single bright radio pulse, under 5 milliseconds long, in 2001 archive data from the 64-metre Parkes telescope. Its large dispersion measure meant it came from far outside our galaxy."
+     "body": "Duncan Lorimer's team found a single bright radio pulse, under 5 milliseconds long, in 2001 archive data from the 210-foot Parkes telescope. Its large dispersion measure meant it came from far outside our galaxy."
     },
     {
      "date": "2016-03",
@@ -1290,7 +1290,7 @@
     {
      "date": "2026-01",
      "heading": "Thousands of bursts",
-     "body": "The second CHIME/FRB catalogue listed 4,539 bursts from 3,641 sources detected between July 2018 and September 2023, 83 of them repeaters."
+     "body": "The second CHIME/FRB catalog listed 4,539 bursts from 3,641 sources detected between July 2018 and September 2023, 83 of them repeaters."
     }
    ],
    "now": [
@@ -1301,7 +1301,7 @@
     },
     {
      "program": "FAST",
-     "what": "China's 500-metre dish follows active and repeating FRB sources in fine detail. It detected a radio burst from SGR 1935+2154 on 30 April 2020, two days after the famous one.",
+     "what": "China's 1,600-foot dish follows active and repeating FRB sources in fine detail. It detected a radio burst from SGR 1935+2154 on April 30, 2020, two days after the famous one.",
      "currentsName": "FAST"
     },
     {
@@ -1327,7 +1327,7 @@
     },
     {
      "name": "SGR 1935+2154",
-     "what": "A magnetar in our own Milky Way that produced a fast radio burst on 28 April 2020.",
+     "what": "A magnetar in our own Milky Way that produced a fast radio burst on April 28, 2020.",
      "ra": 293.732008,
      "dec": 21.896729,
      "see": "not visible in ordinary light (radio and X-ray only)"
@@ -1346,11 +1346,11 @@
      "value": "about a millisecond (the Lorimer burst was under 5 ms)"
     },
     {
-     "label": "Bursts in the second CHIME/FRB catalogue",
+     "label": "Bursts in the second CHIME/FRB catalog",
      "value": "4,539 from 3,641 sources"
     },
     {
-     "label": "Repeating sources in that catalogue",
+     "label": "Repeating sources in that catalog",
      "value": "83 (981 of the bursts)"
     },
     {
@@ -1417,7 +1417,7 @@
     }
    ],
    "unconfirmed": [
-    "The observing date of the Lorimer burst differs between sources (24 July 2001 in its catalogue name, 24 or 25 August 2001 in some accounts).",
+    "The observing date of the Lorimer burst differs between sources (July 24, 2001, in its catalog name, August 24 or 25, 2001, in some accounts).",
     "What powers most FRBs is not settled. Magnetars explain at least the 2020 Milky Way burst, but not necessarily the others.",
     "The distance to SGR 1935+2154 is given as about 30,000 light-years in news coverage of the 2020 papers. Published estimates vary, and it was not checked against a primary source here.",
     "The '500 million light-years' for FRB 20180916B is a rounding. Its host galaxy's redshift of 0.0337 corresponds to roughly 460 to 490 million.",
@@ -1473,13 +1473,13 @@
     {
      "date": "2024-02",
      "heading": "SN 1987A's hidden neutron star",
-     "body": "JWST detected light from argon at the centre of SN 1987A that must be energised by a newborn neutron star. It is the strongest evidence yet that the collapse left one behind."
+     "body": "JWST detected light from argon at the center of SN 1987A that must be energized by a newborn neutron star. It is the strongest evidence yet that the collapse left one behind."
     }
    ],
    "now": [
     {
      "program": "Vera C. Rubin Observatory — LSST",
-     "what": "Its 10-year survey began on 29 to 30 June 2026 and sends out alerts within minutes, many of them for new supernovae.",
+     "what": "Its 10-year survey began on June 29 to 30, 2026 and sends out alerts within minutes, many of them for new supernovae.",
      "currentsName": "Vera C. Rubin Observatory — LSST"
     },
     {
@@ -1499,12 +1499,12 @@
     },
     {
      "program": "Nancy Grace Roman Space Telescope",
-     "what": "Launched on 30 August 2026. Its survey will hunt distant Type Ia supernovae to measure dark energy once science operations begin.",
+     "what": "Launched on August 30, 2026. Its survey will hunt distant Type Ia supernovae to measure dark energy once science operations begin.",
      "currentsName": "Nancy Grace Roman Space Telescope"
     },
     {
      "program": "Dark Energy Survey (DES)",
-     "what": "Its reanalysed 5-year supernova sample is being combined with DESI's maps to test whether dark energy changes over time.",
+     "what": "Its reanalyzed 5-year supernova sample is being combined with DESI's maps to test whether dark energy changes over time.",
      "currentsName": "Dark Energy Survey (DES)"
     },
     {
@@ -1516,7 +1516,7 @@
    "examples": [
     {
      "name": "Crab Nebula (M1)",
-     "what": "The remnant of the supernova seen in 1054, about 6,500 light-years away in Taurus, with a pulsar at its centre spinning about 30 times a second.",
+     "what": "The remnant of the supernova seen in 1054, about 6,500 light-years away in Taurus, with a pulsar at its center spinning about 30 times a second.",
      "ra": 83.633107,
      "dec": 22.014486,
      "see": "small telescope (binoculars under dark skies)"
@@ -1561,7 +1561,7 @@
      "value": "over 50"
     },
     {
-     "label": "Rubin alerts on its first alert night (24 Feb 2026)",
+     "label": "Rubin alerts on its first alert night (Feb 24, 2026)",
      "value": "about 800,000"
     },
     {
@@ -1666,7 +1666,7 @@
    "name": "Gravitational waves",
    "emoji": "🌊",
    "headline": "Ripples in space itself, sent out when black holes or neutron stars spiral together, now picked up hundreds of times by detectors on Earth.",
-   "whatItIs": "Einstein's general relativity says heavy objects bend space and time. When two very dense objects, like black holes or neutron stars (the crushed cores of dead stars), whirl around each other, they shake that fabric and send out ripples called gravitational waves. By the time they reach Earth, the ripples stretch and squeeze the planet by far less than the width of an atom.\n\nDetectors such as LIGO in the US, Virgo in Italy and KAGRA in Japan catch them with laser beams kilometres long. A passing wave changes the length of the arms very slightly, and the light shows the change. The shape of the signal tells scientists how heavy the objects were, how fast they spun and roughly how far away they were.\n\nSlower ripples, made by pairs of giant black holes at the centres of galaxies, are too long for Earth-based lasers. Astronomers look for them by timing the very regular radio pulses of pulsars (spinning neutron stars) across the galaxy. ESA's planned LISA mission will look for ripples in between, using lasers that run between three spacecraft.",
+   "whatItIs": "Einstein's general relativity says heavy objects bend space and time. When two very dense objects, like black holes or neutron stars (the crushed cores of dead stars), whirl around each other, they shake that fabric and send out ripples called gravitational waves. By the time they reach Earth, the ripples stretch and squeeze the planet by far less than the width of an atom.\n\nDetectors such as LIGO in the US, Virgo in Italy and KAGRA in Japan catch them with laser beams miles long. A passing wave changes the length of the arms very slightly, and the light shows the change. The shape of the signal tells scientists how heavy the objects were, how fast they spun and roughly how far away they were.\n\nSlower ripples, made by pairs of giant black holes at the centers of galaxies, are too long for Earth-based lasers. Astronomers look for them by timing the very regular radio pulses of pulsars (spinning neutron stars) across the galaxy. ESA's planned LISA mission will look for ripples in between, using lasers that run between three spacecraft.",
    "history": [
     {
      "date": "1974",
@@ -1674,40 +1674,40 @@
      "body": "Russell Hulse and Joseph Taylor used the Arecibo radio telescope to find PSR 1913+16, a pulsar orbiting another star in less than eight hours. Taylor's later timing showed the orbit shrinking exactly as general relativity predicts if the pair loses energy to gravitational waves, and the two shared the 1993 Nobel Prize in Physics."
     },
     {
-     "date": "14 September 2015",
+     "date": "September 14, 2015",
      "heading": "First direct detection",
      "body": "Both LIGO sites recorded GW150914, the merger of two black holes of about 36 and 29 times the Sun's mass, about 1.3 billion light-years away (410 megaparsecs). It was the first observed merger of two black holes, and Rainer Weiss, Barry Barish and Kip Thorne won the 2017 Nobel Prize in Physics for LIGO and the observation of gravitational waves."
     },
     {
-     "date": "17 August 2017",
+     "date": "August 17, 2017",
      "heading": "Neutron stars, seen and heard",
      "body": "GW170817 came from two neutron stars merging. Fermi picked up a gamma-ray burst about 1.7 seconds later, and telescopes found the glow of the blast (a kilonova, AT 2017gfo) in the galaxy NGC 4993, about 40 megaparsecs (about 130 million light-years) away. It was the first source seen in both gravitational waves and light."
     },
     {
-     "date": "28 June 2023",
+     "date": "June 28, 2023",
      "heading": "A background hum from pulsar timing",
      "body": "NANOGrav reported evidence for a gravitational-wave background in 15 years of timing data from 67 pulsars. Its likely source is a population of pairs of supermassive black holes, though more unusual sources are not ruled out."
     },
     {
-     "date": "25 January 2024",
+     "date": "January 25, 2024",
      "heading": "LISA approved",
      "body": "ESA formally adopted LISA, giving the go-ahead to build the space-based gravitational-wave observatory. ESA expects it to launch in 2035 on an Ariane 6, with NASA supplying the lasers and telescopes."
     },
     {
-     "date": "10 September 2025",
+     "date": "September 10, 2025",
      "heading": "The clearest signal yet",
-     "body": "The collaboration announced GW250114, detected on 14 January 2025 by the two LIGO detectors with a signal-to-noise ratio of 80, the strongest so far. It showed that the final black hole's horizon area was larger than the two it came from, which agrees with Stephen Hawking's 1971 area theorem."
+     "body": "The collaboration announced GW250114, detected on January 14, 2025, by the two LIGO detectors with a signal-to-noise ratio of 80, the strongest so far. It showed that the final black hole's horizon area was larger than the two it came from, which agrees with Stephen Hawking's 1971 area theorem."
     },
     {
-     "date": "18 November 2025",
+     "date": "November 18, 2025",
      "heading": "Fourth observing run ends",
-     "body": "The O4 run, begun on 24 May 2023, ended with about 250 candidate signals recorded in real time. That is more than double the 90 confident detections from the first three runs combined."
+     "body": "The O4 run, begun on May 24, 2023, ended with about 250 candidate signals recorded in real time. That is more than double the 90 confident detections from the first three runs combined."
     }
    ],
    "now": [
     {
      "program": "Advanced LIGO",
-     "what": "Analysing data from the fourth observing run, which ended in November 2025, and upgrading the two US detectors for a planned six-month run.",
+     "what": "Analyzing data from the fourth observing run, which ended in November 2025, and upgrading the two US detectors for a planned six-month run.",
      "currentsName": "Advanced LIGO"
     },
     {
@@ -1717,7 +1717,7 @@
     },
     {
      "program": "KAGRA",
-     "what": "The Japanese partner detector, analysing O4 data and planning to join the next run when it is ready.",
+     "what": "The Japanese partner detector, analyzing O4 data and planning to join the next run when it is ready.",
      "currentsName": "KAGRA"
     },
     {
@@ -1794,7 +1794,7 @@
    ],
    "sources": [
     {
-     "title": "LIGO Caltech: LIGO–Virgo–KAGRA complete fourth observing run (18 Nov 2025)",
+     "title": "LIGO Caltech: LIGO–Virgo–KAGRA complete fourth observing run (Nov 18, 2025)",
      "url": "https://www.ligo.caltech.edu/news/ligo20251118"
     },
     {
@@ -1858,12 +1858,12 @@
     {
      "date": "1970",
      "heading": "Andromeda's flat rotation curve",
-     "body": "Vera Rubin and Kent Ford measured how fast gas clouds orbit in the Andromeda Galaxy (M31). The speeds stayed almost constant far from the centre instead of falling off, which pointed to unseen mass beyond the visible galaxy."
+     "body": "Vera Rubin and Kent Ford measured how fast gas clouds orbit in the Andromeda Galaxy (M31). The speeds stayed almost constant far from the center instead of falling off, which pointed to unseen mass beyond the visible galaxy."
     },
     {
      "date": "1978",
      "heading": "It's every galaxy",
-     "body": "Rubin and Ford's measurements of a larger sample of spiral galaxies showed flat rotation curves far from their centres in all of them. This helped persuade astronomers that galaxies sit inside large dark-matter halos."
+     "body": "Rubin and Ford's measurements of a larger sample of spiral galaxies showed flat rotation curves far from their centers in all of them. This helped persuade astronomers that galaxies sit inside large dark-matter halos."
     },
     {
      "date": "2006",
@@ -1876,12 +1876,12 @@
      "body": "The Planck mission's final cosmology results measured the dark-matter density of the universe precisely. They found no compelling evidence against the standard model of dark matter plus dark energy (called ΛCDM)."
     },
     {
-     "date": "19 March 2025",
+     "date": "March 19, 2025",
      "heading": "Euclid's first quick release",
      "body": "ESA's Euclid released its first data, a week of observations covering about 63 square degrees. It spotted 26 million galaxies and nearly 500 strong gravitational lenses, most of them not seen before."
     },
     {
-     "date": "8 December 2025",
+     "date": "December 8, 2025",
      "heading": "LZ: world's best limits, still no WIMPs",
      "body": "The LUX-ZEPLIN experiment reported 417 live days of data, taken between March 2023 and April 2025, with no sign of WIMPs. It set world-leading limits for masses above 5 GeV/c², and for the first time LZ looked for WIMPs lighter than 9 GeV/c²."
     }
@@ -1889,17 +1889,17 @@
    "now": [
     {
      "program": "Euclid",
-     "what": "Mapping billions of galaxies to measure how dark matter bends their light. Its DR1-Foundation release on 12 November 2026 covered about 1,900 square degrees and more than 900 million galaxies; the full DR1, with weak-lensing products, is scheduled for June 2027.",
+     "what": "Mapping billions of galaxies to measure how dark matter bends their light. Its DR1-Foundation release on November 12, 2026, covered about 1,900 square degrees and more than 900 million galaxies; the full DR1, with weak-lensing products, is scheduled for June 2027.",
      "currentsName": "Euclid"
     },
     {
      "program": "Vera C. Rubin Observatory — LSST",
-     "what": "Ten-year survey of the southern sky, formally begun on the night of 29 June 2026. It will map dark matter through weak lensing (tiny distortions of galaxy shapes).",
+     "what": "Ten-year survey of the southern sky, formally begun on the night of June 29, 2026. It will map dark matter through weak lensing (tiny distortions of galaxy shapes).",
      "currentsName": "Vera C. Rubin Observatory — LSST"
     },
     {
      "program": "Nancy Grace Roman Space Telescope",
-     "what": "Launched on 30 August 2026; NASA released its first images on 7 December 2026, with full science operations expected by 1 January 2027. NASA says it will map how dark matter is spread across space.",
+     "what": "Launched on August 30, 2026; NASA released its first images on December 7, 2026, with full science operations expected by January 1, 2027. NASA says it will map how dark matter is spread across space.",
      "currentsName": "Nancy Grace Roman Space Telescope"
     },
     {
@@ -1985,7 +1985,7 @@
      "url": "https://www.aps.org/apsnews/2023/05/vera-rubin-paper-dark-matter"
     },
     {
-     "title": "Brookhaven: LZ sets a world's best in the hunt for galactic dark matter (8 Dec 2025)",
+     "title": "Brookhaven: LZ sets a world's best in the hunt for galactic dark matter (Dec 8, 2025)",
      "url": "https://www.bnl.gov/newsroom/news.php?a=122730"
     },
     {
@@ -1993,7 +1993,7 @@
      "url": "https://www.cosmos.esa.int/web/euclid/data-release-dr1"
     },
     {
-     "title": "Physics World: ESA's Euclid mission unveils treasure trove of cosmic data (12 Nov 2026)",
+     "title": "Physics World: ESA's Euclid mission unveils treasure trove of cosmic data (Nov 12, 2026)",
      "url": "https://physicsworld.com/a/esas-euclid-mission-unveils-treasure-trove-of-cosmic-data/"
     },
     {
@@ -2005,7 +2005,7 @@
      "url": "https://www.nsf.gov/news/action-nsf-doe-vera-c-rubin-observatory-begins-capturing"
     },
     {
-     "title": "NASA Roman blog: Roman enters final commissioning phase (22 Oct 2026)",
+     "title": "NASA Roman blog: Roman enters final commissioning phase (Oct 22, 2026)",
      "url": "https://science.nasa.gov/blogs/roman/2026/10/22/nasas-roman-space-telescope-enters-final-commissioning-phase/"
     }
    ],
@@ -2033,7 +2033,7 @@
      "body": "Teams led by Saul Perlmutter, Brian Schmidt and Adam Riess found that distant Type Ia supernovae looked dimmer than expected, which meant the expansion was accelerating. The three shared the 2011 Nobel Prize in Physics."
     },
     {
-     "date": "24 August 2011",
+     "date": "August 24, 2011",
      "heading": "SN 2011fe, a Type Ia up close",
      "body": "The Palomar Transient Factory caught a Type Ia supernova in the Pinwheel Galaxy (M101), 21 million light-years away, about 11 hours after it exploded. It was the nearest of its kind since 1986, and the early data showed the star that blew up was a carbon-oxygen white dwarf."
     },
@@ -2043,7 +2043,7 @@
      "body": "Planck's final analysis of the cosmic microwave background (the afterglow of the Big Bang) fit the standard model with constant dark energy, giving a Hubble constant of 67.4 ± 0.5 km/s/Mpc. It also noted a 3.6σ disagreement with measurements of that constant from the nearby universe."
     },
     {
-     "date": "1 July 2023",
+     "date": "July 1, 2023",
      "heading": "Euclid launches",
      "body": "ESA's Euclid launched to build a 3D map showing how dark energy has pushed matter apart over cosmic time."
     },
@@ -2058,7 +2058,7 @@
      "body": "The Dark Energy Survey published its full six-year analysis over 5,000 square degrees and, for the first time, combined all four of its dark-energy probes. Its headline results fit a constant dark energy, and a UCL team member described only a modest tilt toward an evolving one."
     },
     {
-     "date": "29 June 2026",
+     "date": "June 29, 2026",
      "heading": "Rubin's LSST begins",
      "body": "The Vera C. Rubin Observatory formally began its ten-year Legacy Survey of Space and Time, observing the whole southern sky every few nights."
     }
@@ -2071,7 +2071,7 @@
     },
     {
      "program": "Euclid",
-     "what": "Surveying a third of the sky in 3D. Its DR1-Foundation release came out on 12 November 2026, and the full DR1 with weak-lensing products is scheduled for June 2027.",
+     "what": "Surveying a third of the sky in 3D. Its DR1-Foundation release came out on November 12, 2026, and the full DR1 with weak-lensing products is scheduled for June 2027.",
      "currentsName": "Euclid"
     },
     {
@@ -2086,7 +2086,7 @@
     },
     {
      "program": "Nancy Grace Roman Space Telescope",
-     "what": "Launched in August 2026; first images released 7 December 2026, with full science operations expected by 1 January 2027. It will run a Type Ia supernova survey and map how matter is spread across space to study dark energy.",
+     "what": "Launched in August 2026; first images released December 7, 2026, with full science operations expected by January 1, 2027. It will run a Type Ia supernova survey and map how matter is spread across space to study dark energy.",
      "currentsName": "Nancy Grace Roman Space Telescope"
     }
    ],
@@ -2166,11 +2166,11 @@
      "url": "https://www.cosmos.esa.int/web/euclid/data-release-dr1"
     },
     {
-     "title": "Physics World: ESA's Euclid mission unveils treasure trove of cosmic data (12 Nov 2026)",
+     "title": "Physics World: ESA's Euclid mission unveils treasure trove of cosmic data (Nov 12, 2026)",
      "url": "https://physicsworld.com/a/esas-euclid-mission-unveils-treasure-trove-of-cosmic-data/"
     },
     {
-     "title": "NASA Roman blog: Roman enters final commissioning phase (22 Oct 2026)",
+     "title": "NASA Roman blog: Roman enters final commissioning phase (Oct 22, 2026)",
      "url": "https://science.nasa.gov/blogs/roman/2026/10/22/nasas-roman-space-telescope-enters-final-commissioning-phase/"
     },
     {
@@ -2195,7 +2195,7 @@
    "name": "Extreme exoplanets",
    "emoji": "🔥",
    "headline": "The first planets found beyond the Sun orbit a dead star, and others roast closer to their stars than Mercury does to the Sun, or drift through space with no star at all.",
-   "whatItIs": "An exoplanet is a planet outside our solar system. NASA's official count passed 6,000 in September 2025. Many of the strangest ones live in places once thought impossible for planets.\n\nPulsar planets circle pulsars, the fast-spinning cores left after a star explodes. The very first confirmed exoplanets, in 1992, were of this kind, found because they made the pulsar's clock-like radio beats arrive slightly early or late. Hot Jupiters are gas giants that orbit their stars in just a few days. They are so hot that some are being torn apart or are spiralling inward.\n\nRogue (free-floating) planets have no star at all and drift alone through the galaxy. They give off almost no light, so they are found by their faint infrared heat when young, or by microlensing, a brief brightening of a background star as the planet's gravity bends its light. NASA's Roman telescope is expected to find hundreds of them.",
+   "whatItIs": "An exoplanet is a planet outside our solar system. NASA's official count passed 6,000 in September 2025. Many of the strangest ones live in places once thought impossible for planets.\n\nPulsar planets circle pulsars, the fast-spinning cores left after a star explodes. The very first confirmed exoplanets, in 1992, were of this kind, found because they made the pulsar's clock-like radio beats arrive slightly early or late. Hot Jupiters are gas giants that orbit their stars in just a few days. They are so hot that some are being torn apart or are spiraling inward.\n\nRogue (free-floating) planets have no star at all and drift alone through the galaxy. They give off almost no light, so they are found by their faint infrared heat when young, or by microlensing, a brief brightening of a background star as the planet's gravity bends its light. NASA's Roman telescope is expected to find hundreds of them.",
    "history": [
     {
      "date": "1992",
@@ -2203,7 +2203,7 @@
      "body": "Aleksander Wolszczan and Dale Frail used the Arecibo radio telescope to find two planets around the 6.2-millisecond pulsar PSR B1257+12. A third followed in 1994. In 2015 they were named Draugr, Poltergeist and Phobetor."
     },
     {
-     "date": "6 October 1995",
+     "date": "October 6, 1995",
      "heading": "51 Pegasi b, the first hot Jupiter",
      "body": "Michel Mayor and Didier Queloz announced a giant planet orbiting a Sun-like star every 4.2 days, found from the star's wobble. They shared half of the 2019 Nobel Prize in Physics."
     },
@@ -2213,22 +2213,22 @@
      "body": "Pan-STARRS images revealed PSO J318.5-22, a free-floating planetary-mass object roughly 80 light-years away with no star to orbit. It was first estimated at about 6.5 Jupiter masses; a 2016 study that pinned its age at about 23 million years revised that to about 8 Jupiter masses."
     },
     {
-     "date": "5 June 2017",
+     "date": "June 5, 2017",
      "heading": "KELT-9b, hotter than many stars",
-     "body": "Astronomers reported KELT-9b, a gas giant whose dayside reaches about 4,300 °C (4,600 K). NASA calls it the hottest gas giant known. Later Spitzer work found that even hydrogen molecules are torn apart on its dayside."
+     "body": "Astronomers reported KELT-9b, a gas giant whose dayside reaches about 7,800 °F (4,600 K). NASA calls it the hottest gas giant known. Later Spitzer work found that even hydrogen molecules are torn apart on its dayside."
     },
     {
-     "date": "27 December 2019",
+     "date": "December 27, 2019",
      "heading": "WASP-12b's death spiral",
      "body": "A Princeton-led team showed that the time between WASP-12b's transits is shrinking by 29 milliseconds a year, meaning its orbit is decaying. Press coverage put its destruction roughly 3 million years away."
     },
     {
-     "date": "17 September 2025",
+     "date": "September 17, 2025",
      "heading": "6,000 confirmed exoplanets",
      "body": "NASA's tally of confirmed exoplanets reached 6,000, with more than 8,000 more candidates awaiting confirmation."
     },
     {
-     "date": "1 January 2026",
+     "date": "January 1, 2026",
      "heading": "A rogue planet weighed",
      "body": "Combining ground telescopes with Gaia's view from space, a team led by Subo Dong measured both the mass (about 22% of Jupiter's, roughly Saturn's) and the distance (about 10,000 light-years) of a rogue planet seen by microlensing. It was the first rogue-planet candidate confirmed as a planet this way."
     }
@@ -2251,7 +2251,7 @@
     },
     {
      "program": "Gaia",
-     "what": "Data Release 4 (2 December 2026) lists about 9,600 exoplanet candidates, mostly giants found from the wobble they give their star; about 550 are as good as confirmed. Among them is a 'Tatooine' giant circling a binary star (Gaia-14 b) and a new baby planet around the young star PDS 70.",
+     "what": "Data Release 4 (December 2, 2026) lists about 9,600 exoplanet candidates, mostly giants found from the wobble they give their star; about 550 are as good as confirmed. Among them is a 'Tatooine' giant circling a binary star (Gaia-14 b) and a new baby planet around the young star PDS 70.",
      "currentsName": "Gaia"
     }
    ],
@@ -2272,7 +2272,7 @@
     },
     {
      "name": "KELT-9b (star KELT-9 / HD 195689)",
-     "what": "The hottest known gas giant, with a dayside of about 4,300 °C. You can see the star, but not the planet.",
+     "what": "The hottest known gas giant, with a dayside of about 7,800 °F. You can see the star, but not the planet.",
      "ra": 307.859806,
      "dec": 39.938826,
      "see": "binoculars"
@@ -2318,7 +2318,7 @@
     },
     {
      "label": "KELT-9b dayside temperature",
-     "value": "about 4,300 °C (4,600 K)"
+     "value": "about 7,800 °F (4,600 K)"
     },
     {
      "label": "WASP-12b transit-gap shrinkage",

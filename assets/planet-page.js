@@ -17,9 +17,9 @@
   const years = (d) => (d < 1000 ? `${num(d)} days` : `${(d / 365.25).toFixed(1)} years`);
 
   function factRows(f) {
-    return [["Across", `${num(f.diameter_km)} km`], ["From the Sun", `${num(f.sun_mkm)} million km`],
+    return [["Across", `${num(Math.round(f.diameter_km * 0.621371))} miles`], ["From the Sun", `${num(Math.round(f.sun_mkm * 0.621371))} million miles`],
       ["Day (sunrise to sunrise)", days(f.day_h)], ["Year", years(f.year_d)], ["Moons", f.moons ? num(f.moons) : "none"],
-      ["Rings", f.rings ? "yes" : "no"], ["Average temperature", `${f.temp_c} °C`]]
+      ["Rings", f.rings ? "yes" : "no"], ["Average temperature", `${Math.round(f.temp_c * 1.8 + 32)} °F`]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   }
 

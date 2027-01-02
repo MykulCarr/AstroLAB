@@ -133,7 +133,7 @@
     const type = m?.type || o.type || t.type || t.cat;
     const facts = [t.desig, m?.con || o.con || t.con, mag != null ? `magnitude ${Number(mag).toFixed(1)}` : "", o.distance, m?.ngc].filter(Boolean);
     const note = m?.note || o.note || "";
-    const link = m ? { href: `/messier#m${n}`, label: "In the Messier catalogue" } : o.link ? { href: o.link, label: "More on AstroLAB" } : null;
+    const link = m ? { href: `/messier#m${n}`, label: "In the Messier catalog" } : o.link ? { href: o.link, label: "More on AstroLAB" } : null;
     // What you'll see, and when it's best (sky-guide.js); outside reading links.
     const pos = radec(t, opts.chartDate());
     const rows = window.SkyGuide ? SkyGuide.see(t, type, mag) : [];

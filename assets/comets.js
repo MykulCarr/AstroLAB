@@ -69,7 +69,7 @@
         ["In the sky", skySide(o, sunRa)],
         ["Tonight", tonight],
         ["Journey", heading],
-        ["Speed", `${v.toFixed(1)} km/s around the Sun (${Math.round(v * 3600).toLocaleString()} km/h)`],
+        ["Speed", `${Math.round(v * 2236.936).toLocaleString("en-US")} mph around the Sun`],
         ["From the Sun", `${o.r.toFixed(2)} AU`],
         ["From Earth", `${o.delta.toFixed(2)} AU (${Math.round(o.delta * 389.17)} times the Moon's distance)`],
         ["Closest to Sun", `${fmtDate(c.tp)} · ${c.q.toFixed(2)} AU`],
@@ -97,7 +97,7 @@
     try {
       const r = await fetch(`/api/sbdb?des=${encodeURIComponent(des)}&phys=1`);
       const p = r.ok ? (await r.json()).phys : null;
-      if (p && p.diameter) return `Nucleus about <b>${p.diameter} km</b> across${p.rotation ? `, spinning once every ${p.rotation.toFixed(1)} hours` : ""}${p.density ? `, density ${p.density} g/cm³ (lighter than water ice)` : ""} (JPL).`;
+      if (p && p.diameter) return `Nucleus about <b>${(p.diameter * 0.621371).toFixed(1)} miles</b> across${p.rotation ? `, spinning once every ${p.rotation.toFixed(1)} hours` : ""}${p.density ? `, density ${Math.round(p.density * 62.43)} pounds per cubic foot (lighter than water ice)` : ""} (JPL).`;
     } catch { /* no measurement to show */ }
     return "";
   }

@@ -1,7 +1,7 @@
 /* NEO orbit map for Space Weather — split out of spaceweather.js (2026-12-12).
    Draws the top-down orbit map of near-Earth objects (JPL SBDB elements →
    two-body orbits + live positions), with zoom/pan/rotate, path tracing and the
-   🌙 Earth-centred close-up. Mechanism notes live in docs/ENGINEERING-SUMMARY.md.
+   🌙 Earth-centered close-up. Mechanism notes live in docs/ENGINEERING-SUMMARY.md.
 
    It is a factory rather than a self-starting IIFE because it shares helpers
    with spaceweather.js ($, esc, getJSON, the inner-planet ephemeris, NEO size
@@ -30,12 +30,12 @@ window.makeNeoMap = (shared) => {
   let neoState = null; // { scene, sc0, planetsGeo, objsGeo, tip, defZ, legend, cuBtn }
   let neoUserInteracted = false; // once true, stop forcing the default zoom on refresh
   let neoSel = null, neoSelDes = null, neoHover = null; // traced object: locked index (click) / its designation / transient hover
-  // Earth-centred close-up (🌙): swaps the heliocentric frame for a to-scale flyby
+  // Earth-centered close-up (🌙): swaps the heliocentric frame for a to-scale flyby
   // diagram of the traced object — Earth fixed at the centre, the Moon's orbit as the
   // yardstick. Zoom/pan/rotate keep working; toggling back restores the saved view.
   const MOON_KM = 384400, EARTH_R_KM = 6371, GEO_KM = 42164;
   let neoCU = false, neoSaveT = null;
-  const NEO_LEGEND = `Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · each coloured line &amp; dot is a listed asteroid (matching swatch). Click a line, dot, or list entry to trace its path — it marks ◦ current position and ✦ closest approach to Earth. Hover for live distance. Scroll / pinch / +− to zoom, drag to pan, ↺↻ to rotate, 🌙 for an Earth-centred close-up of the traced pass.`;
+  const NEO_LEGEND = `Top-down view, orbits to scale · ☉ Sun · rings = planet orbits · each colored line &amp; dot is a listed asteroid (matching swatch). Click a line, dot, or list entry to trace its path — it marks ◦ current position and ✦ closest approach to Earth. Hover for live distance. Scroll / pinch / +− to zoom, drag to pan, ↺↻ to rotate, 🌙 for an Earth-centered close-up of the traced pass.`;
   // Per-object line colours so each listed asteroid maps to its orbit (and a swatch in the list).
   const NEO_COLORS = ["#5eead4", "#a78bfa", "#f472b6", "#fbbf24", "#38bdf8", "#4ade80", "#fb7185", "#c084fc", "#facc15", "#22d3ee", "#e879f9", "#a3e635", "#fb923c", "#60a5fa", "#34d399", "#f0abfc"];
   const neoColor = (i) => NEO_COLORS[((i % NEO_COLORS.length) + NEO_COLORS.length) % NEO_COLORS.length];
@@ -149,7 +149,7 @@ window.makeNeoMap = (shared) => {
     neoHighlightList();
   }
 
-  /* -- Earth-centred close-up --------------------------------------------
+  /* -- Earth-centered close-up --------------------------------------------
      A flyby at these distances is a straight line to the eye, so the diagram is
      built from JPL's own published numbers — miss distance and relative speed —
      rather than from our two-body propagation, whose geocentric error can be a
@@ -160,7 +160,8 @@ window.makeNeoMap = (shared) => {
     const p = Math.pow(10, Math.floor(Math.log10(target))), m = target / p;
     return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p;
   };
-  const kmStr = (km) => km >= 1e6 ? `${(km / 1e6).toFixed(2)} M km` : `${(Math.round(km / 1000) * 1000).toLocaleString()} km`;
+  const KM_MI = 1.609344;
+  const milesStr = (km, mi = km / KM_MI) => mi >= 1e6 ? `${(mi / 1e6).toFixed(2)} million miles` : `${(Math.round(mi / 1000) * 1000).toLocaleString("en-US")} miles`;
   const TICK_H = [0.25, 0.5, 1, 2, 3, 6, 12, 24, 48, 72, 120, 240, 480];
   const hStr = (h) => h < 1 ? `${Math.round(h * 60)} min` : h < 48 ? `${+h.toFixed(1)} h` : `${+(h / 24).toFixed(1)} d`;
   function durStr(days) {
@@ -227,7 +228,7 @@ window.makeNeoMap = (shared) => {
 
     // closest approach, with the miss distance drawn as the gap it actually is
     const [cx, cy] = P(0, missKm);
-    const missTxt = o.missAU * AU_LD < 0.25 ? kmStr(missKm) : `${(o.missAU * AU_LD).toFixed(2)} LD`;
+    const missTxt = o.missAU * AU_LD < 0.25 ? milesStr(missKm) : `${(o.missAU * AU_LD).toFixed(2)} LD`;
     const roomy = missKm * sc > 22;                        // is the gap tall enough to label inside?
     const gx = cx - ex, gy = cy - ey, glen = Math.hypot(gx, gy) || 1;   // perpendicular, in px
     const ml = roomy ? [(ex + cx) / 2 - gy / glen * 8, (ey + cy) / 2 + gx / glen * 8] : [cx, cy - 23];
@@ -248,19 +249,19 @@ window.makeNeoMap = (shared) => {
     }
 
     // scale bar — screen space, so rotation doesn't skew it
-    const bar = niceStep(110 / sc), bw = bar * sc, y0 = NEO_S - 16;
+    const bar = niceStep(110 / sc / KM_MI) * KM_MI, bw = bar * sc, y0 = NEO_S - 16;
     g += `<line x1="14" y1="${y0}" x2="${f(14 + bw)}" y2="${y0}" class="sw-cu-scale"/>`
       + `<line x1="14" y1="${y0 - 4}" x2="14" y2="${y0 + 4}" class="sw-cu-scale"/>`
       + `<line x1="${f(14 + bw)}" y1="${y0 - 4}" x2="${f(14 + bw)}" y2="${y0 + 4}" class="sw-cu-scale"/>`
-      + `<text x="14" y="${y0 - 7}" class="sw-cu-lbl start">${kmStr(bar)}</text>`
+      + `<text x="14" y="${y0 - 7}" class="sw-cu-lbl start">${milesStr(bar)}</text>`
       + `<text x="14" y="20" class="sw-cu-title">${esc(o.name)}</text>`;
     scene.innerHTML = g;
 
     const ld = o.missAU * AU_LD;
     const when = dtNow == null ? "" : ` (${dtNow >= 0 ? durStr(dtNow) + " ago" : "in " + durStr(dtNow)})`;
     const vsMoon = ld < 1 ? `${Math.round(ld * 100)}% of the Moon's distance` : `${ld.toFixed(1)}× the Moon's distance`;
-    neoSetLegend(`<b>${esc(o.name)}</b> · closest ${esc(o.cdStr)}${when} · <b>${ld.toFixed(2)} LD</b> (${kmStr(missKm)}) — ${vsMoon}${v ? " · " + Math.round(v) + " km/s" : ""}<br>
-      Earth-centred close-up, drawn to scale from JPL's miss distance and relative speed. Dashed ring = the Moon's orbit; ticks mark time before and after closest approach. Distances are true — the path's compass orientation is schematic. Zoom, pan and rotate still work; press 🌙 again for the solar-system view.`, "cu:" + o.des + ":" + neoSel);
+    neoSetLegend(`<b>${esc(o.name)}</b> · closest ${esc(o.cdStr)}${when} · <b>${ld.toFixed(2)} LD</b> (${milesStr(missKm)}) — ${vsMoon}${v ? " · " + Math.round(v * 2236.936).toLocaleString("en-US") + " mph" : ""}<br>
+      Earth-centered close-up, drawn to scale from JPL's miss distance and relative speed. Dashed ring = the Moon's orbit; ticks mark time before and after closest approach. Distances are true — the path's compass orientation is schematic. Zoom, pan and rotate still work; press 🌙 again for the solar-system view.`, "cu:" + o.des + ":" + neoSel);
   }
   // The toggle: into the close-up (tracing the tightest pass if nothing is traced yet),
   // or back out to exactly the solar-system view that was on screen before.
@@ -378,9 +379,9 @@ window.makeNeoMap = (shared) => {
       const cj = cdToJD(o.cd), ca = cj != null ? helioXYZ(o.el, cj) : null; // object's position at closest approach
       tip[i] = {
         name: o.el.name || o.des, cd: neoDate(o.cd),
-        missLD: (o.dist * AU_LD).toFixed(1), missKm: (o.dist * AU_KM / 1e6).toFixed(2),
+        missLD: (o.dist * AU_LD).toFixed(1), missMi: (o.dist * AU_KM / 1.609344e6).toFixed(2),
         curLD: (curAU * AU_LD).toFixed(1), curAU: curAU.toFixed(4),
-        v: Math.round(o.v).toLocaleString(), size: sizeStr(estDiameter(o.h)),
+        v: Math.round(o.v * 2236.936).toLocaleString("en-US"), size: sizeStr(estDiameter(o.h)),
       };
       return {
         i, des: o.des, name: o.el.name || o.des, color: neoColor(i),
@@ -434,8 +435,8 @@ window.makeNeoMap = (shared) => {
       tipEl.innerHTML = `<b><span class="sw-neo-tipdot" style="background:${neoColor(i)}"></span>${esc(d.name)}</b>
         <div class="r"><span>Current distance</span><span>${d.curLD} LD <small>(${d.curAU} AU)</small></span></div>
         <div class="r"><span>Closest approach</span><span>${esc(d.cd)}</span></div>
-        <div class="r"><span>Miss distance</span><span>${d.missLD} LD <small>(${d.missKm} M km)</small></span></div>
-        <div class="r"><span>Speed · size</span><span>${d.v} km/s · ${d.size}</span></div>`;
+        <div class="r"><span>Miss distance</span><span>${d.missLD} LD <small>(${d.missMi} million miles)</small></span></div>
+        <div class="r"><span>Speed · size</span><span>${d.v} mph · ${d.size}</span></div>`;
       tipEl.hidden = false;
       let x = clientX - r.left + 14; x = Math.min(x, r.width - tipEl.offsetWidth - 6);
       tipEl.style.left = Math.max(4, x) + "px"; tipEl.style.top = (clientY - r.top + 14) + "px";

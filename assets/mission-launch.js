@@ -92,7 +92,7 @@
       ${nextBlock}
       ${more ? `<div class="live-kicker">Also on the manifest</div><ul class="live-list">${more}${extra}</ul>` : ""}
       ${lastBlock}
-      <div class="live-source">Schedule from Launch Library 2 (The Space Devs). Dates move often; check the provider before travelling to watch.</div>`;
+      <div class="live-source">Schedule from Launch Library 2 (The Space Devs). Dates move often; check the provider before traveling to watch.</div>`;
   }
 
   // Countdowns tick once a minute, for every panel on the page.
