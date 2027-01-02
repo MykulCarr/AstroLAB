@@ -281,6 +281,7 @@ AstroLAB/
     ├─ workflow-fresh.mjs     # exit 0 if a GitHub workflow succeeded within N days (MAINTENANCE.md `run:` checks)
     ├─ digest-fresh.mjs       # exit 0 if the live Sky-tonight digest came from the ai-engine within N days (`run:` check)
     ├─ deploy-tools-fresh.mjs # exit 0 if the wrangler `npm run deploy` runs is the newest release (`run:` check)
+    ├─ backup-cards.mjs       # nightly private copy of the card work to MEOOEM, newest 14 kept (Task Scheduler; --check for the `run:` check)
     ├─ beta-shot.mjs          # phone, tablet + desktop screenshots of a beta page, and its script errors
     ├─ site-check.mjs         # check-up of every page on beta as a phone sees it: speed, weight, errors, accessibility; --report sums it up
     ├─ merge-missions.js      # SUPERSEDED (targeted the old JS catalogue format)

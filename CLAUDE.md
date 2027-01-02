@@ -105,6 +105,7 @@ URL, not a cache-busted one.
 - **Card work (the content rework):** read [docs/HANDOFF.md](docs/HANDOFF.md) first (Mike's credo, where it stands, the next
   card) and rewrite it before you stop. Then follow [docs/CARD-RECIPE.md](docs/CARD-RECIPE.md). It happens on the
   local-only branch `sketches`, checked out at `C:\TEMP\AstroLAB-beta-desk`. Never push that branch.
+  `tools/backup-cards.mjs` copies it and `C:\TEMP\AstroLAB-card-work` to MEOOEM nightly; restore commands are in COMMANDS.md.
 - **Don't hand-roll the top bar/footer** — `assets/astro-shell.js` owns them.
 - **Everything in the deploy root is public, including dotfiles.** Hide
   local-only paths with a `functions/<dir>/_middleware.js` (returns 404);

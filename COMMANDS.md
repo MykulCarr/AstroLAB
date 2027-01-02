@@ -47,6 +47,13 @@ scheduled task "AstroLAB rework pages").
 - cmd: Live log of the Pages Functions on production | where: OEMMEO, PowerShell | run: npx --yes wrangler@latest pages deployment tail --project-name astrolab
 - cmd: Sky-alerts log (last 30 lines) | where: OEMMEO, PowerShell | run: Get-Content $HOME\astrolab-alerts.log -Tail 30
 
+## Card work backup (on MEOOEM, in ~/Backups/astrolab-card-work)
+- cmd: Copy the card work to MEOOEM now (2:30 am nightly otherwise) | where: OEMMEO, PowerShell | run: cd C:\TEMP\Projects\AstroLAB; node tools/backup-cards.mjs
+- cmd: How old is the newest copy of the card work | where: OEMMEO, PowerShell | run: cd C:\TEMP\Projects\AstroLAB; node tools/backup-cards.mjs --check 2
+- cmd: List the copies of the card work | where: OEMMEO, PowerShell | run: ssh meooem ls Backups/astrolab-card-work
+- cmd: Bring the newest copy back into a new folder, C:\TEMP\card-restore (about 12 GB; touches nothing else) | where: OEMMEO, PowerShell | run: $d = ssh meooem "ls Backups/astrolab-card-work | tail -1"; scp -rp "meooem:Backups/astrolab-card-work/$d" C:\TEMP\card-restore
+- cmd: Turn the restored branch file back into a repo with its full history | where: OEMMEO, PowerShell | run: git clone -b sketches C:\TEMP\card-restore\sketches.bundle C:\TEMP\card-restore\repo
+
 ## Curation (weekly, by hand)
 - cmd: Headlines from the last 14 days that name a Missions/Currents entry | where: OEMMEO, PowerShell | run: node tools/news-vs-pages.mjs --days 14
 - cmd: Scheduled mission milestones coming up or passed | where: OEMMEO, PowerShell | run: node tools/milestones.mjs

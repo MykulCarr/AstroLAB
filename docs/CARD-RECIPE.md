@@ -20,7 +20,7 @@ why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep 
 | The cards | `concepts/impact-cards.json`, `sun-cards.json` and `planet-cards.json` there, one card per line. The models are `mars` for a planet, `moon` for the Moon and `moon-tycho` for a Moon feature; their extra fields are in HANDOFF.md |
 | Pictures the cards use | `concepts/img/cards/` there; missions: `pics.astrolaboratory.net`, copies in `web/missions` in the work folder |
 | Card tools | `tools/cards/` there |
-| Original pictures, credits, research notes | `C:\TEMP\AstroLAB-card-work` (kept outside so it is never uploaded) |
+| Original pictures, credits, research notes | `C:\TEMP\AstroLAB-card-work` (kept outside so it is never uploaded; copied to MEOOEM nightly) |
 
 **Never push `sketches`.** The GitHub repo is public and Mike hasn't approved these pages; commit there and stop.
 Never deploy from `main` for this work. Beta only.

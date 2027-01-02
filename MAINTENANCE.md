@@ -44,6 +44,8 @@ most dependencies below are watched by it; the ones it can't see are marked.
 - dep: AI Engine and Tools (ai-engine) on the tailnet | why: writes the daily Sky-tonight digest; when down, the last digest stays up
 - dep: Free external feeds — JPL (SBDB, CNEOS fireballs, NEO, Horizons), The Space Devs, Spaceflight News API, NOAA SWPC, Helioviewer, Open-Meteo, In-The-Sky.org, Sodankylä all-sky | why: live sections go stale; seeded snapshots in R2 cover short outages
 - dep: GitHub Actions on the AstroLAB repo | why: every scheduled job above
+- dep: MEOOEM on the tailnet, reached over SSH as `meooem`, with room in ~/Backups/astrolab-card-work | why: holds the only second copy of the unapproved cards; the nightly copy stops without it
 - dep: ~/.secrets/astrolab/astrolab-alerts.json and bridge/sky-alerts.js on OEMMEO | why: Home Assistant "worth going outside" pings (only once the webhook is set up)
 - check: Skywatch scan queues sightings for /admin review | every: 1w | auto: Skywatch scan workflow, nightly 09:30 UTC | run: node tools/workflow-fresh.mjs skywatch-scan.yml 3
+- check: Card work (the `sketches` branch, the beta-desk and card-work folders) copied to MEOOEM | every: 1d | auto: scheduled task "AstroLAB card backup" on OEMMEO, 2:30 am nightly (or when the PC next wakes), keeps the newest 14 copies; fails when the newest is over 2 days old; log in ~/astrolab-backup.log | keep: yes | run: node tools/backup-cards.mjs --check 2
 - check: Rework pages answer on Tailscale | every: 1w | auto: scheduled task on OEMMEO restarts them every 30 minutes | probe: http://127.0.0.1:8447/lookups
