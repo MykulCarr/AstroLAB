@@ -56,7 +56,12 @@ He's also "open to changing names" in every section. Impacts is now **Impacts & 
 | Never made up | No source, no sentence. Nothing found? Say that on the card. |
 | Consistent | Same tabs, fields and tone as the model card. Differences are on purpose, and written down here. |
 
-## How the work runs now (Mike, December 25, 2026)
+## How the work runs now (Mike, January 2, 2027)
+
+**Mike picked (b): "let Claude build cards on its own, one card or a small batch per run, on the beta site only,"** with approvals and feedback on the checklist. So the dashboard's worker builds the next
+card in "Next" below without waiting for the last one's OK. Feedback comes first. He can still start a card in a chat any time. The limits below still stand. What follows is how it ran before.
+
+### Before that (Mike, December 25, 2026)
 
 > "Go ahead and get this process going in a running task with **auto approval to continue to next step** of this revamp."
 > "**I'll approve from the page updates.** Add a feedback and approved box as well to approve."
@@ -155,6 +160,7 @@ Things nobody has published yet (Solar Orbiter's flyby, new studies) aren't look
   The big launch site, **Cape Canaveral and Kennedy**, is on beta since December 27 (`sketches` `089603f`): `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Where would you stand?**, is on beta too: `https://beta.astrolaboratory.net/concepts/card?id=cape-canaveral#standhere`. **OK** (December 27, in the chat). See "The Cape Canaveral card" below.
   The second big launch site, **Vandenberg**, is on beta since December 27 (`sketches` `ac9d617`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg`. **OK** (December 27, on the checklist and in the chat). Its own tab, **Seven ships in the dark**, is on beta too (`e4fa82f`): `https://beta.astrolaboratory.net/concepts/card?id=vandenberg#inthedark`. **OK** ("GOOD OK", December 27, in the chat). See "The Vandenberg card" below.
   The third and last big launch site, **Baikonur**, is on beta since December 27 (`sketches` `f41d1bf`): `https://beta.astrolaboratory.net/concepts/card?id=baikonur`. **OK** (December 27, on the checklist and in the chat). Its own tab, **The last night on Earth**, is on beta too (`58dcf5d`): `https://beta.astrolaboratory.net/concepts/card?id=baikonur#lastnight`. **OK** (December 27, in the chat). See "The Baikonur card" below.
+  **Soyuz**, the second big rocket, is on beta since January 2, 2027 (`sketches` `aa0dfb9`), built by the worker with its own tab, **Every year since 1957**: `https://beta.astrolaboratory.net/concepts/card?id=soyuz`. **Not seen yet.** See "The Soyuz card" below.
   **The eight short launch sites** are on beta since December 27 (`sketches` `05c1783`): `?id=starbase`, `?id=wallops`, `?id=kourou`, `?id=jiuquan`, `?id=wenchang`, `?id=sriharikota`, `?id=tanegashima`, `?id=andoya-saxavord` after `https://beta.astrolaboratory.net/concepts/card`. **Not seen yet.** See "The eight short launch sites" below.
 - **The checklist has totals** (Mike asked, December 27): cards and pages finished, cards OK'd, pictures, links to read more, and a bar. It counts them itself from the card files. "Up next" lists the 20 launch cards and 23 Frontier cards still to do. **OK** (December 27, in the chat).
 - **Mike's second batch of pages** changed about 17 cards on beta (`3623977`): travel advice, museum hours, the Murchison quote, a full-size Perseverance at NASA Headquarters, JPL's free tours.
@@ -1198,6 +1204,20 @@ Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, and And�
 - Not checked: a real phone, other browsers.
 - **`/sources` will need:** NASA (Don Pettit, Joel Kowsky, Terry Zaperach, Bill Ingalls), US Coast Guard/Christopher Evanson, ISRO (GODL-India), China News Service (CC BY 3.0 and 4.0), Stang, 篁竹水声 (CC BY 4.0), Senorelroboto (CC BY 3.0), McKay Savage (CC BY 2.0), Lars Plougmann (CC BY-SA 2.0), Pi3.124, Spooky, Arria Belli, Nyx Ning, ウニウニ, PHGCOM, みっち (CC BY-SA 3.0), Jenny Hautmann, El fosilmaníaco, Shujianyang, Aranyaparva, Hoyd, A. Kardaś, Unstphoto, Latitude (CC BY-SA 4.0), Brücke-Osteuropa (CC0), Sondrekv and Hokusai (public domain).
 
+### The Soyuz card (January 2, 2027)
+
+Model: Falcon 9. Writer: `soyuz.py` in the work folder (`python -X utf8 soyuz.py`); research, pictures (`pics.py`) and the count are in `soyuz/`. Built by the worker, so Mike picked nothing in it.
+
+- **It covers the whole family from Sputnik's rocket on**, not only the ones named Soyuz. "Its flights" matches `^Soyuz 2`, which leaves out Soyuz-5 on purpose: same name, different rocket.
+- **Its own tab, Every year since 1957** (`everyyear`, `card-everyyear.js`, `soyuz-years.json`): bars for every year, stacked by version, with a story on eight of them. Why this one: nobody else has flown for 70 years, and the hump around 1980 surprises people. It fits any long-lived family, such as Long March.
+- **To refresh the count:** save `https://planet4589.org/space/gcat/tsv/launch/launch.tsv` as `soyuz/launch0.tsv`, run `python -X utf8 count.py write` in `soyuz/`, then change the card's 1,963, 16, 133 in a row, 998, 917, 110, 715 and 2037 (the Falcon 9 card says 1,963 too).
+- **Wikipedia's Falcon 9 page says 1,880 for Soyuz; we say 1,963** and say how we counted. Left out: missile tests, two that blew up on the pad, and the Soyuz-2.1v.
+- **`GNIIPV` in that list is Plesetsk, not Baikonur.** The first count had 21 launches in the wrong place; the pad numbers (43, 16) gave it away.
+- Step drawings `szhang`, `szmatch`, `szcross`, `szstage` are in `card-rocket-draw.js`.
+- **Left off:** the only photo of the Korolev cross (tiny, with TV logos), what it costs today (the last price found is from 2018), and the Samara rocket's height (the sources say 50 m and 68 m).
+- `state.gov` refused the script; the level 4 line is the one Mike checked (December 29, 2025).
+- **`/sources` will need:** NASA (Bill Ingalls, Carla Cioffi), Audin, Jonathan McDowell's launch list (CC BY 4.0), A. Sdobnikov (CC BY 3.0), Arianespace (CC BY 4.0), Michael live (CC BY-SA 4.0).
+
 ### Where mission pictures live (Mike, December 26, 2026: "Own picture storage")
 
 - Cloudflare bucket `astrolab-pics`, public at `https://pics.astrolaboratory.net`, one folder per section (`missions/`). Reason: this repo is public and Git keeps every picture forever.
@@ -1210,8 +1230,8 @@ Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, and And�
 ## Next
 
 1. **Read Mike's word** on the eight short launch sites (`node tools/cards/reviews.mjs`, YOUR-TURN.md and the chat).
-2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked again at 10:37 pm on December 27: nothing had changed (Solar Orbiter's result isn't posted; ESA's section page moved, so search for it). The second spacewalk put in the new pump that day; the tanking test is at 7 am Eastern on January 6, with a news conference January 7. **The Cape card says the rollout is due December 28, too**: change its "Where it stands". **Kourou's card says the next launch is set for December 28** (a Vega-C, 4:44 am Eastern): say how it went.
-3. **Then the rockets**, starting with **Soyuz** (big; model: Falcon 9), then Saturn V (big), then the short ones: Long March, Ariane 6 and Vega-C, SLS, Atlas V, PSLV and LVM3, H3, China's new private rockets, Goddard's first rocket. Then the Launches page tab by tab. Baikonur's research (`baikonur/`) already has a lot on Soyuz.
+2. **News:** Artemis III's fueling test (January 6, news conference January 7): the `artemis-3` and Cape cards. The space station's third spacewalk and Solar Orbiter's December 24 Venus pass weren't checked on January 2. Done that day: the rocket's rollout (Cape card) and Kourou's Vega-C, which worked.
+3. **Then the rockets.** Falcon 9 and Soyuz are done. Next: **Saturn V** (big), then the short ones: Long March, Ariane 6 and Vega-C, SLS, Atlas V, PSLV and LVM3, H3, China's new private rockets, Goddard's first rocket. Then the Launches page tab by tab. Baikonur's research (`baikonur/`) already has a lot on Soyuz.
    A card page loads only its own file now (`concepts/card-data/`, written by `record.mjs`), so **a card edit shows up only after `record.mjs`**. `npm run deploy:beta` runs it first.
 4. The Frontier's text moves out of `frontier.html` into a data file before its cards are written, so tools can check it. LAUNCHES-LIST.md has leads, all still to be checked on official pages.
 5. **The live Frontier page is corrected** (Mike's yes, December 27): Griffin-1 and IM-3 early 2027, Blue Ghost 2 in 2027, and the station's end (2030, with Congress's vote for September 2032). **Look up whether the President has signed the NASA bill** (H.R. 7273; open question `iss-2032-signed`). When signed: the Frontier page, the live `iss` mission entry ("through 2030") and beta's `iss` card.
@@ -1219,7 +1239,7 @@ Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, and And�
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2027-01-02a`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2027-01-02f`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 
@@ -1781,5 +1801,5 @@ Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link)
 **Always give Mike these words in the chat too, up to date, for the next section** (his rule, December 26, 2026): when the work starts, and again when a card or tab is done. Leaving them only in this file isn't enough. Put them in one fenced code block (```text), as one paragraph, so he can tap to copy.
 
 ```text
-Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. The eight short launch sites (Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, Andøya and SaxaVord): (say OK, or what to change). Check the news on Artemis III's rollout (December 28), on the space station's third spacewalk (December 29 at the earliest), on Solar Orbiter's December 24 Venus pass and on Kourou's Vega-C launch (December 28), and update the cards, the Cape and Kourou cards too, and their "ahead" dates if anything changed. Then start the rockets with Soyuz, a big card with every tab: build it, put it on beta and show me, with ideas for its own tab. Give me the words for the next chat every time, in a copy box, and rewrite HANDOFF.md before you stop.
+Skip the opening sync. My PC runs hot, so one job at a time, and make sure no hidden browsers are left running. Read docs/HANDOFF.md first, then docs/LAUNCHES-LIST.md and docs/CARD-RECIPE.md, and go by the credo in everything. Read my answers with `node tools/cards/reviews.mjs` in C:\TEMP\AstroLAB-beta-desk and my new ones in YOUR-TURN.md, and fix those first. Soyuz: (say OK, or what to change). The eight short launch sites: (say OK, or what to change). Then build Saturn V, a big card with every tab and one of its own, put it on beta and show me.
 ```

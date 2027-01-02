@@ -3,7 +3,8 @@
 For any session, including the dashboard's worker running with nobody there. What a finished card holds, and
 why, is in [CONTENT-PLAN.md](CONTENT-PLAN.md): read "The template, and how deep each card goes" first.
 
-**Not for the worker yet** (Mike, 2026-12-24): cards are done with him in a live session. A session running unattended stops here: `RESULT: failed`, no changes.
+**The worker may build cards on its own** (Mike, January 2, 2027; this replaces his December 24 rule): one card or a small batch per run, **on beta only**. Mike approves or sends feedback on
+`https://beta.astrolaboratory.net/concepts/progress`. Read `node tools/cards/reviews.mjs` first: feedback comes before new cards. Big cards get their own tab without waiting for a pick; say why in HANDOFF.md.
 
 **In a live chat, Mike's auto approval of December 25, 2026 applies:** see "How the work runs now" in HANDOFF.md. Read `node tools/cards/reviews.mjs` first.
 
