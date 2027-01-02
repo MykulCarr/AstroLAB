@@ -214,28 +214,33 @@ Teachers and students, the audience Mike picked, are the ones most likely to ask
 - **Military cards stay plain:** what is officially public, what is only reported, and what isn't known, each labeled. No taking sides.
 - **Before any card:** Mike OKs the list, the name and one sample card (the Space Force), as with every section.
 
-## Keep the original site as the figures site: waiting for Mike's pick
+## The figures site: the original keeps its address, the cards get their own
 
 Mike, to-do #tvfzh: "I'd like to keep the original site, maybe revamp the looks a bit but keep the site as a astro events
 weather page. Just dedicated to providing the quick stats for right now and historically in non flashy context. Just
-straight figures with nice graphics and organization." Written up January 2, 2027. Nothing is built.
+straight figures with nice graphics and organization."
 
-So the new cards don't replace the original site. One is for learning, the other for looking something up. Until now
-this plan assumed the new pages would take over, with The Record as the home page.
+**Decided January 2, 2027 (Mike picked "two separate addresses"):**
 
-**Where each one lives is his pick** (asked in `YOUR-TURN.md`):
+- `astrolaboratory.net`: the original, as the figures site. Same addresses as now.
+- `learn.astrolaboratory.net`: the new card pages, for learning. Each site links to the other.
 
-- **(a) Suggested:** the original stays at `astrolaboratory.net`, at the same addresses. The new pages go live beside it under
-  `/learn`. One project, one deploy, no broken links.
-- **(b)** The new site takes the front page, and the figures move to `/now`. Needs redirects.
-- **(c)** Two addresses, with the new site at `learn.astrolaboratory.net`. A second project, beta and set of checks to keep up.
-
-**Whichever he picks, a proposal for what's on the figures site:** the pages with live or dated numbers (home, Space Weather,
-Impacts, Fireballs, Comets, Launches, The Sky, Planets and the Moon tonight, This Month). Each has the same order: now, what's coming, then
+**What's on the figures site (a proposal):** the pages with live or dated numbers (home, Space Weather, Impacts, Fireballs,
+Comets, Launches, The Sky, Planets and the Moon tonight, This Month). Each has the same order: now, what's coming, then
 the past as charts and tables. Short labels, no stories; each subject links to its card for those. The reading pages
 (Missions, The Frontier, Currents, Deep Sky, Library) belong with the learning side.
 
-**First step after his pick:** one sample page on beta, Space Weather, for his OK before any other page changes.
+**Sample, on beta since January 2, 2027, waiting for Mike's OK:** `https://beta.astrolaboratory.net/concepts/figures-sun`.
+No other page changes before that OK. It leaves out two things today's Space Weather page has: the asteroid list (it
+belongs with Impacts) and the aurora outlook by latitude (the aurora map is there).
+
+**What the second address needs, all at go-live, none of it done:**
+
+- A home for it: a second Cloudflare Pages project, with its own beta, deploy script and health checks. Attaching the address to
+  the site is Mike's OK, as a live change.
+- The card pages' own addresses there (`/` for the front page, not `/concepts/record`), and the `/api` and `/data` files they read.
+- Places that name the live host and would treat `learn.` as a stranger: `functions/concepts/card.js` (the "don't list me"
+  tag), `assets/astro-shell.js` (the visit counter), canonical and share addresses, `sitemap.xml`, `privacy.html`, COMMANDS.md.
 
 ## The US / metric button: dropped
 

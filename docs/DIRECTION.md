@@ -8,7 +8,7 @@
   cards, and a plain line saying no accounts and no student data (suggested); (b) the same plus a printable question
   sheet with answers for each path; (c) nothing special, just the cards.
 - **Waiting separately:** whether the new cards or the original figures pages sit at the main address
-  (docs/CONTENT-PLAN.md, "Keep the original site as the figures site"). The box goes on the new cards' front page either way.
+  (docs/CONTENT-PLAN.md, "The figures site"). The box goes on the new cards' front page either way.
 - **Nothing is built.** First step after the answer: one sample path on beta, for Mike's OK.
 
 Everything below is the December 5, 2026 discussion, kept as background. Its page list, its counts and its suggestion
