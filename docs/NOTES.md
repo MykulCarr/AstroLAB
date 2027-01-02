@@ -1764,3 +1764,8 @@ docs/CONTENT-PLAN.md as step 14; nothing is built, because he wants it after the
 **January 2, 2027, unattended (#shwyu).** US style cleanup of the public pages: about 600 metric figures, 500 day-first dates and 150 British spellings changed in the data files, the page text and the live readings
 (missions, comets, impacts, planets, Deep Sky, Currents, fireballs, Space Weather, Universe). The list of what stays metric on purpose is in docs/STRUCTURE.md. One fact fixed on the way: Our Place in Space said the Moon drifts
 "about an inch (2.5 cm)" a year; it is about an inch and a half (3.8 cm), as the Moon page already said. Not deployed live. Space Weather's asteroid list was already in miles on `sketches`; that version wins when `main` is merged.
+
+**January 2, 2027, unattended (#ni1eo).** Roman is not flipped: NASA's blog has nothing after December 22, and STScI's Roman News Hub still says science operations are "anticipated on January 1, 2027". Two small sites say it began, citing only the schedule.
+The pages now say so, and Roman and Solar Orbiter's Venus flyby are both on the open-questions list. Weekly curation pass, from NASA: the station's cooling loop is fixed (three spacewalks), Starliner-1 has a date (January 19), Artemis III's short stack is at the pad (fueling test January 6).
+The NASA Authorization Act was signed December 30, so the station runs through September 2032: the station's page and The Frontier changed, that open question is gone. Starship's "latest flight" said 15, now 16. The sit-down is settled: the telescope pages moved out, and Mike picked teachers and students.
+Gotcha: `tools/gen-meta.js` has no `--help`; any run rewrites every page's header.
