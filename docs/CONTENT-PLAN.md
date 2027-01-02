@@ -180,6 +180,7 @@ Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards an
 | 11 | **The Sky, Library** | tools and lists | Last: they mainly need links to and from the finished cards. |
 | 12 | **Rides** | optional | Only for sections whose content is done. |
 | 13 | **Who's in space** (working name) | about 12 | Proposed January 2, 2027, **not OK'd yet**. Space forces, agencies, universities and companies. Very last, as Mike said. See "Who's in space" below. |
+| 14 | **US / metric button** | every page | Mike picked it January 2, 2027. Starts only once the new cards are live and the US units cleanup (#shwyu) is done. See "The US / metric button" below. |
 
 Missions moved after the planets because every mission card links to where it went.
 
@@ -213,6 +214,31 @@ Teachers and students, the audience Mike picked, are the ones most likely to ask
   feel like one when we get there, fold these cards into that tab and skip the page.
 - **Military cards stay plain:** what is officially public, what is only reported, and what isn't known, each labeled. No taking sides.
 - **Before any card:** Mike OKs the list, the name and one sample card (the Space Force), as with every section.
+
+## The US / metric button: decided, not started
+
+Mike's pick, January 2, 2027 (to-do #3cuwh): a small "US / metric" button at the bottom of every page that changes the
+measurements in the text, for visitors from other countries. He chose it over a button for live readings only, and over no button.
+
+**Not before both of these**, so it isn't built twice: the new cards are live, and the US units cleanup (#shwyu) is done. Then beta first, for
+Mike to try, and live only with his OK.
+
+**How big it is** (simple search of `sketches`, January 2, 2027): about 2,400 US measurements in the 309 card files, 14 of the quotes hold
+one, and 85 of the 146 scripts in `concepts/` mention a US unit. Numbers spelled out as words aren't counted.
+
+What he agreed to:
+
+- US units stay the default. The button sits in the footer, which `assets/astro-shell.js` draws on every page.
+- Quotes stay as spoken.
+- Numbers drawn inside maps, sliders and animations don't change by themselves; each is done by hand.
+
+Suggested, to settle when it starts:
+
+- One shared converter, tested on its own, run over the text as it is shown. The card files stay in US units, so nothing is written twice.
+- Keep the rounding honest: "about 60 miles" becomes "about 100 km", not "96.56 km". Skip text that already gives both units.
+- "Tons" in the cards are mostly US tons, but check each card for metric ones before converting.
+- Remember the choice in the visitor's own browser only, and say so in `privacy.html`.
+- Try it on one section first (Impacts), with Mike, before the rest.
 
 ## Decided (Mike, 2026-12-24)
 

@@ -1757,3 +1757,6 @@ Mike approved the eight short launch sites on the checklist, so nothing there is
 
 **January 2, 2027, unattended (#1jasm).** Each card page now loads its own small file (`concepts/card-data/<id>.json`, 4 to 110 KB) instead of all 4.6 MB. `record.mjs` writes them, `check-cards.mjs` fails when one is old, and
 `npm run deploy:beta` runs `record.mjs` first. All 309 files were compared with what the old page worked out: identical. On beta, on the local-only branch `sketches`, not live. The old sketch list `/concepts/cards` still loads everything.
+
+**January 2, 2027, unattended (#3cuwh).** Mike picked the US / metric button that changes measurements in the text on every page. Written into
+docs/CONTENT-PLAN.md as step 14; nothing is built, because he wants it after the new cards go live and the US units cleanup is done. It has its own to-do.
