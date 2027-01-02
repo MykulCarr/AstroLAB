@@ -23,6 +23,8 @@
 
 /* Coming to the Sun */
 .cm-list { display: flex; flex-direction: column; gap: 6px; }
+/* A list still loading holds a screen of space, so what is below it does not jump down when it fills. */
+.cm-list:has(> .tm-loading), .cm-hist-grid:has(> .tm-loading) { min-height: 100vh; align-content: start; }
 .cm-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); }
 .cm-when { flex: none; width: 104px; font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .cm-name { display: flex; flex-direction: column; min-width: 0; flex: 1; }

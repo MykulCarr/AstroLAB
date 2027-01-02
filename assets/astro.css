@@ -90,7 +90,7 @@ body::before {
 .astro-skip {
   position: absolute; left: -9999px; top: 0; z-index: 100;
   padding: 10px 16px; border-radius: 0 0 var(--radius-sm) 0;
-  background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+  background: #7c3aed; color: #fff; font-size: 14px; font-weight: 600;   /* a shade darker than --accent, so white reads on it */
   text-decoration: none;
 }
 .astro-skip:focus { left: 0; outline: 2px solid #fff; outline-offset: -4px; }
