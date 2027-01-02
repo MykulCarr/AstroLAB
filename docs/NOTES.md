@@ -1790,3 +1790,5 @@ Gotcha: `tools/gen-meta.js` has no `--help`; any run rewrites every page's heade
 - **Left for the go-live:** the cards in `sitemap.xml`, and share tags for the section pages. Both are in HANDOFF.md.
 
 **January 2, 2027, unattended (#8n6cv).** Mike dropped the US / metric button. Its step and its how-to are out of docs/CONTENT-PLAN.md, with one line left saying it was dropped. Nothing had been built, so no page changed. The site stays in US units.
+
+**January 2, 2027, unattended (#xp374).** The to-do to rework The Record was already finished: built on beta and approved by Mike on the checklist, both December 25, 2026. Only the list was behind, so no page changed. Checked again today on beta at phone, tablet and desktop size: no script errors, nothing too wide, readings, headlines and calendar filled in, all finished cards in its copy. In a full-length phone shot the top picture looks huge; that is the tall test window (the picture is 46% of screen height), not a fault. What it needs before going live is in HANDOFF.md, "Just built: The Record".
