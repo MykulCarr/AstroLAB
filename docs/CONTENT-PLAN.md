@@ -179,10 +179,40 @@ Done: the plan, three sample cards, the card tools, and **Impacts** (81 cards an
 | 10 | **Currents** | 56 | Research still under way, so "where it stands" leads, and the checks come up most often. |
 | 11 | **The Sky, Library** | tools and lists | Last: they mainly need links to and from the finished cards. |
 | 12 | **Rides** | optional | Only for sections whose content is done. |
+| 13 | **Who's in space** (working name) | about 12 | Proposed January 2, 2027, **not OK'd yet**. Space forces, agencies, universities and companies. Very last, as Mike said. See "Who's in space" below. |
 
 Missions moved after the planets because every mission card links to where it went.
 
 Alongside, as each page comes up: US units and dates, and the known bugs in TODO.md.
+
+## Who's in space: a proposal for the very end
+
+Mike asked (to-do #p8pjh): how are the Space Force and other governments handled here, and should we devote anything to
+them, and to universities and companies? He put it "way at the end". Nothing here is built or OK'd.
+
+**How it is today** (counted January 2, 2027, in `data/missions.json` and the live pages):
+
+| Who | Where they show up now | What's missing |
+| --- | --- | --- |
+| Space agencies | Well covered. They run or share 142 of the 162 live missions (NASA is on 94). The Frontier has blocks by country. | No page says who each agency is |
+| Companies | 20 missions are theirs alone, and The Frontier has company blocks | No page for a company as a whole |
+| US Space Force and other militaries | Only in passing: who a rocket flew for, which base it left from, who tracked something falling. Launches lists military flights as they come | No military program has a card |
+| Universities and labs | Named as the operator or in a credit, such as Johns Hopkins APL on DART | Nobody explains that they build and run many of the missions |
+
+**Suggestion: yes, one small page, last.** About 12 short cards, in four groups:
+
+- **Governments:** NASA, Europe (ESA), China, Russia, India, Japan, and one card for the newer ones.
+- **Militaries:** the US Space Force, and one card for other countries' military space work.
+- **Universities and labs:** one card on who really builds and runs the spacecraft.
+- **Companies:** one card on the launchers, one on the landers and stations.
+
+Each card says who they are, what they do up there, what they have flown (links to our own cards), and where it stands now.
+Teachers and students, the audience Mike picked, are the ones most likely to ask "who does this?"
+
+- **Link, don't repeat.** The Frontier's planned "Who's building what" tab already covers what's coming. This page is who they are. If the two
+  feel like one when we get there, fold these cards into that tab and skip the page.
+- **Military cards stay plain:** what is officially public, what is only reported, and what isn't known, each labeled. No taking sides.
+- **Before any card:** Mike OKs the list, the name and one sample card (the Space Force), as with every section.
 
 ## Decided (Mike, 2026-12-24)
 
