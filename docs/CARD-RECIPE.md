@@ -42,7 +42,8 @@ If the workspace is missing: `git worktree add C:\TEMP\AstroLAB-beta-desk sketch
    When it's finished, set `"added"` on it to the time now, with the offset (`2026-12-24T17:29:34-05:00`).
    That puts it on the checklist, `https://beta.astrolaboratory.net/concepts/progress`. A redone *page* gets
    `beta` and `added` in `concepts/progress.json` instead.
-   Then run `node tools/cards/record.mjs`, so the front page knows about it.
+   Then run `node tools/cards/record.mjs`, so the front page knows about it and the card's own page shows it: that page reads
+   `concepts/card-data/<id>.json`, which this writes. Run it after every edit to a card, or the page keeps the old words.
 5. **Raise the `?v=` stamps** in `concepts/*.html`, `concepts/card.js` and every `concepts/*.js` that has one (search the folder for the old value), all to the same new value.
 6. **Check, one after the other:** `npm run lint`, `npm test` (alone: its timing check trips on a busy PC),
    `node tools/check-cards.mjs --links` (or four at once: `--links=1/4` to `4/4`, about a minute).

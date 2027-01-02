@@ -241,7 +241,7 @@ An own-measuring tab only where there is open data for that storm.
 | "This time of year" and "Three to take with you" | They bring the finished cards to the front: anniversaries near today, then an open question, an oddity and a place to go, new each day. A card whose places carry a "do not travel" warning is never offered as a trip |
 
 - **After finishing any card, run `node tools/cards/record.mjs`** in the workspace. It writes `concepts/record-cards.json`, the front page's small copy of the cards (136 KB instead of 1.3 MB). `check-cards.mjs` fails until you do. A new section's card file has to be
-  added in three places: the list in `record.mjs`, the list in `check-cards.mjs`, and `NEWS` in `record.mjs` (the words that link a headline to the section).
+  added in three places: the list in `record.mjs`, the list in `check-cards.mjs`, and `NEWS` in `record.mjs` (the words that link a headline to the section). It also goes in `single()` in `record.mjs`, which writes each card's own file.
 - What today's home page does, and where it went: What's New is "New on AstroLAB" plus `/new`; headlines, events, calendar and its filter are here; pop-ups became plain links and the box beside the calendar. This Month keeps its own page: only its darkest nights are marked here, once a place is saved on The Sky.
 - Left out on purpose: launch photos (they would send every home page visitor to another company's server), the AI-written "tonight" line (it names a town), and the site's notice banner and feedback form.
   **Before this page goes live** it needs the last two back, from `assets/astro-shell.js`, along with the share tags, the analytics line and the app manifest. `/sources` needs the new pictures. It asks NOAA for more than today's home page does (flares, sunspots, wind, a Sun picture), so check that privacy.html says so.
@@ -1061,7 +1061,7 @@ Each card is one question about distance or emptiness, plus one thing to try. Th
 - blueorigin.com, nasaspaceflight.com and spaceflightnow.com refuse scripts; SpacePolicyOnline opens and is careful.
 - **`/sources` will need:** SpaceX (CC0), Steve Jurvetson (CC BY 2.0), Ronrosano and Osunpokeh, Nomadd, Shujianyang (CC BY-SA), Hotel Pika and Lars Plougmann (CC BY-SA 2.0), Jeff Foust, Juan Kulichevsky, nagualdesign, and the U.S. Space Force photographers named on the cards.
 - **A card that can't load now says so** and offers to try again. Before, one failed file left an empty page (`card.js`).
-- **Before going live:** a card page loads about 4.6 MB of text for all 295 cards. Give each card its own file. It's in `TODO.md`.
+- **Each card has its own small file** (January 2, 2027): `concepts/card-data/<id>.json`, 4 to 110 KB, instead of 4.6 MB for all of them. `record.mjs` writes them from the big card files. Never edit them by hand.
 
 ### First steps in orbit, and the five extras (December 27, 2026)
 
@@ -1211,14 +1211,14 @@ Starbase, Wallops, Kourou, Jiuquan, Wenchang, Sriharikota, Tanegashima, and And√
 1. **Read Mike's word** on the eight short launch sites (`node tools/cards/reviews.mjs`, YOUR-TURN.md and the chat).
 2. **News:** Artemis III's rollout (December 28, 6 am Eastern) and its tanking test (January 6); the space station's third spacewalk (December 29 at the earliest); Solar Orbiter's December 24 Venus pass. Update the card and its `ahead`. Checked again at 10:37 pm on December 27: nothing had changed (Solar Orbiter's result isn't posted; ESA's section page moved, so search for it). The second spacewalk put in the new pump that day; the tanking test is at 7 am Eastern on January 6, with a news conference January 7. **The Cape card says the rollout is due December 28, too**: change its "Where it stands". **Kourou's card says the next launch is set for December 28** (a Vega-C, 4:44 am Eastern): say how it went.
 3. **Then the rockets**, starting with **Soyuz** (big; model: Falcon 9), then Saturn V (big), then the short ones: Long March, Ariane 6 and Vega-C, SLS, Atlas V, PSLV and LVM3, H3, China's new private rockets, Goddard's first rocket. Then the Launches page tab by tab. Baikonur's research (`baikonur/`) already has a lot on Soyuz.
-   One card page already loads about 4.6 MB (to-do #1jasm), so keep new files small.
+   A card page loads only its own file now (`concepts/card-data/`, written by `record.mjs`), so **a card edit shows up only after `record.mjs`**. `npm run deploy:beta` runs it first.
 4. The Frontier's text moves out of `frontier.html` into a data file before its cards are written, so tools can check it. LAUNCHES-LIST.md has leads, all still to be checked on official pages.
 5. **The live Frontier page is corrected** (Mike's yes, December 27): Griffin-1 and IM-3 early 2027, Blue Ghost 2 in 2027, and the station's end (2030, with Congress's vote for September 2032). **Look up whether the President has signed the NASA bill** (H.R. 7273; open question `iss-2032-signed`). When signed: the Frontier page, the live `iss` mission entry ("through 2030") and beta's `iss` card.
 
 **Steps:** CARD-RECIPE.md, start to end. Take the name out of its row's `planned` in `concepts/progress.json`, run `record.mjs`, raise the stamp, photographs, beta. Crossref (`api.crossref.org/works/<doi>`) has the summary of a study whose page refuses.
 
 If you rerun an old card writer, go in order: `wind.py`, `storms.py`, `auroras.py`, `storm774.py`, `carrington.py`, `newyork.py`, `quebec.py`, `halloween.py`, `missed.py`, `starlink.py`, `mothersday.py`, because each adds its own link to the earlier
-cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2026-12-27zx`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
+cards. `mothersday.py x` (with `python -I -X utf8`) saves again and keeps its time. Any new script or stylesheet needs a new `?v=` stamp everywhere (now `2027-01-02a`; it's also inside `record.js`, `site-menu.js`, `sun-cards.js`, `card.js` and `impact-cards.js`, so search all of `concepts` for the old one). A new card tab also needs its name in the three lists in `tools/check-cards.mjs`, a line in `card.html` and four in `card.js`.
 Run `mars.py`, `venus.py`, `jupiter.py`, `saturn.py`, `moon.py`, `tycho.py`, then the other Moon features last; `sun.py` had fallen behind the card (its "Goes with this" list was older) and is right again. **After running any old writer, `git diff` the card before you commit.**
 Research tools are in `gn24/`: `get.mjs` (many pages at once: name, space, link), `g.py` (word search with context), `c.py` (a stretch of a page), `q2.py` (the quotation check) and `links.mjs` (`node links.mjs <card id>`).
 

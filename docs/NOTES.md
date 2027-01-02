@@ -1754,3 +1754,6 @@ Checked: lint, 18 admin tests, security test, curated check, share tags, both pa
 Spacecraft distances: the 6-hourly Seed caches job now asks for them, and fails if they're over a day old. Moon phase: ours is right (Waning Gibbous, 69% on Dec 28 at 7 PM ET), so any fix is in news-pages.
 Checked: lint, unit and security tests, the refresh test (its asteroid wait was out of date: 30 minutes, the page uses 60), the Sun panel at phone width with the lookup working and failing. Not on beta, which holds the card rework.
 Mike approved the eight short launch sites on the checklist, so nothing there is waiting. Next card: Soyuz.
+
+**January 2, 2027, unattended (#1jasm).** Each card page now loads its own small file (`concepts/card-data/<id>.json`, 4 to 110 KB) instead of all 4.6 MB. `record.mjs` writes them, `check-cards.mjs` fails when one is old, and
+`npm run deploy:beta` runs `record.mjs` first. All 309 files were compared with what the old page worked out: identical. On beta, on the local-only branch `sketches`, not live. The old sketch list `/concepts/cards` still loads everything.
